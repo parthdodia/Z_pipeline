@@ -1,0 +1,71 @@
+{
+  "words": {
+    "Arachne": {
+      "status": "as-written"
+    },
+    "Athena": {
+      "status": "as-written"
+    },
+    "Brahma": {
+      "say": "BRUH-maa",
+      "status": "approved"
+    },
+    "Edda": {
+      "status": "as-written"
+    },
+    "Freyja": {
+      "status": "as-written"
+    },
+    "Hesiod": {
+      "status": "as-written"
+    },
+    "Indra": {
+      "say": "IN-druh",
+      "status": "approved"
+    },
+    "Indrasana": {
+      "say": "in-DRAA-sun",
+      "status": "approved"
+    },
+    "Kumbhakarna": {
+      "say": "KUMBH-karn",
+      "status": "approved"
+    },
+    "Loki": {
+      "status": "as-written"
+    },
+    "Nidrasana": {
+      "say": "nid-RAA-sun",
+      "status": "approved"
+    },
+    "Ovid": {
+      "status": "as-written"
+    },
+    "Pandora": {
+      "status": "as-written"
+    },
+    "Prometheus": {
+      "status": "as-written"
+    },
+    "Prose": {
+      "status": "as-written"
+    },
+    "Rama": {
+      "status": "as-written"
+    },
+    "Ravana": {
+      "say": "RAA-vun",
+      "status": "approved"
+    },
+    "Saraswati": {
+      "say": "suh-RUSS-vuh-tee",
+      "status": "approved"
+    },
+    "Thor": {
+      "status": "as-written"
+    },
+    "Zeus": {
+      "status": "as-written"
+    }
+  }
+}

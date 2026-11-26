@@ -1,0 +1,966 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Sleipnir: The Horse Born of a Broken Oath",
+    "slug": "sleipnir",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": "assets/sleipnir/voice.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.2,
+      "lang": "en-us",
+      "align": "whisper",
+      "whisperModel": "base.en"
+    },
+    "music": "assets/sleipnir/music-norse-score-s42-71s.wav",
+    "musicVolume": 0.23
+  },
+  "captions": [
+    {
+      "text": "Odin's",
+      "start": 2,
+      "end": 2.52
+    },
+    {
+      "text": "best",
+      "start": 2.52,
+      "end": 2.7
+    },
+    {
+      "text": "horse",
+      "start": 2.7,
+      "end": 3.04
+    },
+    {
+      "text": "was",
+      "start": 3.04,
+      "end": 3.38
+    },
+    {
+      "text": "born",
+      "start": 3.38,
+      "end": 3.64
+    },
+    {
+      "text": "from",
+      "start": 3.64,
+      "end": 3.92
+    },
+    {
+      "text": "a",
+      "start": 3.92,
+      "end": 3.98
+    },
+    {
+      "text": "trick",
+      "start": 3.98,
+      "end": 4.22
+    },
+    {
+      "text": "Whose",
+      "start": 5.36,
+      "end": 5.48
+    },
+    {
+      "text": "trick",
+      "start": 5.48,
+      "end": 5.82
+    },
+    {
+      "text": "and",
+      "start": 5.82,
+      "end": 6.36
+    },
+    {
+      "text": "why",
+      "start": 6.36,
+      "end": 6.62
+    },
+    {
+      "text": "In",
+      "start": 7.2,
+      "end": 7.4
+    },
+    {
+      "text": "the",
+      "start": 7.4,
+      "end": 7.48
+    },
+    {
+      "text": "Prose",
+      "start": 7.48,
+      "end": 7.66
+    },
+    {
+      "text": "Edda",
+      "start": 7.66,
+      "end": 7.971
+    },
+    {
+      "text": "a",
+      "start": 8.82,
+      "end": 9.02
+    },
+    {
+      "text": "builder",
+      "start": 9.02,
+      "end": 9.3
+    },
+    {
+      "text": "offers",
+      "start": 9.3,
+      "end": 9.78
+    },
+    {
+      "text": "the",
+      "start": 9.78,
+      "end": 10
+    },
+    {
+      "text": "gods",
+      "start": 10,
+      "end": 10.24
+    },
+    {
+      "text": "a",
+      "start": 10.24,
+      "end": 10.52
+    },
+    {
+      "text": "fortress",
+      "start": 10.52,
+      "end": 10.84
+    },
+    {
+      "text": "His",
+      "start": 11.533,
+      "end": 11.773
+    },
+    {
+      "text": "price",
+      "start": 11.773,
+      "end": 12.073
+    },
+    {
+      "text": "is",
+      "start": 12.073,
+      "end": 12.433
+    },
+    {
+      "text": "Freyja",
+      "start": 12.433,
+      "end": 12.776
+    },
+    {
+      "text": "the",
+      "start": 13.653,
+      "end": 13.833
+    },
+    {
+      "text": "sun",
+      "start": 13.833,
+      "end": 14.073
+    },
+    {
+      "text": "and",
+      "start": 14.073,
+      "end": 14.473
+    },
+    {
+      "text": "the",
+      "start": 14.473,
+      "end": 14.573
+    },
+    {
+      "text": "moon",
+      "start": 14.573,
+      "end": 14.793
+    },
+    {
+      "text": "Loki",
+      "start": 15.4,
+      "end": 15.82
+    },
+    {
+      "text": "talks",
+      "start": 15.82,
+      "end": 16.16
+    },
+    {
+      "text": "the",
+      "start": 16.16,
+      "end": 16.44
+    },
+    {
+      "text": "gods",
+      "start": 16.44,
+      "end": 16.7
+    },
+    {
+      "text": "into",
+      "start": 16.7,
+      "end": 17.48
+    },
+    {
+      "text": "letting",
+      "start": 17.48,
+      "end": 17.74
+    },
+    {
+      "text": "him",
+      "start": 17.74,
+      "end": 18.08
+    },
+    {
+      "text": "use",
+      "start": 18.08,
+      "end": 18.82
+    },
+    {
+      "text": "his",
+      "start": 18.82,
+      "end": 19.02
+    },
+    {
+      "text": "stallion",
+      "start": 19.02,
+      "end": 19.46
+    },
+    {
+      "text": "Near",
+      "start": 20.033,
+      "end": 20.293
+    },
+    {
+      "text": "summer",
+      "start": 20.293,
+      "end": 20.593
+    },
+    {
+      "text": "the",
+      "start": 21.233,
+      "end": 21.393
+    },
+    {
+      "text": "gods",
+      "start": 21.393,
+      "end": 21.633
+    },
+    {
+      "text": "blame",
+      "start": 21.633,
+      "end": 22.073
+    },
+    {
+      "text": "Loki",
+      "start": 22.073,
+      "end": 22.293
+    },
+    {
+      "text": "He",
+      "start": 23.593,
+      "end": 23.653
+    },
+    {
+      "text": "swears",
+      "start": 23.653,
+      "end": 24.053
+    },
+    {
+      "text": "the",
+      "start": 24.053,
+      "end": 24.273
+    },
+    {
+      "text": "builder",
+      "start": 24.273,
+      "end": 24.453
+    },
+    {
+      "text": "will",
+      "start": 24.453,
+      "end": 24.793
+    },
+    {
+      "text": "lose",
+      "start": 24.793,
+      "end": 25.033
+    },
+    {
+      "text": "his",
+      "start": 25.033,
+      "end": 25.233
+    },
+    {
+      "text": "pay",
+      "start": 25.233,
+      "end": 25.493
+    },
+    {
+      "text": "Then",
+      "start": 26.067,
+      "end": 26.347
+    },
+    {
+      "text": "a",
+      "start": 26.347,
+      "end": 26.507
+    },
+    {
+      "text": "mare",
+      "start": 26.507,
+      "end": 26.767
+    },
+    {
+      "text": "runs",
+      "start": 26.767,
+      "end": 27.207
+    },
+    {
+      "text": "out",
+      "start": 27.207,
+      "end": 27.487
+    },
+    {
+      "text": "of",
+      "start": 27.487,
+      "end": 27.587
+    },
+    {
+      "text": "the",
+      "start": 27.587,
+      "end": 27.667
+    },
+    {
+      "text": "woods",
+      "start": 27.667,
+      "end": 27.887
+    },
+    {
+      "text": "and",
+      "start": 27.887,
+      "end": 28.647
+    },
+    {
+      "text": "neighs",
+      "start": 28.647,
+      "end": 29.007
+    },
+    {
+      "text": "at",
+      "start": 29.007,
+      "end": 29.347
+    },
+    {
+      "text": "the",
+      "start": 29.347,
+      "end": 29.447
+    },
+    {
+      "text": "stallion",
+      "start": 29.447,
+      "end": 29.867
+    },
+    {
+      "text": "It",
+      "start": 30.607,
+      "end": 31.087
+    },
+    {
+      "text": "breaks",
+      "start": 31.087,
+      "end": 31.307
+    },
+    {
+      "text": "loose",
+      "start": 31.307,
+      "end": 31.707
+    },
+    {
+      "text": "The",
+      "start": 32.367,
+      "end": 32.547
+    },
+    {
+      "text": "builder",
+      "start": 32.547,
+      "end": 32.767
+    },
+    {
+      "text": "rages",
+      "start": 32.767,
+      "end": 33.387
+    },
+    {
+      "text": "and",
+      "start": 33.387,
+      "end": 34.347
+    },
+    {
+      "text": "shows",
+      "start": 34.347,
+      "end": 34.567
+    },
+    {
+      "text": "himself",
+      "start": 34.567,
+      "end": 34.927
+    },
+    {
+      "text": "a",
+      "start": 34.927,
+      "end": 35.327
+    },
+    {
+      "text": "giant",
+      "start": 35.327,
+      "end": 35.607
+    },
+    {
+      "text": "The",
+      "start": 36.267,
+      "end": 36.467
+    },
+    {
+      "text": "gods",
+      "start": 36.467,
+      "end": 36.687
+    },
+    {
+      "text": "ignore",
+      "start": 36.687,
+      "end": 37.067
+    },
+    {
+      "text": "their",
+      "start": 37.067,
+      "end": 37.367
+    },
+    {
+      "text": "oaths",
+      "start": 37.367,
+      "end": 37.947
+    },
+    {
+      "text": "and",
+      "start": 38.607,
+      "end": 38.727
+    },
+    {
+      "text": "Thor",
+      "start": 38.727,
+      "end": 38.987
+    },
+    {
+      "text": "kills",
+      "start": 38.987,
+      "end": 39.447
+    },
+    {
+      "text": "him",
+      "start": 39.447,
+      "end": 39.807
+    },
+    {
+      "text": "Later",
+      "start": 40.3,
+      "end": 40.68
+    },
+    {
+      "text": "Loki",
+      "start": 40.88,
+      "end": 41.02
+    },
+    {
+      "text": "bears",
+      "start": 41.02,
+      "end": 41.36
+    },
+    {
+      "text": "a",
+      "start": 41.36,
+      "end": 41.54
+    },
+    {
+      "text": "foal",
+      "start": 41.54,
+      "end": 41.95
+    },
+    {
+      "text": "grey",
+      "start": 42.173,
+      "end": 42.582
+    },
+    {
+      "text": "eight-footed",
+      "start": 42.806,
+      "end": 43.737
+    },
+    {
+      "text": "the",
+      "start": 44.7,
+      "end": 44.86
+    },
+    {
+      "text": "best",
+      "start": 44.86,
+      "end": 45.04
+    },
+    {
+      "text": "horse",
+      "start": 45.04,
+      "end": 45.34
+    },
+    {
+      "text": "among",
+      "start": 45.34,
+      "end": 45.74
+    },
+    {
+      "text": "gods",
+      "start": 45.74,
+      "end": 46.1
+    },
+    {
+      "text": "and",
+      "start": 46.1,
+      "end": 46.36
+    },
+    {
+      "text": "men",
+      "start": 46.36,
+      "end": 46.54
+    },
+    {
+      "text": "They",
+      "start": 47.133,
+      "end": 47.353
+    },
+    {
+      "text": "will",
+      "start": 47.353,
+      "end": 47.473
+    },
+    {
+      "text": "say",
+      "start": 47.473,
+      "end": 47.733
+    },
+    {
+      "text": "the",
+      "start": 47.733,
+      "end": 48.033
+    },
+    {
+      "text": "gods",
+      "start": 48.033,
+      "end": 48.273
+    },
+    {
+      "text": "outwitted",
+      "start": 48.273,
+      "end": 49.093
+    },
+    {
+      "text": "a",
+      "start": 49.093,
+      "end": 49.253
+    },
+    {
+      "text": "giant",
+      "start": 49.253,
+      "end": 49.493
+    },
+    {
+      "text": "But",
+      "start": 50.167,
+      "end": 50.367
+    },
+    {
+      "text": "the",
+      "start": 50.367,
+      "end": 50.447
+    },
+    {
+      "text": "truth",
+      "start": 50.447,
+      "end": 50.667
+    },
+    {
+      "text": "is",
+      "start": 50.667,
+      "end": 51.007
+    },
+    {
+      "text": "they",
+      "start": 51.667,
+      "end": 51.867
+    },
+    {
+      "text": "broke",
+      "start": 51.867,
+      "end": 52.107
+    },
+    {
+      "text": "their",
+      "start": 52.107,
+      "end": 52.367
+    },
+    {
+      "text": "oaths",
+      "start": 52.367,
+      "end": 52.967
+    },
+    {
+      "text": "and",
+      "start": 53.547,
+      "end": 53.727
+    },
+    {
+      "text": "the",
+      "start": 53.727,
+      "end": 53.807
+    },
+    {
+      "text": "best",
+      "start": 53.807,
+      "end": 53.987
+    },
+    {
+      "text": "horse",
+      "start": 53.987,
+      "end": 54.307
+    },
+    {
+      "text": "was",
+      "start": 54.307,
+      "end": 54.647
+    },
+    {
+      "text": "born",
+      "start": 54.647,
+      "end": 54.887
+    },
+    {
+      "text": "of",
+      "start": 54.887,
+      "end": 55.127
+    },
+    {
+      "text": "it",
+      "start": 55.127,
+      "end": 55.287
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "clip": "intro",
+      "narration": "Have you ever wondered why?",
+      "durationSec": 2,
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "1-hook-sleipnir",
+          "brief": "Sleipnir, the grey eight-legged horse, stands alone and proud in the great timber hall-yard of Asgard at dusk, seen from the front and slightly low, all eight legs clearly visible (four pairs, set evenly under the body), grey coat in angular carved-wood planes, a plain saddle with girths on his back but no rider. Behind him the carved gables and dragon-headed roof-ridges of the gods' hall, and a darkening sky with the first stars. Mood: majestic, mysterious, a question. Warm golden key light on his head and shoulders, violet-indigo shadows under the hall roofs. Head and chest in the upper two-thirds; the bottom fifth is ground and shadow.",
+          "figures": [
+            "Sleipnir"
+          ],
+          "clip": false,
+          "animate": "Sleipnir tosses his head and shakes out his dark mane, steps forward on his eight legs, stamps a hoof and turns to face us, ears pricked, breath misting. Torch flames flicker and throw sparks; wind lifts his mane and tail and blows dust across the yard; dusk clouds drift over the carved gables as the first stars appear. Slow push in."
+        },
+        "src": "assets/sleipnir/clip-scene-1-hook-sleipnir.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "hook",
+      "narration": "Odin's best horse was born from a trick. Whose trick, and why?",
+      "durationSec": 5.2,
+      "source": "Loke later bears a foal, grey, eight-footed, \"the best horse among gods and men\"; Sleipner \"belongs to Odin\" — Prose Edda (Anderson), Gylfaginning §43 and §15",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "1-hook-sleipnir",
+          "brief": "Sleipnir, the grey eight-legged horse, stands alone and proud in the great timber hall-yard of Asgard at dusk, seen from the front and slightly low, all eight legs clearly visible (four pairs, set evenly under the body), grey coat in angular carved-wood planes, a plain saddle with girths on his back but no rider. Behind him the carved gables and dragon-headed roof-ridges of the gods' hall, and a darkening sky with the first stars. Mood: majestic, mysterious, a question. Warm golden key light on his head and shoulders, violet-indigo shadows under the hall roofs. Head and chest in the upper two-thirds; the bottom fifth is ground and shadow.",
+          "figures": [
+            "Sleipnir"
+          ],
+          "clip": false,
+          "animate": "Sleipnir tosses his head and shakes out his dark mane, steps forward on his eight legs, stamps a hoof and turns to face us, ears pricked, breath misting. Torch flames flicker and throw sparks; wind lifts his mane and tail and blows dust across the yard; dusk clouds drift over the carved gables as the first stars appear. Slow push in."
+        },
+        "title": "Sleipnir",
+        "src": "assets/sleipnir/clip-scene-1-hook-sleipnir.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "builder",
+      "narration": "In the Prose Edda, a builder offers the gods a fortress.",
+      "durationSec": 4.3333,
+      "source": "A builder offers the gods a strong fortress and asks Freyja, the sun and the moon as his price — Prose Edda (Anderson), Gylfaginning §43 (usually cited as ch. 42)",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "2-offer",
+          "brief": "In a stone-flagged council place at the edge of Asgard, a broad-shouldered stranger, the builder, stands before three seated gods and offers them a fortress with an open hand, while his other hand points toward a bare hill-top where the wall will rise. He looks like a plain human craftsman: weathered face, short dark beard, a rough brown work tunic, leather belt, no sign yet that he is a giant. Freyja stands beside the gods, a fair young goddess in a long gold-trimmed gown of deep rose, her hair loose in warm amber, hands clasped, watching him; the gods around her wear furs and cloaks in blues and greys (describe every figure fully; they must not resemble each other). High in the sky behind them, the sun and a pale moon hang together over the hill. Camera at eye level, the builder left of centre, hill and sky behind. Mood: curious, a bargain being struck. Golden light from the upper right, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Builder",
+            "Freyja"
+          ],
+          "clip": false,
+          "animate": "The builder strides forward and sweeps his arm across the bare hill as if raising its walls, then turns and points boldly at Freyja and up at the sun and moon. Freyja draws back, hands to her chest; the seated gods straighten, lean together and trade uneasy looks. Wind ripples her hair, the cloaks and the hill grass; clouds drift past the sun. Slow push in."
+        },
+        "title": "A fortress",
+        "src": "assets/sleipnir/clip-scene-2-offer.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "price",
+      "narration": "His price is Freyja, the sun and the moon.",
+      "durationSec": 3.8667,
+      "source": "A builder offers the gods a strong fortress and asks Freyja, the sun and the moon as his price — Prose Edda (Anderson), Gylfaginning §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "2-offer",
+          "brief": "In a stone-flagged council place at the edge of Asgard, a broad-shouldered stranger, the builder, stands before three seated gods and offers them a fortress with an open hand, while his other hand points toward a bare hill-top where the wall will rise. He looks like a plain human craftsman: weathered face, short dark beard, a rough brown work tunic, leather belt, no sign yet that he is a giant. Freyja stands beside the gods, a fair young goddess in a long gold-trimmed gown of deep rose, her hair loose in warm amber, hands clasped, watching him; the gods around her wear furs and cloaks in blues and greys (describe every figure fully; they must not resemble each other). High in the sky behind them, the sun and a pale moon hang together over the hill. Camera at eye level, the builder left of centre, hill and sky behind. Mood: curious, a bargain being struck. Golden light from the upper right, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Builder",
+            "Freyja"
+          ],
+          "clip": false,
+          "animate": "The builder strides forward and sweeps his arm across the bare hill as if raising its walls, then turns and points boldly at Freyja and up at the sun and moon. Freyja draws back, hands to her chest; the seated gods straighten, lean together and trade uneasy looks. Wind ripples her hair, the cloaks and the hill grass; clouds drift past the sun. Slow push in."
+        },
+        "title": "Freyja, the sun, the moon",
+        "src": "assets/sleipnir/clip-scene-2-offer.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "loki-stallion",
+      "narration": "Loki talks the gods into letting him use his stallion.",
+      "durationSec": 4.6333,
+      "source": "Loki persuades the gods to let the builder use his stallion — Prose Edda (Anderson), \"at the suggestion of Loke this was granted him\", §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "3-stallion",
+          "brief": "On the hill-top building site, the strong stallion Svadilfari (a powerful dark bay horse, thick-necked, harnessed with rope traces) drags a huge block of rough stone on a wooden sledge up the slope, the half-raised wall beside him. In the foreground, Loki, a fair and beautiful-faced slim man with sharp features, long flame-red hair and a sly half-smile, in a tight green-and-black tunic with a short cloak, leans toward two grave gods and talks them round, one hand open in persuasion (the gods are in blue and grey furs; Loki must look nothing like the builder, who stands small in the background in a brown tunic, watching his horse). Camera slightly low, Loki and gods in the foreground, stallion and stone in the middle ground, the pale sky behind. Mood: scheming, easy charm. Warm golden light from the left, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Loki",
+            "Svadilfari",
+            "Builder"
+          ],
+          "clip": false,
+          "animate": "Loki leans in close, smiling, talking fast, spreads his arms wide and nods back at the stallion. The old god strokes his beard and slowly nods; the younger one frowns, then gives in. Behind them Svadilfari heaves the stone sledge up the slope, head low, hooves churning dust, ropes taut; the builder watches from the wall. Wind tosses Loki's hair and the cloaks; clouds drift. Slow pan."
+        },
+        "title": "Loki",
+        "src": "assets/sleipnir/clip-scene-3-stallion.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "blame",
+      "narration": "Near summer, the gods blame Loki. He swears the builder will lose his pay.",
+      "durationSec": 6.0333,
+      "source": "Three days before summer the gods blame Loki, who swears the builder will lose his wages — Prose Edda (Anderson), §43 (paraphrase)",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "4-blame-loki",
+          "brief": "Inside the gods' timber hall at night, firelight on the walls. A circle of angry gods in blue, grey and white furs, one with a raised fist, close in on Loki, who stands alone in the centre in his green-and-black tunic, red hair, one hand raised in an oath, calm and a little amused, eyes lowered. In the dark window behind them the nearly finished wall of the fortress shows against the late-winter sky. Camera at eye level, Loki centred, gods crowding in from both sides. Mood: tense, a threat and a vow. Warm hearth light from below left, violet-indigo shadows on the beams. Faces in the upper two-thirds.",
+          "figures": [
+            "Loki"
+          ],
+          "clip": false,
+          "animate": "The gods close in on Loki, one jabbing a finger at him, another clenching a fist, mouths moving in anger. Loki steps back, lifts his chin, smiles and raises his oath-hand as he swears; the gods pause, trade looks and draw back. The hearth fire leaps and spits embers, light flickering on faces; smoke curls up to the beams; night clouds slide past the tower. Slow push in on Loki."
+        },
+        "title": "He swears an oath",
+        "src": "assets/sleipnir/clip-scene-4-blame-loki.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "mare",
+      "narration": "Then a mare runs out of the woods and neighs at the stallion. It breaks loose.",
+      "durationSec": 6.3,
+      "source": "A mare runs out of the woods and neighs at the stallion, which breaks loose — Prose Edda (Anderson), \"a mare suddenly ran out of the woods to the horse and began to neigh at him\", §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "5-mare",
+          "brief": "At dusk at the edge of a dark pine wood, a slender pale-chestnut mare bursts out between the trees, mane flying, neck stretched toward the stallion. Svadilfari, the powerful dark bay, rears at the end of his harness, rope traces snapping, a block of stone on its sledge behind him. In the background left, the builder, small in his brown tunic, lunges to grab the traces. Camera at eye level and low, the two horses facing each other across the gap, the half-built wall rising behind the stallion. Mood: sudden, wild. Last warm light on the horses, violet-indigo shadows in the wood. Heads and rearing forelegs in the upper two-thirds.",
+          "figures": [
+            "Svadilfari",
+            "Builder"
+          ],
+          "clip": true,
+          "animate": "The mare runs out of the trees toward the stallion and neighs; Svadilfari rears, snaps his traces and wheels after her. Fast push in."
+        },
+        "title": "A mare",
+        "src": "assets/sleipnir/clip-scene-5-mare.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "rage",
+      "narration": "The builder rages, and shows himself a giant.",
+      "durationSec": 3.9,
+      "source": "The builder is shown to be a giant — Prose Edda (Anderson), §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "6-giant-thor",
+          "brief": "Below the unfinished wall, the builder has swollen into his true shape: a towering giant with a grey-blue skin of weathered rock, a heavy brow and tangled black beard, his brown tunic torn at the shoulders, a roaring mouth, huge fists raised. Thor, a mighty red-bearded god in a dark-red tunic and leather belt, strides in from the right and swings the hammer Mjolnir high over his head, ready to strike. Small gods stand behind Thor in grey and blue. Camera low, looking up at the giant, the hammer at the top of the frame. Mood: violent, a bargain ending. Harsh golden light from the left, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Builder",
+            "Thor"
+          ],
+          "clip": true,
+          "animate": "The giant roars and swings his fists; Thor swings Mjolnir down in one great arc and the blow lands on the giant's head; dust bursts from the stone ground. Fast push in."
+        },
+        "title": "A giant",
+        "src": "assets/sleipnir/clip-scene-6-giant-thor.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "oaths",
+      "narration": "The gods ignore their oaths, and Thor kills him.",
+      "durationSec": 4.0333,
+      "source": "The gods \"did not heed their oaths\", and Thor kills him with Mjolner — Prose Edda (Anderson), §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "6-giant-thor",
+          "brief": "Below the unfinished wall, the builder has swollen into his true shape: a towering giant with a grey-blue skin of weathered rock, a heavy brow and tangled black beard, his brown tunic torn at the shoulders, a roaring mouth, huge fists raised. Thor, a mighty red-bearded god in a dark-red tunic and leather belt, strides in from the right and swings the hammer Mjolnir high over his head, ready to strike. Small gods stand behind Thor in grey and blue. Camera low, looking up at the giant, the hammer at the top of the frame. Mood: violent, a bargain ending. Harsh golden light from the left, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Builder",
+            "Thor"
+          ],
+          "clip": true,
+          "animate": "The giant roars and swings his fists; Thor swings Mjolnir down in one great arc and the blow lands on the giant's head; dust bursts from the stone ground. Fast push in."
+        },
+        "title": "Oaths ignored",
+        "src": "assets/sleipnir/clip-scene-6-giant-thor.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "foal",
+      "narration": "Later, Loki bears a foal: grey, eight-footed, the best horse among gods and men.",
+      "durationSec": 6.8333,
+      "source": "Loki later bears a foal, grey, eight-footed, \"the best horse among gods and men\" — Prose Edda (Anderson), \"bore a foal\"; \"It was gray, and had eight feet\", §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "7-foal",
+          "brief": "In a quiet stable of the gods at first light, a newborn grey foal stands on trembling legs in the straw, with eight legs clearly visible (four pairs, set evenly under the body), its coat grey in angular carved-wood planes. Loki, in his green-and-black tunic with red hair, kneels beside the foal with one hand on its flank, looking at it with wary, quiet wonder. Dust in a shaft of dawn light from a high window. Camera low and close, the foal in the centre, Loki at the left. Mood: strange, tender, a wonder. Warm golden dawn light on the foal, violet-indigo shadows in the corners. Faces and the foal's head in the upper two-thirds.",
+          "figures": [
+            "Sleipnir",
+            "Loki"
+          ],
+          "clip": true,
+          "animate": "The grey foal rises on its eight trembling legs and takes a first step in the straw; Loki rests a hand on its flank; dust swirls in the dawn light. Slow push in."
+        },
+        "title": "Eight-footed",
+        "src": "assets/sleipnir/clip-scene-7-foal-v2.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "verdict-1",
+      "narration": "They will say the gods outwitted a giant.",
+      "durationSec": 3.0333,
+      "source": "The gods broke their oaths; the Völuspá says oaths were no longer held sacred — Prose Edda (Anderson), §43; Poetic Edda (Thorpe), Völuspá 30",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "1-hook-sleipnir",
+          "brief": "Sleipnir, the grey eight-legged horse, stands alone and proud in the great timber hall-yard of Asgard at dusk, seen from the front and slightly low, all eight legs clearly visible (four pairs, set evenly under the body), grey coat in angular carved-wood planes, a plain saddle with girths on his back but no rider. Behind him the carved gables and dragon-headed roof-ridges of the gods' hall, and a darkening sky with the first stars. Mood: majestic, mysterious, a question. Warm golden key light on his head and shoulders, violet-indigo shadows under the hall roofs. Head and chest in the upper two-thirds; the bottom fifth is ground and shadow.",
+          "figures": [
+            "Sleipnir"
+          ],
+          "clip": false,
+          "animate": "Sleipnir tosses his head and shakes out his dark mane, steps forward on his eight legs, stamps a hoof and turns to face us, ears pricked, breath misting. Torch flames flicker and throw sparks; wind lifts his mane and tail and blows dust across the yard; dusk clouds drift over the carved gables as the first stars appear. Slow push in."
+        },
+        "src": "assets/sleipnir/clip-scene-1-hook-sleipnir.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "verdict-2",
+      "narration": "But the truth is, they broke their oaths, and the best horse was born of it.",
+      "durationSec": 5.6333,
+      "source": "The gods broke their oaths; the Völuspá says oaths were no longer held sacred — Prose Edda (Anderson), §43; Poetic Edda (Thorpe), Völuspá 30",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "8-broken-wall",
+          "brief": "Sleipnir, the grey eight-legged horse, stands in the foreground at twilight before the broken outer wall of the gods' burg: gaps and tumbled stone blocks in the great wall (the Völuspá says the outer wall was broken). All eight legs clearly visible (four pairs, set evenly under the body), grey coat in angular carved-wood planes, plain saddle, no rider. Camera low and wide, horse left of centre, the broken wall rising behind him against a violet sky. Mood: sober, a price paid. Last golden light on the horse and the ragged top of the wall, violet-indigo shadows in the gaps. Head and body in the upper two-thirds; the bottom fifth is rubble and shadow.",
+          "figures": [
+            "Sleipnir"
+          ],
+          "clip": false,
+          "animate": "Sleipnir picks his way forward over the rubble on his eight legs, stops, lifts his head and looks back at the broken wall, mane and tail streaming in the wind. Loose stones slide and dust trickles from the gaps in the wall; dusk clouds race across the violet sky as the last golden light fades. Slow pull out."
+        },
+        "title": "Broken oaths",
+        "src": "assets/sleipnir/clip-scene-8-broken-wall.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "Every myth hides a reason, and every reason tells a story.",
+      "durationSec": 5.6,
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "1-hook-sleipnir",
+          "brief": "Sleipnir, the grey eight-legged horse, stands alone and proud in the great timber hall-yard of Asgard at dusk, seen from the front and slightly low, all eight legs clearly visible (four pairs, set evenly under the body), grey coat in angular carved-wood planes, a plain saddle with girths on his back but no rider. Behind him the carved gables and dragon-headed roof-ridges of the gods' hall, and a darkening sky with the first stars. Mood: majestic, mysterious, a question. Warm golden key light on his head and shoulders, violet-indigo shadows under the hall roofs. Head and chest in the upper two-thirds; the bottom fifth is ground and shadow.",
+          "figures": [
+            "Sleipnir"
+          ],
+          "clip": false,
+          "animate": "Sleipnir tosses his head and shakes out his dark mane, steps forward on his eight legs, stamps a hoof and turns to face us, ears pricked, breath misting. Torch flames flicker and throw sparks; wind lifts his mane and tail and blows dust across the yard; dusk clouds drift over the carved gables as the first stars appear. Slow push in."
+        },
+        "src": "assets/sleipnir/clip-scene-1-hook-sleipnir.mp4",
+        "clipSec": 5
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "src": "assets/sleipnir/intro.mp4",
+      "startSec": 0,
+      "durationSec": 2,
+      "volume": 0,
+      "holdLastFrame": false,
+      "fadeOutSec": 0.3
+    },
+    {
+      "src": "assets/sleipnir/outro.mp4",
+      "startSec": 56.3967,
+      "durationSec": 5,
+      "volume": 0.35,
+      "holdLastFrame": true
+    }
+  ]
+}

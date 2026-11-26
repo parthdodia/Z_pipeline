@@ -1,0 +1,14 @@
+{
+  "slug": "pandora-long",
+  "niche": "lore",
+  "title": "pandora-long",
+  "archived": false,
+  "gates": {},
+  "history": [
+    {
+      "at": "2026-11-26T01:36:36.251Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "hanuman-devotion",
+  "niche": "lore",
+  "title": "Why Hanuman is the symbol of devotion",
+  "archived": true,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-11-23T18:07:44.175Z",
+      "hash": "sha1:971e63a092f7b028edbd834cbec4b15ee096e812",
+      "by": "backfill (script file says approved)"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-23T18:07:44.202Z",
+      "event": "status file created from existing files (backfill); archived",
+      "by": "studio"
+    }
+  ]
+}

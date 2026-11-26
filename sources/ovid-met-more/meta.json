@@ -1,0 +1,11 @@
+{
+  "id": "ovid-met-more",
+  "downloaded": "2026-11-25T18:41:47.008Z",
+  "rebuilt": "2026-11-25T19:33:33.058Z",
+  "origin": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi006/phi0959.phi006.perseus-eng3.xml",
+  "licence": null,
+  "passages": 18113,
+  "firstRef": "1.1",
+  "lastRef": "15.1303",
+  "characters": 736079
+}

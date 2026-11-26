@@ -1,0 +1,11 @@
+{
+  "id": "homer-odyssey-murray",
+  "downloaded": "2026-11-25T18:41:47.991Z",
+  "rebuilt": "2026-11-25T19:33:34.101Z",
+  "origin": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-eng3.xml",
+  "licence": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license.",
+  "passages": 2433,
+  "firstRef": "1.1",
+  "lastRef": "24.545",
+  "characters": 697258
+}

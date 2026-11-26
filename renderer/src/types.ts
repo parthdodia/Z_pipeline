@@ -1,0 +1,99 @@
+/** A planned picture (storyboard plan, approved before art); see schema/storyboard.schema.json. */
+export type Plan = { id: string; brief: string; figures?: string[]; setting?: string; clip?: boolean };
+
+export type Visual =
+  | { type: "text"; text: string; emphasis?: string }
+  | { type: "stat"; value: string; label: string }
+  | { type: "bars"; title?: string; items: { label: string; value: number }[] }
+  | { type: "image"; src: string; caption?: string }
+  | { type: "figure"; figure: string; caption?: string }
+  | { type: "scene"; scene: string; title?: string; caption?: string }
+  | {
+      type: "painting";
+      /** Full-screen painting (public path), shown cover-fit. Missing while the picture is only planned. */
+      src?: string;
+      /** The planned picture this scene shows (scenes with the same id share one painting). */
+      plan?: Plan;
+      /** Depth map for parallax (public path; scripts/art/make_depth.py). Without it the camera still moves, flat. */
+      depth?: string;
+      motion?: "push-in" | "pull-out" | "pan-left" | "pan-right" | "rise" | "fall";
+      /** Point of interest the camera moves toward (0..1 across and down the painting). */
+      focus?: { x: number; y: number };
+      /** Parallax strength, 0..2 (default 1). */
+      parallax?: number;
+      /** Firelight flicker on warm, bright parts. */
+      flicker?: boolean;
+      /** One slow band of warm light crossing the painting. */
+      sweep?: boolean;
+      /** Flowing ripple where a mask is white (scripts/art/make_mask.py): clouds, cloth, water, flame. */
+      ripple?: {
+        /** Motion mask (public path), white = moves. */
+        mask: string;
+        /** Size of the ripple, 0..3 (default 1). */
+        strength?: number;
+        /** How fast it flows, 0..3 (default 1). */
+        speed?: number;
+        /** Size of the waves, 0.25..4 (default 1; bigger = smaller, busier waves). */
+        scale?: number;
+      };
+      title?: string;
+      caption?: string;
+    }
+  | {
+      type: "clip";
+      /** AI video clip made from an approved painting (public path, .mp4 with a keyframe on every frame;
+       * scripts/art/fetch_clip.mjs). Shown cover-fit, muted. Missing while only planned. */
+      src?: string;
+      /** Length of the clip file in seconds (fetch_clip.mjs prints it; the validator checks it). */
+      clipSec?: number;
+      plan?: Plan;
+      /** Clip shorter than its scenes: "slow" (default) plays it slower, down to 0.6x, then holds the
+       * last frame; "hold" plays at normal speed, then holds the last frame. */
+      fit?: "slow" | "hold";
+      title?: string;
+      caption?: string;
+    };
+
+export type Scene = {
+  id: string;
+  narration: string;
+  /** Plays the niche's fixed intro/outro voice clip (handled by make_voice.py); its bookend video plays over it. */
+  clip?: "intro" | "outro";
+  durationSec: number;
+  source?: string;
+  /** Missing on intro/outro scenes (owner, 2026-11-26): they have no picture of their own. */
+  visual?: Visual;
+};
+
+export type Theme = {
+  background: string;
+  text: string;
+  accent: string;
+  fontFamily?: string;
+  captionHighlight?: string;
+  look?: "flat" | "bronze";
+};
+
+export type CaptionWord = { text: string; start: number; end: number };
+
+/** A video laid over the scenes on the timeline (intro/outro branding; written by make_voice.py). */
+export type Overlay = { src: string; startSec: number; durationSec: number; volume?: number; holdLastFrame?: boolean; fadeOutSec?: number };
+
+export type Storyboard = {
+  version: "1.0";
+  meta: { title: string; slug: string; niche?: string; fps?: number; width?: number; height?: number };
+  theme: Theme;
+  audio?: {
+    voice?: string | null;
+    music?: string | null;
+    musicVolume?: number;
+    /** Music level in pauses of 0.9 s or more (default musicVolume x 1.6, about +4 dB; set it to musicVolume to keep the music flat). */
+    musicGapVolume?: number;
+    tts?: { engine?: string; voice?: string; speed?: number; lang?: string; align?: "whisper" | "estimate"; whisperModel?: string };
+  };
+  captions?: CaptionWord[];
+  overlays?: Overlay[];
+  scenes: Scene[];
+};
+
+export const sceneFrames = (s: Scene, fps: number) => Math.max(1, Math.round(s.durationSec * fps));

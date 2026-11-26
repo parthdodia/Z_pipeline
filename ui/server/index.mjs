@@ -1,0 +1,198 @@
+// Pipeline Studio server: 127.0.0.1 only. Serves ui/dist, /api, /media, SSE.
+import http from "node:http";
+import { readFileSync, existsSync, statSync, createReadStream, renameSync } from "node:fs";
+import { join, extname, normalize, resolve } from "node:path";
+import { spawn } from "node:child_process";
+import notifier from "node-notifier";
+import { ROOT } from "../../scripts/lib.mjs";
+import { HttpError, checkHost, TOKEN, TOKEN_COOKIE } from "./security.mjs";
+import { handleApi, serveMedia } from "./router.mjs";
+import { startWatcher } from "./watcher.mjs";
+import { broadcast, clientCount } from "./events.mjs";
+import { setOnFinish, jobsFor, failedCount, readLog, markRecovered } from "./jobs.mjs";
+import { needsYouTotal } from "./board.mjs";
+import { getSettings } from "./settings.mjs";
+import { afterClaude } from "./claude.mjs";
+import { requestCreditCheck } from "./openart.mjs";
+import { afterTune, archiveSuperseded } from "./edits.mjs";
+import { listNiches } from "./files.mjs";
+import { slugsIn, evaluate } from "./board.mjs";
+
+const args = process.argv.slice(2);
+const PORT = Number(args.find((a) => a.startsWith("--port="))?.slice(7)) || getSettings().port || 4000;
+const OPEN = args.includes("--open");
+const URL_BASE = `http://127.0.0.1:${PORT}`;
+const DIST = join(ROOT, "ui", "dist");
+const CINZEL = join(ROOT, "renderer", "public", "fonts", "cinzel", "Cinzel.ttf");
+
+const openBrowser = () => { try { spawn("explorer.exe", [URL_BASE], { detached: true, stdio: "ignore", shell: false }).unref(); } catch { /* ignore */ } };
+
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".ttf": "font/ttf", ".woff2": "font/woff2", ".json": "application/json" };
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "no-referrer",
+  "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; frame-ancestors 'none'",
+};
+
+function serveIndex(res) {
+  const p = join(DIST, "index.html");
+  if (!existsSync(p)) {
+    res.writeHead(503, { "Content-Type": "text/plain; charset=utf-8" });
+    return res.end("Pipeline Studio is not built yet. Run start-studio.bat (or: cd ui && npm run build).");
+  }
+  const html = readFileSync(p, "utf8").replace("</head>", `<meta name="studio-token" content="${TOKEN}"></head>`);
+  res.writeHead(200, {
+    ...SECURITY_HEADERS, "Content-Type": TYPES[".html"], "Cache-Control": "no-store",
+    "Set-Cookie": `${TOKEN_COOKIE}=${TOKEN}; Path=/; HttpOnly; SameSite=Strict`,
+  });
+  res.end(html);
+}
+
+function serveStatic(req, res, pathname) {
+  if (pathname === "/fonts/Cinzel.ttf" && existsSync(CINZEL)) {
+    res.writeHead(200, { ...SECURITY_HEADERS, "Content-Type": TYPES[".ttf"], "Cache-Control": "max-age=86400" });
+    return createReadStream(CINZEL).pipe(res);
+  }
+  const rel = normalize(decodeURIComponent(pathname)).replace(/^[\\/]+/, "");
+  const p = join(DIST, rel);
+  if (rel && p.startsWith(DIST) && existsSync(p) && statSync(p).isFile()) {
+    const type = TYPES[extname(p).toLowerCase()] ?? "application/octet-stream";
+    res.writeHead(200, { ...SECURITY_HEADERS, "Content-Type": type, "Cache-Control": rel.startsWith("assets") ? "max-age=31536000, immutable" : "no-cache" });
+    return createReadStream(p).pipe(res);
+  }
+  return serveIndex(res); // client-side routes
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    if (!checkHost(req, PORT)) throw new HttpError(403, "Host not allowed");
+    const raw = req.url || "/";
+    if (/(^|[\\/])\.\.([\\/]|$)|%2e%2e|%5c/i.test(raw.split("?")[0])) throw new HttpError(400, "bad path");
+    const url = new URL(raw, URL_BASE);
+    // A tab opened before a restart holds the old launch token: it fetches the current one here (same
+    // checks as loading the page, which hands out the same token; no CORS, so other sites can't read it).
+    if (url.pathname === "/api/token" && req.method === "GET") {
+      res.writeHead(200, {
+        ...SECURITY_HEADERS, "Content-Type": TYPES[".json"], "Cache-Control": "no-store",
+        "Set-Cookie": `${TOKEN_COOKIE}=${TOKEN}; Path=/; HttpOnly; SameSite=Strict`,
+      });
+      return res.end(JSON.stringify({ token: TOKEN }));
+    }
+    if (url.pathname.startsWith("/api/")) return await handleApi(req, res, url, PORT);
+    if (req.method !== "GET" && req.method !== "HEAD") throw new HttpError(405, "method not allowed");
+    if (url.pathname.startsWith("/media/")) return serveMedia(req, res, url);
+    return serveStatic(req, res, url.pathname);
+  } catch (e) {
+    const status = e instanceof HttpError ? e.status : 500;
+    if (status === 500) console.error(e);
+    if (!res.headersSent) {
+      res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ error: e.message }));
+    } else res.end();
+  }
+});
+
+// ---------- alerts ----------
+let lastNeeds = null;
+function computeNeeds() {
+  try { return needsYouTotal(jobsFor, failedCount()); } catch (e) { console.error("needs-you:", e.message); return null; }
+}
+function alert(kind, text) {
+  const s = getSettings();
+  broadcast("alert", { kind, text, at: new Date().toISOString() });
+  if (clientCount() === 0 && s.notifications) {
+    notifier.notify({ title: "Pipeline Studio", message: text, appID: "Pipeline Studio" }, () => {});
+  }
+}
+function refreshNeeds(reason) {
+  const n = computeNeeds();
+  if (!n) return;
+  if (lastNeeds !== null && n.total > lastNeeds.total) {
+    const known = new Set(lastNeeds.items.map((i) => `${i.slug}/${i.stage}`));
+    const fresh = n.items.find((i) => !known.has(`${i.slug}/${i.stage}`));
+    alert("gate", fresh ? `Needs you: ${fresh.title} (${fresh.stage})` : `Needs you: ${n.total}`);
+  }
+  lastNeeds = n;
+  broadcast("needs", { needsYou: n });
+}
+
+// Render rescue: Remotion renders to "<out>.<id>.remotion-in-progress" and renames it at the end.
+// Windows refuses that rename while the old file is open somewhere (a media player, a preview tab).
+// The frames are all done by then, so keep trying the rename for a while instead of losing the render.
+const RENAME_FAIL = /EPERM: operation not permitted, rename '([^']+\.remotion-in-progress)' -> '([^']+)'/;
+function rescueRender(job) {
+  let m;
+  try { m = readLog(job.id).match(RENAME_FAIL); } catch { return false; }
+  if (!m) return false;
+  const [, tmp, target] = m;
+  const inside = (p) => resolve(p).toLowerCase().startsWith(resolve(ROOT).toLowerCase());
+  if (!inside(tmp) || !inside(target) || !existsSync(tmp)) return false;
+  let tries = 0;
+  const attempt = () => {
+    tries++;
+    try {
+      renameSync(tmp, target);
+      markRecovered(job.id, "Done (saved after the old file was released)", target);
+      alert("job", `Done: ${job.label} (saved after the old file was released)`);
+      refreshNeeds("job");
+    } catch {
+      if (tries < 30) setTimeout(attempt, 2000);
+      else alert("job", `Failed: ${job.label}: rendered, but ${target} is open in another program. Close it, then run the render again.`);
+    }
+  };
+  attempt();
+  return true;
+}
+
+setOnFinish((job) => {
+  if ((job.command === "preview" || job.command === "final") && job.state === "failed" && rescueRender(job)) return;
+  if (job.command === "music" && job.state === "ok") { try { afterTune(job); } catch (e) { console.error("after tune:", e.message); } }
+  if (job.command === "claude") { try { afterClaude(job); } catch (e) { console.error("after Claude run:", e.message); } }
+  // an art edit replaces images with new versions: the earlier versions go to old/ so only the newest shows
+  if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "edit" && job.startedAt) {
+    try { archiveSuperseded(job.args.slug, Date.parse(job.startedAt)); } catch (e) { console.error("archive after edit:", e.message); }
+  }
+  broadcast("files", { paths: [], reason: `job ${job.id}` });
+  const ok = job.state === "ok";
+  if (job.state !== "cancelled") alert("job", `${ok ? "Done" : "Failed"}: ${job.label}${job.summary ? ` (${job.summary})` : ""}`);
+  refreshNeeds("job");
+  requestCreditCheck(`after ${job.label}`);
+});
+
+// ---------- start ----------
+async function alreadyRunning() {
+  try {
+    const r = await fetch(`${URL_BASE}/api/ping`, { signal: AbortSignal.timeout(1500) });
+    const j = await r.json();
+    return j?.app === "pipeline-studio";
+  } catch { return false; }
+}
+
+server.on("error", async (e) => {
+  if (e.code === "EADDRINUSE") {
+    if (await alreadyRunning()) {
+      console.log(`Pipeline Studio is already running at ${URL_BASE}; opening it.`);
+      if (OPEN) openBrowser();
+      process.exit(0);
+    }
+    console.error(`Port ${PORT} is in use by another program. Change "port" in ui/state/settings.json.`);
+    process.exit(1);
+  }
+  throw e;
+});
+
+server.listen(PORT, "127.0.0.1", () => {
+  // Backfill status files for videos that have none (one time per video).
+  for (const n of listNiches()) for (const s of slugsIn(n)) {
+    try { evaluate(n, s, jobsFor); } catch (e) { console.error(`status for ${n}/${s}:`, e.message); }
+  }
+  lastNeeds = computeNeeds();
+  startWatcher((paths) => {
+    broadcast("files", { paths });
+    refreshNeeds("files");
+  });
+  console.log(`Pipeline Studio: ${URL_BASE}  (this PC only; close this window to stop)`);
+  if (OPEN) openBrowser();
+  requestCreditCheck("when Studio started", { now: true });
+});

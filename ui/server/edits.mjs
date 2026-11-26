@@ -1,0 +1,841 @@
+// Editing rules (design §6), gates, new ideas, set aside, mark uploaded.
+// Every save keeps a backup; nothing is ever deleted; voiced storyboards are never written, except
+// their music level from the Preview card (setMusicLevel).
+import { renameSync, existsSync, mkdirSync } from "node:fs";
+import { join, extname, basename } from "node:path";
+import { parseScript, schemaErrors, mp4Seconds, planOf } from "../../scripts/lib.mjs";
+import { getSettings } from "./settings.mjs";
+import { HttpError, assertSlug, safePath, toRel } from "./security.mjs";
+import {
+  abs, exists, readText, readJsonSafe, saveWithBackup, backup, atomicWrite, setSection, setTitle, scriptHash, readScript,
+  scriptRel, ideaRel, sbRel, voicedRel, previewRel, previewMix, previewCurrent, voicedMixHash, fileHash, mtime, listNiches, listDir, paintings, clips, artDir,
+  setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax,
+} from "./files.mjs";
+import { loadStatus, saveStatus, updateStatus, blank, event, now, statusRel } from "./status.mjs";
+import { evaluate } from "./board.mjs";
+import { enqueue, runAndWait, musicPending } from "./jobs.mjs";
+
+const SCRIPT_SECTIONS = { title: "Title", hooks: "Hooks", "chosen hook": "Chosen hook", narration: "Narration", sources: "Sources", notes: "Notes" };
+const VISUAL_FIELDS = new Set(["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "text", "fit", "clipSec", "brief", "animate"]);
+// fields that only belong to one picture type; cleared when a scene changes type
+const PAINTING_ONLY = ["depth", "motion", "focus", "parallax", "flicker", "sweep", "ripple"];
+const CLIP_ONLY = ["clipSec", "fit"];
+
+/** Which kind of file this is, and its niche/slug. Anything not listed cannot be saved. */
+export function classify(rel) {
+  let m;
+  if ((m = rel.match(/^ideas\/([a-z0-9_-]+)\/backlog\.md$/))) return { kind: "backlog", niche: m[1] };
+  if ((m = rel.match(/^ideas\/([a-z0-9_-]+)\/([a-z0-9-]+)\.script\.md$/))) return { kind: "script", niche: m[1], slug: m[2] };
+  if ((m = rel.match(/^ideas\/([a-z0-9_-]+)\/([a-z0-9-]+)\.sources\.md$/))) return { kind: "sources", niche: m[1], slug: m[2] };
+  if ((m = rel.match(/^ideas\/([a-z0-9_-]+)\/([a-z0-9-]+)\.md$/))) return { kind: "idea", niche: m[1], slug: m[2] };
+  if (/\.voiced\.storyboard\.json$/.test(rel)) return { kind: "voiced" };
+  if ((m = rel.match(/^storyboards\/([a-z0-9-]+)\.storyboard\.json$/))) return { kind: "storyboard", slug: m[1] };
+  if ((m = rel.match(/^FinalCut\/([^/]+)\/upload-details\.txt$/))) return { kind: "upload", folder: `FinalCut/${m[1]}` };
+  if ((m = rel.match(/^niches\/([a-z0-9_-]+)\/config\.json$/))) return { kind: "config", niche: m[1] };
+  if ((m = rel.match(/^niches\/([a-z0-9_-]+)\/(niche|style-sheet|script-guide)\.md$/))) return { kind: "nichedoc", niche: m[1] };
+  if ((m = rel.match(/^art\/videos\/([a-z0-9-]+)\/art-notes\.md$/))) return { kind: "artnotes", slug: m[1] };
+  return { kind: null };
+}
+
+const nicheOk = (n) => { if (n && !listNiches().includes(n)) throw new HttpError(404, `no niche ${n}`); };
+const text = (v, max = 200000) => {
+  if (typeof v !== "string" || v.length > max) throw new HttpError(400, "content must be text");
+  return v.replace(/\r\n/g, "\n");
+};
+
+export async function saveFile(body, ctx) {
+  const rel = toRel(safePath(String(body?.path ?? ""), ["ideas", "storyboards", "FinalCut", "niches", "art/videos"]));
+  const c = classify(rel);
+  nicheOk(c.niche);
+  switch (c.kind) {
+    case "voiced":
+      throw new HttpError(403, "Voiced storyboards are never edited. Change the storyboard and run voice again.");
+    case "backlog": case "idea": case "nichedoc": case "artnotes": {
+      if (c.kind !== "backlog" && !exists(rel)) throw new HttpError(404, `${rel} not found`);
+      saveWithBackup(rel, text(body.content));
+      if (c.kind === "idea") updateStatus(c.niche, c.slug, (st) => event(st, "idea file edited"));
+      return { saved: rel };
+    }
+    case "script": return saveScriptSection(c.niche, c.slug, body);
+    case "sources": return saveDossier(c.niche, c.slug, body);
+    case "storyboard": return saveStoryboard(c.slug, body);
+    case "upload": return saveUpload(c.folder, body);
+    case "config": return saveConfig(c.niche, body);
+    default: throw new HttpError(403, `${rel} cannot be edited from Studio`);
+  }
+}
+
+// ---------- script ----------
+async function saveScriptSection(n, slug, body) {
+  const rel = scriptRel(n, slug);
+  if (!exists(rel)) throw new HttpError(404, "script not found");
+  const section = String(body.section ?? "").toLowerCase();
+  if (!(section in SCRIPT_SECTIONS)) throw new HttpError(400, `editable sections: ${Object.keys(SCRIPT_SECTIONS).join(", ")}`);
+  const before = readScript(n, slug);
+  const content = text(body.body, 50000);
+  let md = section === "title" ? setTitle(before.md, content.split("\n")[0]) : setSection(before.md, section, content, SCRIPT_SECTIONS[section]);
+  saveWithBackup(rel, md);
+  const after = parseScript(abs(rel));
+  let backToDraft = false;
+  if (before.status === "approved" && scriptHash(after) !== before.hash) {
+    md = setSection(readText(rel), "status", "draft", "Status");
+    atomicWrite(rel, md);
+    backToDraft = true;
+  }
+  updateStatus(n, slug, (st) => {
+    if (backToDraft) {
+      delete st.gates.script;
+      event(st, `script ${section} edited after approval: back to draft; storyboard, voice, preview and kit are out of date`);
+    } else event(st, `script ${section} edited`);
+    if (section === "title") st.title = content.split("\n")[0].trim();
+  });
+  const job = enqueue("check-script", { niche: n, slug });
+  return { saved: rel, backToDraft, job: job.id };
+}
+
+// ---------- storyboard (visual fields only) ----------
+async function saveStoryboard(slug, body) {
+  const rel = sbRel(slug);
+  const sb = readJsonSafe(rel);
+  if (!sb) throw new HttpError(404, "storyboard not found or not valid JSON");
+  if (body.audio && !body.scenes) return saveMusicChoice(slug, sb, body.audio);
+  const patches = body.scenes;
+  if (!patches || typeof patches !== "object") throw new HttpError(400, "scenes: { <scene id>: { visual: {...}, source } }");
+  const assetDir = `renderer/public/assets/${slug}`;
+  for (const [id, p] of Object.entries(patches)) {
+    const scene = sb.scenes.find((s) => s.id === id);
+    if (!scene) throw new HttpError(400, `no scene ${id}`);
+    if ("narration" in p || "durationSec" in p || "id" in p) throw new HttpError(403, "Narration is read-only here: it must match the approved script word for word.");
+    if ("source" in p) {
+      if (p.source === null || p.source === "") delete scene.source; else scene.source = text(p.source, 2000);
+    }
+    const vis = p.visual ?? {};
+    // owner, 2026-11-26: intro/outro scenes have no picture (their bookend video plays over them)
+    if (scene.clip && Object.keys(vis).length) throw new HttpError(400, `The ${scene.clip} scene has no picture: the ${scene.clip} video plays over it.`);
+    for (const [k, v] of Object.entries(vis)) {
+      if (!VISUAL_FIELDS.has(k)) throw new HttpError(400, `visual.${k} is not editable here`);
+      if (k === "brief") {
+        // a planned painting's brief: one id is one painting, so every scene showing it gets the new brief
+        if (!scene.visual.plan) throw new HttpError(400, `Scene ${id} has no planned painting`);
+        const brief = text(String(v ?? ""), 2000).trim();
+        if (brief.length < 10) throw new HttpError(400, "Describe the painting in a sentence or more");
+        for (const s of sb.scenes) if (s.visual?.plan?.id === scene.visual.plan.id) s.visual.plan.brief = brief;
+        continue;
+      }
+      if (k === "animate") {
+        // the AI clip brief of a planned painting (not covered by the plan approval)
+        if (!scene.visual.plan) throw new HttpError(400, `Scene ${id} has no planned painting`);
+        const brief = text(String(v ?? ""), 400).trim();
+        for (const s of sb.scenes) if (s.visual?.plan?.id === scene.visual.plan.id) { if (brief) s.visual.plan.animate = brief; else delete s.visual.plan.animate; }
+        continue;
+      }
+      if (v === null || v === "") { delete scene.visual[k]; continue; }
+      if (k === "clipSec") throw new HttpError(400, "clipSec is read from the clip file; pick the clip instead");
+      if (k === "src" && /\.mp4$/i.test(String(v))) {
+        // an AI clip: only clip-*.mp4 files already in this video's assets; clipSec comes from the file
+        const file = String(v).replace(/^assets\/[a-z0-9-]+\//, "");
+        if (!/^clip-[\w.-]+\.mp4$/i.test(file)) throw new HttpError(400, "bad clip file");
+        if (!exists(`${assetDir}/${file}`)) throw new HttpError(400, `${assetDir}/${file} not found`);
+        scene.visual.src = `assets/${slug}/${file}`;
+        scene.visual.clipSec = Math.round(mp4Seconds(abs(`${assetDir}/${file}`)) * 1000) / 1000;
+        continue;
+      }
+      if (k === "src" || k === "depth") {
+        const file = String(v).replace(/^assets\/[a-z0-9-]+\//, "");
+        if (!/^[\w.-]+\.(png|jpe?g|webp)$/i.test(file)) throw new HttpError(400, `bad ${k}`);
+        if (!exists(`${assetDir}/${file}`)) throw new HttpError(400, `${assetDir}/${file} not found`);
+        scene.visual[k] = `assets/${slug}/${file}`;
+        if (k === "src" && !("depth" in (p.visual ?? {}))) {
+          const d = file.replace(/\.(png|jpe?g|webp)$/i, ".depth.png");
+          if (exists(`${assetDir}/${d}`)) scene.visual.depth = `assets/${slug}/${d}`; else delete scene.visual.depth;
+        }
+      } else scene.visual[k] = v;
+    }
+    // a type change drops the other picture type's settings
+    if (scene.visual.type === "clip") {
+      for (const k of PAINTING_ONLY) delete scene.visual[k];
+      if (scene.visual.src && !/\.mp4$/i.test(scene.visual.src)) throw new HttpError(400, `Scene ${id}: pick an AI clip for a clip scene`);
+    } else {
+      for (const k of CLIP_ONLY) delete scene.visual[k];
+      if (/\.mp4$/i.test(scene.visual.src ?? "")) throw new HttpError(400, `Scene ${id}: a ${scene.visual.type} scene needs a picture, not a clip`);
+    }
+  }
+  const errs = schemaErrors("storyboard.schema.json", sb);
+  if (errs.length) throw new HttpError(422, `Not saved; the storyboard would not match the schema: ${errs.slice(0, 5).join("; ")}`);
+  saveWithBackup(rel, JSON.stringify(sb, null, 2) + "\n");
+  const n = sb.meta?.niche;
+  // The approval stays when what it covers did not change (for planned paintings: only the plan and the
+  // on-screen text count, so picking the filled-in painting or camera keeps it); otherwise it is cleared.
+  if (n) updateStatus(n, slug, (st) => {
+    const what = Object.keys(patches).join(", ");
+    if (st.gates.storyboard && st.gates.storyboard.hash === storyboardHash(slug)) event(st, `storyboard visuals edited (${what}); approval kept (the plan and on-screen text are unchanged)`);
+    else { delete st.gates.storyboard; event(st, `storyboard visuals edited (${what}); approval cleared`); }
+  });
+  const job = enqueue("validate", { slug });
+  return { saved: rel, job: job.id };
+}
+
+/**
+ * Background music for one video: audio.music / audio.musicVolume in the storyboard, which
+ * make_voice.py keeps ("unless the storyboard already names its own audio.music"). null music =
+ * back to the niche default. Only the music changes, so a current storyboard approval is kept
+ * (its hash leaves the music out); the voice must run again and the music is judged at the preview.
+ */
+function saveMusicChoice(slug, sb, audio) {
+  const rel = sbRel(slug);
+  const n = sb.meta?.niche;
+  const st0 = n ? loadStatus(n, slug) : null;
+  const wasApproved = !!st0?.gates?.storyboard && storyboardGateMatches(slug, st0.gates.storyboard.hash);
+  sb.audio ??= {};
+  let what = [];
+  if ("music" in audio) {
+    // musicGapVolume was set for the old track and level; drop it so the new one gets the default lift
+    delete sb.audio.musicGapVolume;
+    if (audio.music === null || audio.music === "") { delete sb.audio.music; delete sb.audio.musicVolume; what.push("music back to the niche default"); }
+    else {
+      const file = String(audio.music).replace(/^assets\/[a-z0-9-]+\//, "");
+      if (!/^music-[\w.-]+\.(wav|mp3|ogg)$/i.test(file)) throw new HttpError(400, "pick one of this video's music tracks (music-*.wav)");
+      if (!exists(`renderer/public/assets/${slug}/${file}`)) throw new HttpError(404, `renderer/public/assets/${slug}/${file} not found`);
+      sb.audio.music = `assets/${slug}/${file}`;
+      what.push(`music: ${file}`);
+    }
+  }
+  if ("musicVolume" in audio && audio.musicVolume !== null && sb.audio.music) {
+    const v = Number(audio.musicVolume);
+    if (!(v >= 0 && v <= 0.5)) throw new HttpError(400, "music volume 0 to 0.5");
+    sb.audio.musicVolume = Math.round(v * 100) / 100;
+    what.push(`volume ${sb.audio.musicVolume}`);
+  } else if (sb.audio.music && sb.audio.musicVolume == null) {
+    sb.audio.musicVolume = getNicheMusicVolume(n);
+  }
+  const errs = schemaErrors("storyboard.schema.json", sb);
+  if (errs.length) throw new HttpError(422, `Not saved: ${errs.slice(0, 3).join("; ")}`);
+  saveWithBackup(rel, JSON.stringify(sb, null, 2) + "\n");
+  if (n) updateStatus(n, slug, (st) => {
+    if (wasApproved && st.gates.storyboard) st.gates.storyboard.hash = storyboardHash(slug); // same scenes, music left out
+    event(st, `${what.join(", ")}; run voice again, then check it in the preview`);
+  });
+  return { saved: rel, music: sb.audio.music ?? null, musicVolume: sb.audio.musicVolume ?? null, storyboardApprovalKept: wasApproved };
+}
+
+/**
+ * The music level set on the Preview card, heard live over the preview's separate music track
+ * (scripts/render.mjs --preview). It is written to the storyboard (so the next voice run keeps it)
+ * and then to the voiced storyboard (so the final renders with it): audio.musicVolume, and
+ * musicGapVolume scaled by the same factor when it is set. This is the one thing Studio writes in a
+ * voiced storyboard; timings, captions and overlays come only from the voice run. The storyboard is
+ * written first, so the voice run does not look older than it.
+ */
+function setMusicLevel(slug, raw) {
+  const mix = previewMix(slug);
+  if (!mix) throw new HttpError(409, "This preview has no separate music track. Render the preview again first.");
+  if (!previewCurrent(slug)) throw new HttpError(409, "The preview is out of date. Render it again first.");
+  const level = Math.round(Number(raw) * 100) / 100;
+  const max = Math.min(0.5, mix.maxLevel ?? 0.5);
+  if (!(level >= 0 && level <= max)) throw new HttpError(400, `music level 0 to ${max}`);
+  const voiced = readJsonSafe(voicedRel(slug));
+  const sb = readJsonSafe(sbRel(slug));
+  if (!voiced?.audio?.music || !sb) throw new HttpError(409, "No music in the voiced storyboard.");
+  const old = voiced.audio.musicVolume ?? 0.08;
+  if (level === old && sb.audio?.musicVolume === level) return { changed: false, text: `music level kept at ${level}` };
+  const scaleGap = (a) => {
+    if (a.musicGapVolume == null) return;
+    const base = a.musicVolume ?? old;
+    const ratio = base > 0 ? a.musicGapVolume / base : mix.gapRatio ?? 1.6;
+    a.musicGapVolume = Math.min(1, Math.round(level * ratio * 1000) / 1000);
+  };
+  sb.audio ??= {};
+  scaleGap(sb.audio);
+  sb.audio.musicVolume = level;
+  scaleGap(voiced.audio);
+  voiced.audio.musicVolume = level;
+  for (const [rel, obj] of [[sbRel(slug), sb], [voicedRel(slug), voiced]]) {
+    const errs = schemaErrors("storyboard.schema.json", obj);
+    if (errs.length) throw new HttpError(422, `Not saved (${rel}): ${errs.slice(0, 3).join("; ")}`);
+  }
+  saveWithBackup(sbRel(slug), JSON.stringify(sb, null, 2) + "\n");
+  saveWithBackup(voicedRel(slug), JSON.stringify(voiced, null, 2) + "\n");
+  return { changed: level !== old, text: `music level ${old} → ${level} (set at the preview; the final uses it)` };
+}
+
+// ---------- tunes (scripts/music/make_score.py) ----------
+/** The style a video's tunes use: the owner's last pick, else the detected mythology. */
+export function tuneStyle(n, slug) {
+  return loadStatus(n, slug)?.music?.style ?? detectMythology(n, slug)?.style ?? null;
+}
+
+/**
+ * Make a new score for a video and (by default) put it in use when it is done: one is made by default
+ * when the storyboard plan is approved (owner, 2026-11-25), and the owner's Regenerate / Make one to
+ * compare buttons make more. The style is the video's mythology; the climax, unless picked, is the
+ * plan's first key action beat (autoClimax). Skipped for niches without background music and for
+ * videos whose mythology is unknown and not picked.
+ */
+export function makeTune(n, slug, { style = null, key = "auto", apply = true, auto = false, climax = undefined, climaxScenes = undefined } = {}) {
+  if (!niche(n).cfg?.music) return null;
+  const s = style ?? tuneStyle(n, slug);
+  if (!s) return null;
+  if (musicPending(slug)) return null;
+  const seed = 1 + Math.floor(Math.random() * 9999);
+  const peak = climax === undefined ? autoClimax(slug) : climax ? { scene: climax, scenes: climaxScenes ?? 2 } : null;
+  return enqueue("music", { slug, style: s, key, seed, apply, auto, ...(peak ? { climax: peak.scene, climaxScenes: peak.scenes } : {}) });
+}
+
+/** After a tune job: use the new file for the video (only when the job asked to) and remember the style. */
+export function afterTune(job) {
+  const a = job.args ?? {};
+  const sb = readJsonSafe(sbRel(a.slug));
+  const n = sb?.meta?.niche;
+  if (!n) return;
+  if (a.apply && job.writes) {
+    updateStatus(n, a.slug, (st) => { st.music = { ...(st.music ?? {}), style: a.style }; });
+    saveMusicChoice(a.slug, sb, { music: job.writes.split("/").pop() });
+    updateStatus(n, a.slug, (st) => event(st, `${a.auto ? "default" : "new"} ${a.style} tune in use: ${job.writes.split("/").pop()}`, "studio"));
+  }
+}
+
+const getNicheMusicVolume = (n) => readJsonSafe(`niches/${n}/config.json`)?.music?.volume ?? 0.08;
+
+// ---------- upload-details.txt ----------
+async function saveUpload(folder, body) {
+  const rel = `${folder}/upload-details.txt`;
+  if (!exists(rel)) throw new HttpError(404, "upload-details.txt not found");
+  const cur = readText(rel);
+  const next = body.section ? setUploadSection(cur, String(body.section), text(body.body, 20000)) : text(body.content, 50000);
+  saveWithBackup(rel, next.endsWith("\n") ? next : next + "\n");
+  const meta = readJsonSafe(`${folder}/video.json`);
+  if (meta?.slug && meta?.niche) updateStatus(meta.niche, meta.slug, (st) => { delete st.gates.kit; event(st, `upload details edited${body.section ? ` (${body.section})` : ""}; kit approval cleared`); });
+  return { saved: rel };
+}
+
+// ---------- niche config: schema + check-niche, refused if either fails ----------
+async function saveConfig(n, body) {
+  const rel = `niches/${n}/config.json`;
+  const raw = text(body.content, 100000);
+  let cfg;
+  try { cfg = JSON.parse(raw); } catch (e) { throw new HttpError(422, `Not saved: not valid JSON (${e.message})`); }
+  const errs = schemaErrors("niche-config.schema.json", cfg);
+  if (errs.length) throw new HttpError(422, `Not saved; schema errors: ${errs.join("; ")}`);
+  const previous = readText(rel);
+  saveWithBackup(rel, JSON.stringify(cfg, null, 2) + "\n");
+  const job = await runAndWait("check-niche", { niche: n });
+  if (job.state !== "ok") {
+    atomicWrite(rel, previous);
+    throw new HttpError(422, `Not saved; check-niche failed: ${job.results.error.join("; ") || job.summary}`);
+  }
+  return { saved: rel, warnings: job.results.warn };
+}
+
+// ---------- gates ----------
+export async function gate(n, slug, which, body, ctx) {
+  nicheOk(n); assertSlug(slug);
+  const action = String(body?.action ?? "approve");
+  const v = evaluate(n, slug, ctx.jobsFor);
+  const st = v.status;
+  const fail = (msg) => { throw new HttpError(409, msg); };
+
+  if (which === "music") {
+    st.music ??= {};
+    if (action === "clear") { delete st.music.approved; event(st, "music approval cleared"); return saveStatus(st); }
+    const inUse = readJsonSafe(sbRel(slug))?.audio?.music ?? "";
+    if (!inUse.startsWith(`assets/${slug}/music-`)) fail("Pick one of this video's tunes first (Use this one), then approve it.");
+    const file = inUse.split("/").pop();
+    if (!exists(`renderer/public/${inUse}`)) fail(`${file} is missing from the assets`);
+    st.music.approved = { file, approvedAt: now() };
+    event(st, `music approved: ${file}`);
+    return saveStatus(st);
+  }
+
+  if (which === "sources") {
+    const rel = dossierRel(n, slug);
+    if (!exists(rel)) fail("no lore dossier");
+    if (action === "clear") {
+      atomicWrite(rel, setSection(readText(rel), "status", "draft", "Status"));
+      delete st.gates.sources;
+      event(st, "lore dossier approval cleared (back to draft)");
+      return saveStatus(st);
+    }
+    const job = await runAndWait("check-dossier", { niche: n, slug });
+    if (job.state !== "ok") fail(`check-dossier failed: ${job.results.error.join("; ") || job.summary}`);
+    backup(rel);
+    atomicWrite(rel, setSection(readText(rel), "status", "approved", "Status"));
+    st.gates.sources = { approvedAt: now(), hash: readDossier(n, slug).hash };
+    event(st, "lore dossier approved");
+    return saveStatus(st);
+  }
+
+  if (which === "script") {
+    const rel = scriptRel(n, slug);
+    if (!exists(rel)) fail("no script");
+    if (action === "clear") {
+      atomicWrite(rel, setSection(readText(rel), "status", "draft", "Status"));
+      delete st.gates.script;
+      event(st, "script approval cleared (back to draft)");
+      return saveStatus(st);
+    }
+    // a script written from a lore dossier is approved against the approved dossier (its hash is the basis)
+    const ds = exists(dossierRel(n, slug)) ? readDossier(n, slug) : null;
+    if (ds && !(ds.status === "approved" && st.gates.sources?.hash === ds.hash)) fail("Approve the lore dossier first (Lore tab).");
+    const job = await runAndWait("check-script", { niche: n, slug });
+    if (job.state !== "ok") fail(`check-script failed: ${job.results.error.join("; ") || job.summary}`);
+    const sc = readScript(n, slug);
+    backup(rel);
+    atomicWrite(rel, setSection(sc.md, "status", "approved", "Status"));
+    st.gates.script = { approvedAt: now(), hash: readScript(n, slug).hash, ...(ds ? { basis: ds.hash } : {}) };
+    event(st, "script approved");
+    return saveStatus(st);
+  }
+
+  if (which === "art") {
+    st.gates.art ??= {};
+    const a = st.gates.art;
+    const file = body.file ? String(body.file) : null;
+    if (action === "clip") {
+      // an AI clip in art/videos/<slug>/clips/ (optional; reviewed like a painting)
+      if (!file || !clips(slug).some((c) => c.file === file)) fail(`no clip ${file}`);
+      a.clips ??= {};
+      if (body.value === "approved") { a.clips[file] = "approved"; event(st, `AI clip approved: ${file}`); }
+      else { delete a.clips[file]; delete a.approvedAt; event(st, `AI clip approval removed: ${file}`); }
+      return saveStatus(st);
+    }
+    if (action === "characters-all") {
+      // the Character assets box's "Approve all": the newest sheet and wardrobe of each character shown
+      // there, for this video (nothing is made or waived; characters without a sheet are skipped)
+      const names = (Array.isArray(body.names) ? body.names : []).map(String).filter((x) => /^[a-z0-9-]+$/.test(x)).slice(0, 40);
+      const latest = (dir, re) => listDir(dir).filter((f) => re.test(f))
+        .sort((x, y) => Number(x.match(/-v(\d+)\.png$/)[1]) - Number(y.match(/-v(\d+)\.png$/)[1])).pop();
+      const done = [];
+      for (const name of names) {
+        const sheet = latest(`art/characters/${name}`, /-sheet-v\d+\.png$/);
+        if (!sheet) continue;
+        const wardrobe = latest(`art/characters/${name}/wardrobe`, /-wardrobe-v\d+\.png$/);
+        let changed = false;
+        if (a.sheets?.[name] !== sheet) { a.sheets ??= {}; a.sheets[name] = sheet; changed = true; }
+        if (wardrobe && a.wardrobes?.[name] !== wardrobe) { a.wardrobes ??= {}; a.wardrobes[name] = wardrobe; changed = true; }
+        if (changed) done.push(wardrobe ? `${sheet} + ${wardrobe}` : sheet);
+      }
+      if (!done.length) fail("Every character asset shown is already approved.");
+      event(st, `character assets approved (approve all): ${done.join(", ")}`);
+      return saveStatus(st);
+    }
+    if (action === "clips-all") {
+      // the Scene videos box's "Approve all": every AI clip on screen not approved yet, in one save
+      const todo = clips(slug).map((c) => c.file).filter((f) => a.clips?.[f] !== "approved");
+      if (!todo.length) fail("Every scene video is already approved.");
+      a.clips ??= {};
+      for (const f of todo) a.clips[f] = "approved";
+      event(st, `AI clips approved (approve all): ${todo.join(", ")}`);
+      return saveStatus(st);
+    }
+    if (action === "paintings-all") {
+      // the Scene paintings box's "Approve all": every painting on screen not approved yet, in one save
+      // (and one clip-brief run, not one per painting)
+      const todo = paintings(slug).map((p) => p.file).filter((f) => a.paintings?.[f] !== "approved");
+      if (!todo.length) fail("Every scene painting is already approved.");
+      a.paintings ??= {};
+      for (const f of todo) a.paintings[f] = "approved";
+      event(st, `paintings approved (approve all): ${todo.join(", ")}`);
+      queueBriefs(n, slug, ctx);
+      return saveStatus(st);
+    }
+    if (file && !paintings(slug).some((p) => p.file === file)) fail(`no painting ${file}`);
+    if (action === "painting") {
+      a.paintings ??= {};
+      if (body.value === "approved") { a.paintings[file] = "approved"; event(st, `painting approved: ${file}`); queueBriefs(n, slug, ctx); }
+      else { delete a.paintings[file]; delete a.approvedAt; event(st, `painting approval removed: ${file}`); }
+    } else if (action === "sheet") {
+      if (!/^[a-z0-9-]+$/.test(String(body.name))) fail("bad sheet name");
+      a.sheets ??= {};
+      if (body.value === null) { delete a.sheets[body.name]; event(st, `character sheet approval removed: ${body.name}`); }
+      else {
+        // remember which version was approved, so an edited sheet (-v2) needs approving again
+        const sheet = listDir(`art/characters/${body.name}`).filter((f) => /-sheet-v\d+\.png$/.test(f))
+          .sort((x, y) => Number(x.match(/-v(\d+)\.png$/)[1]) - Number(y.match(/-v(\d+)\.png$/)[1])).pop();
+        if (!sheet) fail(`no character sheet for ${body.name}`);
+        a.sheets[body.name] = sheet;
+        event(st, `character sheet approved for this video: ${sheet}`);
+      }
+    } else if (action === "character") {
+      // the Art card's Approve column: approve a character for this video as it stands. Its newest sheet
+      // and wardrobe are approved when they exist; whatever is missing (no sheet, or wardrobe items the
+      // plan names) is approved without it (art.waived), so the paintings no longer wait for it.
+      if (!/^[a-z0-9-]+$/.test(String(body.name))) fail("bad character name");
+      const name = body.name;
+      const latest = (dir, re) => listDir(dir).filter((f) => re.test(f))
+        .sort((x, y) => Number(x.match(/-v(\d+)\.png$/)[1]) - Number(y.match(/-v(\d+)\.png$/)[1])).pop();
+      if (body.value === null) {
+        if (a.sheets) delete a.sheets[name];
+        if (a.wardrobes) delete a.wardrobes[name];
+        if (a.waived) delete a.waived[name];
+        event(st, `character approval removed: ${name}`);
+      } else {
+        const sheet = latest(`art/characters/${name}`, /-sheet-v\d+\.png$/);
+        const wardrobe = latest(`art/characters/${name}/wardrobe`, /-wardrobe-v\d+\.png$/);
+        const missingItems = (planStatus(slug, a)?.itemsToMake ?? []).filter((t) => t.startsWith(`${name}/`));
+        if (sheet) { a.sheets ??= {}; a.sheets[name] = sheet; }
+        if (wardrobe) { a.wardrobes ??= {}; a.wardrobes[name] = wardrobe; }
+        if (!sheet || missingItems.length) { a.waived ??= {}; a.waived[name] = "approved"; } else if (a.waived) delete a.waived[name];
+        event(st, `character approved for this video: ${name} (${[sheet ?? "no sheet", wardrobe ?? null, missingItems.length ? `without ${missingItems.map((t) => t.split("/")[1]).join(", ")}` : null].filter(Boolean).join(", ")})`);
+      }
+    } else if (action === "wardrobe") {
+      // a character's wardrobe sheet, approved for this video by version (an edited one needs approving again)
+      if (!/^[a-z0-9-]+$/.test(String(body.name))) fail("bad character name");
+      a.wardrobes ??= {};
+      if (body.value === null) { delete a.wardrobes[body.name]; event(st, `wardrobe approval removed: ${body.name}`); }
+      else {
+        const sheet = listDir(`art/characters/${body.name}/wardrobe`).filter((f) => /-wardrobe-v\d+\.png$/.test(f))
+          .sort((x, y) => Number(x.match(/-v(\d+)\.png$/)[1]) - Number(y.match(/-v(\d+)\.png$/)[1])).pop();
+        if (!sheet) fail(`no wardrobe sheet for ${body.name}`);
+        a.wardrobes[body.name] = sheet;
+        event(st, `wardrobe approved for this video: ${sheet}`);
+      }
+    } else if (action === "repaint") {
+      const note = text(String(body.note ?? ""), 2000).trim();
+      a.repaint ??= {};
+      if (note) a.repaint[file] = note; else delete a.repaint[file];
+      if (note) appendRepaintNote(slug, file, note);
+      event(st, note ? `repaint note on ${file}` : `repaint note removed from ${file}`);
+    } else if (action === "approve") {
+      const pending = paintings(slug).filter((p) => a.paintings?.[p.file] !== "approved");
+      if (pending.length) fail(`approve each painting first (${pending.length} left)`);
+      const clipsLeft = clips(slug).filter((c) => a.clips?.[c.file] !== "approved");
+      if (clipsLeft.length) fail(`approve or set aside each AI clip first (${clipsLeft.length} left)`);
+      // every painting the storyboard plan asks for must be painted and approved
+      const unpainted = (planStatus(slug, a)?.items ?? []).filter((i) => !i.approved).map((i) => i.id);
+      if (unpainted.length) fail(`The storyboard plan still needs these paintings: ${unpainted.join(", ")}`);
+      a.approvedAt = now();
+      event(st, "art approved");
+    } else if (action === "clear") { delete a.approvedAt; event(st, "art approval cleared"); }
+    else fail("unknown art action");
+    return saveStatus(st);
+  }
+
+  if (which === "storyboard") {
+    if (action === "clear") { delete st.gates.storyboard; event(st, "storyboard approval cleared"); return saveStatus(st); }
+    if (!exists(sbRel(slug))) fail("no storyboard");
+    if (exists(scriptRel(n, slug)) && !v.ok.scriptOk) fail("Approve the script first.");
+    // only AI clips the owner approved on the Art tab may be used
+    const unapproved = [...new Set((readJsonSafe(sbRel(slug))?.scenes ?? [])
+      .filter((s) => s.visual?.type === "clip" && s.visual.src).map((s) => String(s.visual.src).split("/").pop()))]
+      .filter((f) => st.gates.art?.clips?.[f] !== "approved");
+    if (unapproved.length) fail(`Approve these AI clips on the Art card first: ${unapproved.join(", ")}`);
+    const job = await runAndWait("validate", { slug });
+    if (job.state !== "ok") fail(`validate-storyboard failed: ${job.results.error.join("; ") || job.summary}`);
+    const sc = exists(scriptRel(n, slug)) ? readScript(n, slug) : null;
+    st.gates.storyboard = { approvedAt: now(), hash: storyboardHash(slug), ...(sc ? { basis: sc.hash } : {}) };
+    event(st, "storyboard approved");
+    // A score is made by default now (owner, 2026-11-25) unless the video already uses one of its own;
+    // the owner approves it or regenerates on the Music card. Missing clip briefs are written now.
+    const saved = saveStatus(st);
+    queueBriefs(n, slug, ctx);
+    const inUse = readJsonSafe(sbRel(slug))?.audio?.music ?? "";
+    if (!inUse.startsWith(`assets/${slug}/music-`)) {
+      try { makeTune(n, slug, { auto: true, apply: true }); } catch (e) { console.error("default score:", e.message); }
+    }
+    return saved;
+  }
+
+  if (which === "preview") {
+    st.gates.preview ??= { notes: [] };
+    const p = st.gates.preview;
+    p.notes ??= [];
+    if (action === "note") {
+      const t = Number(body.t);
+      if (!Number.isFinite(t) || t < 0) fail("bad time");
+      p.notes.push({ t: Math.round(t * 10) / 10, text: text(String(body.text ?? ""), 2000).trim(), at: now() });
+      p.notes.sort((x, y) => x.t - y.t);
+      event(st, `preview note at ${t.toFixed(1)}s`);
+    } else if (action === "note-remove") {
+      const i = Number(body.index);
+      if (!(i >= 0 && i < p.notes.length)) fail("no such note");
+      p.notes.splice(i, 1);
+    } else if (action === "clear") { delete p.approvedAt; delete p.hash; event(st, "preview approval cleared"); }
+    else if (action === "music-level") {
+      // not while the voice or a render runs: they read (or write) the voiced storyboard
+      if (ctx.jobsFor(slug).running) fail("A job is running for this video; save the level when it is done.");
+      const what = setMusicLevel(slug, body.level);
+      if (what.changed && p.approvedAt) { delete p.approvedAt; delete p.hash; event(st, `${what.text}; preview approval cleared (approve again at this level)`); }
+      else event(st, what.text);
+    }
+    else if (action === "approve") {
+      if (!v.ok.voiceOk) fail("The voice run is missing or out of date.");
+      if (!previewCurrent(slug)) fail("Render the preview first (it must match the voiced storyboard).");
+      p.approvedAt = now();
+      p.hash = voicedMixHash(slug); // the music level is checked by saving it (which clears this approval)
+      const level = readJsonSafe(voicedRel(slug))?.audio?.musicVolume;
+      if (level != null) p.musicVolume = level; else delete p.musicVolume;
+      event(st, `preview approved${level != null ? ` (music at ${level})` : ""}`);
+    } else fail("unknown preview action");
+    return saveStatus(st);
+  }
+
+  if (which === "kit") {
+    if (action === "clear") { delete st.gates.kit; event(st, "kit approval cleared"); return saveStatus(st); }
+    const fin = finalFor(slug);
+    if (!fin?.details || fin.thumbs.length < 2) fail("The kit needs upload-details.txt and both thumbnails.");
+    if (!v.ok.finalOk) fail("The final is missing or out of date.");
+    st.gates.kit = { approvedAt: now() };
+    event(st, "kit approved");
+    return saveStatus(st);
+  }
+
+  if (which === "archive") {
+    st.archived = action !== "restore";
+    event(st, st.archived ? "archived" : "restored from archive");
+    return saveStatus(st);
+  }
+  fail(`unknown gate ${which}`);
+}
+
+function appendRepaintNote(slug, file, note) {
+  const rel = `${artDir(slug)}/art-notes.md`;
+  const head = "## Repaint requests (from Pipeline Studio)";
+  let md = exists(rel) ? readText(rel) : `# Art notes: ${slug}\n`;
+  if (!md.includes(head)) md = md.replace(/\s*$/, `\n\n${head}\n`);
+  md = md.replace(/\s*$/, `\n- ${new Date().toISOString().slice(0, 10)} ${file}: ${note.replace(/\s+/g, " ")}\n`);
+  saveWithBackup(rel, md);
+}
+
+// ---------- set aside (move to old/, never delete) ----------
+export function setAside(slug, body) {
+  assertSlug(slug);
+  const file = String(body?.file ?? "");
+  if (!/^[\w.-]+\.(png|jpe?g|webp|mp4)$/i.test(file)) throw new HttpError(400, "bad file");
+  const isClip = /\.mp4$/i.test(file);
+  const dir = isClip ? `${artDir(slug)}/clips` : artDir(slug); // clips go to clips/old/; their asset copy stays
+  const src = toRel(safePath(`${dir}/${file}`, [dir]));
+  if (!exists(src)) throw new HttpError(404, `${src} not found`);
+  mkdirSync(abs(`${dir}/old`), { recursive: true });
+  let target = `${dir}/old/${file}`;
+  if (exists(target)) {
+    const ext = extname(file);
+    target = `${dir}/old/${basename(file, ext)}-aside-${new Date().toISOString().replace(/[:.]/g, "-")}${ext}`;
+  }
+  renameSync(abs(src), abs(target));
+  // record it on whichever niche's status knows this video
+  for (const n of listNiches()) {
+    const st = loadStatus(n, slug);
+    if (!st) continue;
+    if (st.gates.art?.paintings) delete st.gates.art.paintings[file];
+    if (st.gates.art?.clips) delete st.gates.art.clips[file];
+    if (st.gates.art) delete st.gates.art.approvedAt;
+    event(st, `${isClip ? "AI clip" : "painting"} set aside: ${file} → ${target}`);
+    saveStatus(st);
+  }
+  return { moved: src, to: target };
+}
+
+/**
+ * The AI clips table always shows a brief per painting: when the plan has paintings without
+ * plan.animate (older plans, or a plan written before briefs existed), a short Claude run writes them.
+ * Started on its own after the plan or a painting is approved; skipped when Claude runs are off or
+ * one is already queued. Costs a few cents (Sonnet), no OpenArt credits.
+ */
+function queueBriefs(n, slug, ctx) {
+  try {
+    const missing = planOf(readJsonSafe(sbRel(slug))).filter((p) => !p.animate).length;
+    if (!missing || !getSettings().claudeRuns) return null;
+    return enqueue("claude", { stage: "briefs", niche: n, slug, mode: "start" }, ctx);
+  } catch (e) { console.error("clip briefs:", e.message); return null; }
+}
+
+/**
+ * The lore dossier, saved whole (with a backup). An edit that changes what the owner approved sets it
+ * back to draft and clears its approval (the script then shows as out of date against it).
+ */
+function saveDossier(n, slug, body) {
+  const rel = dossierRel(n, slug);
+  const content = text(body?.content);
+  if (!content.trim()) throw new HttpError(400, "content required");
+  const before = exists(rel) ? readDossier(n, slug) : null;
+  saveWithBackup(rel, content.endsWith("\n") ? content : content + "\n");
+  const after = readDossier(n, slug);
+  updateStatus(n, slug, (st) => {
+    if (st.gates.sources && st.gates.sources.hash !== after.hash) {
+      if (after.status === "approved") atomicWrite(rel, setSection(readText(rel), "status", "draft", "Status"));
+      delete st.gates.sources;
+      event(st, "lore dossier edited; approval cleared (back to draft)");
+    } else event(st, before ? "lore dossier edited" : "lore dossier written");
+  });
+  const job = enqueue("check-dossier", { niche: n, slug });
+  return { saved: rel, job: job.id };
+}
+
+/** Move a file into <dir>/old/ (never overwrites: a name already there gets a time suffix). */
+function moveToOld(dir, file) {
+  mkdirSync(abs(`${dir}/old`), { recursive: true });
+  let target = `${dir}/old/${file}`;
+  if (exists(target)) {
+    const ext = extname(file);
+    target = `${dir}/old/${basename(file, ext)}-aside-${new Date().toISOString().replace(/[:.]/g, "-")}${ext}`;
+  }
+  renameSync(abs(`${dir}/${file}`), abs(target));
+  return target;
+}
+
+/**
+ * After an art edit (small changes, owner's Edit button or Request art changes): every image that got
+ * a new version during the run keeps only that newest version in view; the earlier versions move to
+ * old/ (kept, never deleted). Character sheets: art/characters/<name>/ (sheet + its preview); scene
+ * paintings: art/videos/<slug>/ (via setAside, which also clears their approvals).
+ */
+export function archiveSuperseded(slug, sinceMs) {
+  const moved = [];
+  const ver = (f) => Number(f.match(/-v(\d+)(?:-preview)?\.\w+$/)?.[1] ?? 1);
+  // character sheets (<name>-sheet-vN) and, after an edit of a wardrobe sheet, its earlier versions too
+  const sheetDirs = listDir("art/characters", (d) => d.isDirectory()).flatMap((name) => [
+    [`art/characters/${name}`, /-sheet-v\d+\.png$/], [`art/characters/${name}/wardrobe`, /-wardrobe-v\d+\.png$/],
+  ]);
+  for (const [dir, pattern] of sheetDirs) {
+    const sheets = listDir(dir, (d) => d.isFile()).filter((f) => pattern.test(f)).sort((a, b) => ver(a) - ver(b));
+    const newest = sheets.at(-1);
+    if (sheets.length < 2 || mtime(`${dir}/${newest}`) < sinceMs) continue;
+    for (const f of sheets.slice(0, -1)) {
+      const preview = f.replace(/\.png$/, "-preview.jpg");
+      moved.push(moveToOld(dir, f));
+      if (exists(`${dir}/${preview}`)) moveToOld(dir, preview);
+    }
+  }
+  const base = (f) => f.replace(/(-v\d+)?\.(png|jpe?g|webp)$/i, "");
+  const groups = new Map();
+  for (const p of paintings(slug)) groups.set(base(p.file), [...(groups.get(base(p.file)) ?? []), p.file]);
+  for (const files of groups.values()) {
+    if (files.length < 2) continue;
+    files.sort((a, b) => ver(a) - ver(b));
+    if (mtime(`${artDir(slug)}/${files.at(-1)}`) < sinceMs) continue;
+    for (const f of files.slice(0, -1)) moved.push(setAside(slug, { file: f }).to);
+  }
+  // AI clips: after a clip edit the newest version of each clip stays, the earlier ones go to clips/old/
+  const clipGroups = new Map();
+  for (const c of clips(slug)) { const b = c.file.replace(/(-v\d+)*\.mp4$/i, ""); clipGroups.set(b, [...(clipGroups.get(b) ?? []), c.file]); }
+  for (const files of clipGroups.values()) {
+    if (files.length < 2) continue;
+    files.sort((x, y) => mtime(`${artDir(slug)}/clips/${x}`) - mtime(`${artDir(slug)}/clips/${y}`));
+    if (mtime(`${artDir(slug)}/clips/${files.at(-1)}`) < sinceMs) continue;
+    for (const f of files.slice(0, -1)) moved.push(setAside(slug, { file: f }).to);
+  }
+  if (moved.length) {
+    for (const n of listNiches()) {
+      const st = loadStatus(n, slug);
+      if (!st) continue;
+      event(st, `edit: earlier versions moved to old/: ${moved.map((m) => m.split("/").slice(-3).join("/")).join(", ")}`, "studio");
+      saveStatus(st);
+    }
+  }
+  return moved;
+}
+
+// ---------- uploaded ----------
+const URL_RE = { youtube: /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/\S+$/, instagram: /^https:\/\/(www\.)?instagram\.com\/\S+$/ };
+export function markUploaded(n, slug, body, ctx) {
+  nicheOk(n); assertSlug(slug);
+  const date = String(body?.date ?? "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) throw new HttpError(400, "date as YYYY-MM-DD");
+  const out = { date };
+  for (const k of ["youtube", "instagram"]) {
+    const u = String(body?.[k] ?? "").trim();
+    if (u && !URL_RE[k].test(u)) throw new HttpError(400, `${k} link must be an https://${k === "youtube" ? "youtube.com or youtu.be" : "instagram.com"} URL`);
+    if (u) out[k] = u;
+  }
+  const v = evaluate(n, slug, ctx.jobsFor);
+  if (!v.ok.kitOk) throw new HttpError(409, "Approve the kit first.");
+  const st = v.status;
+  st.uploaded = out;
+  event(st, `marked uploaded ${date}`);
+  saveStatus(st);
+  const fin = finalFor(slug);
+  let indexUpdated = false;
+  if (fin && exists("FinalCut/README.md")) {
+    const md = readText("FinalCut/README.md");
+    const lines = md.split("\n");
+    const t = parseTables(md).find((x) => x.headers.some((h) => /uploaded/i.test(h)));
+    if (t) {
+      const iUp = t.headers.findIndex((h) => /uploaded/i.test(h));
+      const k = t.rows.findIndex((r) => r.some((c) => c.includes(`${fin.name}/`)));
+      if (k >= 0) {
+        const cells = [...t.rows[k]];
+        const links = [out.youtube && `[YouTube](${out.youtube})`, out.instagram && `[Instagram](${out.instagram})`].filter(Boolean).join(", ");
+        cells[iUp] = links ? `${date} (${links})` : date;
+        lines[t.lines[k]] = `| ${cells.join(" | ")} |`;
+        saveWithBackup("FinalCut/README.md", lines.join("\n"));
+        indexUpdated = true;
+      }
+    }
+  }
+  return { uploaded: out, indexUpdated };
+}
+
+// ---------- results (owner-typed numbers after upload) ----------
+export function addResult(n, slug, body, ctx) {
+  nicheOk(n); assertSlug(slug);
+  const v = evaluate(n, slug, ctx.jobsFor);
+  const st = v.status;
+  if (!st.uploaded) throw new HttpError(409, "Mark the video uploaded first.");
+  const date = String(body?.date ?? "");
+  // a real calendar date (Date.parse accepts 2026-02-31 and rolls it over; the round trip catches it)
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00Z`) : null;
+  if (!d || Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== date) throw new HttpError(400, "date as YYYY-MM-DD (a real date)");
+  if (date < st.uploaded.date) throw new HttpError(400, `the results date can't be before the upload date (${st.uploaded.date})`);
+  if (date > new Date().toISOString().slice(0, 10)) throw new HttpError(400, "the results date can't be in the future");
+  const platform = body?.platform;
+  if (!["youtube", "instagram"].includes(platform)) throw new HttpError(400, "platform: youtube or instagram");
+  const r = { date, platform };
+  const int = (k, min = 0) => {
+    if (body?.[k] === undefined || body[k] === null || body[k] === "") return;
+    const x = Number(body[k]);
+    if (!Number.isInteger(x) || x < min) throw new HttpError(400, `${k} must be a whole number${min === 0 ? " of 0 or more" : ""}`);
+    r[k] = x;
+  };
+  int("views");
+  if (r.views === undefined) throw new HttpError(400, "views is required");
+  if (body?.avgViewPct !== undefined && body.avgViewPct !== null && body.avgViewPct !== "") {
+    const x = Number(body.avgViewPct);
+    if (!Number.isFinite(x) || x < 0 || x > 1000) throw new HttpError(400, "average viewed % must be 0-1000");
+    r.avgViewPct = x;
+  }
+  int("likes"); int("comments"); int("subsGained", -1e9);
+  const notes = String(body?.notes ?? "").trim().slice(0, 1000);
+  if (notes) r.notes = notes;
+  r.at = new Date().toISOString();
+  (st.results ??= []).push(r);
+  event(st, `results recorded: ${platform} ${date}, ${r.views} views`);
+  saveStatus(st);
+  return { results: st.results };
+}
+
+// ---------- new idea / start from backlog ----------
+export function newIdea(n, body) {
+  nicheOk(n);
+  const slug = assertSlug(String(body?.slug ?? ""));
+  const rel = ideaRel(n, slug);
+  if (exists(rel) || exists(scriptRel(n, slug)) || exists(statusRel(n, slug))) throw new HttpError(409, `${slug} already exists in ${n}`);
+  const one = (k, max = 500) => text(String(body?.[k] ?? ""), max).replace(/\s+/g, " ").trim();
+  const topic = one("topic"), forWho = one("for"), point = one("point");
+  if (!topic) throw new HttpError(400, "topic is required");
+  const ws = text(String(body?.worksheet ?? ""), 20000).replace(/\s+$/, "");
+  const md = `- Topic: ${topic}\n- For: ${forWho}\n- One point: ${point}\n${ws ? `\n## Worksheet\n${ws}\n` : ""}`;
+  // Check the backlog row before writing anything.
+  let fromBacklog = null, backlogEdit = null;
+  if (body?.backlogLine !== undefined && body?.backlogLine !== null) {
+    const bl = backlog(n);
+    const card = bl.cards.find((c) => c.line === Number(body.backlogLine));
+    if (!card) throw new HttpError(409, "Backlog row not found (the backlog changed). Reload and try again.");
+    if (card.started) throw new HttpError(409, `already started as ${card.started}`);
+    const lines = readText(bl.path).split("\n");
+    const t = parseTables(readText(bl.path)).find((x) => x.lines.includes(card.line));
+    const iTopic = t.headers.findIndex((h) => /^topic$/i.test(h));
+    const cells = lines[card.line].trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+    cells[iTopic] = `${cells[iTopic]} → started ${slug}`;
+    lines[card.line] = `| ${cells.join(" | ")} |`;
+    backlogEdit = { path: bl.path, content: lines.join("\n") };
+    fromBacklog = card.topic;
+  }
+  atomicWrite(rel, md);
+  if (backlogEdit) saveWithBackup(backlogEdit.path, backlogEdit.content);
+  const st = blank(n, slug, topic.length > 70 ? topic.slice(0, 67) + "..." : topic);
+  event(st, fromBacklog ? `started from backlog: ${fromBacklog}` : "new idea");
+  saveStatus(st);
+  return { slug, idea: rel };
+}
+
+export { worksheet };

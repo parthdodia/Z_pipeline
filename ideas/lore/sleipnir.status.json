@@ -1,0 +1,287 @@
+{
+  "slug": "sleipnir",
+  "niche": "lore",
+  "title": "Sleipnir: The Horse Born of a Broken Oath",
+  "archived": false,
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-11-25T19:31:17.161Z",
+      "hash": "sha1:26473e1f98538961a5116a06ff9e2a63f0d1ffb7"
+    },
+    "script": {
+      "approvedAt": "2026-11-25T19:33:56.142Z",
+      "hash": "sha1:f35d3295250d3cd16e3b6c817a5dc9e8ff58d5d4",
+      "basis": "sha1:26473e1f98538961a5116a06ff9e2a63f0d1ffb7"
+    },
+    "storyboard": {
+      "approvedAt": "2026-11-25T19:37:42.227Z",
+      "hash": "sha1:ee89e048993b504bc8563501071b58f1fc4114a0",
+      "basis": "sha1:f35d3295250d3cd16e3b6c817a5dc9e8ff58d5d4"
+    },
+    "art": {
+      "sheets": {
+        "builder": "builder-sheet-v1.png",
+        "freyja": "freyja-sheet-v1.png",
+        "loki": "loki-sheet-v1.png",
+        "sleipnir": "sleipnir-sheet-v1.png",
+        "thor": "thor-sheet-v1.png",
+        "svadilfari": "svadilfari-sheet-v1.png"
+      },
+      "wardrobes": {
+        "loki": "loki-wardrobe-v1.png",
+        "freyja": "freyja-wardrobe-v1.png",
+        "thor": "thor-wardrobe-v1.png"
+      },
+      "paintings": {
+        "scene-1-hook-sleipnir.png": "approved",
+        "scene-2-offer.png": "approved",
+        "scene-3-stallion.png": "approved",
+        "scene-4-blame-loki.png": "approved",
+        "scene-5-mare.png": "approved",
+        "scene-6-giant-thor.png": "approved",
+        "scene-7-foal.png": "approved",
+        "scene-8-broken-wall.png": "approved"
+      },
+      "clips": {
+        "clip-scene-1-hook-sleipnir.mp4": "approved",
+        "clip-scene-2-offer.mp4": "approved",
+        "clip-scene-3-stallion.mp4": "approved",
+        "clip-scene-4-blame-loki.mp4": "approved",
+        "clip-scene-5-mare.mp4": "approved",
+        "clip-scene-6-giant-thor.mp4": "approved",
+        "clip-scene-7-foal-v2.mp4": "approved",
+        "clip-scene-8-broken-wall.mp4": "approved"
+      },
+      "approvedAt": "2026-11-25T22:01:06.699Z"
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-11-26T00:51:35.703Z",
+      "hash": "sha1:6fcb7414a15c86673492d15a474eac0d3c239280",
+      "musicVolume": 0.23
+    },
+    "kit": {
+      "approvedAt": "2026-11-26T15:09:24.180Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-25T19:25:04.314Z",
+      "event": "started from backlog: Sleipnir",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T19:30:08.964Z",
+      "event": "Claude research run ok ($1.13), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T19:31:17.171Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T19:32:02.701Z",
+      "event": "Claude draft run ok ($0.25), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T19:33:19.181Z",
+      "event": "script chosen hook edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T19:33:22.911Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T19:33:56.195Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T19:36:19.362Z",
+      "event": "Claude storyboard run ok ($0.48), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T19:37:42.229Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T20:38:03.821Z",
+      "event": "Claude art run ok ($3.83), claude-opus-5-5; 160 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T20:50:25.817Z",
+      "event": "character sheet approved for this video: builder-sheet-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T20:50:26.930Z",
+      "event": "character sheet approved for this video: freyja-sheet-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T20:50:28.859Z",
+      "event": "character sheet approved for this video: loki-sheet-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T20:50:29.930Z",
+      "event": "character sheet approved for this video: sleipnir-sheet-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T20:50:32.082Z",
+      "event": "character sheet approved for this video: thor-sheet-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T20:50:34.400Z",
+      "event": "wardrobe approved for this video: loki-wardrobe-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T20:50:35.390Z",
+      "event": "wardrobe approved for this video: freyja-wardrobe-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T20:50:38.579Z",
+      "event": "wardrobe approved for this video: thor-wardrobe-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T21:04:26.002Z",
+      "event": "character sheet approved for this video: svadilfari-sheet-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T21:04:28.369Z",
+      "event": "Claude art run ok ($1.14), claude-opus-5-5; 20 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T21:13:19.731Z",
+      "event": "Claude art run ok ($2.29), claude-opus-5-5; 262 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T21:26:47.836Z",
+      "event": "paintings approved (approve all): scene-1-hook-sleipnir.png, scene-2-offer.png, scene-3-stallion.png, scene-4-blame-loki.png, scene-5-mare.png, scene-6-giant-thor.png, scene-7-foal.png, scene-8-broken-wall.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T21:37:53.844Z",
+      "event": "Claude art run ok ($0.99), claude-sonnet-5-5; 560 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T21:42:10.630Z",
+      "event": "Claude art run ok ($0.43), claude-sonnet-5-5; 70 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T21:42:10.661Z",
+      "event": "AI clip set aside: clip-scene-7-foal.mp4 → art/videos/sleipnir/clips/old/clip-scene-7-foal.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T21:42:10.670Z",
+      "event": "edit: earlier versions moved to old/: clips/old/clip-scene-7-foal.mp4",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T22:00:26.968Z",
+      "event": "AI clips approved (approve all): clip-scene-1-hook-sleipnir.mp4, clip-scene-2-offer.mp4, clip-scene-3-stallion.mp4, clip-scene-4-blame-loki.mp4, clip-scene-5-mare.mp4, clip-scene-6-giant-thor.mp4, clip-scene-7-foal-v2.mp4, clip-scene-8-broken-wall.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T22:01:06.699Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T22:05:15.462Z",
+      "event": "Claude fill run ok ($0.41), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T22:14:22.269Z",
+      "event": "music: music-norse-auto-s2321-60s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T22:14:22.278Z",
+      "event": "new norse tune in use: music-norse-auto-s2321-60s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T22:15:10.395Z",
+      "event": "music: music-norse-db3-s6752-60s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T22:15:10.401Z",
+      "event": "new norse tune in use: music-norse-db3-s6752-60s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T22:24:07.239Z",
+      "event": "preview note at 57.1s",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T22:58:29.184Z",
+      "event": "music: music-norse-score-s42-71s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T22:58:40.264Z",
+      "event": "music approved: music-norse-score-s42-71s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T00:51:35.605Z",
+      "event": "music level 0.1 → 0.23 (set at the preview; the final uses it)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T00:51:35.710Z",
+      "event": "preview approved (music at 0.23)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T01:15:14.217Z",
+      "event": "Claude publish run ok ($0.46), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-26T15:09:24.183Z",
+      "event": "kit approved",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "bc41de49-5774-49fa-ba62-8135fe4d4ccc",
+    "draft": "a9f87c9a-df5f-4e7f-8dd0-85cc54105eb0",
+    "storyboard": "6d5d2ce2-8bfd-4cb4-a0cc-f9088149c767",
+    "art": "75c64a17-a1f8-473e-bb5d-50dc035461eb",
+    "fill": "d04d5ae6-0331-42c8-a059-a8cd553b027b",
+    "publish": "7c9b3449-171f-47af-9e2b-199c30199422"
+  },
+  "credits": {
+    "spent": 1072
+  },
+  "music": {
+    "style": "norse",
+    "approved": {
+      "file": "music-norse-score-s42-71s.wav",
+      "approvedAt": "2026-11-25T22:58:40.264Z"
+    }
+  }
+}

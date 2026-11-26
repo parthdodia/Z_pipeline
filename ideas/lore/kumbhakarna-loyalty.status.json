@@ -1,0 +1,59 @@
+{
+  "slug": "kumbhakarna-loyalty",
+  "niche": "lore",
+  "title": "The Brother Who Was Awake",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-11-23T18:07:44.240Z",
+      "hash": "sha1:530b489b773b6443bd6cb4cf0c352666683417d7",
+      "by": "backfill (script file says approved)"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-throne-v2.png": "approved",
+        "scene-2-hunger.png": "approved",
+        "scene-3-boon.png": "approved",
+        "scene-4-wrong-word.png": "approved",
+        "scene-5-sleep.png": "approved",
+        "scene-6-council-v2.png": "approved",
+        "scene-7-battle.png": "approved"
+      },
+      "approvedAt": "2026-11-23T18:07:44.240Z"
+    },
+    "storyboard": {
+      "approvedAt": "2026-11-23T18:07:44.240Z",
+      "hash": "sha1:d72b565d4969217c4ebf5e61e64f0b03205135a4",
+      "basis": "sha1:530b489b773b6443bd6cb4cf0c352666683417d7"
+    },
+    "preview": {
+      "approvedAt": "2026-11-23T18:07:44.240Z",
+      "hash": "sha1:31ac1f307e64ecae842d819e4df1eb3cee410422",
+      "notes": []
+    },
+    "kit": {
+      "approvedAt": "2026-11-23T18:07:44.240Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-23T18:07:44.261Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-23T18:33:49.546Z",
+      "event": "marked uploaded 2026-11-23",
+      "by": "owner"
+    }
+  ],
+  "final": {
+    "folder": "FinalCut/11-kumbhakarna",
+    "file": "kumbhakarna-loyalty-v1.mp4"
+  },
+  "uploaded": {
+    "date": "2026-11-23",
+    "youtube": "https://www.youtube.com/shorts/0Zle0zAU9Rg",
+    "instagram": "https://www.instagram.com/p/DgEk4bdOilu/"
+  }
+}

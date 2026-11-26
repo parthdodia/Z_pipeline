@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "meta": { "title": "Painting motion test", "slug": "painting-test", "fps": 30, "width": 1080, "height": 1920 },
+  "theme": { "background": "#0b0805", "text": "#e8d3a8", "accent": "#d9a85a", "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif", "captionHighlight": "#f3cf6a", "look": "bronze" },
+  "scenes": [
+    { "id": "a1", "narration": "", "durationSec": 2.5, "visual": { "type": "painting", "src": "assets/kumbhakarna-loyalty/scene-1-hook-throne-v2.png", "depth": "assets/kumbhakarna-loyalty/scene-1-hook-throne-v2.depth.png", "motion": "push-in", "focus": { "x": 0.75, "y": 0.35 }, "flicker": true, "sweep": true } },
+    { "id": "a2", "narration": "", "durationSec": 2.5, "visual": { "type": "painting", "src": "assets/kumbhakarna-loyalty/scene-1-hook-throne-v2.png", "depth": "assets/kumbhakarna-loyalty/scene-1-hook-throne-v2.depth.png" } },
+    { "id": "b", "narration": "", "durationSec": 4, "visual": { "type": "painting", "src": "assets/kumbhakarna-loyalty/scene-7-battle.png", "depth": "assets/kumbhakarna-loyalty/scene-7-battle.depth.png", "motion": "rise", "focus": { "x": 0.5, "y": 0.3 }, "sweep": true } }
+  ]
+}

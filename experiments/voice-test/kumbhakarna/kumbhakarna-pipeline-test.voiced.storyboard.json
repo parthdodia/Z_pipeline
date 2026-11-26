@@ -1,0 +1,646 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "The Brother Who Was Awake",
+    "slug": "kumbhakarna-pipeline-test",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": "assets/kumbhakarna-pipeline-test/voice.wav",
+    "music": null,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.15,
+      "lang": "en-us",
+      "align": "whisper",
+      "whisperModel": "base.en"
+    }
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "clip": "intro",
+      "narration": "Have you ever wondered why?",
+      "durationSec": 2.1,
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s1",
+      "narration": "Why Kumbhakarna told Ravana he was wrong, then fought for him anyway?",
+      "durationSec": 5.5667,
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "pause",
+      "narration": "",
+      "durationSec": 1.2,
+      "visual": {
+        "type": "text",
+        "text": "KUMBHAKARNA"
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Kumbhakarna's hunger frightened even the gods.",
+      "durationSec": 3.7333,
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "When Brahma offered him a boon, Saraswati entered his mouth.",
+      "durationSec": 5.0,
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "A later telling says he meant Indrasana, Indra's throne, but said Nidrasana, a bed for sleep.",
+      "durationSec": 8.2,
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "Another passage calls it a curse: six months asleep, one day awake.",
+      "durationSec": 6.1,
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s6",
+      "narration": "When war came, Ravana needed him.",
+      "durationSec": 3.1,
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s7",
+      "narration": "He repeated the advice Ravana had ignored.",
+      "durationSec": 3.6,
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s8",
+      "narration": "Then he fought for his brother, and fell to Rama.",
+      "durationSec": 3.8333,
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s9",
+      "narration": "They will say he was the brother who slept. The truth is, he was the only one awake.",
+      "durationSec": 6.8667,
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "Every myth hides a reason, and every reason tells a story.",
+      "durationSec": 5.1333,
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    }
+  ],
+  "captions": [
+    {
+      "text": "Why",
+      "start": 2.1,
+      "end": 2.38
+    },
+    {
+      "text": "Kumbhakarna",
+      "start": 2.38,
+      "end": 2.98
+    },
+    {
+      "text": "told",
+      "start": 2.98,
+      "end": 3.36
+    },
+    {
+      "text": "Ravana",
+      "start": 3.36,
+      "end": 3.88
+    },
+    {
+      "text": "he",
+      "start": 3.88,
+      "end": 4.36
+    },
+    {
+      "text": "was",
+      "start": 4.36,
+      "end": 4.46
+    },
+    {
+      "text": "wrong",
+      "start": 4.46,
+      "end": 4.74
+    },
+    {
+      "text": "then",
+      "start": 5.7,
+      "end": 5.9
+    },
+    {
+      "text": "fought",
+      "start": 5.9,
+      "end": 6.2
+    },
+    {
+      "text": "for",
+      "start": 6.2,
+      "end": 6.52
+    },
+    {
+      "text": "him",
+      "start": 6.52,
+      "end": 6.66
+    },
+    {
+      "text": "anyway",
+      "start": 6.66,
+      "end": 7.14
+    },
+    {
+      "text": "Kumbhakarna's",
+      "start": 8.867,
+      "end": 9.627
+    },
+    {
+      "text": "hunger",
+      "start": 9.627,
+      "end": 10.027
+    },
+    {
+      "text": "frightened",
+      "start": 10.467,
+      "end": 10.807
+    },
+    {
+      "text": "even",
+      "start": 10.807,
+      "end": 11.467
+    },
+    {
+      "text": "the",
+      "start": 11.467,
+      "end": 11.647
+    },
+    {
+      "text": "gods",
+      "start": 11.647,
+      "end": 11.867
+    },
+    {
+      "text": "When",
+      "start": 12.6,
+      "end": 12.82
+    },
+    {
+      "text": "Brahma",
+      "start": 12.82,
+      "end": 13.14
+    },
+    {
+      "text": "offered",
+      "start": 13.14,
+      "end": 13.64
+    },
+    {
+      "text": "him",
+      "start": 13.64,
+      "end": 13.82
+    },
+    {
+      "text": "a",
+      "start": 13.82,
+      "end": 13.9
+    },
+    {
+      "text": "boon",
+      "start": 13.9,
+      "end": 14.14
+    },
+    {
+      "text": "Saraswati",
+      "start": 15.18,
+      "end": 15.7
+    },
+    {
+      "text": "entered",
+      "start": 15.7,
+      "end": 16.4
+    },
+    {
+      "text": "his",
+      "start": 16.4,
+      "end": 16.7
+    },
+    {
+      "text": "mouth",
+      "start": 16.7,
+      "end": 16.94
+    },
+    {
+      "text": "A",
+      "start": 17.6,
+      "end": 17.8
+    },
+    {
+      "text": "later",
+      "start": 17.8,
+      "end": 17.98
+    },
+    {
+      "text": "telling",
+      "start": 17.98,
+      "end": 18.28
+    },
+    {
+      "text": "says",
+      "start": 18.28,
+      "end": 18.7
+    },
+    {
+      "text": "he",
+      "start": 18.7,
+      "end": 18.92
+    },
+    {
+      "text": "meant",
+      "start": 18.92,
+      "end": 19.1
+    },
+    {
+      "text": "Indrasana",
+      "start": 19.4,
+      "end": 20.06
+    },
+    {
+      "text": "Indra's",
+      "start": 20.249,
+      "end": 20.72
+    },
+    {
+      "text": "throne",
+      "start": 20.72,
+      "end": 21.14
+    },
+    {
+      "text": "but",
+      "start": 21.92,
+      "end": 22.3
+    },
+    {
+      "text": "said",
+      "start": 22.3,
+      "end": 22.54
+    },
+    {
+      "text": "Nidrasana",
+      "start": 22.54,
+      "end": 23.1
+    },
+    {
+      "text": "a",
+      "start": 24.18,
+      "end": 24.36
+    },
+    {
+      "text": "bed",
+      "start": 24.36,
+      "end": 24.56
+    },
+    {
+      "text": "for",
+      "start": 24.56,
+      "end": 24.84
+    },
+    {
+      "text": "sleep",
+      "start": 24.84,
+      "end": 25.14
+    },
+    {
+      "text": "Another",
+      "start": 25.8,
+      "end": 26.16
+    },
+    {
+      "text": "passage",
+      "start": 26.16,
+      "end": 26.62
+    },
+    {
+      "text": "calls",
+      "start": 26.62,
+      "end": 27.02
+    },
+    {
+      "text": "it",
+      "start": 27.02,
+      "end": 27.24
+    },
+    {
+      "text": "a",
+      "start": 27.24,
+      "end": 27.3
+    },
+    {
+      "text": "curse",
+      "start": 27.3,
+      "end": 27.54
+    },
+    {
+      "text": "six",
+      "start": 28.72,
+      "end": 28.94
+    },
+    {
+      "text": "months",
+      "start": 28.94,
+      "end": 29.3
+    },
+    {
+      "text": "asleep",
+      "start": 29.3,
+      "end": 29.86
+    },
+    {
+      "text": "one",
+      "start": 30.56,
+      "end": 30.68
+    },
+    {
+      "text": "day",
+      "start": 30.68,
+      "end": 30.9
+    },
+    {
+      "text": "awake",
+      "start": 30.9,
+      "end": 31.26
+    },
+    {
+      "text": "When",
+      "start": 31.9,
+      "end": 32.14
+    },
+    {
+      "text": "war",
+      "start": 32.14,
+      "end": 32.32
+    },
+    {
+      "text": "came",
+      "start": 32.32,
+      "end": 32.7
+    },
+    {
+      "text": "Ravana",
+      "start": 33.36,
+      "end": 33.58
+    },
+    {
+      "text": "needed",
+      "start": 33.58,
+      "end": 33.92
+    },
+    {
+      "text": "him",
+      "start": 33.92,
+      "end": 34.2
+    },
+    {
+      "text": "He",
+      "start": 35.0,
+      "end": 35.24
+    },
+    {
+      "text": "repeated",
+      "start": 35.24,
+      "end": 35.62
+    },
+    {
+      "text": "the",
+      "start": 35.62,
+      "end": 35.98
+    },
+    {
+      "text": "advice",
+      "start": 35.98,
+      "end": 36.38
+    },
+    {
+      "text": "Ravana",
+      "start": 37.08,
+      "end": 37.36
+    },
+    {
+      "text": "had",
+      "start": 37.36,
+      "end": 37.6
+    },
+    {
+      "text": "ignored",
+      "start": 37.6,
+      "end": 37.88
+    },
+    {
+      "text": "Then",
+      "start": 38.6,
+      "end": 38.88
+    },
+    {
+      "text": "he",
+      "start": 38.88,
+      "end": 38.98
+    },
+    {
+      "text": "fought",
+      "start": 38.98,
+      "end": 39.24
+    },
+    {
+      "text": "for",
+      "start": 39.24,
+      "end": 39.48
+    },
+    {
+      "text": "his",
+      "start": 39.48,
+      "end": 39.64
+    },
+    {
+      "text": "brother",
+      "start": 39.64,
+      "end": 39.96
+    },
+    {
+      "text": "and",
+      "start": 39.96,
+      "end": 40.98
+    },
+    {
+      "text": "fell",
+      "start": 40.98,
+      "end": 41.22
+    },
+    {
+      "text": "to",
+      "start": 41.22,
+      "end": 41.5
+    },
+    {
+      "text": "Rama",
+      "start": 41.5,
+      "end": 41.88
+    },
+    {
+      "text": "They",
+      "start": 42.433,
+      "end": 42.673
+    },
+    {
+      "text": "will",
+      "start": 42.673,
+      "end": 42.813
+    },
+    {
+      "text": "say",
+      "start": 42.813,
+      "end": 43.073
+    },
+    {
+      "text": "he",
+      "start": 43.073,
+      "end": 43.473
+    },
+    {
+      "text": "was",
+      "start": 43.473,
+      "end": 43.673
+    },
+    {
+      "text": "the",
+      "start": 43.673,
+      "end": 43.813
+    },
+    {
+      "text": "brother",
+      "start": 43.813,
+      "end": 44.053
+    },
+    {
+      "text": "who",
+      "start": 44.053,
+      "end": 44.433
+    },
+    {
+      "text": "slept",
+      "start": 44.433,
+      "end": 44.733
+    },
+    {
+      "text": "The",
+      "start": 45.753,
+      "end": 46.033
+    },
+    {
+      "text": "truth",
+      "start": 46.033,
+      "end": 46.293
+    },
+    {
+      "text": "is",
+      "start": 46.293,
+      "end": 46.633
+    },
+    {
+      "text": "he",
+      "start": 47.373,
+      "end": 47.573
+    },
+    {
+      "text": "was",
+      "start": 47.573,
+      "end": 47.693
+    },
+    {
+      "text": "the",
+      "start": 47.693,
+      "end": 47.833
+    },
+    {
+      "text": "only",
+      "start": 47.833,
+      "end": 48.053
+    },
+    {
+      "text": "one",
+      "start": 48.053,
+      "end": 48.373
+    },
+    {
+      "text": "awake",
+      "start": 48.373,
+      "end": 48.653
+    }
+  ],
+  "overlays": [
+    {
+      "src": "assets/kumbhakarna-pipeline-test/intro.mp4",
+      "startSec": 0.0,
+      "durationSec": 5.0417,
+      "volume": 0,
+      "holdLastFrame": false
+    },
+    {
+      "src": "assets/kumbhakarna-pipeline-test/outro.mp4",
+      "startSec": 49.4033,
+      "durationSec": 5.0,
+      "volume": 0.35,
+      "holdLastFrame": true
+    }
+  ]
+}

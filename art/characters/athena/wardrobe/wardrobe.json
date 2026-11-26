@@ -1,0 +1,18 @@
+{
+  "character": "athena",
+  "sheet": "athena-wardrobe-v1.png",
+  "made": "2026-11-24, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / arachne, history HnGWQNzv5Rbu7vK2T7W2, resource VravwtNSM3oSTvaxmXcN",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (10 pieces), named copies in items/",
+  "items": {
+    "peplos-olive": { "file": "items/peplos-olive.png", "kind": "garment", "description": "Ankle-length sleeveless peplos, soft olive-green, narrow gold key-pattern hem border", "basis": "design choice, carried over from her v1/v2 sheets; the olive green echoes Ovid's olive (her tree) in Met. 6" },
+    "mantle-blue": { "file": "items/mantle-blue.png", "kind": "garment", "description": "Large draped mantle (himation), deep sea-blue wool, thin gold border", "basis": "design choice (new)" },
+    "aegis": { "file": "items/aegis.png", "kind": "armour", "description": "Short shoulder cape of bronze-and-gold scales, fringe of small coiled bronze serpents, no face", "basis": "Ovid Met. 6 (her own tapestry self-portrait): 'her breast well-guarded by her Aegis'; look is a design choice" },
+    "helmet-crested": { "file": "items/helmet-crested.png", "kind": "helmet", "description": "Bronze Greek helmet, tall deep-green horsehair crest; came out as a closed Corinthian helmet (covers the face when worn down)", "basis": "Ovid Met. 6 tapestry: 'a helmet on her head'; type and crest are design choices" },
+    "shield-round": { "file": "items/shield-round.png", "kind": "weapon", "description": "Large round plain polished bronze shield, raised rim, no emblem", "basis": "Ovid Met. 6 tapestry: 'bearing a shield'; look is a design choice" },
+    "spear": { "file": "items/spear.png", "kind": "weapon", "description": "Long spear, ash-wood shaft, leaf-shaped bronze point", "basis": "Ovid Met. 6 tapestry: 'in her hand a lance, sharp-pointed'; look is a design choice" },
+    "shuttle-boxwood": { "file": "items/shuttle-boxwood.png", "kind": "prop", "description": "Slender pale boxwood weaving shuttle, pointed at both ends, bobbin of thread", "basis": "Ovid Met. 6: 'with her boxwood shuttle in her hand, struck the unhappy mortal on her head' (scene 6 only)" },
+    "belt-bronze": { "file": "items/belt-bronze.png", "kind": "accessory", "description": "Plain flat bronze belt", "basis": "design choice, from her v1/v2 sheets" },
+    "armband-1": { "file": "items/armband-1.png", "kind": "jewellery", "description": "Plain bronze upper-arm band (one of a pair)", "basis": "design choice, from her v1/v2 sheets" },
+    "armband-2": { "file": "items/armband-2.png", "kind": "jewellery", "description": "Plain bronze upper-arm band (one of a pair)", "basis": "design choice, from her v1/v2 sheets" }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "painting": "scene-2-price.png",
+  "note": "Ripple mask (scripts/art/make_mask.py). Storm clouds churn, Prometheus's cape and the flame flutter, the river shimmers. Zeus, Prometheus, the trees and the rocks stay still.",
+  "size": [640, 1138],
+  "feather": 14,
+  "regions": [
+    {
+      "name": "storm clouds",
+      "amount": 1,
+      "polygon": [[0, 0], [640, 0], [640, 700], [560, 715], [470, 705], [420, 660], [400, 560], [330, 490], [180, 500], [110, 450], [0, 420]],
+      "keep": { "cool": true, "far": 0.3 }
+    },
+    { "name": "Zeus's head and hair", "subtract": true, "ellipse": [370, 140, 165, 150] },
+    {
+      "name": "Zeus's body and drape",
+      "subtract": true,
+      "polygon": [[150, 170], [560, 190], [640, 290], [640, 425], [540, 440], [420, 470], [330, 400], [200, 330], [140, 240]]
+    },
+    { "name": "Zeus's hand and thunderbolt", "subtract": true, "polygon": [[60, 30], [200, 0], [250, 40], [140, 200], [90, 380], [40, 380], [30, 200]] },
+    { "name": "left olive tree", "subtract": true, "polygon": [[0, 360], [150, 430], [150, 560], [60, 610], [0, 620]] },
+    { "name": "Prometheus", "subtract": true, "polygon": [[300, 500], [400, 505], [420, 560], [380, 720], [330, 780], [220, 900], [180, 880], [210, 700]] },
+    {
+      "name": "Prometheus's cape",
+      "amount": 0.75,
+      "polygon": [[105, 548], [165, 532], [240, 548], [288, 562], [296, 588], [268, 622], [225, 648], [192, 676], [165, 658], [125, 612]]
+    },
+    { "name": "flame", "amount": 1, "ellipse": [457, 563, 16, 20] },
+    {
+      "name": "river",
+      "amount": 0.55,
+      "polygon": [[430, 822], [640, 800], [640, 905], [560, 908], [440, 872]],
+      "keep": { "cool": true }
+    }
+  ]
+}

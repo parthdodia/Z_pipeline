@@ -1,0 +1,11 @@
+{
+  "character": "freyja",
+  "sheet": "freyja-wardrobe-v1.png",
+  "made": "2026-11-25, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / sleipnir, history rrKkFpa44XQH0ko1feZW, resource nrHYPynUcv4ebMnbR4ri",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (3 pieces), named copies in items/",
+  "items": {
+    "gown-rose": { "file": "items/gown-rose.png", "kind": "garment", "description": "Long flowing ankle-length gown of deep rose-pink wool, long flared sleeves, round neck, woven gold knotwork border at neck, cuffs and hem", "basis": "design choice from the approved storyboard plan (painting 2-offer: 'a long gold-trimmed gown of deep rose'); the texts give no clothing" },
+    "cloak-falcon-feather": { "file": "items/cloak-falcon-feather.png", "kind": "garment", "description": "Long cloak of overlapping brown-and-cream barred falcon feathers, shoulders to ankles, seen from the back", "basis": "Prose Edda (Anderson), prose-edda-anderson 3.2.4: 'the falcon-guise that she had'; Lay of Thrym (Thorpe), eddas-thorpe 8.3: 'thy feather-garment lend'. Showing it as a cloak is a design choice" },
+    "necklace-brising": { "file": "items/necklace-brising.png", "kind": "jewellery", "description": "Broad red-gold collar necklace of linked engraved gold plaques and gold beads, large faceted gold pendant at the centre", "basis": "Prose Edda (Anderson), prose-edda-anderson 1.10.3: 'She has the necklace Brising'; Lay of Thrym (Thorpe), eddas-thorpe 8.14: 'the famed Brisinga necklace'. Its look (red-gold, plaques) is a design choice; red gold echoes 'her tears are red gold' (1.10.3)" }
+  }
+}

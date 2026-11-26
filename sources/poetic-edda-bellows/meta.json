@@ -1,0 +1,11 @@
+{
+  "id": "poetic-edda-bellows",
+  "downloaded": "2026-11-25T19:44:02.637Z",
+  "rebuilt": "2026-11-25T19:46:09.732Z",
+  "origin": "https://en.wikisource.org/w/api.php",
+  "licence": "This work is in the public domain in the United States because it was published in 1923, before the cutoff of January 1, 1931.",
+  "passages": 1680,
+  "firstRef": "1.1",
+  "lastRef": "35.31p",
+  "characters": 284764
+}

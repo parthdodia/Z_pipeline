@@ -1,0 +1,705 @@
+// Readers for the pipeline's files, plus safe writes (atomic, with backups).
+// Pipeline logic (parsing scripts, names, estimates) comes from scripts/lib.mjs; nothing here
+// reimplements a check.
+import {
+  readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync, renameSync, copyFileSync, unlinkSync,
+} from "node:fs";
+import { join, dirname, basename } from "node:path";
+import { createHash } from "node:crypto";
+import {
+  ROOT, parseScript, loadNiche, namesIn, wordCount, estimateSeconds, bookendSeconds, words, planOf, itemsToMake, characterFolder, parseDossier,
+} from "../../scripts/lib.mjs";
+import { toRel } from "./security.mjs";
+
+export const abs = (rel) => join(ROOT, rel);
+export const exists = (rel) => existsSync(abs(rel));
+export const readText = (rel) => readFileSync(abs(rel), "utf8");
+export const mtime = (rel) => (exists(rel) ? statSync(abs(rel)).mtimeMs : 0);
+export function readJsonSafe(rel) {
+  try { return JSON.parse(readText(rel)); } catch { return null; }
+}
+export const sha1 = (s) => "sha1:" + createHash("sha1").update(s).digest("hex");
+export const fileHash = (rel) => (exists(rel) ? sha1(readFileSync(abs(rel))) : null);
+export const listDir = (rel, filter = () => true) => {
+  if (!exists(rel)) return [];
+  return readdirSync(abs(rel), { withFileTypes: true }).filter(filter).map((d) => d.name).sort();
+};
+const isFile = (d) => d.isFile();
+const isDir = (d) => d.isDirectory();
+
+// ---------- writing ----------
+const BACKUPS = "ui/state/backups";
+const sleepSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+/** Temp file + rename, retried briefly (Windows can hold a file open for a moment). */
+export function atomicWrite(rel, content) {
+  const target = abs(rel);
+  mkdirSync(dirname(target), { recursive: true });
+  const tmp = `${target}.studio-tmp-${process.pid}`;
+  writeFileSync(tmp, content);
+  for (let i = 0; ; i++) {
+    try { renameSync(tmp, target); return; } catch (e) {
+      if (i >= 8) { try { unlinkSync(tmp); } catch { /* ignore */ } throw e; }
+      sleepSync(60);
+    }
+  }
+}
+
+/** Copy the current file to ui/state/backups/<path>/<timestamp>, keeping the last 20. */
+export function backup(rel) {
+  if (!exists(rel)) return null;
+  const dir = join(ROOT, BACKUPS, rel);
+  mkdirSync(dir, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  copyFileSync(abs(rel), join(dir, stamp));
+  const all = readdirSync(dir).sort();
+  for (const old of all.slice(0, Math.max(0, all.length - 20))) unlinkSync(join(dir, old));
+  return `${BACKUPS}/${rel}/${stamp}`;
+}
+
+export function saveWithBackup(rel, content) {
+  backup(rel);
+  atomicWrite(rel, content);
+}
+
+// ---------- niches ----------
+export const listNiches = () => listDir("niches", (d) => d.isDirectory() && !d.name.startsWith("_"));
+export function niche(name) {
+  const { cfg, error } = loadNiche(name);
+  return {
+    name, cfg: cfg ?? null, error: error ?? null,
+    painted: !!cfg?.format?.visualTypes?.includes("painting"),
+    color: cfg?.theme?.accent ?? "#888",
+  };
+}
+
+// ---------- markdown sections (raw, line-preserving) ----------
+/** Split a markdown file into the part before the first "## " and its "## " sections. */
+export function splitSections(md) {
+  const lines = md.split(/\r?\n/);
+  const out = { head: [], sections: [] };
+  let cur = null;
+  for (const line of lines) {
+    const h2 = line.match(/^##\s+(.+?)\s*$/);
+    if (h2) { cur = { name: h2[1].trim().toLowerCase(), heading: line, lines: [] }; out.sections.push(cur); continue; }
+    (cur ? cur.lines : out.head).push(line);
+  }
+  return out;
+}
+export const joinSections = (s) =>
+  [...s.head, ...s.sections.flatMap((x) => [x.heading, ...x.lines])].join("\n");
+export const sectionBody = (s, name) => {
+  const sec = s.sections.find((x) => x.name === name);
+  return sec ? sec.lines.join("\n").trim() : null;
+};
+
+/** Replace one section's body (keeps a blank line before the next heading). */
+export function setSection(md, name, body, headingText) {
+  const s = splitSections(md);
+  let sec = s.sections.find((x) => x.name === name);
+  if (!sec) {
+    sec = { name, heading: `## ${headingText ?? name[0].toUpperCase() + name.slice(1)}`, lines: [] };
+    // keep Status last
+    const iStatus = s.sections.findIndex((x) => x.name === "status");
+    if (iStatus >= 0 && name !== "status") s.sections.splice(iStatus, 0, sec); else s.sections.push(sec);
+  }
+  sec.lines = [...body.trim().split(/\r?\n/), ""];
+  if (s.sections[s.sections.length - 1] === sec) sec.lines = [...body.trim().split(/\r?\n/)];
+  let text = joinSections(s);
+  if (!text.endsWith("\n")) text += "\n";
+  return text;
+}
+
+export function setTitle(md, title) {
+  const lines = md.split(/\r?\n/);
+  const i = lines.findIndex((l) => /^#\s+/.test(l));
+  if (i >= 0) lines[i] = `# ${title.trim()}`; else lines.unshift(`# ${title.trim()}`, "");
+  return lines.join("\n");
+}
+
+// ---------- scripts ----------
+export const scriptRel = (n, slug) => `ideas/${n}/${slug}.script.md`;
+export const ideaRel = (n, slug) => `ideas/${n}/${slug}.md`;
+/** The lore dossier: the video's facts from the primary sources, approved before the script (/research). */
+export const dossierRel = (n, slug) => `ideas/${n}/${slug}.sources.md`;
+export function readDossier(n, slug) {
+  const rel = dossierRel(n, slug);
+  const d = parseDossier(abs(rel));
+  const { has, ...rest } = d;
+  return { ...rest, path: rel, text: readText(rel) };
+}
+
+/** What an approval of the script covers: hooks, chosen hook, narration and sources. */
+export const scriptHash = (p) => sha1(JSON.stringify({ hooks: p.hooks, chosen: p.chosen, narration: p.narration, sources: p.sources }));
+
+export function readScript(n, slug) {
+  const rel = scriptRel(n, slug);
+  if (!exists(rel)) return null;
+  const md = readText(rel);
+  const p = parseScript(abs(rel));
+  const s = splitSections(md);
+  const { cfg } = loadNiche(n);
+  const wps = cfg?.format?.wordsPerSecond ?? 3.6;
+  const be = cfg ? safe(() => bookendSeconds(cfg), 0) : 0;
+  return {
+    path: rel, md, title: p.title, hooks: p.hooks, chosen: p.chosen, narration: p.narration,
+    sources: p.sources, status: p.status,
+    raw: {
+      hooks: sectionBody(s, "hooks") ?? "", chosen: sectionBody(s, "chosen hook") ?? "",
+      narration: sectionBody(s, "narration") ?? "", sources: sectionBody(s, "sources") ?? "",
+      notes: sectionBody(s, "notes") ?? "",
+    },
+    words: wordCount(p.narration),
+    estimateSec: p.narration ? estimateSeconds(p.narration, wps) + be : 0,
+    bookendSec: be,
+    limits: cfg ? { minSec: cfg.format.minSec, maxSec: cfg.format.maxSec } : null,
+    names: namesIn(p.narration),
+    hash: scriptHash(p),
+    hookFix: hookFix(p.hooks, p.chosen, sectionBody(s, "narration") ?? ""),
+  };
+}
+
+/** A token that ends a sentence: "box?", "world.", "him!\"" */
+const ENDS_SENTENCE = /[.!?]["'”’)\]]*$/;
+const splitSentences = (line) => line.trim().split(/(?<=[.!?]["'”’)\]]*)\s+/).filter(Boolean);
+
+/**
+ * check-script requires the narration to open with the chosen hook word for word. When it doesn't
+ * (usually after the owner changed or reworded the hook), propose a narration that does, touching
+ * only the opening:
+ * - if the narration opens with one of the listed hooks, ending on a sentence boundary, that hook is
+ *   swapped for the chosen one (the longest such hook);
+ * - otherwise as many opening sentences as the chosen hook has are replaced (a reworded hook usually
+ *   keeps its sentence count). Never more than that, so a one-line narration keeps the rest.
+ * Studio shows before/after and saves nothing until the owner clicks.
+ */
+export function hookFix(hooks, chosen, narration) {
+  const hook = hooks?.[chosen - 1];
+  if (!hook || !narration.trim()) return null;
+  const hw = words(hook);
+  if (words(narration).slice(0, hw.length).join(" ") === hw.join(" ")) return null;
+  const lines = narration.split("\n");
+  const i = lines.findIndex((l) => l.trim());
+  const tokens = lines[i].trim().split(/\s+/);
+  // tokens needed to cover `n` words (tokens with no letters, like "—", count for nothing)
+  const tokensFor = (n) => { let used = 0, k = 0; while (k < tokens.length && used < n) { used += words(tokens[k]).length; k++; } return k; };
+  const firstWords = words(lines[i]);
+  const opener = hooks
+    .map((h) => words(h))
+    .filter((w) => w.length && firstWords.slice(0, w.length).join(" ") === w.join(" "))
+    .map((w) => tokensFor(w.length))
+    .filter((k) => k === tokens.length || ENDS_SENTENCE.test(tokens[k - 1]))
+    .sort((a, b) => b - a)[0];
+  let rest, replaced;
+  if (opener) {
+    rest = tokens.slice(opener).join(" ");
+    replaced = "old hook";
+  } else {
+    const n = Math.max(1, splitSentences(hook).length);
+    const sents = splitSentences(lines[i]);
+    rest = sents.slice(n).join(" ");
+    replaced = n === 1 ? "first sentence" : `first ${n} sentences`;
+  }
+  lines[i] = rest ? `${hook} ${rest}` : hook;
+  return { hook, replaced, narration: lines.join("\n") };
+}
+const safe = (f, d) => { try { return f(); } catch { return d; } };
+
+// ---------- pronunciations ----------
+export function pronunciations(n) {
+  return readJsonSafe(`niches/${n}/pronunciations.json`)?.words ?? {};
+}
+export const wordSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x";
+export function pronunciationClips(n, word) {
+  const dir = `out/pronunciation/${n}/${wordSlug(word)}`;
+  return listDir(dir, isFile).filter((f) => f.endsWith(".wav")).map((f) => ({
+    file: f, path: `${dir}/${f}`, mtime: mtime(`${dir}/${f}`),
+    say: f === "compare.wav" ? null : f.replace(/^\d+-/, "").replace(/\.wav$/, ""),
+    version: f === "compare.wav" ? null : parseInt(f, 10),
+  }));
+}
+
+// ---------- art ----------
+export const artDir = (slug) => `art/videos/${slug}`;
+export function paintings(slug) {
+  const dir = artDir(slug);
+  // leave out helper images that share a painting's name (ripple masks and their previews)
+  const files = listDir(dir, isFile).filter((f) => /^scene-.*\.(png|jpe?g|webp)$/i.test(f) && !/\.mask[.-]/i.test(f));
+  const order = (f) => parseInt(f.match(/^scene-(\d+)/)?.[1] ?? "999", 10);
+  return files.sort((a, b) => order(a) - order(b) || a.localeCompare(b)).map((f) => ({ file: f, path: `${dir}/${f}` }));
+}
+/** AI clips made from approved paintings (scripts/art/fetch_clip.mjs): art/videos/<slug>/clips/*.mp4,
+ * with the frame sheet fetch_clip writes beside each one. originals/ and old/ are left out. */
+export function clips(slug) {
+  const dir = `${artDir(slug)}/clips`;
+  return listDir(dir, isFile).filter((f) => /^[\w.-]+\.mp4$/i.test(f)).sort().map((f) => {
+    const frames = `${dir}/${f.replace(/\.mp4$/i, "")}-frames.jpg`;
+    return { file: f, path: `${dir}/${f}`, frames: exists(frames) ? frames : null, inAssets: exists(`renderer/public/assets/${slug}/${f}`) };
+  });
+}
+export function artExtras(slug) {
+  const dir = artDir(slug);
+  return {
+    backgrounds: listDir(dir, isFile).filter((f) => /^bg-.*\.(png|jpe?g|webp)$/i.test(f)).map((f) => `${dir}/${f}`),
+    contacts: listDir(dir, isFile).filter((f) => /contact.*\.(jpe?g|png)$/i.test(f)).map((f) => `${dir}/${f}`),
+    old: listDir(`${dir}/old`, isFile).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).map((f) => `${dir}/old/${f}`),
+    notes: exists(`${dir}/art-notes.md`) ? `${dir}/art-notes.md` : null,
+  };
+}
+
+/** Character sheets: art/characters/<name>/, status from the art/README.md table. */
+export function characters() {
+  const readme = exists("art/README.md") ? readText("art/README.md") : "";
+  const table = parseTables(readme).find((t) => t.headers.some((h) => /character/i.test(h)));
+  return listDir("art/characters", isDir).map((name) => {
+    const dir = `art/characters/${name}`;
+    const files = listDir(dir, isFile);
+    // newest version by number (v10 after v9); its own preview if there is one
+    const ver = (f) => Number(f.match(/-v(\d+)/)?.[1] ?? 0);
+    const sheet = files.filter((f) => /-sheet-v\d+\.png$/.test(f)).sort((a, b) => ver(a) - ver(b)).pop() ?? null;
+    const previews = files.filter((f) => /-preview\.(jpe?g|png)$/.test(f));
+    const preview = (sheet && previews.find((f) => f.startsWith(sheet.replace(/\.png$/, "")))) ?? previews.sort((a, b) => ver(a) - ver(b)).pop() ?? null;
+    const row = table?.rows.find((r) => (r[0] ?? "").toLowerCase().includes(name.toLowerCase()));
+    return {
+      name, dir, sheet: sheet && `${dir}/${sheet}`, preview: preview && `${dir}/${preview}`, file: sheet,
+      versions: files.filter((f) => /-sheet-v\d+\.png$/.test(f)).sort((a, b) => ver(a) - ver(b)).map((f) => `${dir}/${f}`),
+      older: listDir(`${dir}/old`, isFile).filter((f) => /-sheet-v\d+.*\.png$/.test(f)).map((f) => `${dir}/old/${f}`),
+      notes: files.includes(`${name}-sheet.md`) ? `${dir}/${name}-sheet.md` : null,
+      status: row ? stripMd(row[row.length - 1]) : "not in art/README.md",
+      wardrobe: wardrobeFor(name),
+    };
+  });
+}
+
+/**
+ * A character's wardrobe: art/characters/<name>/wardrobe/ holds the wardrobe sheet(s) (<name>-wardrobe-vN.png,
+ * items only, no person), the cut items (items/<id>.png) and wardrobe.json (id -> kind, description, basis).
+ */
+export function wardrobeFor(name) {
+  const dir = `art/characters/${name}/wardrobe`;
+  if (!exists(dir)) return null;
+  const files = listDir(dir, isFile);
+  const ver = (f) => Number(f.match(/-v(\d+)/)?.[1] ?? 0);
+  const sheets = files.filter((f) => /-wardrobe-v\d+\.png$/.test(f)).sort((a, b) => ver(a) - ver(b));
+  const sheet = sheets.at(-1) ?? null;
+  const preview = sheet && files.includes(sheet.replace(/\.png$/, "-preview.jpg")) ? `${dir}/${sheet.replace(/\.png$/, "-preview.jpg")}` : null;
+  const meta = readJsonSafe(`${dir}/wardrobe.json`) ?? {};
+  const onDisk = listDir(`${dir}/items`, isFile).filter((f) => /\.png$/i.test(f));
+  const items = onDisk.map((f) => {
+    const id = f.replace(/\.png$/i, "");
+    const m = meta.items?.[id] ?? {};
+    return { id, path: `${dir}/items/${f}`, kind: m.kind ?? null, description: m.description ?? null, basis: m.basis ?? null, set: m.set ?? null, mtime: mtime(`${dir}/items/${f}`) };
+  });
+  // attire sets: the distinct "set" tags other than "shared" (owner's rule: at least two per wardrobe);
+  // items without a tag (wardrobes made before the rule) count as one set
+  const tags = new Set(items.map((i) => i.set ?? "untagged").filter((s) => s !== "shared"));
+  return {
+    dir, sheet: sheet && `${dir}/${sheet}`, file: sheet, preview, sheets: sheets.map((f) => `${dir}/${f}`),
+    older: listDir(`${dir}/old`, isFile).filter((f) => /-wardrobe-v\d+.*\.png$/.test(f)).map((f) => `${dir}/old/${f}`),
+    items, listed: Object.keys(meta.items ?? {}).length, sets: [...tags],
+  };
+}
+/**
+ * Where a video's art stands, box by box on the Art tab (character sheets -> planned paintings -> clips),
+ * from the storyboard plan and this video's art approvals. null when the storyboard plans no paintings.
+ * The cast is every figure who is the main character or appears in two or more paintings, plus anyone
+ * who already has a folder in art/characters/.
+ */
+export function artReadiness(slug, gates = {}) {
+  const plan = planStatus(slug, gates.art);
+  if (!plan) return null;
+  const a = gates.art ?? {};
+  // characters the owner approved as they are (art.waived): a missing sheet or missing wardrobe items
+  // no longer block the paintings; the painting prompt describes what is missing instead
+  const waived = new Set(Object.keys(a.waived ?? {}));
+  const byFolder = new Map(characters().map((c) => [c.name, c]));
+  const count = new Map();
+  for (const i of plan.items) for (const f of new Set(i.figures)) count.set(f, (count.get(f) ?? 0) + 1);
+  const main = plan.items[0]?.figures?.[0] ?? null;
+  const cast = [...count.keys()].filter((f) => f === main || count.get(f) >= 2 || byFolder.has(characterFolder(f))).map((f) => {
+    const folder = characterFolder(f);
+    const c = byFolder.get(folder);
+    const wears = plan.items.some((i) => (i.wear?.[f] ?? []).length);
+    const sheetOk = !!c?.file && (a.sheets?.[folder] === c.file || (a.sheets?.[folder] === "approved" && /-sheet-v1\.png$/.test(c.file)));
+    const wardrobeOk = !wears || (!!c?.wardrobe?.file && a.wardrobes?.[folder] === c.wardrobe.file);
+    return { figure: f, folder, hasSheet: !!c?.file, sheetOk, wears, hasWardrobe: !!c?.wardrobe?.file, wardrobeOk };
+  });
+  // Every character the plan paints, in order of first appearance, for the Art tab's pick list: who
+  // already has a sheet (reused from art/characters/, made for an earlier video or this one), who
+  // needs one (main character or 2+ paintings), and who appears once (a sheet is the owner's choice).
+  const figures = [...count.keys()].map((f) => {
+    const folder = characterFolder(f);
+    const c = byFolder.get(folder);
+    const inCast = cast.find((x) => x.figure === f);
+    const items = plan.itemsToMake.filter((t) => t.startsWith(`${folder}/`)).map((t) => t.split("/")[1]);
+    return {
+      figure: f, folder, main: f === main, paintings: plan.items.filter((i) => i.figures.includes(f)).map((i) => i.id),
+      needsSheet: f === main || count.get(f) >= 2, hasSheet: !!c?.file, sheet: c?.sheet ?? null, preview: c?.preview ?? null,
+      sheetOk: inCast?.sheetOk ?? false, wears: inCast?.wears ?? false, hasWardrobe: !!c?.wardrobe?.file,
+      wardrobeOk: inCast?.wardrobeOk ?? true, itemsToMake: items,
+      // a sheet when there is none; a wardrobe when there is none, the plan's wear lacks items, or it
+      // has fewer than two attire sets (an add-on sheet with the second set)
+      wardrobeSets: c?.wardrobe?.sets ?? [],
+      canSheet: !c?.file, canWardrobe: !c?.wardrobe?.file || items.length > 0 || (c?.wardrobe?.sets?.length ?? 0) < 2,
+      canMake: !c?.file || !c?.wardrobe?.file || items.length > 0 || (c?.wardrobe?.sets?.length ?? 0) < 2,
+      waived: waived.has(folder),
+      // the Approve column: the sheet (or approved without one) and the wardrobe (or approved without it)
+      approved: (c?.file ? !!inCast?.sheetOk || (!inCast && a.sheets?.[folder] === c.file) : waived.has(folder))
+        && (c?.wardrobe?.file ? a.wardrobes?.[folder] === c.wardrobe.file && (!items.length || waived.has(folder)) : !(inCast?.wears) || waived.has(folder)),
+    };
+  });
+  const sheetsUnapproved = cast.filter((c) => c.hasSheet && !c.sheetOk).map((c) => c.folder);
+  const wardrobesUnapproved = cast.filter((c) => c.wears && c.hasWardrobe && !c.wardrobeOk).map((c) => c.folder);
+  const sheetsToMake = plan.sheetsNeeded.filter((f) => !waived.has(f));
+  const itemsToMake = plan.itemsToMake.filter((t) => !waived.has(t.split("/")[0]));
+  const wardrobeSheets = plan.wardrobeSheets.filter((f) => !waived.has(f));
+  const sheetsReady = !sheetsToMake.length && !wardrobeSheets.length && !itemsToMake.length && !sheetsUnapproved.length && !wardrobesUnapproved.length;
+  const pics = paintings(slug);
+  const paintingsToMake = plan.items.filter((i) => !i.files.length).map((i) => i.id);
+  const paintingsToReview = pics.filter((p) => a.paintings?.[p.file] !== "approved").map((p) => p.file);
+  const clipsToReview = clips(slug).filter((c) => a.clips?.[c.file] !== "approved").map((c) => c.file);
+  return {
+    cast, figures, sheetsToMake, wardrobeSheets, itemsToMake, waived: [...waived],
+    sheetsUnapproved, wardrobesUnapproved, sheetsReady,
+    paintingsToMake, paintingsToReview, paintingsReady: !paintingsToMake.length && !paintingsToReview.length && plan.items.every((i) => i.approved),
+    clipsToReview, artApproved: !!a.approvedAt,
+  };
+}
+
+/** Characters a video's art-notes mention (by folder name). */
+export function charactersFor(slug) {
+  const notes = artExtras(slug).notes;
+  const text = notes ? readText(notes).toLowerCase() : "";
+  return characters().filter((c) => text.includes(c.name.toLowerCase()));
+}
+
+// ---------- storyboards ----------
+export const sbRel = (slug) => `storyboards/${slug}.storyboard.json`;
+export const voicedRel = (slug) => `storyboards/${slug}.voiced.storyboard.json`;
+export const reportRel = (slug) => `storyboards/${slug}.voice-report.md`;
+export const previewRel = (slug) => `out/${slug}-preview.mp4`;
+/** Written by scripts/render.mjs --preview when the music is rendered on its own (out/<slug>-preview-music.wav). */
+export const previewMixRel = (slug) => `out/${slug}-preview.json`;
+/**
+ * The voiced storyboard's hash without its music level (audio.musicVolume / musicGapVolume), which the
+ * owner sets on the Preview card without a new render. Same computation as scripts/render.mjs.
+ */
+export function voicedMixHash(slug) {
+  const v = readJsonSafe(voicedRel(slug));
+  if (!v) return null;
+  if (v.audio) { delete v.audio.musicVolume; delete v.audio.musicGapVolume; }
+  return sha1(JSON.stringify(v));
+}
+/** The preview's separate music track, when it has one and it still matches the voiced storyboard. */
+export function previewMix(slug) {
+  const m = readJsonSafe(previewMixRel(slug));
+  if (!m?.stem || !exists(m.stem) || !exists(previewRel(slug))) return null;
+  return m;
+}
+/** The preview still shows the voiced storyboard (a music level saved since does not need a new render). */
+export function previewCurrent(slug) {
+  if (!exists(previewRel(slug)) || !exists(voicedRel(slug))) return false;
+  const m = previewMix(slug);
+  if (m?.voiced) return m.voiced === voicedMixHash(slug);
+  return mtime(previewRel(slug)) >= mtime(voicedRel(slug));
+}
+/**
+ * What a storyboard approval covers: everything except its background music choice
+ * (audio.music / audio.musicVolume), which is heard and approved at the preview, and, for planned
+ * pictures (visual.plan), everything but the plan and the on-screen text: filling in the painting
+ * (src, depth, camera, or a clip) after the art is approved keeps the approval; changing a brief does not.
+ * Storyboards without plans hash exactly as before.
+ */
+export function storyboardHash(slug) {
+  const sb = readJsonSafe(sbRel(slug));
+  if (!sb) return null;
+  if (sb.audio) { delete sb.audio.music; delete sb.audio.musicVolume; delete sb.audio.musicGapVolume; }
+  for (const s of sb.scenes ?? []) {
+    const v = s.visual;
+    if (v?.plan && (v.type === "painting" || v.type === "clip")) {
+      const { animate, ...plan } = v.plan; // the clip brief can be edited without a new plan approval
+      s.visual = { plan, title: v.title ?? null, caption: v.caption ?? null };
+    }
+  }
+  return sha1(JSON.stringify(sb));
+}
+
+/**
+ * The storyboard's planned paintings and how far the art is: per plan id, its files in
+ * art/videos/<slug>/ (scene-<id>.png, repaints scene-<id>-vN.png), the newest approved one, clips made
+ * from it (clip-scene-<id>*.mp4), and the files the storyboard uses. null when nothing is planned.
+ */
+export function planStatus(slug, artGate = {}) {
+  const plan = planOf(readJsonSafe(sbRel(slug)));
+  if (!plan.length) return null;
+  const pics = paintings(slug);
+  const vids = clips(slug);
+  const items = plan.map((p) => {
+    const re = new RegExp(`^scene-${escRe(p.id)}(?:-v(\\d+))?\\.(png|jpe?g|webp)$`, "i");
+    const files = pics.filter((f) => re.test(f.file))
+      .map((f) => ({ file: f.file, path: f.path, version: Number(f.file.match(re)[1] ?? 1), approved: artGate?.paintings?.[f.file] === "approved" }))
+      .sort((a, b) => a.version - b.version);
+    const best = [...files].reverse().find((f) => f.approved) ?? null;
+    const clipRe = new RegExp(`^clip-scene-${escRe(p.id)}(?:-v\\d+)*\\.mp4$`, "i");
+    const madeClips = vids.filter((c) => clipRe.test(c.file)).map((c) => ({ file: c.file, approved: artGate?.clips?.[c.file] === "approved" }));
+    const used = p.srcs.map((x) => x.split("/").pop());
+    // out of date: the storyboard shows an older painting than the newest approved one, or a clip not approved
+    const stale = used.some((u) => (/\.mp4$/i.test(u) ? !madeClips.some((c) => c.file === u && c.approved) : !!best && u !== best.file));
+    return {
+      id: p.id, brief: p.brief, figures: p.figures, wear: p.wear, animate: p.animate, setting: p.setting, clip: p.clip, scenes: p.scenes, seconds: Math.round(p.seconds * 10) / 10,
+      placeholders: p.placeholders, files, approved: best?.file ?? null, clips: madeClips, used, stale,
+    };
+  });
+  // Character sheets the plan needs and art/characters/ lacks: the main character (first figure of the
+  // first painting) and anyone in two or more paintings (art skill step 4), for the credit estimate.
+  const folder = (name) => name.toLowerCase().trim().replace(/\s+/g, "-");
+  const have = new Set(listDir("art/characters", isDir));
+  const count = new Map();
+  for (const i of items) for (const f of new Set(i.figures)) count.set(folder(f), (count.get(folder(f)) ?? 0) + 1);
+  const main = items[0]?.figures?.[0] ? folder(items[0].figures[0]) : null;
+  const sheetsNeeded = [...count.keys()].filter((f) => (f === main || count.get(f) >= 2) && !have.has(f));
+  // Wardrobe items the plan asks for that don't exist yet; a figure with no wardrobe at all needs a new
+  // wardrobe sheet, one whose wardrobe lacks some items needs an add-on sheet (20 credits each).
+  const toMake = itemsToMake(plan);
+  const wardrobeSheets = [...new Set(toMake.map((t) => t.folder))];
+  return {
+    items,
+    sheetsNeeded,
+    itemsToMake: toMake.map((t) => `${t.folder}/${t.item}`),
+    wardrobeSheets,
+    placeholders: items.reduce((n, i) => n + i.placeholders, 0),
+    made: items.filter((i) => i.files.length).length,
+    approved: items.filter((i) => i.approved).length,
+    stale: items.filter((i) => i.stale).map((i) => i.id),
+  };
+}
+/** A storyboard gate still matches: today's hash, or the whole-file hash older approvals stored. */
+export const storyboardGateMatches = (slug, gateHash) => !!gateHash && (gateHash === storyboardHash(slug) || gateHash === fileHash(sbRel(slug)));
+
+// ---------- music (per-video scores made by scripts/music/make_score.py) ----------
+export const MUSIC_KEYS = { G2: 98.0, A2: 110.0, Bb2: 116.54, B2: 123.47, C3: 130.81, Db3: 138.59, D3: 146.83, Eb3: 155.56, E3: 164.81, F3: 174.61, G3: 196.0 };
+export const MUSIC_STYLES = {
+  hindu: { label: "Hindu", instruments: "bansuri flute theme, sitar drone and fills, slow strings, hand drums" },
+  greek: { label: "Greek", instruments: "oboe (aulos) theme, pan flute, harp (lyre), strings, frame drums, brass at the climax" },
+  norse: { label: "Norse", instruments: "fiddle theme (cello intro), choir and slow strings, low drone, pizzicato, taiko and timpani, French horn at the climax" },
+  egyptian: { label: "Egyptian", instruments: "shanai (mizmar) theme, nylon guitar (oud) ostinato, strings, doum-tek drums, horn at the climax" },
+  japanese: { label: "Japanese", instruments: "shakuhachi theme, koto, soft strings, taiko and wood block" },
+  celtic: { label: "Celtic", instruments: "whistle theme, harp, strings, bodhran, horn at the climax" },
+};
+export const MUSIC_SCRIPT = "scripts/music/make_score.py";
+/**
+ * Where a video's score peaks: the first scene of a planned clip candidate (the plan's key action
+ * beats) that starts after 30% of the video, through the following clip-candidate scenes while they
+ * end before 75% of it (at least two scenes). null without a plan or candidates (the score then
+ * puts its climax at about two thirds).
+ */
+export function autoClimax(slug) {
+  const sb = readJsonSafe(sbRel(slug));
+  const scenes = sb?.scenes ?? [];
+  const total = scenes.reduce((s, x) => s + Number(x.durationSec ?? 0), 0);
+  if (!total) return null;
+  let t = 0;
+  const rows = scenes.map((s) => { const r = { id: s.id, start: t, end: t + Number(s.durationSec ?? 0), clip: !!s.visual?.plan?.clip }; t = r.end; return r; });
+  const first = rows.findIndex((r) => r.clip && r.start >= 0.3 * total);
+  if (first < 0) return null;
+  let n = 1;
+  while (first + n < rows.length && rows[first + n].clip && rows[first + n].end <= 0.75 * total) n++;
+  return { scene: rows[first].id, scenes: Math.max(2, Math.min(n, rows.length - first)) };
+}
+// Words that point to a mythology. Names of 3 letters or fewer are matched case-sensitively.
+const MYTH_WORDS = {
+  greek: ["Zeus", "Hera", "Athena", "Apollo", "Hades", "Poseidon", "Prometheus", "Epimetheus", "Pandora", "Hesiod", "Homer", "Ovid", "Olympus", "Titan", "Medusa", "Perseus", "Minotaur", "Minos", "Arachne", "Theogony", "Iliad", "Odyssey", "Metamorphoses", "Apollodorus", "Achilles", "Midas", "Icarus", "Daedalus", "Narcissus", "Persephone", "Sisyphus", "Theoi", "Greek"],
+  norse: ["Odin", "Thor", "Loki", "Freya", "Freyja", "Baldr", "Edda", "Asgard", "Valhalla", "Fenrir", "Jörmungandr", "Jormungandr", "Sleipnir", "Ragnarök", "Ragnarok", "Yggdrasil", "Gylfaginning", "Skáldskaparmál", "Mjölnir", "Norse"],
+  egyptian: ["Osiris", "Isis", "Horus", "Anubis", "Sekhmet", "Hathor", "Thoth", "Ptah", "Amun", "Egypt", "Egyptian", "Pharaoh", "Nile", "Duat", "Heavenly Cow", "Ra", "Set"],
+  hindu: ["Ramayana", "Mahabharata", "Valmiki", "Vishnu", "Shiva", "Brahma", "Rama", "Ravana", "Hanuman", "Krishna", "Arjuna", "Karna", "Ganesha", "Parvati", "Lakshmi", "Saraswati", "Indra", "Purana", "Veda", "Lanka", "Kumbhakarna", "Vibhishana", "Garuda", "Duryodhana", "Chalisa", "Ramcharitmanas", "Sita", "Hindu"],
+  japanese: ["Amaterasu", "Susanoo", "Izanagi", "Izanami", "Kojiki", "Nihon Shoki", "Shinto", "Tsukuyomi", "Orochi", "Kitsune", "Raijin", "Fujin", "Japan", "Japanese"],
+  celtic: ["Cú Chulainn", "Cu Chulainn", "Morrígan", "Morrigan", "Mabinogion", "Dagda", "Brigid", "Tuatha", "Lugh", "Fionn", "Selkie", "Banshee", "Celtic", "Irish", "Welsh"],
+};
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Which mythology a video is about, from its idea, script and backlog row; null if nothing matches. */
+export function detectMythology(n, slug) {
+  const parts = [];
+  if (exists(ideaRel(n, slug))) parts.push(readText(ideaRel(n, slug)));
+  if (exists(scriptRel(n, slug))) parts.push(readText(scriptRel(n, slug)));
+  const score = Object.fromEntries(Object.keys(MYTH_WORDS).map((k) => [k, 0]));
+  const hits = {};
+  const card = backlog(n).cards.find((c) => c.started === slug);
+  if (card?.myth) {
+    const k = Object.keys(MYTH_WORDS).find((m) => card.myth.toLowerCase().startsWith(m.slice(0, 4)));
+    if (k) { score[k] += 20; hits[k] = [`backlog: ${card.myth}`]; }
+  }
+  const text = parts.join("\n");
+  for (const [k, words] of Object.entries(MYTH_WORDS)) for (const w of words) {
+    const re = new RegExp(`(?<!\\p{L})${escRe(w)}(?!\\p{L})`, w.length <= 3 ? "gu" : "giu");
+    const c = (text.match(re) ?? []).length;
+    if (c) { score[k] += c; (hits[k] ??= []).push(w); }
+  }
+  const best = Object.entries(score).sort((a, b) => b[1] - a[1])[0];
+  if (!best || best[1] === 0) return null;
+  return { style: best[0], because: (hits[best[0]] ?? []).slice(0, 4) };
+}
+/** This video's own tracks: renderer/public/assets/<slug>/music-*.wav (music.wav is the copied niche default). */
+export function musicTracks(slug) {
+  const dir = `renderer/public/assets/${slug}`;
+  return listDir(dir, isFile).filter((f) => /^music-.+\.(wav|mp3|ogg)$/i.test(f)).map((f) => {
+    const m = f.match(/^music-([a-z]+)-([a-z0-9]+)(?:-b(\d+))?-s(\d+)(?:-(\d+)s)?\./i);
+    // a score (make_score.py) has "score" in the key's place and a sidecar <name>.json with its settings
+    const side = m?.[2] === "score" ? readJsonSafe(`${dir}/${f.replace(/\.\w+$/, ".json")}`) : null;
+    return { file: f, path: `${dir}/${f}`, src: `assets/${slug}/${f}`, mtime: mtime(`${dir}/${f}`),
+      kind: m?.[2] === "score" ? "score" : "loop",
+      score: side ? { mode: side.mode ?? null, key: side.key ?? null, bpm: side.bpm ?? null, climax: side.climax ?? null, sections: side.sections ?? [], license: side.license ?? null } : null,
+      style: m?.[1] ?? null, key: m ? (m[2] === "auto" ? "auto" : Object.keys(MUSIC_KEYS).find((k) => k.toLowerCase() === m[2]) ?? m[2]) : null,
+      bells: m?.[3] ? +m[3] : null, seed: m ? +m[4] : null, seconds: m?.[5] ? +m[5] : null };
+  });
+}
+
+export function storyboardSlugs() {
+  return listDir("storyboards", isFile).filter((f) => f.endsWith(".storyboard.json") && !f.endsWith(".voiced.storyboard.json"))
+    .map((f) => f.replace(/\.storyboard\.json$/, ""));
+}
+
+// ---------- FinalCut ----------
+export function finalFolders() {
+  return listDir("FinalCut", isDir).map((d) => {
+    const meta = readJsonSafe(`FinalCut/${d}/video.json`) ?? {};
+    const files = listDir(`FinalCut/${d}`, isFile);
+    const versions = files.map((f) => f.match(/^(.+)-v(\d+)\.mp4$/)).filter((m) => m && m[1] === meta.slug)
+      .map((m) => ({ file: m[0], n: +m[2], path: `FinalCut/${d}/${m[0]}`, mtime: mtime(`FinalCut/${d}/${m[0]}`) }))
+      .sort((a, b) => a.n - b.n);
+    return {
+      folder: `FinalCut/${d}`, name: d, meta, versions,
+      details: files.includes("upload-details.txt") ? `FinalCut/${d}/upload-details.txt` : null,
+      thumbs: ["thumbnail-vertical-1080x1920.jpg", "thumbnail-16x9-1280x720.jpg"].filter((t) => files.includes(t)).map((t) => `FinalCut/${d}/${t}`),
+    };
+  });
+}
+export const finalFor = (slug) => finalFolders().find((f) => f.meta.slug === slug) ?? null;
+
+// ---------- markdown tables ----------
+export const stripMd = (s) => (s ?? "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1").replace(/`(.+?)`/g, "$1").trim();
+const cells = (line) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+/** Every pipe table in a markdown file, with the line number of each row (0-based). */
+export function parseTables(md) {
+  const lines = md.split(/\r?\n/);
+  const tables = [];
+  let heading = "";
+  for (let i = 0; i < lines.length; i++) {
+    const h = lines[i].match(/^#{1,6}\s+(.+)/);
+    if (h) heading = h[1].trim();
+    if (/^\s*\|/.test(lines[i]) && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1] ?? "")) {
+      const t = { heading, headers: cells(lines[i]), rows: [], lines: [] };
+      i += 2;
+      while (i < lines.length && /^\s*\|/.test(lines[i])) { t.rows.push(cells(lines[i])); t.lines.push(i); i++; }
+      tables.push(t);
+      i--;
+    }
+  }
+  return tables;
+}
+
+// ---------- backlog ----------
+const col = (headers, re) => headers.findIndex((h) => re.test(h));
+export function backlog(n) {
+  const rel = `ideas/${n}/backlog.md`;
+  if (!exists(rel)) return { path: null, cards: [] };
+  const md = readText(rel);
+  const cards = [];
+  for (const t of parseTables(md)) {
+    const h = t.headers;
+    const iTopic = col(h, /^topic$/i);
+    if (iTopic < 0) continue;
+    const pick = (re) => { const i = col(h, re); return i; };
+    const idx = {
+      known: pick(/everyone knows/i), reason: pick(/reason/i), source: pick(/source/i),
+      hook: pick(/hook/i), myth: pick(/^myth/i), watch: pick(/watch out/i),
+    };
+    t.rows.forEach((r, k) => {
+      const rawTopic = r[iTopic] ?? "";
+      const started = rawTopic.match(/→ started ([a-z0-9-]+)/)?.[1] ?? null;
+      const get = (i) => (i >= 0 ? stripMd(r[i]) : "");
+      cards.push({
+        line: t.lines[k], group: t.heading,
+        topic: stripMd(rawTopic.replace(/→ started [a-z0-9-]+/, "")),
+        everyoneKnows: get(idx.known), reason: get(idx.reason), source: get(idx.source),
+        hook: get(idx.hook), myth: get(idx.myth), watch: get(idx.watch), started,
+      });
+    });
+  }
+  return { path: rel, cards };
+}
+
+/** The worksheet code block from niches/<n>/script-guide.md ("## <n>. Worksheet"). */
+export function worksheet(n) {
+  const rel = `niches/${n}/script-guide.md`;
+  if (!exists(rel)) return null;
+  const md = readText(rel);
+  const m = md.match(/^##\s+\d*\.?\s*Worksheet[^\n]*\n[\s\S]*?```[^\n]*\n([\s\S]*?)```/m);
+  return m ? m[1].replace(/\s+$/, "") : null;
+}
+
+// ---------- upload-details.txt ----------
+/**
+ * Sections people copy: YouTube title, description, tags, Instagram caption. Each has the
+ * line range of its body so it can be replaced on edit. Returns null if the layout is unknown.
+ */
+export function parseUploadDetails(text) {
+  const lines = text.split(/\r?\n/);
+  const find = (re, from = 0) => { for (let i = from; i < lines.length; i++) if (re.test(lines[i])) return i; return -1; };
+  const untilBlank = (start) => { let e = start; while (e < lines.length && lines[e].trim() !== "") e++; return e; };
+  const iTitle = find(/^TITLE\b/);
+  const iDesc = find(/^DESCRIPTION\s*$/);
+  const iTags = find(/^TAGS\b/);
+  const iIg = find(/^INSTAGRAM\b/);
+  const iCap = find(/^CAPTION\s*$/, Math.max(0, iIg));
+  if ([iTitle, iDesc, iTags, iCap].some((i) => i < 0)) return null;
+  let descEnd = iTags;
+  while (descEnd > iDesc + 1 && lines[descEnd - 1].trim() === "") descEnd--;
+  let capEnd = lines.length;
+  while (capEnd > iCap + 1 && lines[capEnd - 1].trim() === "") capEnd--;
+  const sec = (key, label, s, e) => ({ key, label, start: s, end: e, text: lines.slice(s, e).join("\n") });
+  return [
+    sec("title", "YouTube title", iTitle + 1, untilBlank(iTitle + 1)),
+    sec("description", "YouTube description", iDesc + 1, descEnd),
+    sec("tags", "YouTube tags", iTags + 1, untilBlank(iTags + 1)),
+    sec("caption", "Instagram caption", iCap + 1, capEnd),
+  ];
+}
+export function setUploadSection(text, key, body) {
+  const secs = parseUploadDetails(text);
+  if (!secs) throw new Error("upload-details.txt layout not recognised");
+  const s = secs.find((x) => x.key === key);
+  if (!s) throw new Error(`unknown section ${key}`);
+  const lines = text.split(/\r?\n/);
+  lines.splice(s.start, s.end - s.start, ...body.replace(/\s+$/, "").split(/\r?\n/));
+  if (key === "title") {
+    const i = s.start - 1;
+    const len = [...body.trim().split(/\r?\n/)[0]].length;
+    lines[i] = lines[i].replace(/\(\d+ characters\)/, `(${len} characters)`);
+  }
+  return lines.join("\n");
+}
+
+// ---------- misc ----------
+export function nicheMusicTracks() {
+  return listNiches().flatMap((n) => listDir(`niches/${n}/music`, isFile).filter((f) => /\.(wav|mp3|ogg)$/i.test(f))
+    .map((f) => ({ niche: n, path: `niches/${n}/music/${f}` })));
+}
+/**
+ * Every video's own tunes (music-*.wav made by make_theme.py), in renderer/public/assets/<slug>/ or, once a
+ * video is archived, archive/renderer-assets/<slug>/. `used` marks the take its storyboard plays.
+ */
+export function videoMusicTracks() {
+  return storyboardSlugs().flatMap((slug) => {
+    const sb = readJsonSafe(sbRel(slug));
+    const used = sb?.audio?.music ? sb.audio.music.split("/").pop() : null;
+    return ["renderer/public/assets", "archive/renderer-assets"].flatMap((root) =>
+      listDir(`${root}/${slug}`, isFile).filter((f) => /^music-.+\.(wav|mp3|ogg)$/i.test(f)).map((f) => ({
+        slug, niche: sb?.meta?.niche ?? null, title: sb?.meta?.title ?? slug, file: f, path: `${root}/${slug}/${f}`,
+        archived: root.startsWith("archive"), used: f === used, mtime: mtime(`${root}/${slug}/${f}`),
+      })));
+  }).sort((a, b) => (a.slug === b.slug ? Number(b.used) - Number(a.used) || b.mtime - a.mtime : a.slug.localeCompare(b.slug)));
+}
+export function testRenders() {
+  return listDir("out/experiments", isFile).filter((f) => f.endsWith(".mp4")).map((f) => ({ path: `out/experiments/${f}`, mtime: mtime(`out/experiments/${f}`) }));
+}
+export { toRel, basename };

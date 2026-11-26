@@ -1,0 +1,312 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Sleipnir: The Horse Born of a Broken Oath",
+    "slug": "sleipnir",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.2,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "music": "assets/sleipnir/music-norse-score-s42-71s.wav",
+    "musicVolume": 0.23
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "intro",
+      "clip": "intro",
+      "narration": "Have you ever wondered why?",
+      "durationSec": 2.5,
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "1-hook-sleipnir",
+          "brief": "Sleipnir, the grey eight-legged horse, stands alone and proud in the great timber hall-yard of Asgard at dusk, seen from the front and slightly low, all eight legs clearly visible (four pairs, set evenly under the body), grey coat in angular carved-wood planes, a plain saddle with girths on his back but no rider. Behind him the carved gables and dragon-headed roof-ridges of the gods' hall, and a darkening sky with the first stars. Mood: majestic, mysterious, a question. Warm golden key light on his head and shoulders, violet-indigo shadows under the hall roofs. Head and chest in the upper two-thirds; the bottom fifth is ground and shadow.",
+          "figures": [
+            "Sleipnir"
+          ],
+          "clip": false,
+          "animate": "Sleipnir tosses his head and shakes out his dark mane, steps forward on his eight legs, stamps a hoof and turns to face us, ears pricked, breath misting. Torch flames flicker and throw sparks; wind lifts his mane and tail and blows dust across the yard; dusk clouds drift over the carved gables as the first stars appear. Slow push in."
+        },
+        "src": "assets/sleipnir/clip-scene-1-hook-sleipnir.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "hook",
+      "narration": "Odin's best horse was born from a trick. Whose trick, and why?",
+      "durationSec": 5.5,
+      "source": "Loke later bears a foal, grey, eight-footed, \"the best horse among gods and men\"; Sleipner \"belongs to Odin\" — Prose Edda (Anderson), Gylfaginning §43 and §15",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "1-hook-sleipnir",
+          "brief": "Sleipnir, the grey eight-legged horse, stands alone and proud in the great timber hall-yard of Asgard at dusk, seen from the front and slightly low, all eight legs clearly visible (four pairs, set evenly under the body), grey coat in angular carved-wood planes, a plain saddle with girths on his back but no rider. Behind him the carved gables and dragon-headed roof-ridges of the gods' hall, and a darkening sky with the first stars. Mood: majestic, mysterious, a question. Warm golden key light on his head and shoulders, violet-indigo shadows under the hall roofs. Head and chest in the upper two-thirds; the bottom fifth is ground and shadow.",
+          "figures": [
+            "Sleipnir"
+          ],
+          "clip": false,
+          "animate": "Sleipnir tosses his head and shakes out his dark mane, steps forward on his eight legs, stamps a hoof and turns to face us, ears pricked, breath misting. Torch flames flicker and throw sparks; wind lifts his mane and tail and blows dust across the yard; dusk clouds drift over the carved gables as the first stars appear. Slow push in."
+        },
+        "title": "Sleipnir",
+        "src": "assets/sleipnir/clip-scene-1-hook-sleipnir.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "builder",
+      "narration": "In the Prose Edda, a builder offers the gods a fortress.",
+      "durationSec": 5,
+      "source": "A builder offers the gods a strong fortress and asks Freyja, the sun and the moon as his price — Prose Edda (Anderson), Gylfaginning §43 (usually cited as ch. 42)",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "2-offer",
+          "brief": "In a stone-flagged council place at the edge of Asgard, a broad-shouldered stranger, the builder, stands before three seated gods and offers them a fortress with an open hand, while his other hand points toward a bare hill-top where the wall will rise. He looks like a plain human craftsman: weathered face, short dark beard, a rough brown work tunic, leather belt, no sign yet that he is a giant. Freyja stands beside the gods, a fair young goddess in a long gold-trimmed gown of deep rose, her hair loose in warm amber, hands clasped, watching him; the gods around her wear furs and cloaks in blues and greys (describe every figure fully; they must not resemble each other). High in the sky behind them, the sun and a pale moon hang together over the hill. Camera at eye level, the builder left of centre, hill and sky behind. Mood: curious, a bargain being struck. Golden light from the upper right, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Builder",
+            "Freyja"
+          ],
+          "clip": false,
+          "animate": "The builder strides forward and sweeps his arm across the bare hill as if raising its walls, then turns and points boldly at Freyja and up at the sun and moon. Freyja draws back, hands to her chest; the seated gods straighten, lean together and trade uneasy looks. Wind ripples her hair, the cloaks and the hill grass; clouds drift past the sun. Slow push in."
+        },
+        "title": "A fortress",
+        "src": "assets/sleipnir/clip-scene-2-offer.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "price",
+      "narration": "His price is Freyja, the sun and the moon.",
+      "durationSec": 4.2,
+      "source": "A builder offers the gods a strong fortress and asks Freyja, the sun and the moon as his price — Prose Edda (Anderson), Gylfaginning §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "2-offer",
+          "brief": "In a stone-flagged council place at the edge of Asgard, a broad-shouldered stranger, the builder, stands before three seated gods and offers them a fortress with an open hand, while his other hand points toward a bare hill-top where the wall will rise. He looks like a plain human craftsman: weathered face, short dark beard, a rough brown work tunic, leather belt, no sign yet that he is a giant. Freyja stands beside the gods, a fair young goddess in a long gold-trimmed gown of deep rose, her hair loose in warm amber, hands clasped, watching him; the gods around her wear furs and cloaks in blues and greys (describe every figure fully; they must not resemble each other). High in the sky behind them, the sun and a pale moon hang together over the hill. Camera at eye level, the builder left of centre, hill and sky behind. Mood: curious, a bargain being struck. Golden light from the upper right, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Builder",
+            "Freyja"
+          ],
+          "clip": false,
+          "animate": "The builder strides forward and sweeps his arm across the bare hill as if raising its walls, then turns and points boldly at Freyja and up at the sun and moon. Freyja draws back, hands to her chest; the seated gods straighten, lean together and trade uneasy looks. Wind ripples her hair, the cloaks and the hill grass; clouds drift past the sun. Slow push in."
+        },
+        "title": "Freyja, the sun, the moon",
+        "src": "assets/sleipnir/clip-scene-2-offer.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "loki-stallion",
+      "narration": "Loki talks the gods into letting him use his stallion.",
+      "durationSec": 4.6,
+      "source": "Loki persuades the gods to let the builder use his stallion — Prose Edda (Anderson), \"at the suggestion of Loke this was granted him\", §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "3-stallion",
+          "brief": "On the hill-top building site, the strong stallion Svadilfari (a powerful dark bay horse, thick-necked, harnessed with rope traces) drags a huge block of rough stone on a wooden sledge up the slope, the half-raised wall beside him. In the foreground, Loki, a fair and beautiful-faced slim man with sharp features, long flame-red hair and a sly half-smile, in a tight green-and-black tunic with a short cloak, leans toward two grave gods and talks them round, one hand open in persuasion (the gods are in blue and grey furs; Loki must look nothing like the builder, who stands small in the background in a brown tunic, watching his horse). Camera slightly low, Loki and gods in the foreground, stallion and stone in the middle ground, the pale sky behind. Mood: scheming, easy charm. Warm golden light from the left, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Loki",
+            "Svadilfari",
+            "Builder"
+          ],
+          "clip": false,
+          "animate": "Loki leans in close, smiling, talking fast, spreads his arms wide and nods back at the stallion. The old god strokes his beard and slowly nods; the younger one frowns, then gives in. Behind them Svadilfari heaves the stone sledge up the slope, head low, hooves churning dust, ropes taut; the builder watches from the wall. Wind tosses Loki's hair and the cloaks; clouds drift. Slow pan."
+        },
+        "title": "Loki",
+        "src": "assets/sleipnir/clip-scene-3-stallion.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "blame",
+      "narration": "Near summer, the gods blame Loki. He swears the builder will lose his pay.",
+      "durationSec": 6.3,
+      "source": "Three days before summer the gods blame Loki, who swears the builder will lose his wages — Prose Edda (Anderson), §43 (paraphrase)",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "4-blame-loki",
+          "brief": "Inside the gods' timber hall at night, firelight on the walls. A circle of angry gods in blue, grey and white furs, one with a raised fist, close in on Loki, who stands alone in the centre in his green-and-black tunic, red hair, one hand raised in an oath, calm and a little amused, eyes lowered. In the dark window behind them the nearly finished wall of the fortress shows against the late-winter sky. Camera at eye level, Loki centred, gods crowding in from both sides. Mood: tense, a threat and a vow. Warm hearth light from below left, violet-indigo shadows on the beams. Faces in the upper two-thirds.",
+          "figures": [
+            "Loki"
+          ],
+          "clip": false,
+          "animate": "The gods close in on Loki, one jabbing a finger at him, another clenching a fist, mouths moving in anger. Loki steps back, lifts his chin, smiles and raises his oath-hand as he swears; the gods pause, trade looks and draw back. The hearth fire leaps and spits embers, light flickering on faces; smoke curls up to the beams; night clouds slide past the tower. Slow push in on Loki."
+        },
+        "title": "He swears an oath",
+        "src": "assets/sleipnir/clip-scene-4-blame-loki.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "mare",
+      "narration": "Then a mare runs out of the woods and neighs at the stallion. It breaks loose.",
+      "durationSec": 6.7,
+      "source": "A mare runs out of the woods and neighs at the stallion, which breaks loose — Prose Edda (Anderson), \"a mare suddenly ran out of the woods to the horse and began to neigh at him\", §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "5-mare",
+          "brief": "At dusk at the edge of a dark pine wood, a slender pale-chestnut mare bursts out between the trees, mane flying, neck stretched toward the stallion. Svadilfari, the powerful dark bay, rears at the end of his harness, rope traces snapping, a block of stone on its sledge behind him. In the background left, the builder, small in his brown tunic, lunges to grab the traces. Camera at eye level and low, the two horses facing each other across the gap, the half-built wall rising behind the stallion. Mood: sudden, wild. Last warm light on the horses, violet-indigo shadows in the wood. Heads and rearing forelegs in the upper two-thirds.",
+          "figures": [
+            "Svadilfari",
+            "Builder"
+          ],
+          "clip": true,
+          "animate": "The mare runs out of the trees toward the stallion and neighs; Svadilfari rears, snaps his traces and wheels after her. Fast push in."
+        },
+        "title": "A mare",
+        "src": "assets/sleipnir/clip-scene-5-mare.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "rage",
+      "narration": "The builder rages, and shows himself a giant.",
+      "durationSec": 3.8,
+      "source": "The builder is shown to be a giant — Prose Edda (Anderson), §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "6-giant-thor",
+          "brief": "Below the unfinished wall, the builder has swollen into his true shape: a towering giant with a grey-blue skin of weathered rock, a heavy brow and tangled black beard, his brown tunic torn at the shoulders, a roaring mouth, huge fists raised. Thor, a mighty red-bearded god in a dark-red tunic and leather belt, strides in from the right and swings the hammer Mjolnir high over his head, ready to strike. Small gods stand behind Thor in grey and blue. Camera low, looking up at the giant, the hammer at the top of the frame. Mood: violent, a bargain ending. Harsh golden light from the left, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Builder",
+            "Thor"
+          ],
+          "clip": true,
+          "animate": "The giant roars and swings his fists; Thor swings Mjolnir down in one great arc and the blow lands on the giant's head; dust bursts from the stone ground. Fast push in."
+        },
+        "title": "A giant",
+        "src": "assets/sleipnir/clip-scene-6-giant-thor.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "oaths",
+      "narration": "The gods ignore their oaths, and Thor kills him.",
+      "durationSec": 4.2,
+      "source": "The gods \"did not heed their oaths\", and Thor kills him with Mjolner — Prose Edda (Anderson), §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "6-giant-thor",
+          "brief": "Below the unfinished wall, the builder has swollen into his true shape: a towering giant with a grey-blue skin of weathered rock, a heavy brow and tangled black beard, his brown tunic torn at the shoulders, a roaring mouth, huge fists raised. Thor, a mighty red-bearded god in a dark-red tunic and leather belt, strides in from the right and swings the hammer Mjolnir high over his head, ready to strike. Small gods stand behind Thor in grey and blue. Camera low, looking up at the giant, the hammer at the top of the frame. Mood: violent, a bargain ending. Harsh golden light from the left, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Builder",
+            "Thor"
+          ],
+          "clip": true,
+          "animate": "The giant roars and swings his fists; Thor swings Mjolnir down in one great arc and the blow lands on the giant's head; dust bursts from the stone ground. Fast push in."
+        },
+        "title": "Oaths ignored",
+        "src": "assets/sleipnir/clip-scene-6-giant-thor.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "foal",
+      "narration": "Later, Loki bears a foal: grey, eight-footed, the best horse among gods and men.",
+      "durationSec": 6.3,
+      "source": "Loki later bears a foal, grey, eight-footed, \"the best horse among gods and men\" — Prose Edda (Anderson), \"bore a foal\"; \"It was gray, and had eight feet\", §43",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "7-foal",
+          "brief": "In a quiet stable of the gods at first light, a newborn grey foal stands on trembling legs in the straw, with eight legs clearly visible (four pairs, set evenly under the body), its coat grey in angular carved-wood planes. Loki, in his green-and-black tunic with red hair, kneels beside the foal with one hand on its flank, looking at it with wary, quiet wonder. Dust in a shaft of dawn light from a high window. Camera low and close, the foal in the centre, Loki at the left. Mood: strange, tender, a wonder. Warm golden dawn light on the foal, violet-indigo shadows in the corners. Faces and the foal's head in the upper two-thirds.",
+          "figures": [
+            "Sleipnir",
+            "Loki"
+          ],
+          "clip": true,
+          "animate": "The grey foal rises on its eight trembling legs and takes a first step in the straw; Loki rests a hand on its flank; dust swirls in the dawn light. Slow push in."
+        },
+        "title": "Eight-footed",
+        "src": "assets/sleipnir/clip-scene-7-foal-v2.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "verdict-1",
+      "narration": "They will say the gods outwitted a giant.",
+      "durationSec": 3.8,
+      "source": "The gods broke their oaths; the Völuspá says oaths were no longer held sacred — Prose Edda (Anderson), §43; Poetic Edda (Thorpe), Völuspá 30",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "1-hook-sleipnir",
+          "brief": "Sleipnir, the grey eight-legged horse, stands alone and proud in the great timber hall-yard of Asgard at dusk, seen from the front and slightly low, all eight legs clearly visible (four pairs, set evenly under the body), grey coat in angular carved-wood planes, a plain saddle with girths on his back but no rider. Behind him the carved gables and dragon-headed roof-ridges of the gods' hall, and a darkening sky with the first stars. Mood: majestic, mysterious, a question. Warm golden key light on his head and shoulders, violet-indigo shadows under the hall roofs. Head and chest in the upper two-thirds; the bottom fifth is ground and shadow.",
+          "figures": [
+            "Sleipnir"
+          ],
+          "clip": false,
+          "animate": "Sleipnir tosses his head and shakes out his dark mane, steps forward on his eight legs, stamps a hoof and turns to face us, ears pricked, breath misting. Torch flames flicker and throw sparks; wind lifts his mane and tail and blows dust across the yard; dusk clouds drift over the carved gables as the first stars appear. Slow push in."
+        },
+        "src": "assets/sleipnir/clip-scene-1-hook-sleipnir.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "verdict-2",
+      "narration": "But the truth is, they broke their oaths, and the best horse was born of it.",
+      "durationSec": 7.1,
+      "source": "The gods broke their oaths; the Völuspá says oaths were no longer held sacred — Prose Edda (Anderson), §43; Poetic Edda (Thorpe), Völuspá 30",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "8-broken-wall",
+          "brief": "Sleipnir, the grey eight-legged horse, stands in the foreground at twilight before the broken outer wall of the gods' burg: gaps and tumbled stone blocks in the great wall (the Völuspá says the outer wall was broken). All eight legs clearly visible (four pairs, set evenly under the body), grey coat in angular carved-wood planes, plain saddle, no rider. Camera low and wide, horse left of centre, the broken wall rising behind him against a violet sky. Mood: sober, a price paid. Last golden light on the horse and the ragged top of the wall, violet-indigo shadows in the gaps. Head and body in the upper two-thirds; the bottom fifth is rubble and shadow.",
+          "figures": [
+            "Sleipnir"
+          ],
+          "clip": false,
+          "animate": "Sleipnir picks his way forward over the rubble on his eight legs, stops, lifts his head and looks back at the broken wall, mane and tail streaming in the wind. Loose stones slide and dust trickles from the gaps in the wall; dusk clouds race across the violet sky as the last golden light fades. Slow pull out."
+        },
+        "title": "Broken oaths",
+        "src": "assets/sleipnir/clip-scene-8-broken-wall.mp4",
+        "clipSec": 5
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "Every myth hides a reason, and every reason tells a story.",
+      "durationSec": 5,
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "1-hook-sleipnir",
+          "brief": "Sleipnir, the grey eight-legged horse, stands alone and proud in the great timber hall-yard of Asgard at dusk, seen from the front and slightly low, all eight legs clearly visible (four pairs, set evenly under the body), grey coat in angular carved-wood planes, a plain saddle with girths on his back but no rider. Behind him the carved gables and dragon-headed roof-ridges of the gods' hall, and a darkening sky with the first stars. Mood: majestic, mysterious, a question. Warm golden key light on his head and shoulders, violet-indigo shadows under the hall roofs. Head and chest in the upper two-thirds; the bottom fifth is ground and shadow.",
+          "figures": [
+            "Sleipnir"
+          ],
+          "clip": false,
+          "animate": "Sleipnir tosses his head and shakes out his dark mane, steps forward on his eight legs, stamps a hoof and turns to face us, ears pricked, breath misting. Torch flames flicker and throw sparks; wind lifts his mane and tail and blows dust across the yard; dusk clouds drift over the carved gables as the first stars appear. Slow push in."
+        },
+        "src": "assets/sleipnir/clip-scene-1-hook-sleipnir.mp4",
+        "clipSec": 5
+      }
+    }
+  ]
+}

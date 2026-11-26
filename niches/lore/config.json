@@ -1,0 +1,74 @@
+{
+  "name": "lore",
+  "format": {
+    "minSec": 35,
+    "maxSec": 70,
+    "wordsPerSecond": 2.4,
+    "maxHookWords": 16,
+    "maxOnScreenWords": 8,
+    "maxSentenceWords": 22,
+    "maxPaintings": 10,
+    "visualTypes": [
+      "text",
+      "stat",
+      "figure",
+      "scene",
+      "painting",
+      "clip"
+    ]
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "tts": {
+    "engine": "kokoro",
+    "voice": "af_nicole",
+    "speed": 1.2,
+    "lang": "en-us",
+    "align": "whisper"
+  },
+  "accuracy": {
+    "sourcesRequired": true,
+    "acceptableSources": "Primary texts in published translations, plus museum or university sites and encyclopedias. Indian: Valmiki Ramayana, Ramcharitmanas, Mahabharata, the Puranas, Hanuman Chalisa. Greek: Hesiod (Theogony, Works and Days), Homer, Ovid (Metamorphoses), Apollodorus (Library), Statius (Achilleid) (e.g. Theoi.com, Perseus, Loeb). Norse: Prose Edda (Gylfaginning, Skaldskaparmal), Poetic Edda. Egyptian: Book of the Heavenly Cow and other texts in published translation. Popular retellings must be labelled as tradition, not scripture; blogs, fan wikis and AI summaries never count as the only source."
+  },
+  "language": {
+    "bannedPhrases": [
+      "in today's video",
+      "let's dive in",
+      "game-changer",
+      "delve",
+      "you won't believe",
+      "smash that like button"
+    ],
+    "blockedTopics": []
+  },
+  "bookends": {
+    "intro": {
+      "file": "niches/lore/voice/intro.wav",
+      "text": "Have you ever wondered why?",
+      "pauseAfterSec": 0.4,
+      "video": "niches/lore/video/intro.mp4",
+      "videoEndsWithScene": true,
+      "videoVolume": 0,
+      "captions": false
+    },
+    "outro": {
+      "file": "niches/lore/voice/outro.wav",
+      "text": "Every myth hides a reason, and every reason tells a story.",
+      "pauseBeforeSec": 1.0,
+      "video": "niches/lore/video/outro.mp4",
+      "videoVolume": 0.35,
+      "captions": false
+    }
+  },
+  "music": {
+    "file": "niches/lore/music/lore-ambience.wav",
+    "volume": 0.1,
+    "license": "own: synthesized by scripts/music/make_ambience.py (tanpura drone, pad, temple bells), 2026-11-22"
+  }
+}

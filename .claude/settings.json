@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Expand-Archive -Path c:\\projects\\Z_pipeline\\tools\\fluidsynth\\fluidsynth-v2.6.2-win10-x64-cpp11.zip *)",
+      "PowerShell(& c:\\projects\\Z_pipeline\\tools\\fluidsynth\\v2.6.2\\*)",
+      "Bash(tools/fluidsynth/v2.6.2/*)",
+      "Bash(/c/projects/Z_pipeline/tools/fluidsynth/v2.6.2/*)",
+      "Bash(.venv/Scripts/python.exe scripts/music/make_score.py *)"
+    ]
+  }
+}

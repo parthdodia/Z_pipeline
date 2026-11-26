@@ -1,0 +1,695 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Storyboard",
+  "description": "Contract between the writing stages and the renderer. The renderer knows nothing about niches; it only reads this.",
+  "type": "object",
+  "required": [
+    "version",
+    "meta",
+    "theme",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "title",
+        "slug"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "niche": {
+          "type": "string"
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 60
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 360
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 640
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "required": [
+        "background",
+        "text",
+        "accent"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        },
+        "fontFamily": {
+          "type": "string"
+        },
+        "captionHighlight": {
+          "type": "string"
+        },
+        "look": {
+          "enum": [
+            "flat",
+            "bronze"
+          ],
+          "description": "Rendering look for figures and backgrounds."
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "voice": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Relative to renderer/public, e.g. assets/demo/voice.mp3"
+        },
+        "music": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "musicVolume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "musicGapVolume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Music level in pauses of 0.9 s or more; under speech it stays at musicVolume. Default musicVolume x 1.6 (about +4 dB). Set it equal to musicVolume for flat music."
+        },
+        "tts": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Voice settings for the voice stage. Filled from the niche style sheet.",
+          "properties": {
+            "engine": {
+              "type": "string"
+            },
+            "voice": {
+              "type": "string"
+            },
+            "speed": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 2
+            },
+            "lang": {
+              "type": "string"
+            },
+            "align": {
+              "enum": [
+                "whisper",
+                "estimate"
+              ]
+            },
+            "whisperModel": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "captions": {
+      "type": "array",
+      "description": "Word timings in seconds from the start of the video. Filled by the voice/Whisper stage. Empty = no captions.",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "start",
+          "end"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "overlays": {
+      "type": "array",
+      "description": "Videos layered over the scenes on the timeline (written by make_voice.py from the niche bookends; do not hand-edit).",
+      "items": {
+        "type": "object",
+        "required": [
+          "src",
+          "startSec",
+          "durationSec"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "src": {
+            "type": "string",
+            "description": "Path inside renderer/public."
+          },
+          "startSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "durationSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "volume": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "holdLastFrame": {
+            "type": "boolean",
+            "description": "Keep showing the last frame until the video ends."
+          },
+          "fadeOutSec": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2,
+            "description": "Fade the video out over its last seconds (an intro cut at the end of its scene)."
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "narration",
+          "durationSec"
+        ],
+        "if": { "not": { "required": ["clip"] } },
+        "then": { "required": ["visual"] },
+        "$comment": "Intro/outro scenes (clip) have no visual: the bookend video plays over them (owner, 2026-11-26).",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "narration": {
+            "type": "string",
+            "description": "What is spoken during this scene. Used by TTS and caption checking."
+          },
+          "clip": {
+            "enum": [
+              "intro",
+              "outro"
+            ],
+            "description": "Play the niche bookend clip instead of speaking. narration must be the clip text (from the niche config)."
+          },
+          "durationSec": {
+            "type": "number",
+            "minimum": 0.5
+          },
+          "source": {
+            "type": "string",
+            "description": "Where this scene's factual claim comes from."
+          },
+          "visual": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "text",
+                  "stat",
+                  "bars",
+                  "image",
+                  "figure",
+                  "scene",
+                  "painting",
+                  "clip"
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "text"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {},
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "emphasis": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "stat"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "value",
+                    "label"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {},
+                    "value": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "bars"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {},
+                    "title": {
+                      "type": "string"
+                    },
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 6,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "label",
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "image"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "src"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {},
+                    "src": {
+                      "type": "string"
+                    },
+                    "caption": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "figure"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "figure"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {},
+                    "figure": {
+                      "enum": [
+                        "hanuman"
+                      ],
+                      "description": "A character drawn in the renderer (renderer/src/figures)."
+                    },
+                    "caption": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "scene"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "scene"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {},
+                    "scene": {
+                      "enum": [
+                        "shore",
+                        "leap",
+                        "mountain",
+                        "temple",
+                        "heart",
+                        "devotee",
+                        "service",
+                        "chalisa",
+                        "finale"
+                      ],
+                      "description": "A full-screen animated illustration drawn in the renderer (renderer/src/illustrations)."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Large on-screen text (top of frame; centre for chalisa)."
+                    },
+                    "caption": {
+                      "type": "string",
+                      "description": "Smaller line under the title."
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "painting"
+                    }
+                  }
+                },
+                "then": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {},
+                    "src": {
+                      "type": "string",
+                      "description": "Full-screen painting (public path, e.g. assets/<slug>/scene-1.png), shown cover-fit."
+                    },
+                    "depth": {
+                      "type": "string",
+                      "description": "Depth map for parallax (public path; made by scripts/art/make_depth.py, white = near)."
+                    },
+                    "motion": {
+                      "enum": [
+                        "push-in",
+                        "pull-out",
+                        "pan-left",
+                        "pan-right",
+                        "rise",
+                        "fall"
+                      ],
+                      "description": "Camera move (default push-in). Consecutive scenes with the same src continue one move; the first one's settings apply."
+                    },
+                    "focus": {
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Point of interest the camera moves toward, 0..1 across and down the painting.",
+                      "properties": {
+                        "x": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "y": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      }
+                    },
+                    "parallax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2,
+                      "description": "Parallax strength (default 1)."
+                    },
+                    "flicker": {
+                      "type": "boolean",
+                      "description": "Firelight flicker on warm, bright parts."
+                    },
+                    "sweep": {
+                      "type": "boolean",
+                      "description": "One slow band of warm light crossing the painting."
+                    },
+                    "ripple": {
+                      "type": "object",
+                      "required": [
+                        "mask"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Flowing ripple (clouds, cloth, water, flame) where a motion mask is white.",
+                      "properties": {
+                        "mask": {
+                          "type": "string",
+                          "description": "Motion mask (public path; made by scripts/art/make_mask.py, white = moves)."
+                        },
+                        "strength": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 3,
+                          "description": "Size of the ripple (default 1)."
+                        },
+                        "speed": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 3,
+                          "description": "How fast it flows (default 1)."
+                        },
+                        "scale": {
+                          "type": "number",
+                          "minimum": 0.25,
+                          "maximum": 4,
+                          "description": "Size of the waves (default 1; bigger = smaller, busier waves)."
+                        }
+                      }
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Large on-screen text at the top."
+                    },
+                    "caption": {
+                      "type": "string",
+                      "description": "Smaller line under the title."
+                    },
+                    "plan": {
+                      "$ref": "#/definitions/plan"
+                    }
+                  },
+                  "anyOf": [
+                    {
+                      "required": [
+                        "src"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "plan"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "clip"
+                    }
+                  }
+                },
+                "then": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {},
+                    "src": {
+                      "type": "string",
+                      "pattern": "\\.mp4$",
+                      "description": "AI video clip made from an approved painting (public path, e.g. assets/<slug>/clip-scene-2.mp4; fetched with scripts/art/fetch_clip.mjs, keyframe on every frame). Shown cover-fit and muted."
+                    },
+                    "clipSec": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Length of the clip file in seconds (fetch_clip.mjs prints it; the validator checks it against the file)."
+                    },
+                    "fit": {
+                      "enum": [
+                        "slow",
+                        "hold"
+                      ],
+                      "description": "When the clip is shorter than its scenes: slow (default) plays it slower, down to 0.6x, then holds the last frame; hold plays at normal speed, then holds the last frame. Consecutive scenes with the same src continue one clip."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Large on-screen text at the top."
+                    },
+                    "caption": {
+                      "type": "string",
+                      "description": "Smaller line under the title."
+                    },
+                    "plan": {
+                      "$ref": "#/definitions/plan"
+                    }
+                  },
+                  "anyOf": [
+                    {
+                      "required": [
+                        "src",
+                        "clipSec"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "plan"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "plan": {
+      "type": "object",
+      "required": [
+        "id",
+        "brief"
+      ],
+      "additionalProperties": false,
+      "description": "A planned picture (storyboard plan, approved before art). Scenes with the same id share one painting, art/videos/<slug>/scene-<id>.png (repaints -v2...). Without src the visual is a placeholder; /storyboard fill sets src and the camera. The storyboard approval covers plan, title and caption, not the filled-in fields.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9]+-[a-z0-9-]+$",
+          "description": "<N>-<beat>, numbered by first appearance, e.g. 5-jar. Also the painting file name: scene-<id>.png."
+        },
+        "brief": {
+          "type": "string",
+          "minLength": 10,
+          "description": "What the painting shows: who, the action of the beat, where, camera and mood (the inputs of art/prompt-templates.md template 2)."
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Named figures in the painting, main character first."
+        },
+        "setting": {
+          "type": "string",
+          "description": "Place, time and architecture, if not in the brief."
+        },
+        "clip": {
+          "type": "boolean",
+          "description": "A candidate for an AI image-to-video clip (2-3 key action beats per video)."
+        },
+        "wear": {
+          "type": "object",
+          "description": "What each figure wears in this painting: figure name (as in figures) -> wardrobe item ids from art/characters/<name>/wardrobe/wardrobe.json. The art run builds a kit card (character sheet + only these items) as that figure's single reference. Ids not in the wardrobe yet are made by the art run. A figure left out uses their character sheet as it is.",
+          "additionalProperties": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            }
+          }
+        },
+        "animate": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "What moves in a 5 s AI image-to-video clip of this painting, in one or two sentences; only actions the source supports at that moment. Shown on the Art tab's AI clips table; not covered by the storyboard approval, so it can be edited any time."
+        }
+      }
+    }
+  }
+}

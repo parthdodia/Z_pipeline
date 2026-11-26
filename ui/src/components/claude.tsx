@@ -1,0 +1,243 @@
+// Claude stages from Studio: start a run, request changes (same session), credit confirm for art.
+import { useEffect, useState } from "react";
+import { type Job } from "../api";
+import { checkCredits, checkedWhen } from "./credits";
+import { useJobsFor, useLive } from "../live";
+import { CopyButton, JobLog, JobState, Modal, Progress } from "./ui";
+
+export type ClaudeStage = "research" | "draft" | "art" | "storyboard" | "fill" | "briefs" | "publish";
+const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Research the lore", draft: "Draft script", art: "Run art", storyboard: "Build storyboard plan", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit" };
+
+/** Latest Claude job for this video and stage. */
+export function useClaudeJob(slug: string, stage: ClaudeStage) {
+  return useJobsFor(slug).find((j) => j.command === "claude" && j.args?.stage === stage) ?? null;
+}
+
+// ---------- credits (art) ----------
+// clip = PixVerse V6 image-to-video, 720p, 5 s, no audio (checked 2026-11-24)
+// edit = a new version of an existing image made from it (image2image); Claude checks the exact price first
+// wardrobe = a sheet of a character's items, no person (text2image 16:9 4k); scenes with kit cards cost about the same as with sheets
+export const COST = { sheet: 20, scene1: 24, scene2: 38, clip: 70, edit: 30, wardrobe: 20 };
+type Counts = { sheets: number; scene1: number; scene2: number; clips: number; edits: number; wardrobes?: number };
+function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onConfirm: (estimate: number) => void; onClose: () => void; title: string; initial?: Partial<Counts> }) {
+  const { meta } = useLive();
+  const paintings = v.art?.paintings?.length ?? 0;
+  // With a storyboard plan, the counts come from it: paintings not made yet (2+ figures = 2 references)
+  // and the character sheets it needs that art/characters/ lacks. Older videos keep the old guess.
+  const plan = v.storyboard?.plan;
+  const todo = plan ? plan.items.filter((i: any) => !i.files.length) : [];
+  const two = todo.filter((i: any) => (i.figures?.length ?? 0) >= 2).length;
+  const guess: Counts = plan
+    ? { sheets: plan.sheetsNeeded.length, scene1: todo.length - two, scene2: two, clips: 0, edits: 0, wardrobes: plan.wardrobeSheets?.length ?? 0 }
+    : { sheets: v.art?.characters?.length ? 0 : 1, scene1: paintings ? 0 : 10, scene2: 0, clips: 0, edits: 0, wardrobes: 0 };
+  const [n, setN] = useState<Required<Counts>>({ wardrobes: 0, ...guess, ...initial } as Required<Counts>);
+  const estimate = n.sheets * COST.sheet + n.scene1 * COST.scene1 + n.scene2 * COST.scene2 + n.clips * COST.clip + n.edits * COST.edit + n.wardrobes * COST.wardrobe;
+  const c = meta?.credits;
+  // Read a fresh balance while the owner fills in the counts (the dialog updates when it lands).
+  useEffect(() => { void checkCredits("art estimate"); }, []);
+  const threshold = meta?.settings.creditConfirmAbove ?? 0;
+  const [ack, setAck] = useState(false);
+  const over = threshold > 0 && estimate > threshold;
+  const field = (k: keyof typeof n, label: string, each: number) => (
+    <label className="field">{label} ({each} each)
+      <input type="number" min={0} max={40} value={n[k]} onChange={(e) => setN({ ...n, [k]: Math.max(0, Math.min(40, +e.target.value || 0)) })} style={{ width: 110 }} />
+    </label>
+  );
+  return (
+    <Modal title={title} onClose={onClose}>
+      <div className="col">
+        <p className="small muted">Art runs spend OpenArt credits. Say how many images this run should make; Claude stops before going past the estimate.</p>
+        {plan && !initial && <p className="small muted">From the storyboard plan: {todo.length} of {plan.items.length} paintings still to paint{plan.sheetsNeeded.length ? `, new character sheets for ${plan.sheetsNeeded.join(", ")}` : ""}{plan.itemsToMake?.length ? `, wardrobe items to make: ${plan.itemsToMake.join(", ")}` : ""}.</p>}
+        <div className="row">
+          {field("sheets", "New character sheets", COST.sheet)}
+          {field("wardrobes", "Wardrobe sheets", COST.wardrobe)}
+          {field("scene1", "Scene paintings, 1 reference", COST.scene1)}
+          {field("scene2", "Scene paintings, 2 references", COST.scene2)}
+          {field("clips", "AI clips, 720p 5 s", COST.clip)}
+          {field("edits", "Edits of existing images (about)", COST.edit)}
+        </div>
+        <div className="callout gold">
+          Estimate: <strong>{estimate} credits</strong>
+          {c?.balance != null
+            ? <> · balance {c.balance.toLocaleString()} (checked {checkedWhen(c)}{c.checking ? ", checking again…" : ""}) → about {(c.balance - estimate).toLocaleString()} left</>
+            : c?.checking ? " · reading the balance from OpenArt…" : " · balance unknown (the run reads it from OpenArt)"}
+        </div>
+        {c?.balance != null && estimate > c.balance && <div className="callout err">The estimate is more than the last known balance.</div>}
+        {over && <label className="row small"><input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} /> This is above your {threshold}-credit warning level; start anyway.</label>}
+        <div className="row">
+          <button className="primary" disabled={estimate <= 0 || (over && !ack)} onClick={() => { onConfirm(estimate); onClose(); }}>Confirm and start</button>
+          <button onClick={onClose}>Cancel</button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+// ---------- the run panel ----------
+export function ClaudeJobView({ j }: { j: Job }) {
+  const [open, setOpen] = useState(false);
+  const running = j.state === "running" || j.state === "queued";
+  const c = j.claude;
+  return (
+    <div className="col" style={{ gap: 6 }}>
+      <div className="row">
+        <JobState j={j} />
+        <span className="small">{j.label}</span>
+        {c?.costUsd != null && <span className="small muted">· ${c.costUsd.toFixed(2)}{c.turns ? `, ${c.turns} turns` : ""}</span>}
+        {c?.creditsSpent != null && <span className="small muted">· {c.creditsSpent} credits</span>}
+        <button className="small ghost right" onClick={() => setOpen(!open)}>{open ? "Hide log" : "Log"}</button>
+      </div>
+      {running && <Progress j={j} />}
+      {!running && j.summary && <div className="callout small">{j.summary}</div>}
+      {c?.denials?.length ? <details className="small muted"><summary>{c.denials.length} command{c.denials.length === 1 ? "" : "s"} blocked (not allowed in this stage; Claude carried on another way)</summary><div className="mono faint" style={{ marginTop: 4 }}>{c.denials.join("; ")}</div></details> : null}
+      {(open || running) && <JobLog id={j.id} height={360} />}
+    </div>
+  );
+}
+
+/**
+ * Start a Claude run of a stage's skill. `chat` is the matching chat command (shown when Claude
+ * runs are off). Art runs open the credit dialog first.
+ */
+export function ClaudeRun({ v, niche, slug, stage, label, chat, disabledReason }: { v: any; niche: string; slug: string; stage: ClaudeStage; label?: string; chat: string; disabledReason?: string | null }) {
+  const { run, jobs } = useLive();
+  const job = useClaudeJob(slug, stage);
+  const [confirm, setConfirm] = useState(false);
+  const anyClaude = Object.values(jobs).find((j) => j.command === "claude" && (j.state === "running" || j.state === "queued"));
+  const enabled = v.claude?.enabled !== false;
+  const hasSession = !!v.claude?.sessions?.[stage];
+  const start = (extra: any = {}) => run("claude", { stage, niche, slug, mode: "start", ...extra });
+  const text = label ?? STAGE_LABEL[stage];
+  return (
+    <div className="col" style={{ gap: 8 }}>
+      <div className="row">
+        <button className="primary" disabled={!enabled || !!disabledReason || job?.state === "running" || job?.state === "queued"}
+          title={disabledReason ?? (anyClaude ? "Another Claude run is going; this one will wait its turn" : "")}
+          onClick={() => (stage === "art" ? setConfirm(true) : start())}>
+          {text} (Claude)
+        </button>
+        {disabledReason && <span className="small muted">{disabledReason}</span>}
+        {!enabled && <span className="small muted">Claude runs are off (Settings).</span>}
+        {hasSession && <span className="badge plain" title={v.claude.sessions[stage]}>session saved</span>}
+        <span className="small faint right">or in chat: <code>{chat}</code></span>
+        <CopyButton text={chat} />
+      </div>
+      {job && <ClaudeJobView j={job} />}
+      {confirm && <CreditConfirm v={v} title="Run art: confirm credits" onClose={() => setConfirm(false)} onConfirm={(estimate) => start({ confirmCredits: true, estimate })} />}
+    </div>
+  );
+}
+
+/** Feedback to Claude: continues the saved session for the stage (or starts one with the request). */
+export function RequestChanges({ v, niche, slug, stage, notes, placeholder, title = "Request changes" }: { v: any; niche: string; slug: string; stage: ClaudeStage; notes?: string; placeholder?: string; title?: string }) {
+  const { run } = useLive();
+  const [text, setText] = useState("");
+  const [withNotes, setWithNotes] = useState(true);
+  const [confirm, setConfirm] = useState(false);
+  const job = useClaudeJob(slug, stage);
+  const hasSession = !!v.claude?.sessions?.[stage];
+  const enabled = v.claude?.enabled !== false;
+  const message = [text.trim(), withNotes && notes ? `Notes:\n${notes}` : ""].filter(Boolean).join("\n\n");
+  // Art change requests are edits: only the images the request names change (new versions), nothing is redone.
+  const send = (extra: any = {}) => { run("claude", { stage, niche, slug, mode: stage === "art" ? "edit" : "resume", message, ...extra }); setText(""); };
+  return (
+    <div className="col" style={{ gap: 8 }}>
+      <div className="panel-head" style={{ marginBottom: 0 }}>
+        <h3>{title}</h3>
+        <span className="small muted">{stage === "art" ? "small changes to existing images: each named image gets a new version, nothing else is redone" : hasSession ? "continues the last Claude session for this stage" : "no saved session yet: starts a new run with your request"}</span>
+      </div>
+      <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder ?? "What should change?"} />
+      {notes && <label className="row small"><input type="checkbox" checked={withNotes} onChange={(e) => setWithNotes(e.target.checked)} /> Include the notes ({notes.split("\n").length})</label>}
+      <div className="row">
+        <button disabled={!enabled || !message || job?.state === "running" || job?.state === "queued"} onClick={() => (stage === "art" ? setConfirm(true) : send())}>Send to Claude</button>
+        {!enabled && <span className="small muted">Claude runs are off (Settings).</span>}
+      </div>
+      {confirm && <CreditConfirm v={v} title="Art changes: confirm credits" initial={{ sheets: 0, scene1: 0, scene2: 0, clips: 0, edits: 1 }} onClose={() => setConfirm(false)} onConfirm={(estimate) => send({ confirmCredits: true, estimate })} />}
+    </div>
+  );
+}
+
+/** Art: after the paintings are approved, animate the ones the owner picked (skill step 8). */
+export function MakeClips({ v, niche, slug, files, disabledReason }: { v: any; niche: string; slug: string; files: string[]; disabledReason?: string | null }) {
+  const { run } = useLive();
+  const [confirm, setConfirm] = useState(false);
+  const msg = `Approved by the owner in Studio: all the scene paintings. Make AI clips (step 8 of the skill) for these paintings only, one clip each: ${files.join(", ")}. Then stop at the clip review gate.`;
+  return (
+    <>
+      <button className="primary" disabled={!files.length || !!disabledReason} title={disabledReason ?? undefined} onClick={() => setConfirm(true)}>
+        Make {files.length || ""} AI clip{files.length === 1 ? "" : "s"} (Claude)
+      </button>
+      {confirm && <CreditConfirm v={v} title="AI clips: confirm credits" initial={{ sheets: 0, scene1: 0, scene2: 0, clips: files.length, edits: 0 }} onClose={() => setConfirm(false)}
+        onConfirm={(estimate) => run("claude", { stage: "art", niche, slug, mode: "resume", message: msg, confirmCredits: true, estimate })} />}
+    </>
+  );
+}
+
+/**
+ * Edit one image (a character sheet or a scene painting): the owner says what should change, Claude
+ * makes one new version from the current image (image2image) and stops; nothing else is redone.
+ */
+export function EditImage({ v, niche, slug, target, label, initial }: { v: any; niche: string; slug: string; target: string; label: string; initial?: Partial<Counts> }) {
+  const { run } = useLive();
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [confirm, setConfirm] = useState(false);
+  const enabled = v.claude?.enabled !== false;
+  const busy = useJobsFor(slug).some((j) => j.command === "claude" && j.args?.stage === "art" && (j.state === "running" || j.state === "queued"));
+  return (
+    <>
+      <button className="small" disabled={!enabled || busy} title={busy ? "An art run is going for this video" : !enabled ? "Claude runs are off (Settings)" : `Change something in ${label}`} onClick={() => setOpen(true)}>Edit</button>
+      {open && (
+        <Modal title={`Edit ${label}`} onClose={() => setOpen(false)}>
+          <div className="col">
+            <p className="small muted">Say what should change. Claude makes one new version from this image (image-to-image), changing only that, and saves it as the next -vN; the current version is kept. Then you compare and approve.</p>
+            <textarea rows={4} autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. Make her skin a lighter olive tone and the helmet crest dark blue; keep everything else." />
+            <div className="row">
+              <button className="primary" disabled={!text.trim()} onClick={() => setConfirm(true)}>Edit with Claude</button>
+              <button onClick={() => setOpen(false)}>Cancel</button>
+            </div>
+          </div>
+        </Modal>
+      )}
+      {confirm && <CreditConfirm v={v} title={`Edit ${label}: confirm credits`} initial={initial ?? { sheets: 0, scene1: 0, scene2: 0, clips: 0, edits: 1, wardrobes: 0 }} onClose={() => setConfirm(false)}
+        onConfirm={(estimate) => { run("claude", { stage: "art", niche, slug, mode: "edit", message: text.trim(), targets: [target], confirmCredits: true, estimate }); setOpen(false); setText(""); }} />}
+    </>
+  );
+}
+
+/**
+ * A Generate button on the Art tab: the credit dialog (filled for that box), then a focused art run
+ * (mode sheets | paintings | clips) that does only that part and stops at its gate.
+ */
+export function GenerateArt({ v, niche, slug, mode, label, title, initial, targets, disabledReason, primary = true }: {
+  v: any; niche: string; slug: string; mode: "sheets" | "paintings" | "clips"; label: string; title: string;
+  initial: Partial<Counts>; targets?: string[]; disabledReason?: string | null; primary?: boolean;
+}) {
+  const { run } = useLive();
+  const [confirm, setConfirm] = useState(false);
+  const busy = useJobsFor(slug).some((j) => j.command === "claude" && j.args?.stage === "art" && (j.state === "running" || j.state === "queued"));
+  const reason = v.claude?.enabled === false ? "Claude runs are off (Settings)" : busy ? "An art run is going for this video" : disabledReason ?? null;
+  return (
+    <>
+      <button className={primary ? "primary" : ""} disabled={!!reason} title={reason ?? undefined} onClick={() => setConfirm(true)}>{label}</button>
+      {confirm && <CreditConfirm v={v} title={title} initial={{ sheets: 0, scene1: 0, scene2: 0, clips: 0, edits: 0, wardrobes: 0, ...initial }} onClose={() => setConfirm(false)}
+        onConfirm={(estimate) => run("claude", { stage: "art", niche, slug, mode, targets, confirmCredits: true, estimate })} />}
+    </>
+  );
+}
+
+/** Art: after the owner approves sheets, continue the same session into the scene paintings. */
+export function ContinueArt({ v, niche, slug }: { v: any; niche: string; slug: string }) {
+  const { run } = useLive();
+  const [confirm, setConfirm] = useState(false);
+  const approved = (v.art?.characters ?? []).filter((c: any) => c.approvedHere).map((c: any) => c.name);
+  const hasSession = !!v.claude?.sessions?.art;
+  if (!hasSession || !approved.length) return null;
+  const msg = `Approved by the owner in Studio: the character sheets for ${approved.join(", ")}. Continue with the scene paintings, then stop at the review gate.`;
+  return (
+    <>
+      <button onClick={() => setConfirm(true)}>Continue: paint the scenes (Claude)</button>
+      {confirm && <CreditConfirm v={v} title="Paint scenes: confirm credits" onClose={() => setConfirm(false)} onConfirm={(estimate) => run("claude", { stage: "art", niche, slug, mode: "resume", message: msg, confirmCredits: true, estimate })} />}
+    </>
+  );
+}

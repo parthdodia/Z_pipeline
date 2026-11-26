@@ -1,0 +1,133 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Your video editor is a text file",
+    "slug": "text-file-editor",
+    "niche": "demo",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0f172a",
+    "text": "#f8fafc",
+    "accent": "#22d3ee",
+    "fontFamily": "Inter, Arial, sans-serif",
+    "captionHighlight": "#facc15"
+  },
+  "audio": {
+    "voice": null,
+    "music": null,
+    "musicVolume": 0.08,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "lang": "en-us",
+      "align": "whisper"
+    }
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Your video editor is a text file.",
+      "durationSec": 2.8,
+      "visual": {
+        "type": "text",
+        "text": "Your editor is a text file",
+        "emphasis": "text file"
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Every short this pipeline makes starts as a storyboard. It is a plain list of scenes.",
+      "durationSec": 5.8,
+      "visual": {
+        "type": "text",
+        "text": "It starts as a storyboard",
+        "emphasis": "storyboard"
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "Each scene says what the voice will say and what goes on screen.",
+      "durationSec": 4.8,
+      "visual": {
+        "type": "text",
+        "text": "What's said. What's shown.",
+        "emphasis": "shown"
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "The renderer reads that list and nothing else.",
+      "durationSec": 3.1,
+      "visual": {
+        "type": "text",
+        "text": "The renderer reads the list",
+        "emphasis": "list"
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "It does not know your niche, your topic or your style.",
+      "durationSec": 4.1,
+      "visual": {
+        "type": "text",
+        "text": "No niche. No topic. No style.",
+        "emphasis": "No style"
+      }
+    },
+    {
+      "id": "s6",
+      "narration": "That lives in a separate folder you can swap.",
+      "durationSec": 3.5,
+      "visual": {
+        "type": "text",
+        "text": "Your niche is a folder",
+        "emphasis": "folder"
+      }
+    },
+    {
+      "id": "s7",
+      "narration": "So the same code can make a cooking channel today and a history channel tomorrow.",
+      "durationSec": 5.5,
+      "visual": {
+        "type": "text",
+        "text": "Same code. Any channel.",
+        "emphasis": "Any channel"
+      }
+    },
+    {
+      "id": "s8",
+      "narration": "When something looks wrong, you do not hunt through a timeline.",
+      "durationSec": 4.1,
+      "visual": {
+        "type": "text",
+        "text": "No timeline hunting",
+        "emphasis": "timeline"
+      }
+    },
+    {
+      "id": "s9",
+      "narration": "You change one line in the file and render again.",
+      "durationSec": 3.8,
+      "visual": {
+        "type": "stat",
+        "value": "1 line",
+        "label": "changed, then render again"
+      }
+    },
+    {
+      "id": "s10",
+      "narration": "Change the file, not the code.",
+      "durationSec": 2.5,
+      "visual": {
+        "type": "text",
+        "text": "Change the file, not the code",
+        "emphasis": "file"
+      }
+    }
+  ]
+}

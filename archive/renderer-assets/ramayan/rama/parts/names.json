@@ -1,0 +1,23 @@
+{
+  "_note": "Piece names for rama-parts-sheet-v1 (profile facing right). part-05 is the near forearm and hand still joined (the wrist cap touches the hand on the sheet).",
+  "head": "part-01.png",
+  "torso": "part-02.png",
+  "waistCloth": "part-03.png",
+  "nearUpperArm": "part-04.png",
+  "nearForearmHand": "part-05.png",
+  "handFist": "part-06.png",
+  "farUpperArm": "part-07.png",
+  "farForearm": "part-08.png",
+  "handSide": "part-09.png",
+  "farHand": "part-10.png",
+  "handOpenPalm": "part-11.png",
+  "nearThigh": "part-12.png",
+  "nearShin": "part-13.png",
+  "nearFoot": "part-14.png",
+  "farThigh": "part-15.png",
+  "farShin": "part-16.png",
+  "farFoot": "part-17.png",
+  "bow": "part-18.png",
+  "arrow": "part-19.png",
+  "quiver": "part-20.png"
+}

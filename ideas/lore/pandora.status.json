@@ -1,0 +1,226 @@
+{
+  "slug": "pandora",
+  "niche": "lore",
+  "title": "Why Pandora Opened the Jar",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-11-23T19:22:54.764Z",
+      "hash": "sha1:4f1e9a151ca2d6f8356928d85059a5f4d86e01e8"
+    },
+    "art": {
+      "sheets": {
+        "pandora": "approved",
+        "zeus": "approved"
+      },
+      "paintings": {
+        "scene-1-hook-jar.png": "approved",
+        "scene-2-price.png": "approved",
+        "scene-3-made.png": "approved",
+        "scene-4-gifts.png": "approved",
+        "scene-5-jar.png": "approved",
+        "scene-6-never-curious.png": "approved",
+        "scene-7-will-of-zeus.png": "approved",
+        "scene-2-price.mask-preview.jpg": "approved"
+      },
+      "approvedAt": "2026-11-23T21:10:08.489Z"
+    },
+    "storyboard": {
+      "approvedAt": "2026-11-24T04:15:02.985Z",
+      "hash": "sha1:a8d69c50fdfb96e8fee378c89e524a26bc6464f6",
+      "basis": "sha1:4f1e9a151ca2d6f8356928d85059a5f4d86e01e8"
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-11-24T04:21:39.864Z",
+      "hash": "sha1:be0ffad5cceea3278c05bdc49107b273b8792337"
+    },
+    "kit": {
+      "approvedAt": "2026-11-24T14:52:19.640Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-23T18:41:52.785Z",
+      "event": "started from backlog: Pandora",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T19:03:10.925Z",
+      "event": "Claude draft run ok ($0.81)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-23T19:04:22.314Z",
+      "event": "script chosen hook edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T19:11:22.877Z",
+      "event": "Claude draft run ok ($1.34)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-23T19:19:17.209Z",
+      "event": "Claude draft run ok ($1.67)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-23T19:22:54.813Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T20:55:35.845Z",
+      "event": "Claude art run ok ($1.55); 40 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-23T20:56:12.257Z",
+      "event": "character sheet approved for this video: pandora",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T20:56:13.221Z",
+      "event": "character sheet approved for this video: zeus",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T21:06:37.996Z",
+      "event": "Claude art run ok ($2.33); 168 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-23T21:09:54.444Z",
+      "event": "painting approved: scene-1-hook-jar.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T21:09:56.767Z",
+      "event": "painting approved: scene-2-price.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T21:09:57.650Z",
+      "event": "painting approved: scene-3-made.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T21:09:58.607Z",
+      "event": "painting approved: scene-4-gifts.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T21:09:59.668Z",
+      "event": "painting approved: scene-5-jar.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T21:10:00.668Z",
+      "event": "painting approved: scene-6-never-curious.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T21:10:01.750Z",
+      "event": "painting approved: scene-7-will-of-zeus.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T21:10:08.489Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-23T21:13:22.069Z",
+      "event": "Claude storyboard run ok ($1.01)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-23T21:22:02.256Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T03:50:39.316Z",
+      "event": "music: music-greek-auto-s4381-60s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T03:50:39.325Z",
+      "event": "new greek tune in use: music-greek-auto-s4381-60s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T03:53:12.028Z",
+      "event": "music back to the niche default; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T04:14:11.650Z",
+      "event": "Claude storyboard run ok ($1.95)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T04:15:02.986Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T04:15:25.090Z",
+      "event": "music: music-greek-auto-s5302-60s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T04:15:25.098Z",
+      "event": "default greek tune in use: music-greek-auto-s5302-60s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T04:21:39.867Z",
+      "event": "preview approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T04:28:18.812Z",
+      "event": "Claude publish run ok ($0.83)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T04:30:01.948Z",
+      "event": "Claude publish run ok ($0.96)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T14:52:19.640Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T14:57:46.501Z",
+      "event": "marked uploaded 2026-11-24",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T16:32:35.647Z",
+      "event": "painting approved: scene-2-price.mask-preview.jpg",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "draft": "358eb22e-bdc5-4308-b6ad-62859fce3c82",
+    "art": "bc3b63f1-6c3c-46b8-ac1c-f6375ca8be4f",
+    "storyboard": "5bada8b2-29e9-47dc-b244-4715147be9b0",
+    "publish": "f899761a-5c78-45b2-a401-16de6c530d72"
+  },
+  "credits": {
+    "spent": 208
+  },
+  "music": {
+    "style": "greek"
+  },
+  "uploaded": {
+    "date": "2026-11-24",
+    "youtube": "https://youtube.com/shorts/1jPQjsvSWcI?feature=share",
+    "instagram": "https://www.instagram.com/p/DgIOHUHOrC1/"
+  }
+}

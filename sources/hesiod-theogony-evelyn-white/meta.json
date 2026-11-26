@@ -1,0 +1,11 @@
+{
+  "id": "hesiod-theogony-evelyn-white",
+  "downloaded": "2026-11-25T18:41:47.301Z",
+  "rebuilt": "2026-11-25T19:33:33.411Z",
+  "origin": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg001/tlg0020.tlg001.perseus-eng2.xml",
+  "licence": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license.",
+  "passages": 216,
+  "firstRef": "1",
+  "lastRef": "1020",
+  "characters": 54847
+}

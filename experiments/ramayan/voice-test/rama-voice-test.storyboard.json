@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "slug": "rama-voice-test",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "note": "TEST SAMPLE for the Ramayan experiment, not an approved script. Every line restates a detail in experiments/ramayan/characters/rama/rama-prompt.md (sources table, Ramcharitmanas)."
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "tts": { "engine": "kokoro", "voice": "am_michael", "speed": 1, "lang": "en-us", "align": "whisper" }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "durationSec": 4,
+      "narration": "Dark as a monsoon cloud, with eyes like lotus petals.",
+      "visual": { "type": "text", "text": "test" }
+    },
+    {
+      "id": "s2",
+      "durationSec": 5,
+      "narration": "In the forest, Rama wears no crown. Only matted locks, and the bark cloth of a hermit.",
+      "visual": { "type": "text", "text": "test" }
+    },
+    {
+      "id": "s3",
+      "durationSec": 4,
+      "narration": "His bow is in his hand. His quiver hangs at his waist.",
+      "visual": { "type": "text", "text": "test" }
+    }
+  ]
+}

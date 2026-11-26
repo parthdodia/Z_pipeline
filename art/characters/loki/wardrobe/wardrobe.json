@@ -1,0 +1,13 @@
+{
+  "character": "loki",
+  "sheet": "loki-wardrobe-v1.png",
+  "made": "2026-11-25, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / sleipnir, history FpNncsMARDeqOpz0APwI, resource KUJclQvTLvNHuVxywn2c",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (5 pieces), named copies in items/",
+  "items": {
+    "tunic-green-black": { "file": "items/tunic-green-black.png", "kind": "garment", "description": "Close-fitting long-sleeved knee-length tunic, deep emerald-green body, black sleeves, black stand collar, broad black hem band", "basis": "design choice from the approved storyboard plan (paintings 3-stallion, 4-blame-loki, 7-foal: 'a tight green-and-black tunic'); the texts give no clothing" },
+    "cloak-short-black": { "file": "items/cloak-short-black.png", "kind": "garment", "description": "Short hooded shoulder cloak of black wool, dark-green lining, black toggle at the throat (came out with a hood, not asked for)", "basis": "design choice from the approved storyboard plan (3-stallion: 'with a short cloak')" },
+    "net-flax": { "file": "items/net-flax.png", "kind": "prop", "description": "Hand-knotted fishing net of coarse pale flax yarn, square meshes, loose trailing ends", "basis": "Prose Edda (Anderson), prose-edda-anderson 1.15.13: 'he took flax and yarn and worked them into meshes, in the manner that nets have since been made' (another story; not in this video's plan)" },
+    "shoe-sky-1": { "file": "items/shoe-sky-1.png", "kind": "footwear", "description": "Soft pointed ankle shoe of thin black leather with a sea-green sheen, laced at the ankle (one of a pair)", "basis": "Prose Edda (Anderson), prose-edda-anderson 9.6: 'he had the shoes with which he could run through the air and over the sea'; look is a design choice" },
+    "shoe-sky-2": { "file": "items/shoe-sky-2.png", "kind": "footwear", "description": "Matching shoe (one of a pair)", "basis": "as shoe-sky-1" }
+  }
+}

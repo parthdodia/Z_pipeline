@@ -1,0 +1,53 @@
+# What git tracks: code, text, configs, niche brand assets (bookends, ambience) and painted
+# art (PNG/JPG/WebP). Renders, AI clips, audio and scratch output stay out (Sleipnir's are in a
+# release zip; see the block at the end).
+
+# ---- dependencies, caches, environments ----
+node_modules/
+ui/node_modules/
+.venv/
+.cache/
+__pycache__/
+models/*.onnx
+models/*.bin
+models/*/
+# third-party binaries (FluidSynth 2.6.2, win10-x64); re-download into tools/fluidsynth/
+tools/
+*.zip
+
+# ---- local / private state ----
+.claude/settings.local.json
+ui/state/
+ui/dist/
+_incoming/
+.DS_Store
+Thumbs.db
+
+# ---- media that is rendered or re-creatable ----
+*.mp4
+*.webm
+*.mov
+*.wav
+*.mp3
+FinalCut/**/old/
+renderer/public/assets/*/
+storyboards/*.voiced.storyboard.json
+storyboards/*.voice-report.md
+out/*
+experiments/**/old/assets/
+# other creators' downloaded videos: never in the repo
+experiments/channel-review/videos/
+archive/renderer-assets/**/*.png
+archive/renderer-assets/**/*.webp
+niches/*/video/originals/
+
+# ---- niche bookends and music: needed for every video, so tracked ----
+!niches/*/video/*.mp4
+!niches/*/voice/*.wav
+!niches/*/music/*.wav
+
+# ---- Sleipnir: reference project ----
+# Its media (final videos, clips, audio, renderer assets) is in sleipnir-reference.zip on the
+# GitHub release "sleipnir-reference"; unzip at the project root to restore. Text stays here.
+!storyboards/sleipnir.voiced.storyboard.json
+!storyboards/sleipnir.voice-report.md

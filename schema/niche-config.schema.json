@@ -1,0 +1,293 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Niche config",
+  "description": "The machine-checkable half of a niche. niche.md and style-sheet.md hold the human half.",
+  "type": "object",
+  "required": [
+    "name",
+    "format",
+    "theme",
+    "tts",
+    "accuracy",
+    "language"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "format": {
+      "type": "object",
+      "required": [
+        "minSec",
+        "maxSec"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "minSec": {
+          "type": "number",
+          "minimum": 1
+        },
+        "maxSec": {
+          "type": "number",
+          "minimum": 1
+        },
+        "wordsPerSecond": {
+          "type": "number",
+          "minimum": 1.5,
+          "maximum": 5,
+          "description": "Speaking rate used for length estimates. Kokoro af_heart is about 3.6 per scene; the voice report measures it."
+        },
+        "maxHookWords": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "maxOnScreenWords": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "maxSentenceWords": {
+          "type": "integer",
+          "minimum": 5
+        },
+        "visualTypes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "text",
+              "stat",
+              "bars",
+              "image",
+              "figure",
+              "scene",
+              "painting",
+              "clip"
+            ]
+          },
+          "minItems": 1
+        },
+        "maxPaintings": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40,
+          "description": "Most distinct paintings a storyboard plan may ask for (painted niches). Left out: no limit."
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "required": [
+        "background",
+        "text",
+        "accent"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        },
+        "fontFamily": {
+          "type": "string"
+        },
+        "captionHighlight": {
+          "type": "string"
+        },
+        "look": {
+          "enum": [
+            "flat",
+            "bronze"
+          ]
+        }
+      }
+    },
+    "tts": {
+      "type": "object",
+      "required": [
+        "engine",
+        "voice"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "type": "string"
+        },
+        "voice": {
+          "type": "string"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2
+        },
+        "lang": {
+          "type": "string"
+        },
+        "align": {
+          "enum": [
+            "whisper",
+            "estimate"
+          ]
+        },
+        "whisperModel": {
+          "type": "string"
+        }
+      }
+    },
+    "accuracy": {
+      "type": "object",
+      "required": [
+        "sourcesRequired"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sourcesRequired": {
+          "type": "boolean",
+          "description": "If true, any scene whose narration has a number or claim needs a source, and the script needs a Sources section."
+        },
+        "acceptableSources": {
+          "type": "string"
+        }
+      }
+    },
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bannedPhrases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Phrases that must never appear in narration or on screen."
+        },
+        "blockedTopics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Words that signal an off-limits topic. Checked as whole words."
+        }
+      }
+    },
+    "bookends": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Fixed voice clips on every video of this niche. A storyboard scene with clip intro/outro plays them; scripts do not include their words.",
+      "properties": {
+        "intro": {
+          "type": "object",
+          "required": [
+            "file",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "type": "string",
+              "description": "WAV path from the project root, e.g. niches/lore/voice/intro.wav. Silence at its ends is trimmed."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Exactly what the clip says; used for its captions and checked against the storyboard."
+            },
+            "pauseAfterSec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "description": "Silence between the intro and the hook (default 0.5)."
+            },
+            "video": {
+              "type": "string",
+              "description": "Optional MP4 from the project root, e.g. niches/lore/video/intro.mp4. Shown full-screen (cropped to fill), starting with the intro voice. It runs on under the hook unless videoEndsWithScene is true."
+            },
+            "videoVolume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Volume of the video's own sound under the voice (default 1)."
+            },
+            "captions": {
+              "type": "boolean",
+              "description": "Show word captions for this clip's voice (default true)."
+            },
+            "videoEndsWithScene": {
+              "type": "boolean",
+              "description": "Cut the intro video at the end of the intro scene (its line plus pauseAfterSec), fading out over the last 0.3 s, so the hook opens on its own picture (default false: the video plays to its end)."
+            }
+          }
+        },
+        "outro": {
+          "type": "object",
+          "required": [
+            "file",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "type": "string",
+              "description": "WAV path from the project root, e.g. niches/lore/voice/intro.wav. Silence at its ends is trimmed."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Exactly what the clip says; used for its captions and checked against the storyboard."
+            },
+            "pauseBeforeSec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "description": "Silence between the last script line and the outro (default 0.5)."
+            },
+            "video": {
+              "type": "string",
+              "description": "Optional MP4 from the project root, e.g. niches/lore/video/outro.mp4. Shown full-screen (cropped to fill), starting with the outro voice. The scene lasts at least as long as the video."
+            },
+            "videoVolume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Volume of the video's own sound under the voice (default 1)."
+            },
+            "captions": {
+              "type": "boolean",
+              "description": "Show word captions for this clip's voice (default true)."
+            }
+          }
+        }
+      }
+    },
+    "music": {
+      "type": "object",
+      "required": [
+        "file"
+      ],
+      "additionalProperties": false,
+      "description": "Background music for every video of the niche. make_voice.py copies it into the assets and sets audio.music, unless a storyboard names its own.",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "Path from the project root, e.g. niches/lore/music/lore-ambience.wav (made by scripts/music/make_ambience.py, or a licensed track)."
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Music volume under the voice (default 0.08). The renderer fades it in and out."
+        },
+        "license": {
+          "type": "string",
+          "description": "Where the track comes from and its licence (e.g. \"own: scripts/music/make_ambience.py\")."
+        }
+      }
+    }
+  }
+}

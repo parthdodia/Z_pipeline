@@ -1,0 +1,239 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Why Pandora Opened the Jar",
+    "slug": "pandora",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.15,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "music": "assets/pandora/music-greek-auto-s5302-60s.wav",
+    "musicVolume": 0.1
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "clip": "intro",
+      "narration": "Have you ever wondered why?",
+      "durationSec": 2.6,
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-1-hook-jar.png",
+        "depth": "assets/pandora/scene-1-hook-jar.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.45,
+          "y": 0.42
+        },
+        "sweep": true
+      }
+    },
+    {
+      "id": "hook",
+      "narration": "Pandora let evil into the world. But why did she open the box?",
+      "durationSec": 6.1,
+      "source": "\"The woman took off the great lid of the jar (pithos) with her hands and scattered all these and her thought caused sorrow and mischief to men\"; countless plagues wander among men; no motive is stated and curiosity is not among the gifts listed — Theoi Project, \"Pandora\" (quoting Hesiod, Works and Days 54 ff, Evelyn-White), https://www.theoi.com/Heroine/Pandora.html",
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-1-hook-jar.png",
+        "depth": "assets/pandora/scene-1-hook-jar.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.45,
+          "y": 0.42
+        },
+        "sweep": true
+      }
+    },
+    {
+      "id": "price",
+      "narration": "In Hesiod's poem, Prometheus stole fire, and Zeus set the price: an evil thing.",
+      "durationSec": 6.5,
+      "source": "Prometheus stole fire; Zeus: \"I will give men as the price for fire an evil thing\" — Perseus Digital Library (Perseids CTS, H. G. Evelyn-White translation, Loeb 1914), Hesiod, Works and Days, https://cts.perseids.org/read/greekLit/tlg0020/tlg002/perseus-eng2/40-130",
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-2-price.png",
+        "depth": "assets/pandora/scene-2-price.depth.png",
+        "motion": "rise",
+        "focus": {
+          "x": 0.55,
+          "y": 0.18
+        },
+        "flicker": true,
+        "sweep": true
+      }
+    },
+    {
+      "id": "made",
+      "narration": "That evil thing was Pandora.",
+      "durationSec": 2.6,
+      "source": "The \"evil thing\" is Pandora: Zeus then has her made, she is named Pandora as \"a plague to men who eat bread\", and Epimetheus took her and understood only \"when the evil thing was already his\" — Perseus Digital Library (Evelyn-White translation), Hesiod, Works and Days, https://cts.perseids.org/read/greekLit/tlg0020/tlg002/perseus-eng2/40-130",
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-3-made.png",
+        "depth": "assets/pandora/scene-3-made.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.42,
+          "y": 0.14
+        },
+        "flicker": true
+      }
+    },
+    {
+      "id": "gifts",
+      "narration": "Every god gave her a gift. By Zeus's order, one was a deceitful nature.",
+      "durationSec": 6.5,
+      "source": "All who dwelt on Olympus each gave her a gift; Zeus \"charged Hermes the guide ... to put in her a shameless mind and a deceitful nature\" — Perseus Digital Library (Evelyn-White translation), Hesiod, Works and Days, https://cts.perseids.org/read/greekLit/tlg0020/tlg002/perseus-eng2/40-130",
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-4-gifts.png",
+        "depth": "assets/pandora/scene-4-gifts.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.42,
+          "y": 0.2
+        },
+        "sweep": true
+      }
+    },
+    {
+      "id": "jar",
+      "narration": "She lifted the lid of a great jar, not a box, and plagues scattered among people.",
+      "durationSec": 7.4,
+      "source": "\"The woman took off the great lid of the jar (pithos) with her hands and scattered all these and her thought caused sorrow and mischief to men\"; countless plagues wander among men; no motive is stated and curiosity is not among the gifts listed — Theoi Project, \"Pandora\" (quoting Hesiod, Works and Days 54 ff, Evelyn-White), https://www.theoi.com/Heroine/Pandora.html | The container was a pithos, a large storage jar; \"box\" (pyxis) is a later change usually attributed to Erasmus, Adagia (1508) — Wikipedia, \"Pandora's box\", https://en.wikipedia.org/wiki/Pandora%27s_box",
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-5-jar.png",
+        "depth": "assets/pandora/scene-5-jar.depth.png",
+        "motion": "pull-out",
+        "focus": {
+          "x": 0.32,
+          "y": 0.45
+        },
+        "sweep": true,
+        "title": "A great jar",
+        "caption": "Not a box"
+      }
+    },
+    {
+      "id": "never-curious",
+      "narration": "Hesiod never says she was curious.",
+      "durationSec": 3.1,
+      "source": "\"The woman took off the great lid of the jar (pithos) with her hands and scattered all these and her thought caused sorrow and mischief to men\"; countless plagues wander among men; no motive is stated and curiosity is not among the gifts listed — Theoi Project, \"Pandora\" (quoting Hesiod, Works and Days 54 ff, Evelyn-White), https://www.theoi.com/Heroine/Pandora.html",
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-6-never-curious.png",
+        "depth": "assets/pandora/scene-6-never-curious.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.5,
+          "y": 0.38
+        }
+      }
+    },
+    {
+      "id": "answer",
+      "narration": "He ends the story with his answer:",
+      "durationSec": 3.5,
+      "source": "Hesiod closes the story with a moral (line 105): there is \"no way to escape the will of Zeus\" — Wikipedia, \"Pandora\", https://en.wikipedia.org/wiki/Pandora",
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-7-will-of-zeus.png",
+        "depth": "assets/pandora/scene-7-will-of-zeus.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.47,
+          "y": 0.3
+        },
+        "sweep": true
+      }
+    },
+    {
+      "id": "will-of-zeus",
+      "narration": "there is no way to escape the will of Zeus.",
+      "durationSec": 4.8,
+      "source": "Hesiod closes the story with a moral (line 105): there is \"no way to escape the will of Zeus\" — Wikipedia, \"Pandora\", https://en.wikipedia.org/wiki/Pandora",
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-7-will-of-zeus.png",
+        "depth": "assets/pandora/scene-7-will-of-zeus.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.47,
+          "y": 0.3
+        },
+        "sweep": true,
+        "title": "The will of Zeus"
+      }
+    },
+    {
+      "id": "verdict-1",
+      "narration": "They will say curiosity opened the box.",
+      "durationSec": 3.5,
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-1-hook-jar.png",
+        "depth": "assets/pandora/scene-1-hook-jar.depth.png",
+        "motion": "pull-out",
+        "focus": {
+          "x": 0.45,
+          "y": 0.42
+        }
+      }
+    },
+    {
+      "id": "verdict-2",
+      "narration": "The truth is, Zeus's price did.",
+      "durationSec": 3.1,
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-7-will-of-zeus.png",
+        "depth": "assets/pandora/scene-7-will-of-zeus.depth.png",
+        "motion": "pull-out",
+        "focus": {
+          "x": 0.47,
+          "y": 0.3
+        },
+        "sweep": true,
+        "title": "Zeus's price"
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "Every myth hides a reason, and every reason tells a story.",
+      "durationSec": 5.2,
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-7-will-of-zeus.png",
+        "depth": "assets/pandora/scene-7-will-of-zeus.depth.png",
+        "motion": "pull-out",
+        "focus": {
+          "x": 0.47,
+          "y": 0.3
+        },
+        "sweep": true
+      }
+    }
+  ],
+  "captions": []
+}

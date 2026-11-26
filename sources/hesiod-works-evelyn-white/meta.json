@@ -1,0 +1,11 @@
+{
+  "id": "hesiod-works-evelyn-white",
+  "downloaded": "2026-11-25T18:41:47.423Z",
+  "rebuilt": "2026-11-25T19:33:33.581Z",
+  "origin": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg002/tlg0020.tlg002.perseus-eng2.xml",
+  "licence": "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license.",
+  "passages": 179,
+  "firstRef": "1",
+  "lastRef": "825",
+  "characters": 45557
+}

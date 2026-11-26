@@ -1,0 +1,198 @@
+// Usage: node scripts/validate-storyboard.mjs <storyboard.json> [--script <path>] [--plan]
+// (or from renderer/: npm run validate -- ../storyboards/<file>)
+//
+// Checks the schema, then the niche's rules (from meta.niche), then that the narration
+// still matches the approved script word for word. Exit 1 on errors.
+// --plan: a storyboard plan (before art). Planned pictures without a file (visual.plan, no src) are
+// allowed and the plan itself is checked. Without --plan every planned picture must be filled in.
+import { readFileSync, existsSync } from "node:fs";
+import { resolve, join } from "node:path";
+import {
+  ROOT, schemaErrors, loadNiche, parseScript, words, wordCount, findPhrases, hasClaim, uncheckedNames, report, seekProblem, mp4Seconds,
+  planOf, itemsToMake,
+} from "./lib.mjs";
+
+const args = process.argv.slice(2);
+const file = args.find((a) => !a.startsWith("--") && args[args.indexOf(a) - 1] !== "--script");
+const scriptArg = args.includes("--script") ? args[args.indexOf("--script") + 1] : null;
+const planMode = args.includes("--plan");
+if (!file) { console.error("Usage: validate-storyboard.mjs <storyboard.json> [--script <path>] [--plan]"); process.exit(1); }
+
+let sb;
+try { sb = JSON.parse(readFileSync(resolve(file), "utf8")); }
+catch (e) { console.error(`Cannot read ${file}: ${e.message}`); process.exit(1); }
+
+const errors = [], warnings = [];
+errors.push(...schemaErrors("storyboard.schema.json", sb).map((e) => `schema ${e}`));
+if (errors.length) report("storyboard", errors, warnings, "");
+
+// ---------- structure ----------
+const ids = sb.scenes.map((s) => s.id);
+const dupes = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+if (dupes.length) errors.push(`duplicate scene ids: ${dupes.join(", ")}`);
+
+const pub = join(ROOT, "renderer/public");
+const assets = [
+  sb.audio?.voice, sb.audio?.music,
+  ...sb.scenes.filter((s) => s.visual?.type === "image" || s.visual?.type === "painting").map((s) => s.visual.src),
+  ...sb.scenes.filter((s) => s.visual?.type === "painting").map((s) => s.visual.depth),
+  ...sb.scenes.filter((s) => s.visual?.type === "painting").map((s) => s.visual.ripple?.mask),
+];
+for (const a of assets.filter(Boolean)) if (!existsSync(join(pub, a))) errors.push(`missing asset: renderer/public/${a}`);
+// Clip scenes (AI video made from a painting): the file must exist, be seekable at every frame,
+// and match its clipSec. One clip spread over too many seconds ends in a long frozen hold.
+const clipRuns = new Map();
+sb.scenes.forEach((s, i) => {
+  // intro/outro scenes are not drawn under their bookend video (renderer/src/Video.tsx), so not part of a run
+  if (s.clip || s.visual?.type !== "clip" || !s.visual.src) return;
+  const v = s.visual;
+  if (!(v.clipSec > 0)) { errors.push(`scene ${s.id}: clip ${v.src} has no clipSec (fetch_clip.mjs prints it)`); return; }
+  const prev = sb.scenes[i - 1]?.clip ? null : sb.scenes[i - 1]?.visual;
+  const key = prev?.type === "clip" && prev.src === v.src && clipRuns.has(i - 1) ? clipRuns.get(i - 1) : { src: v.src, clipSec: v.clipSec, fit: v.fit, sec: 0, scenes: [] };
+  key.sec += s.durationSec;
+  key.scenes.push(s.id);
+  clipRuns.set(i, key);
+});
+const checkedClips = new Set();
+for (const run of new Set(clipRuns.values())) {
+  const p = join(pub, run.src);
+  if (!checkedClips.has(run.src)) {
+    checkedClips.add(run.src);
+    if (!existsSync(p)) { errors.push(`missing clip: renderer/public/${run.src}`); continue; }
+    const problem = seekProblem(p);
+    if (problem) errors.push(`clip renderer/public/${run.src} has ${problem}. Fix it with node scripts/video/make_seekable.mjs renderer/public/${run.src}`);
+    const real = mp4Seconds(p);
+    if (Math.abs(real - run.clipSec) > 0.15) errors.push(`clip ${run.src}: clipSec is ${run.clipSec} but the file is ${real.toFixed(2)}s`);
+  }
+  const rate = run.fit === "hold" ? 1 : Math.min(1, Math.max(0.6, run.clipSec / run.sec));
+  const hold = run.sec - run.clipSec / rate;
+  if (hold > 1.5) warnings.push(`clip ${run.src} (scenes ${run.scenes.join(", ")}): ${run.sec.toFixed(1)}s of scenes for a ${run.clipSec.toFixed(1)}s clip; its last frame holds for ${hold.toFixed(1)}s. Use a longer clip or a painting for part of it`);
+}
+// Overlay videos (intro/outro clips) are read frame by frame by the renderer; they need keyframes throughout.
+for (const o of sb.overlays ?? []) {
+  const p = join(pub, o.src);
+  if (!existsSync(p)) { errors.push(`missing overlay video: renderer/public/${o.src}`); continue; }
+  const problem = seekProblem(p);
+  if (problem) errors.push(`overlay renderer/public/${o.src} has ${problem}. Fix the source clip with node scripts/video/make_seekable.mjs niches/<niche>/video/<file>, then run voice again`);
+}
+
+const total = sb.scenes.reduce((n, s) => n + s.durationSec, 0);
+
+// ---------- planned pictures (visual.plan) ----------
+const plan = planOf(sb);
+if (!planMode) {
+  for (const p of plan.filter((p) => p.placeholders))
+    errors.push(`painting ${p.id} (scenes ${p.scenes.join(", ")}) is planned but not made yet. Approve the art, then fill the storyboard (/storyboard fill)`);
+}
+const caps = sb.captions ?? [];
+caps.forEach((w, i) => {
+  if (w.end <= w.start) errors.push(`caption ${i} "${w.text}" ends before it starts`);
+  if (i > 0 && w.start < caps[i - 1].start) errors.push(`caption ${i} "${w.text}" is out of order`);
+  if (w.end > total + 0.05) warnings.push(`caption ${i} "${w.text}" runs past the end of the video`);
+});
+
+const onScreen = (v) =>
+  v.type === "text" ? v.text : v.type === "stat" ? `${v.value} ${v.label}` : v.type === "bars" ? [v.title ?? "", ...v.items.map((i) => i.label)].join(" ") : v.type === "scene" || v.type === "painting" || v.type === "clip" ? `${v.title ?? ""} ${v.caption ?? ""}` : v.caption ?? "";
+
+// ---------- niche rules ----------
+let F = { minSec: 35, maxSec: 55, wordsPerSecond: 3.6, maxOnScreenWords: 8, visualTypes: ["text", "stat", "bars", "image", "figure", "scene", "painting", "clip"] };
+let cfg = null;
+if (sb.meta.niche) {
+  const r = loadNiche(sb.meta.niche);
+  if (r.error) errors.push(r.error);
+  else { cfg = r.cfg; F = cfg.format; }
+} else warnings.push("meta.niche not set; niche rules not checked");
+
+if (planMode) {
+  if (!plan.length) warnings.push("--plan: this storyboard plans no pictures (no visual has a plan)");
+  for (const p of plan) {
+    if (p.conflicts.length) errors.push(`painting ${p.id}: scenes ${p.conflicts.join(", ")} give a different brief, figures or wear than scene ${p.scenes[0]}; one id is one painting`);
+    for (const f of Object.keys(p.wear)) if (!p.figures.includes(f)) errors.push(`painting ${p.id}: wear names "${f}", who is not in its figures`);
+    const longest = Math.max(...p.runs);
+    if (longest > 12) warnings.push(`painting ${p.id}: ${longest.toFixed(1)}s in one stretch; consider a second painting for part of it`);
+    if (p.seconds < 2) warnings.push(`painting ${p.id}: on screen for only ${p.seconds.toFixed(1)}s in total; consider sharing a painting with the next scene`);
+  }
+  if (F.maxPaintings && plan.length > F.maxPaintings) errors.push(`${plan.length} paintings planned; niche ${sb.meta.niche} allows at most ${F.maxPaintings} (format.maxPaintings)`);
+  const clipsPlanned = plan.filter((p) => p.clip).length;
+  if (clipsPlanned > 3) warnings.push(`${clipsPlanned} clip candidates planned; keep AI clips to 2-3 key action beats per video`);
+}
+
+if (total < F.minSec || total > F.maxSec) warnings.push(`total length ${total.toFixed(1)}s is outside ${F.minSec}-${F.maxSec}s`);
+
+if (cfg) {
+  for (const k of ["background", "text", "accent", "fontFamily", "captionHighlight", "look"])
+    if (cfg.theme[k] !== undefined && sb.theme[k] !== cfg.theme[k])
+      errors.push(`theme.${k} is "${sb.theme[k]}" but niche ${cfg.name} says "${cfg.theme[k]}"`);
+  const tts = sb.audio?.tts ?? {};
+  for (const k of ["engine", "voice", "speed", "lang"])
+    if (cfg.tts[k] !== undefined && tts[k] !== cfg.tts[k])
+      errors.push(`audio.tts.${k} is ${JSON.stringify(tts[k])} but niche ${cfg.name} says ${JSON.stringify(cfg.tts[k])}`);
+}
+
+// ---------- intro / outro clips ----------
+const be = cfg?.bookends ?? {};
+sb.scenes.forEach((s, i) => {
+  if (!s.clip) return;
+  if (s.clip === "intro" && i !== 0) errors.push(`scene ${s.id}: the intro clip must be the first scene`);
+  if (s.clip === "outro" && i !== sb.scenes.length - 1) errors.push(`scene ${s.id}: the outro clip must be the last scene`);
+  const b = be[s.clip];
+  if (!cfg) return;
+  if (!b) { errors.push(`scene ${s.id}: plays the ${s.clip} clip, but niche ${cfg.name} has no bookends.${s.clip}`); return; }
+  if (words(s.narration).join(" ") !== words(b.text).join(" ")) errors.push(`scene ${s.id}: narration must be the ${s.clip} text "${b.text}"`);
+  if (!existsSync(join(ROOT, b.file))) errors.push(`${s.clip} clip not found: ${b.file}`);
+});
+for (const o of sb.overlays ?? []) {
+  if (!existsSync(join(pub, o.src))) errors.push(`missing overlay video: renderer/public/${o.src}`);
+  if (o.startSec >= total) errors.push(`overlay ${o.src} starts at ${o.startSec}s, after the video ends (${total.toFixed(1)}s)`);
+}
+if (be.intro && sb.scenes[0]?.clip !== "intro") warnings.push(`niche ${cfg.name} has an intro clip, but scene 1 does not play it`);
+if (be.outro && sb.scenes.at(-1)?.clip !== "outro") warnings.push(`niche ${cfg.name} has an outro clip, but the last scene does not play it`);
+
+sb.scenes.forEach((s) => {
+  const v = s.visual;
+  if (s.clip) {
+    // owner, 2026-11-26: intro/outro scenes carry no picture; their bookend video plays over them
+    if (v && be[s.clip]?.video) warnings.push(`scene ${s.id}: the ${s.clip} scene has a picture (${v.type}); intro/outro scenes have none (the ${s.clip} video plays; the renderer ignores it). Remove its visual in new storyboards`);
+    if (!v) return;
+  }
+  if (!F.visualTypes.includes(v.type)) errors.push(`scene ${s.id}: visual type "${v.type}" not allowed by this niche`);
+  const n = wordCount(onScreen(v));
+  if (n > F.maxOnScreenWords) warnings.push(`scene ${s.id}: ${n} words on screen (max ${F.maxOnScreenWords})`);
+  if (v.type === "text" && v.emphasis && !v.text.toLowerCase().includes(v.emphasis.toLowerCase()))
+    warnings.push(`scene ${s.id}: emphasis "${v.emphasis}" not found in text`);
+  const wps = wordCount(s.narration) / s.durationSec;
+  if (wps > 3.8) warnings.push(`scene ${s.id}: ${wps.toFixed(1)} words/sec; too fast for ${s.durationSec}s (make_voice.py will fix lengths)`);
+  if (cfg) {
+    for (const p of findPhrases(`${s.narration} ${onScreen(v)}`, cfg.language.bannedPhrases)) errors.push(`scene ${s.id}: banned phrase "${p}"`);
+    for (const t of findPhrases(`${s.narration} ${onScreen(v)}`, cfg.language.blockedTopics)) errors.push(`scene ${s.id}: blocked topic word "${t}"`);
+    if (cfg.accuracy.sourcesRequired && hasClaim(s.narration) && !s.source)
+      errors.push(`scene ${s.id}: makes a factual claim but has no "source" (niche requires sources)`);
+  }
+});
+
+if (sb.meta.niche) {
+  const todo = uncheckedNames(sb.scenes.filter((s) => !s.clip).map((s) => s.narration).join(" "), sb.meta.niche);
+  if (todo.length) warnings.push(`names not checked for pronunciation yet: ${todo.join(", ")} (run /pronounce)`);
+}
+
+// ---------- script drift ----------
+const scriptPath = scriptArg ? resolve(scriptArg)
+  : sb.meta.niche ? join(ROOT, "ideas", sb.meta.niche, `${sb.meta.slug}.script.md`) : null;
+if (scriptPath && existsSync(scriptPath)) {
+  const sc = parseScript(scriptPath);
+  if (sc.status !== "approved") warnings.push(`script ${sc.slug} is not approved yet`);
+  const a = words(sb.scenes.filter((s) => !s.clip).map((s) => s.narration).join(" ")); // clips are not in the script
+  const b = words(sc.narration);
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (i < a.length || i < b.length) {
+    const ctx = (arr) => arr.slice(Math.max(0, i - 3), i + 4).join(" ") || "(end)";
+    errors.push(`narration differs from the approved script at word ${i + 1}: storyboard "...${ctx(a)}..." vs script "...${ctx(b)}..."`);
+  }
+} else if (scriptArg) errors.push(`script not found: ${scriptArg}`);
+else if (sb.meta.niche && sb.meta.niche !== "demo") warnings.push(`no script found at ideas/${sb.meta.niche}/${sb.meta.slug}.script.md; drift not checked`);
+
+const toMake = planMode ? itemsToMake(plan) : [];
+const makeNote = toMake.length ? `, ${toMake.length} wardrobe items to make (${toMake.map((t) => `${t.folder}/${t.item}`).join(", ")})` : "";
+const planNote = plan.length ? `, ${plan.length} planned paintings${planMode ? ` (${plan.filter((p) => p.placeholders).length} not made yet, ${plan.filter((p) => p.clip).length} clip candidates${makeNote})` : ""}` : "";
+report("storyboard", errors, warnings, `${sb.meta.slug}: ${sb.scenes.length} scenes, ${total.toFixed(1)}s${planNote}`);

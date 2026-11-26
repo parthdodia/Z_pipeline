@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lore Pipeline Flowchart</title>
+<style>
+  :root {
+    --bg: #f6f1e7; --card: #fffdf8; --ink: #2a2118; --muted: #6f6253; --line: #d8cbb4;
+    --gold: #b07a2a; --gold-soft: #f3e4c6; --violet: #5b4a8a; --violet-soft: #e9e4f5;
+    --gate: #9b2f2f; --gate-soft: #f7e1dc; --free: #2f6b46; --free-soft: #ddefe2; --paid-soft: #fbe9c9;
+    --code: #efe6d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15110d; --card: #1f1a14; --ink: #f0e6d4; --muted: #b3a48d; --line: #3d3328;
+      --gold: #e0ad5c; --gold-soft: #3a2c17; --violet: #b7a6ec; --violet-soft: #2a2440;
+      --gate: #f08a7a; --gate-soft: #3d1f1b; --free: #8fd3a6; --free-soft: #1d3326; --paid-soft: #3d2f15;
+      --code: #2b241b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15110d; --card: #1f1a14; --ink: #f0e6d4; --muted: #b3a48d; --line: #3d3328;
+    --gold: #e0ad5c; --gold-soft: #3a2c17; --violet: #b7a6ec; --violet-soft: #2a2440;
+    --gate: #f08a7a; --gate-soft: #3d1f1b; --free: #8fd3a6; --free-soft: #1d3326; --paid-soft: #3d2f15;
+    --code: #2b241b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font: 700 30px/1.15 Georgia, "Times New Roman", serif; margin: 0 0 6px; letter-spacing: .01em; }
+  .sub { color: var(--muted); margin: 0 0 20px; max-width: 70ch; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 28px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  code { font: 12.5px/1.4 ui-monospace, Consolas, monospace; background: var(--code); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+  .flow { position: relative; }
+  .stage { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; }
+  .rail { position: relative; display: flex; justify-content: center; }
+  .rail::before { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; background: var(--line); }
+  .stage:last-child .rail::before { bottom: auto; height: 28px; }
+  .num { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--bg);
+         display: grid; place-items: center; font: 700 18px Georgia, serif; margin-top: 6px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+  .card h2 { font: 700 20px/1.2 Georgia, serif; margin: 0 0 2px; }
+  .cmd { display: inline-block; margin: 4px 0 10px; font: 600 13px ui-monospace, Consolas, monospace; color: var(--gold);
+         background: var(--gold-soft); padding: 3px 9px; border-radius: 6px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 6px 0 0; }
+  .step { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); }
+  .step b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .step p { margin: 0; font-size: 13px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .free { background: var(--free-soft); color: var(--free); }
+  .paid { background: var(--paid-soft); color: var(--gold); }
+  .tool { background: var(--violet-soft); color: var(--violet); }
+  .out { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .out strong { color: var(--ink); }
+  .arrow { text-align: center; color: var(--muted); font-size: 18px; line-height: 1; margin: 2px 0 6px; }
+  .gate { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 12px;
+          background: var(--gate-soft); color: var(--gate); font-weight: 700; border: 1px dashed var(--gate); }
+  .gate .diamond { width: 16px; height: 16px; background: var(--gate); transform: rotate(45deg); flex: none; border-radius: 2px; }
+  .gate small { font-weight: 500; color: var(--ink); opacity: .8; }
+  .rule { margin-top: 10px; padding: 8px 12px; border-left: 3px solid var(--violet); background: var(--violet-soft); border-radius: 0 8px 8px 0; font-size: 13px; }
+  .gates-inline { display: grid; gap: 8px; margin-top: 10px; }
+
+  .side { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 30px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .panel h3 { font: 700 17px Georgia, serif; margin: 0 0 8px; }
+  .panel ul { margin: 0; padding-left: 18px; }
+  .panel li { margin: 3px 0; font-size: 13.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  td { padding: 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { color: var(--muted); padding-right: 10px; white-space: nowrap; }
+  @media (max-width: 560px) {
+    .stage { grid-template-columns: 36px 1fr; gap: 0 10px; }
+    .num { width: 32px; height: 32px; font-size: 15px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<p style="background:#fff3cd;color:#222;padding:8px 12px;margin:0;font:14px sans-serif">Archived 2026-11-24: this is the v1.0 flowchart (before Pipeline Studio). The current manual is docs/pipeline-flow.md.</p>
+<main>
+  <h1>The Lore Scroll: video pipeline v1.0</h1>
+  <p class="sub">From an idea to a finished 1080×1920 short, as built and proven on “The Brother Who Was Awake”
+    (Kumbhakarna, 54.1 s). Every red gate waits for the owner's explicit OK. Full detail: <code>docs/pipeline-flow.md</code>.</p>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--gold)"></i>Stage (Claude Code skill)</span>
+    <span><i class="dot" style="background:var(--gate)"></i>Owner approval gate</span>
+    <span><i class="dot" style="background:var(--free-soft);border:1px solid var(--free)"></i>Free, runs on this PC</span>
+    <span><i class="dot" style="background:var(--paid-soft);border:1px solid var(--gold)"></i>Paid credits</span>
+    <span><i class="dot" style="background:var(--violet-soft);border:1px solid var(--violet)"></i>Tool</span>
+  </div>
+
+  <div class="flow">
+
+    <!-- 0 NICHE -->
+    <section class="stage">
+      <div class="rail"><div class="num">0</div></div>
+      <div>
+        <div class="card">
+          <h2>Niche setup <span style="font-weight:400;color:var(--muted);font-size:14px">(once per channel)</span></h2>
+          <span class="cmd">/new-niche lore</span>
+          <div class="steps">
+            <div class="step"><b>Brief &amp; rules</b><p><code>niche.md</code>, <code>style-sheet.md</code>, <code>config.json</code>: length 35–59 s, voice, colours, visual types, sources, banned phrases</p></div>
+            <div class="step"><b>Intro &amp; outro</b><p>Voice clips + videos (“Have you ever wondered why?” / sign-off), pauses, no captions over them</p></div>
+            <div class="step"><b>Music</b><p><code>make_ambience.py</code>: our own tanpura drone, pad and bells, 60 s seamless loop, volume 0.10</p><div class="tags"><span class="tag free">free · ours</span></div></div>
+            <div class="step"><b>Pronunciations</b><p><code>pronunciations.json</code>: approved respellings the voice uses</p></div>
+          </div>
+          <div class="out">Check: <code>node scripts/check-niche.mjs lore</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 SCRIPT -->
+    <section class="stage">
+      <div class="rail"><div class="num">1</div></div>
+      <div>
+        <div class="card">
+          <h2>Script</h2>
+          <span class="cmd">/draft lore "idea"</span>
+          <div class="steps">
+            <div class="step"><b>Research</b><p>Every fact from a source opened in the session; later retellings labelled as such</p></div>
+            <div class="step"><b>3 hooks → 1</b><p>Hook ≤ 16 words opens the narration; ~90–105 words; no intro/outro lines; pauses in Notes</p></div>
+            <div class="step"><b>Names</b> <span class="cmd" style="margin:0">/pronounce</span><p>Every Hindu/Sanskrit name tested word-only; owner picks each version</p><div class="tags"><span class="tag tool">Kokoro</span><span class="tag free">free</span></div></div>
+            <div class="step"><b>Voice test</b><p>Optional throwaway voice + preview of the draft</p></div>
+          </div>
+          <div class="out">Output: <strong><code>ideas/&lt;niche&gt;/&lt;slug&gt;.script.md</code></strong> · Check: <code>check-script.mjs</code></div>
+        </div>
+        <div class="gate"><i class="diamond"></i>Gate: script approved <small>· every name approved or kept as written</small></div>
+      </div>
+    </section>
+
+    <!-- 2 ART -->
+    <section class="stage">
+      <div class="rail"><div class="num">2</div></div>
+      <div>
+        <div class="card">
+          <h2>Art</h2>
+          <span class="cmd">/art ideas/lore/&lt;slug&gt;.script.md</span>
+          <div class="steps">
+            <div class="step"><b>Character research</b><p>Descriptions from the primary text (Valmiki); unstated details flagged as design choices</p></div>
+            <div class="step"><b>Character sheets</b><p>One 4k sheet each: 4 full bodies + 2 faces, Rama style. Reused across videos</p><div class="tags"><span class="tag tool">GPT Image 2.5 Flare</span><span class="tag paid">20 credits</span></div></div>
+            <div class="step"><b>Scene paintings</b><p>One 9:16 painting per beat, image2image from the sheets</p><div class="tags"><span class="tag tool">OpenArt</span><span class="tag paid">24–30 credits each</span></div></div>
+          </div>
+          <div class="rule"><strong>Rule:</strong> supporting characters never resemble the main character; their colours complement him. Each sheet is named for its own character only.</div>
+          <div class="out">Output: <strong><code>art/characters/</code></strong>, <strong><code>art/videos/&lt;slug&gt;/</code></strong> + <code>art-notes.md</code> · one OpenArt folder per video</div>
+          <div class="gates-inline">
+            <div class="gate" style="margin:0"><i class="diamond"></i>Gate: character sheet approved</div>
+            <div class="gate" style="margin:0"><i class="diamond"></i>Gate: paintings reviewed <small>· repaints saved as -v2</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 STORYBOARD -->
+    <section class="stage">
+      <div class="rail"><div class="num">3</div></div>
+      <div>
+        <div class="card">
+          <h2>Storyboard</h2>
+          <span class="cmd">/storyboard ideas/lore/&lt;slug&gt;.script.md</span>
+          <div class="steps">
+            <div class="step"><b>Depth maps</b><p>Paintings copied to the renderer; <code>make_depth.py</code> makes a depth map for each</p><div class="tags"><span class="tag tool">Depth Anything V2</span><span class="tag free">free</span></div></div>
+            <div class="step"><b>Scenes</b><p>Intro clip → hook → pause → script lines (word for word) → outro clip</p></div>
+            <div class="step"><b>Painting motion</b><p>Camera move, focus point, firelight flicker, light sweep, short gold titles</p></div>
+          </div>
+          <div class="out">Output: <strong><code>storyboards/&lt;slug&gt;.storyboard.json</code></strong> · Check: <code>validate-storyboard.mjs</code> (matches the script, sources, files exist)</div>
+        </div>
+        <div class="gate"><i class="diamond"></i>Gate: storyboard approved</div>
+      </div>
+    </section>
+
+    <!-- 4 PRODUCE -->
+    <section class="stage">
+      <div class="rail"><div class="num">4</div></div>
+      <div>
+        <div class="card">
+          <h2>Produce</h2>
+          <span class="cmd">/produce storyboards/&lt;slug&gt;.storyboard.json</span>
+          <div class="steps">
+            <div class="step"><b>Voice</b><p>Kokoro <code>af_nicole</code> at 1.15×, approved names as exact phonemes; intro/outro clips with 0.5 s pauses</p><div class="tags"><span class="tag tool">Kokoro</span><span class="tag free">free</span></div></div>
+            <div class="step"><b>Captions</b><p>Word timings, always the script's spelling; off over intro/outro</p><div class="tags"><span class="tag tool">faster-whisper</span><span class="tag free">free</span></div></div>
+            <div class="step"><b>Overlays &amp; music</b><p>Intro/outro videos timed on top; niche music looped with fades</p></div>
+            <div class="step"><b>Preview</b><p>Half-resolution render to watch with sound</p><div class="tags"><span class="tag tool">Remotion</span><span class="tag free">free</span></div></div>
+          </div>
+          <div class="out">Writes the voiced storyboard, <code>voice-report.md</code> and <code>out/&lt;slug&gt;-preview.mp4</code></div>
+        </div>
+        <div class="gate"><i class="diamond"></i>Gate: preview approved</div>
+        <div class="card" style="border-color:var(--gold)">
+          <h2>Final video</h2>
+          <div class="out" style="margin-top:4px"><strong><code>FinalCut/&lt;NN&gt;-&lt;name&gt;/&lt;slug&gt;-vN.mp4</code></strong> · 1080×1920, 30 fps, under 60 s · one numbered folder per video (channel video number) · never overwrites · previews stay in <code>out/</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 PUBLISH -->
+    <section class="stage">
+      <div class="rail"><div class="num">5</div></div>
+      <div>
+        <div class="card">
+          <h2>Publish kit</h2>
+          <span class="cmd">/publish storyboards/&lt;slug&gt;.voiced.storyboard.json</span>
+          <div class="steps">
+            <div class="step"><b>YouTube texts</b><p>Title + 2 alternatives, description in the channel's format with a sources line, ~20–25 hashtags, Tags box, settings</p></div>
+            <div class="step"><b>Instagram caption</b><p>Shorter caption, sources line, at most 5 hashtags</p></div>
+            <div class="step"><b>Thumbnails</b><p><code>make_thumbnail.py</code>: the painting that sells the story + 3–5 words, one big fiery word; vertical and 16:9</p><div class="tags"><span class="tag free">free</span></div></div>
+          </div>
+          <div class="out">Output, next to the video: <strong><code>upload-details.txt</code></strong>, <code>thumbnail-vertical-1080x1920.jpg</code>, <code>thumbnail-16x9-1280x720.jpg</code></div>
+        </div>
+        <div class="gate"><i class="diamond"></i>Gate: kit approved <small>· then the owner uploads; the pipeline never posts</small></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="side">
+    <div class="panel">
+      <h3>First video through it</h3>
+      <table>
+        <tr><td>Video</td><td>“The Brother Who Was Awake”</td></tr>
+        <tr><td>Final</td><td><code>FinalCut/11-kumbhakarna/kumbhakarna-loyalty-v1.mp4</code></td></tr>
+        <tr><td>Length</td><td>54.1 s, 13 scenes, 7 paintings</td></tr>
+        <tr><td>Voice</td><td>0 words flagged, 8 names checked</td></tr>
+        <tr><td>Upload kit</td><td><code>FinalCut/11-kumbhakarna/</code></td></tr>
+        <tr><td>Art cost</td><td>326 OpenArt credits (incl. 2 reusable sheets)</td></tr>
+        <tr><td>Everything else</td><td>free, on this PC</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Standing rules</h3>
+      <ul>
+        <li>Never skip a gate; never invent facts, quotes or links.</li>
+        <li>Narration matches the approved script word for word.</li>
+        <li>Names are fixed in pronunciations, never by respelling the script.</li>
+        <li>Only our own, licensed or royalty-free assets.</li>
+        <li>Never delete or overwrite rendered videos.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Optional, not built yet</h3>
+      <ul>
+        <li>Automatic upload (YouTube API, then Instagram), with a publish gate</li>
+        <li>Music ducking under the voice</li>
+        <li>Intro/outro re-exported at 1080×1920</li>
+        <li>Ravana battle-dress sheet</li>
+      </ul>
+    </div>
+  </div>
+</main>
+</body>
+</html>

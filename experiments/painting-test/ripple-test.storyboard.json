@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "meta": { "title": "Ripple mask test", "slug": "ripple-test", "fps": 30, "width": 1080, "height": 1920 },
+  "theme": { "background": "#0b0805", "text": "#e8d3a8", "accent": "#d9a85a", "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif", "captionHighlight": "#f3cf6a", "look": "bronze" },
+  "audio": { "voice": null, "music": null },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "price-ripple",
+      "narration": "",
+      "durationSec": 8,
+      "visual": {
+        "type": "painting",
+        "src": "assets/pandora/scene-2-price.png",
+        "depth": "assets/pandora/scene-2-price.depth.png",
+        "motion": "rise",
+        "focus": { "x": 0.55, "y": 0.18 },
+        "flicker": true,
+        "sweep": true,
+        "ripple": { "mask": "assets/pandora/scene-2-price.mask.png", "strength": 1, "speed": 1, "scale": 1 }
+      }
+    }
+  ]
+}

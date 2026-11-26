@@ -1,0 +1,25 @@
+{
+  "name": "demo",
+  "format": {
+    "minSec": 5,
+    "maxSec": 60,
+    "wordsPerSecond": 3.6,
+    "maxHookWords": 12,
+    "maxOnScreenWords": 8,
+    "maxSentenceWords": 22,
+    "visualTypes": ["text", "stat", "bars", "image"]
+  },
+  "theme": {
+    "background": "#0f172a",
+    "text": "#f8fafc",
+    "accent": "#22d3ee",
+    "fontFamily": "Inter, Arial, sans-serif",
+    "captionHighlight": "#facc15"
+  },
+  "tts": { "engine": "kokoro", "voice": "af_heart", "speed": 1.0, "lang": "en-us", "align": "whisper" },
+  "accuracy": { "sourcesRequired": false },
+  "language": {
+    "bannedPhrases": ["in today's video", "let's dive in", "game-changer", "delve"],
+    "blockedTopics": []
+  }
+}

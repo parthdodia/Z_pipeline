@@ -1,0 +1,14 @@
+{
+  "slug": "demo",
+  "niche": "demo",
+  "title": "Pipeline smoke test",
+  "archived": true,
+  "gates": {},
+  "history": [
+    {
+      "at": "2026-11-23T18:07:44.092Z",
+      "event": "status file created from existing files (backfill); archived",
+      "by": "studio"
+    }
+  ]
+}

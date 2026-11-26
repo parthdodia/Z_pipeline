@@ -1,0 +1,3 @@
+- Topic: Kumbhakarna, why Ravana's brother slept for months, and why he still fought for Ravana
+- For: mythology fans who know him only as the giant who sleeps
+- One point: he told his brother the truth, then stood by him anyway; loyalty and honesty in one person

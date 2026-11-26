@@ -1,0 +1,131 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Why Hanuman is the symbol of devotion",
+    "slug": "hanuman-devotion",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": null,
+    "musicVolume": 0.08,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "am_michael",
+      "speed": 1,
+      "lang": "en-us",
+      "align": "whisper"
+    }
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Hanuman could cross an ocean, but his greatest power was devotion.",
+      "durationSec": 3.8,
+      "visual": {
+        "type": "scene",
+        "scene": "shore",
+        "title": "Devotion"
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "In the Ramayana, he leaps across the sea to Lanka to find Sita, carrying nothing but Rama's name.",
+      "durationSec": 5.9,
+      "visual": {
+        "type": "scene",
+        "scene": "leap",
+        "title": "He leapt across the sea"
+      },
+      "source": "Valmiki Ramayana, Sundara Kanda, https://en.wikipedia.org/wiki/Sundara_Kanda"
+    },
+    {
+      "id": "s3",
+      "narration": "When Lakshmana falls wounded, Hanuman cannot tell which herb will heal him, so he lifts the whole mountain and carries it to the battlefield.",
+      "durationSec": 7.7,
+      "visual": {
+        "type": "scene",
+        "scene": "mountain",
+        "title": "He carried the whole mountain"
+      },
+      "source": "Valmiki Ramayana, Yuddha Kanda (summary), https://www.indianheritage.gov.sg/en/-/media/ihc2017/documents/ihcepicstory.pdf"
+    },
+    {
+      "id": "s4",
+      "narration": "Asked what he wants in return, he asks only to keep serving.",
+      "durationSec": 4.1,
+      "visual": {
+        "type": "scene",
+        "scene": "temple",
+        "title": "Only to serve"
+      },
+      "source": "Valmiki Ramayana, Sundara Kanda, https://en.wikipedia.org/wiki/Sundara_Kanda"
+    },
+    {
+      "id": "s5",
+      "narration": "A popular story says that when his love was doubted, he tore open his chest, and inside his heart were Rama and Sita.",
+      "durationSec": 7.4,
+      "visual": {
+        "type": "scene",
+        "scene": "heart",
+        "title": "Rama and Sita in his heart"
+      },
+      "source": "Popular tradition, not Valmiki — Sanskriti Magazine, https://www.sanskritimagazine.com/?p=24111"
+    },
+    {
+      "id": "s6",
+      "narration": "That is why Hanuman is called the perfect devotee.",
+      "durationSec": 3.2,
+      "visual": {
+        "type": "scene",
+        "scene": "devotee",
+        "title": "The perfect devotee"
+      },
+      "source": "Wikipedia, Hanuman Chalisa, https://en.wikipedia.org/wiki/Hanuman_Chalisa"
+    },
+    {
+      "id": "s7",
+      "narration": "His strength was never for himself. It was love, turned into service.",
+      "durationSec": 4.1,
+      "visual": {
+        "type": "scene",
+        "scene": "service",
+        "title": "Love, turned into service"
+      }
+    },
+    {
+      "id": "s8",
+      "narration": "Today millions recite the Hanuman Chalisa, forty verses in his praise, and Tuesdays and Saturdays are kept for him.",
+      "durationSec": 6.2,
+      "visual": {
+        "type": "scene",
+        "scene": "chalisa",
+        "title": "40",
+        "caption": "verses of the Hanuman Chalisa"
+      },
+      "source": "Wikipedia, Hanuman Chalisa, https://en.wikipedia.org/wiki/Hanuman_Chalisa"
+    },
+    {
+      "id": "s9",
+      "narration": "The lesson is simple. Devotion is strength with a purpose.",
+      "durationSec": 3.5,
+      "visual": {
+        "type": "scene",
+        "scene": "finale",
+        "title": "Strength with a purpose"
+      }
+    }
+  ]
+}

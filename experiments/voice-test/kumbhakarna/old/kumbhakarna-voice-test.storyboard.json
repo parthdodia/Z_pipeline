@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "slug": "kumbhakarna-voice-test",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "note": "VOICE TEST of the DRAFT script ideas/lore/kumbhakarna-loyalty.script.md (not approved). One scene per narration line, s2 is the silent pause after the hook; visuals are placeholders. Not part of the pipeline."
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.15,
+      "lang": "en-us",
+      "align": "whisper"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "durationSec": 4,
+      "narration": "Have you wondered why? Why Kumbhakarna told Ravana he was wrong, then fought for him anyway?",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s2",
+      "durationSec": 4,
+      "narration": "",
+      "visual": {
+        "type": "text",
+        "text": "KUMBHAKARNA"
+      }
+    },
+    {
+      "id": "s3",
+      "durationSec": 4,
+      "narration": "Kumbhakarna's hunger frightened even the gods.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s4",
+      "durationSec": 4,
+      "narration": "When Brahma offered him a boon, Saraswati entered his mouth.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s5",
+      "durationSec": 4,
+      "narration": "A later telling says he meant Indrasana, Indra's throne, but said Nidrasana, a bed for sleep.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s6",
+      "durationSec": 4,
+      "narration": "Another passage calls it a curse: six months asleep, one day awake.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s7",
+      "durationSec": 4,
+      "narration": "When war came, Ravana needed him.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s8",
+      "durationSec": 4,
+      "narration": "He repeated the advice Ravana had ignored.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s9",
+      "durationSec": 4,
+      "narration": "Then he fought for his brother, and fell to Rama.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s10",
+      "durationSec": 4,
+      "narration": "They will say he was the brother who slept. The truth is, he was the only one awake.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s11",
+      "durationSec": 4,
+      "narration": "Every myth hides a reason, and every reason tells a story.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    }
+  ]
+}

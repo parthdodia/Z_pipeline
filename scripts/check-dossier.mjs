@@ -1,0 +1,84 @@
+// Usage: node scripts/check-dossier.mjs ideas/<niche>/<slug>.sources.md
+//
+// Checks a lore dossier (written by /research before the script): its sections, that every source has
+// an [S#] id and a link, that every story line cites a source that is listed, and that quotes stay short.
+// Exit 1 on errors.
+import { existsSync } from "node:fs";
+import { resolve, basename, dirname } from "node:path";
+import { parseDossier, loadNiche, report, loadCatalog, readPassages, refIndex, normalizeForQuote } from "./lib.mjs";
+
+const file = process.argv[2];
+if (!file || !existsSync(resolve(file)) || !file.endsWith(".sources.md")) {
+  console.error("Usage: node scripts/check-dossier.mjs ideas/<niche>/<slug>.sources.md");
+  process.exit(1);
+}
+const d = parseDossier(resolve(file));
+const niche = basename(dirname(resolve(file)));
+const slug = basename(file).replace(/\.sources\.md$/, "");
+const errors = [], warnings = [];
+const { error } = loadNiche(niche);
+if (error) errors.push(`${error} (a dossier lives in ideas/<niche>/ for a niche that exists)`);
+
+if (!d.title) errors.push("missing '# Lore: <topic>' line");
+for (const k of ["sources", "the story", "versions that disagree", "what people believe vs what the sources say", "characters", "not in the sources", "status"])
+  if (!d.has(k)) errors.push(`missing '## ${k[0].toUpperCase() + k.slice(1)}' section`);
+
+if (!d.sources.length) errors.push("no sources listed");
+d.sources.forEach((src) => {
+  if (!src.id) errors.push(`source without an [S#] id: "${src.text.slice(0, 60)}"`);
+  if (!src.url) warnings.push(`source has no link: "${src.text.slice(0, 60)}"`);
+});
+const dupes = d.ids.filter((id, i) => d.ids.indexOf(id) !== i);
+if (dupes.length) errors.push(`duplicate source ids: ${[...new Set(dupes)].join(", ")}`);
+
+if (!d.story.length) errors.push("'The story' has no numbered lines");
+d.story.forEach((line, i) => {
+  const ids = [...line.matchAll(/\[(S\d+)[^\]]*\]/g)].map((m) => m[1]);
+  if (!ids.length) errors.push(`story line ${i + 1} cites no source ([S1 6.5-23]): "${line.slice(0, 60)}"`);
+  for (const id of ids) if (!d.ids.includes(id)) errors.push(`story line ${i + 1} cites ${id}, which is not under Sources`);
+  for (const q of line.match(/"[^"]+"/g) ?? []) {
+    const n = q.split(/\s+/).length;
+    if (n > 25) warnings.push(`story line ${i + 1}: a ${n}-word quote; keep quotes to 25 words or fewer`);
+  }
+});
+
+// Quotes from a library source (a Sources line with "(library: <id>)") must appear word for word in that
+// work near the cited ref; punctuation, dashes and case are ignored, "..." splits a quote into parts.
+const catalog = loadCatalog();
+const libOf = Object.fromEntries(d.sources.filter((x) => x.id && x.library).map((x) => [x.id, x.library]));
+for (const [sid, lib] of Object.entries(libOf)) {
+  if (!catalog.some((w) => w.id === lib)) errors.push(`${sid} names library work "${lib}", which is not in sources/catalog.json`);
+  else if (!readPassages(lib)) errors.push(`${sid}: library work "${lib}" is not downloaded (node scripts/sources/fetch.mjs ${lib})`);
+}
+let quotesChecked = 0;
+d.story.forEach((line, n) => {
+  const quotes = [...line.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  if (!quotes.length) return;
+  for (const c of line.matchAll(/\[(S\d+)\s*([^\]]*)\]/g)) {
+    const lib = libOf[c[1]];
+    const ps = lib ? readPassages(lib) : null;
+    if (!ps) continue;
+    const range = c[2].trim().split(/[\s,;]/)[0];
+    if (!range) { errors.push(`story line ${n + 1}: ${c[1]} is a library source; cite where (e.g. [${c[1]} 6.216-221])`); continue; }
+    const [a, b0] = range.split("-");
+    const b = b0 && !b0.includes(".") && a.includes(".") ? a.split(".").slice(0, -1).concat(b0).join(".") : b0 ?? a;
+    const i = refIndex(ps, a), j = Math.max(i, refIndex(ps, b));
+    if (i < 0) { errors.push(`story line ${n + 1}: ${c[1]} ${range} is not a ref in ${lib} (it runs ${ps[0].ref} to ${ps.at(-1).ref})`); continue; }
+    const near = normalizeForQuote(ps.slice(Math.max(0, i - 2), j + 3).map((p) => p.text).join(" "));
+    for (const q of quotes) for (const part of q.split(/\.\.\.|…/).map((x) => x.trim()).filter((x) => x.split(/\s+/).length >= 3)) {
+      quotesChecked++;
+      const nq = normalizeForQuote(part);
+      if (near.includes(nq)) continue;
+      // where is it, if anywhere?
+      let at = null;
+      const has = (k) => normalizeForQuote(ps.slice(k, k + 6).map((p) => p.text).join(" ")).includes(nq);
+      for (let k = 0; k < ps.length && !at; k++) if (has(k)) { while (k + 1 < ps.length && has(k + 1)) k++; at = ps[k].ref; }
+      errors.push(`story line ${n + 1}: the quote "${part.slice(0, 50)}" is not in ${lib} at ${range}${at ? `; it is at ${at}` : "; it is not in that work at all (check the words)"}`);
+    }
+  }
+});
+
+if (!["draft", "approved"].includes(d.status)) errors.push(`'Status' must be draft or approved, found "${d.status}"`);
+else if (d.status === "draft") warnings.push("status is draft; it needs your approval before the script is written");
+
+report(`dossier ${slug}`, errors, warnings, `${niche}/${slug}: ${d.sources.length} sources, ${d.story.length} story lines${quotesChecked ? `, ${quotesChecked} quote(s) checked against the library` : ""}, status ${d.status}`);

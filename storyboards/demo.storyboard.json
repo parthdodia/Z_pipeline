@@ -1,0 +1,123 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Pipeline smoke test",
+    "slug": "demo",
+    "niche": "demo",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0f172a",
+    "text": "#f8fafc",
+    "accent": "#22d3ee",
+    "fontFamily": "Inter, Arial, sans-serif",
+    "captionHighlight": "#facc15"
+  },
+  "audio": {
+    "voice": null,
+    "music": null,
+    "musicVolume": 0.08,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "lang": "en-us",
+      "align": "whisper"
+    }
+  },
+  "captions": [
+    {
+      "text": "Most",
+      "start": 0.2,
+      "end": 0.5
+    },
+    {
+      "text": "people",
+      "start": 0.5,
+      "end": 0.9
+    },
+    {
+      "text": "edit",
+      "start": 0.9,
+      "end": 1.2
+    },
+    {
+      "text": "video",
+      "start": 1.2,
+      "end": 1.6
+    },
+    {
+      "text": "the",
+      "start": 1.6,
+      "end": 1.8
+    },
+    {
+      "text": "hard",
+      "start": 1.8,
+      "end": 2.2
+    },
+    {
+      "text": "way.",
+      "start": 2.2,
+      "end": 2.7
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Most people edit video the hard way.",
+      "durationSec": 3,
+      "visual": {
+        "type": "text",
+        "text": "Most people edit video the hard way",
+        "emphasis": "hard way"
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "One idea can become a finished short.",
+      "durationSec": 3.5,
+      "visual": {
+        "type": "stat",
+        "value": "1 idea",
+        "label": "becomes a finished short"
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "Here is how the time splits up.",
+      "durationSec": 4,
+      "source": "Made-up numbers for the smoke test",
+      "visual": {
+        "type": "bars",
+        "title": "Minutes per stage",
+        "items": [
+          {
+            "label": "Script",
+            "value": 4
+          },
+          {
+            "label": "Voice",
+            "value": 2
+          },
+          {
+            "label": "Render",
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "Change the file, not the code.",
+      "durationSec": 3,
+      "visual": {
+        "type": "text",
+        "text": "Change the file, not the code",
+        "emphasis": "file"
+      }
+    }
+  ]
+}

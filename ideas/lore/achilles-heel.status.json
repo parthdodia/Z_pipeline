@@ -1,0 +1,48 @@
+{
+  "slug": "achilles-heel",
+  "niche": "lore",
+  "title": "Achilles' Heel",
+  "archived": false,
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-11-25T18:35:51.733Z",
+      "hash": "sha1:04b098e46340961a075a56ab2e1acd8a7e90b25a"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-25T18:29:01.659Z",
+      "event": "started from backlog: Achilles' heel",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T18:35:30.881Z",
+      "event": "Claude research run ok ($1.57), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T18:35:51.736Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T18:36:28.549Z",
+      "event": "Claude draft run ok ($0.21), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T23:00:18.818Z",
+      "event": "Claude draft run ok ($0.22), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T23:03:35.712Z",
+      "event": "Claude draft run ok ($0.17), claude-sonnet-5-5",
+      "by": "studio"
+    }
+  ],
+  "claude": {
+    "research": "319ad4c2-1c59-49dd-95e5-2e1ba048ff13",
+    "draft": "148c9f84-6920-49a8-bae1-0dd2784af955"
+  }
+}

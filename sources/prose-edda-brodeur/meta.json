@@ -1,0 +1,11 @@
+{
+  "id": "prose-edda-brodeur",
+  "downloaded": "2026-11-25T19:44:50.121Z",
+  "rebuilt": "2026-11-25T19:45:57.352Z",
+  "origin": "https://en.wikisource.org/w/api.php",
+  "licence": "This work is in the public domain in the United States because it was published before January 1, 1931.",
+  "passages": 1166,
+  "firstRef": "1.1",
+  "lastRef": "3.74.2",
+  "characters": 286094
+}

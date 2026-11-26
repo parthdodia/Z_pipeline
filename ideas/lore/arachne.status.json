@@ -1,0 +1,312 @@
+{
+  "slug": "arachne",
+  "niche": "lore",
+  "title": "Why Athena Punished Arachne",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-11-24T17:29:30.764Z",
+      "hash": "sha1:8e1b331354b8369820c8812d157946d6294abb36"
+    },
+    "storyboard": {
+      "approvedAt": "2026-11-24T18:07:23.288Z",
+      "hash": "sha1:e0cb2745d774c741f57f11b4b96ee32cd2775952",
+      "basis": "sha1:8e1b331354b8369820c8812d157946d6294abb36"
+    },
+    "art": {
+      "sheets": {
+        "arachne": "approved",
+        "pandora": "approved",
+        "zeus": "approved",
+        "athena": "athena-sheet-v3.png"
+      },
+      "paintings": {
+        "scene-1-hook-loom-v2.png": "approved",
+        "scene-2-dyer.png": "approved",
+        "scene-3-challenge.png": "approved",
+        "scene-4-athena-web.png": "approved",
+        "scene-5-arachne-web.png": "approved",
+        "scene-6-tear-v2.png": "approved",
+        "scene-7-cord.png": "approved",
+        "scene-8-spider.png": "approved"
+      },
+      "approvedAt": "2026-11-24T19:35:51.638Z",
+      "wardrobes": {
+        "athena": "athena-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-loom-v2.mp4": "approved",
+        "clip-scene-6-tear-v2.mp4": "approved",
+        "clip-scene-8-spider.mp4": "approved"
+      }
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-11-24T21:42:55.431Z",
+      "hash": "sha1:681cb63e0f65b79de38b4199f358dc15bf4dd148"
+    },
+    "kit": {
+      "approvedAt": "2026-11-25T17:59:18.491Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-24T17:03:01.973Z",
+      "event": "started from backlog: Arachne",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T17:20:21.124Z",
+      "event": "Claude draft run ok ($1.02), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T17:28:06.017Z",
+      "event": "script hooks edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T17:28:12.861Z",
+      "event": "script chosen hook edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T17:28:20.606Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T17:29:30.785Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T18:03:46.793Z",
+      "event": "Claude storyboard run ok ($0.38), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T18:07:23.289Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T18:07:53.929Z",
+      "event": "music: music-greek-auto-s1593-60s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T18:07:53.936Z",
+      "event": "default greek tune in use: music-greek-auto-s1593-60s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T18:16:22.787Z",
+      "event": "Claude art run ok ($1.64), claude-opus-5-5; 40 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T18:19:47.777Z",
+      "event": "character sheet approved for this video: arachne",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T18:19:49.956Z",
+      "event": "character sheet approved for this video: pandora",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T18:19:50.989Z",
+      "event": "character sheet approved for this video: zeus",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T18:35:35.616Z",
+      "event": "Claude art run ok ($2.75), claude-opus-5-5; 34 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T18:40:50.533Z",
+      "event": "edit: earlier versions moved to old/: athena/old/athena-sheet-v1.png",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T18:42:49.736Z",
+      "event": "character sheet approved for this video: athena-sheet-v2.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T18:49:52.889Z",
+      "event": "Claude art run ok ($2.67), claude-opus-5-5; 220 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T19:32:03.113Z",
+      "event": "painting approved: scene-1-hook-loom-v2.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:32:05.276Z",
+      "event": "painting approved: scene-2-dyer.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:32:06.860Z",
+      "event": "painting approved: scene-3-challenge.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:32:08.067Z",
+      "event": "painting approved: scene-4-athena-web.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:32:09.587Z",
+      "event": "painting approved: scene-5-arachne-web.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:32:19.990Z",
+      "event": "painting approved: scene-6-tear-v2.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:32:22.991Z",
+      "event": "painting approved: scene-7-cord.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:32:24.291Z",
+      "event": "painting approved: scene-8-spider.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:34:49.766Z",
+      "event": "character sheet approved for this video: athena-sheet-v3.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:35:28.147Z",
+      "event": "painting set aside: scene-6-tear.png → art/videos/arachne/old/scene-6-tear.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:35:34.094Z",
+      "event": "painting set aside: scene-1-hook-loom.png → art/videos/arachne/old/scene-1-hook-loom.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:35:51.638Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T19:56:14.703Z",
+      "event": "Claude fill run ok ($0.24), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T20:02:04.558Z",
+      "event": "wardrobe approved for this video: athena-wardrobe-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T20:51:23.612Z",
+      "event": "Claude art run ok ($6.38), claude-opus-5-5; 210 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T20:51:53.659Z",
+      "event": "AI clip approved: clip-scene-1-hook-loom-v2.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T20:51:55.318Z",
+      "event": "AI clip approved: clip-scene-6-tear-v2.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T20:51:56.445Z",
+      "event": "AI clip approved: clip-scene-8-spider.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T20:54:39.208Z",
+      "event": "Claude fill run ok ($0.49), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T20:56:22.123Z",
+      "event": "storyboard visuals edited (intro, dyer, challenge, athena-web, arachne-web, tear, noose, spider-1); approval kept (the plan and on-screen text are unchanged)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T20:57:47.153Z",
+      "event": "music: music-greek-eb3-s5596-90s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T20:57:47.162Z",
+      "event": "new greek tune in use: music-greek-eb3-s5596-90s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T21:01:34.832Z",
+      "event": "storyboard visuals edited (spider-1); approval kept (the plan and on-screen text are unchanged)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T21:02:31.585Z",
+      "event": "Claude art run ok ($6.65), claude-opus-5-5; 0 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T21:36:07.830Z",
+      "event": "Claude storyboard run ok ($0.44), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-24T21:42:55.433Z",
+      "event": "preview approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-24T21:50:45.734Z",
+      "event": "Claude publish run ok ($0.29), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-25T17:51:32.159Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T17:59:18.491Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-25T17:59:21.750Z",
+      "event": "marked uploaded 2026-11-25",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "draft": "d1aa29c6-b463-4023-9a6f-1193d6b72280",
+    "storyboard": "eb216e75-2712-48c4-8115-56938fe8a788",
+    "art": "14f7576b-5c3b-4c57-9edc-4103ec43506e",
+    "fill": "8359fa34-18d2-43c3-a956-aa932be56f3c",
+    "publish": "5ebf0f44-5d01-4865-a92e-9736353da70f"
+  },
+  "music": {
+    "style": "greek"
+  },
+  "credits": {
+    "spent": 504
+  },
+  "uploaded": {
+    "date": "2026-11-25",
+    "youtube": "https://youtube.com/shorts/RqS8JVJqD_0",
+    "instagram": "https://www.instagram.com/p/DgLHslyO5eU/"
+  }
+}

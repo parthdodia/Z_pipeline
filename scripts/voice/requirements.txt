@@ -1,0 +1,7 @@
+# Python 3.10-3.13 (kokoro-onnx does not support 3.14 yet)
+kokoro-onnx==0.6.1
+onnxruntime==1.31.1
+soundfile==0.14.0
+numpy>=2.0.2,<3
+faster-whisper==1.2.1
+av==18.1.0  # faster-whisper 1.2.1 breaks on av 19 (metadata_errors removed)

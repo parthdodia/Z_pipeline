@@ -1,0 +1,140 @@
+# Faceless video pipeline: standing orders
+
+This project turns a niche description into finished vertical shorts. Everything
+niche-specific lives in `niches/<name>/`; the code never changes per niche.
+
+## Scope: personal project, not Covenant House
+- This is a personal project. It is not a Covenant House (CHI) project.
+- Keep every file this project needs inside `c:\projects\Z_pipeline`: notes, .md files, Claude
+  settings, skills and memory. Do not write project notes to the global `~/.claude` memory, the
+  personal cheat sheet or glossary, or any CHI location (covtemplates, CHI SharePoint/Teams/Drive).
+- Do not apply covtemplates or CHI branding or standards here.
+- Dependencies stay local to the project. Never install anything globally (`npm -g`, system pip,
+  global tools).
+  - Node packages: `renderer/node_modules`; npm cache: `.cache/npm` (set in `renderer/.npmrc`).
+  - Python: `.venv` at the project root, created with Python 3.13 (`py -3.13 -m venv .venv`);
+    pip cache: `.cache/pip` (set in `.venv/pip.ini`).
+  - Models: Kokoro in `models/`; Whisper / Hugging Face cache in `.cache/huggingface`
+    (set inside `scripts/voice/make_voice.py`).
+- Git: if this becomes a repo, set the author with a local `git config user.name/user.email`
+  using a personal identity the owner provides, never a CHI email. Do not push to the
+  CovenantHouseInternational GitHub org or any CHI remote.
+- Project notes and status live in `docs/`.
+
+## Workflow (one skill per stage, each ends by waiting for my approval)
+Full step-by-step flow, settings and commands: `docs/pipeline-flow.md`.
+1. `/new-niche <name>`   interview me, write `niches/<name>/` (niche.md, style-sheet.md, config.json)
+2. `/research <niche> <idea>`  the lore dossier: the whole story from the primary sources (in published
+   translation), each line with its [S#] source, versions, believed-vs-sources, what the text says about the
+   characters -> `ideas/<niche>/<slug>.sources.md`. I approve it before the script (Studio: Lore card).
+3. `/draft <niche> <idea>`  3 hooks + script, written only from the approved dossier (no new research; Sources cite
+   its [S#] ids) -> `ideas/<niche>/<slug>.script.md` (status draft -> approved); names checked with `/pronounce`
+   before approval. Videos made before dossiers keep their old scripts.
+4. `/storyboard <script>`   the storyboard plan: scenes + visuals; for painted niches each painting is a
+   planned placeholder (`visual.plan`: id, brief, figures, clip candidate; at most `format.maxPaintings`)
+   -> `storyboards/<slug>.storyboard.json`. I approve the plan before any art is made.
+5. `/art <script>`          character sheets, then exactly the planned paintings (`art/videos/<slug>/scene-<id>.png`),
+   then optional AI clips for the plan's 2-3 clip candidates -> `art/` (painted niches; paid OpenArt credits);
+   then `/storyboard fill <script>` (Studio: Art tab, box 6) puts the approved paintings in (depth maps, camera; no new gate).
+6. `/produce <storyboard>`  voice, captions, intro/outro, music, preview, then final -> `FinalCut/<NN>-<name>/<slug>-vN.mp4`
+7. `/publish <voiced>`      upload kit in the same folder: `upload-details.txt` (YouTube title, description,
+   tags, settings; Instagram caption with at most 5 hashtags) + two thumbnails
+   (`scripts/publish/make_thumbnail.py`). I upload; never post anything for me.
+
+## Files
+- `niches/<name>/config.json`: rules code enforces (length, colours, voice, sources, banned phrases).
+  `niche.md` and `style-sheet.md`: the human brief and feel. Keep them in agreement.
+- `schema/`: storyboard and niche-config schemas. Visual types: `text`, `stat`, `bars`, `image`,
+  `figure` (a character drawn by the renderer; currently `hanuman`), `scene` (a full-screen
+  animated illustration from `renderer/src/illustrations/`: shore, leap, mountain, temple, heart,
+  devotee, service, chalisa, finale; optional `title` and `caption`), `painting` (a full-screen
+  painted scene from `art/`, copied to `renderer/public/assets/<slug>/`, brought to life in
+  `renderer/src/paintings/`: camera `motion`, depth parallax from a `.depth.png` made by
+  `scripts/art/make_depth.py`, optional `flicker`, `sweep`, `ripple` (flowing motion where a mask from
+`scripts/art/make_mask.py` is white; the mask's shapes live in `art/videos/<slug>/<name>.mask.json`),
+`title`, `caption`), `clip` (an approved AI image-to-video clip made from a painting, fetched with
+`scripts/art/fetch_clip.mjs` into `art/videos/<slug>/clips/` and the assets; `src`, `clipSec`,
+optional `fit`, `title`, `caption`; used for 2-3 key action beats per video). `painting` and `clip`
+carry a `plan` (id, brief, figures, clip) from the storyboard plan; without `src` they are placeholders
+(`validate-storyboard.mjs --plan` allows them, everything after art refuses them). The storyboard
+approval covers the plan and on-screen text, not the filled-in picture settings. Do not invent new types,
+  figures or scenes; propose a change first.
+- `theme.look` (`flat` or `bronze`) sets the rendering style for figures and backgrounds. It comes
+  from the niche config like the colours.
+- `scripts/`: `check-niche.mjs`, `check-script.mjs`, `validate-storyboard.mjs`, `voice/`, `render.mjs`.
+  Run checks from the project root with `node scripts/<name>.mjs ...`.
+- `niches/<name>/pronunciations.json`: how the voice says names (respellings), managed with
+  `/pronounce` (or `scripts/voice/pronounce.py` test / approve / list / scan). Only `approved`
+  entries are spoken; the script and captions keep the real spelling.
+- `bookends` in `niches/<name>/config.json`: fixed intro/outro voice clips (files in
+  `niches/<name>/voice/`) with their pauses. Storyboard scenes with `"clip": "intro"` / `"outro"`
+  play them; scripts do not include their words. Intro and outro scenes have no `visual` (no painting,
+  clip or plan): the bookend video plays over them, and Studio shows it as their thumbnail. Bookends may add a `video` (in
+  `niches/<name>/video/`); make_voice.py writes it into the voiced storyboard's `overlays`
+  (never hand-edit those). All videos render at 1080x1920 portrait. Bookend (and any overlay) videos must
+  have a keyframe on every frame, or the renderer fails at random ("No frame found at position"):
+  fix a clip with `node scripts/video/make_seekable.mjs <clip.mp4>` (keeps the original in `originals/`);
+  check-niche and validate-storyboard refuse clips that are not.
+- `music` in `niches/<name>/config.json`: background music for every video (`file`, `volume`,
+  `license`). make_voice.py copies it into the assets and sets `audio.music`; the renderer loops
+  it with fades. Our own tracks come from `scripts/music/make_ambience.py`; any other track must
+  be licensed for the channel and its licence noted in `license`.
+- `scripts/` also has `art/make_depth.py` (depth maps for paintings), `music/make_ambience.py` (the lore
+  niche's default track) and `music/make_score.py` (a video's score in the style of its mythology:
+  hindu, greek, norse, egyptian, japanese, celtic). It composes in code (theme, chords, sections that
+  follow the story, climax on the plan's key action beat) and plays it with the GeneralUser GS
+  soundfont (`models/soundfonts/`, licensed for commercial music) through FluidSynth
+  (`tools/fluidsynth/v2.6.2/`), so the music is ours; a sidecar `.json` records its settings and licence.
+  Studio makes one by default when the storyboard plan is approved; the owner approves it or
+  regenerates on the Music card (approval in the status file's `music.approved`). The older
+  `music/make_theme.py` (synthesized loops) is kept for old tracks. A video's own tune lives in
+  `renderer/public/assets/<slug>/music-*.wav` and is named in the storyboard's `audio.music`, which
+  make_voice.py keeps instead of the niche default.
+- `ui/`: **Pipeline Studio**, a local web app (127.0.0.1, started with `start-studio.bat`) that shows the
+  board and runs the same scripts from a fixed command list. Design: `docs/ui-app-design.md`. Its own
+  state is in `ui/state/` (not in git); dependencies in `ui/node_modules`. Its Claude runs are headless
+  `claude -p` runs of the stage skills with a fixed tool list per stage; when running that way, stop at the
+  skill's gate and never approve anything. `ui/tools/` holds the narrow helpers those runs use (save an
+  image into a video's art folder, copy paintings into its assets, contact sheets); they never overwrite.
+- `archive/renderer-assets/`: asset folders moved out of `renderer/public/assets/` (old tests and
+  uploaded videos; Remotion copies all of `public/` on every render). Move one back to re-render it
+  (`archive/README.md`).
+- `docs/credits-ledger.json`: where OpenArt credits and Claude usage went (per video, per test), shown in
+  Studio under Settings > Credit usage. Studio adds its own runs; when credits are spent in chat (art,
+  tests), add an entry with the amount and the note it is written in, so the balance keeps reconciling.
+- `sources/`: the local library of public-domain primary texts (`catalog.json`, numbered passages per work;
+  `sources/README.md`). `/research` searches it first (`scripts/sources/search.mjs`, `show.mjs`) and uses the web
+  only for what it lacks; quotes from it are checked word for word by `check-dossier`. Add works only from
+  official sources (Perseus TEI, Project Gutenberg via its mirror, the Wikisource API), after confirming
+  translator, year and licence; OCR scans only with a check that asks for the page image.
+- `ideas/<niche>/<slug>.sources.md`: the lore dossier (checked by `node scripts/check-dossier.mjs`). Every later step
+  (script, storyboard briefs, art research, clip briefs, kit description) takes its facts from it; changing it after
+  the script was approved marks the script out of date.
+- `ideas/<niche>/<slug>.status.json`: the owner's approvals for one video (gates with hashes of what
+  was approved, final, uploaded, history), schema `ui/schema/status.schema.json`. Written by Studio;
+  never record an approval in it for the owner. Keep it and the script's `## Status` in step.
+
+## Rules
+- Never skip an approval gate. Wait for my explicit OK after the script, the storyboard and the preview.
+- Never invent facts, statistics, studies, quotes, links or image paths. Unverifiable means cut it or ask.
+- A storyboard's narration must match the approved script word for word. To change wording,
+  change the script, get my approval, then update the storyboard.
+- Never hand-edit `durationSec` or `captions` in a `.voiced` storyboard; rerun make_voice.py. The one
+  exception is the music level (`audio.musicVolume`, `musicGapVolume`), which Studio's Preview card writes
+  to both storyboards after the owner sets it live; the final renders with it.
+- Fix a mispronounced name in pronunciations.json, never by respelling the script. I approve each
+  pronunciation after listening; never approve one for me.
+- Whenever a script has Hindu or Sanskrit names (or any non-English names), always check their
+  pronunciation with `/pronounce` before any voice step; every name must end up `approved` or
+  `as-written`. The checks warn about names that are not.
+- Copy `theme` and `audio.tts` from the niche's config.json; never improvise them.
+- Never copy another creator's footage, wording or branding. Only assets that are mine, licensed
+  or royalty-free.
+- Never delete or overwrite rendered videos.
+- Painted art follows `art/README.md`. A character whose outfit or props change between scenes has a neutral
+  character sheet plus a wardrobe sheet (items only); the plan's `wear` picks the items per painting and the
+  art run paints from a kit card (sheet + only those items), so props appear only where the story has them. Supporting characters must never resemble the main
+  character (skin, face, hair, crown, jewellery, garment colours); their colours complement his
+  and keep him the focus. Describe every other figure fully in the prompt, since the model copies
+  the main character's sheet onto everyone.
+- Do not change `renderer/src/`, `scripts/` or `schema/` unless I ask for a pipeline change.

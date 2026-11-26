@@ -1,0 +1,3 @@
+- Topic: why Hanuman is worshipped as the symbol of devotion
+- For: mythology fans who know the name but not the stories
+- One point: his strength was never for himself; devotion is strength with a purpose

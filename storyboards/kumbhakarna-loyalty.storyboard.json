@@ -1,0 +1,260 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "The Brother Who Was Awake",
+    "slug": "kumbhakarna-loyalty",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": null,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.15,
+      "lang": "en-us",
+      "align": "whisper"
+    }
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "clip": "intro",
+      "narration": "Have you ever wondered why?",
+      "durationSec": 2.6,
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-1-hook-throne-v2.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-1-hook-throne-v2.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.78,
+          "y": 0.33
+        },
+        "flicker": true,
+        "sweep": true
+      }
+    },
+    {
+      "id": "hook",
+      "narration": "Why Kumbhakarna told Ravana he was wrong, then fought for him anyway?",
+      "durationSec": 5.7,
+      "source": "Ravana asked him to remedy what his imprudence had caused; Kumbhakarna called it an error of judgment, repeated the advice of Mandodari and Vibhishana, then vowed to fight as \"a friend and a brother\" — Wisdom Library (Hari Prasad Shastri translation), Valmiki Ramayana, Yuddha Kanda ch. 63, \"Kumbhakarna consoles Ravana\", https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424692.html",
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-1-hook-throne-v2.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-1-hook-throne-v2.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.78,
+          "y": 0.33
+        },
+        "flicker": true,
+        "sweep": true
+      }
+    },
+    {
+      "id": "pause",
+      "narration": "",
+      "durationSec": 1.6,
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-1-hook-throne-v2.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-1-hook-throne-v2.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.78,
+          "y": 0.33
+        },
+        "flicker": true,
+        "sweep": true,
+        "title": "Kumbhakarna"
+      }
+    },
+    {
+      "id": "hunger",
+      "narration": "Kumbhakarna's hunger frightened even the gods.",
+      "durationSec": 3.1,
+      "source": "The gods asked Brahma to refuse Kumbhakarna a boon because of the beings he devoured; Brahma sent Saraswati into his mouth to speak what the gods wished, and he asked to sleep for innumerable years — Wisdom Library (Hari Prasad Shastri translation), Valmiki Ramayana, Uttara Kanda ch. 10, \"Concerning the Penances practised by Dashagriva and his Brother\", https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424771.html",
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-2-hunger.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-2-hunger.depth.png",
+        "motion": "rise",
+        "focus": {
+          "x": 0.5,
+          "y": 0.2
+        },
+        "sweep": true
+      }
+    },
+    {
+      "id": "boon",
+      "narration": "When Brahma offered him a boon, Saraswati entered his mouth.",
+      "durationSec": 4.8,
+      "source": "The gods asked Brahma to refuse Kumbhakarna a boon because of the beings he devoured; Brahma sent Saraswati into his mouth to speak what the gods wished, and he asked to sleep for innumerable years — Wisdom Library (Hari Prasad Shastri translation), Valmiki Ramayana, Uttara Kanda ch. 10, \"Concerning the Penances practised by Dashagriva and his Brother\", https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424771.html",
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-3-boon.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-3-boon.depth.png",
+        "motion": "fall",
+        "focus": {
+          "x": 0.45,
+          "y": 0.55
+        },
+        "sweep": true
+      }
+    },
+    {
+      "id": "wrong-word",
+      "narration": "A later telling says he meant Indrasana, Indra's throne, but said Nidrasana, a bed for sleep.",
+      "durationSec": 7.4,
+      "source": "Later tradition, not Valmiki: he meant to ask for Indrasana (Indra's throne) but asked for Nidrasana (a bed for sleeping); Wikipedia credits this to Sudha Murty, The Upside-Down King (2018) — Wikipedia, \"Kumbhakarna\", https://en.wikipedia.org/wiki/Kumbhakarna",
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-4-wrong-word.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-4-wrong-word.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.5,
+          "y": 0.36
+        },
+        "title": "Nidrasana",
+        "caption": "He meant Indrasana"
+      }
+    },
+    {
+      "id": "curse",
+      "narration": "Another passage calls it a curse: six months asleep, one day awake.",
+      "durationSec": 5.7,
+      "source": "Brahma cursed him to sleep like the dead; at Ravana's plea it became six months asleep and one day awake — Wisdom Library (Hari Prasad Shastri translation), Valmiki Ramayana, Yuddha Kanda ch. 61, \"The Story of Kumbhakarna\", https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424690.html",
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-5-sleep.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-5-sleep.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.6,
+          "y": 0.47
+        },
+        "flicker": true,
+        "title": "Six months asleep",
+        "caption": "One day awake"
+      }
+    },
+    {
+      "id": "war",
+      "narration": "When war came, Ravana needed him.",
+      "durationSec": 3.1,
+      "source": "Ravana asked him to remedy what his imprudence had caused; Kumbhakarna called it an error of judgment, repeated the advice of Mandodari and Vibhishana, then vowed to fight as \"a friend and a brother\" — Wisdom Library (Hari Prasad Shastri translation), Valmiki Ramayana, Yuddha Kanda ch. 63, \"Kumbhakarna consoles Ravana\", https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424692.html",
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-6-council-v2.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-6-council-v2.depth.png",
+        "motion": "pull-out",
+        "focus": {
+          "x": 0.36,
+          "y": 0.18
+        },
+        "flicker": true
+      }
+    },
+    {
+      "id": "advice",
+      "narration": "He repeated the advice Ravana had ignored.",
+      "durationSec": 3.5,
+      "source": "Ravana asked him to remedy what his imprudence had caused; Kumbhakarna called it an error of judgment, repeated the advice of Mandodari and Vibhishana, then vowed to fight as \"a friend and a brother\" — Wisdom Library (Hari Prasad Shastri translation), Valmiki Ramayana, Yuddha Kanda ch. 63, \"Kumbhakarna consoles Ravana\", https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424692.html",
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-6-council-v2.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-6-council-v2.depth.png",
+        "motion": "pull-out",
+        "focus": {
+          "x": 0.36,
+          "y": 0.18
+        },
+        "flicker": true
+      }
+    },
+    {
+      "id": "battle",
+      "narration": "Then he fought for his brother, and fell to Rama.",
+      "durationSec": 4.8,
+      "source": "Kumbhakarna was slain by Rama in the war — Wikipedia, \"Kumbhakarna\", https://en.wikipedia.org/wiki/Kumbhakarna",
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-7-battle.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-7-battle.depth.png",
+        "motion": "fall",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sweep": true
+      }
+    },
+    {
+      "id": "verdict-1",
+      "narration": "They will say he was the brother who slept.",
+      "durationSec": 4.4,
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-5-sleep.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-5-sleep.depth.png",
+        "motion": "pull-out",
+        "focus": {
+          "x": 0.6,
+          "y": 0.47
+        },
+        "flicker": true
+      }
+    },
+    {
+      "id": "verdict-2",
+      "narration": "The truth is, he was the only one awake.",
+      "durationSec": 4.4,
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-6-council-v2.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-6-council-v2.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.37,
+          "y": 0.17
+        },
+        "flicker": true,
+        "sweep": true
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "Every myth hides a reason, and every reason tells a story.",
+      "durationSec": 5.2,
+      "visual": {
+        "type": "painting",
+        "src": "assets/kumbhakarna-loyalty/scene-6-council-v2.png",
+        "depth": "assets/kumbhakarna-loyalty/scene-6-council-v2.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.37,
+          "y": 0.17
+        },
+        "flicker": true,
+        "sweep": true
+      }
+    }
+  ],
+  "captions": []
+}

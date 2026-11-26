@@ -1,0 +1,69 @@
+---
+name: draft
+description: Write three hooks and a script for one video from a niche brief and an idea.
+argument-hint: <niche> <idea-file or "idea in quotes">
+disable-model-invocation: true
+allowed-tools: Read Bash(node scripts/check-script.mjs *) Bash(node scripts/check-niche.mjs *)
+---
+
+Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
+
+1. Run `node scripts/check-niche.mjs $0`. Stop if it fails.
+2. Read `niches/$0/niche.md`, `niches/$0/style-sheet.md` and `niches/$0/config.json`.
+   If the idea is a file path, read it. Otherwise save it as `ideas/$0/<slug>.md`
+   (topic, who it's for, the one point to remember). Pick a short lowercase-hyphen slug.
+3. **Facts.** When the video has a lore dossier (`ideas/$0/<slug>.sources.md`, written by
+   `/research`), it must be **approved** first (Status `approved`); if it isn't, stop and say so.
+   Then write **only from the dossier**: every factual line comes from its story, its
+   believed-vs-sources pairs or its characters, and you do **no new research**. If the script needs
+   a fact the dossier doesn't have, stop and say `/research` should add it. List each claim under
+   Sources as `- <claim> — [S#] <work, book.lines>` with the dossier's source ids (the links live in
+   the dossier).
+   Without a dossier (videos made before dossiers): every number, quote or factual claim must come
+   from a source you opened in this session or that I gave you, listed as
+   `- <claim> — <publisher>, <title>, <URL>`. Never invent figures, studies, quotes or links. If you
+   can't verify a claim, cut it or ask me.
+4. **Hooks.** Write 3 hooks in different styles, each within `maxHookWords`, following the
+   style sheet's hook rules. Choose the strongest and say why in one line.
+5. **Narration.** It must start with the chosen hook word for word. Aim for the middle of the
+   niche's length range: about `(target seconds - 0.45 x scenes) x wordsPerSecond` words
+   (roughly 130-140 words for 45 seconds at 3.6 words/sec). Write for the ear: short
+   sentences, one idea, a clear payoff at the end. Spell out symbols and abbreviations a voice
+   could misread, but keep names correctly spelled: name pronunciation is fixed in
+   `niches/<niche>/pronunciations.json` (scripts/voice/pronounce.py), not in the script.
+   No banned phrases.
+   If the niche config has `bookends`, the intro clip plays before the hook and the outro clip
+   after the last line: do not write their words, and leave room for them in the length
+   (`check-script` adds their seconds to its estimate).
+6. Write `ideas/$0/<slug>.script.md` in exactly this format:
+
+   ```
+   # <Title>
+
+   ## Hooks
+   1. <hook>
+   2. <hook>
+   3. <hook>
+
+   ## Chosen hook
+   <1, 2 or 3>
+
+   ## Narration
+   <the full spoken text, starting with the chosen hook>
+
+   ## Sources
+   - <claim> — [S#] <work, book.lines>      (with a dossier; without one: <publisher>, <title>, <URL>)
+   (or "- none" when the narration makes no factual claims)
+
+   ## Status
+   draft
+   ```
+7. Run `node scripts/check-script.mjs ideas/$0/<slug>.script.md` and fix until it passes.
+   If it warns about names not checked for pronunciation (always the case for new Hindu or
+   Sanskrit names), say so in step 8 and offer to run `/pronounce` on them now. Every name must
+   be checked before any voice step.
+8. Show me: the three hooks (mark the chosen one), the narration, estimated length, sources,
+   and any warnings. Ask me to approve or request changes. **Stop and wait.**
+9. Only after I say it's approved: set `## Status` to `approved`, rerun the check, and tell me
+   the next step: `/storyboard ideas/$0/<slug>.script.md` (the storyboard plan: scenes, and for
+   painted niches the planned paintings, approved before any art is made).

@@ -1,0 +1,370 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Pipeline Studio video status",
+  "description": "ideas/<niche>/<slug>.status.json: the owner's approvals for one video. Files stay the source of truth for everything else.",
+  "type": "object",
+  "required": [
+    "slug",
+    "niche",
+    "gates",
+    "history"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "stamp": {
+      "type": "string",
+      "minLength": 10
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^sha1:[0-9a-f]{40}$"
+    },
+    "note": {
+      "type": "object",
+      "required": [
+        "t",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "t": {
+          "type": "number",
+          "minimum": 0
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "at": {
+          "$ref": "#/definitions/stamp"
+        }
+      }
+    }
+  },
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "niche": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "archived": {
+      "type": "boolean"
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "script": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "approvedAt",
+            "hash"
+          ],
+          "properties": {
+            "approvedAt": {
+              "$ref": "#/definitions/stamp"
+            },
+            "hash": {
+              "$ref": "#/definitions/hash"
+            },
+            "by": {
+              "type": "string"
+            },
+            "basis": {
+              "$ref": "#/definitions/hash",
+              "description": "Hash of the lore dossier the script was approved against (when the video has one)."
+            }
+          }
+        },
+        "art": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sheets": {
+              "type": "object",
+              "description": "Character sheets approved for this video: the approved version's file name (older approvals say \"approved\").",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "approved"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+-sheet-v[0-9]+\\.png$"
+                  }
+                ]
+              }
+            },
+            "paintings": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "approved"
+                ]
+              }
+            },
+            "clips": {
+              "type": "object",
+              "description": "AI clips (art/videos/<slug>/clips/*.mp4) the owner approved, by file name.",
+              "additionalProperties": {
+                "enum": [
+                  "approved"
+                ]
+              }
+            },
+            "repaint": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "approvedAt": {
+              "$ref": "#/definitions/stamp"
+            },
+            "waived": {
+              "type": "object",
+              "description": "Characters the owner approved for this video without a character sheet or without wardrobe items the plan names (Art card, Approve column): character folder name -> \"approved\".",
+              "additionalProperties": { "enum": ["approved"] }
+            },
+            "wardrobes": {
+              "type": "object",
+              "description": "Wardrobe sheets approved for this video: character folder name -> the approved wardrobe sheet file.",
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+-wardrobe-v[0-9]+\\.png$"
+              }
+            }
+          }
+        },
+        "storyboard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "approvedAt",
+            "hash"
+          ],
+          "properties": {
+            "approvedAt": {
+              "$ref": "#/definitions/stamp"
+            },
+            "hash": {
+              "$ref": "#/definitions/hash"
+            },
+            "basis": {
+              "$ref": "#/definitions/hash"
+            }
+          }
+        },
+        "preview": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "approvedAt": {
+              "$ref": "#/definitions/stamp"
+            },
+            "hash": {
+              "$ref": "#/definitions/hash"
+            },
+            "musicVolume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "The music level the preview was approved at (set on the Preview card)."
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/note"
+              }
+            }
+          }
+        },
+        "kit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "approvedAt"
+          ],
+          "properties": {
+            "approvedAt": {
+              "$ref": "#/definitions/stamp"
+            }
+          }
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "approvedAt",
+            "hash"
+          ],
+          "description": "The owner's approval of the lore dossier (ideas/<niche>/<slug>.sources.md), with its hash.",
+          "properties": {
+            "approvedAt": {
+              "$ref": "#/definitions/stamp"
+            },
+            "hash": {
+              "$ref": "#/definitions/hash"
+            },
+            "by": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "final": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        }
+      }
+    },
+    "uploaded": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "youtube": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "instagram": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "description": "How the video did, typed by the owner from YouTube Studio / Instagram Insights (about 7 days after upload). Feeds hook and topic choices.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "platform",
+          "views"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "platform": {
+            "enum": [
+              "youtube",
+              "instagram"
+            ]
+          },
+          "views": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "avgViewPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "likes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "comments": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "subsGained": {
+            "type": "integer"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "at": {
+            "$ref": "#/definitions/stamp"
+          }
+        }
+      }
+    },
+    "claude": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "credits": {
+      "type": "object",
+      "properties": {
+        "spent": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "event"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "$ref": "#/definitions/stamp"
+          },
+          "event": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Background tune settings for this video (Studio).",
+      "properties": {
+        "style": {
+          "type": "string",
+          "pattern": "^[a-z]+$"
+        },
+        "approved": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The tune the owner approved for this video (Music card), by file name in renderer/public/assets/<slug>/; a new tune in use needs approving again.",
+          "required": ["file", "approvedAt"],
+          "properties": {
+            "file": { "type": "string", "pattern": "^music-[\\w.-]+\\.(wav|mp3|ogg)$" },
+            "approvedAt": { "$ref": "#/definitions/stamp" }
+          }
+        }
+      }
+    }
+  }
+}

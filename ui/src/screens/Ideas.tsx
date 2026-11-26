@@ -1,0 +1,144 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { post, type BacklogCard } from "../api";
+import { useData, useLive } from "../live";
+import { FileEditor, Modal } from "../components/ui";
+
+interface BacklogData { path: string | null; cards: BacklogCard[]; worksheet: string | null; ideas: { slug: string; path: string; text: string; hasScript: boolean }[] }
+
+const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().split(/[\s_-]+/).slice(0, 4).join("-").replace(/[^a-z0-9-]/g, "");
+
+/** Fill the worksheet's first lines from a backlog row (the rest stays for /draft). */
+function prefill(ws: string, c: BacklogCard | null) {
+  if (!c) return ws;
+  const put = (line: string, re: RegExp, val: string) => (re.test(line) && val ? `${line.replace(/\s+$/, "")} ${val}` : line);
+  let hookDone = false;
+  return ws.split("\n").map((l) => {
+    let x = l;
+    x = put(x, /^Figure:\s*$/, c.topic);
+    x = put(x, /^Mythology and source text.*:\s*$/, [c.myth, c.source].filter(Boolean).join(": "));
+    x = put(x, /^Everyone knows.*:\s*$/, c.everyoneKnows);
+    x = put(x, /^The reason nobody knows:\s*$/, c.reason ? `${c.reason} (to verify)` : "");
+    if (!hookDone && /^\s*1\.\s*$/.test(x) && c.hook) { x = `${x.replace(/\s+$/, "")} ${c.hook}`; hookDone = true; }
+    return x;
+  }).join("\n") + (c.watch ? `\nWatch out for: ${c.watch}` : "");
+}
+
+function StartForm({ niche, card, worksheet, onClose }: { niche: string; card: BacklogCard | null; worksheet: string | null; onClose: () => void }) {
+  const { toast } = useLive();
+  const nav = useNavigate();
+  const [f, setF] = useState({
+    slug: card ? slugify(card.topic) : "", topic: card ? [card.topic, card.reason && `: ${card.reason}`].filter(Boolean).join("") : "",
+    for: "", point: "", worksheet: prefill(worksheet ?? "", card),
+  });
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const ok = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(f.slug) && f.topic.trim();
+  return (
+    <Modal title={card ? `Start this video: ${card.topic}` : "New idea"} onClose={onClose}>
+      <div className="col">
+        {card && <div className="callout small">Backlog row: everyone knows “{card.everyoneKnows}”. Source to open: {card.source || "–"}. Nothing in the backlog is verified; /draft checks it against the source.</div>}
+        <div className="row">
+          <label className="field" style={{ flex: 1 }}>Slug (file name)<input value={f.slug} onChange={(e) => setF({ ...f, slug: e.target.value })} placeholder="pandora-jar" /></label>
+        </div>
+        <label className="field">Topic<input value={f.topic} onChange={(e) => setF({ ...f, topic: e.target.value })} /></label>
+        <label className="field">For (who is watching)<input value={f.for} onChange={(e) => setF({ ...f, for: e.target.value })} placeholder="mythology fans who know her only as the one who opened the box" /></label>
+        <label className="field">One point to remember<input value={f.point} onChange={(e) => setF({ ...f, point: e.target.value })} /></label>
+        <label className="field">Worksheet (from niches/{niche}/script-guide.md §11)<textarea rows={16} value={f.worksheet} onChange={(e) => setF({ ...f, worksheet: e.target.value })} /></label>
+        {err && <div className="callout err">{err}</div>}
+        <div className="row">
+          <button className="primary" disabled={!ok || busy} onClick={async () => {
+            setBusy(true); setErr(null);
+            try {
+              const r = await post(`/ideas/${niche}`, { ...f, backlogLine: card?.line ?? null });
+              toast(`Created ${r.idea}`, "ok");
+              nav(`/video/${niche}/${r.slug}/idea`);
+            } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
+          }}>Create idea</button>
+          <button onClick={onClose}>Cancel</button>
+          <span className="small faint">Writes ideas/{niche}/{f.slug || "<slug>"}.md and its status file{card ? "; marks the backlog row" : ""}.</span>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+export default function Ideas() {
+  const { niche } = useLive();
+  const [params, setParams] = useSearchParams();
+  const { data, error, reload } = useData<BacklogData>(`/backlog/${niche}`);
+  const [form, setForm] = useState<{ card: BacklogCard | null } | null>(null);
+  const [editBacklog, setEditBacklog] = useState(false);
+  const startLine = params.get("start");
+  useEffect(() => {
+    if (data && startLine) {
+      const c = data.cards.find((x) => String(x.line) === startLine);
+      if (c && !c.started) setForm({ card: c });
+      setParams({}, { replace: true });
+    }
+  }, [data, startLine, setParams]);
+  const groups = useMemo(() => {
+    const g = new Map<string, BacklogCard[]>();
+    for (const c of data?.cards ?? []) g.set(c.group, [...(g.get(c.group) ?? []), c]);
+    return [...g.entries()];
+  }, [data]);
+  if (error) return <div className="callout err">{error}</div>;
+  if (!data) return <div className="muted">Loading…</div>;
+  return (
+    <div className="col" style={{ gap: 14 }}>
+      <div className="row">
+        <h2 style={{ margin: 0 }}>Ideas: {niche}</h2>
+        <button className="primary right" onClick={() => setForm({ card: null })}>New idea</button>
+      </div>
+      <div className="panel">
+        <div className="panel-head"><h3>Idea files</h3></div>
+        {!data.ideas.length && <div className="empty">No idea files yet.</div>}
+        <div className="grid3">
+          {data.ideas.map((i) => (
+            <Link key={i.slug} to={`/video/${niche}/${i.slug}/idea`} className="mini-card" style={{ color: "var(--text)" }}>
+              <div className="row"><strong className="mono">{i.slug}</strong>{i.hasScript && <span className="badge ok right">script</span>}</div>
+              <pre className="small muted" style={{ maxHeight: 90, overflow: "hidden" }}>{i.text}</pre>
+            </Link>
+          ))}
+        </div>
+      </div>
+      <div className="panel">
+        <div className="panel-head">
+          <h3>Backlog</h3>{data.path && <code className="small faint">{data.path}</code>}
+          {data.path && !editBacklog && <button className="right" onClick={() => setEditBacklog(true)}>Edit backlog</button>}
+        </div>
+        {editBacklog && data.path && <BacklogEditor path={data.path} onDone={() => { setEditBacklog(false); reload(); }} />}
+        {!data.cards.length && <div className="empty">No backlog table for this niche (ideas/{niche}/backlog.md).</div>}
+        {groups.map(([group, cards]) => (
+          <div key={group} style={{ marginBottom: 14 }}>
+            <h4>{group}</h4>
+            <div className="grid3">
+              {cards.map((c) => (
+                <div key={c.line} className="mini-card col" style={{ gap: 4, opacity: c.started ? 0.55 : 1 }}>
+                  <div className="row"><strong>{c.topic}</strong>{c.myth && <span className="badge plain">{c.myth}</span>}</div>
+                  {c.everyoneKnows && <div className="small"><span className="faint">Everyone knows:</span> {c.everyoneKnows}</div>}
+                  {c.reason && <div className="small"><span className="faint">Reason (to verify):</span> {c.reason}</div>}
+                  {c.source && <div className="small"><span className="faint">Source:</span> {c.source}</div>}
+                  {c.hook && <div className="small"><span className="faint">Hook:</span> <em>{c.hook}</em></div>}
+                  {c.watch && <div className="small"><span className="faint">Watch out:</span> {c.watch}</div>}
+                  <div className="row" style={{ marginTop: 4 }}>
+                    {c.started
+                      ? <Link to={`/video/${niche}/${c.started}`} className="small">Started as {c.started} →</Link>
+                      : <button className="small primary" onClick={() => setForm({ card: c })}>Start this video</button>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      {form && <StartForm niche={niche} card={form.card} worksheet={data.worksheet} onClose={() => setForm(null)} />}
+    </div>
+  );
+}
+
+function BacklogEditor({ path, onDone }: { path: string; onDone: () => void }) {
+  const { data } = useData<{ text: string }>(`/file?path=${encodeURIComponent(path)}`);
+  if (!data) return <div className="muted">Loading…</div>;
+  return <FileEditor path={path} initial={data.text} rows={26} onCancel={onDone} onSaved={onDone} />;
+}

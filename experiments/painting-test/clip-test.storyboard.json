@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "meta": { "title": "Clip visual test", "slug": "clip-test", "fps": 30, "width": 1080, "height": 1920 },
+  "theme": { "background": "#0b0805", "text": "#e8d3a8", "accent": "#d9a85a", "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif", "captionHighlight": "#f3cf6a", "look": "bronze" },
+  "audio": { "voice": null, "music": null },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "before",
+      "narration": "",
+      "durationSec": 3,
+      "visual": { "type": "painting", "src": "assets/pandora/scene-1-hook-jar.png", "depth": "assets/pandora/scene-1-hook-jar.depth.png", "motion": "push-in", "focus": { "x": 0.45, "y": 0.42 }, "sweep": true }
+    },
+    {
+      "id": "price-a",
+      "narration": "",
+      "durationSec": 4,
+      "visual": { "type": "clip", "src": "assets/clip-test/clip-scene-2-price.mp4", "clipSec": 5.042, "title": "The price" }
+    },
+    {
+      "id": "price-b",
+      "narration": "",
+      "durationSec": 3.7667,
+      "visual": { "type": "clip", "src": "assets/clip-test/clip-scene-2-price.mp4", "clipSec": 5.042 }
+    },
+    {
+      "id": "after",
+      "narration": "",
+      "durationSec": 3,
+      "visual": { "type": "painting", "src": "assets/pandora/scene-3-made.png", "depth": "assets/pandora/scene-3-made.depth.png", "motion": "push-in", "focus": { "x": 0.42, "y": 0.14 }, "flicker": true }
+    }
+  ]
+}

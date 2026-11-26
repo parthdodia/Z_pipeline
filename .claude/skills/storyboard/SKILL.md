@@ -1,0 +1,136 @@
+---
+name: storyboard
+description: Turn an approved script into a storyboard JSON. Plan mode (default) cuts the scenes and plans the paintings before any art is made; fill mode puts the approved paintings in afterwards.
+argument-hint: [fill] <ideas/niche/slug.script.md>
+disable-model-invocation: true
+allowed-tools: Read Bash(node scripts/check-script.mjs *) Bash(node scripts/validate-storyboard.mjs *) Bash(node ui/tools/studio-tool.mjs copy-art *) Bash(.venv/Scripts/python.exe scripts/art/make_depth.py *)
+---
+
+Arguments: `$ARGUMENTS`. If the first word is `fill`, this is **fill mode** and the script is the
+second argument; otherwise it is **plan mode** and the script is the first argument.
+
+Order for a painted niche: script approved → **storyboard plan** (this skill, plan mode; I approve)
+→ `/art` paints exactly the planned paintings (I approve) → **fill** (this skill, fill mode) →
+`/produce`. For a niche without paintings there is no art and no fill: plan mode is the whole job.
+
+# Plan mode
+
+1. Run `node scripts/check-script.mjs <script>`. If its status is not `approved`, stop and ask me
+   to approve the script first.
+2. Read the niche's `config.json` and `style-sheet.md`, `schema/storyboard.schema.json`, and for a
+   painted niche `art/README.md` (character rules) and `art/prompt-templates.md` (template 2).
+3. **Scenes.** Split the narration into scenes, copying every word exactly, in order. Do not
+   reword, add or drop anything; the validator compares it to the script.
+   - If the niche config has `bookends.intro`, the first scene is
+     `{"id": "intro", "clip": "intro", "narration": <bookends.intro.text exactly>}`; then the hook.
+     If it has `bookends.outro`, the last scene is the same with `"outro"`. These two scenes are
+     not in the script; the validator knows. **They have no `visual` at all** (owner, 2026-11-26): the
+     bookend video plays over them, and the renderer shows the hook's picture as the intro video fades
+     out and holds the last story picture under the outro video's fade-in. Never give them a painting,
+     clip or plan (Studio shows the bookend video as their thumbnail; the validator warns otherwise).
+   - The hook is alone in its own scene.
+   - A pause asked for in the script's Notes is a scene with `"narration": ""` (about 1.6 s).
+   - Each later scene is 1-2 sentences, about 6-15 words (2-5 seconds).
+   - Scene ids are short beat words (`hook`, `price`, `jar`, `verdict-1`); they also name the
+     paintings.
+4. **Planned paintings** (painted niches). No paintings exist yet: every `painting` scene is a
+   placeholder with a `plan` and no `src`:
+   `{"type": "painting", "plan": {"id": "5-jar", "brief": "...", "figures": ["Pandora"], "clip": false}, "title": "...", "caption": "..."}`
+   - **One painting covers 1-3 consecutive scenes, about 4-8 seconds.** Scenes that show the
+     same painting share the same `plan` (same id, brief and figures). The hook and the pause
+     usually share the hook's painting, which must be the strongest image (the intro scene has no
+     picture). The verdict
+     may return to an earlier painting (reuse its id). Distinct paintings: at most the niche's
+     `format.maxPaintings`.
+   - `id` is `<N>-<beat>`: N counts paintings in order of first appearance, beat is a short word
+     (`1-hook-jar`, `2-price`). The art run saves it as `art/videos/<slug>/scene-<id>.png`.
+   - `brief` (keep to the approved lore dossier, `ideas/<niche>/<slug>.sources.md`, when there is one):
+     what the painting shows, as the art run needs it for template 2: who is in it and
+     where they stand, the action of this beat, the place and architecture, the camera position,
+     mood and light. Only what the script and its sources support. Faces and key figures above
+     the bottom fifth (captions).
+   - `figures`: the named figures in it, main character first. Supporting characters must never
+     resemble the main character (`art/README.md`); if the beat needs someone who is not on an
+     existing sheet in `art/characters/`, the brief describes them fully.
+   - `clip: true` on the 2-3 strongest action beats only: the candidates for an AI image-to-video
+     clip (made after the paintings are approved; the rest stay paintings with camera moves).
+   - `animate`: what happens in a 5 s AI clip of this painting (only what the source has at that
+     moment), for every painting, under 400 characters; shown on the Art tab's AI clips table. A
+     living scene, not one gesture (`art/README.md`, owner 2026-11-25): what happens as the script
+     line plays out, every visible character moving with the whole body and the others reacting,
+     at least two setting motions where they fit (wind, fire, smoke, rain, snow, mist, water,
+     clouds, birds, dust, light), and one camera move.
+   - `wear` (recurring characters whose outfit or props change by scene): figure name -> the
+     wardrobe items they wear in this painting, e.g. `{"Athena": ["peplos-olive", "mantle-blue"]}`.
+     Use the ids in `art/characters/<name>/wardrobe/wardrobe.json` when the character has a
+     wardrobe; name new items in kebab-case (the art run makes them). Props and armour only where
+     the story and its source have them at that moment (a weapon only in the scene that uses it).
+     A figure left out of `wear` uses their character sheet as it is. Same id = same wear.
+   - `title`/`caption`: only a short phrase that is spoken in that scene.
+   - Do not set `src`, `depth`, `motion` or `focus` now: fill mode sets them once the painting
+     exists, because the camera depends on how it came out.
+5. **Other visuals**, only from the niche's `visualTypes`:
+   - `text`: the key phrase, within `maxOnScreenWords`. Never the whole narration sentence.
+     `emphasis` is one word or phrase that appears in `text`.
+   - `stat`: a number that is spoken in that scene, written as said, plus a short label.
+   - `bars`: only for a real comparison with numbers from the script and its sources. 2-6 items.
+   - `image`: only a file that already exists in `renderer/public/assets/<slug>/`. Never
+     invent a path; if a scene needs an image I don't have, ask me.
+   Vary visual types where the niche allows; follow the style sheet's visual mix and pacing.
+6. **Sources.** If a scene states a fact, set `source` to the matching line from the script's
+   Sources section.
+7. Copy `theme` and `audio.tts` exactly from the niche's `config.json`. Set `audio.voice` to
+   null, `audio.music` to null and `captions` to `[]`.
+8. `durationSec` per scene: words / wordsPerSecond + 0.45, rounded to 0.1. (The voice step
+   replaces these with real lengths.)
+9. `meta`: title from the script, slug and niche from the script's path, fps 30, 1080x1920.
+10. Write `storyboards/<slug>.storyboard.json`. Run
+    `node scripts/validate-storyboard.mjs storyboards/<slug>.storyboard.json --plan` and fix until
+    it passes (it checks the plan: same id = same brief, at most `maxPaintings`, clip candidates,
+    seconds per painting).
+11. If the validator warns about names not checked for pronunciation, tell me and run the
+    `/pronounce` flow for them (it can happen in parallel with my review).
+12. Show me two tables:
+    - scenes: scene | narration | painting id (or visual type) | on-screen text | seconds;
+    - paintings: id | what it shows | figures | wears | scenes | seconds on screen | clip candidate,
+      with the count against `maxPaintings`, which character sheets exist or are new, and the
+      wardrobe items to make.
+    Ask me to approve the plan or request changes. **Stop and wait.** After approval, the next
+    step is `/art <script>` (painted niches) or `/produce storyboards/<slug>.storyboard.json`.
+
+# Fill mode (`/storyboard fill <script>`)
+
+Only after I approved the art set. Change nothing that the plan approval covers: never touch
+narration, scene ids, `durationSec`, `title`, `caption`, `source` or `plan`.
+
+1. Read the storyboard and `art/videos/<slug>/art-notes.md`. For each plan id, the painting is
+   the newest approved version of `art/videos/<slug>/scene-<id>.png` (`-v2`, `-v3` are repaints;
+   approvals are in Studio, or I name them in chat). If an id has no approved painting, stop and
+   say which.
+2. Copy those files into `renderer/public/assets/<slug>/` keeping their names
+   (`node ui/tools/studio-tool.mjs copy-art <slug> <file> ...`; it never overwrites, so a repaint
+   arrives under its own `-vN` name) and make their depth maps with
+   `.venv/Scripts/python.exe scripts/art/make_depth.py renderer/public/assets/<slug>/<file> ...`.
+3. Fill each planned scene, keeping its `plan`:
+   - `painting`: set `src` (`assets/<slug>/<file>`) and `depth` (`<name>.depth.png`), a camera
+     `motion` (push-in, pull-out, pan-left, pan-right, rise, fall) and `focus` (the point of
+     interest, 0..1) from looking at the painting; `flicker` for fire or lamp light, `sweep` for
+     one pass of warm light. Consecutive scenes with the same `src` continue one camera move
+     (the first scene's settings apply). Keep faces clear of the caption band.
+   - **Any planned painting with an approved AI clip** (`art/videos/<slug>/clips/clip-scene-<id>*.mp4`,
+     already copied to the assets by `fetch_clip.mjs`), whether or not the plan marked it
+     `"clip": true` (owner, 2026-11-25: a clip that was paid for and approved is always used): make
+     every scene of that plan id `"type": "clip"` with `src` (the newest approved version) and
+     `clipSec` exactly as `fetch_clip.mjs` printed (`fit` only if needed); drop the painting-only
+     fields (`depth`, `motion`, `focus`, `flicker`, `sweep`, `ripple`), keep `plan`, `title`, `caption`.
+     The painting is used only where no clip of it is approved. Consecutive scenes
+     with the same `src` play the clip once across them, slowed to fit (down to 0.6x, so a 5 s
+     clip covers about 8 s); if the validator warns about a long hold, use the painting for part
+     of the beat. Never invent a clip.
+   - The `intro` and `outro` scenes get no picture. Older storyboards that still have one there keep
+     it untouched (removing it would clear the plan approval); the renderer ignores it.
+4. Run `node scripts/validate-storyboard.mjs storyboards/<slug>.storyboard.json` (no `--plan`: every
+   planned picture must now be filled) and fix until it passes.
+5. Show me the scenes table with the file, motion and focus per scene. No approval is needed:
+   the plan approval still holds, and I judge the result in the preview. The next step is
+   `/produce storyboards/<slug>.storyboard.json`.

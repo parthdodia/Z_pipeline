@@ -1,0 +1,184 @@
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { media, fmtSec } from "../../api";
+import { useLive, useJobsFor } from "../../live";
+import { CopyButton, JobInline, Markdown } from "../../components/ui";
+import { RequestChanges } from "../../components/claude";
+import { MusicPanel } from "./Music";
+import { useGate, type TabProps } from "../Video";
+
+export function VoiceTab({ v, niche, slug, reload }: TabProps) {
+  const { run } = useLive();
+  const jobs = useJobsFor(slug);
+  const stage = v.stages.find((s: any) => s.key === "voice");
+  const lastVoice = jobs.find((j) => j.command === "voice");
+  const unchecked = v.stages.find((s: any) => s.key === "names")?.names ?? [];
+  const voice = v.voice;
+  return (
+    <div className="col" style={{ gap: 14 }}>
+    <div className="grid2" style={{ gridTemplateColumns: "1fr 1fr" }}>
+      <div className="col">
+        <div className="panel">
+          <div className="panel-head"><h3>Voice</h3>{voice && <span className="small muted">{fmtSec(voice.total)} across {voice.scenes.length} scenes</span>}</div>
+          <p className="small muted">{stage.detail}</p>
+          {unchecked.length > 0 && <div className="callout gold small" style={{ marginBottom: 8 }}>Check these names first (Names card): {unchecked.join(", ")}</div>}
+          <div className="row">
+            <button className="primary" disabled={!v.storyboard || unchecked.length > 0 || v.music?.pending || v.storyboard?.plan?.placeholders > 0}
+              title={v.storyboard?.plan?.placeholders > 0 ? "Fill the storyboard with the approved paintings first (Storyboard card)" : v.music?.pending ? "A tune is being made for this video" : ""}
+              onClick={() => run("voice", { slug })}>Run voice (make_voice.py)</button>
+            {v.storyboard?.plan?.placeholders > 0 && <span className="small muted">Fill the storyboard first: {v.storyboard.plan.placeholders} scenes still show planned pictures.</span>}
+            <span className="small faint">Writes the voiced storyboard, scene audio and captions. Never edited by hand.</span>
+          </div>
+          {lastVoice && <div style={{ marginTop: 10 }}><JobInline id={lastVoice.id} /></div>}
+        </div>
+        {voice && (
+          <div className="panel">
+            <div className="panel-head"><h3>Scenes</h3></div>
+            {voice.voiceFile && <div className="row small" style={{ marginBottom: 8 }}><strong style={{ width: 90 }}>Whole voice</strong><audio controls preload="none" src={media(voice.voiceFile, voice.mtime)} /></div>}
+            <table className="t">
+              <tbody>
+                {voice.scenes.map((s: any) => (
+                  <tr key={s.id}>
+                    <td><code>{s.id}</code><div className="small faint">{fmtSec(s.durationSec)}</div></td>
+                    <td className="small" style={{ maxWidth: 260 }}>{s.narration || <em className="faint">(silent)</em>}</td>
+                    <td>{s.audio && <audio controls preload="none" src={media(s.audio, voice.mtime)} />}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {voice.music && <p className="small muted" style={{ marginTop: 8 }}>Music: <code>{voice.music}</code> at {voice.musicVolume ?? "default"} volume</p>}
+          </div>
+        )}
+      </div>
+      <div className="panel">
+        <div className="panel-head"><h3>Voice report</h3></div>
+        {voice?.report ? <Markdown text={voice.report} /> : <div className="empty">No voice report yet.</div>}
+      </div>
+    </div>
+    <MusicPanel v={v} niche={niche} slug={slug} reload={reload} />
+    </div>
+  );
+}
+
+/**
+ * Keeps the preview's separate music track (render.mjs --preview) playing in step with the video, at
+ * `gain` of the level it was rendered at: play, pause, seek, speed, mute and the player's own volume
+ * all follow the video, and any drift over 0.12 s is corrected.
+ */
+function useMusicTrack(video: RefObject<HTMLVideoElement>, audio: RefObject<HTMLAudioElement>, gain: number, on: boolean) {
+  const gainRef = useRef(gain);
+  gainRef.current = gain;
+  useEffect(() => {
+    const vid = video.current, a = audio.current;
+    if (!on || !vid || !a) return;
+    const vol = () => { a.volume = Math.max(0, Math.min(1, gainRef.current * vid.volume)); a.muted = vid.muted; };
+    const sync = () => { if (Math.abs(a.currentTime - vid.currentTime) > 0.12) a.currentTime = vid.currentTime; };
+    const play = () => { a.currentTime = vid.currentTime; a.playbackRate = vid.playbackRate; vol(); a.play().catch(() => {}); };
+    const pause = () => { a.pause(); a.currentTime = vid.currentTime; };
+    const seek = () => { a.currentTime = vid.currentTime; };
+    const rate = () => { a.playbackRate = vid.playbackRate; };
+    const ev: [string, () => void][] = [["play", play], ["pause", pause], ["ended", pause], ["waiting", () => a.pause()],
+      ["seeking", seek], ["seeked", () => { seek(); if (!vid.paused) a.play().catch(() => {}); }], ["ratechange", rate], ["timeupdate", sync], ["volumechange", vol]];
+    for (const [e, f] of ev) vid.addEventListener(e, f);
+    const resume = () => { if (!vid.paused) { sync(); a.play().catch(() => {}); } };
+    vid.addEventListener("playing", resume);
+    vol();
+    if (!vid.paused) play();
+    return () => { for (const [e, f] of ev) vid.removeEventListener(e, f); vid.removeEventListener("playing", resume); a.pause(); };
+  }, [video, audio, on]);
+  useEffect(() => { const vid = video.current, a = audio.current; if (on && vid && a) a.volume = Math.max(0, Math.min(1, gain * vid.volume)); }, [gain, on, video, audio]);
+}
+
+const dB = (x: number) => (x > 0 ? `${x >= 1 ? "+" : ""}${(20 * Math.log10(x)).toFixed(1)} dB` : "off");
+
+export function PreviewTab({ v, reload, niche, slug }: TabProps) {
+  const { run } = useLive();
+  const { call, busy } = useGate(niche, slug, reload);
+  const jobs = useJobsFor(slug);
+  const ref = useRef<HTMLVideoElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [note, setNote] = useState("");
+  const mix = v.preview.mix as null | { stem: string; stemMtime: number; stemLevel: number; maxLevel: number; level: number; approvedLevel: number | null };
+  const [level, setLevel] = useState<number>(mix?.level ?? 0.08);
+  useEffect(() => { if (mix) setLevel(mix.level); }, [mix?.level, mix?.stemMtime]); // eslint-disable-line react-hooks/exhaustive-deps
+  const dirty = !!mix && Math.abs(level - mix.level) > 0.001;
+  useMusicTrack(ref, audioRef, mix ? level / mix.stemLevel : 0, !!mix);
+  const stage = v.stages.find((s: any) => s.key === "preview");
+  const lastPreview = jobs.find((j) => j.command === "preview");
+  const lastFinal = jobs.find((j) => j.command === "final");
+  const notes = v.preview.notes ?? [];
+  const notesText = notes.map((n: any) => `- at ${n.t.toFixed(1)} s: ${n.text}`).join("\n");
+  const seek = (t: number) => { if (ref.current) { ref.current.currentTime = t; ref.current.play().catch(() => {}); } };
+  const saveLevel = () => call("preview", { action: "music-level", level }, `Music level ${level.toFixed(2)} saved; the final uses it`);
+  const approve = async () => {
+    if (dirty && !(await call("preview", { action: "music-level", level }))) return;
+    await call("preview", { action: "approve" }, dirty ? `Music level ${level.toFixed(2)} saved and preview approved` : "Preview approved");
+  };
+  return (
+    <div className="grid2" style={{ gridTemplateColumns: "minmax(300px, 420px) 1fr" }}>
+      <div className="panel">
+        {v.preview.path
+          ? <video ref={ref} className="player" controls preload="metadata" src={media(v.preview.path, v.preview.mtime)} />
+          : <div className="empty">No preview rendered yet.</div>}
+        {mix && <audio ref={audioRef} preload="auto" src={media(mix.stem, mix.stemMtime)} />}
+        {v.preview.path && <p className="small faint" style={{ marginTop: 6 }}>{v.preview.path} · half resolution{mix ? " · music plays from its own track" : ""}</p>}
+        {mix && (
+          <div className="col" style={{ gap: 6, marginTop: 8 }}>
+            <label className="field">Music level: {level.toFixed(2)} <span className="faint">({dB(level / (mix.level || 0.01))} vs saved {mix.level})</span>
+              <input type="range" min={0} max={mix.maxLevel} step={0.01} value={level} onChange={(e) => setLevel(+e.target.value)} aria-label="Music level" />
+            </label>
+            <div className="row">
+              <button className="small" disabled={!dirty || !!busy} onClick={saveLevel}>Save level for the final</button>
+              <button className="small ghost" disabled={!dirty} onClick={() => setLevel(mix.level)}>Reset to {mix.level}</button>
+            </div>
+            <span className="small faint">Changes are heard at once, with no new render. The saved level goes into the storyboard and the voiced storyboard, and the final is rendered with it. Saving a different level after approval clears the approval.</span>
+          </div>
+        )}
+        {v.preview.path && !mix && v.preview.hasMusic && (
+          <div className="callout small" style={{ marginTop: 8 }}>This preview has the music mixed in. Render the preview again to set the music level here without re-rendering.</div>
+        )}
+      </div>
+      <div className="col">
+        <div className="panel">
+          <div className="panel-head"><h3>Preview</h3></div>
+          <p className="small muted">{stage.detail}</p>
+          <div className="row">
+            <button disabled={!v.voice} onClick={() => run("preview", { slug })}>Render preview</button>
+            {v.ok.previewOk
+              ? <button disabled={!!busy} onClick={() => call("preview", { action: "clear" }, "Preview approval cleared")}>Clear approval</button>
+              : <button className="primary" disabled={!!busy || !v.preview.path || stage.state === "stale"} onClick={approve}>{dirty ? `Approve at music level ${level.toFixed(2)}` : "Approve preview"}</button>}
+            <button className={v.ok.previewOk ? "primary" : ""} disabled={!v.ok.previewOk || dirty}
+              title={dirty ? "Save or reset the music level first" : v.ok.previewOk ? `Renders the next free -vN into FinalCut; never overwrites${mix ? `. Music at ${mix.level}` : ""}` : "Approve the preview first"}
+              onClick={() => run("final", { slug })}>Render final</button>
+            {v.ok.previewOk && dirty && <span className="small muted">The music level changed: save it (approve again) or reset it before the final.</span>}
+          </div>
+          <div className="col" style={{ marginTop: 10 }}>
+            {lastPreview && <JobInline id={lastPreview.id} />}
+            {lastFinal && <JobInline id={lastFinal.id} />}
+          </div>
+        </div>
+        <div className="panel">
+          <div className="panel-head"><h3>Notes</h3><span className="small muted">timestamped, kept with the video</span>{notes.length > 0 && <span className="right"><CopyButton text={notesText} label="Copy notes for Claude" /></span>}</div>
+          <div className="row">
+            <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="What should change here?" style={{ flex: 1 }} aria-label="Note"
+              onKeyDown={(e) => { if (e.key === "Enter" && note.trim()) { call("preview", { action: "note", t: ref.current?.currentTime ?? 0, text: note }); setNote(""); } }} />
+            <button disabled={!note.trim() || !v.preview.path} onClick={() => { call("preview", { action: "note", t: ref.current?.currentTime ?? 0, text: note }); setNote(""); }}>Note at current time</button>
+          </div>
+          <div className="col" style={{ gap: 4, marginTop: 8 }}>
+            {!notes.length && <div className="empty">No notes. Pause the video where something needs fixing and add a note.</div>}
+            {notes.map((n: any, i: number) => (
+              <div key={i} className="row small">
+                <button className="small" onClick={() => seek(n.t)}>{n.t.toFixed(1)} s</button>
+                <span style={{ flex: 1 }}>{n.text}</span>
+                <button className="small ghost" onClick={() => call("preview", { action: "note-remove", index: i })} aria-label="Remove note">✕</button>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="panel">
+          <RequestChanges v={v} niche={niche} slug={slug} stage="storyboard" notes={notesText || undefined} title="Request changes (storyboard)"
+            placeholder="What should change in the video? The timestamped notes go with it. Then run voice and render the preview again." />
+        </div>
+      </div>
+    </div>
+  );
+}

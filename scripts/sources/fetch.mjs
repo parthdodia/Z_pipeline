@@ -1,0 +1,322 @@
+// Download primary sources into the local library and turn them into numbered passages.
+//
+//   node scripts/sources/fetch.mjs <id> [<id> ...]    one or more works from sources/catalog.json
+//   node scripts/sources/fetch.mjs --all               every work not downloaded yet
+//   node scripts/sources/fetch.mjs <id> --refresh      download again; the old copy moves to sources/<id>/old/<date>/
+//   node scripts/sources/fetch.mjs <id> --rebuild      no download: re-read the saved raw file(s) after a reading-rule change
+//   node scripts/sources/fetch.mjs <id> --dry          download and read, print counts and samples, write nothing
+//
+// Writes sources/<id>/raw.<ext> (the file as downloaded), passages.jsonl ({"ref","text"} per line, in order)
+// and meta.json (when, licence statement, counts). Never overwrites a download without --refresh.
+import { existsSync, mkdirSync, writeFileSync, renameSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { SOURCES, loadCatalog } from "../lib.mjs";
+
+const args = process.argv.slice(2);
+const refresh = args.includes("--refresh");
+const rebuild = args.includes("--rebuild"); // re-read the saved download after a change to the catalog's reading rules
+const dry = args.includes("--dry"); // read and report only; nothing is written
+const catalog = loadCatalog();
+const ids = args.includes("--all") ? catalog.filter((w) => !existsSync(join(SOURCES, w.id, "passages.jsonl"))).map((w) => w.id) : args.filter((a) => !a.startsWith("--"));
+if (!ids.length) { console.log(args.includes("--all") ? "Every work in the catalog is downloaded." : "Usage: node scripts/sources/fetch.mjs <id> [...] | --all [--refresh]"); process.exit(0); }
+
+const decode = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+  .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+
+/**
+ * Perseus TEI: book / chapter / section divisions, numbered lines (<l n>) or line milestones inside prose.
+ * The ref is whatever of book.chapter.section.line the text has; notes, headings and bibliography are left out.
+ */
+function readPerseus(xml) {
+  const lic = (xml.match(/<licence[^>]*>([\s\S]*?)<\/licence>/) ?? [])[1]?.replace(/\s+/g, " ").trim() ?? null;
+  let body = (xml.match(/<body[\s\S]*?<\/body>/) ?? [""])[0];
+  body = body.replace(/<note\b[\s\S]*?<\/note>/g, " ").replace(/<head\b[\s\S]*?<\/head>/g, " ").replace(/<bibl\b[\s\S]*?<\/bibl>/g, " ");
+  const at = { book: null, chapter: null, section: null, line: null };
+  const out = [];
+  let buf = "";
+  const ref = () => [at.book, at.chapter, at.section, at.line].filter((x) => x != null).join(".");
+  let cur = null;
+  const flush = () => {
+    const t = decode(buf).replace(/\s+/g, " ").trim();
+    if (t && cur) {
+      if (out.length && out[out.length - 1].ref === cur) out[out.length - 1].text += " " + t;
+      else out.push({ ref: cur, text: t });
+    }
+    buf = "";
+  };
+  for (const tok of body.match(/<[^>]+>|[^<]+/g) ?? []) {
+    if (tok[0] !== "<") { buf += tok; continue; }
+    const n = (tok.match(/\bn="([^"]+)"/) ?? [])[1];
+    const sub = (tok.match(/\bsubtype="([^"]+)"/) ?? [])[1]?.toLowerCase(); // Ovid's book 3 is subtype="BOOK"
+    if (/^<div\b/.test(tok) && n && ["book", "chapter", "section"].includes(sub)) {
+      flush();
+      if (sub === "book") Object.assign(at, { book: n, chapter: null, section: null, line: null });
+      if (sub === "chapter") Object.assign(at, { chapter: n, section: null, line: null });
+      if (sub === "section") Object.assign(at, { section: n, line: null });
+      cur = ref();
+    } else if ((/^<l\b/.test(tok) && n) || (/^<milestone\b/.test(tok) && /unit="line"/.test(tok) && n)) {
+      flush();
+      at.line = n;
+      cur = ref();
+    } else if (/^<(p|l|lg)\b/.test(tok) || /^<\/(p|l|lg)>/.test(tok)) buf += " ";
+  }
+  flush();
+  // every ref is unique: a line number the edition repeats becomes 825, 825b
+  const used = new Set();
+  for (const p of out) { const base = p.ref; for (let k = 0; used.has(p.ref); k++) p.ref = base + "bcdefghijk"[k]; used.add(p.ref); }
+  return { passages: out.filter((p) => p.ref), licence: lic };
+}
+
+const ROMAN = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+const roman = (s) => [...s.toUpperCase()].reduce((a, c, i, arr) => (ROMAN[c] < (ROMAN[arr[i + 1]] ?? 0) ? a - ROMAN[c] : a + ROMAN[c]), 0);
+
+/**
+ * Plain text (Project Gutenberg, Wikisource export), shaped by the catalog entry:
+ *   start / startOccurrence / end   where the text runs (regexes on whole lines; Gutenberg header and licence cut)
+ *   levels  [{name, re, roman?, sequential?, optional?}]  heading lines; re's first filled group is the number
+ *           (digits kept, roman converted), a named group "title" the heading's title; a sequential level counts
+ *           its headings (a repeated running head does not count again; one right under another heading is its title)
+ *   drop    heading regexes whose text is skipped up to the next level heading (footnotes, introductions)
+ *   dropPara, markers   paragraphs to skip, and inline markers to delete (footnote numbers)
+ *   stanzas paragraphs opening "12. " keep that number; short speaker lines ("Odin.") join the next stanza;
+ *           prose between stanzas is "<stanza>p" (12p, 12p2; 0p before stanza 1)
+ * Passages are paragraphs (long ones split near 800 characters); ref = the level numbers + the paragraph number.
+ */
+// a Project Gutenberg file's terms of use, from its header ("This eBook is for the use of anyone ...")
+const plainLicence = (t) => (t.match(/This (?:e|E)[Bb]ook is for the use of anyone[\s\S]*?(?:\n\s*\n|$)/) ?? [])[0]?.replace(/\s+/g, " ").trim() || null;
+
+function readPlain(texts, cfg) {
+  const levels = (cfg.levels ?? []).map((l) => ({ ...l, rx: new RegExp(l.re, "u") }));
+  const drops = (cfg.drop ?? []).map((r) => new RegExp(r, "u"));
+  const dropPara = cfg.dropPara ? new RegExp(cfg.dropPara, "u") : null;
+  const markers = cfg.markers ? new RegExp(cfg.markers, "gu") : null;
+  const at = Object.fromEntries(levels.map((l) => [l.name, null]));
+  const titles = {};
+  const counts = Object.fromEntries(levels.map((l) => [l.name, 0]));
+  const out = [];
+  let para = 0, prose = 0, dropping = false, speaker = "", lines = [], lastHead = -1;
+  const clean = (s) => (markers ? s.replace(markers, "") : s).replace(/\s+/g, " ").trim();
+  const ready = () => levels.every((l) => l.optional || at[l.name] != null);
+  const refOf = (p) => [...levels.map((l) => at[l.name]).filter((v) => v != null), p].join(".");
+  const title = () => levels.map((l) => titles[l.name]).filter(Boolean).at(-1) ?? null;
+  // every ref is unique: a number the book itself repeats (two stanzas "33") becomes 33, 33b, 33c
+  const used = new Set();
+  const push = (ref, text) => {
+    let r = ref;
+    for (let k = 0; used.has(r); k++) r = ref + "bcdefghijk"[k];
+    used.add(r);
+    out.push({ ref: r, text, ...(title() ? { in: title() } : {}) });
+  };
+  const flush = () => {
+    let t = lines.join(" ").replace(/\s+/g, " ").trim();
+    lines = [];
+    if (!t || dropping || !ready()) return;
+    if (markers) t = t.replace(markers, "").replace(/\s+/g, " ").trim();
+    t = t.replace(/_([^_]+)_/g, "$1");
+    if (!t || (dropPara && dropPara.test(t))) return;
+    if (cfg.stanzas && t.length < 40 && !/^\d+\.\s/.test(t) && /^[\p{Lu}][\p{L}\s'’-]*\.?$/u.test(t)) { speaker = t.replace(/\.$/, "") + ": "; return; }
+    // a stanza: "12. ...", or with its speaker first, as Bellows prints it ("Thor spake: 59. ...")
+    const m = cfg.stanzas ? t.match(/^(?:([^\d.:"“]{1,60}:)\s+)?(\d+)\.\s+(.*)$/s) : null;
+    if (m) { para = +m[2]; prose = 0; push(refOf(para), speaker + (m[1] ? m[1] + " " : "") + m[3]); speaker = ""; return; }
+    speaker = "";
+    // long paragraphs (verse blocks, long prose) are split into pieces of about 800 characters, at sentence or line ends
+    const pieces = [];
+    while (t.length > 1100) { let k = t.lastIndexOf(". ", 800); if (k < 400) k = t.indexOf(" ", 800); pieces.push(t.slice(0, k + 1).trim()); t = t.slice(k + 1).trim(); }
+    pieces.push(t);
+    // between numbered stanzas, prose is named after the stanza before it ("33p", "33p2"; "0p" before the first),
+    // so it never takes the number of a stanza
+    for (const p of pieces) push(refOf(cfg.stanzas ? `${para}p${++prose > 1 ? prose : ""}` : ++para), p);
+  };
+  for (const raw of texts) {
+    let all = raw.replace(/\r\n?/g, "\n").split("\n");
+    const s = all.findIndex((l) => /^\*\*\* ?START OF/.test(l)), e = all.findIndex((l) => /^\*\*\* ?END OF/.test(l));
+    if (s >= 0) all = all.slice(s + 1, e > s ? e : undefined);
+    if (cfg.start) {
+      const rx = new RegExp(cfg.start, "u");
+      let k = -1, seen = 0;
+      for (let i = 0; i < all.length; i++) if (rx.test(all[i].trim()) && ++seen === (cfg.startOccurrence ?? 1)) { k = i; break; }
+      if (k < 0) throw new Error(`start line /${cfg.start}/ not found`);
+      all = all.slice(k);
+    }
+    if (cfg.end) { const k = all.findIndex((l, i) => i > 0 && new RegExp(cfg.end, "u").test(l.trim())); if (k > 0) all = all.slice(0, k); }
+    const foot = all.findIndex((l) => /^End of (the )?Project Gutenberg/i.test(l.trim())); // older files' closing line
+    if (foot >= 0) all = all.slice(0, foot);
+    // each volume starts afresh, so its front matter is not added to the previous volume's last section
+    for (const l of levels) { at[l.name] = null; titles[l.name] = null; }
+    lastHead = -1;
+    for (const line of all) {
+      const l = line.trim();
+      if (!l) { flush(); continue; }
+      const h = clean(l); // headings are matched without footnote markers ("THE HIGH ONE'S[14] LAY.")
+      const lv = levels.findIndex((x) => x.rx.test(h));
+      if (lv >= 0) {
+        flush();
+        const L = levels[lv], m = h.match(L.rx);
+        const name = h.replace(/\.$/, "");
+        // a caps line right under another heading is that heading's title ("CHAPTER I." / "GEFJUN'S PLOWING."),
+        // or the rest of a heading that runs over several lines
+        if (L.sequential && lastHead >= 0) { const P = levels[lastHead]; titles[P.name] = [titles[P.name], name].filter(Boolean).join(" "); continue; }
+        if (L.sequential) { if (titles[L.name] === name) continue; at[L.name] = ++counts[L.name]; }
+        else {
+          const num = m.slice(1).find((v) => v != null); // the first filled group: "SECTION XII" or a bare "12"
+          at[L.name] = /^\d+$/.test(num) ? String(+num) : L.roman ? roman(num) : num;
+        }
+        titles[L.name] = L.sequential ? name : clean(m.groups?.title ?? "") || null; // e.g. "Canto I. Nárad." -> "Nárad"
+        for (const lower of levels.slice(lv + 1)) { at[lower.name] = null; titles[lower.name] = null; if (lower.sequential) counts[lower.name] = 0; }
+        para = 0; prose = 0; dropping = false; speaker = ""; lastHead = lv;
+        continue;
+      }
+      if (drops.some((r) => r.test(l))) { flush(); dropping = true; lastHead = -1; continue; }
+      lines.push(l); lastHead = -1;
+    }
+    flush();
+  }
+  return { passages: out, licence: plainLicence(texts[0]) };
+}
+
+/**
+ * Wikisource (the MediaWiki parse API: the rendered pages, as the site shows them). The catalog entry's `read`:
+ *   book    the main page title; its licence notice is kept, its text is not used
+ *   pages   the subpages to read, in the book's order (e.g. "Voluspo"); each becomes a numbered heading
+ *   note    a heading (regex) for the editor's introduction on a page: from the page start to the first rule
+ *           (<hr>) after it is left out, so his commentary never passes for the text
+ *   and any readPlain option (stanzas, levels under the page, dropPara, ...)
+ * Footnote marks and notes, page numbers and the site's header are left out.
+ */
+const WIKISOURCE_API = "https://en.wikisource.org/w/api.php";
+function wikisourceUrls(w) {
+  const r = w.read ?? {};
+  return [r.book, ...(r.pages ?? []).map((p) => `${r.book}/${p}`)].map((t) =>
+    `${WIKISOURCE_API}?action=parse&format=json&formatversion=2&prop=text&redirects=1&disablelimitreport=1&disableeditsection=1&page=${encodeURIComponent(t)}`);
+}
+// walks <div>/<dl> tags with their nesting: drops whole divs whose class matches `drop` (the site's header,
+// navigation), and turns only a verse's outermost <dl> into a paragraph break (indented lines are nested <dl>s)
+function wsBlocks(h, drop) {
+  let out = "", i = 0, skip = 0, dl = 0;
+  const divs = [];
+  for (const m of h.matchAll(/<(\/?)(div|dl)\b[^>]*>/g)) {
+    if (!skip) out += h.slice(i, m.index);
+    i = m.index + m[0].length;
+    const [tag, close, name] = [m[0], m[1], m[2]];
+    if (name === "div" && !close) {
+      const dropIt = skip > 0 || drop.test((tag.match(/\bclass="([^"]*)"/) ?? [])[1] ?? "");
+      divs.push(dropIt); if (dropIt) skip++;
+      if (!dropIt) out += "\n\n";
+    } else if (name === "div") {
+      if (divs.pop()) skip--; else if (!skip) out += "\n\n";
+    } else if (!skip) {
+      if (close) dl--;
+      out += dl === 0 ? "\n\n" : " ";
+      if (!close) dl++;
+    }
+  }
+  return skip ? out : out + h.slice(i);
+}
+function wsText(html, cfg, title) {
+  let h = wsBlocks(html, /\bws-noexport\b|\bwst-header\b/);
+  h = h.replace(/<style[\s\S]*?<\/style>/g, "")
+    .replace(/<sup[^>]*class="reference"[^>]*>[\s\S]*?<\/sup>/g, "")
+    .replace(/<ol class="references">[\s\S]*?<\/ol>/g, "")
+    .replace(/<span[^>]*class="[^"]*ws-noexport[^"]*"[^>]*>[\s\S]*?<\/span>/g, "")
+    .replace(/<b>\s*([IVXLC]+)\.\s*<\/b>/g, "\n\n$1.\n\n") // a chapter number in bold (Brodeur), even after a page break
+    .replace(/<hr\b[^>]*>/g, "\n\n@@RULE@@\n\n")
+    .replace(/<br\s*\/?>/g, " ")
+    .replace(/<\/?dd\b[^>]*>/g, " ") // the lines of a quoted verse stay one passage
+    .replace(/<\/?(p|h[1-6]|li|ol|ul|table|tr|blockquote)\b[^>]*>/g, "\n\n")
+    .replace(/<[^>]+>/g, "");
+  let t = decode(h).replace(/&nbsp;/g, " ").replace(/​/g, "").replace(/[ \t  - ]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/^Layout \d+$/gm, "") // the site's layout switcher
+    .replace(/^[^\p{L}\p{N}\n]+$/gmu, "") // lines with no words: "* * *" dividers, arrows
+    .replace(/\n{3,}/g, "\n\n").trim();
+  if (cfg.note) {
+    const n = t.search(new RegExp(cfg.note, "mu"));
+    if (n >= 0) {
+      const r = t.indexOf("@@RULE@@", n);
+      if (r < 0) throw new Error(`"${title}": the introduction has no rule after it; check the page before reading it`);
+      t = t.slice(r);
+    }
+  }
+  return t.replace(/@@RULE@@/g, "");
+}
+function readWikisource(raw, cfg) {
+  const [main, ...pages] = JSON.parse(raw);
+  const text = pages.map((p, i) => `@@ ${i + 1} ${p.title.split("/").pop()}\n\n${wsText(p.html, cfg, p.title)}`).join("\n\n");
+  const res = readPlain([text], { ...cfg, levels: [{ name: "page", re: "^@@ (\\d+) (?<title>.+)$" }, ...(cfg.levels ?? [])] });
+  // the licence notice on the main page, e.g. "This work ... is in the public domain in the United States ..."
+  const plain = decode(main.html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+  // a translation's notice has "Original: ..." and "Translation: ..."; the translation's is the one that matters here
+  const lic = plain.match(/Translation: ([^.]*\bpublic domain\b[^.]*\.)/)?.[1].trim()
+    ?? plain.match(/This work [^.]*\bpublic domain\b[^.]*\./)?.[0].trim()
+    ?? (plain.match(/[^.]*\bpublic domain\b[^.]*\./g)?.slice(0, 2).join(" ").trim() || null);
+  return { passages: res.passages, licence: lic };
+}
+
+for (const id of ids) {
+  const w = catalog.find((x) => x.id === id);
+  if (!w) { console.error(`ERROR ${id}: not in sources/catalog.json`); process.exitCode = 1; continue; }
+  const dir = join(SOURCES, id);
+  const urls = w.format === "wikisource" ? wikisourceUrls(w) : w.origins ?? [w.origin];
+  const rawNames = w.format === "perseus-tei" ? ["raw.xml"] : w.format === "wikisource" ? ["raw.json"]
+    : urls.length > 1 ? urls.map((_, i) => `raw-${i + 1}.txt`) : ["raw.txt"];
+  const raws = [];
+  if (rebuild) {
+    if (!rawNames.every((f) => existsSync(join(dir, f)))) { console.error(`ERROR ${id}: not downloaded yet, nothing to rebuild`); process.exitCode = 1; continue; }
+    for (const f of rawNames) raws.push(readFileSync(join(dir, f), "utf8"));
+  } else if (!dry && existsSync(join(dir, "passages.jsonl"))) {
+    if (!refresh) { console.log(`SKIP  ${id}: already downloaded (use --refresh to download again, --rebuild to re-read the saved copy)`); continue; }
+    const old = join(dir, "old", new Date().toISOString().slice(0, 10));
+    mkdirSync(old, { recursive: true });
+    for (const f of readdirSync(dir)) if (f !== "old") renameSync(join(dir, f), join(old, f));
+  }
+  let failed = false;
+  const pages = [];
+  for (const u of rebuild ? [] : urls) {
+    const wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
+    if (pages.length) await wait(1.5); // Wikisource: one page at a time, gently
+    let r;
+    for (let tries = 1; ; tries++) {
+      r = await fetch(u, { headers: { "User-Agent": "lore-pipeline-library/1.0 (personal research; local use)" }, signal: AbortSignal.timeout(240000) });
+      if (r.status !== 429 || tries >= 4) break;
+      const s = Math.min(60, Number(r.headers.get("retry-after")) || 15 * tries); // the site asked us to slow down
+      console.log(`      busy (429): waiting ${s}s before trying again`);
+      await wait(s);
+    }
+    if (!r.ok) { console.error(`ERROR ${id}: download failed (${u}): ${r.status} ${r.statusText}`); failed = true; break; }
+    if (w.format !== "wikisource") { raws.push(await r.text()); continue; }
+    const j = await r.json();
+    if (j.error || !j.parse?.text) { console.error(`ERROR ${id}: Wikisource page not found (${u}): ${j.error?.info ?? "no text"}`); failed = true; break; }
+    pages.push({ title: j.parse.title, html: j.parse.text });
+  }
+  if (failed) { process.exitCode = 1; continue; }
+  if (w.format === "wikisource" && !rebuild) raws.push(JSON.stringify(pages));
+  let res;
+  try {
+    if (w.format === "perseus-tei") res = readPerseus(raws[0]);
+    else if (w.format === "plain-text") res = readPlain(raws, w.read ?? {});
+    else if (w.format === "wikisource") res = readWikisource(raws[0], w.read ?? {});
+    else throw new Error(`no reader for format "${w.format}"`);
+  } catch (e) { console.error(`ERROR ${id}: ${e.message}`); process.exitCode = 1; continue; }
+  if (!res.passages.length) { console.error(`ERROR ${id}: no passages found; the file's layout may have changed`); process.exitCode = 1; continue; }
+  if (dry) {
+    const ps = res.passages, pick = (k) => ps[Math.min(ps.length - 1, Math.floor(ps.length * k))];
+    console.log(`DRY   ${id}: ${ps.length} passages, ${ps[0].ref} to ${ps.at(-1).ref}, ${(ps.reduce((a, p) => a + p.text.length, 0) / 1000).toFixed(0)}k characters`);
+    for (const p of [ps[0], pick(0.33), pick(0.66), ps.at(-1)]) console.log(`      ${p.ref}${p.in ? ` [${p.in}]` : ""}  ${p.text.slice(0, 110)}`);
+    continue;
+  }
+  mkdirSync(dir, { recursive: true });
+  // a rebuild re-reads the saved download and replaces only the files made from it (passages, meta)
+  const flag = rebuild ? "w" : "wx";
+  if (!rebuild) raws.forEach((t, i) => writeFileSync(join(dir, rawNames[i]), t, { flag: "wx" }));
+  const prev = rebuild ? JSON.parse(readFileSync(join(dir, "meta.json"), "utf8")) : null;
+  writeFileSync(join(dir, "passages.jsonl"), res.passages.map((p) => JSON.stringify(p)).join("\n") + "\n", { flag });
+  const meta = {
+    id, downloaded: prev?.downloaded ?? new Date().toISOString(), ...(rebuild ? { rebuilt: new Date().toISOString() } : {}),
+    origin: w.origins ?? w.origin, licence: res.licence,
+    passages: res.passages.length, firstRef: res.passages[0].ref, lastRef: res.passages.at(-1).ref,
+    characters: res.passages.reduce((a, p) => a + p.text.length, 0),
+  };
+  writeFileSync(join(dir, "meta.json"), JSON.stringify(meta, null, 2) + "\n", { flag });
+  console.log(`${rebuild ? "REBUILT" : "OK   "} ${id}:${meta.passages} passages, ${meta.firstRef} to ${meta.lastRef}, ${(meta.characters / 1000).toFixed(0)}k characters; licence: ${meta.licence ?? "not stated in the file"}`);
+}

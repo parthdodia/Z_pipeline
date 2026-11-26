@@ -1,0 +1,368 @@
+# Pipeline Studio: design document (draft v0.1, 2026-11-23)
+
+## Context
+The pipeline works, but it runs through chat commands and a dozen folders: it's hard to see
+what exists, what stage each video is at, and what is waiting for the owner. **Pipeline Studio**
+is a local web app that shows the whole pipeline on one board and runs each step from buttons,
+with every approval gate as a click. The owner answered a design interview (decisions below).
+This session only writes the document; building starts in a new session.
+
+Status: **design approved by the owner 2026-11-23. Session 1 (phases 1 + 2) and session 2 (phase 3,
+Claude stages) built 2026-11-23** (see `docs/project-status.md` 7o and 7p).
+
+---
+
+## 1. Decisions (from the owner's interview)
+
+| Topic | Decision |
+|---|---|
+| Name | **Pipeline Studio** |
+| Claude stages | **Integrated**: buttons run Claude Code headless (`claude -p`) and stream the output; gates are Approve buttons |
+| First build session | **Dashboard + actions** (phases 1 and 2); Claude stages (phase 3) next |
+| Launch | **Double-click** `start-studio.bat` in the project root: starts the server, opens the browser |
+| Look | **Clean studio dark**: neutral dark, sans-serif, gold only as the accent |
+| Niches | **All niches, lore first**: niche switcher, lore default |
+| Editing | **Edit everything** (with the safety rules in §6) |
+| Alerts | **In-app badge + chime** and **Windows notification** |
+| Access | **This PC only** (127.0.0.1), no login |
+| Edited approved script | **Back to draft + flag** everything built from it as out of date |
+| Credits | **Confirm with estimate** before any art run; **credits on the dashboard** |
+| Feedback to Claude | **Request-changes box** that continues the same Claude session |
+| Analytics | **Not now** |
+| Gate record | **One status file per video**: `ideas/<niche>/<slug>.status.json` |
+| Claude permissions | **Per-stage tool list**; anything else is refused |
+| Backlog | **Cards + "Start this video"** (creates the idea file with the worksheet) |
+| Old work | **Archive shelf** (Hanuman, test renders hidden by default) |
+| Art actions | **Approve / set aside** (moves to `old/`, never deletes) + repaint note |
+| Preview review | **Timestamped notes** that feed the request-changes box |
+| Uploaded | **Date + YouTube URL + Instagram URL**; also fills the FinalCut index row |
+
+---
+
+## 2. Principles (non-negotiable; from CLAUDE.md)
+1. **Files are the source of truth.** The app reads the existing folders; the only new data is
+   each video's `.status.json` and the app's own `ui/state/`. Chat commands keep working
+   side by side.
+2. **No new pipeline logic.** Buttons run the existing scripts and skills; the app never
+   reimplements checks, voice or rendering. `renderer/src/`, `scripts/`, `schema/` are untouched.
+3. **Fixed command list.** The server runs only whitelisted commands with argument arrays
+   (`spawn`, no shell). No free-form command box.
+4. **Never delete, never overwrite renders, never post.** There is no delete endpoint;
+   "set aside" moves files to `old/`; final renders always get a new version; upload stays manual.
+5. **Never write voiced storyboards** (`durationSec`, `captions`, `overlays` come only from
+   `make_voice.py`). One exception: the music level the owner sets live on the Preview card
+   (`audio.musicVolume`, `musicGapVolume`), written to the storyboard and then the voiced storyboard.
+6. **Owner-only approvals.** Every approval is a click by the owner, recorded with a timestamp;
+   Claude runs never approve gates or pronunciations.
+7. **Local only.** Listens on 127.0.0.1; dependencies in `ui/node_modules`; npm cache
+   `.cache/npm`; nothing global.
+
+---
+
+## 3. Architecture
+
+```
+start-studio.bat ──► node ui/server/index.mjs  (127.0.0.1:4000)
+                       │  serves ui/dist (built React app)
+                       │  /api/*      JSON: board, video, files, edits, approvals
+                       │  /api/events SSE: file changes, job output, alerts
+                       │  /media/*    range-served mp4/wav/png from allowed folders
+                       ├─ watcher (chokidar) on ideas/ art/ storyboards/ out/ FinalCut/ niches/
+                       ├─ job runner: queue → spawn(node|.venv python|claude) → logs
+                       └─ status store: ideas/<niche>/<slug>.status.json
+browser (React) ◄── SSE pushes; board refreshes live
+```
+
+**Stack** (versions pinned to match `renderer/`):
+- Client: Vite + React 18.3.1 + TypeScript 5.6.3, built to `ui/dist`. No UI framework;
+  plain CSS with tokens. Small libs only (react-router, a markdown renderer).
+- Server: plain Node ESM (`.mjs`, like `scripts/`), Node 24. `node:http` + a tiny router (or
+  Hono), `chokidar` for watching. Reuses `scripts/lib.mjs` (`parseScript`, `namesIn`, etc.)
+  by import; never copies its logic.
+- Folder layout:
+  ```
+  ui/
+    package.json  .npmrc (cache=../.cache/npm)  vite.config.ts  tsconfig.json
+    server/  index.mjs  router.mjs  board.mjs  status.mjs  jobs.mjs  commands.mjs
+             claude.mjs  files.mjs  security.mjs  watcher.mjs
+    src/     main.tsx  App.tsx  screens/  components/  api.ts  theme.css
+    schema/  status.schema.json
+    state/   jobs/<id>.log  jobs.json  credits.json  settings.json   (git-ignored)
+  start-studio.bat
+  ```
+- `start-studio.bat`: if `ui/node_modules` is missing, runs `npm install --prefix ui`; if
+  `ui/dist` is older than `ui/src`, builds; starts the server; opens `http://127.0.0.1:4000`.
+  If the port is busy with a running Studio, just opens the browser.
+
+---
+
+## 4. Data model
+
+### 4.1 Stage inference (files first)
+| Stage | Evidence | Gate (who) |
+|---|---|---|
+| Idea | `ideas/<n>/<slug>.md`, or a backlog row | Start (owner) |
+| Script | `<slug>.script.md`, `## Status` draft / approved | **Approve script** (owner) |
+| Names | every name from `namesIn(narration)` is `approved`/`as-written` in `pronunciations.json` | **Approve each name** (owner) |
+| Art | `art/videos/<slug>/scene-*.png` (painting niches; skipped otherwise) | **Approve sheets, then paintings** |
+| Storyboard | `storyboards/<slug>.storyboard.json` valid | **Approve storyboard** |
+| Voice | `.voiced.storyboard.json` + `.voice-report.md` | (report reviewed) |
+| Preview | `out/<slug>-preview.mp4` matching the voiced storyboard (its hash without the music level, from `out/<slug>-preview.json`; older previews: newer than it) | **Approve preview** (records the music level) |
+| Final | `FinalCut/*/video.json` with this slug + `<slug>-vN.mp4` | (automatic after approval) |
+| Kit | `upload-details.txt` + both thumbnails | **Approve kit** |
+| Uploaded | `status.json → uploaded` | **Mark uploaded** (owner) |
+
+**Out of date:** each approval stores a hash of what was approved (narration text, storyboard
+file, voiced file). If the upstream hash changes, every later stage shows "out of date" and
+its gate is cleared. File mtimes are a fallback (e.g. preview older than the voiced file).
+
+### 4.2 `ideas/<niche>/<slug>.status.json`
+```json
+{
+  "slug": "kumbhakarna-loyalty", "niche": "lore", "title": "The Brother Who Was Awake",
+  "archived": false,
+  "gates": {
+    "script":     { "approvedAt": "2026-11-22T..", "hash": "sha1:narration" },
+    "art":        { "sheets": { "ravana": "approved" },
+                    "paintings": { "scene-1-hook-throne-v2.png": "approved" },
+                    "approvedAt": "..." },
+    "storyboard": { "approvedAt": "...", "hash": "sha1:file" },
+    "preview":    { "approvedAt": "...", "hash": "sha1:voiced", "notes": [ { "t": 12.4, "text": "..." } ] },
+    "kit":        { "approvedAt": "..." }
+  },
+  "final":    { "folder": "FinalCut/11-kumbhakarna", "file": "kumbhakarna-loyalty-v1.mp4" },
+  "uploaded": { "date": "2026-11-24", "youtube": "https://...", "instagram": "https://..." },
+  "claude":   { "draft": "<session-id>", "art": "<session-id>" },
+  "credits":  { "spent": 326 },
+  "history":  [ { "at": "...", "event": "script approved", "by": "owner" } ]
+}
+```
+- Validated against `ui/schema/status.schema.json`. Written atomically (temp file + rename).
+- Created on first touch; for existing videos a one-time **backfill** builds it from files
+  (Kumbhakarna: every gate approved, final and kit present, not uploaded).
+- `## Status` in the script stays the record the CLI checks; the app keeps both in step.
+
+### 4.3 Backlog
+`ideas/<niche>/backlog.md` tables are parsed into cards (topic, everyone knows, reason, source,
+hook). **Start this video** asks for a slug, writes `ideas/<n>/<slug>.md` (topic / for / one
+point + the script-guide worksheet, prefilled from the row), creates `status.json`, and the
+card moves to the Idea column. The backlog row gets a `→ started <slug>` marker.
+
+---
+
+## 5. Screens
+
+### 5.1 Top bar (every screen)
+Niche switcher · **Needs you (n)** badge · running jobs indicator · OpenArt credits (last known,
+with date) · Archive toggle · Settings.
+
+### 5.2 Board (home)
+Columns: Idea · Script · Names · Art · Storyboard · Sound & Preview · Final · Kit · Uploaded.
+Each card: title, slug, niche colour, length, thumbnail (first painting), badges
+(**Needs you**, **Out of date**, **Running**, **Failed**). Click opens the video page.
+Backlog cards sit at the top of the Idea column (collapsed group).
+
+### 5.3 Video page (one tab per stage, a stage timeline across the top)
+| Tab | Shows | Actions |
+|---|---|---|
+| Overview | Stage timeline, history, next step, credits spent | Archive/restore |
+| Idea | The idea file + worksheet | Edit, Draft script (Claude) |
+| Script | Title, 3 hooks (chosen marked), narration with word count and estimated length, sources, notes, `check-script` results inline | Edit (§6), Run checks, **Approve**, Request changes (Claude) |
+| Names | Every name: status, respelling, play as-written / each test / compare | Test respellings (`pronounce.py test`), **Approve this one**, Keep as written |
+| Art | Character sheets used; scene paintings grid; old/ set-aside; art-notes | Run art (Claude, with credit confirm), **Approve** / Set aside / Repaint note per painting |
+| Storyboard | Scene list: painting thumb, narration (read-only), visual type, motion, focus, title/caption, duration; validator results | Edit visual fields, Validate, Build storyboard (Claude), **Approve**, Open in Remotion Studio |
+| Sound (was Voice) | Voice report (rendered), per-scene audio players, flagged words; Music: track in use, this video's tracks | Run voice (`make_voice.py`); make a track (`make_ambience.py`), use it, set its volume |
+| Preview | Video player; timestamped notes list | Render preview, Note at current time, Request changes, **Approve preview** → Render final |
+| Final & Kit | Final versions list + player; upload-details text sections with **Copy** buttons (title, description, tags, IG caption); both thumbnails | Make kit (Claude `/publish`), Remake thumbnails, Edit text, **Approve kit**, **Mark uploaded** (date + links) |
+
+### 5.4 Ideas
+Backlog cards per niche, idea files, **New idea** form (worksheet fields from
+`niches/<n>/script-guide.md` §11), Start this video.
+
+### 5.5 Library
+Character sheets (from `art/characters/`, status from `art/README.md` table) · music tracks ·
+niches (config viewer/editor with `check-niche` on save; niche.md, style-sheet, script-guide) ·
+FinalCut index · pronunciations dictionary for the niche.
+
+### 5.6 Jobs
+Queue, running job with live log, history (last 100), Cancel (kills the process tree), Retry.
+
+### 5.7 Settings
+Port, sound on/off, Windows notifications on/off, Claude runs on/off, credit-confirm threshold.
+
+**Look:** neutral dark (`#121316` bg, `#1b1d22` panels, `#e6e6e6` text), Inter/system sans,
+gold `#d9a85a` for accent and the Needs-you badge, Cinzel only for the app title. Colour tokens
+in CSS variables; works from 1280 px wide; keyboard reachable; no light theme in v1.
+
+---
+
+## 6. Editing rules ("edit everything", made safe)
+| File | Editable | On save |
+|---|---|---|
+| Idea `.md`, backlog | yes | — |
+| `.script.md` | yes, by section (hooks, chosen, narration, sources, notes) | Re-run `check-script`. If hooks/narration/sources changed on an approved script: Status → `draft`, script gate cleared, storyboard/voice/preview/kit marked **out of date** |
+| `.storyboard.json` | visual fields only (type, src from the video's paintings, motion, focus, parallax, flicker, sweep, title, caption, source). **Narration is read-only** (must match the script word for word) | Re-run `validate-storyboard`; storyboard gate cleared |
+| `.voiced.storyboard.json` | **never**, except the music level from the Preview card | — (rebuilt only by Run voice); a new level clears the preview approval |
+| `upload-details.txt` | yes (per section) | kit gate cleared |
+| `niches/<n>/config.json` | yes (form + raw JSON) | schema + `check-niche`; refuse to save if it fails |
+| `niche.md`, `style-sheet.md`, `script-guide.md` | yes | — |
+| `pronunciations.json` | only through `pronounce.py` commands (buttons) | — |
+| Paintings, renders | no editing; paintings can be set aside (move to `old/`) | — |
+
+Every save keeps a backup in `ui/state/backups/<path>/<timestamp>` (last 20 per file).
+
+---
+
+## 7. Jobs and commands (whitelist in `ui/server/commands.mjs`)
+| Id | Runs (cwd = project root unless noted) |
+|---|---|
+| `check-niche` | `node scripts/check-niche.mjs <niche>` |
+| `check-script` | `node scripts/check-script.mjs ideas/<n>/<slug>.script.md` |
+| `validate` | `node scripts/validate-storyboard.mjs storyboards/<slug>[.voiced].storyboard.json` |
+| `pron-scan` | `.venv\Scripts\python.exe scripts/voice/pronounce.py <n> scan <script>` |
+| `pron-test` | `… pronounce.py <n> test <Word> "<say>"…` (no `--play`; audio plays in the browser) |
+| `pron-approve` / `pron-keep` | `… pronounce.py <n> approve <Word> "<say>"` / `keep <Word>` (owner click only) |
+| `voice` | `.venv\Scripts\python.exe scripts/voice/make_voice.py storyboards/<slug>.storyboard.json` |
+| `preview` | `node scripts/render.mjs storyboards/<slug>.voiced.storyboard.json --preview` |
+| `final` | `node scripts/render.mjs storyboards/<slug>.voiced.storyboard.json` (only when the preview gate is approved and current) |
+| `depth` | `.venv\Scripts\python.exe scripts/art/make_depth.py <images…>` |
+| `thumbs` | `.venv\Scripts\python.exe scripts/publish/make_thumbnail.py <painting> <FinalCut folder> --lines … --name …` |
+| `studio` | `npm run studio` (cwd `renderer/`), opens Remotion Studio |
+| `claude-*` | see §8 |
+
+- Arguments are validated: slugs `^[a-z0-9-]+$`, niches must exist, paths must resolve inside
+  the allowed folder for that command, words `^[\p{L}' -]+$`.
+- Queue: one render at a time, one Claude run at a time, checks run in parallel.
+- Output streamed over SSE; parsed for known lines (`OK`, `WARN`, `ERROR`, `Done:`,
+  `Duration:`, Remotion progress %) to show progress bars and results.
+- After a job, the watcher refreshes the board; the job result links to the files it wrote.
+
+---
+
+## 8. Claude stages (phase 3)
+- Runs `claude -p "<prompt>" --output-format stream-json --verbose --allowedTools <stage list>`
+  with cwd = project root. The stream is shown in the job log (text, tool calls, results).
+- The session id is saved in `status.json → claude.<stage>`. **Request changes** runs
+  `claude -p "<feedback + timestamped notes>" --resume <id> …` so Claude keeps the context.
+- Gates: the skills already stop at each gate; in headless mode the run simply ends there.
+  The owner approves in the UI. Approvals that are pure file changes (script Status, storyboard
+  gate) are done by the server, not by Claude. Approvals that continue Claude's work (art:
+  sheet approved → paint scenes) resume the session with "Approved: <items>. Continue."
+- Prompts are the existing skills: `/draft <n> <idea-file>`, `/art <script>`,
+  `/storyboard <script>`, `/publish <voiced>`, plus a fixed preamble: "You are running from
+  Pipeline Studio. Stop at the gate; do not approve anything; end with a one-line summary."
+
+| Stage | Allowed tools |
+|---|---|
+| draft | Read, Write/Edit in `ideas/<n>/`, WebSearch, WebFetch, `Bash(node scripts/check-script.mjs *)`, `Bash(node scripts/check-niche.mjs *)`, pronounce.py `scan`/`test` |
+| art | Read, Write/Edit in `art/`, OpenArt generate/get/folder tools, WebFetch, image download to `art/videos/<slug>/` |
+| storyboard | Read, Write in `storyboards/` and `renderer/public/assets/<slug>/`, `make_depth.py`, `validate-storyboard.mjs` |
+| publish | Read, Write in `FinalCut/<NN>-<name>/`, `make_thumbnail.py` |
+
+- **Credits:** before an art run the dialog shows an estimate (sheet 20; scene painting 24 with
+  one reference, 30 with two; × planned count) and the last known balance; Confirm to start.
+  The art prompt asks Claude to end with a JSON line `{"credits": <balance>, "spent": <n>}`;
+  the server saves it to `ui/state/credits.json` and the video's `credits.spent`.
+- To verify first (build session spike): `/skill` invocation inside `claude -p` for skills with
+  `disable-model-invocation: true`; claude.ai OpenArt connector availability in headless runs;
+  exact `--allowedTools` patterns for MCP tools.
+- Runs use the Claude Code login already on this machine, same as chat.
+
+**Spike results (session 2, 2026-11-23):**
+- Skills run inside `claude -p` when the prompt starts with their slash command, including those
+  with `disable-model-invocation: true`. Studio's rules go in `--append-system-prompt`, so the
+  skill's `$ARGUMENTS` stay clean.
+- `--permission-mode dontAsk` refuses every tool not on `--allowedTools`; refusals come back in
+  the result's `permission_denials` and are shown on the job.
+- The claude.ai OpenArt connector works headless (it loads through ToolSearch). The exact tool
+  name is the allow pattern, e.g. `mcp__claude_ai_OpenArt__openart_account_get`; others are refused.
+- Path rules such as `Write(ideas/lore/**)` are relative to the project root. `--disallowedTools`
+  beats a broader allow (and a skill's own `allowed-tools`), so every run denies status files,
+  voiced storyboards, pronunciations.json, `ui/`, `scripts/`, `schema/`, `renderer/src/`,
+  make_voice.py, render.mjs and the pronounce/produce/new-niche skills.
+- Both `Bash(...)` and `PowerShell(...)` forms are listed, since runs on this PC may use either.
+- Headless runs have no general shell, so two narrow helpers live in `ui/tools/`:
+  `studio-tool.mjs save-image` (download one image into the video's art folder; images only,
+  never overwrites) and `copy-art` (paintings into `renderer/public/assets/<slug>/`, never
+  overwrites), plus `contact_sheet.py` (previews and contact sheets inside `art/`).
+- Credits: the art prompt calls `openart_account_get` at the start and end; Studio takes the
+  balance from those results (falling back to the run's final JSON line) and saves it to
+  `ui/state/credits.json` and the video's `credits.spent`. Every art run, continuations too,
+  needs a confirmed estimate.
+- A draft run that sets the script's Status to approved is undone by Studio (owner-only approvals);
+  while a Claude draft run is going, Studio does not record approvals from the script file.
+
+---
+
+## 9. Alerts
+- **Needs you** count = gates waiting + failed jobs + out-of-date items. Shown in the top bar,
+  on cards and in the browser tab title (`(2) Pipeline Studio`).
+- Chime (short local sound file) when a job finishes or a gate opens; toggle in Settings.
+- **Windows notification** via the browser Notification API (permission asked once); if no
+  Studio tab is open, the server falls back to `node-notifier` (local dependency).
+
+---
+
+## 10. Security (local only)
+- Binds to `127.0.0.1` only. Rejects requests whose `Host` isn't `127.0.0.1:<port>` or
+  `localhost:<port>` (DNS-rebinding guard) and POSTs whose `Origin` isn't the app.
+- A per-launch random token in a cookie for all `/api` writes.
+- Path safety: every path is resolved and must stay inside the project and inside the folder
+  allowed for that operation; `..`, absolute paths and symlinks out are refused.
+- `/media` serves only: `FinalCut/`, `out/`, `art/`, `renderer/public/assets/`,
+  `niches/*/{voice,video,music}/`. No `.secrets/`, `.venv/`, `models/`, `.cache/`.
+- No delete endpoint. No shell. No upload to any platform.
+
+---
+
+## 11. API (server)
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/board?niche=` | cards with stage, badges |
+| GET | `/api/video/:niche/:slug` | everything for the video page (parsed files + status) |
+| GET | `/api/backlog/:niche` · `/api/library/:niche` · `/api/jobs` | lists |
+| POST | `/api/ideas/:niche` | new idea / start from backlog row |
+| PUT | `/api/file` | save an editable file (§6 rules applied server-side) |
+| POST | `/api/gate/:niche/:slug/:gate` | approve / clear a gate |
+| POST | `/api/art/:slug/aside` | move a painting to `old/` |
+| POST | `/api/uploaded/:niche/:slug` | date + links; updates FinalCut index row |
+| POST | `/api/jobs` | `{command, args}` from the whitelist |
+| POST | `/api/jobs/:id/cancel` | stop |
+| GET | `/api/events` | SSE: `files`, `job`, `alert` |
+| GET | `/media/*` | range-served files |
+
+---
+
+## 12. Build plan
+**Session 1: phases 1 + 2**
+1. Scaffold `ui/` (package.json pinned, `.npmrc`, Vite, server skeleton), `start-studio.bat`,
+   `.gitignore` entries (`ui/node_modules`, `ui/dist`, `ui/state/`).
+2. Server: security middleware, file readers reusing `scripts/lib.mjs`, stage inference,
+   status store + backfill, watcher + SSE, media range serving.
+3. Client: theme, top bar, Board, Video page read views, Ideas, Library, Jobs.
+4. Actions: job runner + whitelist, checks, voice, preview, final, depth, thumbnails,
+   pronunciation test/approve/keep, gates, editing rules, set aside, mark uploaded, alerts.
+5. Docs: README (Pipeline Studio section), `docs/pipeline-flow.md` (UI as an alternative way
+   to run each stage), CLAUDE.md Files list (`ui/`, `status.json`), project-status entry.
+
+**Session 2: phase 3** — Claude runner, per-stage tool lists, request-changes with resume,
+credit confirm and tracking, Claude-run buttons on Idea/Script/Art/Storyboard/Kit tabs.
+
+**Later (not designed yet):** YouTube/Instagram stats, upload automation, phone access.
+
+---
+
+## 13. Verification
+- `start-studio.bat` on a clean checkout installs, builds, starts and opens the browser.
+- Board shows Kumbhakarna at **Kit** with Uploaded empty; Hanuman only with Archive on;
+  text-file-editor (demo niche) at Storyboard when switching niche.
+- Final video plays and seeks (range requests); Copy buttons copy the right sections.
+- Run `check-script` on Kumbhakarna → OK; run on Hanuman → the known 74 s error shows as Failed.
+- Edit Kumbhakarna's narration in a scratch copy niche/slug → Status becomes draft, later stages
+  "out of date"; revert → stays draft until approved again.
+- Preview render job streams progress and the board updates when `out/<slug>-preview.mp4` lands;
+  final render refuses until the preview is approved; a final creates `-v2`, never overwrites.
+- Pronunciation test plays in the browser; approve writes `pronunciations.json` via pronounce.py.
+- Security: request with `Host: evil.com` → 403; `/media/../.venv/…` → 400; POST without token
+  → 403; nothing listens on non-loopback interfaces (`netstat`).
+- `renderer/src/`, `scripts/`, `schema/` unchanged (compare file hashes before/after).

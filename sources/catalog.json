@@ -1,0 +1,328 @@
+{
+  "about": "The local library of primary sources for lore research (sources/README.md). Each work: where it was downloaded from (origin), a public page for viewers (link), how passages are numbered (refs). Only works confirmed public domain or openly licensed, from official bulk downloads.",
+  "works": [
+    {
+      "id": "ovid-met-more",
+      "myth": "greek",
+      "author": "Ovid",
+      "work": "Metamorphoses",
+      "translator": "Brookes More",
+      "year": 1922,
+      "rights": "Translation published 1922 (public domain in the US); Perseus TEI edition, licence as stated in the file",
+      "format": "perseus-tei",
+      "origin": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi006/phi0959.phi006.perseus-eng3.xml",
+      "link": "https://scaife.perseus.org/reader/urn:cts:latinLit:phi0959.phi006.perseus-eng3/",
+      "refs": "book.line, in More's English line numbering (e.g. 6.219, the boxwood shuttle); Perseus cards give the Latin lines"
+    },
+    {
+      "id": "apollodorus-frazer",
+      "myth": "greek",
+      "author": "Apollodorus",
+      "work": "The Library",
+      "translator": "James George Frazer",
+      "year": 1921,
+      "rights": "Translation published 1921 (public domain in the US); Perseus TEI edition, licence as stated in the file; Frazer's footnotes are left out",
+      "format": "perseus-tei",
+      "origin": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0548/tlg001/tlg0548.tlg001.perseus-eng2.xml",
+      "link": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0548.tlg001.perseus-eng2/",
+      "refs": "book.chapter.section (e.g. 1.9.28)"
+    },
+    {
+      "id": "hesiod-theogony-evelyn-white",
+      "myth": "greek",
+      "author": "Hesiod",
+      "work": "Theogony",
+      "translator": "Hugh G. Evelyn-White",
+      "year": 1914,
+      "rights": "Translation published 1914 (public domain); Perseus TEI edition, licence as stated in the file",
+      "format": "perseus-tei",
+      "origin": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg001/tlg0020.tlg001.perseus-eng2.xml",
+      "link": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0020.tlg001.perseus-eng2/",
+      "refs": "line (the Greek line numbers, e.g. 570)"
+    },
+    {
+      "id": "hesiod-works-evelyn-white",
+      "myth": "greek",
+      "author": "Hesiod",
+      "work": "Works and Days",
+      "translator": "Hugh G. Evelyn-White",
+      "year": 1914,
+      "rights": "Translation published 1914 (public domain); Perseus TEI edition, licence as stated in the file",
+      "format": "perseus-tei",
+      "origin": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg002/tlg0020.tlg002.perseus-eng2.xml",
+      "link": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0020.tlg002.perseus-eng2/",
+      "refs": "line (the Greek line numbers, e.g. 90)"
+    },
+    {
+      "id": "homer-iliad-murray",
+      "myth": "greek",
+      "author": "Homer",
+      "work": "Iliad",
+      "translator": "A. T. Murray",
+      "year": 1924,
+      "rights": "Translation published 1924-1925 (public domain in the US); Perseus TEI edition, licence as stated in the file",
+      "format": "perseus-tei",
+      "origin": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng3.xml",
+      "link": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0012.tlg001.perseus-eng3/",
+      "refs": "book.line (the Greek line numbers, e.g. 1.1)"
+    },
+    {
+      "id": "homer-odyssey-murray",
+      "myth": "greek",
+      "author": "Homer",
+      "work": "Odyssey",
+      "translator": "A. T. Murray",
+      "year": 1919,
+      "rights": "Translation published 1919 (public domain in the US); Perseus TEI edition, licence as stated in the file",
+      "format": "perseus-tei",
+      "origin": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-eng3.xml",
+      "link": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0012.tlg002.perseus-eng3/",
+      "refs": "book.line (the Greek line numbers, e.g. 1.1)"
+    },
+    {
+      "id": "mahabharata-ganguli",
+      "myth": "indian",
+      "author": "Vyasa",
+      "work": "Mahabharata",
+      "translator": "Kisari Mohan Ganguli",
+      "year": 1896,
+      "rights": "Translation published 1883-1896 (public domain); Project Gutenberg #15474-15477 (via the official mirror gutenberg.pglaf.org)",
+      "format": "plain-text",
+      "origins": [
+        "https://gutenberg.pglaf.org/cache/epub/15474/pg15474.txt",
+        "https://gutenberg.pglaf.org/cache/epub/15475/pg15475.txt",
+        "https://gutenberg.pglaf.org/cache/epub/15476/pg15476.txt",
+        "https://gutenberg.pglaf.org/cache/epub/15477/pg15477.txt"
+      ],
+      "link": "https://www.gutenberg.org/ebooks/15474",
+      "refs": "book.section.paragraph (e.g. 1.7.3: Adi Parva, Section VII, paragraph 3; books 8-11 and 16-18 number their sections in plain numbers)",
+      "read": {
+        "markers": "\\[\\d+\\]",
+        "dropPara": "^\\d+\\.\\s",
+        "levels": [
+          {
+            "name": "book",
+            "re": "^BOOK (\\d+)$"
+          },
+          {
+            "name": "section",
+            "re": "^(?:SECTION ([IVXLCDM]+)|(\\d+))$",
+            "roman": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ramayan-griffith",
+      "myth": "indian",
+      "author": "Valmiki",
+      "work": "The Rámáyan of Válmíki",
+      "translator": "Ralph T. H. Griffith",
+      "year": 1874,
+      "rights": "Translation published 1870-1874 (public domain); Project Gutenberg #24869 (via the official mirror); the cantos only (Griffith's appendix of prose passages, notes and index left out)",
+      "format": "plain-text",
+      "origin": "https://gutenberg.pglaf.org/cache/epub/24869/pg24869.txt",
+      "link": "https://www.gutenberg.org/ebooks/24869",
+      "refs": "book.canto.block (e.g. 6.1.4: verse blocks in order); show.mjs prints the canto's title",
+      "read": {
+        "start": "^BOOK I\\.\\(\\d+\\)$",
+        "end": "^(APPENDIX\\.|INDEX OF PRINCIPAL NAMES|FOOTNOTES)$",
+        "markers": "\\(\\d+\\)",
+        "levels": [
+          {
+            "name": "book",
+            "re": "^BOOK ([IVXLC]+)\\.(?:\\(\\d+\\))?$",
+            "roman": true
+          },
+          {
+            "name": "canto",
+            "re": "^Canto ([IVXLC]+)\\.\\s*(?<title>.*?)\\.?$",
+            "roman": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "budge-legends",
+      "myth": "egyptian",
+      "author": "E. A. Wallis Budge (ed., tr.)",
+      "work": "Legends of the Gods: The Egyptian Texts",
+      "translator": "E. A. Wallis Budge",
+      "year": 1912,
+      "rights": "Published 1912 (public domain); Project Gutenberg #9411 (via the official mirror); Budge's introduction left out, his translations kept",
+      "format": "plain-text",
+      "origin": "https://gutenberg.pglaf.org/cache/epub/9411/pg9411.txt",
+      "link": "https://www.gutenberg.org/ebooks/9411",
+      "refs": "text.chapter.paragraph or text.paragraph, numbered in the book's order (e.g. the Destruction of Mankind, chapter I); show.mjs prints each text's title",
+      "read": {
+        "start": "^THE HISTORY OF CREATION--A\\.$",
+        "markers": "\\[FN#\\d+\\]",
+        "dropPara": "^\\[FN#",
+        "levels": [
+          {
+            "name": "text",
+            "re": "^(?!CHAPTER\\b)(?!FOOTNOTES)[\\p{Lu}][\\p{Lu}\\p{N} ,.;:'’()\\-]{5,}$",
+            "sequential": true
+          },
+          {
+            "name": "chapter",
+            "re": "^CHAPTER ([IVXLC]+)\\.$",
+            "roman": true,
+            "optional": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "prose-edda-anderson",
+      "myth": "norse",
+      "author": "Snorri Sturluson",
+      "work": "The Younger Edda (Prose Edda)",
+      "translator": "Rasmus B. Anderson",
+      "year": 1880,
+      "rights": "Translation published 1880 (public domain); Project Gutenberg #18947 (via the official mirror); Anderson's notes and index left out",
+      "format": "plain-text",
+      "origin": "https://gutenberg.pglaf.org/cache/epub/18947/pg18947.txt",
+      "link": "https://www.gutenberg.org/ebooks/18947",
+      "refs": "part.chapter.paragraph (part 1 = The Fooling of Gylfe, then Brage's Talk, ...); show.mjs prints the part",
+      "read": {
+        "start": "^THE FOOLING OF GYLFE\\.$",
+        "startOccurrence": 2,
+        "end": "^NOTES\\.$",
+        "levels": [
+          {
+            "name": "part",
+            "re": "^(?!CHAPTER\\b)[\\p{Lu}][\\p{Lu} ,'’\\-]{5,}\\.$",
+            "sequential": true
+          },
+          {
+            "name": "chapter",
+            "re": "^CHAPTER ([IVXLC]+)\\.$",
+            "roman": true,
+            "optional": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "eddas-thorpe",
+      "myth": "norse",
+      "author": "Saemund / Snorri Sturluson",
+      "work": "The Elder Eddas and the Younger Eddas",
+      "translator": "Benjamin Thorpe (Elder), I. A. Blackwell (Younger)",
+      "year": 1866,
+      "rights": "Translations published 1866 (public domain); Project Gutenberg #14726 (via the official mirror); introductions and footnotes left out",
+      "format": "plain-text",
+      "origin": "https://gutenberg.pglaf.org/cache/epub/14726/pg14726.txt",
+      "link": "https://www.gutenberg.org/ebooks/14726",
+      "refs": "lay.stanza for the Elder Eddas (e.g. 1.3: Völuspá, stanza 3); show.mjs prints the lay",
+      "read": {
+        "start": "^VÖLUSPÂ\\. THE VALA'S PROPHECY\\.$",
+        "end": "^GLOSSARY\\.$",
+        "markers": "\\[\\d+\\]",
+        "stanzas": true,
+        "drop": [
+          "^FOOTNOTES:?$",
+          "^INTRODUCTION\\b"
+        ],
+        "levels": [
+          {
+            "name": "lay",
+            "re": "^(?!CHAPTER\\b)(?!FOOTNOTES)[\\p{Lu}][\\p{Lu}\\p{N} ,.;:'’()\\-]{5,}$",
+            "sequential": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "poetic-edda-bellows",
+      "myth": "norse",
+      "author": "Anonymous (Codex Regius and other manuscripts)",
+      "work": "The Poetic Edda",
+      "translator": "Henry Adams Bellows",
+      "year": 1923,
+      "rights": "Translation published 1923 (public domain in the US; Wikisource tags it PD-US); English Wikisource transcription of the 1923 American-Scandinavian Foundation edition; Bellows' introductions and notes left out",
+      "format": "wikisource",
+      "origin": "https://en.wikisource.org/w/api.php",
+      "link": "https://en.wikisource.org/wiki/The_Poetic_Edda_(tr._Bellows)",
+      "refs": "poem.stanza in Bellows' book order and stanza numbers (1 Voluspo, 2 Hovamol, 3 Vafthruthnismol, 4 Grimnismol, ...; e.g. 1.46); prose in the manuscripts between stanzas is <stanza>p (4.0p: the prose before Grimnismol's first stanza); show.mjs prints the poem",
+      "read": {
+        "book": "The Poetic Edda (tr. Bellows)",
+        "note": "^Introductory Note$",
+        "stanzas": true,
+        "dropPara": "^\\([IVXLC]+\\)$",
+        "pages": [
+          "Voluspo",
+          "Hovamol",
+          "Vafthruthnismol",
+          "Grimnismol",
+          "Skirnismol",
+          "Harbarthsljoth",
+          "Hymiskvitha",
+          "Lokasenna",
+          "Thrymskvitha",
+          "Alvissmol",
+          "Baldrs Draumar",
+          "Rigsthula",
+          "Hyndluljoth",
+          "Svipdagsmol",
+          "Völundarkvitha",
+          "Helgakvitha Hjorvarthssonar",
+          "Helgakvitha Hundingsbana I",
+          "Helgakvitha Hundingsbana II",
+          "Fra Dautha Sinfjotla",
+          "Gripisspo",
+          "Reginsmol",
+          "Fafnismol",
+          "Sigrdrifumol",
+          "Brot af Sigurtharkvithu",
+          "Guthrunarkvitha I",
+          "Sigurtharkvitha en Skamma",
+          "Helreith Brynhildar",
+          "Drap Niflunga",
+          "Guthrunarkvitha II, en Forna",
+          "Guthrunarkvitha III",
+          "Oddrunargratr",
+          "Atlakvitha en Grönlenzka",
+          "Atlamol en Grönlenzku",
+          "Guthrunarhvot",
+          "Hamthesmol"
+        ]
+      }
+    },
+    {
+      "id": "prose-edda-brodeur",
+      "myth": "norse",
+      "author": "Snorri Sturluson",
+      "work": "The Prose Edda",
+      "translator": "Arthur Gilchrist Brodeur",
+      "year": 1916,
+      "rights": "Translation published 1916 (public domain); English Wikisource transcription of the 1916 American-Scandinavian Foundation edition; Brodeur's introduction and notes left out",
+      "format": "wikisource",
+      "origin": "https://en.wikisource.org/w/api.php",
+      "link": "https://en.wikisource.org/wiki/The_Prose_Edda_(1916_translation_by_Arthur_Gilchrist_Brodeur)",
+      "refs": "part.chapter.paragraph (1 Prologue, 2 Gylfaginning, 3 Skáldskaparmál; chapters are Brodeur's numbers, e.g. 2.42.1 for Gylfaginning chapter XLII)",
+      "read": {
+        "book": "The Prose Edda (1916 translation by Arthur Gilchrist Brodeur)",
+        "pages": [
+          "Prologue",
+          "Gylfaginning",
+          "Skáldskaparmál"
+        ],
+        "dropPara": "^[\\p{Lu}\\s,.;:'’()\\-]+$",
+        "levels": [
+          {
+            "name": "chapter",
+            "re": "^([IVXLC]+)\\.$",
+            "roman": true,
+            "optional": true
+          }
+        ]
+      }
+    }
+  ],
+  "next": [
+    "Indian: Ramcharitmanas (Growse, 1877-1881; later editions to 1922): only as Internet Archive scans (e.g. rmyanatulsids01growgoog). The OCR reads well but has slips ('onoe' for 'once', 'Br&hmans'), so the quote check could pass a misspelt quote; add only with a 'scan' flag that makes check-dossier ask for the page image. Until then: web.",
+    "Indian: Vishnu Purana (Wilson 1840; Hall's 1864-1877 edition): Internet Archive scans only (e.g. bub_gb_RO8oAAAAYAAJ), with long footnotes and garbled Sanskrit mixed into the text. Not usable as a library text; web (sacred-texts, wisdomlib)."
+  ]
+}

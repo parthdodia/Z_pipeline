@@ -1,0 +1,379 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Why Athena Punished Arachne",
+    "slug": "arachne",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.2,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "music": "assets/arachne/music-greek-eb3-s5596-90s.wav",
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "intro",
+      "clip": "intro",
+      "narration": "Have you ever wondered why?",
+      "durationSec": 2.5,
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "1-hook-loom",
+          "brief": "Arachne, a young weaver, stands at her great upright loom in a humble wooden workshop, hands on the half-woven tapestry. Athena, tall and stern in her goddess form, stands to the right of the loom, facing her, her boxwood shuttle in hand. High in the foreground, a single small spider hangs on a long thread above the loom, catching the light (a quiet sign of what is to come). Camera at eye level, slightly low, loom centred. Mood: tense, hushed. Warm lamp key light on the two faces, violet-indigo shadows across the rafters. Faces and the spider above the bottom fifth; the floor and shadow fill the bottom fifth.",
+          "figures": [
+            "Arachne",
+            "Athena"
+          ],
+          "clip": false,
+          "animate": "Arachne draws a thread through the warp and the half-woven cloth sways; Athena stands still, watching her; the small spider sinks slowly on its glinting thread. The lamp flame flickers. Slow push in."
+        },
+        "src": "assets/arachne/clip-scene-1-hook-loom-v2.mp4",
+        "clipSec": 5.04
+      }
+    },
+    {
+      "id": "hook",
+      "narration": "Why did Athena turn Arachne into a spider?",
+      "durationSec": 3.8,
+      "source": "Arachne \"tied a cord around her neck, and hung herself\"; Minerva, \"moved to pity\", saved her: \"your fate shall be to dangle on a cord\", then turned her into a spider that \"weaves her web\" — Perseus Digital Library (Brookes More translation), Ovid, Metamorphoses 6.87-145, https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0028:book=6:card=87",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "1-hook-loom",
+          "brief": "Arachne, a young weaver, stands at her great upright loom in a humble wooden workshop, hands on the half-woven tapestry. Athena, tall and stern in her goddess form, stands to the right of the loom, facing her, her boxwood shuttle in hand. High in the foreground, a single small spider hangs on a long thread above the loom, catching the light (a quiet sign of what is to come). Camera at eye level, slightly low, loom centred. Mood: tense, hushed. Warm lamp key light on the two faces, violet-indigo shadows across the rafters. Faces and the spider above the bottom fifth; the floor and shadow fill the bottom fifth.",
+          "figures": [
+            "Arachne",
+            "Athena"
+          ],
+          "clip": false,
+          "animate": "Arachne draws a thread through the warp and the half-woven cloth sways; Athena stands still, watching her; the small spider sinks slowly on its glinting thread. The lamp flame flickers. Slow push in."
+        },
+        "src": "assets/arachne/clip-scene-1-hook-loom-v2.mp4",
+        "clipSec": 5.04,
+        "title": "Arachne"
+      }
+    },
+    {
+      "id": "dyer",
+      "narration": "In Ovid's telling, Arachne was a dyer's daughter, famous for her skill.",
+      "durationSec": 5.5,
+      "source": "Arachne's father was a dyer of wool at a humble trade; she had \"not fame for place of birth, nor fame for birth, but only fame for skill\" — Perseus Digital Library (Brookes More translation, 1922), Ovid, Metamorphoses 6.1-86, https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0028:book=6:card=1",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "2-dyer",
+          "brief": "Arachne alone in her father's humble dyer's workshop, seated at a loom and drawing a bright thread through the warp. Hanks of freshly dyed wool hang from the beams in deep reds, indigo and saffron; a wide dye vat steams in the foreground. Small plain room, rough timber and clay, a shaft of warm light from a high window falling on her hands and face. Camera slightly high, looking across the room, vat in the foreground, hanging wool in the middle ground, loom and window behind. Mood: quiet pride, skill.",
+          "figures": [
+            "Arachne"
+          ],
+          "clip": false,
+          "animate": "Arachne pulls a bright thread through the warp; steam curls up from the dye vat and the hanging hanks of wool sway gently. Slow pan across the workshop."
+        },
+        "src": "assets/arachne/scene-2-dyer.png",
+        "depth": "assets/arachne/scene-2-dyer.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.45,
+          "y": 0.4
+        },
+        "title": "A dyer's daughter"
+      }
+    },
+    {
+      "id": "challenge",
+      "narration": "She denied Athena had taught her, and challenged the goddess.",
+      "durationSec": 4.6,
+      "source": "She denied that Minerva (Ovid's name for Athena) had taught her and challenged her: \"Let her contend in art with me\" — Perseus Digital Library (Brookes More translation), Ovid, Metamorphoses 6.1-86, https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0028:book=6:card=1",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "3-challenge",
+          "brief": "Two looms stand side by side in a columned Greek hall. Arachne, chin lifted, one hand pointing at the goddess in challenge, stands before her loom on the left. Athena, in full goddess form with helmet and aegis, stands before the other loom on the right, calm and unmoved, shuttle in hand. They face each other across the gap between the looms. Camera at eye level, symmetrical, two figures framed by the two looms and tall columns, open sky behind. Mood: defiance against composure. Golden light from the upper left, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Arachne",
+            "Athena"
+          ],
+          "clip": false,
+          "animate": "Arachne lifts her chin and points at the goddess; Athena turns her calm gaze toward her; dust drifts in the light between the columns. Slow push in."
+        },
+        "src": "assets/arachne/scene-3-challenge.png",
+        "depth": "assets/arachne/scene-3-challenge.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.5,
+          "y": 0.3
+        },
+        "title": "Challenged the goddess"
+      }
+    },
+    {
+      "id": "athena-web",
+      "narration": "Athena wove the gods enthroned, and mortals punished for challenging them.",
+      "durationSec": 5,
+      "source": "Minerva wove twelve gods \"on lofty thrones\" around Jupiter, and in the four corners mortals changed \"for punishment ... when they aspired to rival the high Gods\" — Perseus Digital Library (Brookes More translation), Ovid, Metamorphoses 6.1-86 and 6.87-145, https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0028:book=6:card=1 and https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0028:book=6:card=87",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "4-athena-web",
+          "brief": "Athena's finished tapestry fills the frame, hung in the columned hall: twelve gods seated on tall thrones in a ring around a central king of the gods (Zeus, as on his existing sheet), and in each of the four corners a small woven scene of mortals mid-transformation, shrinking and changing as punishment. Rich cloth in crimson, gold and deep blue, the weave visible. Athena stands small at the lower right edge, shuttle in hand, her back partly to us, regarding her work. Camera straight on to the tapestry. Mood: grand, ordered, a warning. Warm golden light across the cloth. Keep the lower fifth to cloth border and floor.",
+          "figures": [
+            "Athena",
+            "Zeus"
+          ],
+          "clip": false,
+          "animate": "Warm light slides across Athena’s finished tapestry and the woven gods catch the glow; the cloth ripples slightly as if in a draught. Slow rise up the tapestry."
+        },
+        "src": "assets/arachne/scene-4-athena-web.png",
+        "depth": "assets/arachne/scene-4-athena-web.depth.png",
+        "motion": "pull-out",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        },
+        "title": "Gods enthroned"
+      }
+    },
+    {
+      "id": "arachne-web",
+      "narration": "Arachne wove the gods' wrongdoings: gods in disguise, deceiving women.",
+      "durationSec": 4.6,
+      "source": "Arachne wove Europa \"as the bull deceived her\", then Jupiter, Neptune, Apollo, Bacchus and Saturn in disguises deluding women; Minerva ripped the web \"that showed those wicked actions of the Gods\" — Perseus Digital Library (Brookes More translation), Ovid, Metamorphoses 6.87-145, https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0028:book=6:card=87",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "5-arachne-web",
+          "brief": "Arachne's finished tapestry fills the frame: Europa carried off across a sea on the back of a white bull, with woven scenes of gods in disguise around her, each reaching for a woman. The weave is fine, vivid and lifelike, glowing with colour. Arachne stands beside it at the left, a hand resting on the cloth edge, steady and unafraid. Athena stands at the right, close to the cloth, studying it intently, her face lit by its glow. Camera straight on to the tapestry, a little high. Mood: awed silence. Warm golden glow from the cloth, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Arachne",
+            "Athena"
+          ],
+          "clip": false,
+          "animate": "The camera drifts across Arachne’s tapestry as its threads shimmer, the white bull carrying Europa over the woven sea; Athena leans in, studying it for a flaw. Slow pan."
+        },
+        "src": "assets/arachne/scene-5-arachne-web.png",
+        "depth": "assets/arachne/scene-5-arachne-web.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        },
+        "title": "The gods' wrongdoings"
+      }
+    },
+    {
+      "id": "no-flaw",
+      "narration": "Not even Athena could find a flaw.",
+      "durationSec": 3.4,
+      "source": "\"Minerva could not find a fleck or flaw\" — Perseus Digital Library (Brookes More translation), Ovid, Metamorphoses 6.87-145, https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0028:book=6:card=87",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "5-arachne-web",
+          "brief": "Arachne's finished tapestry fills the frame: Europa carried off across a sea on the back of a white bull, with woven scenes of gods in disguise around her, each reaching for a woman. The weave is fine, vivid and lifelike, glowing with colour. Arachne stands beside it at the left, a hand resting on the cloth edge, steady and unafraid. Athena stands at the right, close to the cloth, studying it intently, her face lit by its glow. Camera straight on to the tapestry, a little high. Mood: awed silence. Warm golden glow from the cloth, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Arachne",
+            "Athena"
+          ],
+          "clip": false,
+          "animate": "The camera drifts across Arachne’s tapestry as its threads shimmer, the white bull carrying Europa over the woven sea; Athena leans in, studying it for a flaw. Slow pan."
+        },
+        "src": "assets/arachne/scene-5-arachne-web.png",
+        "depth": "assets/arachne/scene-5-arachne-web.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        },
+        "title": "A flaw"
+      }
+    },
+    {
+      "id": "tear",
+      "narration": "Angered by her success, the goddess tore the web and struck her.",
+      "durationSec": 5.5,
+      "source": "Minerva, \"enraged because Arachne had such skill\", ripped the web and struck her with her boxwood shuttle — Perseus Digital Library (Brookes More translation), Ovid, Metamorphoses 6.87-145, https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0028:book=6:card=87",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "6-tear",
+          "brief": "Athena, face blazing with anger, tears Arachne's tapestry down the middle with both hands, the torn cloth and loose threads whipping through the air; her boxwood shuttle is raised high in her right hand, about to strike. Arachne recoils at the left, one arm raised to shield herself, shocked. Columned hall, the two looms behind them. Camera low, looking up at Athena, the torn cloth filling the middle of the frame. Mood: sudden violence, furious motion. Hot golden light from the left, deep violet-indigo shadows. Keep the blow itself non-graphic. Faces in the upper two-thirds.",
+          "figures": [
+            "Athena",
+            "Arachne"
+          ],
+          "clip": true,
+          "animate": "Athena rips the tapestry down the middle, threads whipping through the air, her boxwood shuttle raised high; Arachne flinches back, arm up. The blow does not land."
+        },
+        "src": "assets/arachne/clip-scene-6-tear-v2.mp4",
+        "clipSec": 5.04,
+        "title": "Tore the web"
+      }
+    },
+    {
+      "id": "noose",
+      "narration": "Arachne could not bear it, and tried to hang herself.",
+      "durationSec": 4.6,
+      "source": "Arachne \"tied a cord around her neck, and hung herself\"; Minerva, \"moved to pity\", saved her: \"your fate shall be to dangle on a cord\", then turned her into a spider that \"weaves her web\" — Perseus Digital Library (Brookes More translation), Ovid, Metamorphoses 6.87-145, https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0028:book=6:card=87",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "7-cord",
+          "brief": "Arachne seen from behind and slightly below, a small dark figure in the empty workshop, head bowed, a loose cord in her raised hands, shown with restraint and without depicting the act. The torn tapestry lies in shreds on the floor around her feet; her loom stands dark and empty beyond. A single shaft of pale light from a high window, rafters above lost in shadow. Camera wide and still, the figure small in a large dim room. Mood: grief, silence, mercy to come. Cool violet-indigo dominates, one thin golden light on her. Figure above the bottom fifth.",
+          "figures": [
+            "Arachne"
+          ],
+          "clip": false,
+          "animate": "Seen from behind, Arachne stands still in the cold shaft of light, head bowed; torn threads stir on the floor around her. Very slow push in, nothing else moves."
+        },
+        "src": "assets/arachne/scene-7-cord.png",
+        "depth": "assets/arachne/scene-7-cord.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.5,
+          "y": 0.55
+        }
+      }
+    },
+    {
+      "id": "spider-1",
+      "narration": "Athena pitied her and saved her,",
+      "durationSec": 3.4,
+      "source": "Arachne \"tied a cord around her neck, and hung herself\"; Minerva, \"moved to pity\", saved her: \"your fate shall be to dangle on a cord\", then turned her into a spider that \"weaves her web\" — Perseus Digital Library (Brookes More translation), Ovid, Metamorphoses 6.87-145, https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0028:book=6:card=87",
+      "visual": {
+        "type": "clip",
+        "src": "assets/arachne/clip-scene-8-spider.mp4",
+        "clipSec": 5.04,
+        "plan": {
+          "id": "8-spider",
+          "brief": "Athena, softened, reaches a hand toward Arachne and lifts her from the dark; Arachne begins to change, her form shrinking and drawing upward on a long shining thread that hangs from the rafters, her limbs thinning into the legs of a spider, a small spider shape forming at the thread's end. Athena's other hand holds the thread, her face grave and pitying. Workshop rafters, a single beam of golden light along the thread. Camera low, following the thread upward, Athena large at the left, the thread rising centre. Mood: pity and transformation. Warm gold on the thread, violet-indigo shadows. Faces in the upper two-thirds; thread and spider above the bottom fifth.",
+          "figures": [
+            "Athena",
+            "Arachne"
+          ],
+          "clip": true,
+          "animate": "Dont show the spider first, Only show arachnes upper body, then slowly shrink her form ,the lower body starting to turn into spider legs then she completely turns into a spider,"
+        }
+      }
+    },
+    {
+      "id": "spider-2",
+      "narration": "but made her a spider, hanging from a thread forever.",
+      "durationSec": 4.6,
+      "source": "Arachne \"tied a cord around her neck, and hung herself\"; Minerva, \"moved to pity\", saved her: \"your fate shall be to dangle on a cord\", then turned her into a spider that \"weaves her web\" — Perseus Digital Library (Brookes More translation), Ovid, Metamorphoses 6.87-145, https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0028:book=6:card=87",
+      "visual": {
+        "type": "clip",
+        "plan": {
+          "id": "8-spider",
+          "brief": "Athena, softened, reaches a hand toward Arachne and lifts her from the dark; Arachne begins to change, her form shrinking and drawing upward on a long shining thread that hangs from the rafters, her limbs thinning into the legs of a spider, a small spider shape forming at the thread's end. Athena's other hand holds the thread, her face grave and pitying. Workshop rafters, a single beam of golden light along the thread. Camera low, following the thread upward, Athena large at the left, the thread rising centre. Mood: pity and transformation. Warm gold on the thread, violet-indigo shadows. Faces in the upper two-thirds; thread and spider above the bottom fifth.",
+          "figures": [
+            "Athena",
+            "Arachne"
+          ],
+          "clip": true,
+          "animate": "Dont show the spider first, Only show arachnes upper body, then slowly shrink her form ,the lower body starting to turn into spider legs then she completely turns into a spider,"
+        },
+        "src": "assets/arachne/clip-scene-8-spider.mp4",
+        "clipSec": 5.04,
+        "title": "A thread forever"
+      }
+    },
+    {
+      "id": "verdict-1",
+      "narration": "Her pride began the contest. What she wove ended it.",
+      "durationSec": 4.6,
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "5-arachne-web",
+          "brief": "Arachne's finished tapestry fills the frame: Europa carried off across a sea on the back of a white bull, with woven scenes of gods in disguise around her, each reaching for a woman. The weave is fine, vivid and lifelike, glowing with colour. Arachne stands beside it at the left, a hand resting on the cloth edge, steady and unafraid. Athena stands at the right, close to the cloth, studying it intently, her face lit by its glow. Camera straight on to the tapestry, a little high. Mood: awed silence. Warm golden glow from the cloth, violet-indigo shadows. Faces in the upper two-thirds.",
+          "figures": [
+            "Arachne",
+            "Athena"
+          ],
+          "clip": false,
+          "animate": "The camera drifts across Arachne’s tapestry as its threads shimmer, the white bull carrying Europa over the woven sea; Athena leans in, studying it for a flaw. Slow pan."
+        },
+        "src": "assets/arachne/scene-5-arachne-web.png",
+        "depth": "assets/arachne/scene-5-arachne-web.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.5,
+          "y": 0.4
+        },
+        "title": "What she wove"
+      }
+    },
+    {
+      "id": "verdict-2",
+      "narration": "They will say Arachne's flaw was pride. The truth is, her work had none.",
+      "durationSec": 6.3,
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "1-hook-loom",
+          "brief": "Arachne, a young weaver, stands at her great upright loom in a humble wooden workshop, hands on the half-woven tapestry. Athena, tall and stern in her goddess form, stands to the right of the loom, facing her, her boxwood shuttle in hand. High in the foreground, a single small spider hangs on a long thread above the loom, catching the light (a quiet sign of what is to come). Camera at eye level, slightly low, loom centred. Mood: tense, hushed. Warm lamp key light on the two faces, violet-indigo shadows across the rafters. Faces and the spider above the bottom fifth; the floor and shadow fill the bottom fifth.",
+          "figures": [
+            "Arachne",
+            "Athena"
+          ],
+          "clip": false,
+          "animate": "Arachne draws a thread through the warp and the half-woven cloth sways; Athena stands still, watching her; the small spider sinks slowly on its glinting thread. The lamp flame flickers. Slow push in."
+        },
+        "src": "assets/arachne/scene-1-hook-loom-v2.png",
+        "depth": "assets/arachne/scene-1-hook-loom-v2.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.5,
+          "y": 0.3
+        },
+        "title": "Her work had none"
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "Every myth hides a reason, and every reason tells a story.",
+      "durationSec": 5,
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "1-hook-loom",
+          "brief": "Arachne, a young weaver, stands at her great upright loom in a humble wooden workshop, hands on the half-woven tapestry. Athena, tall and stern in her goddess form, stands to the right of the loom, facing her, her boxwood shuttle in hand. High in the foreground, a single small spider hangs on a long thread above the loom, catching the light (a quiet sign of what is to come). Camera at eye level, slightly low, loom centred. Mood: tense, hushed. Warm lamp key light on the two faces, violet-indigo shadows across the rafters. Faces and the spider above the bottom fifth; the floor and shadow fill the bottom fifth.",
+          "figures": [
+            "Arachne",
+            "Athena"
+          ],
+          "clip": false,
+          "animate": "Arachne draws a thread through the warp and the half-woven cloth sways; Athena stands still, watching her; the small spider sinks slowly on its glinting thread. The lamp flame flickers. Slow push in."
+        },
+        "src": "assets/arachne/scene-1-hook-loom-v2.png",
+        "depth": "assets/arachne/scene-1-hook-loom-v2.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.5,
+          "y": 0.3
+        }
+      }
+    }
+  ]
+}

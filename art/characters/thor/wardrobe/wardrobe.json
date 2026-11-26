@@ -1,0 +1,13 @@
+{
+  "character": "thor",
+  "sheet": "thor-wardrobe-v1.png",
+  "made": "2026-11-25, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / sleipnir, history 9c0fbJSHJbRZa9y6CtZT, resource joxMnSKP2IF3tNUGYSki",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (5 pieces), named copies in items/",
+  "items": {
+    "tunic-dark-red": { "file": "items/tunic-dark-red.png", "kind": "garment", "description": "Broad long-sleeved tunic of deep dark-red wool, brown woven knotwork band at neck, cuffs and hem (came out hip-length, not knee-length)", "basis": "design choice from the approved storyboard plan (painting 6-giant-thor: 'a dark-red tunic and leather belt'); the texts give no clothing" },
+    "belt-megingjord": { "file": "items/belt-megingjord.png", "kind": "accessory", "description": "Very wide dark-brown leather belt set with square iron plates, heavy iron buckle", "basis": "Prose Edda (Anderson), prose-edda-anderson 1.8.16: 'Megingjarder (belt of strength); when he girds himself with it his strength is doubled'; look is a design choice (matches the plan's 'leather belt')" },
+    "mjolnir": { "file": "items/mjolnir.png", "kind": "weapon", "description": "Massive blocky hammer-head of dark forged iron with bevelled edges, short leather-wrapped wooden handle, iron end-cap, leather loop", "basis": "Prose Edda (Anderson), prose-edda-anderson 1.8.16: 'the hammer Mjolner'; 9.5-9.6: 'the handle was rather short'; Gylfaginning §43 (dossier [S1]): Thor kills the builder with it. Shape is a design choice" },
+    "gauntlet-iron-1": { "file": "items/gauntlet-iron-1.png", "kind": "armour", "description": "Heavy gauntlet of dark forged iron, plated fingers, flared cuff (one of a pair)", "basis": "Prose Edda (Anderson), prose-edda-anderson 1.8.16: 'his iron gloves; these he cannot do without when he lays hold of the hammer's haft'; look is a design choice" },
+    "gauntlet-iron-2": { "file": "items/gauntlet-iron-2.png", "kind": "armour", "description": "Matching gauntlet (one of a pair; both may be drawn as the same hand)", "basis": "as gauntlet-iron-1" }
+  }
+}

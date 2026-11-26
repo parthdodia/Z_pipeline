@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "slug": "rama-voice-test",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "note": "TEST SAMPLE for the Ramayan experiment, not an approved script. Every line restates a detail in experiments/ramayan/characters/rama/rama-prompt.md (sources table, Ramcharitmanas)."
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "tts": {
+      "engine": "kokoro",
+      "voice": "am_michael",
+      "speed": 1,
+      "lang": "en-us",
+      "align": "whisper",
+      "whisperModel": "base.en"
+    },
+    "voice": "assets/rama-voice-test/voice.wav"
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "durationSec": 4.4667,
+      "narration": "Dark as a monsoon cloud, with eyes like lotus petals.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s2",
+      "durationSec": 6.2333,
+      "narration": "In the forest, Rama wears no crown. Only matted locks, and the bark cloth of a hermit.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    },
+    {
+      "id": "s3",
+      "durationSec": 4.1,
+      "narration": "His bow is in his hand. His quiver hangs at his waist.",
+      "visual": {
+        "type": "text",
+        "text": "test"
+      }
+    }
+  ],
+  "captions": [
+    {
+      "text": "Dark",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "text": "as",
+      "start": 0.4,
+      "end": 0.62
+    },
+    {
+      "text": "a",
+      "start": 0.62,
+      "end": 0.7
+    },
+    {
+      "text": "monsoon",
+      "start": 0.7,
+      "end": 1.08
+    },
+    {
+      "text": "cloud",
+      "start": 1.08,
+      "end": 1.48
+    },
+    {
+      "text": "with",
+      "start": 2.08,
+      "end": 2.28
+    },
+    {
+      "text": "eyes",
+      "start": 2.28,
+      "end": 2.66
+    },
+    {
+      "text": "like",
+      "start": 2.66,
+      "end": 3.0
+    },
+    {
+      "text": "lotus",
+      "start": 3.0,
+      "end": 3.46
+    },
+    {
+      "text": "petals",
+      "start": 3.46,
+      "end": 3.9
+    },
+    {
+      "text": "In",
+      "start": 4.467,
+      "end": 4.667
+    },
+    {
+      "text": "the",
+      "start": 4.667,
+      "end": 4.747
+    },
+    {
+      "text": "forest",
+      "start": 4.747,
+      "end": 5.127
+    },
+    {
+      "text": "Rama",
+      "start": 5.547,
+      "end": 5.847
+    },
+    {
+      "text": "wears",
+      "start": 5.847,
+      "end": 6.087
+    },
+    {
+      "text": "no",
+      "start": 6.087,
+      "end": 6.367
+    },
+    {
+      "text": "crown",
+      "start": 6.367,
+      "end": 6.687
+    },
+    {
+      "text": "Only",
+      "start": 7.427,
+      "end": 7.747
+    },
+    {
+      "text": "matted",
+      "start": 7.747,
+      "end": 8.127
+    },
+    {
+      "text": "locks",
+      "start": 8.127,
+      "end": 8.447
+    },
+    {
+      "text": "and",
+      "start": 8.447,
+      "end": 8.867
+    },
+    {
+      "text": "the",
+      "start": 8.867,
+      "end": 8.967
+    },
+    {
+      "text": "bark",
+      "start": 8.967,
+      "end": 9.167
+    },
+    {
+      "text": "cloth",
+      "start": 9.167,
+      "end": 9.527
+    },
+    {
+      "text": "of",
+      "start": 9.527,
+      "end": 9.787
+    },
+    {
+      "text": "a",
+      "start": 9.787,
+      "end": 9.847
+    },
+    {
+      "text": "hermit",
+      "start": 9.847,
+      "end": 10.187
+    },
+    {
+      "text": "His",
+      "start": 10.7,
+      "end": 10.94
+    },
+    {
+      "text": "bow",
+      "start": 10.94,
+      "end": 11.2
+    },
+    {
+      "text": "is",
+      "start": 11.2,
+      "end": 11.48
+    },
+    {
+      "text": "in",
+      "start": 11.48,
+      "end": 11.6
+    },
+    {
+      "text": "his",
+      "start": 11.6,
+      "end": 11.72
+    },
+    {
+      "text": "hand",
+      "start": 11.72,
+      "end": 12.06
+    },
+    {
+      "text": "His",
+      "start": 12.5,
+      "end": 12.7
+    },
+    {
+      "text": "quiver",
+      "start": 12.7,
+      "end": 13.04
+    },
+    {
+      "text": "hangs",
+      "start": 13.04,
+      "end": 13.42
+    },
+    {
+      "text": "at",
+      "start": 13.42,
+      "end": 13.68
+    },
+    {
+      "text": "his",
+      "start": 13.68,
+      "end": 13.78
+    },
+    {
+      "text": "waist",
+      "start": 13.78,
+      "end": 14.1
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "CHANGE-ME",
+  "format": {
+    "minSec": 35,
+    "maxSec": 55,
+    "wordsPerSecond": 3.6,
+    "maxHookWords": 12,
+    "maxOnScreenWords": 8,
+    "maxSentenceWords": 22,
+    "visualTypes": ["text", "stat", "bars", "image"]
+  },
+  "theme": {
+    "background": "#111827",
+    "text": "#f9fafb",
+    "accent": "#f59e0b",
+    "fontFamily": "Inter, Arial, sans-serif",
+    "captionHighlight": "#facc15"
+  },
+  "tts": { "engine": "kokoro", "voice": "af_heart", "speed": 1.0, "lang": "en-us", "align": "whisper" },
+  "accuracy": {
+    "sourcesRequired": true,
+    "acceptableSources": "Official, primary or peer-reviewed sources. No blogs, no social posts."
+  },
+  "language": {
+    "bannedPhrases": [
+      "in today's video", "let's dive in", "game-changer", "unlock the secrets",
+      "you won't believe", "delve", "in this fast-paced world", "smash that like button"
+    ],
+    "blockedTopics": []
+  }
+}

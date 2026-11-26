@@ -1,0 +1,3 @@
+- Topic: why this pipeline edits video through a storyboard file
+- For: me, testing the pipeline
+- One point: change the file, not the code

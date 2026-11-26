@@ -1,0 +1,321 @@
+// API routes and media serving.
+import { createReadStream, statSync, existsSync, readFileSync, openSync, readSync, closeSync } from "node:fs";
+import { pipeline } from "node:stream";
+import { extname } from "node:path";
+import {
+  HttpError, safePath, toRel, assertSlug, checkWrite,
+} from "./security.mjs";
+import {
+  exists, readText, readJsonSafe, listDir, listNiches, niche, readScript, ideaRel, scriptRel, pronunciations, dossierRel, readDossier,
+  pronunciationClips, paintings, clips, artExtras, charactersFor, characters, sbRel, voicedRel, reportRel, previewRel, previewMix, finalFor,
+  finalFolders, parseUploadDetails, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
+} from "./files.mjs";
+import { evaluate, board, needsYouTotal, COLUMNS, STAGES, uploadedVideos } from "./board.mjs";
+import { slugsIn } from "./board.mjs";
+import {
+  enqueue, listJobs, getJob, cancel, retry, dismiss, readLog, jobsFor, failedCount, lastRun, runningCount, musicPending,
+} from "./jobs.mjs";
+import { saveFile, gate, setAside, markUploaded, addResult, newIdea, makeTune, tuneStyle } from "./edits.mjs";
+import { subscribe, broadcast } from "./events.mjs";
+import { requestCreditCheck } from "./openart.mjs";
+import { getSettings, saveSettings, getCredits, saveCredits } from "./settings.mjs";
+import { usage } from "./credits.mjs";
+
+export const ctx = {
+  jobsFor,
+  musicPending,
+  evaluate: (n, slug) => evaluate(n, slug, jobsFor),
+  canRenderFinal: (slug) => {
+    const n = readJsonSafe(sbRel(slug))?.meta?.niche;
+    if (!n) return false;
+    return evaluate(n, slug, jobsFor).ok.previewOk;
+  },
+};
+
+const json = (res, status, data) => {
+  const body = JSON.stringify(data);
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+  res.end(body);
+};
+
+async function readBody(req) {
+  let size = 0;
+  const chunks = [];
+  for await (const c of req) {
+    size += c.length;
+    if (size > 2 * 1024 * 1024) throw new HttpError(413, "request too large");
+    chunks.push(c);
+  }
+  if (!chunks.length) return {};
+  try { return JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { throw new HttpError(400, "body must be JSON"); }
+}
+
+/** Respellings tested from Studio (clip file names lose the capitals that mark stress). */
+const testedSays = (n, w) => [...new Set(listJobs().filter((j) => j.command === "pron-test" && j.state === "ok" && j.args?.niche === n && String(j.args?.word).toLowerCase() === w.toLowerCase()).flatMap((j) => j.args.says ?? []))];
+
+const MOTIONS = ["push-in", "pull-out", "pan-left", "pan-right", "rise", "fall"];
+
+function videoDetails(n, slug) {
+  if (!listNiches().includes(n)) throw new HttpError(404, "no such niche");
+  assertSlug(slug);
+  if (!slugsIn(n).includes(slug)) throw new HttpError(404, "no such video");
+  const v = evaluate(n, slug, jobsFor);
+  const info = niche(n);
+  const st = v.status;
+  const sc = exists(scriptRel(n, slug)) ? readScript(n, slug) : null;
+  const pron = pronunciations(n);
+  const entryFor = (w) => Object.entries(pron).find(([k]) => k.toLowerCase() === w.toLowerCase())?.[1] ?? null;
+  const sb = readJsonSafe(sbRel(slug));
+  const voiced = readJsonSafe(voicedRel(slug));
+  const assetDir = `renderer/public/assets/${slug}`;
+  const fin = finalFor(slug);
+  const details = fin?.details ? readText(fin.details) : null;
+  const last = (c) => {
+    const j = lastRun(c, slug);
+    return j ? { id: j.id, state: j.state, at: j.endedAt, summary: j.summary, results: j.results, outputs: j.outputs } : null;
+  };
+  return {
+    ...v,
+    nicheInfo: { name: n, painted: info.painted, color: info.color, visualTypes: info.cfg?.format?.visualTypes ?? [],
+      // the intro/outro videos: shown as the bookend scenes' thumbnails (those scenes have no picture)
+      bookendVideos: { intro: info.cfg?.bookends?.intro?.video ?? null, outro: info.cfg?.bookends?.outro?.video ?? null },
+      limits: info.cfg ? { minSec: info.cfg.format.minSec, maxSec: info.cfg.format.maxSec, maxHookWords: info.cfg.format.maxHookWords, maxPaintings: info.cfg.format.maxPaintings ?? null } : null },
+    idea: exists(ideaRel(n, slug)) ? { path: ideaRel(n, slug), text: readText(ideaRel(n, slug)) } : null,
+    // the lore dossier (facts from the primary sources, approved before the script)
+    dossier: exists(dossierRel(n, slug)) ? (() => { try { return readDossier(n, slug); } catch { return null; } })() : null,
+    script: sc ? { ...sc, md: undefined, path: scriptRel(n, slug) } : null,
+    names: (sc?.names ?? []).map((w) => ({ word: w, entry: entryFor(w), clips: pronunciationClips(n, w), tested: testedSays(n, w) })),
+    art: info.painted || paintings(slug).length ? {
+      paintings: paintings(slug).map((p) => ({ ...p, mtime: mtime(p.path), approved: st.gates.art?.paintings?.[p.file] === "approved", repaint: st.gates.art?.repaint?.[p.file] ?? null })),
+      clips: clips(slug).map((c) => ({ ...c, mtime: mtime(c.path), approved: st.gates.art?.clips?.[c.file] === "approved" })),
+      ...artExtras(slug),
+      notesText: artExtras(slug).notes ? readText(artExtras(slug).notes) : null,
+      // the plan's cast (main character and anyone in two or more paintings); art-notes for videos without a plan
+      characters: (() => { const r = artReadiness(slug, st.gates); const cast = r ? new Set(r.cast.map((c) => c.folder)) : null; return cast ? characters().filter((c) => cast.has(c.name)) : charactersFor(slug); })().map((c) => {
+        const a = st.gates.art?.sheets?.[c.name];
+        const w = st.gates.art?.wardrobes?.[c.name];
+        return { ...c, approvedHere: !!c.file && (a === c.file || (a === "approved" && /-sheet-v1\.png$/.test(c.file))),
+          wardrobeApprovedHere: !!c.wardrobe?.file && w === c.wardrobe.file };
+      }),
+      approvedAt: st.gates.art?.approvedAt ?? null,
+      // box by box on the Art tab: what is missing or waiting for approval (null without a storyboard plan)
+      ready: artReadiness(slug, st.gates),
+    } : null,
+    storyboard: sb ? {
+      path: sbRel(slug), mtime: mtime(sbRel(slug)), meta: sb.meta,
+      scenes: sb.scenes.map((s) => ({ id: s.id, clip: s.clip ?? null, narration: s.narration, durationSec: s.durationSec, source: s.source ?? null, visual: s.visual })),
+      assets: listDir(assetDir, (d) => d.isFile()).filter((f) => /\.(png|jpe?g|webp)$/i.test(f) && !/\.(depth|mask)\.png$/i.test(f)),
+      // AI clips in the assets, for the scene editor (approved = approved on the Art tab)
+      clipAssets: listDir(assetDir, (d) => d.isFile()).filter((f) => /^clip-[\w.-]+\.mp4$/i.test(f)).map((f) => ({ file: f, approved: st.gates.art?.clips?.[f] === "approved" })),
+      depthMissing: listDir(assetDir, (d) => d.isFile()).filter((f) => /\.png$/i.test(f) && !/\.(depth|mask)\.png$/i.test(f) && /^scene-/.test(f) && !exists(`${assetDir}/${f.replace(/\.png$/i, ".depth.png")}`)),
+      motions: MOTIONS,
+      // the planned paintings (storyboard plan) and how far the art is; null when nothing is planned
+      plan: planStatus(slug, st.gates.art),
+    } : null,
+    voice: voiced ? {
+      path: voicedRel(slug), mtime: mtime(voicedRel(slug)),
+      total: voiced.scenes.reduce((a, s) => a + (s.durationSec || 0), 0),
+      music: voiced.audio?.music ?? null, musicVolume: voiced.audio?.musicVolume ?? null,
+      voiceFile: voiced.audio?.voice ? `renderer/public/${voiced.audio.voice}` : null,
+      scenes: voiced.scenes.map((s) => {
+        const a = `${assetDir}/scene-${s.id}.wav`;
+        return { id: s.id, narration: s.narration, durationSec: s.durationSec, audio: exists(a) ? a : null };
+      }),
+      report: exists(reportRel(slug)) ? readText(reportRel(slug)) : null,
+    } : null,
+    preview: exists(previewRel(slug)) ? {
+      path: previewRel(slug), mtime: mtime(previewRel(slug)), notes: st.gates.preview?.notes ?? [],
+      // the music on its own (render.mjs --preview), played with the preview so its level can be set live
+      mix: (() => {
+        const m = previewMix(slug);
+        if (!m) return null;
+        return { stem: m.stem, stemMtime: mtime(m.stem), stemLevel: m.stemLevel, maxLevel: m.maxLevel ?? m.stemLevel,
+          level: voiced?.audio?.musicVolume ?? 0.08, approvedLevel: st.gates.preview?.approvedAt ? st.gates.preview?.musicVolume ?? null : null };
+      })(),
+      hasMusic: !!voiced?.audio?.music,
+    } : { path: null, notes: st.gates.preview?.notes ?? [], mix: null },
+    final: fin ? {
+      folder: fin.folder, versions: fin.versions, thumbs: fin.thumbs.map((t) => ({ path: t, mtime: mtime(t) })),
+      details: details ? { path: fin.details, text: details, sections: parseUploadDetails(details) } : null,
+    } : null,
+    music: {
+      nicheDefault: info.cfg?.music ? { file: info.cfg.music.file, volume: info.cfg.music.volume ?? 0.08, license: info.cfg.music.license ?? null } : null,
+      chosen: sb?.audio?.music ?? null, chosenVolume: sb?.audio?.musicVolume ?? null,
+      inVoiced: voiced?.audio?.music ? { src: voiced.audio.music, path: `renderer/public/${voiced.audio.music}`, volume: voiced.audio.musicVolume ?? null } : null,
+      tracks: musicTracks(slug),
+      keys: Object.keys(MUSIC_KEYS),
+      styles: Object.entries(MUSIC_STYLES).map(([k, s]) => ({ key: k, label: s.label, instruments: s.instruments })),
+      detected: detectMythology(n, slug),
+      style: tuneStyle(n, slug),
+      pending: musicPending(slug),
+      nicheHasMusic: !!info.cfg?.music,
+      approved: st.music?.approved ?? null,
+      autoClimax: autoClimax(slug),
+      scenes: (sb?.scenes ?? []).map((s) => s.id),
+    },
+    paintingChoices: [...paintings(slug).map((p) => p.path)],
+    claude: { sessions: st.claude ?? {}, enabled: getSettings().claudeRuns, credits: getCredits() },
+    lastRuns: {
+      "check-dossier": last("check-dossier"), "check-script": last("check-script"), validate: last("validate"), voice: last("voice"),
+      preview: last("preview"), final: last("final"), "pron-scan": last("pron-scan"), thumbs: last("thumbs"), depth: last("depth"),
+    },
+  };
+}
+
+/** The local source library (sources/catalog.json + each work's meta.json once downloaded). */
+function sourceLibrary() {
+  const cat = readJsonSafe("sources/catalog.json") ?? { works: [], next: [] };
+  return {
+    works: (cat.works ?? []).map((w) => ({ ...w, meta: readJsonSafe(`sources/${w.id}/meta.json`) })),
+    next: cat.next ?? [],
+  };
+}
+
+function library(n) {
+  if (!listNiches().includes(n)) throw new HttpError(404, "no such niche");
+  const fcReadme = exists("FinalCut/README.md") ? readText("FinalCut/README.md") : "";
+  const idx = parseTables(fcReadme).find((t) => t.headers.some((h) => /uploaded/i.test(h)));
+  return {
+    characters: characters(),
+    music: nicheMusicTracks(),
+    videoMusic: videoMusicTracks(),
+    niches: listNiches().map((x) => {
+      const i = niche(x);
+      return {
+        name: x, error: i.error, color: i.color,
+        files: ["config.json", "niche.md", "style-sheet.md", "script-guide.md"].filter((f) => exists(`niches/${x}/${f}`)).map((f) => `niches/${x}/${f}`),
+        music: i.cfg?.music ?? null,
+      };
+    }),
+    finalCut: { folders: finalFolders(), index: idx ? { headers: idx.headers, rows: idx.rows } : null },
+    pronunciations: pronunciations(n),
+    testRenders: testRenders(),
+    sources: sourceLibrary(),
+  };
+}
+
+/** Plain text files the editor may open (read side of the §6 rules). */
+const READABLE = ["ideas", "storyboards", "FinalCut", "niches", "art"];
+function readFileApi(rel) {
+  const p = toRel(safePath(rel, READABLE));
+  if (!/\.(md|json|txt)$/i.test(p)) throw new HttpError(400, "only .md, .json, .txt");
+  if (!exists(p)) throw new HttpError(404, "not found");
+  return { path: p, text: readText(p), mtime: mtime(p) };
+}
+
+export async function handleApi(req, res, url, port) {
+  const method = req.method;
+  const parts = url.pathname.split("/").filter(Boolean).slice(1).map(decodeURIComponent); // after "api"
+  const q = url.searchParams;
+  if (method !== "GET" && method !== "HEAD") {
+    const bad = checkWrite(req, port);
+    if (bad) throw new HttpError(403, `write refused: ${bad}`);
+  }
+  const [a, b, c, d] = parts;
+  const body = method === "POST" || method === "PUT" ? await readBody(req) : null;
+
+  if (method === "GET") {
+    if (a === "ping") return json(res, 200, { app: "pipeline-studio" });
+    if (a === "events") return subscribe(req, res);
+    if (a === "meta") return json(res, 200, {
+      niches: listNiches().map((n) => ({ name: n, color: niche(n).color, painted: niche(n).painted })),
+      columns: COLUMNS, stages: STAGES, settings: getSettings(), credits: getCredits(),
+      needsYou: needsYouTotal(jobsFor, failedCount()), running: runningCount(),
+    });
+    if (a === "board") {
+      const n = q.get("niche") || "lore";
+      if (!listNiches().includes(n)) throw new HttpError(404, "no such niche");
+      const backlogCards = backlog(n).cards;
+      return json(res, 200, { niche: n, cards: board(n, jobsFor), backlog: backlogCards, needsYou: needsYouTotal(jobsFor, failedCount()), running: runningCount() });
+    }
+    if (a === "video" && b && c) return json(res, 200, videoDetails(b, c));
+    if (a === "backlog" && b) {
+      if (!listNiches().includes(b)) throw new HttpError(404, "no such niche");
+      const ideas = slugsIn(b).filter((s) => exists(ideaRel(b, s))).map((s) => ({ slug: s, path: ideaRel(b, s), text: readText(ideaRel(b, s)), hasScript: exists(scriptRel(b, s)) }));
+      return json(res, 200, { ...backlog(b), worksheet: worksheet(b), ideas });
+    }
+    if (a === "library" && b) return json(res, 200, library(b));
+    if (a === "uploaded" && !b) return json(res, 200, { videos: uploadedVideos() });
+    if (a === "jobs" && !b) return json(res, 200, { jobs: listJobs() });
+    if (a === "jobs" && b && c === "log") return json(res, 200, { log: readLog(b) });
+    if (a === "jobs" && b) { const j = getJob(b); if (!j) throw new HttpError(404, "no such job"); return json(res, 200, j); }
+    if (a === "file") return json(res, 200, readFileApi(q.get("path") ?? ""));
+    if (a === "settings") return json(res, 200, getSettings());
+    if (a === "credits") return json(res, 200, usage());
+  }
+  if (method === "PUT" && a === "file") return json(res, 200, await saveFile(body, ctx));
+  if (method === "POST") {
+    if (a === "ideas" && b) return json(res, 200, newIdea(b, body));
+    if (a === "gate" && b && c && d) return json(res, 200, { status: await gate(b, c, d, body, ctx) });
+    if (a === "art" && b && c === "aside") return json(res, 200, setAside(b, body));
+    if (a === "tune" && b && c) {
+      const j = makeTune(b, c, { style: body?.style ?? null, key: body?.key ?? "auto", apply: body?.apply !== false,
+        ...(body?.climax === "auto" || body?.climax === undefined ? {} : { climax: body.climax || null, climaxScenes: Number(body?.climaxScenes ?? 2) }) });
+      if (!j) throw new HttpError(409, "No tune made: this niche has no background music, the style is unknown, or a tune is already being made.");
+      return json(res, 200, { id: j.id });
+    }
+    if (a === "uploaded" && b && c) return json(res, 200, markUploaded(b, c, body, ctx));
+    if (a === "results" && b && c) return json(res, 200, addResult(b, c, body, ctx));
+    if (a === "jobs" && !b) {
+      if (!body?.command) throw new HttpError(400, "command required");
+      const j = enqueue(String(body.command), body.args ?? {}, ctx);
+      return json(res, 200, { id: j.id, job: getJob(j.id) && { ...getJob(j.id), _spawn: undefined } });
+    }
+    if (a === "jobs" && b && c === "cancel") return json(res, 200, cancel(b));
+    if (a === "jobs" && b && c === "retry") { const j = retry(b, ctx); return json(res, 200, { id: j.id }); }
+    if (a === "jobs" && b && c === "dismiss") return json(res, 200, dismiss(b));
+    if (a === "settings") return json(res, 200, saveSettings(body));
+    if (a === "credits" && b === "check") { requestCreditCheck(body?.reason === "art estimate" ? "for an art estimate" : "on request", { now: true, force: true }); return json(res, 200, getCredits()); }
+    if (a === "credits") { const c = saveCredits(body); broadcast("credits", { credits: getCredits() }); return json(res, 200, c); }
+  }
+  throw new HttpError(404, "no such endpoint");
+}
+
+// ---------- media (range-served, allowed folders only) ----------
+const MEDIA_ROOTS = ["FinalCut", "out", "art", "renderer/public/assets", "archive/renderer-assets"];
+const MEDIA_TYPES = {
+  ".mp4": "video/mp4", ".wav": "audio/wav", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".png": "image/png",
+  ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
+};
+export function serveMedia(req, res, url) {
+  const raw = url.pathname.slice("/media/".length);
+  let rel;
+  try { rel = decodeURIComponent(raw); } catch { throw new HttpError(400, "bad path"); }
+  const nicheMedia = listNiches().flatMap((n) => ["voice", "video", "music"].map((s) => `niches/${n}/${s}`));
+  const p = safePath(rel, [...MEDIA_ROOTS, ...nicheMedia]);
+  const type = MEDIA_TYPES[extname(p).toLowerCase()];
+  if (!type) throw new HttpError(403, "not a media file");
+  if (!existsSync(p)) throw new HttpError(404, "not found");
+  const st = statSync(p);
+  if (!st.isFile()) throw new HttpError(404, "not found");
+  const headers = { "Content-Type": type, "Accept-Ranges": "bytes", "Cache-Control": "no-cache", "Last-Modified": st.mtime.toUTCString() };
+  const range = req.headers.range;
+  if (range) {
+    const m = range.match(/^bytes=(\d*)-(\d*)$/);
+    if (!m) { res.writeHead(416, { "Content-Range": `bytes */${st.size}` }); return res.end(); }
+    let start = m[1] === "" ? st.size - Number(m[2]) : Number(m[1]);
+    let end = m[1] === "" ? st.size - 1 : m[2] === "" ? st.size - 1 : Number(m[2]);
+    end = Math.min(end, st.size - 1, start + MEDIA_CHUNK - 1); // browsers ask for the next piece as they play
+    if (start < 0 || start > end) { res.writeHead(416, { "Content-Range": `bytes */${st.size}` }); return res.end(); }
+    const body = req.method === "HEAD" ? null : readSlice(p, start, end - start + 1);
+    res.writeHead(206, { ...headers, "Content-Range": `bytes ${start}-${start + (body ? body.length : end - start + 1) - 1}/${st.size}`, "Content-Length": body ? body.length : end - start + 1 });
+    return res.end(body ?? undefined);
+  }
+  res.writeHead(200, { ...headers, "Content-Length": st.size });
+  if (req.method === "HEAD") return res.end();
+  if (st.size <= 64 * 1024 * 1024) return res.end(readFileSync(p));
+  pipeline(createReadStream(p), res, () => {}); // very large files only; closes the file if the client goes away
+}
+
+// Media is read into memory in pieces and the file closed at once, never streamed from an open
+// handle: a paused <video> in the browser must not keep a file open, or a re-render can't replace it
+// (Windows refuses to rename over an open file).
+const MEDIA_CHUNK = 2 * 1024 * 1024;
+function readSlice(p, start, length) {
+  const fd = openSync(p, "r");
+  try {
+    const buf = Buffer.alloc(length);
+    const n = readSync(fd, buf, 0, length, start);
+    return n === length ? buf : buf.subarray(0, n);
+  } finally { closeSync(fd); }
+}
