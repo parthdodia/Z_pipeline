@@ -9,7 +9,8 @@ import { HttpError, assertSlug, safePath, toRel } from "./security.mjs";
 import {
   abs, exists, readText, readJsonSafe, saveWithBackup, backup, atomicWrite, setSection, setTitle, scriptHash, readScript,
   scriptRel, ideaRel, sbRel, voicedRel, previewRel, previewMix, previewCurrent, voicedMixHash, fileHash, mtime, listNiches, listDir, paintings, clips, artDir,
-  setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax,
+  setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax, openNames, nameResearch, researchFor,
+  DISCARDED_HEADING,
 } from "./files.mjs";
 import { loadStatus, saveStatus, updateStatus, blank, event, now, statusRel } from "./status.mjs";
 import { evaluate } from "./board.mjs";
@@ -326,6 +327,54 @@ async function saveConfig(n, body) {
   return { saved: rel, warnings: job.results.warn };
 }
 
+/**
+ * After the owner approves a script: look up on the web how its unchecked names are said (Claude
+ * "names" run; owner, 2026-11-26). It only suggests respellings and makes test clips; when it ends,
+ * Studio approves the high-confidence ones (autoApproveNames) and the owner decides the rest on the
+ * Script card. Skipped when Claude runs are off or every name is already checked.
+ */
+function checkNamesOnWeb(n, slug, ctx) {
+  if (!getSettings().claudeRuns || !openNames(n, slug).length) return;
+  try {
+    enqueue("claude", { stage: "names", niche: n, slug, mode: "start" }, ctx);
+    updateStatus(n, slug, (st) => event(st, `checking ${openNames(n, slug).join(", ")} on the web`, "studio"));
+  } catch (e) { console.error(`names check for ${slug}:`, e.message); }
+}
+
+/**
+ * After a web check of the names: Studio approves the high-confidence suggestions by default (owner,
+ * 2026-11-26, "approve high-confidence names without me"): a respelling backed by two or more sources
+ * that were opened, or a word the check found fine as written. Medium and low confidence names stay open
+ * for the owner (Script card). Claude never approves; this is Studio applying the owner's standing choice,
+ * recorded in the video's history.
+ */
+export function autoApproveNames(job) {
+  const a = job.args ?? {};
+  if (job.command !== "claude" || a.stage !== "names" || job.state !== "ok" || !a.niche || !a.slug) return;
+  const picked = [];
+  for (const p of namesToAutoApprove(nameResearch(a.niche, a.slug), openNames(a.niche, a.slug))) {
+    try {
+      if (p.keep) enqueue("pron-keep", { niche: a.niche, slug: a.slug, word: p.word });
+      else enqueue("pron-approve", { niche: a.niche, slug: a.slug, word: p.word, say: p.say });
+      picked.push(p.keep ? `${p.word} (as written)` : `${p.word} → ${p.say}`);
+    } catch (e) { console.error(`auto-approve ${p.word}:`, e.message); }
+  }
+  if (picked.length) updateStatus(a.niche, a.slug, (st) => event(st, `pronunciations approved by default (web check, high confidence): ${picked.join(", ")}`, "studio"));
+}
+
+/** Which open names qualify: high confidence, and either fine as written or a respelling with 2+ source URLs. */
+export function namesToAutoApprove(research, open) {
+  const out = [];
+  for (const word of open) {
+    const x = researchFor(research, word);
+    if (x?.confidence !== "high") continue;
+    const sources = (Array.isArray(x.sources) ? x.sources : []).filter((s) => /^https?:\/\//.test(String(s?.url ?? ""))).length;
+    if (x.asWritten === true) out.push({ word, keep: true });
+    else if (typeof x.say === "string" && x.say.trim() && sources >= 2) out.push({ word, say: x.say.trim() });
+  }
+  return out;
+}
+
 // ---------- gates ----------
 export async function gate(n, slug, which, body, ctx) {
   nicheOk(n); assertSlug(slug);
@@ -383,7 +432,9 @@ export async function gate(n, slug, which, body, ctx) {
     atomicWrite(rel, setSection(sc.md, "status", "approved", "Status"));
     st.gates.script = { approvedAt: now(), hash: readScript(n, slug).hash, ...(ds ? { basis: ds.hash } : {}) };
     event(st, "script approved");
-    return saveStatus(st);
+    const saved = saveStatus(st);
+    checkNamesOnWeb(n, slug, ctx);
+    return saved;
   }
 
   if (which === "art") {
@@ -801,6 +852,41 @@ export function addResult(n, slug, body, ctx) {
   event(st, `results recorded: ${platform} ${date}, ${r.views} views`);
   saveStatus(st);
   return { results: st.results };
+}
+
+// ---------- discard a backlog idea ----------
+/**
+ * Remove one backlog row (an idea not started yet). The topic goes on the file's "Discarded ideas"
+ * list, so "Get more ideas" never suggests it again; Studio's backup keeps the old file.
+ */
+export function discardBacklog(n, body) {
+  nicheOk(n);
+  const bl = backlog(n);
+  if (!bl.path) throw new HttpError(404, "This niche has no backlog.");
+  const line = Number(body?.line);
+  const card = bl.cards.find((c) => c.line === line);
+  // the line number and the topic must both still match, or the file changed since the page loaded
+  if (!card || card.topic !== String(body?.topic ?? "")) throw new HttpError(409, "Backlog row not found (the backlog changed). Reload and try again.");
+  if (card.started) throw new HttpError(409, `Already started as ${card.started}: it is a video now, not a backlog idea.`);
+  const lines = readText(bl.path).split("\n");
+  lines.splice(line, 1);
+  let at = lines.findIndex((l) => l.trim() === DISCARDED_HEADING);
+  if (at < 0) {
+    while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    lines.push("", DISCARDED_HEADING, "Removed in Studio (Discard). \"Get more ideas\" does not suggest these again.", "");
+    at = lines.length - 3;
+  }
+  // after the heading's paragraph: the end of the list that follows it
+  let end = at + 1;
+  while (end < lines.length && !/^#{1,6}\s/.test(lines[end])) end++;
+  while (end > at + 1 && !lines[end - 1].trim()) end--;
+  const d = new Date();
+  const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const item = `- ${card.topic}${card.group ? ` (${card.group})` : ""}, discarded ${day}`;
+  // a blank line between the heading's note and the first item, so the list stays a list
+  lines.splice(end, 0, ...(lines[end - 1].startsWith("- ") ? [item] : ["", item]));
+  saveWithBackup(bl.path, lines.join("\n").replace(/\n*$/, "\n"));
+  return { discarded: card.topic };
 }
 
 // ---------- new idea / start from backlog ----------

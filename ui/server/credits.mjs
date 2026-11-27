@@ -29,13 +29,13 @@ const plan = (l, date) => [...(l.plans ?? [])].sort((a, b) => b.since.localeComp
 export function entriesForJob(job) {
   const a = job.args ?? {};
   const c = job.claude;
-  if (job.command !== "claude" || !c || !job.endedAt) return [];
+  if (!(job.command === "claude" || job.command === "ideas") || !c || !job.endedAt) return [];
   const l = load();
   const date = job.endedAt.slice(0, 10);
   const base = { date, video: a.slug ?? null, niche: a.niche ?? null, ref: job.id };
   const out = [];
   if (c.costUsd != null) {
-    out.push({ ...base, kind: "claude", amount: Math.round(c.costUsd * 100) / 100, category: STAGE_LABEL[a.stage] ?? a.stage,
+    out.push({ ...base, kind: "claude", amount: Math.round(c.costUsd * 100) / 100, category: job.command === "ideas" ? "Backlog ideas" : STAGE_LABEL[a.stage] ?? a.stage,
       what: `${job.label}${c.turns ? `, ${c.turns} turns` : ""}`, source: "Studio Claude run" });
   }
   if (a.stage === "art" && c.creditsSpent) {
@@ -71,7 +71,7 @@ export function recordJob(job) { return add(entriesForJob(job)); }
 /** Bring in Studio Claude runs still listed in ui/state/jobs.json (first use, or anything missed). */
 export function importJobs() {
   const jobs = readJsonSafe("ui/state/jobs.json") ?? [];
-  return add(jobs.filter((j) => j.command === "claude" && (j.state === "ok" || j.state === "failed")).flatMap(entriesForJob));
+  return add(jobs.filter((j) => (j.command === "claude" || j.command === "ideas") && (j.state === "ok" || j.state === "failed")).flatMap(entriesForJob));
 }
 
 /** Everything the Credit usage tab shows. */

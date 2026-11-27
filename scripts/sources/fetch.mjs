@@ -185,10 +185,54 @@ function readPlain(texts, cfg) {
  * Footnote marks and notes, page numbers and the site's header are left out.
  */
 const WIKISOURCE_API = "https://en.wikisource.org/w/api.php";
+// Devanagari digits (०-९) and ours, both ways: Sanskrit Wikisource numbers sargas and shlokas in Devanagari
+const DEVA = "०१२३४५६७८९";
+const toDeva = (n) => String(n).replace(/\d/g, (d) => DEVA[d]);
+const fromDeva = (s) => Number(String(s).trim().replace(/[०-९]/g, (d) => DEVA.indexOf(d)));
+/** The page titles of a "verses" work: <book>/<kanda>/सर्गः <n> for every sarga of every kanda (read.kandas). */
+const versePages = (r) => (r.kandas ?? []).flatMap(([kanda, sargas]) =>
+  Array.from({ length: sargas }, (_, i) => `${kanda}/${r.sargaPrefix ?? "सर्गः "}${toDeva(i + 1)}`));
 function wikisourceUrls(w) {
   const r = w.read ?? {};
-  return [r.book, ...(r.pages ?? []).map((p) => `${r.book}/${p}`)].map((t) =>
-    `${WIKISOURCE_API}?action=parse&format=json&formatversion=2&prop=text&redirects=1&disablelimitreport=1&disableeditsection=1&page=${encodeURIComponent(t)}`);
+  // a work on another language's Wikisource names that site's API as its origin (e.g. sa.wikisource.org)
+  const api = /^https:\/\/[a-z-]+\.wikisource\.org\/w\/api\.php$/.test(w.origin ?? "") ? w.origin : WIKISOURCE_API;
+  const pages = r.verses ? versePages(r) : r.pages ?? [];
+  return [r.book, ...pages.map((p) => `${r.book}/${p}`)].map((t) =>
+    `${api}?action=parse&format=json&formatversion=2&prop=text&redirects=1&disablelimitreport=1&disableeditsection=1&page=${encodeURIComponent(t)}`);
+}
+/**
+ * A verse text in the original (read.verses): each page is one sarga whose shlokas sit in <div class="poem">,
+ * each ending with its number (॥ १२॥). One passage per shloka, ref = kanda.sarga.shloka (2.9.2); the bold
+ * colophon line is left out. A shloka numbered as a pair (॥ २०-२१॥) takes its first number.
+ */
+function readVerses(raw, cfg) {
+  const [, ...pages] = JSON.parse(raw);
+  const kandaNo = Object.fromEntries((cfg.kandas ?? []).map(([k], i) => [k, i + 1]));
+  const prefix = cfg.sargaPrefix ?? "सर्गः ";
+  const out = [];
+  const used = new Set();
+  for (const p of pages) {
+    const [, kanda, sargaTitle] = p.title.split("/");
+    const k = kandaNo[kanda], s = fromDeva((sargaTitle ?? "").replace(prefix.trim(), ""));
+    if (!k || !s) throw new Error(`unexpected page title "${p.title}" (expected <book>/<kanda>/${prefix}<n>)`);
+    const poems = [...p.html.matchAll(/<div class="poem">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+    if (!poems.length) throw new Error(`"${p.title}": no poem block; check the page before reading it`);
+    const t = decode(poems.join("\n").replace(/<b>[\s\S]*?<\/b>/g, "").replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, ""))
+      .replace(/&nbsp;/g, " ").replace(/​/g, "");
+    const re = /([\s\S]*?)॥\s*([०-९0-9]+)(?:\s*[-–]\s*[०-९0-9]+)?\s*॥/g;
+    let m, n = 0;
+    while ((m = re.exec(t))) {
+      const text = m[1].replace(/\s+/g, " ").trim();
+      if (!/\p{L}/u.test(text)) continue;
+      let ref = `${k}.${s}.${fromDeva(m[2])}`;
+      for (let x = 0; used.has(ref); x++) ref = `${k}.${s}.${fromDeva(m[2])}${"bcdefghijk"[x]}`;
+      used.add(ref);
+      out.push({ ref, text: `${text}॥`, in: `${kanda} ${sargaTitle}` });
+      n++;
+    }
+    if (!n) throw new Error(`"${p.title}": no numbered shlokas found`);
+  }
+  return { passages: out, licence: null };
 }
 // walks <div>/<dl> tags with their nesting: drops whole divs whose class matches `drop` (the site's header,
 // navigation), and turns only a verse's outermost <dl> into a paragraph break (indented lines are nested <dl>s)
@@ -295,7 +339,7 @@ for (const id of ids) {
   try {
     if (w.format === "perseus-tei") res = readPerseus(raws[0]);
     else if (w.format === "plain-text") res = readPlain(raws, w.read ?? {});
-    else if (w.format === "wikisource") res = readWikisource(raws[0], w.read ?? {});
+    else if (w.format === "wikisource") res = w.read?.verses ? readVerses(raws[0], w.read) : readWikisource(raws[0], w.read ?? {});
     else throw new Error(`no reader for format "${w.format}"`);
   } catch (e) { console.error(`ERROR ${id}: ${e.message}`); process.exitCode = 1; continue; }
   if (!res.passages.length) { console.error(`ERROR ${id}: no passages found; the file's layout may have changed`); process.exitCode = 1; continue; }

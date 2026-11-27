@@ -28,12 +28,14 @@ const STAGE_MODELS: [string, string, string][] = [
   ["research", "Lore research", "recommended Opus: finds and reads the primary sources; every later step relies on it"],
   ["draftLore", "Draft script (from the lore)", "recommended Sonnet: writes from the approved dossier, no research"],
   ["draft", "Draft script (older videos, no dossier)", "recommended Opus: researches facts and sources itself"],
+  ["names", "Names on the web", "recommended Sonnet: looks up how each name is said, after the script is approved"],
   ["art", "Art: sheets and paintings", "recommended Opus: its prompts spend OpenArt credits"],
   ["artQuick", "Art: clips and edits", "recommended Sonnet: submit, wait, fetch, review; half Opus's price"],
   ["storyboard", "Storyboard plan", "recommended Sonnet: copies the script, plans the paintings; the validator checks it"],
   ["fill", "Fill storyboard", "recommended Sonnet: puts the approved paintings in and sets the camera"],
   ["briefs", "Clip briefs", "recommended Sonnet: short motion briefs for the AI clips table (runs on its own when briefs are missing)"],
   ["publish", "Make kit", "recommended Sonnet: texts from the approved script"],
+  ["ideas", "Get more ideas (backlog)", "recommended Sonnet: new backlog rows for one group, each checked in the source library"],
 ];
 
 function GeneralSettings() {

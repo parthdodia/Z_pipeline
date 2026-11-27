@@ -5,7 +5,7 @@ import { HttpError } from "./security.mjs";
 /** Models a Studio Claude run may use (claude --model). See docs/pipeline-flow.md, "Which Claude model where". */
 export const MODELS = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-haiku-5-5"];
 /** Opus where judgement matters (facts, art prompts that spend credits); Sonnet for the mechanical stages. */
-export const DEFAULT_MODELS = { research: "claude-opus-5-5", draftLore: "claude-sonnet-5-5", draft: "claude-opus-5-5", art: "claude-opus-5-5", storyboard: "claude-sonnet-5-5", fill: "claude-sonnet-5-5", briefs: "claude-sonnet-5-5", artQuick: "claude-sonnet-5-5", publish: "claude-sonnet-5-5" };
+export const DEFAULT_MODELS = { research: "claude-opus-5-5", draftLore: "claude-sonnet-5-5", draft: "claude-opus-5-5", names: "claude-sonnet-5-5", art: "claude-opus-5-5", storyboard: "claude-sonnet-5-5", fill: "claude-sonnet-5-5", briefs: "claude-sonnet-5-5", artQuick: "claude-sonnet-5-5", publish: "claude-sonnet-5-5", ideas: "claude-sonnet-5-5" };
 const DEFAULTS = { port: 4000, sound: true, notifications: true, claudeRuns: true, creditConfirmAbove: 0, creditChecks: true, models: DEFAULT_MODELS };
 
 export const getSettings = () => {

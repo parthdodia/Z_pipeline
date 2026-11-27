@@ -23,4 +23,5 @@ FinalCut/<NN>-<name>/
 | 11 | `11-kumbhakarna/` | The Brother Who Was Awake (`kumbhakarna-loyalty-v1.mp4`) | lore | 54.1 s | 2026-11-22 | 2026-11-23 ([YouTube](https://www.youtube.com/shorts/0Zle0zAU9Rg), [Instagram](https://www.instagram.com/p/DgEk4bdOilu/)) |
 | 12 | `12-pandora/` | Zeus's Price for Fire (`pandora-v1.mp4`) | lore | 51.9 s | 2026-11-23 | 2026-11-24 ([YouTube](https://youtube.com/shorts/1jPQjsvSWcI?feature=share), [Instagram](https://www.instagram.com/p/DgIOHUHOrC1/)) |
 | 13 | `13-arachne/` | Why Athena Punished Arachne (`arachne-v1.mp4`) | lore | n/a | 2026-11-24 | 2026-11-25 ([YouTube](https://youtube.com/shorts/RqS8JVJqD_0), [Instagram](https://www.instagram.com/p/DgLHslyO5eU/)) |
-| 14 | `14-sleipnir/` | Odin's best horse was born from a trick (`sleipnir-v2.mp4`) | lore | 61.4 s | 2026-11-26 | not yet |
+| 14 | `14-sleipnir/` | Odin's best horse was born from a trick (`sleipnir-v2.mp4`) | lore | 61.4 s | 2026-11-26 | 2026-11-26 ([YouTube](https://youtube.com/shorts/4WXMjX6w1To), [Instagram](https://www.instagram.com/reel/DgNcWmdub3w/)) |
+| 15 | `15-the/` | The Minotaur was a king's broken promise (`the-minotaur-v1.mp4`) | lore | 63.5 s | 2026-11-26 | not yet |

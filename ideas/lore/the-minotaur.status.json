@@ -1,0 +1,233 @@
+{
+  "slug": "the-minotaur",
+  "niche": "lore",
+  "title": "The Minotaur",
+  "archived": false,
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-11-26T17:06:12.572Z",
+      "hash": "sha1:c67af8669033d6e933759975b258292ee4c78312"
+    },
+    "script": {
+      "approvedAt": "2026-11-26T17:12:39.199Z",
+      "hash": "sha1:b49fca179d8f931294952ac977eb4ff1ee41222b",
+      "basis": "sha1:c67af8669033d6e933759975b258292ee4c78312"
+    },
+    "storyboard": {
+      "approvedAt": "2026-11-26T20:51:11.386Z",
+      "hash": "sha1:b0112227013117e2719c351e4e55bf0849267ba6",
+      "basis": "sha1:b49fca179d8f931294952ac977eb4ff1ee41222b"
+    },
+    "art": {
+      "sheets": {
+        "minos": "minos-sheet-v1.png",
+        "poseidon-s-bull": "poseidon-s-bull-sheet-v1.png",
+        "the-minotaur": "the-minotaur-sheet-v1.png",
+        "theseus": "theseus-sheet-v1.png"
+      },
+      "wardrobes": {
+        "minos": "minos-wardrobe-v1.png",
+        "poseidon-s-bull": "poseidon-s-bull-wardrobe-v1.png"
+      },
+      "waived": {
+        "pasiphae": "approved",
+        "androgeus": "approved",
+        "the-athenian-tribute": "approved",
+        "ariadne": "approved",
+        "daedalus": "approved"
+      },
+      "paintings": {
+        "scene-1-hook-bull.png": "approved",
+        "scene-2-prayer.png": "approved",
+        "scene-3-spared.png": "approved",
+        "scene-4-savage.png": "approved",
+        "scene-5-labyrinth.png": "approved",
+        "scene-6-androgeus.png": "approved",
+        "scene-7-tribute.png": "approved",
+        "scene-8-thread.png": "approved",
+        "scene-9-fists.png": "approved",
+        "scene-10-daedalus.png": "approved"
+      },
+      "clips": {
+        "clip-scene-1-hook-bull.mp4": "approved",
+        "clip-scene-10-daedalus.mp4": "approved",
+        "clip-scene-2-prayer.mp4": "approved",
+        "clip-scene-3-spared.mp4": "approved",
+        "clip-scene-4-savage.mp4": "approved",
+        "clip-scene-5-labyrinth.mp4": "approved",
+        "clip-scene-6-androgeus.mp4": "approved",
+        "clip-scene-7-tribute.mp4": "approved",
+        "clip-scene-8-thread.mp4": "approved",
+        "clip-scene-9-fists.mp4": "approved"
+      },
+      "approvedAt": "2026-11-26T21:52:40.714Z"
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-11-26T22:05:09.748Z",
+      "hash": "sha1:5ac7ad2b8a30fdb552927f0e255ab0703e06b877",
+      "musicVolume": 0.1
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-26T15:41:36.339Z",
+      "event": "started from backlog: The Minotaur",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T15:47:10.727Z",
+      "event": "Claude research run ok ($1.58), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-26T17:06:12.578Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T17:07:04.116Z",
+      "event": "Claude draft run ok ($0.36), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-26T17:12:39.275Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T20:44:58.868Z",
+      "event": "Claude names run ok ($0.38), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-26T20:44:59.050Z",
+      "event": "pronunciations approved by default (web check, high confidence): Minotaur → MIN-uh-tore, Poseidon → puh-SIGH-dun, Minos → MY-nus, Pasiphae → puh-SIF-uh-ee, Labyrinth (as written), Athenian → uh-THEEN-ee-un",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-26T20:50:09.895Z",
+      "event": "Claude storyboard run ok ($0.58), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-26T20:51:11.388Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T20:51:19.992Z",
+      "event": "music: music-greek-score-s7144-70s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T20:51:20.001Z",
+      "event": "default greek tune in use: music-greek-score-s7144-70s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-26T21:01:40.344Z",
+      "event": "Claude art run ok ($2.77), claude-opus-5-5; 120 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-26T21:02:50.582Z",
+      "event": "character assets approved (approve all): minos-sheet-v1.png + minos-wardrobe-v1.png, poseidon-s-bull-sheet-v1.png + poseidon-s-bull-wardrobe-v1.png, the-minotaur-sheet-v1.png, theseus-sheet-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T21:03:00.663Z",
+      "event": "character approved for this video: pasiphae (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T21:03:03.352Z",
+      "event": "character approved for this video: androgeus (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T21:03:04.381Z",
+      "event": "character approved for this video: the-athenian-tribute (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T21:03:05.664Z",
+      "event": "character approved for this video: ariadne (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T21:03:06.633Z",
+      "event": "character approved for this video: daedalus (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T21:32:26.435Z",
+      "event": "Claude art run ok ($2.70), claude-opus-5-5; 268 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-26T21:36:30.490Z",
+      "event": "paintings approved (approve all): scene-1-hook-bull.png, scene-2-prayer.png, scene-3-spared.png, scene-4-savage.png, scene-5-labyrinth.png, scene-6-androgeus.png, scene-7-tribute.png, scene-8-thread.png, scene-9-fists.png, scene-10-daedalus.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T21:48:58.563Z",
+      "event": "Claude art run ok ($0.98), claude-sonnet-5-5; 705 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-26T21:52:29.669Z",
+      "event": "AI clips approved (approve all): clip-scene-1-hook-bull.mp4, clip-scene-10-daedalus.mp4, clip-scene-2-prayer.mp4, clip-scene-3-spared.mp4, clip-scene-4-savage.mp4, clip-scene-5-labyrinth.mp4, clip-scene-6-androgeus.mp4, clip-scene-7-tribute.mp4, clip-scene-8-thread.mp4, clip-scene-9-fists.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T21:52:40.714Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T21:55:11.250Z",
+      "event": "Claude fill run ok ($0.35), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-26T21:57:07.017Z",
+      "event": "music approved: music-greek-score-s7144-70s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T22:05:09.752Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-26T22:15:48.018Z",
+      "event": "Claude publish run ok ($0.38), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T02:31:22.567Z",
+      "event": "Claude publish run ok ($0.36), claude-sonnet-5-5",
+      "by": "studio"
+    }
+  ],
+  "claude": {
+    "research": "e9faed21-170d-4d3f-8a0f-e3464988bca1",
+    "draft": "22438eec-ce5e-4d7f-8372-8faf12cdd02b",
+    "names": "16a0e6ce-6f04-4c85-b2ec-e9b69d5db888",
+    "storyboard": "1f5b72e5-5549-47cd-bd60-aa13aa3bb1d3",
+    "art": "04b0c167-caec-4303-a291-05867fdc1ca1",
+    "fill": "cb469be8-5685-4a56-84c2-26f1ea4d4b63",
+    "publish": "ce929e95-13d2-4191-b10c-be491d56b080"
+  },
+  "music": {
+    "style": "greek",
+    "approved": {
+      "file": "music-greek-score-s7144-70s.wav",
+      "approvedAt": "2026-11-26T21:57:07.017Z"
+    }
+  },
+  "credits": {
+    "spent": 1093
+  }
+}

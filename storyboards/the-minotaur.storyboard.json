@@ -1,0 +1,330 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "The Minotaur",
+    "slug": "the-minotaur",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.2,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "music": "assets/the-minotaur/music-greek-score-s7144-70s.wav",
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "intro",
+      "clip": "intro",
+      "narration": "Have you ever wondered why?",
+      "durationSec": 2.5
+    },
+    {
+      "id": "hook",
+      "narration": "The Minotaur exists because a king kept a bull he promised to a god.",
+      "durationSec": 6.3,
+      "source": "He kept it and sacrificed another; the reason given is the bull's beauty — [S1] Apollodorus, Library 3.1.3; 2.5.7",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-1-hook-bull.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "1-hook-bull",
+          "brief": "Dawn on a Cretan shore. A huge, beautiful bull rises out of the breaking surf, water streaming from its flanks, and stands on the wet sand. Minos, a crowned king in a long deep-red robe with a dark curled beard and bronze-gold sea-wind in his cloak, stands left of centre a few steps from it with one hand half raised, awestruck and tempted, an unlit stone altar beside him. Behind them the sea glitters under a rising sun and low sea cliffs. Camera low, slightly looking up at the bull so it fills the centre of the frame; faces and the bull's head in the upper two-thirds, the bottom fifth is sand and foam. Mood: wonder, a promise about to be broken. Warm golden key light from the rising sun, violet-indigo shadows. The bull's colour is a design choice (the sources do not give one): a rich dark chestnut, not white.",
+          "figures": [
+            "Minos",
+            "Poseidon's bull"
+          ],
+          "clip": true,
+          "animate": "The bull surges up out of the surf and shakes the water from its flanks, then lowers its head and steps onto the sand. Minos steps back, lifts his hand and stares, his robe snapping in the wind. Waves break and foam, gulls wheel over the cliffs, spray drifts through the sunrise light. Slow push in."
+        },
+        "title": "The Minotaur"
+      }
+    },
+    {
+      "id": "prayer",
+      "narration": "Minos prayed to Poseidon for a bull from the sea, and swore to sacrifice it.",
+      "durationSec": 6.7,
+      "source": "Minos prayed to Poseidon for a bull to rise from the sea and promised to sacrifice it; Poseidon sent it — [S1] Apollodorus, Library 3.1.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-2-prayer.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "2-prayer",
+          "brief": "Minos, the crowned king of Crete in a long deep-red robe with a dark curled beard, kneels at a stone altar on a rocky headland at dusk, both arms lifted toward the sea, mouth open in prayer; a wreath of green leaves on his head, a priest's bronze bowl and a small flame on the altar. Behind him a few bearded Cretan courtiers in pale linen stand with heads bowed (describe them fully: pale linen kilts, no crowns, black hair). Beyond the altar a vast dark sea under a stormy violet sky, the horizon empty. Camera slightly low from behind and beside the altar so the sea fills the frame; Minos's face in profile in the upper two-thirds, bottom fifth is rock and shadow. Mood: solemn, ambitious, a vow. Warm firelight from the altar flame and gold sunset on the water, violet-indigo shadows.",
+          "figures": [
+            "Minos"
+          ],
+          "clip": false,
+          "animate": "Minos lifts his arms higher and bows his whole body toward the sea, the courtiers bow and murmur behind him. The altar flame flares and smoke streams out over the water; wind pulls at the robes and wreath, waves crash on the rocks and clouds roll across the violet sky. Slow push in."
+        },
+        "title": "Poseidon",
+        "caption": "A bull from the sea"
+      }
+    },
+    {
+      "id": "beautiful",
+      "narration": "The bull was beautiful, so he sacrificed another.",
+      "durationSec": 3.8,
+      "source": "He kept it and sacrificed another; the reason given is the bull's beauty — [S1] Apollodorus, Library 3.1.3; 2.5.7",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-3-spared.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "3-spared",
+          "brief": "In the royal cattle-yard of a Cretan palace at noon, Minos in his deep-red robe and gold circlet stands with a hand on the neck of the magnificent dark chestnut sea-bull, admiring it, while in the background two herdsmen in plain brown tunics lead a lesser, ordinary brown bull on a rope toward a stone altar with a priest in white linen. Plastered red-painted pillars and a timber gate frame the yard; the sea shows far away through the gate. Camera at eye level, Minos and the bull at the centre, the herdsmen and altar small behind. Mood: quiet greed disguised as pride, a broken promise. Warm golden sun, violet-indigo shadows under the portico. Faces and the bull's head in the upper two-thirds.",
+          "figures": [
+            "Minos",
+            "Poseidon's bull"
+          ],
+          "clip": false,
+          "animate": "Minos strokes the bull's neck and smiles, turning away from the altar; the bull tosses its head and stamps. In the back the herdsmen drag the lesser bull along the rope toward the altar, the priest raises his hands. Dust drifts in the sunlight, doves lift from the pillars, the robe and the bull's tail stir in the wind. Slow pull out."
+        },
+        "title": "He sacrificed another"
+      }
+    },
+    {
+      "id": "spared",
+      "narration": "Poseidon did not strike Minos.",
+      "durationSec": 2.5,
+      "source": "Poseidon made the bull savage and made Pasiphae love it; Minos kept his kingdom — [S1] Apollodorus, Library 3.1.3-3.1.4",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-3-spared.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "3-spared",
+          "brief": "In the royal cattle-yard of a Cretan palace at noon, Minos in his deep-red robe and gold circlet stands with a hand on the neck of the magnificent dark chestnut sea-bull, admiring it, while in the background two herdsmen in plain brown tunics lead a lesser, ordinary brown bull on a rope toward a stone altar with a priest in white linen. Plastered red-painted pillars and a timber gate frame the yard; the sea shows far away through the gate. Camera at eye level, Minos and the bull at the centre, the herdsmen and altar small behind. Mood: quiet greed disguised as pride, a broken promise. Warm golden sun, violet-indigo shadows under the portico. Faces and the bull's head in the upper two-thirds.",
+          "figures": [
+            "Minos",
+            "Poseidon's bull"
+          ],
+          "clip": false,
+          "animate": "Minos strokes the bull's neck and smiles, turning away from the altar; the bull tosses its head and stamps. In the back the herdsmen drag the lesser bull along the rope toward the altar, the priest raises his hands. Dust drifts in the sunlight, doves lift from the pillars, the robe and the bull's tail stir in the wind. Slow pull out."
+        },
+        "title": "Minos is spared"
+      }
+    },
+    {
+      "id": "savage",
+      "narration": "He made the bull savage, and made Minos's wife, Pasiphae, fall in love with it.",
+      "durationSec": 6.7,
+      "source": "Poseidon made the bull savage and made Pasiphae love it; Minos kept his kingdom — [S1] Apollodorus, Library 3.1.3-3.1.4",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-4-savage.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "4-savage",
+          "brief": "A fenced meadow below the palace walls at dusk. The great chestnut bull, now savage, rears and bellows in the centre with eyes ringed in white, hooves tearing the grass, a broken timber rail beside it. At the meadow's edge on the right stands Pasiphae, the queen, a tall pale-skinned woman in a flowing saffron-yellow gown with a long braid of black hair threaded with gold, one hand resting on the fence rail and the other pressed to her chest, gazing at the bull in a trance (told with restraint, nothing more). Beyond them the palace's red pillars and the darkening sea. Camera slightly low, the bull's head and Pasiphae's face both in the upper two-thirds, bottom fifth is grass. Mood: dread, a god's anger working in secret. Last golden sun, violet-indigo shadows.",
+          "figures": [
+            "Poseidon's bull",
+            "Pasiphae"
+          ],
+          "clip": true,
+          "animate": "The bull rears and crashes down, bellowing, tearing up grass, then wheels to face the fence. Pasiphae stands still at the rail, her braid blowing, and slowly leans toward the bull as if drawn. Dust and torn grass fly, cloud shadows race across the meadow, the first swallows dart overhead and the sunset light shifts. Slow push in."
+        },
+        "title": "Pasiphae"
+      }
+    },
+    {
+      "id": "labyrinth",
+      "narration": "Her son had the face of a bull. Minos shut him in the Labyrinth.",
+      "durationSec": 6.3,
+      "source": "Minos shut him in the Labyrinth (Apollodorus: following oracles) — [S1] Apollodorus, Library 3.1.4",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-5-labyrinth.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "5-labyrinth",
+          "brief": "At the mouth of the Labyrinth, a monumental bronze-bound double door set into a vast wall of tight, maze-like stone passages. Minos in his deep-red robe and gold circlet stands before it with his back half-turned, one hand lifted in command; two spearmen in bronze helmets and kilts (describe them fully: bronze helmets, dark-red kilts, tall shields) pull the heavy doors shut. In the narrowing gap of darkness between the doors, a shadowed figure with the head of a bull and the body of a man looks out, only the muzzle and one eye catching the light. Camera at the king's height, a little to the side, doors filling the centre; the bull-faced figure and Minos's face in the upper two-thirds. Mood: shame, confinement. Cold violet-indigo shadows, one warm golden torch on the left.",
+          "figures": [
+            "Minos",
+            "The Minotaur"
+          ],
+          "clip": false,
+          "animate": "The guards haul the doors shut as the bull-faced figure steps forward into the narrowing gap, then lowers his head and draws back into the dark. Minos turns away, his robe swinging. Torch flame flickers and smoke curls along the wall, dust falls from the lintel, a cold draught lifts the cloak. Slow push in."
+        },
+        "title": "The Labyrinth"
+      }
+    },
+    {
+      "id": "asterius",
+      "narration": "He had a name, Asterius.",
+      "durationSec": 2.5,
+      "source": "His name was Asterius; \"the Minotaur\" is what he was called — [S1] Apollodorus, Library 3.1.4",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-5-labyrinth.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "5-labyrinth",
+          "brief": "At the mouth of the Labyrinth, a monumental bronze-bound double door set into a vast wall of tight, maze-like stone passages. Minos in his deep-red robe and gold circlet stands before it with his back half-turned, one hand lifted in command; two spearmen in bronze helmets and kilts (describe them fully: bronze helmets, dark-red kilts, tall shields) pull the heavy doors shut. In the narrowing gap of darkness between the doors, a shadowed figure with the head of a bull and the body of a man looks out, only the muzzle and one eye catching the light. Camera at the king's height, a little to the side, doors filling the centre; the bull-faced figure and Minos's face in the upper two-thirds. Mood: shame, confinement. Cold violet-indigo shadows, one warm golden torch on the left.",
+          "figures": [
+            "Minos",
+            "The Minotaur"
+          ],
+          "clip": false,
+          "animate": "The guards haul the doors shut as the bull-faced figure steps forward into the narrowing gap, then lowers his head and draws back into the dark. Minos turns away, his robe swinging. Torch flame flickers and smoke curls along the wall, dust falls from the lintel, a cold draught lifts the cloak. Slow push in."
+        },
+        "title": "Asterius"
+      }
+    },
+    {
+      "id": "son",
+      "narration": "Then Minos's own son was killed in Athenian lands.",
+      "durationSec": 3.8,
+      "source": "Androgeus, son of Minos, was killed by the bull of Marathon in Attica — [S1] Apollodorus, Library 3.15.7 (some say he was murdered by rivals instead)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-6-androgeus.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "6-androgeus",
+          "brief": "A stony plain near Marathon in Attica, olive trees and low dry hills under a hard evening sky. Androgeus, a young Cretan prince, tall and athletic with short black hair, a short sleeveless red tunic with a gold border and a victor's wreath fallen in the dust, lies fallen on one knee and one hand, looking up in the moment the great chestnut bull charges down on him from the left, head lowered, dust thrown up. His red tunic and dark skin must not resemble the other figures. A few Athenian onlookers in cream tunics (fully described: cream wool tunics, brown cloaks, beardless) run back in horror at the right. Camera low, the bull and the prince in the upper two-thirds, the bottom fifth is dust. Mood: shock, cause and consequence. Hard golden low sun, violet-indigo shadows.",
+          "figures": [
+            "Androgeus",
+            "Poseidon's bull"
+          ],
+          "clip": false,
+          "animate": "The bull lowers its head and thunders in as Androgeus throws up an arm and tries to rise; the onlookers recoil and run. Dust and dry leaves billow, olive branches whip in the wind, a flock of birds bursts from the trees, the low sun flares through the dust. Slow push in."
+        },
+        "title": "Minos's own son"
+      }
+    },
+    {
+      "id": "tribute",
+      "narration": "Athens paid in young lives: seven youths and seven maidens.",
+      "durationSec": 4.6,
+      "source": "Minos's war, famine and plague, then an oracle: seven youths and seven maidens as fodder for the Minotaur — [S1] Apollodorus, Library 3.15.8",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-7-tribute.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "7-tribute",
+          "brief": "The harbour of Athens at dawn. A long line of young Athenians, seven youths and seven maidens, unarmed and in plain pale grey-white wool, file down a stone quay toward a dark-hulled ship with a black sail, their families standing behind a line of Athenian guards with grief on their faces. In front, one youth keeps his head high. Minos's Cretan sailors in red kilts wait at the gangplank. Camera at eye level, a little above the crowd, ship and sail filling the right, faces in the upper two-thirds. Mood: solemn grief, a price paid. Cold dawn light with a gold band on the sea, violet-indigo shadows.",
+          "figures": [
+            "The Athenian tribute"
+          ],
+          "clip": false,
+          "animate": "The long line of young people shuffles forward along the quay and up the gangplank, mothers reaching out and being held back, a youth turning to look at the city. The black sail stirs and gulls cry; mist drifts over the water, ropes creak and sway, golden dawn light brightens along the quay. Slow pull out."
+        },
+        "title": "Seven youths and seven maidens"
+      }
+    },
+    {
+      "id": "thread",
+      "narration": "Theseus went in with Ariadne's thread.",
+      "durationSec": 3,
+      "source": "Theseus went in with Ariadne's clue (thread), tied to the door, and killed the Minotaur with his fists — [S3] Apollodorus, Epitome E.1.8-E.1.9 (Ovid says only that he slew him, [S2] Metamorphoses 8.274-276)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-8-thread.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "8-thread",
+          "brief": "At the doorway of the Labyrinth, Theseus, a young Athenian prince with short curled chestnut hair, an olive-green tunic and bare arms, empty hands (no sword, no armour), ties the end of a thread to the door-ring and steps in, unrolling a glowing red-gold ball of thread behind him. Ariadne, Minos's daughter, stands close beside him in a long sapphire-blue gown with a thin gold crown over long brown hair, offering the ball with both hands, her face anxious and tender. Their skin tones differ: Theseus olive, Ariadne fair. Behind them the great stone door opens on a corridor sliding into darkness. Camera at eye level over Ariadne's shoulder, both faces in the upper two-thirds. Mood: courage, a slender thread of hope. Warm golden torchlight, violet-indigo shadows.",
+          "figures": [
+            "Theseus",
+            "Ariadne"
+          ],
+          "clip": false,
+          "animate": "Ariadne presses the ball into Theseus's hands and clasps them, he ties the thread to the door-ring, steps forward and looks back at her once before walking into the dark, the thread paying out behind him. Torch flames flicker, her hair and gown stir in a draught from the corridor, dust floats in the torchlight. Slow push in."
+        },
+        "title": "Ariadne's thread"
+      }
+    },
+    {
+      "id": "fists",
+      "narration": "Apollodorus says he killed the Minotaur with his fists.",
+      "durationSec": 4.2,
+      "source": "Theseus went in with Ariadne's clue (thread), tied to the door, and killed the Minotaur with his fists — [S3] Apollodorus, Epitome E.1.8-E.1.9 (Ovid says only that he slew him, [S2] Metamorphoses 8.274-276)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-9-fists.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "9-fists",
+          "brief": "In the furthest chamber of the Labyrinth, Theseus (olive-green tunic, short curled chestnut hair, bare fists, no weapon) lands a heavy punch in the face of the Minotaur, who reels back with his bull's head thrown aside, one arm swinging. The Minotaur is the broad-shouldered brown-skinned man with a dark chestnut bull's head and short horns, bare chest and rough cloth at the waist; he must not resemble Theseus. The red-gold thread trails from Theseus's belt across the stone floor into the dark behind him. Narrow twisting stone walls close in, a shaft of gold light from high above. Camera at eye level from the side, both heads in the upper two-thirds, the bottom fifth is floor. Mood: a hard, close fight. Warm golden shaft of light, violet-indigo shadows.",
+          "figures": [
+            "Theseus",
+            "The Minotaur"
+          ],
+          "clip": true,
+          "animate": "Theseus drives his fist into the Minotaur's face and the bull-headed man staggers back, snorting and swinging a blow that Theseus ducks; Theseus grabs his horn and strikes again, bodies twisting across the chamber. Dust and grit fly up, the thread whips across the floor, the light shaft sways with falling dust, a torch gutters on the wall. Slow push in."
+        },
+        "title": "With his fists"
+      }
+    },
+    {
+      "id": "daedalus",
+      "narration": "The thread was Daedalus's idea.",
+      "durationSec": 2.5,
+      "source": "Ariadne gave the clue on Daedalus's advice — [S3] Apollodorus, Epitome E.1.9",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-10-daedalus.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "10-daedalus",
+          "brief": "In a workshop high in the palace, Daedalus, an older Athenian architect with thinning grey hair, a lean face and a long ink-blue tunic with a leather apron, leans over a table covered with a plan of the Labyrinth drawn on a papyrus-and-plaster sheet, and holds up a ball of thread between two fingers, a knowing look on his face. Compasses, a plumb-line and wooden tools lie around him. Behind him a small window shows the Labyrinth's walls below. Camera at eye level, his face and the thread in the upper two-thirds. Mood: quiet cleverness, a maker who built the trap and its way out. Warm lamp light, violet-indigo shadows.",
+          "figures": [
+            "Daedalus"
+          ],
+          "clip": false,
+          "animate": "Daedalus rolls the ball of thread between his fingers, glances toward the window and smiles, then bends over the plan and traces a path with the thread. Lamp flame flickers, papers stir in the draught from the window, dust drifts in the lamplight, a bird crosses the window. Slow push in."
+        },
+        "title": "Daedalus's idea"
+      }
+    },
+    {
+      "id": "promise",
+      "narration": "The monster was a king's broken promise.",
+      "durationSec": 3.4,
+      "source": "\"Monster was a king's broken promise\" is the narrator's summary of the chain above — [S1] Apollodorus, Library 3.1.3-3.1.4",
+      "visual": {
+        "type": "clip",
+        "src": "assets/the-minotaur/clip-scene-1-hook-bull.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "1-hook-bull",
+          "brief": "Dawn on a Cretan shore. A huge, beautiful bull rises out of the breaking surf, water streaming from its flanks, and stands on the wet sand. Minos, a crowned king in a long deep-red robe with a dark curled beard and bronze-gold sea-wind in his cloak, stands left of centre a few steps from it with one hand half raised, awestruck and tempted, an unlit stone altar beside him. Behind them the sea glitters under a rising sun and low sea cliffs. Camera low, slightly looking up at the bull so it fills the centre of the frame; faces and the bull's head in the upper two-thirds, the bottom fifth is sand and foam. Mood: wonder, a promise about to be broken. Warm golden key light from the rising sun, violet-indigo shadows. The bull's colour is a design choice (the sources do not give one): a rich dark chestnut, not white.",
+          "figures": [
+            "Minos",
+            "Poseidon's bull"
+          ],
+          "clip": true,
+          "animate": "The bull surges up out of the surf and shakes the water from its flanks, then lowers its head and steps onto the sand. Minos steps back, lifts his hand and stares, his robe snapping in the wind. Waves break and foam, gulls wheel over the cliffs, spray drifts through the sunrise light. Slow push in."
+        },
+        "title": "A king's broken promise"
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "Every myth hides a reason, and every reason tells a story.",
+      "durationSec": 5
+    }
+  ]
+}

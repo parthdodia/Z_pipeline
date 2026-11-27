@@ -6,7 +6,6 @@ import { CardBadges, stateLabel } from "../components/ui";
 import { OverviewTab, IdeaTab } from "./video/Overview";
 import { ScriptTab } from "./video/Script";
 import { LoreTab } from "./video/Lore";
-import { NamesTab } from "./video/Names";
 import { ArtTab } from "./video/Art";
 import { StoryboardTab } from "./video/Storyboard";
 import { VoiceTab, PreviewTab } from "./video/VoicePreview";
@@ -16,6 +15,8 @@ import { FinalTab } from "./video/Final";
 export const CARD_LABEL: Record<string, string> = { storyboard: "Scene Planning", fill: "Storyboard", final: "Final Kit", kit: "Final Kit", uploaded: "Final Kit" };
 /** Kit and Uploaded live under the Final Kit card. */
 const MERGED_INTO_FINAL = ["kit", "uploaded"];
+/** Names live on the Script card (owner, 2026-11-26). */
+const MERGED_INTO_SCRIPT = ["names"];
 
 /**
  * The cards across the top of a video page are the only way to switch views: Overview first, then
@@ -27,11 +28,14 @@ function cardsFor(v: any) {
   const finalGroup = stages.filter((s) => s.key === "final" || MERGED_INTO_FINAL.includes(s.key));
   const open = finalGroup.find((s) => s.state !== "done" && s.state !== "skipped");
   const finalCard = open ?? finalGroup[finalGroup.length - 1];
+  // the Script card shows the script's state until it is approved, then the names' state
+  const scriptGroup = stages.filter((s) => s.key === "script" || MERGED_INTO_SCRIPT.includes(s.key));
+  const scriptCard = scriptGroup.find((s) => s.state !== "done" && s.state !== "skipped") ?? scriptGroup[0];
   const needs = v.needsYou ?? 0;
   return [
     { key: "overview", label: "Overview", cls: "overview", st: needs ? `${needs} need${needs === 1 ? "s" : ""} you` : "Summary", title: v.next },
-    ...stages.filter((s) => !MERGED_INTO_FINAL.includes(s.key)).map((s) => {
-      const shown = s.key === "final" && finalCard ? finalCard : s;
+    ...stages.filter((s) => !MERGED_INTO_FINAL.includes(s.key) && !MERGED_INTO_SCRIPT.includes(s.key)).map((s) => {
+      const shown = s.key === "final" && finalCard ? finalCard : s.key === "script" && scriptCard ? scriptCard : s;
       const part = shown.key !== s.key ? shown.label : null; // e.g. "Kit" when the final is done but the kit is not
       return { key: s.key, label: CARD_LABEL[s.key] ?? s.label, cls: shown.state,
         st: part ? `${part} · ${stateLabel(shown)}` : stateLabel(shown), title: part ? `${part}: ${shown.detail}` : shown.detail };
@@ -62,8 +66,8 @@ export default function VideoPage() {
   if (error) return <div className="col"><div className="callout err">{error}</div><Link to="/">Back to the board</Link></div>;
   if (!v) return <div className="muted">Loading…</div>;
   const go = (t: string) => nav(`/video/${niche}/${slug}/${t}`);
-  // old links (…/kit, …/uploaded) open the Final Kit card
-  const view = MERGED_INTO_FINAL.includes(tab) ? "final" : tab;
+  // old links (…/kit, …/uploaded) open the Final Kit card, …/names the Script card
+  const view = MERGED_INTO_FINAL.includes(tab) ? "final" : MERGED_INTO_SCRIPT.includes(tab) ? "script" : tab;
   const p = { v, reload, niche, slug };
   return (
     <div>
@@ -91,7 +95,6 @@ export default function VideoPage() {
       {view === "idea" && <IdeaTab {...p} />}
       {view === "sources" && <LoreTab {...p} />}
       {view === "script" && <ScriptTab {...p} />}
-      {view === "names" && <NamesTab {...p} />}
       {view === "art" && <ArtTab {...p} />}
       {view === "storyboard" && <StoryboardTab {...p} mode="plan" />}
       {view === "fill" && <StoryboardTab {...p} mode="fill" />}

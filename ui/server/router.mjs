@@ -9,13 +9,14 @@ import {
   exists, readText, readJsonSafe, listDir, listNiches, niche, readScript, ideaRel, scriptRel, pronunciations, dossierRel, readDossier,
   pronunciationClips, paintings, clips, artExtras, charactersFor, characters, sbRel, voicedRel, reportRel, previewRel, previewMix, finalFor,
   finalFolders, parseUploadDetails, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
+  nameResearch, researchFor, namesRel,
 } from "./files.mjs";
 import { evaluate, board, needsYouTotal, COLUMNS, STAGES, uploadedVideos } from "./board.mjs";
 import { slugsIn } from "./board.mjs";
 import {
   enqueue, listJobs, getJob, cancel, retry, dismiss, readLog, jobsFor, failedCount, lastRun, runningCount, musicPending,
 } from "./jobs.mjs";
-import { saveFile, gate, setAside, markUploaded, addResult, newIdea, makeTune, tuneStyle } from "./edits.mjs";
+import { saveFile, gate, setAside, markUploaded, addResult, newIdea, discardBacklog, makeTune, tuneStyle } from "./edits.mjs";
 import { subscribe, broadcast } from "./events.mjs";
 import { requestCreditCheck } from "./openart.mjs";
 import { getSettings, saveSettings, getCredits, saveCredits } from "./settings.mjs";
@@ -84,7 +85,9 @@ function videoDetails(n, slug) {
     // the lore dossier (facts from the primary sources, approved before the script)
     dossier: exists(dossierRel(n, slug)) ? (() => { try { return readDossier(n, slug); } catch { return null; } })() : null,
     script: sc ? { ...sc, md: undefined, path: scriptRel(n, slug) } : null,
-    names: (sc?.names ?? []).map((w) => ({ word: w, entry: entryFor(w), clips: pronunciationClips(n, w), tested: testedSays(n, w) })),
+    // web: the Claude "names" run's suggestion (respelling, IPA, sources); never approved by itself
+    names: (() => { const r = nameResearch(n, slug); return (sc?.names ?? []).map((w) => ({ word: w, entry: entryFor(w), clips: pronunciationClips(n, w), tested: testedSays(n, w), web: researchFor(r, w) })); })(),
+    namesFile: exists(namesRel(n, slug)) ? namesRel(n, slug) : null,
     art: info.painted || paintings(slug).length ? {
       paintings: paintings(slug).map((p) => ({ ...p, mtime: mtime(p.path), approved: st.gates.art?.paintings?.[p.file] === "approved", repaint: st.gates.art?.repaint?.[p.file] ?? null })),
       clips: clips(slug).map((c) => ({ ...c, mtime: mtime(c.path), approved: st.gates.art?.clips?.[c.file] === "approved" })),
@@ -246,6 +249,7 @@ export async function handleApi(req, res, url, port) {
   if (method === "PUT" && a === "file") return json(res, 200, await saveFile(body, ctx));
   if (method === "POST") {
     if (a === "ideas" && b) return json(res, 200, newIdea(b, body));
+    if (a === "backlog" && b && c === "discard") return json(res, 200, discardBacklog(b, body));
     if (a === "gate" && b && c && d) return json(res, 200, { status: await gate(b, c, d, body, ctx) });
     if (a === "art" && b && c === "aside") return json(res, 200, setAside(b, body));
     if (a === "tune" && b && c) {

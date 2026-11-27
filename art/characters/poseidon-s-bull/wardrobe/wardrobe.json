@@ -1,0 +1,22 @@
+{
+  "character": "poseidon-s-bull",
+  "sheet": "poseidon-s-bull-wardrobe-v1.png",
+  "made": "2026-11-26, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / the-minotaur, history 8iW5vs6BUU1HUammL75I, resource 6NAbrg7x2kSHF9sx5hJ4",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (9 pieces: 8 asked, the halter and its lead rope came out as two), named copies in items/",
+  "sets": {
+    "herd": "in the king's herds: halter-rope, lead-rope, collar-bell",
+    "offering": "dressed as the promised offering for Poseidon: horn-sheath-gold-1, horn-sheath-gold-2, fillets-red-white, garland-white-flowers, back-cloth-sea-blue",
+    "shared": "nose-ring-bronze"
+  },
+  "items": {
+    "halter-rope": { "file": "items/halter-rope.png", "kind": "tack", "set": "herd", "description": "Cattle halter of thick braided pale hemp rope, laid open in the shape it takes on a bull's head", "basis": "[S1 3.1.3] 'he sent the bull to the herds'; look is a design choice" },
+    "lead-rope": { "file": "items/lead-rope.png", "kind": "tack", "set": "herd", "description": "Coiled lead rope of the same braided hemp, with a loop at the end (cut as a separate piece from the halter)", "basis": "as halter-rope" },
+    "collar-bell": { "file": "items/collar-bell.png", "kind": "tack", "set": "herd", "description": "Wide dark-brown leather neck collar with a round bronze cattle bell", "basis": "design choice (a herd animal [S1 3.1.3])" },
+    "horn-sheath-gold-1": { "file": "items/horn-sheath-gold-1.png", "kind": "ornament", "set": "offering", "description": "Hollow gold sheath for one horn tip, curved cone with ridged base (one of a pair)", "basis": "design choice suiting a Greek sacrificial victim; Minos promised to sacrifice the bull [S1 3.1.3]. Gilded horns are a known Greek sacrificial custom, but no text about it was opened this session" },
+    "horn-sheath-gold-2": { "file": "items/horn-sheath-gold-2.png", "kind": "ornament", "set": "offering", "description": "Matching gold horn sheath, mirror image (one of a pair)", "basis": "as horn-sheath-gold-1" },
+    "fillets-red-white": { "file": "items/fillets-red-white.png", "kind": "ornament", "set": "offering", "description": "Band of twisted red and white wool with long red and white ribbons, to tie between the horns", "basis": "design choice suiting a Greek sacrificial victim (the promise to sacrifice it [S1 3.1.3]); no text about fillets was opened this session" },
+    "garland-white-flowers": { "file": "items/garland-white-flowers.png", "kind": "ornament", "set": "offering", "description": "Thick neck garland of white flowers and dark green leaves, open ring", "basis": "design choice (offering dress; promise to sacrifice [S1 3.1.3])" },
+    "back-cloth-sea-blue": { "file": "items/back-cloth-sea-blue.png", "kind": "ornament", "set": "offering", "description": "Ceremonial back-cloth of deep sea-blue wool with a gold wave-pattern border and gold tassels at the corners", "basis": "design choice; sea-blue and waves for the sea god who sent it 'from the depths' [S1 3.1.3]" },
+    "nose-ring-bronze": { "file": "items/nose-ring-bronze.png", "kind": "tack", "set": "shared", "description": "Heavy round bronze nose ring with a square clasp", "basis": "design choice (a kept bull [S1 2.5.7])" }
+  }
+}

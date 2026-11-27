@@ -717,6 +717,164 @@
       "category": "Upload kits",
       "what": "Claude: Make kit sleipnir (start), 20 turns",
       "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": null,
+      "niche": null,
+      "ref": "balance-checks:2026-11-26",
+      "kind": "claude",
+      "amount": 0.1464,
+      "category": "Balance checks",
+      "what": "32 OpenArt balance checks (on start, after jobs, on request)",
+      "source": "Studio OpenArt balance check (Haiku)",
+      "checks": 32
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwxq02lc-0bcef4",
+      "kind": "claude",
+      "amount": 1.58,
+      "category": "Lore research",
+      "what": "Claude: Research the lore the-minotaur (start), 32 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwxt15ry-179550",
+      "kind": "claude",
+      "amount": 0.36,
+      "category": "Script drafts",
+      "what": "Claude: Draft script the-minotaur (start), 10 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwy0ojzj-2266b0",
+      "kind": "claude",
+      "amount": 0.38,
+      "category": "names",
+      "what": "Claude: Check names on the web the-minotaur (start), 19 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwy0vdke-254b4d",
+      "kind": "claude",
+      "amount": 0.58,
+      "category": "Storyboards",
+      "what": "Claude: Build storyboard plan the-minotaur (start), 23 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwy15pp1-eaff91",
+      "kind": "claude",
+      "amount": 2.77,
+      "category": "Art runs",
+      "what": "Claude: Run art the-minotaur (generate sheets (6)), 76 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwy15pp1-eaff91",
+      "kind": "openart",
+      "amount": 120,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "Made 4 character sheets (Minos, Poseidon's bull, the Minotaur, Theseus) and 2 wardrobes (Minos 11 items, bull 9 pieces) for 120 credits. Loo; balance 1133 -> 1013",
+      "source": "Studio art run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwy27lm1-a10079",
+      "kind": "claude",
+      "amount": 2.7,
+      "category": "Art runs",
+      "what": "Claude: Run art the-minotaur (generate paintings (10)), 75 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwy27lm1-a10079",
+      "kind": "openart",
+      "amount": 268,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "Painted all 10 planned paintings for The Minotaur (268 credits) plus scenes-contact.jpg; please look at 4-savage (upright bull, repaint reco; balance 1013 -> 745",
+      "source": "Studio art run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwy2p1zf-304fd0",
+      "kind": "claude",
+      "amount": 0.98,
+      "category": "Art runs",
+      "what": "Claude: Run art the-minotaur (generate clips (10)), 84 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwy2p1zf-304fd0",
+      "kind": "openart",
+      "amount": 705,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "I made all ten clips (PixVerse V6, 720p, 5 s, no audio, 70 credits each). They are fetched into `art/videos/the-minotaur/clips/` and `render; balance 745 -> 40",
+      "source": "Studio art run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwy3bdm6-4681a1",
+      "kind": "claude",
+      "amount": 0.35,
+      "category": "Storyboard fills",
+      "what": "Claude: Fill storyboard the-minotaur (start), 23 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-11-26",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwy41leu-cc4299",
+      "kind": "claude",
+      "amount": 0.38,
+      "category": "Upload kits",
+      "what": "Claude: Make kit the-minotaur (start), 21 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-11-27",
+      "video": "the-minotaur",
+      "niche": "lore",
+      "ref": "mwyd6r5a-3704ec",
+      "kind": "claude",
+      "amount": 0.36,
+      "category": "Upload kits",
+      "what": "Claude: Make kit the-minotaur (changes), 10 turns",
+      "source": "Studio Claude run"
     }
   ]
 }

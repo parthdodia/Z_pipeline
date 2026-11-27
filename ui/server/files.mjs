@@ -210,6 +210,23 @@ export function pronunciations(n) {
   return readJsonSafe(`niches/${n}/pronunciations.json`)?.words ?? {};
 }
 export const wordSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x";
+const entryOf = (pron, w) => Object.entries(pron).find(([k]) => k.toLowerCase() === w.toLowerCase())?.[1] ?? null;
+/** Names in the script's narration that are not approved or kept as written yet. */
+export function openNames(n, slug) {
+  const pron = pronunciations(n);
+  return (readScript(n, slug)?.names ?? []).filter((w) => !["approved", "as-written"].includes(entryOf(pron, w)?.status));
+}
+/**
+ * The web check of a video's names (Claude "names" run, after the script is approved):
+ * { checkedAt, names: { <Word>: { say, ipa, asWritten, confidence, note, sources: [{ title, url }] } } }.
+ * Suggestions only: pronunciations.json changes only when the owner approves.
+ */
+export const namesRel = (n, slug) => `ideas/${n}/${slug}.names.json`;
+export function nameResearch(n, slug) {
+  const words = readJsonSafe(namesRel(n, slug))?.names;
+  return words && typeof words === "object" ? words : {};
+}
+export const researchFor = (research, w) => entryOf(research, w);
 export function pronunciationClips(n, word) {
   const dir = `out/pronunciation/${n}/${wordSlug(word)}`;
   return listDir(dir, isFile).filter((f) => f.endsWith(".wav")).map((f) => ({
@@ -452,7 +469,8 @@ export function planStatus(slug, artGate = {}) {
   });
   // Character sheets the plan needs and art/characters/ lacks: the main character (first figure of the
   // first painting) and anyone in two or more paintings (art skill step 4), for the credit estimate.
-  const folder = (name) => name.toLowerCase().trim().replace(/\s+/g, "-");
+  // the same folder name as everywhere else ("Poseidon's bull" -> poseidon-s-bull)
+  const folder = characterFolder;
   const have = new Set(listDir("art/characters", isDir));
   const count = new Map();
   for (const i of items) for (const f of new Set(i.figures)) count.set(folder(f), (count.get(folder(f)) ?? 0) + 1);
@@ -601,13 +619,16 @@ export function parseTables(md) {
 const col = (headers, re) => headers.findIndex((h) => re.test(h));
 export function backlog(n) {
   const rel = `ideas/${n}/backlog.md`;
-  if (!exists(rel)) return { path: null, cards: [] };
+  if (!exists(rel)) return { path: null, cards: [], groups: [] };
   const md = readText(rel);
   const cards = [];
+  // every backlog table's heading, even one whose rows were all discarded ("Get more ideas" refills it)
+  const groups = [];
   for (const t of parseTables(md)) {
     const h = t.headers;
     const iTopic = col(h, /^topic$/i);
     if (iTopic < 0) continue;
+    if (!groups.includes(t.heading)) groups.push(t.heading);
     const pick = (re) => { const i = col(h, re); return i; };
     const idx = {
       known: pick(/everyone knows/i), reason: pick(/reason/i), source: pick(/source/i),
@@ -625,8 +646,11 @@ export function backlog(n) {
       });
     });
   }
-  return { path: rel, cards };
+  return { path: rel, cards, groups };
 }
+
+/** Topics discarded from a backlog (its "## Discarded ideas" list), so "Get more ideas" skips them. */
+export const DISCARDED_HEADING = "## Discarded ideas";
 
 /** The worksheet code block from niches/<n>/script-guide.md ("## <n>. Worksheet"). */
 export function worksheet(n) {
@@ -639,29 +663,46 @@ export function worksheet(n) {
 
 // ---------- upload-details.txt ----------
 /**
- * Sections people copy: YouTube title, description, tags, Instagram caption. Each has the
- * line range of its body so it can be replaced on edit. Returns null if the layout is unknown.
+ * Sections people copy: the lore description (optional; kits from 2026-11-26 on), YouTube title,
+ * description, tags, Instagram caption. Each has the line range of its body so it can be replaced on
+ * edit, and a `group` (lore / youtube / instagram) for the Kit screen. Returns null if the layout is unknown.
  */
 export function parseUploadDetails(text) {
   const lines = text.split(/\r?\n/);
   const find = (re, from = 0) => { for (let i = from; i < lines.length; i++) if (re.test(lines[i])) return i; return -1; };
   const untilBlank = (start) => { let e = start; while (e < lines.length && lines[e].trim() !== "") e++; return e; };
-  const iTitle = find(/^TITLE\b/);
-  const iDesc = find(/^DESCRIPTION\s*$/);
-  const iTags = find(/^TAGS\b/);
-  const iIg = find(/^INSTAGRAM\b/);
+  const banner = /^={10,}\s*$/;
+  const iLore = find(/^LORE DESCRIPTION\b/);
+  const iYt = find(/^YOUTUBE\b/, Math.max(0, iLore + 1));
+  const from = Math.max(0, iYt);
+  const iTitle = find(/^TITLE\b/, from);
+  const iDesc = find(/^DESCRIPTION\s*$/, from);
+  const iTags = find(/^TAGS\b/, from);
+  const iIg = find(/^INSTAGRAM\b/, from);
   const iCap = find(/^CAPTION\s*$/, Math.max(0, iIg));
   if ([iTitle, iDesc, iTags, iCap].some((i) => i < 0)) return null;
   let descEnd = iTags;
   while (descEnd > iDesc + 1 && lines[descEnd - 1].trim() === "") descEnd--;
   let capEnd = lines.length;
   while (capEnd > iCap + 1 && lines[capEnd - 1].trim() === "") capEnd--;
-  const sec = (key, label, s, e) => ({ key, label, start: s, end: e, text: lines.slice(s, e).join("\n") });
+  const sec = (key, label, group, s, e) => ({ key, label, group, start: s, end: e, text: lines.slice(s, e).join("\n") });
+  const out = [];
+  if (iLore >= 0 && iLore < iTitle) {
+    // body: after the banner under the heading, up to the banner above YOUTUBE
+    let s = iLore + 1;
+    if (banner.test(lines[s] ?? "")) s++;
+    while (s < lines.length && lines[s].trim() === "") s++;
+    let e = s;
+    while (e < iTitle && !banner.test(lines[e])) e++;
+    while (e > s && lines[e - 1].trim() === "") e--;
+    out.push(sec("lore", "Lore description", "lore", s, e));
+  }
   return [
-    sec("title", "YouTube title", iTitle + 1, untilBlank(iTitle + 1)),
-    sec("description", "YouTube description", iDesc + 1, descEnd),
-    sec("tags", "YouTube tags", iTags + 1, untilBlank(iTags + 1)),
-    sec("caption", "Instagram caption", iCap + 1, capEnd),
+    ...out,
+    sec("title", "YouTube title", "youtube", iTitle + 1, untilBlank(iTitle + 1)),
+    sec("description", "YouTube description", "youtube", iDesc + 1, descEnd),
+    sec("tags", "YouTube tags", "youtube", iTags + 1, untilBlank(iTags + 1)),
+    sec("caption", "Instagram caption", "instagram", iCap + 1, capEnd),
   ];
 }
 export function setUploadSection(text, key, body) {

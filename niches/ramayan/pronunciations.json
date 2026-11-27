@@ -1,0 +1,35 @@
+{
+  "words": {
+    "Brahma": {
+      "say": "BRUH-maa",
+      "status": "approved"
+    },
+    "Indra": {
+      "say": "IN-druh",
+      "status": "approved"
+    },
+    "Indrasana": {
+      "say": "in-DRAA-sun",
+      "status": "approved"
+    },
+    "Kumbhakarna": {
+      "say": "KUMBH-karn",
+      "status": "approved"
+    },
+    "Nidrasana": {
+      "say": "nid-RAA-sun",
+      "status": "approved"
+    },
+    "Rama": {
+      "status": "as-written"
+    },
+    "Ravana": {
+      "say": "RAA-vun",
+      "status": "approved"
+    },
+    "Saraswati": {
+      "say": "suh-RUSS-vuh-tee",
+      "status": "approved"
+    }
+  }
+}

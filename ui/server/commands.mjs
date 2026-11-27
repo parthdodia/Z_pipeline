@@ -6,7 +6,7 @@ import { uncheckedNames, isPlaceholder } from "../../scripts/lib.mjs";
 import {
   ROOT, HttpError, safePath, assertSlug, assertWord, assertSay, toRel,
 } from "./security.mjs";
-import { buildClaude } from "./claude.mjs";
+import { buildClaude, buildIdeasRun } from "./claude.mjs";
 import { MUSIC_KEYS, MUSIC_STYLES, MUSIC_SCRIPT } from "./files.mjs";
 import { listNiches, exists, readJsonSafe, sbRel, voicedRel, scriptRel, finalFor, readScript } from "./files.mjs";
 
@@ -170,6 +170,11 @@ export const COMMANDS = {
   claude: {
     label: (a) => `Claude ${a.stage}`, lane: "claude",
     build: (a, ctx) => buildClaude(a, ctx),
+  },
+  // "Get more ideas" on the Ideas screen: new rows for one backlog group (no video, backlog file only)
+  ideas: {
+    label: (a) => `Get more ideas: ${a.group}`, lane: "claude",
+    build: (a) => buildIdeasRun(a),
   },
   music: {
     label: (a) => `${a.auto ? "Default score" : a.apply ? "Score" : "Score to compare"} for ${a.slug}: ${a.style} (${a.key === "auto" ? "auto key" : a.key}, variation ${a.seed}${a.climax ? `, climax at ${a.climax}` : ""})`, lane: "music",

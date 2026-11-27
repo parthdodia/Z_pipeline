@@ -36,7 +36,7 @@ recognise him or her.
 | 1 | **Pandora** → started pandora | She opened a box and let evil into the world | Zeus had her made as the price of Prometheus's stolen fire. It was a jar (pithos); a 16th-century Latin rendering (Erasmus) made it a box. Hope stayed inside. | Hesiod, *Works and Days* 42-105; Erasmus, *Adagia* (for "box") | *Why was Pandora made, and why was it never a box?* |
 | 2 | **Sleipnir** → started sleipnir | Odin rides an eight-legged horse | Loki became a mare to lure away the giant builder's stallion and sabotage his wager with the gods; Sleipnir was born of it. | Prose Edda, *Gylfaginning* 42 | *Why does Odin's horse have eight legs?* |
 | 3 | **Arachne** → started arachne | A weaver turned into a spider | She wove the gods' own wrongdoings, and Athena could find no flaw in the work. | Ovid, *Metamorphoses* 6 | *Why did Athena turn the best weaver alive into a spider?* |
-| 4 | **The Minotaur** | A monster in a labyrinth | Minos kept the bull Poseidon sent instead of sacrificing it; the god punished him through his wife. | Apollodorus, *Library* 3.1 | *Why did the Minotaur exist? A king broke a promise.* |
+| 4 | **The Minotaur** → started the-minotaur | A monster in a labyrinth | Minos kept the bull Poseidon sent instead of sacrificing it; the god punished him through his wife. | Apollodorus, *Library* 3.1 | *Why did the Minotaur exist? A king broke a promise.* |
 | 5 | **Ganesha's head** | The god with an elephant's head | Shiva beheaded the boy guarding Parvati's door, not knowing he was her son. | Shiva Purana, Rudra Samhita | *Why does Ganesha have an elephant head?* |
 
 Recommended first: **Pandora** (universally known, two surprises, short solid source).
@@ -59,8 +59,11 @@ Recommended first: **Pandora** (universally known, two surprises, short solid so
 
 ## Earlier idea list (from the channel review, 2026-11-21)
 Karna's loyalty to Duryodhana · Shiva holding the Ganga · Prometheus's punishment · Loki turning on
-the gods · Sisyphus's boulder · Ravana the scholar · Persephone's pomegranate seeds · Garuda and
-the snakes. Also: Vibhishana (natural follow-up to #11; Ravana's sheet already exists).
+the gods · Sisyphus's boulder · Persephone's pomegranate seeds · Garuda and the snakes.
+
+**Ramayana topics moved (2026-11-26)** to their own niche, `ramayan` ("Ramayan: the Why"):
+[`ideas/ramayan/backlog.md`](../ramayan/backlog.md). That includes Vibhishana (natural follow-up to
+#11) and "Ravana the scholar". New Ramayana ideas go there, not here.
 
 ## Pandora: rough beat outline (unverified, to check at /draft)
 A first pass at how the guide's beats could fit. Every fact needs the source opened.

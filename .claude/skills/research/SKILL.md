@@ -19,7 +19,9 @@ written from it, so it holds only what the sources say, and the owner approves i
    - Find passages: `node scripts/sources/search.mjs "<words>" [--work <id>] [--myth greek]`
      (try names and key objects; Ovid calls Athena Minerva; accents don't matter: Kumbhakarna finds
      Griffith's Kumbhakarṇa). It holds Greek (Ovid, Apollodorus, Hesiod, Homer), Indian (Mahabharata,
-     Valmiki's Ramayan), Egyptian (Budge's Legends of the Gods) and Norse (both Eddas, two translations each).
+     Valmiki's Ramayan in Griffith's English, and the Sanskrit Ramayana `ramayana-sanskrit`, all seven
+     kandas, one passage per shloka, refs kanda.sarga.shloka; search it in Devanagari), Egyptian (Budge's
+     Legends of the Gods) and Norse (both Eddas, two translations each).
    - Read them in full: `node scripts/sources/show.mjs <id> <ref>[-<ref>]`. Quote only from what
      `show.mjs` printed, and cite the library's refs exactly as printed (e.g. `[S1 6.216-221]`; in the
      Eddas `4.0p` is prose before stanza 1 and `2.33b` a second stanza the book also numbers 33).
@@ -66,9 +68,27 @@ written from it, so it holds only what the sources say, and the owner approves i
    - The "believed vs sources" list is where the video's hook and its "They will say X. The truth is
      Y" come from: keep each pair precise.
    - Characters: only what the text states; everything else is listed as not stated.
+   - **The verse** (only when `niches/$0/niche.md` asks for it, as the ramayan niche does): add this
+     section after "The story". It is the original verse that opens the upload kit's descriptions:
+     ```
+     ## The verse
+     - Verse: "<Devanagari, exactly as show.mjs printed it: one shloka, at most two>" — [S# <kanda.sarga.shloka>]
+     - Transliteration: <the same verse in IAST>
+     - Translation: "<the matching lines of Griffith, exact>" — [S# <book.canto.block>] (tr. Griffith)
+     - Meaning: <one or two plain sentences: what the verse says and how it answers the video's why>
+     - Beat: <the script beat it supports, usually The choice>
+     - Checked against: <a second edition you opened, e.g. valmiki.iitk.ac.in, its URL and verse number>: same / <differences>
+     ```
+     Pick the verse where the reason is spoken: the character's own words when possible. Find it in
+     `ramayana-sanskrit` by sarga (the sarga numbers mostly match Griffith's cantos; the shloka
+     numbers don't match his passage numbers, so match by content) and read it with `show.mjs`. Cite
+     both sources as library sources; `check-dossier` checks the verse letter for letter and Griffith's
+     lines word for word. Write the transliteration yourself from the Devanagari, letter by letter. If
+     the second edition differs, say so under "Checked against" and let the owner decide. If no verse
+     clearly carries the reason, write "- none: <why>" instead of forcing one.
 4. Run `node scripts/check-dossier.mjs ideas/$0/<slug>.sources.md` and fix until it passes.
-5. Show the owner the dossier: sources (with links), the story, the believed-vs-sources pairs, and
-   anything uncertain. Ask them to approve it or request changes. **Stop and wait.** Never set the
+5. Show the owner the dossier: sources (with links), the story, the believed-vs-sources pairs, the
+   verse (if any), and anything uncertain. Ask them to approve it or request changes. **Stop and wait.** Never set the
    Status to approved yourself.
 6. After approval (the owner does it in Studio, or tells you in chat), the next step is
    `/draft $0 $1`: the script is written only from this dossier.

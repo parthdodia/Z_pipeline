@@ -301,9 +301,13 @@ export function refIndex(passages, ref) {
   }
   return best;
 }
-/** Text for comparing quotes: lower case, no accents (Kumbhakarṇa = Kumbhakarna), plain quotes, no punctuation or dashes, single spaces. */
-export const normalizeForQuote = (t) => fixQuotes(String(t)).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
-  .replace(/[—–-]+/g, " ").replace(/[^\p{L}\p{N}\s']/gu, " ").replace(/'/g, "").replace(/\s+/g, " ").trim();
+/**
+ * Text for comparing quotes: lower case, no accents (Kumbhakarṇa = Kumbhakarna), plain quotes, no punctuation or dashes, single spaces.
+ * Only Latin accents are dropped (U+0300-036F). Devanagari vowel signs and the virama are marks too, but they are letters'
+ * spelling, so a Sanskrit verse is compared letter for letter (the dandas । ॥ are punctuation and ignored).
+ */
+export const normalizeForQuote = (t) => fixQuotes(String(t)).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+  .replace(/[—–-]+/g, " ").replace(/[^\p{L}\p{M}\p{N}\s']/gu, " ").replace(/'/g, "").replace(/\s+/g, " ").trim();
 
 // ---------- lore dossiers ----------
 // ideas/<niche>/<slug>.sources.md, written by /research before the script: Sources ([S1] ...), The story,
@@ -342,6 +346,8 @@ export function parseDossier(path) {
     sources,
     ids: sources.map((s) => s.id).filter(Boolean),
     story,
+    // optional "## The verse" (niches whose niche.md asks for it): the original-language verse for the kit
+    verse: items("the verse"),
     storyCites: cited(story),
     status: (sections.status || []).join("\n").trim().toLowerCase().split(/\s/)[0] || "",
     hash: "sha1:" + createHash("sha1").update(kept.join("\n").trim()).digest("hex"),

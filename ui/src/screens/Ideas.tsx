@@ -1,10 +1,58 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { post, type BacklogCard } from "../api";
 import { useData, useLive } from "../live";
 import { FileEditor, Modal } from "../components/ui";
+import { ClaudeJobView } from "../components/claude";
 
-interface BacklogData { path: string | null; cards: BacklogCard[]; worksheet: string | null; ideas: { slug: string; path: string; text: string; hasScript: boolean }[] }
+interface BacklogData { path: string | null; cards: BacklogCard[]; groups: string[]; worksheet: string | null; ideas: { slug: string; path: string; text: string; hasScript: boolean }[] }
+
+/**
+ * Discard a backlog idea (not started yet): the row leaves the backlog and its topic goes on the
+ * file's "Discarded ideas" list. Two clicks, so a stray one does nothing.
+ */
+export function DiscardIdea({ niche, card, onDone }: { niche: string; card: BacklogCard; onDone?: () => void }) {
+  const { toast } = useLive();
+  const [ask, setAsk] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (card.started) return null;
+  const stop = (e: MouseEvent) => { e.preventDefault(); e.stopPropagation(); };
+  if (!ask) return <button className="small ghost right" title="Remove this idea from the backlog" onClick={(e) => { stop(e); setAsk(true); }}>Discard</button>;
+  return (
+    <span className="row right" style={{ gap: 4 }} onClick={stop}>
+      <span className="small muted">Discard?</span>
+      <button className="small danger" disabled={busy} onClick={async (e) => {
+        stop(e); setBusy(true);
+        try { await post(`/backlog/${niche}/discard`, { line: card.line, topic: card.topic }); toast(`Discarded: ${card.topic}`, "ok"); onDone?.(); }
+        catch (err: any) { toast(err.message, "err"); }
+        finally { setBusy(false); setAsk(false); }
+      }}>Yes</button>
+      <button className="small" onClick={(e) => { stop(e); setAsk(false); }}>No</button>
+    </span>
+  );
+}
+
+/** "Get more ideas" for one backlog group: a Claude run that adds checked rows to that table only. */
+function MoreIdeas({ niche, group }: { niche: string; group: string }) {
+  const { run, jobs, meta } = useLive();
+  const [count, setCount] = useState(5);
+  const job = Object.values(jobs).filter((j) => j.command === "ideas" && j.args?.niche === niche && j.args?.group === group)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0] ?? null;
+  const busy = job?.state === "running" || job?.state === "queued";
+  const enabled = meta?.settings.claudeRuns !== false;
+  return (
+    <div className="col" style={{ gap: 6 }}>
+      <div className="row" style={{ gap: 6 }}>
+        <select value={count} onChange={(e) => setCount(+e.target.value)} disabled={busy} title="How many new ideas">
+          {[3, 5, 10].map((c) => <option key={c} value={c}>{c}</option>)}
+        </select>
+        <button className="small" disabled={busy || !enabled} title={enabled ? "Claude adds new ideas to this group, each checked in the source library" : "Claude runs are off (Settings)"}
+          onClick={() => run("ideas", { niche, group, count })}>{busy ? "Getting ideas…" : "Get more ideas"}</button>
+      </div>
+      {job && (busy || !job.dismissed) && <ClaudeJobView j={job} />}
+    </div>
+  );
+}
 
 const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().split(/[\s_-]+/).slice(0, 4).join("-").replace(/[^a-z0-9-]/g, "");
 
@@ -78,7 +126,8 @@ export default function Ideas() {
     }
   }, [data, startLine, setParams]);
   const groups = useMemo(() => {
-    const g = new Map<string, BacklogCard[]>();
+    // every backlog table, in file order, even one left empty by discards (so it can be refilled)
+    const g = new Map<string, BacklogCard[]>((data?.groups ?? []).map((h) => [h, []]));
     for (const c of data?.cards ?? []) g.set(c.group, [...(g.get(c.group) ?? []), c]);
     return [...g.entries()];
   }, [data]);
@@ -111,11 +160,15 @@ export default function Ideas() {
         {!data.cards.length && <div className="empty">No backlog table for this niche (ideas/{niche}/backlog.md).</div>}
         {groups.map(([group, cards]) => (
           <div key={group} style={{ marginBottom: 14 }}>
-            <h4>{group}</h4>
+            <div className="row" style={{ alignItems: "flex-start" }}>
+              <h4 style={{ margin: "6px 0" }}>{group} <span className="faint small">({cards.filter((c) => !c.started).length} open)</span></h4>
+              <div className="right"><MoreIdeas niche={niche} group={group} /></div>
+            </div>
+            {!cards.length && <div className="empty">No ideas in this group. Get more ideas, or add rows with Edit backlog.</div>}
             <div className="grid3">
               {cards.map((c) => (
                 <div key={c.line} className="mini-card col" style={{ gap: 4, opacity: c.started ? 0.55 : 1 }}>
-                  <div className="row"><strong>{c.topic}</strong>{c.myth && <span className="badge plain">{c.myth}</span>}</div>
+                  <div className="row"><strong>{c.topic}</strong>{c.myth && <span className="badge plain">{c.myth}</span>}<DiscardIdea niche={niche} card={c} onDone={reload} /></div>
                   {c.everyoneKnows && <div className="small"><span className="faint">Everyone knows:</span> {c.everyoneKnows}</div>}
                   {c.reason && <div className="small"><span className="faint">Reason (to verify):</span> {c.reason}</div>}
                   {c.source && <div className="small"><span className="faint">Source:</span> {c.source}</div>}

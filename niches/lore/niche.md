@@ -31,6 +31,11 @@ Bite-sized shorts on gods, heroes and monsters from world mythology, told with w
 ## Off-limits topics
 - Comparing religions as better or worse; current religious politics
 
+## Sister niche
+- From 2026-11-26, Ramayana topics go to the `ramayan` niche ("Ramayan: the Why", same channel):
+  `niches/ramayan/`, backlog `ideas/ramayan/backlog.md`. Lore's own Ramayana videos (Kumbhakarna #11)
+  stay here.
+
 ## Script blueprint: "Every myth hides a reason" (approved 2026-11-21)
 Full writing guide (beats, hook patterns, sources, checklist, worksheet): `script-guide.md`.
 Idea backlog: `ideas/lore/backlog.md`.

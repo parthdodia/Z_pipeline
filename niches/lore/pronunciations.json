@@ -3,11 +3,27 @@
     "Arachne": {
       "status": "as-written"
     },
+    "Ariadne": {
+      "say": "air-ee-AD-nee",
+      "status": "approved"
+    },
+    "Asterius": {
+      "say": "uh-STEER-ee-us",
+      "status": "approved"
+    },
     "Athena": {
       "status": "as-written"
     },
+    "Athenian": {
+      "say": "uh-THEEN-ee-un",
+      "status": "approved"
+    },
     "Brahma": {
       "say": "BRUH-maa",
+      "status": "approved"
+    },
+    "Daedalus": {
+      "say": "DED-uh-lus",
       "status": "approved"
     },
     "Edda": {
@@ -31,8 +47,20 @@
       "say": "KUMBH-karn",
       "status": "approved"
     },
+    "Labyrinth": {
+      "say": "LAB-uh-rinth",
+      "status": "approved"
+    },
     "Loki": {
       "status": "as-written"
+    },
+    "Minos": {
+      "say": "MY-nus",
+      "status": "approved"
+    },
+    "Minotaur": {
+      "say": "MIN-uh-tore",
+      "status": "approved"
     },
     "Nidrasana": {
       "say": "nid-RAA-sun",
@@ -43,6 +71,14 @@
     },
     "Pandora": {
       "status": "as-written"
+    },
+    "Pasiphae": {
+      "say": "puh-SIF-uh-ee",
+      "status": "approved"
+    },
+    "Poseidon": {
+      "say": "puh-SIGH-dun",
+      "status": "approved"
     },
     "Prometheus": {
       "status": "as-written"

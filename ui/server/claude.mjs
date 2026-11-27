@@ -4,7 +4,7 @@
 import { HttpError, assertSlug } from "./security.mjs";
 import {
   exists, readText, readScript, scriptRel, ideaRel, voicedRel, finalFor, listNiches, niche, atomicWrite, setSection, backup, sbRel, readJsonSafe, paintings,
-  clips, artReadiness, planStatus, dossierRel, readDossier,
+  clips, artReadiness, planStatus, dossierRel, readDossier, openNames, namesRel, backlog, DISCARDED_HEADING,
 } from "./files.mjs";
 
 /** The lore dossier when it is approved and unchanged since (null otherwise). */
@@ -179,6 +179,37 @@ export const STAGES = {
       // a new video is written from its approved lore dossier; videos that already have a script keep working
       if (exists(dossierRel(n, slug)) ? !approvedDossier(n, slug) : !exists(scriptRel(n, slug)))
         throw new HttpError(409, "Research and approve the lore first (Lore tab).");
+    },
+  },
+  names: {
+    label: "Check names on the web",
+    // after the owner approves the script: how each unchecked name is really said, from sources on the web
+    tools: ({ n, slug }) => [
+      ...BASE, "WebSearch", "WebFetch", ...files(namesRel(n, slug)),
+      ...py(`scripts/voice/pronounce.py ${n} scan *`), ...py(`scripts/voice/pronounce.py ${n} test *`),
+    ],
+    prompt: ({ n, slug }) => {
+      const open = openNames(n, slug);
+      return [
+        `Check on the web how these names from the approved script ${scriptRel(n, slug)} are pronounced: ${open.join(", ")}.`,
+        "The narration is English, spoken by an English text-to-speech voice. For each name find the correct pronunciation:",
+        "- Hindu and Sanskrit names: the usual Hindi or Sanskrit pronunciation (a final short \"a\" is usually silent in Hindi: Ravana -> RAA-vun).",
+        "- Greek, Roman, Norse, Egyptian, Celtic, Japanese and other names: the standard English pronunciation that major English dictionaries give (what English-speaking viewers expect), and note the native pronunciation when it differs.",
+        "Use reliable sources and open them (WebFetch) before you rely on them: Merriam-Webster, Collins, Cambridge, Oxford/Lexico, Britannica, Wiktionary (IPA), Dictionary.com, university or museum pronunciation guides. Search first, open two or three good pages per name, and stop when two sources agree. Never invent a source, URL or IPA; when sources disagree or are thin, say so and set confidence to low.",
+        "Confidence decides what happens next: Studio approves \"high\" suggestions without the owner listening, so use high ONLY when at least two pages you opened give the same pronunciation and your respelling matches it syllable for syllable and in stress. Use medium when one good source gives it or sources differ slightly (stress, a vowel), low when they disagree or are thin. If unsure between two levels, pick the lower one.",
+        "Turn each pronunciation into a respelling in the project's format: hyphens split syllables (spoken as ONE word), CAPITALS mark the stressed syllable (none = first syllable stressed), pieces are read as English words (\"one\" sounds like \"wun\"). Example: raa-VUH-naa.",
+        "Set asWritten to true only when an ordinary English reading of the spelling already gives that pronunciation (Thor, Zeus); still give the respelling.",
+        "The name scanner also lists capitalised ordinary words (Latin, Tuesdays, Labyrinth) and possessives (Statius'). For an ordinary English word, set asWritten to true and confidence to high with a short note, without web searches; for a possessive, check the name itself but keep the word exactly as listed as the key.",
+        `Then make test clips so the owner can listen: run .venv/Scripts/python.exe scripts/voice/pronounce.py ${n} test <Word> "<respelling>" once per name (one Bash call each; add a second respelling only when the sources give two common ones).`,
+        `Write the results to ${namesRel(n, slug)} (keep entries already in it for other names) as JSON:`,
+        `{"checkedAt": "<ISO date>", "names": {"<Word>": {"say": "<respelling>", "ipa": "<IPA from a source, or null>", "asWritten": false, "confidence": "high|medium|low", "note": "<one sentence: origin and what the sources say>", "sources": [{"title": "<site: page>", "url": "<url you opened>"}]}}}`,
+        "Do not approve or keep any pronunciation yourself (Studio approves high-confidence ones after this run; the owner decides the rest), and do not edit the script.",
+      ].join("\n");
+    },
+    extra: () => "This run is not a skill: there is no gate. Stop when the file is written and the clips are made. The Summary line lists each name with its respelling and confidence.",
+    check: ({ n, slug }, _a, v) => {
+      if (!v.ok.scriptOk) throw new HttpError(409, "Approve the script first.");
+      if (!openNames(n, slug).length) throw new HttpError(409, "Every name in the script is already approved or kept as written.");
     },
   },
   art: {
@@ -375,7 +406,7 @@ export function buildClaude(args, ctx) {
     "--disallowedTools", ...DENY,
   );
   // Keep a copy of the files this run may rewrite (Studio backups, last 20 per file).
-  const mayRewrite = { research: [dossierRel(n, slug)], draft: [scriptRel(n, slug), ideaRel(n, slug)], storyboard: [sbRel(slug)], fill: [sbRel(slug)], briefs: [sbRel(slug)], art: [`art/videos/${slug}/art-notes.md`, "art/README.md"],
+  const mayRewrite = { research: [dossierRel(n, slug)], draft: [scriptRel(n, slug), ideaRel(n, slug)], names: [namesRel(n, slug)], storyboard: [sbRel(slug)], fill: [sbRel(slug)], briefs: [sbRel(slug)], art: [`art/videos/${slug}/art-notes.md`, "art/README.md"],
     publish: finalFor(slug) ? [`${finalFor(slug).folder}/upload-details.txt`, "FinalCut/README.md"] : [] }[args.stage] ?? [];
   for (const f of mayRewrite) if (exists(f)) backup(f);
   const what = focused ? `generate ${mode}${targets.length ? ` (${targets.length})` : ""}` : mode === "edit" ? `edit${targets.length ? ` ${targets.map((t) => t.split(":")[1]).join(", ")}` : ""}` : mode === "resume" && sessionId ? "changes" : mode === "fresh" ? "new run" : "start";
@@ -383,6 +414,56 @@ export function buildClaude(args, ctx) {
     cmd: "claude", argv, niche: n, slug, parser: "claude",
     label: `Claude: ${st.label} ${slug} (${what})`,
     display: `claude -p "${argv[1].split("\n")[0].slice(0, 80)}" --model ${model} … (${args.stage} tools only)`,
+  };
+}
+
+// ---------- "Get more ideas" (Ideas screen, one backlog group) ----------
+/**
+ * A niche-level run (no video): add new idea rows to one table of ideas/<niche>/backlog.md, each
+ * checked in the local source library. It may edit only that file; it never starts a video.
+ * args: { niche, group (a backlog table heading), count (1-10) }
+ */
+export function buildIdeasRun(args) {
+  if (!getSettings().claudeRuns) throw new HttpError(409, "Claude runs are turned off in Settings.");
+  const n = String(args.niche ?? "");
+  if (!listNiches().includes(n)) throw new HttpError(400, "unknown niche");
+  const bl = backlog(n);
+  if (!bl.path) throw new HttpError(404, `No backlog for ${n} (ideas/${n}/backlog.md).`);
+  const group = String(args.group ?? "");
+  if (!bl.groups.includes(group)) throw new HttpError(400, "That backlog group is not in the file (reload the page).");
+  const count = Number(args.count ?? 5);
+  if (!Number.isInteger(count) || count < 1 || count > 10) throw new HttpError(400, "count: 1 to 10");
+  const rel = bl.path;
+  const guide = exists(`niches/${n}/script-guide.md`) ? `niches/${n}/script-guide.md` : null;
+  const prompt = [
+    `Get more ideas for the "${n}" niche: add ${count} new idea rows to the end of the table under the heading "${group}" in ${rel}. Change nothing else in the file (no other table, row, heading or note).`,
+    `Read first: ${rel} (every row in every table, the "Already on the channel" notes and the "${DISCARDED_HEADING.replace(/^#+\s*/, "")}" list), niches/${n}/niche.md${guide ? `, and section 1 of ${guide} (what makes a topic work)` : ""}.`,
+    "Each new idea is a famous story, event or choice from this part of the story whose WHY is a good question, and the answer is a reason the source text itself gives (a character's own words, or the narration). Favour moments most viewers know and few could explain. No duplicates or near-duplicates of any row in any table, any discarded idea, or any video already on the channel.",
+    "Check each idea in the local source library before adding it: node scripts/sources/search.mjs \"<words>\" (add --work <id> for the niche's main text, e.g. ramayan-griffith), then node scripts/sources/show.mjs <id> <ref> to read the passage. Use the web only for a part of the text the library does not have, and then name the page in Source. Never invent a ref, quote or reason: if you cannot find the passage, mark the Source \"to locate\" or leave the idea out. A search that finds nothing does not prove the text lacks something.",
+    "Row format: the same columns as the table, in the same order. Topic: two or three plain words, unique in the file; Studio turns them into the video's slug (\"Kaikeyi exile\" -> kaikeyi-exile). Myth: as in the other rows. Everyone knows: the famous moment. The reason: the why the text gives (it stays \"to verify\" until the lore dossier checks it). Source to open: the work and refs, ending \"; read\" if you opened the passage with show.mjs, \"; found\" if only search hits, \"; to locate\" otherwise. Hook idea: a \"Why ...?\" question that names the character, 16 words or fewer, in *italics*. Watch out for: other versions to name, sensitivity, or sheet reuse; may be empty. No | characters inside a cell; keep it one valid markdown table.",
+    `End with one line that starts with "Summary:" and lists the topics you added.`,
+  ].join("\n\n");
+  const system = [
+    "You are running headless from Pipeline Studio's Ideas screen. The owner reads your output later and cannot answer you during this run.",
+    `Only these tools are allowed: Read, Glob, Grep, the source library scripts, web search and fetch, and Edit on ${rel}. Anything else is refused. Do not start a video or write any other file.`,
+    "To read a file use Read; to find files use Glob; to search use Grep. Shell commands: the Bash tool, ONE command per call, from the project root; never cd, never ; && || | or redirection.",
+  ].join("\n");
+  const model = getSettings().models.ideas ?? DEFAULT_MODELS.ideas;
+  backup(rel);
+  const argv = [
+    "-p", prompt,
+    "--model", model,
+    "--output-format", "stream-json", "--verbose",
+    "--permission-mode", "dontAsk",
+    "--append-system-prompt", system,
+    "--allowedTools", ...BASE, "WebSearch", "WebFetch", `Edit(${rel})`,
+    ...both("node scripts/sources/search.mjs *"), ...both("node scripts/sources/show.mjs *"),
+    "--disallowedTools", ...DENY,
+  ];
+  return {
+    cmd: "claude", argv, niche: n, slug: null, parser: "claude",
+    label: `Claude: Get more ideas, ${n} · ${group.slice(0, 60)} (${count})`,
+    display: `claude -p "Get more ideas: ${group.slice(0, 60)}" --model ${model} … (backlog only)`,
   };
 }
 

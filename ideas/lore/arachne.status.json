@@ -46,7 +46,7 @@
       "hash": "sha1:681cb63e0f65b79de38b4199f358dc15bf4dd148"
     },
     "kit": {
-      "approvedAt": "2026-11-25T17:59:18.491Z"
+      "approvedAt": "2026-11-27T02:29:11.841Z"
     }
   },
   "history": [
@@ -288,6 +288,11 @@
     {
       "at": "2026-11-25T17:59:21.750Z",
       "event": "marked uploaded 2026-11-25",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T02:29:11.842Z",
+      "event": "kit approved",
       "by": "owner"
     }
   ],

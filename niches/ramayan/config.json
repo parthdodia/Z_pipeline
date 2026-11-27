@@ -1,0 +1,79 @@
+{
+  "name": "ramayan",
+  "format": {
+    "minSec": 35,
+    "maxSec": 70,
+    "wordsPerSecond": 2.4,
+    "maxHookWords": 16,
+    "maxOnScreenWords": 8,
+    "maxSentenceWords": 22,
+    "maxPaintings": 10,
+    "visualTypes": [
+      "text",
+      "stat",
+      "figure",
+      "scene",
+      "painting",
+      "clip"
+    ]
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "tts": {
+    "engine": "kokoro",
+    "voice": "af_nicole",
+    "speed": 1.2,
+    "lang": "en-us",
+    "align": "whisper"
+  },
+  "accuracy": {
+    "sourcesRequired": true,
+    "acceptableSources": "Valmiki Ramayana is the baseline: in published translation (Griffith 1870-74 in the local library, id ramayan-griffith; other published translations, e.g. valmiki.iitk.ac.in, Wisdom Library). Later tellings are allowed but always named in the script: Ramcharitmanas (Tulsidas), Adhyatma Ramayana, Kamba Ramayanam, the Puranas. TV, film and popular retellings are labelled as tradition, never scripture. Encyclopedias and university or museum pages for context. Blogs, fan wikis and AI summaries never count as a source."
+  },
+  "language": {
+    "bannedPhrases": [
+      "in today's video",
+      "let's dive in",
+      "game-changer",
+      "delve",
+      "you won't believe",
+      "smash that like button",
+      "unlock the secrets",
+      "in this fast-paced world",
+      "myth busted",
+      "debunk",
+      "the real story",
+      "fake"
+    ],
+    "blockedTopics": [
+      "Babri",
+      "Ram Mandir",
+      "BJP",
+      "Congress",
+      "election",
+      "Hindutva"
+    ]
+  },
+  "bookends": {
+    "intro": {
+      "file": "niches/lore/voice/intro.wav",
+      "text": "Have you ever wondered why?",
+      "pauseAfterSec": 0.4,
+      "video": "niches/lore/video/intro.mp4",
+      "videoEndsWithScene": true,
+      "videoVolume": 0,
+      "captions": false
+    }
+  },
+  "music": {
+    "file": "niches/lore/music/lore-ambience.wav",
+    "volume": 0.1,
+    "license": "own: synthesized by scripts/music/make_ambience.py (tanpura drone, pad, temple bells), 2026-11-22 (shared with the lore niche)"
+  }
+}

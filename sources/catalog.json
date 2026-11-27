@@ -143,6 +143,55 @@
       }
     },
     {
+      "id": "ramayana-sanskrit",
+      "myth": "indian",
+      "author": "Valmiki",
+      "work": "Rāmāyaṇa (Sanskrit original, all seven kandas)",
+      "translator": null,
+      "year": null,
+      "language": "sa",
+      "rights": "The Sanskrit epic itself is ancient (public domain). Sanskrit Wikisource transcription under the Wikimedia terms of use (CC BY-SA 4.0): credit \"Sanskrit text: Wikisource\" when quoting. The pages do not name the printed edition they were typed from (first entered 2005-2016); their sarga counts are those of the southern vulgate that Griffith also follows (Ayodhya 119, Yuddha 128). Check a verse against a second edition (e.g. valmiki.iitk.ac.in) before using it.",
+      "format": "wikisource",
+      "origin": "https://sa.wikisource.org/w/api.php",
+      "link": "https://sa.wikisource.org/wiki/%E0%A4%B5%E0%A4%BE%E0%A4%B2%E0%A5%8D%E0%A4%AE%E0%A5%80%E0%A4%95%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D",
+      "refs": "kanda.sarga.shloka in the Sanskrit numbering (1 Bala, 2 Ayodhya, 3 Aranya, 4 Kishkindha, 5 Sundara, 6 Yuddha, 7 Uttara; e.g. 2.9.2 = Ayodhya Kanda, sarga 9, shloka 2). Sarga numbers mostly match Griffith's cantos, shloka numbers do not match his passage numbers: match by content. Search in Devanagari (कैकेयी).",
+      "read": {
+        "book": "रामायणम्",
+        "verses": true,
+        "sargaPrefix": "सर्गः ",
+        "kandas": [
+          [
+            "बालकाण्डम्",
+            77
+          ],
+          [
+            "अयोध्याकाण्डम्",
+            119
+          ],
+          [
+            "अरण्यकाण्डम्",
+            75
+          ],
+          [
+            "किष्किन्धाकाण्डम्",
+            67
+          ],
+          [
+            "सुन्दरकाण्डम्",
+            68
+          ],
+          [
+            "युद्धकाण्डम्",
+            128
+          ],
+          [
+            "उत्तरकाण्डम्",
+            111
+          ]
+        ]
+      }
+    },
+    {
       "id": "budge-legends",
       "myth": "egyptian",
       "author": "E. A. Wallis Budge (ed., tr.)",

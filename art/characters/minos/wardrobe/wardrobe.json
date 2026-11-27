@@ -1,0 +1,24 @@
+{
+  "character": "minos",
+  "sheet": "minos-wardrobe-v1.png",
+  "made": "2026-11-26, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / the-minotaur, history QCY0DmaqMQnl7DSBFYWl, resource ZCYpo3nhUu2fGz8CFIOf",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (11 pieces), named copies in items/",
+  "sets": {
+    "court": "royal court dress: robe-crimson, cloak-bronze-gold, crown-gold-circlet",
+    "battle": "battle dress for his war on Athens at sea: tunic-war-wine-red, cuirass-bronze, helmet-crested, shield-bronze-waves",
+    "shared": "wreath-laurel, sword-bronze, libation-bowl, sceptre"
+  },
+  "items": {
+    "robe-crimson": { "file": "items/robe-crimson.png", "kind": "garment", "set": "court", "description": "Long royal robe of deep crimson-red wool, short sleeves, narrow woven gold border at neck, sleeves and hem (came out about calf-length)", "basis": "design choice from the approved storyboard plan (paintings 1, 3, 5: 'a long deep-red robe'); the texts give no clothing" },
+    "cloak-bronze-gold": { "file": "items/cloak-bronze-gold.png", "kind": "garment", "set": "court", "description": "Bronze-gold cloak with a darker bronze wave-pattern border and a round gold brooch at the collar (came out shoulder-to-knee, cape-like, not long)", "basis": "design choice from the approved storyboard plan (painting 1: 'bronze-gold sea-wind in his cloak'); the texts give no clothing" },
+    "crown-gold-circlet": { "file": "items/crown-gold-circlet.png", "kind": "jewellery", "set": "court", "description": "Narrow circlet of hammered gold with a row of small pointed gold leaves", "basis": "design choice from the approved storyboard plan (paintings 1, 3, 5: 'crowned', 'gold circlet'); king of Crete [S1 3.1.2-3.1.3], but no text opened names a crown" },
+    "tunic-war-wine-red": { "file": "items/tunic-war-wine-red.png", "kind": "garment", "set": "battle", "description": "Short war tunic of dark wine-red linen, short sleeves, plain bronze-brown border", "basis": "design choice; Minos made war on Athens and was 'master of the sea' [S1 3.15.8], no armour or clothing described" },
+    "cuirass-bronze": { "file": "items/cuirass-bronze.png", "kind": "armour", "set": "battle", "description": "Bronze muscle cuirass with a hanging skirt of dark leather strips with bronze studs", "basis": "design choice (his war on Athens [S1 3.15.8]); no armour in the texts opened" },
+    "helmet-crested": { "file": "items/helmet-crested.png", "kind": "helmet", "set": "battle", "description": "Bronze helmet with long cheek-pieces and a tall dark crimson horsehair crest", "basis": "design choice (his war on Athens [S1 3.15.8]); no helmet in the texts opened" },
+    "shield-bronze-waves": { "file": "items/shield-bronze-waves.png", "kind": "armour", "set": "battle", "description": "Round bronze shield, raised rim, embossed rings of stylised sea waves", "basis": "design choice; the wave rings nod to 'master of the sea' [S1 3.15.8]" },
+    "wreath-laurel": { "file": "items/wreath-laurel.png", "kind": "jewellery", "set": "shared", "description": "Round wreath of fresh green laurel and olive leaves tied with a thin red ribbon", "basis": "[S1 3.15.7] at the sacrifice on Paros 'he threw away the garland from his head'; plan painting 2-prayer: 'a wreath of green leaves'; leaf kind is a design choice" },
+    "sword-bronze": { "file": "items/sword-bronze.png", "kind": "weapon", "set": "shared", "description": "Bronze short sword with a gold hilt, sheathed in a dark-red leather scabbard with a gold chape, on a leather shoulder strap", "basis": "design choice (a king and war leader [S1 3.15.8]); no weapon in the texts opened" },
+    "libation-bowl": { "file": "items/libation-bowl.png", "kind": "prop", "set": "shared", "description": "Shallow round bronze libation bowl on a low foot", "basis": "Minos sacrifices to Poseidon [S1 3.1.3] and on Paros [S1 3.15.7]; plan painting 2-prayer: 'a priest's bronze bowl' on the altar; look is a design choice" },
+    "sceptre": { "file": "items/sceptre.png", "kind": "prop", "set": "shared", "description": "Long royal sceptre of dark polished wood with a gold band at the base and a round gold finial (very thin at this scale)", "basis": "design choice (king and lawgiver [S1 3.1.2]); no sceptre in the texts opened" }
+  }
+}

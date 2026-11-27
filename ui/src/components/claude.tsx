@@ -5,8 +5,8 @@ import { checkCredits, checkedWhen } from "./credits";
 import { useJobsFor, useLive } from "../live";
 import { CopyButton, JobLog, JobState, Modal, Progress } from "./ui";
 
-export type ClaudeStage = "research" | "draft" | "art" | "storyboard" | "fill" | "briefs" | "publish";
-const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Research the lore", draft: "Draft script", art: "Run art", storyboard: "Build storyboard plan", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit" };
+export type ClaudeStage = "research" | "draft" | "names" | "art" | "storyboard" | "fill" | "briefs" | "publish";
+const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Research the lore", draft: "Draft script", names: "Check names on the web", art: "Run art", storyboard: "Build storyboard plan", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit" };
 
 /** Latest Claude job for this video and stage. */
 export function useClaudeJob(slug: string, stage: ClaudeStage) {

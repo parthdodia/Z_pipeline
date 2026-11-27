@@ -4,6 +4,7 @@ import { useLive, useJobsFor } from "../../live";
 import { CheckLines, JobInline } from "../../components/ui";
 import { ClaudeRun, RequestChanges } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
+import { NamesSection } from "./Names";
 
 const SECTIONS: { key: string; label: string; raw: (s: any) => string }[] = [
   { key: "title", label: "Title", raw: (s) => s.title },
@@ -79,6 +80,7 @@ export function ScriptTab({ v, reload, niche, slug }: TabProps) {
   const editBtn = (k: string) => editing !== k && <button className="small right" onClick={() => setEditing(k)}>Edit</button>;
   const ed = (k: string) => editing === k && <SectionEditor path={s.path} section={k} initial={SECTIONS.find((x) => x.key === k)!.raw(s)} onDone={() => { setEditing(null); reload(); }} />;
   return (
+    <div className="col">
     <div className="grid2" style={{ gridTemplateColumns: "1.4fr 1fr" }}>
       <div className="col">
         <div className="panel">
@@ -121,7 +123,7 @@ export function ScriptTab({ v, reload, niche, slug }: TabProps) {
               ? <button disabled={!!busy} onClick={() => call("script", { action: "clear" }, "Script back to draft")}>Back to draft</button>
               : <button className="primary" disabled={!!busy} onClick={() => call("script", { action: "approve" }, "Script approved")}>{busy ? "Checking…" : "Approve script"}</button>}
           </div>
-          <p className="small faint" style={{ marginTop: 8 }}>Approve runs check-script first and refuses on errors. Names are checked on the Names card.</p>
+          <p className="small faint" style={{ marginTop: 8 }}>Approve runs check-script first and refuses on errors, then Claude checks the names on the web and Studio approves the high-confidence ones (below).</p>
         </div>
         <div className="panel">
           <div className="panel-head"><h3>Checks</h3></div>
@@ -133,6 +135,8 @@ export function ScriptTab({ v, reload, niche, slug }: TabProps) {
           <ClaudeRun v={v} niche={niche} slug={slug} stage="draft" label="Redraft script" chat={`/draft ${niche} ideas/${niche}/${slug}.md`} disabledReason={draftBlocked} />
         </div>
       </div>
+    </div>
+    <NamesSection v={v} niche={niche} slug={slug} />
     </div>
   );
 }

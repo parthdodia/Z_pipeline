@@ -103,7 +103,7 @@ browser (React) ◄── SSE pushes; board refreshes live
 |---|---|---|
 | Idea | `ideas/<n>/<slug>.md`, or a backlog row | Start (owner) |
 | Script | `<slug>.script.md`, `## Status` draft / approved | **Approve script** (owner) |
-| Names | every name from `namesIn(narration)` is `approved`/`as-written` in `pronunciations.json` | **Approve each name** (owner) |
+| Names | every name from `namesIn(narration)` is `approved`/`as-written` in `pronunciations.json`; shown on the Script card | High-confidence web suggestions: Studio by default; the rest: **Approve each name** or **Approve all** (owner) |
 | Art | `art/videos/<slug>/scene-*.png` (painting niches; skipped otherwise) | **Approve sheets, then paintings** |
 | Storyboard | `storyboards/<slug>.storyboard.json` valid | **Approve storyboard** |
 | Voice | `.voiced.storyboard.json` + `.voice-report.md` | (report reviewed) |
@@ -148,6 +148,18 @@ hook). **Start this video** asks for a slug, writes `ideas/<n>/<slug>.md` (topic
 point + the script-guide worksheet, prefilled from the row), creates `status.json`, and the
 card moves to the Idea column. The backlog row gets a `→ started <slug>` marker.
 
+Added 2026-11-26:
+- **Discard** (top right of each backlog card, on the Ideas screen and in the board's Backlog list;
+  two clicks): `POST /api/backlog/:niche/discard {line, topic}` removes the row (both must still match)
+  and lists the topic under `## Discarded ideas` at the end of the file. Started rows can't be
+  discarded. Studio keeps a backup of the file.
+- **Get more ideas** (next to each group heading, 3, 5 or 10): the `ideas` job, a headless Claude
+  run (model setting "Get more ideas", Sonnet by default) that may edit only the niche's backlog
+  file. It reads the file (existing rows, discarded ideas, videos on the channel), checks each new
+  idea in the source library (`search.mjs`, `show.mjs`; web only for what the library lacks), and
+  adds rows to the end of that group's table. Its cost goes in the credits ledger as "Backlog ideas".
+  Groups stay visible when empty, so a group can be refilled.
+
 ---
 
 ## 5. Screens
@@ -167,8 +179,7 @@ Backlog cards sit at the top of the Idea column (collapsed group).
 |---|---|---|
 | Overview | Stage timeline, history, next step, credits spent | Archive/restore |
 | Idea | The idea file + worksheet | Edit, Draft script (Claude) |
-| Script | Title, 3 hooks (chosen marked), narration with word count and estimated length, sources, notes, `check-script` results inline | Edit (§6), Run checks, **Approve**, Request changes (Claude) |
-| Names | Every name: status, respelling, play as-written / each test / compare | Test respellings (`pronounce.py test`), **Approve this one**, Keep as written |
+| Script | Title, 3 hooks (chosen marked), narration with word count and estimated length, sources, notes, `check-script` results inline; below it the **Names** section (no separate card since 2026-11-26; `…/names` links open the Script card, whose state shows the names once the script is approved): every name's status, respelling, the web check's suggestion (respelling, IPA, confidence, note, source links), play as-written / each test / compare | Edit (§6), Run checks, **Approve**, Request changes (Claude); names: Test respellings (`pronounce.py test`), **Approve this one**, Keep as written, **Approve all** (shows the list first: each open name's web suggestion, or keep as written where the check found it fine, else a `testing` respelling; names without a suggestion stay open), Check names on the web (Claude) |
 | Art | Character sheets used; scene paintings grid; old/ set-aside; art-notes | Run art (Claude, with credit confirm), **Approve** / Set aside / Repaint note per painting |
 | Storyboard | Scene list: painting thumb, narration (read-only), visual type, motion, focus, title/caption, duration; validator results | Edit visual fields, Validate, Build storyboard (Claude), **Approve**, Open in Remotion Studio |
 | Sound (was Voice) | Voice report (rendered), per-scene audio players, flagged words; Music: track in use, this video's tracks | Run voice (`make_voice.py`); make a track (`make_ambience.py`), use it, set its volume |
@@ -255,6 +266,7 @@ Every save keeps a backup in `ui/state/backups/<path>/<timestamp>` (last 20 per 
 | Stage | Allowed tools |
 |---|---|
 | draft | Read, Write/Edit in `ideas/<n>/`, WebSearch, WebFetch, `Bash(node scripts/check-script.mjs *)`, `Bash(node scripts/check-niche.mjs *)`, pronounce.py `scan`/`test` |
+| names | Read, WebSearch, WebFetch, Write/Edit only `ideas/<n>/<slug>.names.json`, pronounce.py `scan`/`test`. Starts by itself when the owner approves a script with unchecked names (Claude runs on); no skill and no gate. Writes suggestions with sources and makes test clips; never approves or keeps. When the run ends, Studio (`autoApproveNames`, owner's choice 2026-11-26) approves each still-open name whose suggestion is `confidence: "high"`: `pron-approve` when it has a respelling and two or more opened source URLs, `pron-keep` when `asWritten`; logged in the video's history. Medium and low stay for the owner. Default model Sonnet. |
 | art | Read, Write/Edit in `art/`, OpenArt generate/get/folder tools, WebFetch, image download to `art/videos/<slug>/` |
 | storyboard | Read, Write in `storyboards/` and `renderer/public/assets/<slug>/`, `make_depth.py`, `validate-storyboard.mjs` |
 | publish | Read, Write in `FinalCut/<NN>-<name>/`, `make_thumbnail.py` |

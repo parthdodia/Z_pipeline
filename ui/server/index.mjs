@@ -13,8 +13,9 @@ import { setOnFinish, jobsFor, failedCount, readLog, markRecovered } from "./job
 import { needsYouTotal } from "./board.mjs";
 import { getSettings } from "./settings.mjs";
 import { afterClaude } from "./claude.mjs";
+import { recordJob } from "./credits.mjs";
 import { requestCreditCheck } from "./openart.mjs";
-import { afterTune, archiveSuperseded } from "./edits.mjs";
+import { afterTune, archiveSuperseded, autoApproveNames } from "./edits.mjs";
 import { listNiches } from "./files.mjs";
 import { slugsIn, evaluate } from "./board.mjs";
 
@@ -149,6 +150,10 @@ setOnFinish((job) => {
   if ((job.command === "preview" || job.command === "final") && job.state === "failed" && rescueRender(job)) return;
   if (job.command === "music" && job.state === "ok") { try { afterTune(job); } catch (e) { console.error("after tune:", e.message); } }
   if (job.command === "claude") { try { afterClaude(job); } catch (e) { console.error("after Claude run:", e.message); } }
+  // "Get more ideas" has no video (afterClaude needs one): only its cost goes in the ledger
+  if (job.command === "ideas") { try { recordJob(job); } catch (e) { console.error("credit ledger:", e.message); } }
+  // a web check of the names: high-confidence suggestions are approved by default (the owner's choice)
+  if (job.command === "claude" && job.args?.stage === "names") { try { autoApproveNames(job); } catch (e) { console.error("auto-approve names:", e.message); } }
   // an art edit replaces images with new versions: the earlier versions go to old/ so only the newest shows
   if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "edit" && job.startedAt) {
     try { archiveSuperseded(job.args.slug, Date.parse(job.startedAt)); } catch (e) { console.error("archive after edit:", e.message); }

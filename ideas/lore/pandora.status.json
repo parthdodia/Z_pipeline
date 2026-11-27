@@ -36,7 +36,7 @@
       "hash": "sha1:be0ffad5cceea3278c05bdc49107b273b8792337"
     },
     "kit": {
-      "approvedAt": "2026-11-24T14:52:19.640Z"
+      "approvedAt": "2026-11-27T02:29:19.550Z"
     }
   },
   "history": [
@@ -203,6 +203,11 @@
     {
       "at": "2026-11-24T16:32:35.647Z",
       "event": "painting approved: scene-2-price.mask-preview.jpg",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T02:29:19.550Z",
+      "event": "kit approved",
       "by": "owner"
     }
   ],

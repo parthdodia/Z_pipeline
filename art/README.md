@@ -95,6 +95,10 @@ each clip prompt:
 | Loki | `characters/loki/loki-sheet-v1.png` (neutral, ochre tunic) + `wardrobe/` (5 items: tunic, short cloak, flax net, sky-shoes x2) | Waiting for the owner's approval (sleipnir video) |
 | Svadilfari (the builder's stallion) | `characters/svadilfari/svadilfari-sheet-v1.png` (dark bay draught horse, four legs, rope-trace harness) | Waiting for the owner's approval (sleipnir video, 2026-11-25) |
 | Thor | `characters/thor/thor-sheet-v1.png` (neutral, oatmeal tunic) + `wardrobe/` (5 items: tunic, belt of strength, Mjolnir, iron gauntlets x2) | Waiting for the owner's approval (sleipnir video). Prompts that name "Thor, god of thunder" can be refused by the model's safety filter |
+| Minos | `characters/minos/minos-sheet-v1.png` (neutral, stone-grey chiton) + `wardrobe/` (11 items: court robe, cloak, gold circlet; war tunic, cuirass, crested helmet, shield; shared laurel wreath, sword, libation bowl, sceptre) | Waiting for the owner's approval (the-minotaur video, 2026-11-26) |
+| Poseidon's bull | `characters/poseidon-s-bull/poseidon-s-bull-sheet-v1.png` (neutral, unadorned dark chestnut bull) + `wardrobe/` (9 pieces: herd halter, lead rope, bell collar; offering gold horn sheaths x2, fillets, garland, sea-blue back-cloth; shared nose ring) | Waiting for the owner's approval (the-minotaur video) |
+| The Minotaur (Asterius) | `characters/the-minotaur/the-minotaur-sheet-v1.png` (bull head, man's body, sackcloth wrap) | Waiting for the owner's approval (the-minotaur video) |
+| Theseus | `characters/theseus/theseus-sheet-v1.png` (olive-green tunic, belt, sandals, empty hands) | Waiting for the owner's approval (the-minotaur video) |
 
 Cost note (2026-11-23): GPT Image 2.5 Flare image2image, 9:16, 2k, medium now costs 24 credits
 with one reference and **38 with two** (was 30).

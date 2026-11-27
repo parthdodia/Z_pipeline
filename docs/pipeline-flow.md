@@ -58,6 +58,19 @@ Lore settings (`niches/lore/config.json`):
 | Sources | Indian, Greek, Norse and Egyptian primary texts in published translation (`accuracy.acceptableSources`) |
 | Output | 1080x1920 portrait, 30 fps |
 
+**Ramayan settings** (`niches/ramayan/`, from 2026-11-26): the "Ramayan: the Why" series on the same
+channel. Every Ramayana topic now goes here: the reason the text gives for a famous event or choice.
+
+| Setting | Value |
+|---|---|
+| Same as lore | `format`, `theme` (so thumbnails and captions match), voice `af_nicole` at 1.2, the intro (lore's files, by path), the default music (lore's, by path), FinalCut numbering |
+| Different | its own `niche.md` with the series rules (the why must be in the text; every version named; explain, don't excuse), `script-guide.md`, backlog `ideas/ramayan/backlog.md`, `pronunciations.json` (seeded from lore's approved Hindu names) |
+| Outro | **none for now** (owner, 2026-11-26): videos end on the last story line |
+| Sources | Valmiki as the baseline (`ramayan-griffith`, books 1-6); later tellings named. Book 7 and the Ramcharitmanas are not in the library yet |
+| Blocked words | current-politics words (`language.blockedTopics`); never the trending film's title or cast |
+| The verse | the dossier's `## The verse`: the Sanskrit shloka where the reason is spoken, from `ramayana-sanskrit` (Sanskrit Wikisource, all seven kandas), checked letter for letter by `check-dossier`, approved with the lore. It opens the YouTube and lore descriptions (Devanagari, transliteration, ref, Griffith's lines, meaning); the video is unchanged |
+| Slugs | plain and unique across all niches (`kaikeyi-exile`); no shared prefix, since FinalCut folders take the slug's first word. In Studio, pick `ramayan` in the niche dropdown |
+
 ## 1. Lore dossier, then the script
 
 **Idea:** Studio's Ideas screen (backlog card → **Start this video**) writes `ideas/<niche>/<slug>.md`
@@ -242,8 +255,8 @@ In the video's FinalCut folder:
 
 | File | Contents |
 |---|---|
-| `upload-details.txt` | YouTube: title (< ~60 characters) + 2 alternatives, description in the channel's format (story from the script's sources only, `📜 Sources` line, ~20-25 hashtags), Tags (~15), settings. Instagram: shorter caption, at most 5 hashtags |
-| `thumbnail-vertical-1080x1920.jpg`, `thumbnail-16x9-1280x720.jpg` | `scripts/publish/make_thumbnail.py`: the painting that sells the story; 2-4 catchy words true to the video, one key word large in `*stars*`; Cinzel |
+| `upload-details.txt` | Lore description: the whole story told fresh from the dossier, with the title and ~20-25 hashtags (for the long-form video or a pinned comment). YouTube: title (< ~60 characters) + 2 alternatives, a brief description based on the script in fresh words (format of `12-pandora`, `📜 Sources` line, hashtags), Tags (~15), settings (incl. Related video). Instagram: a brief caption from the script with ~15-20 hashtags, under 2,200 characters. Studio shows the three boxes with copy, edit and Rewrite (Claude, that box only) |
+| `thumbnail-vertical-1080x1920.jpg`, `thumbnail-16x9-1280x720.jpg` | `scripts/publish/make_thumbnail.py`: the painting that sells the story; 2-4 catchy words true to the video, one key word large in `*stars*`; Cinzel, white-to-yellow with a thick dark outline, placed between about 55% and 79% of the height so the phone grids show it (old thumbnails move to the folder's `old/`); Studio's Kit card previews it at grid size |
 
 **▶ Gate: kit approval.** The owner uploads; the pipeline never posts. Studio: **Mark uploaded** (date and
 links), then about 7 days later **Record results** (views, average % viewed, likes, comments, subs).
@@ -407,3 +420,8 @@ npm run render -- ../storyboards/<slug>.voiced.storyboard.json
 
 Next ideas: `ideas/lore/backlog.md`. From the next video on, recurring characters who change outfit
 get a neutral sheet and a wardrobe.
+
+New niche `ramayan` set up 2026-11-26 (`check-niche` passes). Backlog in `ideas/ramayan/backlog.md`,
+produced by cluster (Ayodhya, Lanka, Kishkindha and Hanuman); first video planned: `kaikeyi-exile`.
+Before wave 2 (Ravana and Kailash, the ten heads, Sita's exile, the Lakshman rekha), book 7 and the
+Ramcharitmanas must be added to `sources/`.

@@ -2,12 +2,13 @@ import { Link } from "react-router-dom";
 import { media, fmtSec, type BacklogCard, type Card, type NeedsYou } from "../api";
 import { useData, useLive } from "../live";
 import { CardBadges } from "../components/ui";
+import { DiscardIdea } from "./Ideas";
 
 interface BoardData { niche: string; cards: Card[]; backlog: BacklogCard[]; needsYou: NeedsYou }
 
 export default function Board() {
   const { niche, archive, meta } = useLive();
-  const { data, error } = useData<BoardData>(`/board?niche=${encodeURIComponent(niche)}`);
+  const { data, error, reload } = useData<BoardData>(`/board?niche=${encodeURIComponent(niche)}`);
   // uploaded videos leave the board; they are listed on the Uploaded page (top bar)
   const columns = (meta?.columns ?? []).filter((c) => c.key !== "uploaded");
   if (error) return <div className="callout err">{error}</div>;
@@ -33,9 +34,12 @@ export default function Board() {
                   <details className="backlog-group">
                     <summary>Backlog ({openBacklog.length})</summary>
                     {openBacklog.slice(0, 30).map((b) => (
-                      <Link key={b.line} to={`/ideas?start=${b.line}`} className="mini-card" style={{ display: "block", color: "var(--text)" }} title={b.reason}>
-                        <strong>{b.topic}</strong>{b.myth && <span className="faint"> · {b.myth}</span>}
-                      </Link>
+                      <div key={b.line} className="mini-card row" style={{ gap: 4 }}>
+                        <Link to={`/ideas?start=${b.line}`} style={{ color: "var(--text)", flex: 1, minWidth: 0 }} title={b.reason}>
+                          <strong>{b.topic}</strong>{b.myth && <span className="faint"> · {b.myth}</span>}
+                        </Link>
+                        <DiscardIdea niche={niche} card={b} onDone={reload} />
+                      </div>
                     ))}
                   </details>
                 )}

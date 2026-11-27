@@ -51,32 +51,49 @@ for (const [sid, lib] of Object.entries(libOf)) {
   else if (!readPassages(lib)) errors.push(`${sid}: library work "${lib}" is not downloaded (node scripts/sources/fetch.mjs ${lib})`);
 }
 let quotesChecked = 0;
-d.story.forEach((line, n) => {
-  const quotes = [...line.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  if (!quotes.length) return;
-  for (const c of line.matchAll(/\[(S\d+)\s*([^\]]*)\]/g)) {
-    const lib = libOf[c[1]];
-    const ps = lib ? readPassages(lib) : null;
-    if (!ps) continue;
-    const range = c[2].trim().split(/[\s,;]/)[0];
-    if (!range) { errors.push(`story line ${n + 1}: ${c[1]} is a library source; cite where (e.g. [${c[1]} 6.216-221])`); continue; }
-    const [a, b0] = range.split("-");
-    const b = b0 && !b0.includes(".") && a.includes(".") ? a.split(".").slice(0, -1).concat(b0).join(".") : b0 ?? a;
-    const i = refIndex(ps, a), j = Math.max(i, refIndex(ps, b));
-    if (i < 0) { errors.push(`story line ${n + 1}: ${c[1]} ${range} is not a ref in ${lib} (it runs ${ps[0].ref} to ${ps.at(-1).ref})`); continue; }
-    const near = normalizeForQuote(ps.slice(Math.max(0, i - 2), j + 3).map((p) => p.text).join(" "));
-    for (const q of quotes) for (const part of q.split(/\.\.\.|…/).map((x) => x.trim()).filter((x) => x.split(/\s+/).length >= 3)) {
-      quotesChecked++;
-      const nq = normalizeForQuote(part);
-      if (near.includes(nq)) continue;
-      // where is it, if anywhere?
-      let at = null;
-      const has = (k) => normalizeForQuote(ps.slice(k, k + 6).map((p) => p.text).join(" ")).includes(nq);
-      for (let k = 0; k < ps.length && !at; k++) if (has(k)) { while (k + 1 < ps.length && has(k + 1)) k++; at = ps[k].ref; }
-      errors.push(`story line ${n + 1}: the quote "${part.slice(0, 50)}" is not in ${lib} at ${range}${at ? `; it is at ${at}` : "; it is not in that work at all (check the words)"}`);
+/** Check every "quote" in `lines` against the library work its [S# ref] names (label: "story line", "verse line"). */
+function checkLibraryQuotes(lines, label) {
+  lines.forEach((line, n) => {
+    const quotes = [...line.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    if (!quotes.length) return;
+    for (const c of line.matchAll(/\[(S\d+)\s*([^\]]*)\]/g)) {
+      const lib = libOf[c[1]];
+      const ps = lib ? readPassages(lib) : null;
+      if (!ps) continue;
+      const range = c[2].trim().split(/[\s,;]/)[0];
+      if (!range) { errors.push(`${label} ${n + 1}: ${c[1]} is a library source; cite where (e.g. [${c[1]} 6.216-221])`); continue; }
+      const [a, b0] = range.split("-");
+      const b = b0 && !b0.includes(".") && a.includes(".") ? a.split(".").slice(0, -1).concat(b0).join(".") : b0 ?? a;
+      const i = refIndex(ps, a), j = Math.max(i, refIndex(ps, b));
+      if (i < 0) { errors.push(`${label} ${n + 1}: ${c[1]} ${range} is not a ref in ${lib} (it runs ${ps[0].ref} to ${ps.at(-1).ref})`); continue; }
+      const near = normalizeForQuote(ps.slice(Math.max(0, i - 2), j + 3).map((p) => p.text).join(" "));
+      for (const q of quotes) for (const part of q.split(/\.\.\.|…/).map((x) => x.trim()).filter((x) => x.split(/\s+/).length >= 3)) {
+        quotesChecked++;
+        const nq = normalizeForQuote(part);
+        if (near.includes(nq)) continue;
+        // where is it, if anywhere?
+        let at = null;
+        const has = (k) => normalizeForQuote(ps.slice(k, k + 6).map((p) => p.text).join(" ")).includes(nq);
+        for (let k = 0; k < ps.length && !at; k++) if (has(k)) { while (k + 1 < ps.length && has(k + 1)) k++; at = ps[k].ref; }
+        errors.push(`${label} ${n + 1}: the quote "${part.slice(0, 50)}" is not in ${lib} at ${range}${at ? `; it is at ${at}` : "; it is not in that work at all (check the words)"}`);
+      }
     }
-  }
-});
+  });
+}
+checkLibraryQuotes(d.story, "story line");
+
+// "## The verse" (optional): the original verse shown in the upload kit. Its "Verse:" line must quote a
+// library source, so the words are checked letter for letter (Devanagari included) before anyone sees them.
+if (d.has("the verse") && d.verse.some((l) => /^none\b/i.test(l))) warnings.push("'The verse': none chosen for this video (the kit opens without a verse)");
+else if (d.has("the verse")) {
+  const verseLine = d.verse.find((l) => /^verse:/i.test(l));
+  if (!verseLine) errors.push("'The verse' has no '- Verse: \"<the verse>\" — [S# ref]' line, or '- none: <why>'");
+  else if (!/"[^"]+"/.test(verseLine)) errors.push("'The verse': put the verse in double quotes so it can be checked");
+  else if (![...verseLine.matchAll(/\[(S\d+)[^\]]*\]/g)].some((m) => libOf[m[1]])) errors.push("'The verse': the Verse line must cite a library source ([S# 2.9.2], a source marked (library: <id>)) so its words are checked");
+  for (const l of d.verse) for (const id of [...l.matchAll(/\[(S\d+)[^\]]*\]/g)].map((m) => m[1]))
+    if (!d.ids.includes(id)) errors.push(`'The verse' cites ${id}, which is not under Sources`);
+  checkLibraryQuotes(d.verse, "verse line");
+}
 
 if (!["draft", "approved"].includes(d.status)) errors.push(`'Status' must be draft or approved, found "${d.status}"`);
 else if (d.status === "draft") warnings.push("status is draft; it needs your approval before the script is written");

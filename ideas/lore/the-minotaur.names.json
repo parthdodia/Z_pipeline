@@ -1,0 +1,100 @@
+{
+  "checkedAt": "2026-11-26",
+  "names": {
+    "Minotaur": {
+      "say": "MIN-uh-tore",
+      "ipa": "/ˈmɪnəˌtɔɹ/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Greek origin (Minotauros); Wiktionary and Dictionary.com both give US MIN-uh-tawr with first-syllable stress (a UK/also form with MY-nuh-tor exists).",
+      "sources": [
+        {"title": "Dictionary.com: Minotaur", "url": "https://www.dictionary.com/browse/Minotaur"},
+        {"title": "Wiktionary: Minotaur", "url": "https://en.wiktionary.org/wiki/Minotaur"}
+      ]
+    },
+    "Poseidon": {
+      "say": "puh-SIGH-dun",
+      "ipa": "/pəˈsaɪdn̩/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Greek god of the sea (Poseidon); both sources stress the second syllable: puh-SY-dn (Dictionary.com also lists poh-SY-dn).",
+      "sources": [
+        {"title": "Dictionary.com: Poseidon", "url": "https://www.dictionary.com/browse/Poseidon"},
+        {"title": "Wiktionary: Poseidon", "url": "https://en.wiktionary.org/wiki/Poseidon"}
+      ]
+    },
+    "Minos": {
+      "say": "MY-nus",
+      "ipa": "/ˈmaɪnəs/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Greek king of Crete (Minos); both sources give MY-nus with first-syllable stress (an alternative ending -nos exists).",
+      "sources": [
+        {"title": "Dictionary.com: Minos", "url": "https://www.dictionary.com/browse/Minos"},
+        {"title": "Wiktionary: Minos", "url": "https://en.wiktionary.org/wiki/Minos"}
+      ]
+    },
+    "Pasiphae": {
+      "say": "puh-SIF-uh-ee",
+      "ipa": "/pəˈsɪfəˌi/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Greek (Pasiphae); both sources stress the second syllable: puh-SIF-uh-ee (Wiktionary lists small variants in the last two syllables).",
+      "sources": [
+        {"title": "Dictionary.com: Pasiphae", "url": "https://www.dictionary.com/browse/Pasiphae"},
+        {"title": "Wiktionary: Pasiphae", "url": "https://en.wiktionary.org/wiki/Pasiphae"}
+      ]
+    },
+    "Labyrinth": {
+      "say": "LAB-uh-rinth",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word, read as written; no web check made.",
+      "sources": []
+    },
+    "Asterius": {
+      "say": "uh-STEER-ee-us",
+      "ipa": "/əˈstɪəriəs/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Greek name of the Minotaur (Asterios/Asterion); only Wikipedia gave it (uh-STEER-ee-us); no dictionary entry found (Merriam-Webster and Collins blocked, Wiktionary has no page).",
+      "sources": [
+        {"title": "Wikipedia: Asterius (mythology)", "url": "https://en.wikipedia.org/wiki/Asterius_(mythology)"}
+      ]
+    },
+    "Athenian": {
+      "say": "uh-THEEN-ee-un",
+      "ipa": "/əˈθiːniən/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "From Athens; both sources stress the second syllable: uh-THEE-nee-un.",
+      "sources": [
+        {"title": "Dictionary.com: Athenian", "url": "https://www.dictionary.com/browse/Athenian"},
+        {"title": "Wiktionary: Athenian", "url": "https://en.wiktionary.org/wiki/Athenian"}
+      ]
+    },
+    "Ariadne": {
+      "say": "air-ee-AD-nee",
+      "ipa": "/ˌæɹiˈædni/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Greek (Ariadne); both sources give ar-ee-AD-nee with stress on the third syllable, but the voice reads the first vowel as 'air' (close, not exact).",
+      "sources": [
+        {"title": "Dictionary.com: Ariadne", "url": "https://www.dictionary.com/browse/Ariadne"},
+        {"title": "Wiktionary: Ariadne", "url": "https://en.wiktionary.org/wiki/Ariadne"}
+      ]
+    },
+    "Daedalus": {
+      "say": "DED-uh-lus",
+      "ipa": "/ˈdɛdələs/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Greek (Daidalos); both sources list DED-uh-lus and DEED-uh-lus (Wiktionary also DAY-duh-lus), so the vowel of the first syllable varies; alternative DEED-uh-lus also has a test clip.",
+      "sources": [
+        {"title": "Dictionary.com: Daedalus", "url": "https://www.dictionary.com/browse/Daedalus"},
+        {"title": "Wiktionary: Daedalus", "url": "https://en.wiktionary.org/wiki/Daedalus"}
+      ]
+    }
+  }
+}

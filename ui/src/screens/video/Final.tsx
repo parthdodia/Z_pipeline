@@ -5,16 +5,51 @@ import { CopyButton, JobInline } from "../../components/ui";
 import { ClaudeRun, RequestChanges } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 
+/**
+ * The vertical thumbnail as the phone grids show it, at about phone size: YouTube's channel grid crops a
+ * Short to about 310:515 (top and bottom trimmed), Instagram shows the whole 9:16; both put a views
+ * label at the bottom left.
+ */
+function GridPreview({ src }: { src: string }) {
+  const tile = (w: number, h: number, label: string, name: string) => (
+    <div className="col" style={{ gap: 4 }}>
+      <span className="small faint">{name}</span>
+      <div style={{ width: w, height: h, overflow: "hidden", position: "relative", borderRadius: 3, background: "#000" }}>
+        <img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        <span style={{ position: "absolute", left: 6, bottom: 6, color: "#fff", fontSize: 11, textShadow: "0 0 3px #000, 0 0 2px #000" }}>{label}</span>
+      </div>
+    </div>
+  );
+  return (
+    <div className="col" style={{ gap: 6, marginTop: 10 }}>
+      <span className="small muted">In the phone grid (about real size): can you read the text?</span>
+      <div className="row" style={{ alignItems: "flex-start" }}>
+        {tile(124, 206, "24 views", "YouTube")}
+        {tile(123, 218, "◉ 37", "Instagram")}
+      </div>
+    </div>
+  );
+}
+
+// Character limits of the upload screens (YouTube title 100, description 5,000; Instagram caption 2,200).
+const LIMITS: Record<string, number> = { title: 100, description: 5000, lore: 5000, caption: 2200 };
+const SUB_LABEL: Record<string, string> = { lore: "", title: "Title", description: "Description", tags: "Tags (the separate Tags box under “Show more”)", caption: "Caption" };
+
 function DetailSection({ path, sec, onSaved }: { path: string; sec: any; onSaved: () => void }) {
   const { toast } = useLive();
   const [edit, setEdit] = useState(false);
   const [text, setText] = useState(sec.text);
+  const len = [...sec.text.trim()].length;
+  const limit = LIMITS[sec.key];
+  const tags = (sec.text.match(/#[\p{L}\p{N}_]+/gu) ?? []).length;
   return (
-    <div className="panel">
-      <div className="panel-head">
-        <h3>{sec.label}</h3>
-        {sec.key === "title" && <span className="small muted">{[...sec.text.trim()].length} characters</span>}
-        {sec.key === "caption" && <span className="small muted">{(sec.text.match(/#\w+/g) ?? []).length} hashtags (Instagram allows 5)</span>}
+    <div className="col" style={{ gap: 6 }}>
+      <div className="row small">
+        {SUB_LABEL[sec.key] && <strong>{SUB_LABEL[sec.key]}</strong>}
+        {sec.key === "tags"
+          ? <span className="muted" style={len > 500 ? { color: "var(--err)" } : undefined}>{len} / 500 characters</span>
+          : limit && <span className="muted" style={len > limit ? { color: "var(--err)" } : undefined}>{len.toLocaleString()} / {limit.toLocaleString()} characters</span>}
+        {tags > 0 && sec.key !== "title" && <span className="muted">· {tags} hashtags</span>}
         <span className="right row">
           <CopyButton text={sec.text.trim()} />
           {!edit && <button className="small" onClick={() => { setText(sec.text); setEdit(true); }}>Edit</button>}
@@ -22,7 +57,7 @@ function DetailSection({ path, sec, onSaved }: { path: string; sec: any; onSaved
       </div>
       {edit ? (
         <div className="col">
-          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={sec.key === "description" ? 14 : 5} />
+          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={sec.key === "lore" ? 20 : sec.key === "description" || sec.key === "caption" ? 12 : 4} />
           <div className="row">
             <button className="primary" onClick={async () => {
               try { await put("/file", { path, section: sec.key, body: text }); toast("Saved; kit approval cleared", "ok"); setEdit(false); onSaved(); }
@@ -31,7 +66,39 @@ function DetailSection({ path, sec, onSaved }: { path: string; sec: any; onSaved
             <button onClick={() => setEdit(false)}>Cancel</button>
           </div>
         </div>
-      ) : <pre className="small">{sec.text}</pre>}
+      ) : <pre className="small" style={{ whiteSpace: "pre-wrap" }}>{sec.text}</pre>}
+    </div>
+  );
+}
+
+// The three kit boxes. "Rewrite" asks the publish run to redo only that box (the other boxes, the
+// thumbnails and the rest of the file stay as they are).
+const GROUPS: { key: string; title: string; hint: string; rewrite: string }[] = [
+  { key: "lore", title: "Lore description", hint: "the whole story with its title and hashtags, for the long-form video's description or a pinned comment",
+    rewrite: "Rewrite only the LORE DESCRIPTION section of upload-details.txt (skill step 3), from the approved lore dossier. Change nothing else in the file and make no thumbnails." },
+  { key: "youtube", title: "YouTube", hint: "the Short's title, a brief description from the script in fresh words, hashtags and tags",
+    rewrite: "Rewrite only the YouTube DESCRIPTION section of upload-details.txt (skill step 4): a brief description based on the approved script, in fresh words (never the script's sentences or phrasing), in the format of FinalCut/12-pandora. Keep the title, tags and everything else; make no thumbnails." },
+  { key: "instagram", title: "Instagram", hint: "a brief caption from the script with hashtags, under 2,200 characters",
+    rewrite: "Rewrite only the Instagram CAPTION section of upload-details.txt (skill step 6): brief, based on the approved script in fresh words, with hashtags, under 2,200 characters. Change nothing else in the file and make no thumbnails." },
+];
+
+function KitGroup({ g, secs, v, niche, slug, path, onSaved }: { g: typeof GROUPS[number]; secs: any[]; v: any; niche: string; slug: string; path: string; onSaved: () => void }) {
+  const { run } = useLive();
+  const job = useJobsFor(slug).find((j) => j.command === "claude" && (j.state === "running" || j.state === "queued"));
+  const enabled = v.claude?.enabled !== false;
+  return (
+    <div className="panel">
+      <div className="panel-head">
+        <h3>{g.title}</h3>
+        <span className="small muted">{g.hint}</span>
+        <span className="right row">
+          <button className="small" disabled={!enabled || !!job} title={!enabled ? "Claude runs are off (Settings)" : job ? "A Claude run is in progress" : undefined}
+            onClick={() => run("claude", { stage: "publish", niche, slug, mode: "resume", message: g.rewrite })}>Rewrite (Claude)</button>
+        </span>
+      </div>
+      <div className="col" style={{ gap: 14 }}>
+        {secs.map((sec) => <DetailSection key={sec.key} path={path} sec={sec} onSaved={onSaved} />)}
+      </div>
     </div>
   );
 }
@@ -70,6 +137,10 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
           <div className="row thumbs" style={{ alignItems: "flex-start" }}>
             {f?.thumbs.map((t: any) => <a key={t.path} href={media(t.path, t.mtime)} target="_blank" rel="noopener noreferrer"><img src={media(t.path, t.mtime)} alt={t.path} /></a>)}
           </div>
+          {(() => {
+            const vert = f?.thumbs?.find((t: any) => /vertical/.test(t.path));
+            return vert ? <GridPreview src={media(vert.path, vert.mtime)} /> : null;
+          })()}
           <details style={{ marginTop: 10 }}>
             <summary className="small">Remake thumbnails</summary>
             <div className="col" style={{ marginTop: 8 }}>
@@ -81,7 +152,7 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
               <label className="field">Lines (| between lines, *stars* for the big word): 2-4 famous words people know and search for<input value={th.lines} onChange={(e) => setTh({ ...th, lines: e.target.value })} placeholder="PANDORA'S|*BOX*" /></label>
               <label className="field">Name label (optional)<input value={th.name} onChange={(e) => setTh({ ...th, name: e.target.value })} placeholder="only if the name is not in the text" /></label>
               <button disabled={!f || !th.painting || !th.lines.trim()} onClick={() => run("thumbs", { slug, ...th })}>Make thumbnails</button>
-              <span className="small faint">Replaces the two thumbnail images in the FinalCut folder; the kit approval is cleared because the files change.</span>
+              <span className="small faint">Makes new thumbnails in the FinalCut folder (the current ones move to its old/ folder); the kit approval is cleared because the files change.</span>
               {lastThumbs && <JobInline id={lastThumbs.id} />}
             </div>
           </details>
@@ -124,7 +195,13 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
           <ClaudeRun v={v} niche={niche} slug={slug} stage="publish" label={f?.details ? "Remake kit" : "Make kit"} chat={`/publish storyboards/${slug}.voiced.storyboard.json`} disabledReason={versions.length ? null : "Render the final first"} />
           {f?.details && <><hr /><RequestChanges v={v} niche={niche} slug={slug} stage="publish" placeholder="e.g. Shorter title; thumbnail text THE BROTHER|*AWAKE*|ALL ALONG." /></>}
         </div>
-        {f?.details?.sections?.map((sec: any) => <DetailSection key={sec.key} path={f.details.path} sec={sec} onSaved={reload} />)}
+        {f?.details?.sections && !f.details.sections.some((s: any) => s.group === "lore") && (
+          <div className="callout small">This kit has no lore description box yet (kits made before 2026-11-26). Remake the kit, or use Request changes, to add one.</div>
+        )}
+        {f?.details?.sections && GROUPS.map((g) => {
+          const secs = f.details.sections.filter((s: any) => s.group === g.key);
+          return secs.length ? <KitGroup key={g.key} g={g} secs={secs} v={v} niche={niche} slug={slug} path={f.details.path} onSaved={reload} /> : null;
+        })}
         {f?.details && !f.details.sections && <div className="panel"><pre className="small">{f.details.text}</pre></div>}
         {v.status.uploaded && <Results v={v} niche={niche} slug={slug} reload={reload} />}
       </div>

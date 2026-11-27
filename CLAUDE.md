@@ -28,8 +28,11 @@ Full step-by-step flow, settings and commands: `docs/pipeline-flow.md`.
    translation), each line with its [S#] source, versions, believed-vs-sources, what the text says about the
    characters -> `ideas/<niche>/<slug>.sources.md`. I approve it before the script (Studio: Lore card).
 3. `/draft <niche> <idea>`  3 hooks + script, written only from the approved dossier (no new research; Sources cite
-   its [S#] ids) -> `ideas/<niche>/<slug>.script.md` (status draft -> approved); names checked with `/pronounce`
-   before approval. Videos made before dossiers keep their old scripts.
+   its [S#] ids) -> `ideas/<niche>/<slug>.script.md` (status draft -> approved). When I approve the
+   script, Studio looks up each unchecked name on the web (Claude "names" run: respelling, IPA, sources ->
+   `ideas/<niche>/<slug>.names.json`, plus test clips). Studio then approves the high-confidence ones by
+   default (two opened sources agree, or fine as written); I approve the rest on the Script card (one by one
+   or Approve all). Videos made before dossiers keep their old scripts.
 4. `/storyboard <script>`   the storyboard plan: scenes + visuals; for painted niches each painting is a
    planned placeholder (`visual.plan`: id, brief, figures, clip candidate; at most `format.maxPaintings`)
    -> `storyboards/<slug>.storyboard.json`. I approve the plan before any art is made.
@@ -37,8 +40,9 @@ Full step-by-step flow, settings and commands: `docs/pipeline-flow.md`.
    then optional AI clips for the plan's 2-3 clip candidates -> `art/` (painted niches; paid OpenArt credits);
    then `/storyboard fill <script>` (Studio: Art tab, box 6) puts the approved paintings in (depth maps, camera; no new gate).
 6. `/produce <storyboard>`  voice, captions, intro/outro, music, preview, then final -> `FinalCut/<NN>-<name>/<slug>-vN.mp4`
-7. `/publish <voiced>`      upload kit in the same folder: `upload-details.txt` (YouTube title, description,
-   tags, settings; Instagram caption with at most 5 hashtags) + two thumbnails
+7. `/publish <voiced>`      upload kit in the same folder: `upload-details.txt` (lore description = the whole
+   story with title and hashtags; YouTube title, a brief description based on the script in fresh words, tags,
+   settings; a brief Instagram caption with hashtags) + two thumbnails
    (`scripts/publish/make_thumbnail.py`). I upload; never post anything for me.
 
 ## Files
@@ -123,7 +127,9 @@ approval covers the plan and on-screen text, not the filled-in picture settings.
   exception is the music level (`audio.musicVolume`, `musicGapVolume`), which Studio's Preview card writes
   to both storyboards after the owner sets it live; the final renders with it.
 - Fix a mispronounced name in pronunciations.json, never by respelling the script. I approve each
-  pronunciation after listening; never approve one for me.
+  pronunciation after listening; never approve one for me. The one exception (my choice, 2026-11-26):
+  after Studio's web check, Studio itself approves the high-confidence suggestions and records it in the
+  video's history. Claude (in chat or a Studio run) still never approves or keeps a pronunciation.
 - Whenever a script has Hindu or Sanskrit names (or any non-English names), always check their
   pronunciation with `/pronounce` before any voice step; every name must end up `approved` or
   `as-written`. The checks warn about names that are not.
