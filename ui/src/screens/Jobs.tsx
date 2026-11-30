@@ -8,7 +8,8 @@ export default function Jobs() {
   const nav = useNavigate();
   const { jobs, toast } = useLive();
   const list = Object.values(jobs).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  const sel = id ? jobs[id] : list[0];
+  // plain /jobs (the Jobs tab): the job going on now, else the newest one (owner, 2026-11-30)
+  const sel = id ? jobs[id] : list.find((j) => j.state === "running") ?? list[0];
   const act = async (what: string, jid: string) => {
     try { const r = await post(`/jobs/${jid}/${what}`); if (what === "retry" && r.id) nav(`/jobs/${r.id}`); }
     catch (e: any) { toast(e.message, "err"); }

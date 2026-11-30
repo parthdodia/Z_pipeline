@@ -49,7 +49,7 @@ function TopBar() {
   const c = meta?.credits;
   return (
     <header className="topbar">
-      <Link to="/" className="brand">Pipeline Studio</Link>
+      <Link to="/" className="brand"><img src="/brand/logo-small.svg?v=3" alt="" width={28} height={28} />LoreScroll Studios</Link>
       <nav className="nav">
         <NavLink to="/" end>Board</NavLink>
         <NavLink to="/ideas">Ideas</NavLink>

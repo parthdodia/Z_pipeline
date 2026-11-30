@@ -1,7 +1,11 @@
 {
   "words": {
     "Brahma": {
-      "say": "BRUH-maa",
+      "say": "BRUHM-HAA",
+      "status": "approved"
+    },
+    "Dasharatha": {
+      "say": "DUH-shuh-ruth",
       "status": "approved"
     },
     "Indra": {
@@ -12,9 +16,22 @@
       "say": "in-DRAA-sun",
       "status": "approved"
     },
+    "Kausalya": {
+      "say": "kow-SHUL-yaa",
+      "status": "approved"
+    },
+    "King": {
+      "status": "as-written"
+    },
     "Kumbhakarna": {
       "say": "KUMBH-karn",
       "status": "approved"
+    },
+    "Lord": {
+      "status": "as-written"
+    },
+    "MAN": {
+      "status": "as-written"
     },
     "Nidrasana": {
       "say": "nid-RAA-sun",
@@ -23,12 +40,47 @@
     "Rama": {
       "status": "as-written"
     },
+    "Ramayan": {
+      "say": "raa-MAA-yun",
+      "status": "approved"
+    },
+    "Ramayana": {
+      "say": "raa-MAA-yun",
+      "status": "approved"
+    },
     "Ravana": {
       "say": "RAA-vun",
       "status": "approved"
     },
     "Saraswati": {
       "say": "suh-RUSS-vuh-tee",
+      "status": "approved"
+    },
+    "Sarju": {
+      "say": "SUR-joo",
+      "status": "approved"
+    },
+    "Shravan": {
+      "say": "SHRAH-vun",
+      "status": "approved"
+    },
+    "Tamasa": {
+      "say": "tum-SAA",
+      "status": "approved"
+    },
+    "The": {
+      "status": "as-written"
+    },
+    "Valmiki": {
+      "say": "vaal-MEE-kee",
+      "status": "approved"
+    },
+    "Vishnu": {
+      "say": "VISH-noo",
+      "status": "approved"
+    },
+    "ādikavi": {
+      "say": "aa-dee-k-uh-vee",
       "status": "approved"
     }
   }

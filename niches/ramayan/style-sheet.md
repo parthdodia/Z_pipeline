@@ -26,6 +26,18 @@ spaced.
 
 ## On-screen text
 - Short phrases in gold capitals, never full sentences. One emphasised word at most.
+- **Context labels on most scenes (owner, 2026-11-30):** about two thirds of the scenes carry a 1-5 word label
+  that orients a viewer with the sound off: the moment, the time, the place or who (Dasharatha: "THE
+  CONFESSION" / "SIXTH NIGHT OF RAMA'S EXILE", "YEARS EARLIER", "THE SARJU, IN THE RAINS", "A HERMIT'S SON",
+  "THE CURSE", "YEARS LATER"); verdict and callback scenes may echo their key words. True to the dossier, never
+  a new claim. The hook, the death or climax line and the verse scene stay clean of labels.
+- **The verse on screen (owner, 2026-11-27):** the dossier's Sanskrit verse appears once, in the scene
+  where it is spoken or named: `title` = first half-verse (ending `।`), `caption` = second (ending `॥`),
+  exactly as in the dossier. The renderer draws Devanagari in Nirmala UI at 46 px, gold over cream, two
+  rows at the top, clear of faces (first used: Valmiki, the "measure" scene). Every video with a dossier
+  verse shows it (owner, 2026-11-30: the Ravana video's first final left it out): the script's line that
+  carries it is marked at `/draft` ("VERSE ON SCREEN" under Sources), and validate-storyboard refuses a
+  storyboard without it (`format.verseOnScreen`). Dasharatha: the father's curse, scene `verse`.
 
 ## Captions
 - Uppercase serif, 3-4 words, current word highlighted in pale gold.

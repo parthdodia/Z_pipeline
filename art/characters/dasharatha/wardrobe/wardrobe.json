@@ -1,0 +1,25 @@
+{
+  "character": "dasharatha",
+  "sheet": "dasharatha-wardrobe-v1.png",
+  "made": "2026-11-30, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / dasharatha-curse, history gcj00ghkr4XIm75ZAVxE, resource W0CuPtvNG3pSv7mGCiIH",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (11 pieces), named copies in items/",
+  "sets": {
+    "hunt": "the young prince's hunting outfit, crimson and saffron: prince-hunting-tunic, hunting-turban, archer-bracer",
+    "night": "the old king's night dress in the palace, ivory, crimson and maroon: old-king-night-robe, night-shawl",
+    "court": "the king's court dress, saffron, crimson and gold with rubies: royal-dhoti, royal-upper-cloth, crown-gold-ruby",
+    "shared": "necklace-gold-ruby, sword-red-scabbard, bow-and-quiver"
+  },
+  "items": {
+    "prince-hunting-tunic": { "file": "items/prince-hunting-tunic.png", "kind": "garment", "set": "hunt", "description": "Knee-length short-sleeved hunting tunic of deep crimson cotton with saffron-orange borders at hem and sleeves, a wide saffron sash at the waist with one long hanging end, and a short dark-maroon shoulder cape with a gold clasp at the neck", "basis": "design choice; the text gives only that he hunted at night in the rains from his car with bow and shafts [S1 2.63.3-2.63.4]; clothes not stated" },
+    "hunting-turban": { "file": "items/hunting-turban.png", "kind": "headwear", "set": "hunt", "description": "Compact wrapped turban of saffron-orange cloth with a crimson band and a gold sun-disc clasp at the front", "basis": "design choice (sun-disc for the solar line of Ikshvaku); not in the text" },
+    "archer-bracer": { "file": "items/archer-bracer.png", "kind": "prop", "set": "hunt", "description": "Single laced dark-brown leather archer's forearm guard", "basis": "design choice for 'An archer prince who shoots by sound' [S1 2.63.3]" },
+    "old-king-night-robe": { "file": "items/old-king-night-robe.png", "kind": "garment", "set": "night", "description": "Long loose ankle-length night robe of ivory-cream cotton with long wide sleeves, deep crimson borders at neck, front, cuffs and hem, tied at the waist with a crimson sash (the cut carries a tiny dark speck at its bottom-right corner)", "basis": "design choice; the text has him in bed at midnight [S1 2.63.1, 2.64.14-2.64.17], clothes not stated" },
+    "night-shawl": { "file": "items/night-shawl.png", "kind": "garment", "set": "night", "description": "Large soft shawl of muted maroon wool with a thin gold border, draped (the cut carries a thin red sliver of the upper cloth at its bottom-left edge)", "basis": "design choice; not in the text" },
+    "royal-dhoti": { "file": "items/royal-dhoti.png", "kind": "garment", "set": "court", "description": "Ankle-length pleated dhoti of saffron-orange silk with a broad crimson-and-gold woven border at the hem", "basis": "design choice; not in this video's text (for later videos of the series)" },
+    "royal-upper-cloth": { "file": "items/royal-upper-cloth.png", "kind": "garment", "set": "court", "description": "Long upper cloth of crimson silk with gold stripes and a gold woven border, hanging in a drape (the cut carries a sliver of the night robe's hem at its top-left and a gold speck at its bottom-left)", "basis": "design choice; not in the text" },
+    "crown-gold-ruby": { "file": "items/crown-gold-ruby.png", "kind": "jewellery", "set": "court", "description": "Tall tiered gold crown with a pointed finial, set with rubies, a radiant gold sun-disc on its front", "basis": "design choice (the sun-disc for the solar line; rubies keep it apart from Rama's emerald crown); not in the text" },
+    "necklace-gold-ruby": { "file": "items/necklace-gold-ruby.png", "kind": "jewellery", "set": "shared", "description": "Broad collar necklace of linked square gold plaques set with rubies, with a ruby teardrop pendant", "basis": "design choice; not in the text" },
+    "sword-red-scabbard": { "file": "items/sword-red-scabbard.png", "kind": "prop", "set": "shared", "description": "Straight sword in a dark-red lacquered scabbard with a gold hilt and gold tip, laid diagonally (the cut carries the tips of the quiver's arrows at its bottom edge)", "basis": "design choice; not in the text" },
+    "bow-and-quiver": { "file": "items/bow-and-quiver.png", "kind": "prop", "set": "shared", "description": "Long recurved hunting bow of dark lacquered wood with gold-bound grip and tips, strung, with a crimson-leather quiver with gold bands and a gold sun-disc, full of white-fletched arrows, lying across it: one piece by design (the cut carries the sword's gold tip at its top right and a gold speck of the necklace pendant at its top left; the bow is thin at this scale)", "basis": "'Armed with my bow ... An archer prince who shoots by sound', 'I threw to earth my shafts and bow' [S1 2.63.3, 2.63.7]; the look is a design choice" }
+  }
+}

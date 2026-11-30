@@ -1,0 +1,24 @@
+{
+  "character": "valmiki",
+  "sheet": "valmiki-wardrobe-v1.png",
+  "made": "2026-11-26, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / valmiki-first-verse, history i4Q2mVG9yqTMeACBEdQz, resource KJY0Byu8hTP2ImSzf1kC",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (11 pieces), named copies in items/",
+  "sets": {
+    "river": "river and bathing dress of a forest hermit: wrap-bark-cloth, girdle-bark, upper-cloth-undyed",
+    "hermitage": "hermitage dress: dhoti-ochre, shawl-ochre, sandal-wooden-left, sandal-wooden-right",
+    "shared": "water-pot-gourd, rudraksha-beads, antelope-skin-mat, staff-bamboo"
+  },
+  "items": {
+    "wrap-bark-cloth": { "file": "items/wrap-bark-cloth.png", "kind": "garment", "set": "river", "description": "Knee-length lower wrap of rough tree-bark cloth, layered strips of red-brown and tan bark, frayed lower edge", "basis": "design choice from the approved storyboard plan (1-hook-hen animate: 'his bark-cloth wrap'); the text names only a bark girdle [S1 1.2.1]" },
+    "girdle-bark": { "file": "items/girdle-bark.png", "kind": "garment", "set": "river", "description": "Thick twisted rope belt of brown bark fibre, knotted, two short frayed hanging ends", "basis": "[S1 1.2.1-1.2.2] the 'zone of bark' Bharadvaja hands him and he ties at his waist to bathe; plan 2-river: 'a bark-cloth girdle tied at his waist'; look is a design choice" },
+    "upper-cloth-undyed": { "file": "items/upper-cloth-undyed.png", "kind": "garment", "set": "river", "description": "Short upper cloth of rough undyed oatmeal cotton, folded, frayed fringe at both ends", "basis": "design choice (plan 2-river: 'a plain hermit's wrap'); not in the text" },
+    "dhoti-ochre": { "file": "items/dhoti-ochre.png", "kind": "garment", "set": "hermitage", "description": "Long wrap of faded saffron-ochre handspun cotton, plain, front pleats (came out about calf-length; asked ankle-length)", "basis": "design choice (a hermit sage [S1 1.1.2]); the text gives no clothing beyond the bark girdle" },
+    "shawl-ochre": { "file": "items/shawl-ochre.png", "kind": "garment", "set": "hermitage", "description": "Long upper shawl of faded ochre cotton with a narrow deep rust-brown striped border, loosely draped", "basis": "design choice; not in the text" },
+    "sandal-wooden-left": { "file": "items/sandal-wooden-left.png", "kind": "garment", "set": "hermitage", "description": "Plain carved wooden sandal: flat sole with one round wooden toe knob (one of a pair)", "basis": "design choice (hermit's wooden sandals); not in the text" },
+    "sandal-wooden-right": { "file": "items/sandal-wooden-right.png", "kind": "garment", "set": "hermitage", "description": "Plain carved wooden sandal: flat sole with one round wooden toe knob (one of a pair)", "basis": "design choice (hermit's wooden sandals); not in the text" },
+    "water-pot-gourd": { "file": "items/water-pot-gourd.png", "kind": "prop", "set": "shared", "description": "Hermit's water pot of dark brown dried gourd, round body, short spout, arched handle of twisted fibre (the cut carries a small sliver of the ochre dhoti hem at its top-right corner)", "basis": "plan 2-river ('a water pot in his hand') and 9-verse ('a little water pot'); he bathes and pours offerings [S1 1.2.2]; gourd look is a design choice" },
+    "rudraksha-beads": { "file": "items/rudraksha-beads.png", "kind": "jewellery", "set": "shared", "description": "Loop of dark brown rudraksha prayer beads on a cord with a small tassel", "basis": "design choice (he prays at the river [S1 1.2.2]); no beads in the text" },
+    "antelope-skin-mat": { "file": "items/antelope-skin-mat.png", "kind": "prop", "set": "shared", "description": "Spotted tawny antelope-skin meditation mat, roughly rectangular with natural edges", "basis": "design choice for 9-verse (he sits in meditation [S1 1.3.2]); a deer-hide is among the hermits' gifts to Kusa and Lava [S1 1.4.4], not named as his" },
+    "staff-bamboo": { "file": "items/staff-bamboo.png", "kind": "prop", "set": "shared", "description": "Long plain knotted bamboo walking staff, pale yellow-brown (thin at this scale)", "basis": "design choice; not in the text" }
+  }
+}

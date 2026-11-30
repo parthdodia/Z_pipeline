@@ -8,15 +8,15 @@ import {
 import {
   exists, readText, readJsonSafe, listDir, listNiches, niche, readScript, ideaRel, scriptRel, pronunciations, dossierRel, readDossier,
   pronunciationClips, paintings, clips, artExtras, charactersFor, characters, sbRel, voicedRel, reportRel, previewRel, previewMix, finalFor,
-  finalFolders, parseUploadDetails, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
-  nameResearch, researchFor, namesRel,
+  storyboardDrift, finalFolders, parseUploadDetails, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
+  nameResearch, researchFor, namesRel, handAdded, addedRel,
 } from "./files.mjs";
 import { evaluate, board, needsYouTotal, COLUMNS, STAGES, uploadedVideos } from "./board.mjs";
 import { slugsIn } from "./board.mjs";
 import {
   enqueue, listJobs, getJob, cancel, retry, dismiss, readLog, jobsFor, failedCount, lastRun, runningCount, musicPending,
 } from "./jobs.mjs";
-import { saveFile, gate, setAside, markUploaded, addResult, newIdea, discardBacklog, makeTune, tuneStyle } from "./edits.mjs";
+import { saveFile, gate, setAside, markUploaded, addResult, newIdea, discardBacklog, discardVideo, makeTune, tuneStyle, editNames, setSeriesTune } from "./edits.mjs";
 import { subscribe, broadcast } from "./events.mjs";
 import { requestCreditCheck } from "./openart.mjs";
 import { getSettings, saveSettings, getCredits, saveCredits } from "./settings.mjs";
@@ -78,6 +78,8 @@ function videoDetails(n, slug) {
   return {
     ...v,
     nicheInfo: { name: n, painted: info.painted, color: info.color, visualTypes: info.cfg?.format?.visualTypes ?? [],
+      // false: no name is approved by Studio; every one waits for the owner (config names.autoApprove)
+      namesAutoApprove: info.cfg?.names?.autoApprove !== false,
       // the intro/outro videos: shown as the bookend scenes' thumbnails (those scenes have no picture)
       bookendVideos: { intro: info.cfg?.bookends?.intro?.video ?? null, outro: info.cfg?.bookends?.outro?.video ?? null },
       limits: info.cfg ? { minSec: info.cfg.format.minSec, maxSec: info.cfg.format.maxSec, maxHookWords: info.cfg.format.maxHookWords, maxPaintings: info.cfg.format.maxPaintings ?? null } : null },
@@ -86,7 +88,15 @@ function videoDetails(n, slug) {
     dossier: exists(dossierRel(n, slug)) ? (() => { try { return readDossier(n, slug); } catch { return null; } })() : null,
     script: sc ? { ...sc, md: undefined, path: scriptRel(n, slug) } : null,
     // web: the Claude "names" run's suggestion (respelling, IPA, sources); never approved by itself
-    names: (() => { const r = nameResearch(n, slug); return (sc?.names ?? []).map((w) => ({ word: w, entry: entryFor(w), clips: pronunciationClips(n, w), tested: testedSays(n, w), web: researchFor(r, w) })); })(),
+    // added: the owner added this name by hand (with their own respelling in mine, when they typed one)
+    names: (() => {
+      const r = nameResearch(n, slug);
+      const hand = handAdded(n, slug);
+      return (sc?.names ?? []).map((w) => {
+        const h = hand.find((a) => a.word.toLowerCase() === w.toLowerCase());
+        return { word: w, entry: entryFor(w), clips: pronunciationClips(n, w), tested: testedSays(n, w), web: researchFor(r, w), added: !!h, mine: h?.say ?? null };
+      });
+    })(),
     namesFile: exists(namesRel(n, slug)) ? namesRel(n, slug) : null,
     art: info.painted || paintings(slug).length ? {
       paintings: paintings(slug).map((p) => ({ ...p, mtime: mtime(p.path), approved: st.gates.art?.paintings?.[p.file] === "approved", repaint: st.gates.art?.repaint?.[p.file] ?? null })),
@@ -106,6 +116,8 @@ function videoDetails(n, slug) {
     } : null,
     storyboard: sb ? {
       path: sbRel(slug), mtime: mtime(sbRel(slug)), meta: sb.meta,
+      // where the narration stops matching the script, or null (Scene Planning: "Update scene plan from script")
+      drift: storyboardDrift(n, slug),
       scenes: sb.scenes.map((s) => ({ id: s.id, clip: s.clip ?? null, narration: s.narration, durationSec: s.durationSec, source: s.source ?? null, visual: s.visual })),
       assets: listDir(assetDir, (d) => d.isFile()).filter((f) => /\.(png|jpe?g|webp)$/i.test(f) && !/\.(depth|mask)\.png$/i.test(f)),
       // AI clips in the assets, for the scene editor (approved = approved on the Art tab)
@@ -192,6 +204,19 @@ function library(n) {
     }),
     finalCut: { folders: finalFolders(), index: idx ? { headers: idx.headers, rows: idx.rows } : null },
     pronunciations: pronunciations(n),
+    // each word's test clips (out/pronunciation/<niche>/<word>/), for Edit in Library > Pronunciations
+    pronClips: Object.fromEntries(Object.keys(pronunciations(n)).map((w) => [w, pronunciationClips(n, w)])),
+    // the niche's series tune and the tunes it can pick from (Library > Music; owner, 2026-11-28)
+    seriesTune: (() => {
+      const m = niche(n).cfg?.music;
+      if (!m?.style || !MUSIC_STYLES[m.style]?.modes) return null;
+      const tracks = listDir(`niches/${n}/music`, (d) => d.isFile()).filter((f) => /\.wav$/i.test(f)).map((f) => {
+        const path = `niches/${n}/music/${f}`;
+        const side = readJsonSafe(path.replace(/\.wav$/i, ".json"));
+        return { path, file: f, mode: side?.mode ?? null, key: side?.key ?? null, bpm: side?.bpm ?? null, seconds: side?.seconds ?? null, seed: side?.seed ?? null, mtime: mtime(path) };
+      }).sort((x, y) => y.mtime - x.mtime);
+      return { style: m.style, label: MUSIC_STYLES[m.style].label, modes: MUSIC_STYLES[m.style].modes, current: m.file, perVideo: m.perVideo !== false, tracks };
+    })(),
     testRenders: testRenders(),
     sources: sourceLibrary(),
   };
@@ -249,8 +274,11 @@ export async function handleApi(req, res, url, port) {
   if (method === "PUT" && a === "file") return json(res, 200, await saveFile(body, ctx));
   if (method === "POST") {
     if (a === "ideas" && b) return json(res, 200, newIdea(b, body));
+    if (a === "music" && b && c === "series") return json(res, 200, await setSeriesTune(b, body));
     if (a === "backlog" && b && c === "discard") return json(res, 200, discardBacklog(b, body));
+    if (a === "discard" && b && c) { const r = discardVideo(b, c, body, jobsFor); broadcast("files", { paths: r.moved }); return json(res, 200, r); }
     if (a === "gate" && b && c && d) return json(res, 200, { status: await gate(b, c, d, body, ctx) });
+    if (a === "names" && b && c) { const r = editNames(b, c, body); broadcast("files", { paths: [addedRel(b, c)] }); return json(res, 200, r); }
     if (a === "art" && b && c === "aside") return json(res, 200, setAside(b, body));
     if (a === "tune" && b && c) {
       const j = makeTune(b, c, { style: body?.style ?? null, key: body?.key ?? "auto", apply: body?.apply !== false,

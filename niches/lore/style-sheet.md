@@ -17,6 +17,10 @@ sweeps across it; backgrounds are near-black; type is gold, serif, spaced.
 
 ## On-screen text
 - Short phrases in gold capitals, never full sentences. One emphasised word at most.
+- **Context labels on most scenes (owner, 2026-11-30):** about two thirds of the scenes carry a 1-5 word label
+  that orients a viewer with the sound off: the moment, the time, the place or who ("THE LABYRINTH", "YEARS
+  LATER", "THE KING OF CRETE"); verdict and callback scenes may echo their key words. True to the source,
+  never a new claim. The hook and the climax line stay clean.
 
 ## Captions
 - Uppercase serif, 3-4 words, current word highlighted in pale gold.

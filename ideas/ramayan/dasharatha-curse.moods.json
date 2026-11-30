@@ -1,0 +1,22 @@
+{
+  "note": "Music moods per storyboard scene (owner, 2026-11-30: sitar and tabla lead, continuous piano, background synth; vigorous tabla and sitar in fights, classical sitar for sorrow). Read by scripts/music/make_fusion.py. Hits: a deep hit at the start of these scenes.",
+  "moods": {
+    "hook": "tension",
+    "confession": "sorrow",
+    "archer": "tension",
+    "pitcher": "tension",
+    "shot": "action",
+    "dying": "sorrow",
+    "name": "sorrow",
+    "confess": "gravity",
+    "weep": "gravity",
+    "verse": "gravity",
+    "years": "sorrow",
+    "calling": "sorrow",
+    "broken-heart": "calm",
+    "truth": "gravity",
+    "sound": "resolve",
+    "outro": "resolve"
+  },
+  "hits": ["hook", "shot", "weep"]
+}

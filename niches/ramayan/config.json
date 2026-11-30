@@ -1,10 +1,15 @@
 {
   "name": "ramayan",
+  "names": {
+    "autoApprove": false
+  },
   "format": {
-    "minSec": 35,
-    "maxSec": 70,
-    "wordsPerSecond": 2.4,
+    "minSec": 45,
+    "maxSec": 75,
+    "wordsPerSecond": 2.6,
     "maxHookWords": 16,
+    "hookStartsWith": "Why",
+    "verseOnScreen": true,
     "maxOnScreenWords": 8,
     "maxSentenceWords": 22,
     "maxPaintings": 10,
@@ -27,9 +32,9 @@
   },
   "tts": {
     "engine": "kokoro",
-    "voice": "af_nicole",
-    "speed": 1.2,
-    "lang": "en-us",
+    "voice": "bm_lewis",
+    "speed": 0.94,
+    "lang": "en-gb",
     "align": "whisper"
   },
   "accuracy": {
@@ -61,12 +66,11 @@
     ]
   },
   "bookends": {
-    "intro": {
-      "file": "niches/lore/voice/intro.wav",
-      "text": "Have you ever wondered why?",
-      "pauseAfterSec": 0.4,
-      "video": "niches/lore/video/intro.mp4",
-      "videoEndsWithScene": true,
+    "outro": {
+      "file": "niches/ramayan/voice/outro.wav",
+      "text": "This is Ramayan: The Why.",
+      "pauseBeforeSec": 1,
+      "video": "niches/ramayan/video/outro.mp4",
       "videoVolume": 0,
       "captions": false
     }
@@ -74,6 +78,8 @@
   "music": {
     "file": "niches/lore/music/lore-ambience.wav",
     "volume": 0.1,
-    "license": "own: synthesized by scripts/music/make_ambience.py (tanpura drone, pad, temple bells), 2026-11-22 (shared with the lore niche)"
+    "license": "own: synthesized by scripts/music/make_ambience.py (tanpura drone, pad, temple bells), 2026-11-22 (shared with the lore niche)",
+    "style": "ramayan",
+    "perVideo": false
   }
 }

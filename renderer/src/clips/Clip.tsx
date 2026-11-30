@@ -43,7 +43,7 @@ export const Clip = ({ visual, theme, frames, runOffset, runFrames, fadeIn, fade
       </AbsoluteFill>
       {/* same gentle vignette as the painting shader */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 60% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.22) 100%)" }} />
-      <SceneTitle title={visual.title} caption={visual.caption} theme={theme} />
+      <SceneTitle title={visual.title} caption={visual.caption} theme={theme} position={visual.textPosition} />
     </AbsoluteFill>
   );
 };

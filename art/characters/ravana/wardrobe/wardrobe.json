@@ -1,0 +1,25 @@
+{
+  "character": "ravana",
+  "sheet": "ravana-wardrobe-v1.png",
+  "made": "2026-11-29, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / vishnu-born-human, history Y351HvQTxaCQv4oTjoh3, resource FfsQ7KvsBLcOPYmDabEx (first try zBvx0F6nvjHloFAOiPxx failed on OpenArt's side and was refunded)",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (11 pieces), named copies in items/",
+  "note": "Ravana's approved sheet (ravana-sheet-v1.png) is not neutral: it wears the court look (ivory silk, golden-yellow sash, ten ruby crowns, pearls, earrings, bracelets). A kit card built on it would show those under any outfit; a neutral sheet would be needed before he is dressed from this wardrobe.",
+  "sets": {
+    "court": "royal court dress in ivory, golden yellow, gold and rubies (the look of his sheet): dhoti-ivory-silk, upper-cloth-yellow-silk, belt-gold-ruby",
+    "battle": "battle dress in black iron, gold and ruby red: dhoti-black-battle, cuirass-black-scale, belt-war-crescent",
+    "shared": "crown-gold-ruby-crescent, pearls-ruby-pendant, sword-crescent, spear-iron, bow-black-horn"
+  },
+  "items": {
+    "dhoti-ivory-silk": { "file": "items/dhoti-ivory-silk.png", "kind": "garment", "set": "court", "description": "Dhoti of ivory-white silk with front pleats and a broad gold border at the hem (came out calf-length; asked ankle-length)", "basis": "Sundara 10 'a white silken cloth' (Shastri tr., read 2026-11-22, see ravana-sheet.md); the cut is a design choice" },
+    "upper-cloth-yellow-silk": { "file": "items/upper-cloth-yellow-silk.png", "kind": "garment", "set": "court", "description": "Long golden-yellow silk upper cloth with gold tasselled ends, hung in a loop", "basis": "Sundara 10 'golden raiment', 'a costly yellow coverlet' (see ravana-sheet.md); the drape is a design choice" },
+    "belt-gold-ruby": { "file": "items/belt-gold-ruby.png", "kind": "jewellery", "set": "court", "description": "Broad ring belt of octagonal gold plates each set with a ruby, small rubies between", "basis": "design choice, in the rubies and gold of his diadem (Sundara 10 'decorated with rubies and precious stones, gleaming with gold')" },
+    "dhoti-black-battle": { "file": "items/dhoti-black-battle.png", "kind": "garment", "set": "battle", "description": "Knee-length tucked battle dhoti of black silk with a ruby-red border and a red front pleat", "basis": "design choice (a second outfit, owner's wardrobe rule); not in the text" },
+    "cuirass-black-scale": { "file": "items/cuirass-black-scale.png", "kind": "armour", "set": "battle", "description": "Chest cuirass of black iron scales edged in gold, gold layered shoulder guards, a large ruby boss on the chest", "basis": "design choice; he fights in the war [S1 6.60.2] but the text read gives no armour" },
+    "belt-war-crescent": { "file": "items/belt-war-crescent.png", "kind": "armour", "set": "battle", "description": "Wide black leather war belt studded with gold diamonds, gold crescent-moon buckle", "basis": "design choice (crescent echoes his moon-like diadem, Yuddha 59, see ravana-sheet.md)" },
+    "crown-gold-ruby-crescent": { "file": "items/crown-gold-ruby-crescent.png", "kind": "jewellery", "set": "shared", "description": "One tall pointed gold crown set with large rubies and a few small blue-grey stones, topped by a gold crescent moon (he wears ten, one per head)", "basis": "Sundara 10 'His diadem was decorated with rubies and precious stones, gleaming with gold'; Yuddha 59 'his diadem resembling the moon' (see ravana-sheet.md)" },
+    "pearls-ruby-pendant": { "file": "items/pearls-ruby-pendant.png", "kind": "jewellery", "set": "shared", "description": "Single long strand of white pearls with one ruby drop pendant", "basis": "Sundara 10 'his well-developed chest bearing a string of pearls'; the ruby pendant is a design choice (as on his sheet)" },
+    "sword-crescent": { "file": "items/sword-crescent.png", "kind": "weapon", "set": "shared", "description": "Broad curved sword in a black and gold scabbard with a crescent-moon gold hilt", "basis": "design choice (the crescent sword of later tellings, Chandrahasa; not in the passages read)" },
+    "spear-iron": { "file": "items/spear-iron.png", "kind": "weapon", "set": "shared", "description": "Long spear with a broad iron leaf-shaped blade, gold collars and a black shaft (thin at this scale; two tiny specks from the bow above its middle)", "basis": "Yuddha 59, the spear he fights with (see ravana-sheet.md: 'the bow and spear of Yuddha 59'); look is a design choice" },
+    "bow-black-horn": { "file": "items/bow-black-horn.png", "kind": "weapon", "set": "shared", "description": "Great recurved war bow of black horn with gold-bound grip and gold tips, strung (thin at this scale; a tiny speck at its left)", "basis": "Yuddha 59, his bow (see ravana-sheet.md); look is a design choice" }
+  }
+}

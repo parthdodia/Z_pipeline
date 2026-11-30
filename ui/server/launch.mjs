@@ -14,7 +14,7 @@ const newest = (p) => {
 const distIndex = join(UI, "dist", "index.html");
 const srcTime = Math.max(newest(join(UI, "src")), newest(join(UI, "index.html")), newest(join(UI, "vite.config.ts")), newest(join(UI, "public")));
 if (!existsSync(distIndex) || statSync(distIndex).mtimeMs < srcTime) {
-  console.log("Building Pipeline Studio ...");
+  console.log("Building LoreScroll Studios ...");
   const r = spawnSync(process.execPath, [join(UI, "node_modules", "vite", "bin", "vite.js"), "build"], { cwd: UI, stdio: "inherit" });
   if (r.status !== 0) { console.error("Build failed."); process.exit(r.status ?? 1); }
 }

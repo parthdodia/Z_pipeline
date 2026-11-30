@@ -1,0 +1,47 @@
+{
+  "file": "ramayan-theme-hamsadhwani-s540.wav",
+  "style": "ramayan",
+  "seed": 540,
+  "seconds": 80.0,
+  "mode": "hamsadhwani",
+  "key": "D",
+  "bpm": 66.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      10.9
+    ],
+    [
+      "A",
+      10.9,
+      29.1
+    ],
+    [
+      "B",
+      29.1,
+      50.9
+    ],
+    [
+      "climax",
+      50.9,
+      61.8
+    ],
+    [
+      "resolve",
+      61.8,
+      69.1
+    ],
+    [
+      "coda",
+      69.1,
+      80.0
+    ]
+  ],
+  "storyboard": null,
+  "climax": null,
+  "climax_scenes": 2,
+  "rms_dbfs": -23.2,
+  "silent_seconds": 1.2,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

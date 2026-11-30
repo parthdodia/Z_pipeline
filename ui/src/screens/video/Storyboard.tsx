@@ -18,7 +18,7 @@ function VisualEditor({ v, scene, onClose, reload }: { v: any; scene: any; onClo
   const clipAssets: { file: string; approved: boolean }[] = sb.clipAssets ?? [];
   const save = async () => {
     const patch: any = {};
-    for (const k of ["type", "src", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "text", "fit"]) {
+    for (const k of ["type", "src", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "keep"]) {
       const a = JSON.stringify(scene.visual[k] ?? null), b = JSON.stringify(vis[k] ?? null);
       if (a !== b) patch[k] = vis[k] === undefined || vis[k] === "" || vis[k] === false && (k === "flicker" || k === "sweep") ? null : vis[k];
     }
@@ -93,8 +93,22 @@ function VisualEditor({ v, scene, onClose, reload }: { v: any; scene: any; onClo
               <label className="row small"><input type="checkbox" checked={!!vis.sweep} onChange={(e) => set("sweep", e.target.checked)} /> Sweep</label>
             </div>
           )}
-          {(isPainting || vis.type === "scene") && <label className="field">Title<input value={vis.title ?? ""} onChange={(e) => set("title", e.target.value)} /></label>}
-          {vis.type !== "text" && vis.type !== "stat" && <label className="field">Caption<input value={vis.caption ?? ""} onChange={(e) => set("caption", e.target.value)} /></label>}
+          {/* the on-screen lines each visual type allows (schema/storyboard.schema.json): clips have both, like paintings */}
+          {["painting", "clip", "scene", "bars"].includes(vis.type) && <label className="field">Title (first line)<input value={vis.title ?? ""} onChange={(e) => set("title", e.target.value)} /></label>}
+          {["painting", "clip", "scene", "image", "figure"].includes(vis.type) && <label className="field">Caption (second line)<input value={vis.caption ?? ""} onChange={(e) => set("caption", e.target.value)} /></label>}
+          {(isPainting || isClip) && (
+            <label className="row small" title="Saving a new clip, painting or camera here ticks this by itself. Untick it to let Fill put the plan's own picture back.">
+              <input type="checkbox" checked={!!vis.keep} onChange={(e) => set("keep", e.target.checked)} /> Keep my picture (Fill storyboard leaves this scene)
+            </label>
+          )}
+          {(isPainting || isClip) && (
+            <label className="field">Text position
+              <select value={vis.textPosition ?? "top"} onChange={(e) => set("textPosition", e.target.value === "top" ? null : e.target.value)}>
+                <option value="top">Top</option>
+                <option value="middle">Middle</option>
+              </select>
+            </label>
+          )}
           {vis.type === "text" && <label className="field">On-screen text<input value={vis.text ?? ""} onChange={(e) => set("text", e.target.value)} /></label>}
         </div>
         <label className="field">Source for this scene's claim<textarea rows={3} value={source} onChange={(e) => setSource(e.target.value)} /></label>
@@ -117,7 +131,12 @@ const ART_STATE = (i: any): [string, string] =>
   : ["ok", "in the storyboard"];
 
 /** The planned paintings (storyboard plan): what each shows, which scenes, how long, and how far the art is. */
-export function PlanPanel({ v, slug, plan, action }: { v: any; slug: string; plan: any; action?: ReactNode }) {
+export function PlanPanel({ v, slug, plan, action, pick, children }: {
+  v: any; slug: string; plan: any; action?: ReactNode;
+  /** Art card: tick paintings not painted yet, to generate only those (owner, 2026-11-30) */
+  pick?: { ids: string[]; toggle: (id: string) => void };
+  children?: ReactNode;
+}) {
   const max = v.nicheInfo.limits?.maxPaintings;
   return (
     <div className="panel" style={{ overflowX: "auto" }}>
@@ -127,12 +146,16 @@ export function PlanPanel({ v, slug, plan, action }: { v: any; slug: string; pla
         {action && <div className="right row">{action}</div>}
       </div>
       <p className="small muted">From the approved storyboard plan: one painting per row, painted as <code>art/videos/{slug}/scene-&lt;id&gt;.png</code>. To change what a painting shows, edit it on the Scene Planning card (the plan then needs approving again).</p>
+      {children}
       <table className="t">
-        <thead><tr><th>Painting</th><th>What it shows</th><th>Figures</th><th>Wears</th><th>Scenes</th><th>On screen</th><th>Art</th></tr></thead>
+        <thead><tr>{pick && <th></th>}<th>Painting</th><th>What it shows</th><th>Figures</th><th>Wears</th><th>Scenes</th><th>On screen</th><th>Art</th></tr></thead>
         <tbody>{plan.items.map((i: any) => {
           const [cls, label] = ART_STATE(i);
           return (
             <tr key={i.id}>
+              {pick && <td>{!i.files.length
+                ? <input type="checkbox" checked={pick.ids.includes(i.id)} onChange={() => pick.toggle(i.id)} aria-label={`Paint ${i.id}`} />
+                : <span className="faint small" title="Already painted: use Edit on Scenes painted to change it">✓</span>}</td>}
               <td><code>{i.id}</code>{i.clip && <div><span className="badge plain">clip candidate</span></div>}</td>
               <td className="small" style={{ maxWidth: 380 }}>{i.brief}{i.setting && <div className="faint">{i.setting}</div>}</td>
               <td className="small">{(i.figures ?? []).join(", ")}</td>
@@ -173,7 +196,7 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
         <div className="empty">No storyboard yet.</div>
         {v.nicheInfo.painted && <p className="small muted">The storyboard plan comes before the art: it cuts the script into scenes and plans which painting each scene shows (who, what happens, where). You approve the plan, then the art run paints exactly those paintings{v.nicheInfo.limits?.maxPaintings ? ` (at most ${v.nicheInfo.limits.maxPaintings})` : ""}.</p>}
       </div>
-      <div className="panel"><ClaudeRun v={v} niche={niche} slug={slug} stage="storyboard" chat={`/storyboard ${scriptPath}`} disabledReason={v.ok.scriptOk ? null : "Approve the script first"} /></div>
+      <div className="panel"><ClaudeRun v={v} niche={niche} slug={slug} stage="storyboard" chat={`/storyboard ${scriptPath}`} disabledReason={!v.ok.scriptOk ? "Approve the script first" : !v.ok.namesOk ? "Approve every name first (Names)" : null} /></div>
     </div>
   );
   const stage = v.stages.find((s: any) => s.key === "storyboard");
@@ -195,6 +218,14 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
           <span className="small muted">{sb.scenes.length} scenes · {fmtSec(total)} planned</span>
         </div>
         <p className="small muted">{fill ? fillStage?.detail : stage.detail}</p>
+        {!fill && sb.drift && (
+          // the script changed after this storyboard was built (owner, 2026-11-29): update only what changed
+          <div className="callout gold" style={{ marginBottom: 10 }}>
+            <div className="small"><strong>The narration is from an older script.</strong> First difference at word {sb.drift.word}: storyboard “…{sb.drift.storyboard}…” vs script “…{sb.drift.script}…”.</div>
+            <div className="small muted" style={{ margin: "4px 0 8px" }}>The update changes only the scenes whose words changed (and adds or removes scenes for new or cut lines). Pictures, camera notes, kept picks and on-screen text that still fit stay as they are. Then check the plan and approve it.</div>
+            <ClaudeRun v={v} niche={niche} slug={slug} stage="sbsync" chat={`/storyboard ${scriptPath}`} disabledReason={!v.ok.scriptOk ? "Approve the script first" : null} />
+          </div>
+        )}
         <div className="row">
           <button onClick={() => run("validate", { slug })}>Validate</button>
           {!fill && (stage.state === "done"
@@ -251,9 +282,9 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
                     : <div className="sb-thumb" />}</td>
                   <td><code>{s.id}</code>{s.clip && <div><span className="badge plain">{s.clip} clip</span></div>}</td>
                   <td style={{ maxWidth: 360 }}>{s.narration || <em className="faint">(silent)</em>}{s.source && <div className="small faint" title={s.source}>source ✓</div>}</td>
-                  <td><span className="badge plain">{vis.type}</span>{planned && <span className="badge needs">planned</span>}{vis.plan && <div className="small"><code>{vis.plan.id}</code>{vis.plan.clip && <span className="small muted"> clip candidate</span>}</div>}{planned && vis.plan && <div className="small muted" style={{ maxWidth: 260 }}>{vis.plan.brief}</div>}{vis.src && <div className="small mono faint">{String(vis.src).split("/").pop()}</div>}{vis.flicker && <span className="small muted"> flicker</span>}{vis.sweep && <span className="small muted"> sweep</span>}{vis.ripple && <span className="small muted"> ripple</span>}{!clipOk && <div><span className="badge stale">clip not approved</span></div>}</td>
+                  <td><span className="badge plain">{vis.type}</span>{planned && <span className="badge needs">planned</span>}{vis.keep && <span className="badge ok" title="Your pick: Fill storyboard leaves this scene">kept</span>}{vis.plan && <div className="small"><code>{vis.plan.id}</code>{vis.plan.clip && <span className="small muted"> clip candidate</span>}</div>}{planned && vis.plan && <div className="small muted" style={{ maxWidth: 260 }}>{vis.plan.brief}</div>}{vis.src && <div className="small mono faint">{String(vis.src).split("/").pop()}</div>}{vis.flicker && <span className="small muted"> flicker</span>}{vis.sweep && <span className="small muted"> sweep</span>}{vis.ripple && <span className="small muted"> ripple</span>}{!clipOk && <div><span className="badge stale">clip not approved</span></div>}</td>
                   {filled && <td className="small">{vis.type === "clip" ? <>{vis.fit ?? "slow"}{vis.clipSec != null && <div className="faint">{fmtSec(vis.clipSec)} clip</div>}</> : vis.motion ?? (vis.type === "painting" ? "push-in" : "")}{vis.focus && <div className="faint">({vis.focus.x}, {vis.focus.y})</div>}{vis.parallax != null && <div className="faint">parallax {vis.parallax}</div>}</td>}
-                  <td className="small">{vis.title && <div><strong>{vis.title}</strong></div>}{vis.caption && <div className="muted">{vis.caption}</div>}{vis.text && <div>{vis.text}</div>}</td>
+                  <td className="small">{vis.title && <div><strong>{vis.title}</strong></div>}{vis.caption && <div className="muted">{vis.caption}</div>}{vis.text && <div>{vis.text}</div>}{vis.textPosition === "middle" && (vis.title || vis.caption) && <span className="badge plain">middle</span>}</td>
                   <td className="small nowrap">{fmtSec(s.durationSec)}</td>
                   <td><button className="small" onClick={() => setEdit(s)}>Edit</button></td>
                 </tr>
@@ -266,7 +297,7 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
         <div className="panel">
           <RequestChanges v={v} niche={niche} slug={slug} stage="storyboard" placeholder="e.g. Give the battle scene a pan-left and focus on Rama; drop the caption on the pause." />
           <hr />
-          <ClaudeRun v={v} niche={niche} slug={slug} stage="storyboard" label="Rebuild storyboard plan" chat={`/storyboard ${scriptPath}`} disabledReason={v.ok.scriptOk ? null : "Approve the script first"} />
+          <ClaudeRun v={v} niche={niche} slug={slug} stage="storyboard" label="Rebuild storyboard plan" chat={`/storyboard ${scriptPath}`} disabledReason={!v.ok.scriptOk ? "Approve the script first" : !v.ok.namesOk ? "Approve every name first (Names)" : null} />
           {plan && <p className="small faint">A rebuild plans the pictures again as placeholders; the approved paintings are filled back in afterwards.</p>}
         </div>
       )}

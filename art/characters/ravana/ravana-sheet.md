@@ -57,3 +57,16 @@ palette complements Kumbhakarna's (blue-black, gold, maroon, dark blue).
   the scars are faint; the crowns are squarer than "tall"; the overall look is a little softer
   and brighter than Kumbhakarna's sheet, the same gap the Rama sheets had.
 - Status: **approved** by the owner 2026-11-22.
+
+## Wardrobe v1 (2026-11-29, vishnu-born-human run)
+- `wardrobe/ravana-wardrobe-v1.png` (+ preview), GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits,
+  history `Y351HvQTxaCQv4oTjoh3` (a first try failed on OpenArt's side and was refunded). 11 items, cut into 11
+  pieces: court (ivory silk dhoti, golden-yellow upper cloth, gold-and-ruby belt), battle (black battle dhoti with
+  ruby border, black-and-gold scale cuirass, black war belt with crescent buckle), shared (ruby crown with crescent,
+  pearl strand with ruby, crescent sword, spear, black horn bow). Tags and bases in `wardrobe/wardrobe.json`.
+- Misses: the ivory dhoti came out calf-length (asked ankle-length); the bow and spear are thin at this scale and
+  their cuts carry tiny specks of each other.
+- **This sheet is not neutral.** It shows the court outfit (ivory silk, golden-yellow sash, ten ruby crowns, pearls,
+  earrings, bracelets), which the wardrobe's battle set would change. It was not remade (owner's instruction). To dress
+  him from the wardrobe, a neutral version is needed first (image2image from this sheet, costume only, 34 credits).
+- Status: wardrobe **waiting for the owner's approval**.

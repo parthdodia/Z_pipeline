@@ -4,7 +4,7 @@ import { readJsonSafe, atomicWrite, listNiches } from "./files.mjs";
 import { getCredits } from "./settings.mjs";
 
 const LEDGER = "docs/credits-ledger.json";
-const STAGE_LABEL = { research: "Lore research", draft: "Script drafts", art: "Art runs", storyboard: "Storyboards", fill: "Storyboard fills", briefs: "Clip briefs", publish: "Upload kits" };
+const STAGE_LABEL = { research: "Lore research", draft: "Script drafts", art: "Art runs", storyboard: "Storyboards", sbsync: "Storyboard updates", fill: "Storyboard fills", briefs: "Clip briefs", publish: "Upload kits" };
 
 function load() {
   return readJsonSafe(LEDGER) ?? { about: "Where credits went (see Studio > Settings > Credit usage).", plans: [], entries: [] };

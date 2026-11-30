@@ -1,0 +1,11 @@
+{
+  "id": "ramayana-sanskrit",
+  "downloaded": "2026-11-27T05:33:01.511Z",
+  "rebuilt": "2026-11-27T05:33:01.512Z",
+  "origin": "https://sa.wikisource.org/w/api.php",
+  "licence": null,
+  "passages": 23762,
+  "firstRef": "1.1.1",
+  "lastRef": "7.111.26",
+  "characters": 1984524
+}

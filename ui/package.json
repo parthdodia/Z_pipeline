@@ -2,7 +2,7 @@
   "name": "pipeline-studio",
   "private": true,
   "type": "module",
-  "description": "Pipeline Studio: local web app for the faceless video pipeline (127.0.0.1 only).",
+  "description": "LoreScroll Studios: local web app for the faceless video pipeline (127.0.0.1 only).",
   "scripts": {
     "build": "vite build",
     "typecheck": "tsc --noEmit",

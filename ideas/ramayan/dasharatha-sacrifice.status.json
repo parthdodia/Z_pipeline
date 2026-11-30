@@ -1,0 +1,22 @@
+{
+  "slug": "dasharatha-sacrifice",
+  "niche": "ramayan",
+  "title": "Dasharatha sacrifice: The king had no son to carry on his line; he ...",
+  "archived": false,
+  "gates": {},
+  "history": [
+    {
+      "at": "2026-11-30T19:15:01.428Z",
+      "event": "started from backlog: Dasharatha sacrifice",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T19:20:02.591Z",
+      "event": "Claude research run ok ($1.89), claude-opus-5-5",
+      "by": "studio"
+    }
+  ],
+  "claude": {
+    "research": "8f006e71-2dc8-47c3-b249-991925764c48"
+  }
+}

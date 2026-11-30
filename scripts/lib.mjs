@@ -68,13 +68,40 @@ export function namesIn(text) {
   return found;
 }
 
+// Whole word, any case, like lexicon.py's _pattern (a possessive 's still matches).
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const wordPattern = (w) => new RegExp("(?<![\\w-])" + escapeRe(w) + "(?![\\w-])", "i");
+export const textHasWord = (text, w) => wordPattern(w).test(fixQuotes(text));
+
+// Names the owner added by hand on Studio's Names card (the scanner missed them: lower-case words,
+// a name only at the start of sentences). Kept in ideas/<niche>/<slug>.names-added.json as
+// { "added": [{ word, say? }] }, a file only Studio writes (not the Claude web check's names.json).
+// Only the ones still in the narration count.
+export const addedNamesFile = (niche, slug) => `ideas/${niche}/${slug}.names-added.json`;
+export function addedNames(niche, slug, text = null) {
+  const p = join(ROOT, addedNamesFile(niche, slug));
+  let added = [];
+  try { added = existsSync(p) ? (readJson(p).added ?? []) : []; } catch { added = []; }
+  const words = (Array.isArray(added) ? added : []).map((a) => (typeof a === "string" ? a : a?.word)).filter((w) => typeof w === "string" && w.trim());
+  return text == null ? words : words.filter((w) => textHasWord(text, w));
+}
+
+// Every name in a narration: the scanner's plus the ones the owner added for this video.
+export function allNames(text, niche, slug) {
+  const found = namesIn(text);
+  const seen = new Set(found.map((w) => w.toLowerCase()));
+  for (const w of slug ? addedNames(niche, slug, text) : []) if (!seen.has(w.toLowerCase())) { seen.add(w.toLowerCase()); found.push(w); }
+  return found;
+}
+
 // Names the owner has not checked yet (no "approved" or "as-written" entry in the niche's
-// pronunciations.json). Check them with /pronounce before the voice step.
-export function uncheckedNames(text, niche) {
+// pronunciations.json). Check them with /pronounce before the voice step. With a slug, the
+// names the owner added by hand for that video count too.
+export function uncheckedNames(text, niche, slug = null) {
   const p = join(ROOT, "niches", niche, "pronunciations.json");
   const words = existsSync(p) ? (readJson(p).words ?? {}) : {};
   const done = new Set(Object.entries(words).filter(([, e]) => ["approved", "as-written"].includes(e?.status)).map(([k]) => k.toLowerCase()));
-  return namesIn(text).filter((n) => !done.has(n.toLowerCase()));
+  return allNames(text, niche, slug).filter((n) => !done.has(n.toLowerCase()));
 }
 
 // ---------- intro / outro clips ----------

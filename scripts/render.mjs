@@ -14,6 +14,7 @@ import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { cpus, freemem } from "node:os";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -86,7 +87,23 @@ if (preview) extra.push("--scale=0.5");
 if (sb.scenes.some((s) => s.visual?.type === "painting")) extra.push("--gl=angle");
 
 console.log(`\nRendering ${outFile}${split ? " (picture and voice; the music follows on its own)" : ""} ...`);
-if (remotion(outFile, props, extra) !== 0) { cleanup(); console.error("Render failed."); process.exit(1); }
+// With videos (AI clips, the intro/outro) Remotion's frame extraction fails at random ("No frame
+// found at position ...", a different video each time) when free memory is low: its video frame
+// cache is sized from free RAM, and many render tabs decoding clips at once push frames out before
+// they are read (vishnu-born-human, 8 clips + outro, 3 GB of 15.5 GB free, 2026-11-30: failed with the
+// default 7 tabs and with 3, rendered with 1). So a render with videos starts with as many tabs as free
+// memory allows (one per 2 GB free, at most the default) and, if it still fails, tries again with 1.
+const hasVideo = sb.scenes.some((s) => s.visual?.type === "clip") || (sb.overlays ?? []).length > 0;
+const freeGB = freemem() / 1024 ** 3;
+const defaultTabs = Math.max(1, Math.floor(cpus().length / 2));
+const firstTabs = hasVideo ? Math.max(1, Math.min(defaultTabs, Math.floor(freeGB / 2))) : null;
+if (firstTabs && firstTabs < defaultTabs) console.log(`${freeGB.toFixed(1)} GB of memory free: rendering with ${firstTabs} render tab${firstTabs === 1 ? "" : "s"} (of ${defaultTabs}) so the video clips decode reliably. Closing other programs makes it faster.`);
+let status = remotion(outFile, props, firstTabs ? [...extra, `--concurrency=${firstTabs}`] : extra);
+if (status !== 0 && hasVideo && firstTabs > 1) {
+  console.log("\nRender failed; trying again with 1 render tab (--concurrency=1), the slowest and most reliable ...");
+  status = remotion(outFile, props, [...extra, "--concurrency=1"]);
+}
+if (status !== 0) { cleanup(); console.error("Render failed."); process.exit(1); }
 
 if (split) {
   // Same scenes, captions and length (they set the music's ducking and fades), no voice, no overlays,

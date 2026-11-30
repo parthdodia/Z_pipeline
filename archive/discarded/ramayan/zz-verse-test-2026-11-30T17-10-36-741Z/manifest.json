@@ -1,0 +1,10 @@
+{
+  "discardedAt": "2026-11-30T17:11:05.4744029Z",
+  "niche": "ramayan",
+  "slug": "zz-verse-test",
+  "by": "Claude (owner asked to remove it): a status file Studio created while a test storyboard existed for a moment",
+  "restore": "Move each file back to the same path in the project (moved).",
+  "moved": [
+    "ideas/ramayan/zz-verse-test.status.json"
+  ]
+}

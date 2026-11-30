@@ -61,7 +61,10 @@ export function LiveProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     reloadMeta();
-    api<{ jobs: Job[] }>("/jobs").then((r) => setJobs(Object.fromEntries(r.jobs.map((j) => [j.id, j])))).catch(() => {});
+    // the full job list, on load and again on every (re)connect: jobs that started or finished while the page was
+    // disconnected (e.g. Studio restarted) would otherwise be missing, and Jobs would open on an older one
+    const reloadJobs = () => api<{ jobs: Job[] }>("/jobs").then((r) => setJobs(Object.fromEntries(r.jobs.map((j) => [j.id, j])))).catch(() => {});
+    reloadJobs();
     const es = new EventSource("/api/events");
     let bump: number | undefined;
     es.addEventListener("files", () => {
@@ -88,17 +91,17 @@ export function LiveProvider({ children }: { children: ReactNode }) {
       toast(d.text, bad ? "err" : d.kind === "gate" ? "info" : "ok");
       if (s?.sound !== false) chime(!bad);
       if (s?.notifications !== false && "Notification" in window && Notification.permission === "granted" && document.hidden) {
-        try { new Notification("Pipeline Studio", { body: d.text }); } catch { /* ignore */ }
+        try { new Notification("LoreScroll Studios", { body: d.text }); } catch { /* ignore */ }
       }
     });
     // (Re)connected, e.g. after Studio restarted: refresh everything, the credit balance included.
-    es.onopen = () => { setFilesVersion((v) => v + 1); reloadMeta(); };
+    es.onopen = () => { setFilesVersion((v) => v + 1); reloadMeta(); reloadJobs(); };
     return () => es.close();
   }, [reloadMeta, toast]);
 
   useEffect(() => {
     const n = needsYou?.total ?? 0;
-    document.title = n ? `(${n}) Pipeline Studio` : "Pipeline Studio";
+    document.title = n ? `(${n}) LoreScroll Studios` : "LoreScroll Studios";
   }, [needsYou]);
 
   const run = useCallback(async (command: string, args: any = {}, opts: { quiet?: boolean } = {}) => {

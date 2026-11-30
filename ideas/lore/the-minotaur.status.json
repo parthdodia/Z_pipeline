@@ -15,7 +15,7 @@
     },
     "storyboard": {
       "approvedAt": "2026-11-26T20:51:11.386Z",
-      "hash": "sha1:b0112227013117e2719c351e4e55bf0849267ba6",
+      "hash": "sha1:d190e2e0632c73cd8a4cea79697e02fd7f765626",
       "basis": "sha1:b49fca179d8f931294952ac977eb4ff1ee41222b"
     },
     "art": {
@@ -67,6 +67,9 @@
       "approvedAt": "2026-11-26T22:05:09.748Z",
       "hash": "sha1:5ac7ad2b8a30fdb552927f0e255ab0703e06b877",
       "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-11-27T19:44:17.255Z"
     }
   },
   "history": [
@@ -209,6 +212,16 @@
       "at": "2026-11-27T02:31:22.567Z",
       "event": "Claude publish run ok ($0.36), claude-sonnet-5-5",
       "by": "studio"
+    },
+    {
+      "at": "2026-11-27T19:44:17.255Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T19:52:22.739Z",
+      "event": "marked uploaded 2026-11-27",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -229,5 +242,10 @@
   },
   "credits": {
     "spent": 1093
+  },
+  "uploaded": {
+    "date": "2026-11-27",
+    "youtube": "https://youtube.com/shorts/6TX6mRMA1HI?feature=share",
+    "instagram": "https://www.instagram.com/p/DgQeBw6upx0/"
   }
 }

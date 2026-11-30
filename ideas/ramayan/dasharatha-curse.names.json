@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-11-30",
+  "names": {
+    "King": {
+      "say": "king",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (a title), read as written.",
+      "sources": []
+    },
+    "Dasharatha": {
+      "say": "DUH-shuh-ruth",
+      "ipa": "/ˈdɑːʃɒrɒtɒ/",
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Sanskrit daśaratha; Hindi usually drops the final short a (Dashrath). Only search-result snippets were seen (Wiktionary's English IPA, which keeps the final a, and informal respellings that disagree), no page was opened, so the respelling is my Hindi reading, not a verified source.",
+      "sources": [
+        {"title": "Wiktionary: Dasharatha (via search result snippet, not opened)", "url": "https://kaikki.org/dictionary/All%20languages%20combined/meaning/D/Da/Dasharatha.html"},
+        {"title": "namedrop: how to pronounce dasharatha (search snippet, not opened)", "url": "https://pronounce.namedrop.io/how-to-pronounce-dasharatha/"}
+      ]
+    },
+    "Kausalya": {
+      "say": "kow-SHUL-yaa",
+      "ipa": "/kɔː.ʃəl.jɑː/",
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Sanskrit kauśalyā; the Wiktionary Hindi entry's IPA (Delhi Hindi) was seen only as a search snippet and agrees with the respelling, but no page was opened and informal respellings differ, so the owner should check it.",
+      "sources": [
+        {"title": "Wiktionary: कौशल्या, Hindi IPA (search snippet, not opened)", "url": "https://wiki.neonvagabond.xyz/content/wiktionary_en_all_nopic_2024-05/A/%E0%A4%95%E0%A5%8C%E0%A4%B6%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE"},
+        {"title": "Syracuse University: Ramayana glossary (search snippet, not opened)", "url": "https://www.maxwell.syr.edu/research/moynihan-institute-of-global-affairs/regional-centers/south-asia-center/engagement-with-k-12-classrooms/the-ramayana/moral-dilemmas-lesson-plan/glossary"}
+      ]
+    },
+    "Sarju": {
+      "say": "SUR-joo",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Hindi/Kumaoni form of the river Sarayu (Hindi सरयू, spoken sar-joo); no source with IPA was found, so this is an unverified reading of the Hindi spelling.",
+      "sources": [
+        {"title": "Wikipedia: Sarju (search snippet, not opened)", "url": "https://en.wikipedia.org/wiki/Sarju"}
+      ]
+    },
+    "Shravan": {
+      "say": "SHRAH-vun",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Hindi form of Sanskrit Śravaṇa (Shravana Kumara), final a silent; no IPA found and no page opened, so this is an unverified Hindi reading.",
+      "sources": [
+        {"title": "Wikipedia: Shravana Kumara (search snippet, not opened)", "url": "https://en.wikipedia.org/wiki/Shravana_Kumara"}
+      ]
+    }
+  }
+}

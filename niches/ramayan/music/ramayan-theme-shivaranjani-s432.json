@@ -1,0 +1,47 @@
+{
+  "file": "ramayan-theme-shivaranjani-s432.wav",
+  "style": "ramayan",
+  "seed": 432,
+  "seconds": 80.0,
+  "mode": "shivaranjani",
+  "key": "E",
+  "bpm": 64.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      11.2
+    ],
+    [
+      "A",
+      11.2,
+      26.2
+    ],
+    [
+      "B",
+      26.2,
+      48.8
+    ],
+    [
+      "climax",
+      48.8,
+      60.0
+    ],
+    [
+      "resolve",
+      60.0,
+      71.2
+    ],
+    [
+      "coda",
+      71.2,
+      82.5
+    ]
+  ],
+  "storyboard": null,
+  "climax": null,
+  "climax_scenes": 2,
+  "rms_dbfs": -22.5,
+  "silent_seconds": 1.0,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

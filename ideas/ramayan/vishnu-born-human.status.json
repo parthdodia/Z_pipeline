@@ -1,0 +1,415 @@
+{
+  "slug": "vishnu-born-human",
+  "niche": "ramayan",
+  "title": "Vishnu Born Human",
+  "archived": false,
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-11-27T22:13:58.343Z",
+      "hash": "sha1:a73278a078ee0fde15aaff74cc825ddf5632316b"
+    },
+    "script": {
+      "approvedAt": "2026-11-29T19:05:01.497Z",
+      "hash": "sha1:583a75cfebe0e9a7a71eda428a7d3ed57b4873dc",
+      "basis": "sha1:a73278a078ee0fde15aaff74cc825ddf5632316b"
+    },
+    "art": {
+      "sheets": {
+        "brahma": "brahma-sheet-v1.png",
+        "indra": "indra-sheet-v1.png",
+        "rama": "rama-sheet-v1.png",
+        "ravana": "ravana-sheet-v1.png"
+      },
+      "wardrobes": {
+        "brahma": "brahma-wardrobe-v1.png",
+        "rama": "rama-wardrobe-v1.png",
+        "ravana": "ravana-wardrobe-v1.png"
+      },
+      "waived": {
+        "vishnu": "approved",
+        "kausalya": "approved"
+      },
+      "repaint": {
+        "scene-2-boon.png": "remove the other heads of ravana, just keep the original 1 head, give brahma proper royal attire when comes to grant ravanas wish"
+      },
+      "paintings": {
+        "scene-8-remember-v2.png": "approved",
+        "scene-1-hook-lord.png": "approved",
+        "scene-2-boon-v2.png": "approved",
+        "scene-3-scorn.png": "approved",
+        "scene-4-torment.png": "approved",
+        "scene-5-plea.png": "approved",
+        "scene-6-vishnu.png": "approved",
+        "scene-7-rama-born.png": "approved"
+      },
+      "clips": {
+        "clip-scene-1-hook-lord.mp4": "approved",
+        "clip-scene-2-boon-v2.mp4": "approved",
+        "clip-scene-3-scorn.mp4": "approved",
+        "clip-scene-4-torment.mp4": "approved",
+        "clip-scene-5-plea.mp4": "approved",
+        "clip-scene-6-vishnu.mp4": "approved",
+        "clip-scene-7-rama-born.mp4": "approved",
+        "clip-scene-8-remember-v2.mp4": "approved"
+      },
+      "approvedAt": "2026-11-30T04:59:01.097Z"
+    },
+    "storyboard": {
+      "approvedAt": "2026-11-30T14:13:33.222Z",
+      "hash": "sha1:95f59cf41d415de27958d8a17357a874cafc1f4b",
+      "basis": "sha1:583a75cfebe0e9a7a71eda428a7d3ed57b4873dc"
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-11-30T15:42:49.444Z",
+      "hash": "sha1:b43397f77e85f4deed6cdf6466f9114f387e3b57",
+      "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-11-30T17:03:40.142Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-27T22:09:33.291Z",
+      "event": "started from backlog: Vishnu born human",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T22:13:31.889Z",
+      "event": "Claude research run ok ($1.49), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T22:13:58.349Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T22:15:56.533Z",
+      "event": "Claude draft run ok ($0.27), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-28T06:36:30.554Z",
+      "event": "script chosen hook edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-28T06:36:34.724Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T05:33:19.390Z",
+      "event": "Claude draft run ok ($0.27), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T05:35:51.514Z",
+      "event": "script chosen hook edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T05:36:01.926Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T05:36:11.069Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T05:49:29.667Z",
+      "event": "Claude draft run ok ($0.05), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T18:47:40.150Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T18:48:30.641Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T18:48:31.274Z",
+      "event": "checking MAN, Lord, Vishnu on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T18:49:01.146Z",
+      "event": "Claude names run ok ($0.28), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T18:49:01.235Z",
+      "event": "names checked on the web; waiting for the owner's approval (this niche approves no name by itself): MAN, Lord, Vishnu",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T18:49:34.122Z",
+      "event": "every name approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T18:52:04.213Z",
+      "event": "Claude storyboard run ok ($0.59), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T19:04:53.408Z",
+      "event": "script narration edited after approval: back to draft; storyboard, voice, preview and kit are out of date",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T19:05:01.576Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T19:24:15.053Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T19:43:46.632Z",
+      "event": "Claude sbsync run ok ($0.33), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T19:43:57.969Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T20:28:24.525Z",
+      "event": "Claude art run ok ($3.44), claude-opus-5-5; 80 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T22:21:31.748Z",
+      "event": "character assets approved (approve all): brahma-sheet-v1.png + brahma-wardrobe-v1.png, indra-sheet-v1.png, rama-sheet-v1.png + rama-wardrobe-v1.png, ravana-sheet-v1.png + ravana-wardrobe-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T22:21:37.665Z",
+      "event": "character approved for this video: vishnu (no sheet, without robe-saffron, crown-gold-flame, bracelets-gold, shell, mace, discus)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T22:21:41.222Z",
+      "event": "character approved for this video: kausalya (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T22:29:30.955Z",
+      "event": "Claude art run ok ($3.06), claude-opus-5-5; 201 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T22:32:52.975Z",
+      "event": "repaint note on scene-2-boon.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T22:35:04.827Z",
+      "event": "Claude art run ok ($0.51), claude-sonnet-5-5; 16 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T22:35:04.858Z",
+      "event": "painting set aside: scene-2-boon.png → art/videos/vishnu-born-human/old/scene-2-boon.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T22:35:04.866Z",
+      "event": "edit: earlier versions moved to old/: vishnu-born-human/old/scene-2-boon.png",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T04:09:51.388Z",
+      "event": "painting approved: scene-8-remember-v2.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T04:09:55.901Z",
+      "event": "paintings approved (approve all): scene-1-hook-lord.png, scene-2-boon-v2.png, scene-3-scorn.png, scene-4-torment.png, scene-5-plea.png, scene-6-vishnu.png, scene-7-rama-born.png, scene-8-remember.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T04:09:59.525Z",
+      "event": "painting approval removed: scene-8-remember.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T04:19:27.948Z",
+      "event": "painting set aside: scene-8-remember.png → art/videos/vishnu-born-human/old/scene-8-remember.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T04:20:10.342Z",
+      "event": "Claude art run ok ($0.53), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T04:29:49.631Z",
+      "event": "painting set aside: scene-8-remember-v3.png → art/videos/vishnu-born-human/old/scene-8-remember-v3.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T04:32:10.805Z",
+      "event": "Claude art run ok ($0.50), claude-sonnet-5-5; 0 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T04:34:03.751Z",
+      "event": "Claude art run ok ($0.16), claude-sonnet-5-5; 0 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T04:41:58.369Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T04:46:27.311Z",
+      "event": "Claude art run ok ($0.68), claude-sonnet-5-5; 490 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T04:58:56.996Z",
+      "event": "AI clips approved (approve all): clip-scene-1-hook-lord.mp4, clip-scene-2-boon-v2.mp4, clip-scene-3-scorn.mp4, clip-scene-4-torment.mp4, clip-scene-5-plea.mp4, clip-scene-6-vishnu.mp4, clip-scene-7-rama-born.mp4, clip-scene-8-remember-v2.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T04:59:01.097Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T05:00:16.203Z",
+      "event": "Claude fill run ok ($0.40), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T05:00:49.375Z",
+      "event": "music: music-ramayan-score-s6445-72s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T05:00:49.380Z",
+      "event": "new ramayan tune in use: music-ramayan-score-s6445-72s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T14:10:47.038Z",
+      "event": "storyboard visuals edited (boon); approval kept (the plan and on-screen text are unchanged)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T14:10:55.885Z",
+      "event": "storyboard visuals edited (lord); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T14:11:25.147Z",
+      "event": "storyboard visuals edited (hook); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T14:11:52.197Z",
+      "event": "storyboard visuals edited (scorn); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T14:12:13.292Z",
+      "event": "storyboard visuals edited (oneway); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T14:12:43.790Z",
+      "event": "storyboard visuals edited (loophole); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T14:12:58.410Z",
+      "event": "storyboard visuals edited (truth); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T14:13:02.077Z",
+      "event": "storyboard visuals edited (unsaid); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T14:13:33.224Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T15:12:48.318Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T15:26:03.390Z",
+      "event": "Claude publish run ok ($0.42), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T15:34:18.064Z",
+      "event": "storyboard visuals edited (scorn); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T15:34:18.198Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T15:42:49.446Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T15:53:57.648Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:03:40.142Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:03:43.455Z",
+      "event": "marked uploaded 2026-11-30",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "241f68f4-a057-4115-84ea-74505e40e487",
+    "draft": "bc423472-c672-4d24-8898-c90b373ca7c7",
+    "names": "1cadeb61-db0d-477d-869e-23a053aa712a",
+    "storyboard": "af51b268-d959-4f6d-b84e-e2940c72d84c",
+    "sbsync": "5c042773-96d2-4546-9a38-365946f01eab",
+    "art": "ca179ce2-803a-455d-aa30-541f3865a9aa",
+    "fill": "f11d1c75-51db-4fd5-9d96-b2edcfb37411",
+    "publish": "7d93356d-a9c3-47cb-b60b-c3794792edd3"
+  },
+  "credits": {
+    "spent": 787
+  },
+  "music": {
+    "style": "ramayan"
+  },
+  "uploaded": {
+    "date": "2026-11-30",
+    "youtube": "https://youtube.com/shorts/TNXLa7a4iXs",
+    "instagram": "https://www.instagram.com/p/DgX5J4uuU7p/"
+  }
+}

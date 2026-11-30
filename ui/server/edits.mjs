@@ -1,23 +1,26 @@
 // Editing rules (design §6), gates, new ideas, set aside, mark uploaded.
 // Every save keeps a backup; nothing is ever deleted; voiced storyboards are never written, except
 // their music level from the Preview card (setMusicLevel).
-import { renameSync, existsSync, mkdirSync } from "node:fs";
-import { join, extname, basename } from "node:path";
+import { renameSync, existsSync, mkdirSync, statSync, readdirSync, rmdirSync } from "node:fs";
+import { join, extname, basename, dirname } from "node:path";
 import { parseScript, schemaErrors, mp4Seconds, planOf } from "../../scripts/lib.mjs";
 import { getSettings } from "./settings.mjs";
-import { HttpError, assertSlug, safePath, toRel } from "./security.mjs";
+import { HttpError, assertSlug, assertWord, assertSay, safePath, toRel } from "./security.mjs";
 import {
   abs, exists, readText, readJsonSafe, saveWithBackup, backup, atomicWrite, setSection, setTitle, scriptHash, readScript,
   scriptRel, ideaRel, sbRel, voicedRel, previewRel, previewMix, previewCurrent, voicedMixHash, fileHash, mtime, listNiches, listDir, paintings, clips, artDir,
-  setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax, openNames, nameResearch, researchFor,
+  setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax, openNames, nameResearch, researchFor, handAdded, addedRel,
   DISCARDED_HEADING,
 } from "./files.mjs";
 import { loadStatus, saveStatus, updateStatus, blank, event, now, statusRel } from "./status.mjs";
 import { evaluate } from "./board.mjs";
+import * as boardMod from "./board.mjs";
 import { enqueue, runAndWait, musicPending } from "./jobs.mjs";
 
 const SCRIPT_SECTIONS = { title: "Title", hooks: "Hooks", "chosen hook": "Chosen hook", narration: "Narration", sources: "Sources", notes: "Notes" };
-const VISUAL_FIELDS = new Set(["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "text", "fit", "clipSec", "brief", "animate"]);
+const VISUAL_FIELDS = new Set(["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "clipSec", "brief", "animate", "keep"]);
+// the picture settings: an owner edit to any of them marks the scene "keep", so Fill leaves it (owner, 2026-11-27)
+const PICTURE_FIELDS = ["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "fit"];
 // fields that only belong to one picture type; cleared when a scene changes type
 const PAINTING_ONLY = ["depth", "motion", "focus", "parallax", "flicker", "sweep", "ripple"];
 const CLIP_ONLY = ["clipSec", "fit"];
@@ -102,6 +105,10 @@ async function saveStoryboard(slug, body) {
   if (body.audio && !body.scenes) return saveMusicChoice(slug, sb, body.audio);
   const patches = body.scenes;
   if (!patches || typeof patches !== "object") throw new HttpError(400, "scenes: { <scene id>: { visual: {...}, source } }");
+  // what the approval covered before this edit (the plan; on-screen text is left out, owner 2026-11-30)
+  const gate0 = sb.meta?.niche ? loadStatus(sb.meta.niche, slug)?.gates?.storyboard : null;
+  const approvedBefore = !!gate0 && storyboardGateMatches(slug, gate0.hash);
+  const planBefore = storyboardHash(slug);
   const assetDir = `renderer/public/assets/${slug}`;
   for (const [id, p] of Object.entries(patches)) {
     const scene = sb.scenes.find((s) => s.id === id);
@@ -130,6 +137,7 @@ async function saveStoryboard(slug, body) {
         for (const s of sb.scenes) if (s.visual?.plan?.id === scene.visual.plan.id) { if (brief) s.visual.plan.animate = brief; else delete s.visual.plan.animate; }
         continue;
       }
+      if (k === "keep") { if (v === true) scene.visual.keep = true; else delete scene.visual.keep; continue; }
       if (v === null || v === "") { delete scene.visual[k]; continue; }
       if (k === "clipSec") throw new HttpError(400, "clipSec is read from the clip file; pick the clip instead");
       if (k === "src" && /\.mp4$/i.test(String(v))) {
@@ -152,6 +160,8 @@ async function saveStoryboard(slug, body) {
         }
       } else scene.visual[k] = v;
     }
+    // the owner chose this scene's picture: Fill must not put the plan's picture back (unless they untick Keep)
+    if (!("keep" in vis) && PICTURE_FIELDS.some((k) => k in vis) && ["painting", "clip"].includes(scene.visual.type) && scene.visual.src) scene.visual.keep = true;
     // a type change drops the other picture type's settings
     if (scene.visual.type === "clip") {
       for (const k of PAINTING_ONLY) delete scene.visual[k];
@@ -169,8 +179,11 @@ async function saveStoryboard(slug, body) {
   // on-screen text count, so picking the filled-in painting or camera keeps it); otherwise it is cleared.
   if (n) updateStatus(n, slug, (st) => {
     const what = Object.keys(patches).join(", ");
-    if (st.gates.storyboard && st.gates.storyboard.hash === storyboardHash(slug)) event(st, `storyboard visuals edited (${what}); approval kept (the plan and on-screen text are unchanged)`);
-    else { delete st.gates.storyboard; event(st, `storyboard visuals edited (${what}); approval cleared`); }
+    if (st.gates.storyboard && (storyboardGateMatches(slug, st.gates.storyboard.hash) || (approvedBefore && storyboardHash(slug) === planBefore))) {
+      // keep the approval current under today's hash (on-screen text left out, owner 2026-11-30)
+      st.gates.storyboard.hash = storyboardHash(slug);
+      event(st, `storyboard visuals edited (${what}); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)`);
+    } else { delete st.gates.storyboard; event(st, `storyboard visuals edited (${what}); approval cleared (the plan changed)`); }
   });
   const job = enqueue("validate", { slug });
   return { saved: rel, job: job.id };
@@ -262,7 +275,8 @@ function setMusicLevel(slug, raw) {
 // ---------- tunes (scripts/music/make_score.py) ----------
 /** The style a video's tunes use: the owner's last pick, else the detected mythology. */
 export function tuneStyle(n, slug) {
-  return loadStatus(n, slug)?.music?.style ?? detectMythology(n, slug)?.style ?? null;
+  // a niche with its own music style (ramayan, owner 2026-11-28) uses it for every tune; else the mythology
+  return loadStatus(n, slug)?.music?.style ?? niche(n).cfg?.music?.style ?? detectMythology(n, slug)?.style ?? null;
 }
 
 /**
@@ -274,6 +288,8 @@ export function tuneStyle(n, slug) {
  */
 export function makeTune(n, slug, { style = null, key = "auto", apply = true, auto = false, climax = undefined, climaxScenes = undefined } = {}) {
   if (!niche(n).cfg?.music) return null;
+  // a niche with one series tune (music.perVideo false) makes no tune by itself; the owner can still ask for one
+  if (auto && niche(n).cfg.music.perVideo === false) return null;
   const s = style ?? tuneStyle(n, slug);
   if (!s) return null;
   if (musicPending(slug)) return null;
@@ -309,6 +325,23 @@ async function saveUpload(folder, body) {
   return { saved: rel };
 }
 
+// ---------- series tune (Library > Music; owner, 2026-11-28) ----------
+/** Make one of the niche's own tunes (niches/<n>/music/*.wav) its series tune: config music.file, through the checks. */
+export async function setSeriesTune(n, body) {
+  nicheOk(n);
+  const file = String(body?.file ?? "");
+  const ok = file.startsWith(`niches/${n}/music/`) && /^[\w.-]+\.wav$/.test(file.split("/").pop()) && file.split("/").length === 4;
+  if (!ok || !exists(file)) throw new HttpError(400, `not a tune in niches/${n}/music/`);
+  const cfg = readJsonSafe(`niches/${n}/config.json`);
+  if (!cfg?.music) throw new HttpError(409, `niche ${n} has no music settings`);
+  const side = readJsonSafe(file.replace(/\.wav$/, ".json"));
+  // every track notes its licence: a tune without its sidecar licence would keep the previous track's
+  if (!side?.license) throw new HttpError(409, `${file.split("/").pop()} has no licence in its .json sidecar (make series tunes with make_score.py, which writes it)`);
+  cfg.music.file = file;
+  cfg.music.license =`own: ${side.style ?? ""} series tune in ${side.mode ?? "?"}, seed ${side.seed ?? "?"}. ${side.license}`.replace(/\s+/g, " ");
+  return saveConfig(n, { content: JSON.stringify(cfg, null, 2) });
+}
+
 // ---------- niche config: schema + check-niche, refused if either fails ----------
 async function saveConfig(n, body) {
   const rel = `niches/${n}/config.json`;
@@ -329,9 +362,10 @@ async function saveConfig(n, body) {
 
 /**
  * After the owner approves a script: look up on the web how its unchecked names are said (Claude
- * "names" run; owner, 2026-11-26). It only suggests respellings and makes test clips; when it ends,
- * Studio approves the high-confidence ones (autoApproveNames) and the owner decides the rest on the
- * Script card. Skipped when Claude runs are off or every name is already checked.
+ * "names" run; owner, 2026-11-26). It only suggests respellings (no test clips: owner, 2026-11-27,
+ * the owner tests a name by hand only when it looks wrong); when it ends, Studio approves the
+ * high-confidence ones (autoApproveNames) and the owner decides the rest on the Script card.
+ * Skipped when Claude runs are off or every name is already checked.
  */
 function checkNamesOnWeb(n, slug, ctx) {
   if (!getSettings().claudeRuns || !openNames(n, slug).length) return;
@@ -339,6 +373,48 @@ function checkNamesOnWeb(n, slug, ctx) {
     enqueue("claude", { stage: "names", niche: n, slug, mode: "start" }, ctx);
     updateStatus(n, slug, (st) => event(st, `checking ${openNames(n, slug).join(", ")} on the web`, "studio"));
   } catch (e) { console.error(`names check for ${slug}:`, e.message); }
+}
+
+/**
+ * Names the owner adds by hand on the Names card (owner, 2026-11-27: the scanner missed some, so the
+ * voice said them wrong). Stored in ideas/<niche>/<slug>.names-added.json as { added: [{ word, say? }] }
+ * (only Studio writes it; the Claude web check writes names.json). An optional respelling is the owner's
+ * own suggestion, shown with an Approve button. Adding is not approving: the name joins the names gate
+ * until it is approved or kept as written.
+ * body: { action: "add" | "remove", word, say? }
+ */
+export function editNames(n, slug, body) {
+  nicheOk(n); assertSlug(slug);
+  const sc = readScript(n, slug);
+  if (!sc) throw new HttpError(404, "no script for this video");
+  const action = String(body?.action ?? "add");
+  let word = String(body?.word ?? "").trim().replace(/['’]s$/, "");
+  assertWord(word);
+  const rel = addedRel(n, slug);
+  const data = readJsonSafe(rel) ?? {};
+  const added = handAdded(n, slug);
+  const same = (a) => a.word.toLowerCase() === word.toLowerCase();
+
+  if (action === "remove") {
+    if (!added.some(same)) throw new HttpError(409, `${word} was not added by hand, so it cannot be removed (the scanner finds it in the narration).`);
+    data.added = added.filter((a) => !same(a));
+    updateStatus(n, slug, (st) => event(st, `name removed from the list: ${word}`));
+  } else if (action === "add") {
+    const say = body?.say ? String(body.say).trim() : "";
+    if (say) assertSay(say);
+    // spell it as the narration does, so the row and pronunciations.json match the script
+    const m = sc.narration.replace(/[‘’]/g, "'").match(new RegExp("(?<![\\w-])" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\w-])", "i"));
+    if (!m) throw new HttpError(409, `“${word}” is not in the narration, so the voice never says it. Check the spelling.`);
+    word = m[0];
+    if (sc.names.some((w) => w.toLowerCase() === word.toLowerCase()) && !added.some(same))
+      throw new HttpError(409, `${word} is already in the list below; set its pronunciation in its row.`);
+    data.added = [...added.filter((a) => !same(a)), { word, ...(say ? { say } : {}) }];
+    updateStatus(n, slug, (st) => event(st, `name added by hand: ${word}${say ? ` (says “${say}”)` : ""}`));
+  } else throw new HttpError(400, `unknown action ${action}`);
+
+  backup(rel);
+  atomicWrite(rel, JSON.stringify(data, null, 2) + "\n");
+  return { word, added: data.added };
 }
 
 /**
@@ -351,6 +427,12 @@ function checkNamesOnWeb(n, slug, ctx) {
 export function autoApproveNames(job) {
   const a = job.args ?? {};
   if (job.command !== "claude" || a.stage !== "names" || job.state !== "ok" || !a.niche || !a.slug) return;
+  // a niche can turn this off (config names.autoApprove: false; ramayan, owner 2026-11-26): every name waits for the owner
+  if (readJsonSafe(`niches/${a.niche}/config.json`)?.names?.autoApprove === false) {
+    const open = openNames(a.niche, a.slug);
+    if (open.length) updateStatus(a.niche, a.slug, (st) => event(st, `names checked on the web; waiting for the owner's approval (this niche approves no name by itself): ${open.join(", ")}`, "studio"));
+    return;
+  }
   const picked = [];
   for (const p of namesToAutoApprove(nameResearch(a.niche, a.slug), openNames(a.niche, a.slug))) {
     try {
@@ -360,6 +442,24 @@ export function autoApproveNames(job) {
     } catch (e) { console.error(`auto-approve ${p.word}:`, e.message); }
   }
   if (picked.length) updateStatus(a.niche, a.slug, (st) => event(st, `pronunciations approved by default (web check, high confidence): ${picked.join(", ")}`, "studio"));
+}
+
+/**
+ * The names gate (owner, 2026-11-26): approved script → every name approved → storyboard plan. When a
+ * pronunciation approval for a video finishes and that was its last open name, Studio starts the
+ * storyboard plan run, as it starts the names check after the script. Only when the video has no
+ * storyboard yet and Claude runs are on; a rebuild stays the owner's click.
+ */
+export function startPlanWhenNamesDone(job, ctx) {
+  const a = job.args ?? {};
+  if (!["pron-approve", "pron-keep"].includes(job.command) || job.state !== "ok" || !a.niche || !a.slug) return;
+  if (!getSettings().claudeRuns || exists(sbRel(a.slug))) return;
+  const v = ctx.evaluate(a.niche, a.slug);
+  if (!v?.ok?.scriptOk || !v.ok.namesOk) return;
+  try {
+    enqueue("claude", { stage: "storyboard", niche: a.niche, slug: a.slug, mode: "start" }, ctx);
+    updateStatus(a.niche, a.slug, (st) => event(st, "every name approved; building the storyboard plan", "studio"));
+  } catch (e) { if (!/^Already/.test(e.message)) console.error(`storyboard plan for ${a.slug}:`, e.message); }
 }
 
 /** Which open names qualify: high confidence, and either fine as written or a respelling with 2+ source URLs. */
@@ -640,7 +740,7 @@ export async function gate(n, slug, which, body, ctx) {
 
 function appendRepaintNote(slug, file, note) {
   const rel = `${artDir(slug)}/art-notes.md`;
-  const head = "## Repaint requests (from Pipeline Studio)";
+  const head = "## Repaint requests (from LoreScroll Studios)";
   let md = exists(rel) ? readText(rel) : `# Art notes: ${slug}\n`;
   if (!md.includes(head)) md = md.replace(/\s*$/, `\n\n${head}\n`);
   md = md.replace(/\s*$/, `\n- ${new Date().toISOString().slice(0, 10)} ${file}: ${note.replace(/\s+/g, " ")}\n`);
@@ -925,3 +1025,50 @@ export function newIdea(n, body) {
 }
 
 export { worksheet };
+
+// ---------- discard a video (owner, 2026-11-30): off the board, its files moved, never deleted ----------
+/**
+ * Take a video off the board: every file that belongs to it moves to archive/discarded/<niche>/<slug>-<stamp>/
+ * (same relative paths, plus manifest.json listing where each came from, so moving them back restores it).
+ * Refused while a job runs for it, and for a video with a rendered final (rendered videos are never deleted
+ * or moved; use Archive). Shared files (character sheets, sources, the backlog, the credits ledger) stay.
+ */
+export function discardVideo(n, slug, body, jobsFor = () => ({})) {
+  nicheOk(n);
+  assertSlug(slug);
+  if (body?.confirm !== slug) throw new HttpError(400, "confirm with the video's slug");
+  const { slugsIn } = boardMod;
+  if (!slugsIn(n).includes(slug)) throw new HttpError(404, `no video ${slug} in ${n}`);
+  if (jobsFor(slug)?.running) throw new HttpError(409, "A job is running for this video. Wait for it or cancel it first.");
+  if (finalFor(slug)) throw new HttpError(409, "This video has a rendered final in FinalCut/: it is kept. Use Archive (on its Overview tab) to hide it from the board.");
+  const pick = (dir, test) => listDir(dir, () => true).filter(test).map((f) => `${dir}/${f}`);
+  const moving = [
+    ...pick(`ideas/${n}`, (f) => f.startsWith(`${slug}.`)),
+    ...pick("storyboards", (f) => f.startsWith(`${slug}.`)),
+    ...pick("out", (f) => f.startsWith(`${slug}-preview`) || f.startsWith(`.${slug}-`)),
+    ...[`art/videos/${slug}`, `renderer/public/assets/${slug}`, `archive/renderer-assets/${slug}`, `ui/state/fill-keep/${slug}.json`].filter((p) => exists(p)),
+  ];
+  if (!moving.length) throw new HttpError(404, "Nothing to discard: no files for this video.");
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const dest = `archive/discarded/${n}/${slug}-${stamp}`;
+  const moved = [];
+  // Folders move file by file, then the emptied folders are removed: on Windows a folder that Studio's own
+  // file watcher (or Explorer) is watching cannot be renamed as a whole (EPERM), but its files can.
+  const moveFile = (from, to) => { mkdirSync(dirname(abs(to)), { recursive: true }); renameSync(abs(from), abs(to)); };
+  const moveTree = (from, to) => {
+    if (!statSync(abs(from)).isDirectory()) return moveFile(from, to);
+    for (const e of readdirSync(abs(from), { withFileTypes: true })) moveTree(`${from}/${e.name}`, `${to}/${e.name}`);
+    mkdirSync(abs(to), { recursive: true });
+    try { rmdirSync(abs(from)); } catch { /* still watched: an empty folder stays behind, harmless */ }
+  };
+  for (const rel of moving) {
+    moveTree(rel, `${dest}/${rel}`);
+    moved.push(rel);
+  }
+  atomicWrite(`${dest}/manifest.json`, JSON.stringify({
+    discardedAt: new Date().toISOString(), niche: n, slug, by: "owner (Studio board)",
+    restore: "Move each file or folder under this folder back to the same path in the project (manifest.moved).",
+    moved,
+  }, null, 2) + "\n");
+  return { discarded: slug, to: dest, moved };
+}

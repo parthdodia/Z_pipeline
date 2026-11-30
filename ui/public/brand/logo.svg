@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LoreScroll Studios">
+  <!-- LoreScroll Studios mark (full detail, for 64 px and up). The gold L is the square's left side and
+       base; the champagne S fills the rest. Small sizes use logo-small.svg. Renders: ui/brand/make_logo.py -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#2c2431"/><stop offset="0.55" stop-color="#1a1520"/><stop offset="1" stop-color="#0e0b11"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e8b65e" stop-opacity="0.22"/><stop offset="1" stop-color="#e8b65e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8c5f21"/><stop offset="0.22" stop-color="#f7dc92"/><stop offset="0.42" stop-color="#b98537"/>
+      <stop offset="0.62" stop-color="#f1cf7f"/><stop offset="0.82" stop-color="#a06f2a"/><stop offset="1" stop-color="#e9c574"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbe6a6"/><stop offset="0.32" stop-color="#e3b263"/><stop offset="0.5" stop-color="#b07a2f"/>
+      <stop offset="0.68" stop-color="#d9a553"/><stop offset="1" stop-color="#f4d58b"/>
+    </linearGradient>
+    <linearGradient id="champagne" x1="0" y1="12" x2="0" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff7de"/><stop offset="0.4" stop-color="#f0dcae"/><stop offset="0.55" stop-color="#c9a76a"/>
+      <stop offset="0.72" stop-color="#ead2a0"/><stop offset="1" stop-color="#fcf0d2"/>
+    </linearGradient>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0.7" stdDeviation="0.8" flood-color="#000" flood-opacity="0.65"/>
+    </filter>
+    <path id="L" d="M12 12H18V46H52V52H12Z"/>
+    <path id="S" d="M52 12H21V30.5H46V37H21V43H52V24.5H27V18H52Z"/>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect x="56" y="56" width="400" height="400" fill="url(#glow)"/>
+
+  <!-- golden square border: a heavy outer rule, a fine inner rule, diamonds at the corners -->
+  <rect x="14" y="14" width="484" height="484" fill="none" stroke="url(#frame)" stroke-width="16"/>
+  <rect x="8" y="8" width="496" height="496" fill="none" stroke="#5a3c14" stroke-width="2" opacity="0.8"/>
+  <rect x="40" y="40" width="432" height="432" fill="none" stroke="url(#frame)" stroke-width="3"/>
+  <g fill="url(#frame)">
+    <path d="M40 30L50 40L40 50L30 40Z"/><path d="M472 30L482 40L472 50L462 40Z"/>
+    <path d="M40 462L50 472L40 482L30 472Z"/><path d="M472 462L482 472L472 482L462 472Z"/>
+  </g>
+
+  <!-- the letters, on the 64-unit grid, scaled into the frame -->
+  <g transform="translate(12.8 12.8) scale(7.6)">
+    <g filter="url(#lift)">
+      <use href="#L" fill="#4a3110" transform="translate(0.45 0.45)"/>
+      <use href="#S" fill="#4a3110" transform="translate(0.45 0.45)"/>
+      <use href="#L" fill="url(#gold)"/>
+      <use href="#S" fill="url(#champagne)"/>
+    </g>
+    <use href="#L" fill="none" stroke="#fff3cf" stroke-opacity="0.45" stroke-width="0.22" stroke-linejoin="miter"/>
+    <use href="#S" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="0.22" stroke-linejoin="miter"/>
+  </g>
+</svg>

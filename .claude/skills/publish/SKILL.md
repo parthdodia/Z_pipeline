@@ -28,7 +28,8 @@ retyped from another site:
 What it means: <the dossier's Meaning, in one or two plain sentences>
 ```
 The `📜 Sources:` line then also names `Sanskrit text: Wikisource`. If the dossier says "none", or has
-no verse section, there is no verse block.
+no verse section, there is no verse block. (In the YouTube description the block comes after the title
+line and is spaced out with blank lines: see step 4.)
 
 3. **Lore description** (the whole story, its title, its hashtags; under 5,000 characters):
    - First line: the title (step 2). Blank line. Then the verse block, if there is one, and a blank
@@ -47,18 +48,41 @@ no verse section, there is no verse block.
    - The video's closing line, quoted as its message (not a new claim).
    - `📜 Sources:` one line naming the texts and chapters (the dossier's Sources when there is one, else the script's).
    - About 20-25 hashtags, the three most important first, `#TheLoreScroll` among them.
-4. **YouTube description** (owner's rule, 2026-11-26: brief, based on the script; the format of
-   `FinalCut/12-pandora/upload-details.txt`), about 800-1,400 characters (plus the verse block):
-   - The verse block first, if there is one (the description preview shows its Devanagari), then a blank line.
-   - `<emoji> <Name> — <Video title in the channel's words> | The Lore Scroll`
-   - Paragraph 1: how they are usually remembered, "yet what's often overlooked is...".
-   - 1-2 short paragraphs that tell what the video tells, following the script's beats, **in fresh
-     words: never the script's sentences or phrasing**. Nothing the video does not cover (those
-     details belong in the lore description); every fact still from the script's Sources.
-   - The video's closing line, quoted as its message.
-   - `📜 Sources:` one line.
-   - About 15-25 hashtags, the three most important first (they show above the title), then
-     `#TheLoreScroll` and `#Shorts` among them.
+4. **YouTube description** (owner's rule, 2026-11-26: brief, based on the script), about 800-1,400
+   characters plus the verse block. **Always this exact layout** (owner's final, 2026-11-30; the
+   reference is the DESCRIPTION in `FinalCut/17-vishnu/upload-details.txt`), one blank line between
+   blocks:
+   ```
+   📜 <Name> — <Video title in the channel's words> | The Lore Scroll
+
+   <verse, Devanagari, each half-verse on its own line, as in the dossier>      (verse block: only when
+                                                                                  the dossier has one)
+   <transliteration, one line per verse>
+
+   — Valmiki Ramayana, <Kanda name> Kanda <ref>
+
+   "<Griffith's lines>" (tr. Ralph T. H. Griffith, 1870-74)
+
+   What it means: <one or two plain sentences, from the dossier's Meaning>
+
+   Lore:
+   <paragraph 1: how it is usually told, "Yet what's often overlooked is ...">
+
+   <paragraph 2: what the video tells, in fresh words, 3-5 sentences>
+
+   "<the video's verdict line(s), quoted as its message>"
+
+   📜 Sources: <the texts, books and translator in one line>; Sanskrit text: Wikisource.
+
+   <about 15-25 hashtags on one line, the three most important first>
+   ```
+   - The title line is first (it is what shows in the preview); the verse block follows it.
+   - Paragraphs: never the script's sentences or phrasing; nothing the video does not cover (those
+     details belong in the lore description); every fact from the script's Sources, no new claims.
+   - Hashtags: the main figures and the epic first, then `#HinduMythology`-type topics, then the
+     channel set `#TheLoreScroll #MythLore #MythExplained #MythologyShorts #Shorts`.
+   - Without a verse (niches or videos with none): the same layout without the verse block, the
+     reference, the translation and "What it means"; the `Lore:` label stays.
 5. **Tags** for the separate Tags box: ~15 comma-separated phrases, under 500 characters.
 6. **Instagram caption** (brief, based on the script, under 2,200 characters in all):
    `<emoji> <Name> — <Video title in the channel's words>`, 2-4 sentences from the script's beats in
@@ -87,6 +111,11 @@ no verse section, there is no verse block.
    `.venv/Scripts/python.exe scripts/publish/make_thumbnail.py <painting.png> FinalCut/<NN>-<name> --lines "LINE|*BIG WORD*|LINE" [--name <MAIN CHARACTER>]`
    Look at both thumbnails yourself: nothing cut off, no face or key object covered, and readable at
    phone-grid size (about 310 px wide; Studio's Kit card shows it). Prefer 2-3 words: fewer words are bigger.
+7b. **Music credit (CC BY samples; owner, 2026-11-30).** Read the sidecar `.json` of the video's music
+   (`renderer/public/assets/<slug>/<audio.music>.json`). When it has a `credit` (e.g. the tabla samples:
+   `Tabla samples: "Tabla strokes dataset" by Subodh Deolekar (Zenodo, DOI 10.5281/zenodo.4327350), CC BY 4.0.`),
+   add that line, word for word, on its own line right after the `📜 Sources:` line in the lore description,
+   the YouTube description and the Instagram caption. The licence requires it; never drop it to save space.
 8. **Write** `FinalCut/<NN>-<name>/upload-details.txt` using the layout of
    `FinalCut/14-sleipnir/upload-details.txt`: header (video number, video file, thumbnails),
    LORE DESCRIPTION (its own `====` banner, before YOUTUBE; Studio reads it as the first box),

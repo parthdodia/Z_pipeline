@@ -1,14 +1,498 @@
 {
   "slug": "valmiki-first-verse",
   "niche": "ramayan",
-  "title": "Valmiki first verse: He saw a hunter kill one of a pair of birds; h...",
+  "title": "Why the Ramayana Began With a Bird",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-11-27T19:02:40.036Z",
+      "hash": "sha1:6523c1c75af462cdc07573eef657839af252d9c3"
+    },
+    "art": {
+      "sheets": {
+        "valmiki": "valmiki-sheet-v1.png",
+        "brahma": "brahma-sheet-v1.png"
+      },
+      "wardrobes": {
+        "valmiki": "valmiki-wardrobe-v1.png",
+        "brahma": "brahma-wardrobe-v1.png"
+      },
+      "waived": {
+        "the-fowler": "approved",
+        "bharadvaja": "approved"
+      },
+      "paintings": {
+        "scene-1-hook-hen.png": "approved",
+        "scene-2-river.png": "approved",
+        "scene-3-birds-fowler.png": "approved",
+        "scene-4-curse.png": "approved",
+        "scene-5-measure.png": "approved",
+        "scene-6-shloka.png": "approved",
+        "scene-7-brahma.png": "approved",
+        "scene-8-asks.png": "approved",
+        "scene-9-verse.png": "approved"
+      },
+      "clips": {
+        "clip-scene-1-hook-hen.mp4": "approved",
+        "clip-scene-2-river.mp4": "approved",
+        "clip-scene-3-birds-fowler.mp4": "approved",
+        "clip-scene-5-measure.mp4": "approved",
+        "clip-scene-6-shloka.mp4": "approved",
+        "clip-scene-7-brahma.mp4": "approved",
+        "clip-scene-8-asks.mp4": "approved",
+        "clip-scene-9-verse.mp4": "approved",
+        "clip-scene-4-curse-v2.mp4": "approved"
+      },
+      "approvedAt": "2026-11-29T03:31:29.996Z"
+    },
+    "storyboard": {
+      "approvedAt": "2026-11-29T04:20:33.167Z",
+      "hash": "sha1:eb636884c8adba359cb50a28f3a0d792dff56d5a",
+      "basis": "sha1:4578db3b88a8a616ec5d3256028136964f5ebab0"
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-11-29T05:32:04.091Z",
+      "hash": "sha1:5398c02e1db535e74530633c8e2816f704be05b7",
+      "musicVolume": 0.1
+    },
+    "script": {
+      "approvedAt": "2026-11-29T04:05:15.067Z",
+      "hash": "sha1:4578db3b88a8a616ec5d3256028136964f5ebab0",
+      "basis": "sha1:6523c1c75af462cdc07573eef657839af252d9c3"
+    },
+    "kit": {
+      "approvedAt": "2026-11-29T05:39:26.044Z"
+    }
+  },
   "history": [
     {
       "at": "2026-11-27T03:26:04.892Z",
       "event": "started from backlog: Valmiki first verse",
       "by": "owner"
+    },
+    {
+      "at": "2026-11-27T03:46:26.564Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T03:46:58.657Z",
+      "event": "Claude draft run ok ($0.34), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T03:51:55.142Z",
+      "event": "script hooks edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T03:52:14.834Z",
+      "event": "script hooks edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T03:52:25.953Z",
+      "event": "script chosen hook edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T03:52:37.528Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T03:56:16.644Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T04:04:58.292Z",
+      "event": "Claude draft run ok ($0.20), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T04:05:36.718Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T04:13:26.181Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T04:13:26.524Z",
+      "event": "checking Valmiki, The, Ramayana, Tamasa on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T04:15:26.963Z",
+      "event": "Claude names run ok ($0.28), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T04:15:27.015Z",
+      "event": "names checked on the web; waiting for the owner's approval (this niche approves no name by itself): Valmiki, The, Ramayana, Tamasa",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T04:24:23.978Z",
+      "event": "every name approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T04:26:08.347Z",
+      "event": "Claude storyboard run ok ($0.44), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T04:28:52.183Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T04:29:09.084Z",
+      "event": "music: music-hindu-score-s7474-61s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T04:29:09.094Z",
+      "event": "default hindu tune in use: music-hindu-score-s7474-61s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T04:38:24.354Z",
+      "event": "Claude art run ok ($2.31), claude-opus-5-5; 80 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T04:40:14.110Z",
+      "event": "character approved for this video: valmiki (valmiki-sheet-v1.png, valmiki-wardrobe-v1.png)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T04:40:16.609Z",
+      "event": "character approved for this video: the-fowler (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T04:40:19.157Z",
+      "event": "character approved for this video: bharadvaja (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T04:40:21.638Z",
+      "event": "character approved for this video: brahma (brahma-sheet-v1.png, brahma-wardrobe-v1.png)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T04:52:22.279Z",
+      "event": "Claude art run ok ($2.56), claude-opus-5-5; 230 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T04:54:02.911Z",
+      "event": "paintings approved (approve all): scene-1-hook-hen.png, scene-2-river.png, scene-3-birds-fowler.png, scene-4-curse.png, scene-5-measure.png, scene-6-shloka.png, scene-7-brahma.png, scene-8-asks.png, scene-9-verse.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T05:00:53.591Z",
+      "event": "Claude art run ok ($0.85), claude-sonnet-5-5; 630 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T05:02:56.838Z",
+      "event": "AI clips approved (approve all): clip-scene-1-hook-hen.mp4, clip-scene-2-river.mp4, clip-scene-3-birds-fowler.mp4, clip-scene-4-curse.mp4, clip-scene-5-measure.mp4, clip-scene-6-shloka.mp4, clip-scene-7-brahma.mp4, clip-scene-8-asks.mp4, clip-scene-9-verse.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T05:03:06.005Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T05:04:38.424Z",
+      "event": "Claude fill run ok ($0.33), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T05:06:25.272Z",
+      "event": "music approved: music-hindu-score-s7474-61s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T05:15:49.491Z",
+      "event": "storyboard visuals edited (river); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T05:46:50.864Z",
+      "event": "name added by hand: ādikavi (says “aa-dee-k-uh-vee”)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T05:47:23.720Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T05:48:20.983Z",
+      "event": "music: music-hindu-score-s9862-61s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T05:48:20.987Z",
+      "event": "new hindu tune in use: music-hindu-score-s9862-61s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T05:48:48.084Z",
+      "event": "music approved: music-hindu-score-s9862-61s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T19:02:40.043Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T19:03:03.719Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T19:54:02.187Z",
+      "event": "storyboard visuals edited (hook); approval kept (the plan and on-screen text are unchanged)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T19:54:39.749Z",
+      "event": "storyboard visuals edited (measure); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T20:48:55.694Z",
+      "event": "storyboard visuals edited (curse); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T20:49:03.749Z",
+      "event": "storyboard visuals edited (measure); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T20:49:10.289Z",
+      "event": "storyboard visuals edited (shloka); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T20:49:17.014Z",
+      "event": "storyboard visuals edited (brahma-comes); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T20:49:26.113Z",
+      "event": "storyboard visuals edited (brahma-asks); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T20:49:38.531Z",
+      "event": "storyboard visuals edited (hook); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T20:49:44.047Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T20:50:56.162Z",
+      "event": "Claude fill run ok ($0.28), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T21:11:13.491Z",
+      "event": "storyboard visuals edited (hook); approval kept (the plan and on-screen text are unchanged)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T21:11:31.405Z",
+      "event": "storyboard visuals edited (hook); approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T21:11:47.106Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T21:13:12.826Z",
+      "event": "Claude fill run ok ($0.22), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T21:13:20.824Z",
+      "event": "storyboard visuals edited (hook); approval kept (the plan and on-screen text are unchanged)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T21:28:41.800Z",
+      "event": "Claude fill run ok ($0.21), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T21:54:09.129Z",
+      "event": "Claude fill run ok ($0.18), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T21:58:31.930Z",
+      "event": "music: music-hindu-score-s2846-61s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T21:58:31.941Z",
+      "event": "new hindu tune in use: music-hindu-score-s2846-61s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-27T22:06:49.016Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-27T22:14:38.874Z",
+      "event": "Claude publish run ok ($0.38), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T03:26:12.746Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T03:31:01.704Z",
+      "event": "Claude art run ok ($0.36), claude-sonnet-5-5; 70 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T03:31:01.743Z",
+      "event": "AI clip set aside: clip-scene-4-curse.mp4 → art/videos/valmiki-first-verse/clips/old/clip-scene-4-curse.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T03:31:01.750Z",
+      "event": "edit: earlier versions moved to old/: clips/old/clip-scene-4-curse.mp4",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T03:31:23.378Z",
+      "event": "AI clip approved: clip-scene-4-curse-v2.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T03:31:29.996Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T03:32:01.830Z",
+      "event": "Claude fill run ok ($0.26), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T03:47:45.368Z",
+      "event": "script narration edited after approval: back to draft; storyboard, voice, preview and kit are out of date",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T03:47:58.214Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T04:05:15.126Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T04:05:49.193Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T04:20:33.169Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T04:26:43.654Z",
+      "event": "name added by hand: Brahma (says “BRUHM-HAA”)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T04:38:59.638Z",
+      "event": "music: music-hindu-score-s392-70s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T04:38:59.649Z",
+      "event": "new hindu tune in use: music-hindu-score-s392-70s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T04:40:25.426Z",
+      "event": "music: music-ramayan-score-s3710-70s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T04:40:25.436Z",
+      "event": "new ramayan tune in use: music-ramayan-score-s3710-70s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-29T04:41:09.605Z",
+      "event": "music approved: music-ramayan-score-s3710-70s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T05:32:04.096Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T05:39:26.044Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-29T05:47:17.784Z",
+      "event": "marked uploaded 2026-11-29",
+      "by": "owner"
     }
-  ]
+  ],
+  "claude": {
+    "draft": "b3bc7313-f855-4bf5-8ff8-c610be98455a",
+    "names": "b57f60f3-04ba-4d05-9cd1-c09e2a88209f",
+    "storyboard": "6d54e846-f0ec-4d6e-baae-5ea950dab8e8",
+    "art": "6cb95ee7-1f8b-40fa-b4de-b4be9dd46baf",
+    "fill": "6650502c-d0da-4d55-b4b3-67ab8ce8b320",
+    "publish": "927214df-3861-447d-a5e6-58f3bd69ced9"
+  },
+  "music": {
+    "style": "ramayan",
+    "approved": {
+      "file": "music-ramayan-score-s3710-70s.wav",
+      "approvedAt": "2026-11-29T04:41:09.605Z"
+    }
+  },
+  "credits": {
+    "spent": 1010
+  },
+  "uploaded": {
+    "date": "2026-11-29",
+    "youtube": "https://youtube.com/shorts/Wz18cCo7xzw?feature=share",
+    "instagram": "https://www.instagram.com/reel/DgUGzZfuCUb/"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Pipeline Studio video status",
+  "title": "LoreScroll Studios video status",
   "description": "ideas/<niche>/<slug>.status.json: the owner's approvals for one video. Files stay the source of truth for everything else.",
   "type": "object",
   "required": [

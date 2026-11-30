@@ -1,9 +1,9 @@
 @echo off
-rem Pipeline Studio: double-click to start. Runs on this PC only (http://127.0.0.1:4000).
+rem LoreScroll Studios: double-click to start. Runs on this PC only (http://127.0.0.1:4000).
 rem Close this window to stop Studio.
 setlocal
 cd /d "%~dp0"
-title Pipeline Studio
+title LoreScroll Studios
 
 where node >nul 2>nul
 if errorlevel 1 (

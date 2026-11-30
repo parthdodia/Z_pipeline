@@ -4,7 +4,7 @@
 import { HttpError, assertSlug } from "./security.mjs";
 import {
   exists, readText, readScript, scriptRel, ideaRel, voicedRel, finalFor, listNiches, niche, atomicWrite, setSection, backup, sbRel, readJsonSafe, paintings,
-  clips, artReadiness, planStatus, dossierRel, readDossier, openNames, namesRel, backlog, DISCARDED_HEADING,
+  clips, artReadiness, planStatus, dossierRel, readDossier, openNames, namesRel, backlog, DISCARDED_HEADING, storyboardDrift, mtime,
 } from "./files.mjs";
 
 /** The lore dossier when it is approved and unchanged since (null otherwise). */
@@ -27,13 +27,39 @@ const latestWardrobe = (name) => listDir(`art/characters/${name}/wardrobe`, (d) 
   .sort((a, b) => Number(a.match(/-v(\d+)\.png$/)[1]) - Number(b.match(/-v(\d+)\.png$/)[1])).pop() ?? null;
 
 /**
+ * Images changed in code (ui/tools/local_edit.py, or by hand in chat): their pixels differ from anything on
+ * OpenArt, so a clip or an OpenArt edit must upload the file instead of reusing an old resource:<id>.
+ * Known from the recipes in the folder's edits/ (each names its "out" image).
+ */
+function editedInCode(dir) {
+  const out = new Set();
+  for (const f of listDir(`${dir}/edits`, (d) => d.isFile()).filter((f) => f.endsWith(".json"))) {
+    const o = readJsonSafe(`${dir}/edits/${f}`)?.out;
+    if (typeof o === "string") out.add(o.split("/").pop());
+  }
+  return out;
+}
+
+/** Owner's rule (2026-11-29): when a new version shows a different scene than its plan, the plan is updated with it. */
+const planFollows = (slug) => `Plans follow the paintings (owner, 2026-11-29): if a new version of a scene painting shows a different scene from its plan's brief (another setting, action, figures, outfits or composition, not just a fix of the same picture), update that plan in the same run so the brief, the clip brief and every later step match the painting. Write art/videos/${slug}/edits/plan-<plan id>.json with a "reason" and only the fields that change: "brief" (what the painting now shows, fact-checked in the source text, design choices labelled), "figures" (main character first), "wear" (each figure's wardrobe item ids, as on their kit cards), "animate" (the clip brief, under 400 characters). Then run node ui/tools/studio-tool.mjs plan-update ${slug} <plan id> <that file>. Narration, titles and captions never change this way. Say in your summary that the owner must approve the storyboard plan again in Studio.`;
+
+/** How a run puts a local image on OpenArt (a start frame or a reference) when no resource matches it. */
+const UPLOAD_HOW = "To use a local image on OpenArt: node ui/tools/studio-tool.mjs file-info <file> (its size in bytes and content type), then openart_upload_sign (mediaType image, that size and content type; purpose create-video for a clip's start frame), then node ui/tools/studio-tool.mjs upload <signURL> <file>, then openart_upload_metadata_get; pass its visualReference (as the startFrame for a clip). Use an existing resource:<id> only when the notes give it for this exact file and the file was not edited in code since.";
+
+/**
+ * Owner's rule (2026-11-27, art/README.md "Every clip prompt opens with the lore"): the image-to-video
+ * model sees only the painting, so each clip prompt first tells the story at that moment from the lore.
+ */
+const loreFirst = (n, slug) => `Owner's rule (art/README.md, "Every clip prompt opens with the lore"): open each clip prompt with two or three plain sentences of lore context, taken from the approved lore dossier ${exists(dossierRel(n, slug)) ? dossierRel(n, slug) : `(or the script ${scriptRel(n, slug)} and its Sources)`} and the scene's script line: where we are in the story, what has just happened, who each figure is, and the emotion of the moment. Then the motion. Anyone dead, asleep or unconscious is named and stays completely still in the prompt's words ("lies dead and does not move at all: no breathing, no head or wing movement"); a figure the story has already left exits or stays small; nothing happens that the text has not reached yet.`;
+
+/**
  * Focused art runs from the Art tab's Generate buttons: each does one part of the /art skill for this
  * video only, then stops at that part's gate. sheets = steps 1-4, paintings = steps 5-7, clips = step 8.
  */
 function artFocusPrompt(mode, n, slug, targets) {
   const plan = planStatus(slug, loadStatus(n, slug)?.gates?.art);
   const r = artReadiness(slug, loadStatus(n, slug)?.gates ?? {});
-  const head = `A focused art run from Pipeline Studio (Art card). Script: ${scriptRel(n, slug)}. The approved storyboard plan, storyboards/${slug}.storyboard.json, decides the paintings. Follow .claude/skills/art/SKILL.md`;
+  const head = `A focused art run from LoreScroll Studios (Art card). Script: ${scriptRel(n, slug)}. The approved storyboard plan, storyboards/${slug}.storyboard.json, decides the paintings. Follow .claude/skills/art/SKILL.md`;
   if (mode === "sheets") {
     // targets: the characters (folder names) the owner picked on the Art card; none = everything missing
     const want = (kind) => targets.filter((t) => t.startsWith(`${kind}:`) || (!t.includes(":") && (kind === "sheet" || r.figures.some((x) => x.folder === t && x.itemsToMake.length)))).map((t) => t.split(":").pop());
@@ -86,13 +112,16 @@ ${items.map((i) => `- ${i.id}: figures ${i.figures.join(", ")}${Object.keys(i.we
   }
   // clips
   const base = (f) => f.replace(/(-v\d+)?\.(png|jpe?g|webp)$/i, "").replace(/^scene-/, "");
+  const local = editedInCode(`art/videos/${slug}`);
   const lines = targets.map((f) => {
     const i = plan?.items.find((x) => x.id === base(f));
-    return `- ${f}${i?.animate ? `: ${i.animate}` : i ? ` (no brief yet: write one from the painting's brief, "${i.brief.slice(0, 160)}", and show it in your summary)` : ""}`;
+    return `- ${f}${local.has(f) ? " [edited in code: no OpenArt resource matches it; upload this file as the start frame]" : ""}${i?.animate ? `: ${i.animate}` : i ? ` (no brief yet: write one from the painting's brief, "${i.brief.slice(0, 160)}", and show it in your summary)` : ""}`;
   });
   return [
     `${head} step 8 (AI clips) for these approved paintings only, one clip each, then stop at the clip review gate:`,
     lines.join("\n"),
+    `Start frames: each clip starts from the approved painting file named above, exactly as it is now. ${UPLOAD_HOW}`,
+    loreFirst(n, slug),
     "For each clip, turn its brief into a detailed image-to-video prompt. Owner's rule (art/README.md, \"Every clip is a living scene\"): a start-middle-end sequence of what happens at that moment in the lore and the scene's script line (read them in the script and the storyboard), not one gesture; every visible character moves with the whole body (steps, turns, leans, rises, reaches, speaks with changing expression) and the others react; a hand gesture alone is never enough; at least two setting motions where they fit (wind in hair, cloaks, manes, grass; fire, smoke, embers; rain, snow, mist; water; clouds; birds; dust; light); one camera move. Name only what must not change (faces, costumes, the number of figures, the architecture), never a long list of things that stay still. Keep the painting's style; no morphing, no new figures, no text; nothing the source doesn't have at that moment. Write the full prompt into art-notes.md with the clip. Check the price with openart_model_cost at the exact settings first. Submit every clip first (all of them, before checking any), then wait with node ui/tools/studio-tool.mjs wait 100 (its own Bash call) and check all pending clips in one round with openart_creation_get; repeat wait + one round until each is COMPLETED. Every extra check costs a step, so never check more often than that. Then fetch each with node scripts/art/fetch_clip.mjs <url> " + slug + " clip-<painting name without extension>, and read its -frames.jpg to review it.",
   ].join("\n\n");
 }
@@ -101,21 +130,51 @@ ${items.map((i) => `- ${i.id}: figures ${i.figures.join(", ")}${Object.keys(i.we
  * An art edit: change only the named images (or what the owner's request names), as new versions
  * made from the current image. Never a rerun of the /art skill. targets: ["sheet:<name>", "painting:<file>"].
  */
-function artEditPrompt(slug, message, targets) {
+function artEditPrompt(n, slug, message, targets) {
   const lines = targets.map((t) => {
     const [kind, name] = t.split(":");
     if (kind === "sheet") return `- character sheet art/characters/${name}/${latestSheet(name)} (its notes: art/characters/${name}/${name}-sheet.md)`;
-    if (kind === "clip") return `- AI clip art/videos/${slug}/clips/${name}: make ONE new clip from the same approved painting (its OpenArt resource as the start frame, as in art-notes.md), same settings (PixVerse V6, image2video, 720p, 5 s, no audio), with the motion changed as asked and following art/README.md "Every clip is a living scene" (whole-body motion for every figure, the others reacting, at least two setting motions, one camera move, no long "stays still" list); check the price with openart_model_cost first; while it renders, wait with node ui/tools/studio-tool.mjs wait 100 between checks (not more often); fetch it with node scripts/art/fetch_clip.mjs <url> ${slug} ${name.replace(/(-v\d+)*\.mp4$/i, "")}-vN (next free N) and review its frames`;
+    if (kind === "clip") return `- AI clip art/videos/${slug}/clips/${name}: make ONE new clip from the same approved painting (its OpenArt resource as the start frame, as in art-notes.md), same settings (PixVerse V6, image2video, 720p, 5 s, no audio), with the motion changed as asked; the prompt opens with the lore at that moment (art/README.md "Every clip prompt opens with the lore", from ${exists(dossierRel(n, slug)) ? dossierRel(n, slug) : scriptRel(n, slug)}; the dead, sleeping or unconscious named and completely still), and follows art/README.md "Every clip is a living scene" (whole-body motion for every figure, the others reacting, at least two setting motions, one camera move, no long "stays still" list); check the price with openart_model_cost first; while it renders, wait with node ui/tools/studio-tool.mjs wait 100 between checks (not more often); fetch it with node scripts/art/fetch_clip.mjs <url> ${slug} ${name.replace(/(-v\d+)*\.mp4$/i, "")}-vN (next free N) and review its frames`;
     if (kind === "wardrobe") return `- wardrobe sheet art/characters/${name}/wardrobe/${latestWardrobe(name)} (its items: art/characters/${name}/wardrobe/wardrobe.json; after the edit, cut the new version with ui/tools/cut_wardrobe.py into cut-vN and rename the changed items with studio-tool name-items, which moves the old item files to items/old/)`;
-    return `- scene painting art/videos/${slug}/${name} (its notes: art/videos/${slug}/art-notes.md)`;
+    const local = editedInCode(`art/videos/${slug}`).has(name) ? " [edited in code: no OpenArt resource matches it; upload this file as the reference]" : "";
+    return `- scene painting art/videos/${slug}/${name}${local} (its notes: art/videos/${slug}/art-notes.md)`;
   });
   return [
-    "An edit request from the owner, sent from Pipeline Studio. Do only what it asks, then stop. Do not run the other steps of /art, and do not remake, repaint or regenerate any character sheet or painting it does not name.",
+    "An edit request from the owner, sent from LoreScroll Studios. Do only what it asks, then stop. Do not run the other steps of /art, and do not remake, repaint or regenerate any character sheet or painting it does not name.",
     lines.length ? `Images to change:\n${lines.join("\n")}` : "The request names the images to change; if it is unclear which ones, say so and stop.",
     `The change:\n${message}`,
     "How: read art/README.md (character rules) and art/prompt-templates.md (the STYLE block; same model, aspect ratio, size and quality as the original). For each image to change make ONE new version with image2image, using the current image as the reference (resource:<id>; the resource id is in its notes file, or find it with openart_creation_find), plus the character sheets a scene painting needs. The prompt asks to keep everything else exactly as it is and changes only what was asked. If the change cannot be done as an edit (it needs a fresh generation), say so with the cost and stop. Check the price with openart_model_cost at the exact settings and say it before generating.",
     `Save each new version under the next -vN number not used in the folder or its old/ folder (never overwrite; Studio moves the earlier versions to old/ after the run): a character sheet as <name>-sheet-vN.png with node ui/tools/studio-tool.mjs save-image ${slug} <name>-sheet-vN.png <url> --character <name>, plus a preview <name>-sheet-vN-preview.jpg with ui/tools/contact_sheet.py; a scene painting as scene-<id>-vN.png. Add the prompt, history id, resource id and cost to the image's notes file.`,
+    UPLOAD_HOW,
+    planFollows(slug),
     "Then stop and say what changed and what it cost; the owner compares the versions and approves in Studio.",
+  ].join("\n\n");
+}
+
+/**
+ * An art edit done in code (owner, 2026-11-29): no OpenArt, no credits. Claude changes the named image
+ * with ui/tools/local_edit.py (fill from the background, tile a texture, clone, colour), from a JSON
+ * recipe kept in an edits/ folder, and saves the next -vN. targets: ["sheet:<name>", "painting:<file>"].
+ */
+function artCodeEditPrompt(n, slug, message, targets) {
+  const lines = targets.map((t) => {
+    const [kind, name] = t.split(":");
+    if (kind === "sheet") return `- character sheet art/characters/${name}/${latestSheet(name)} (notes: art/characters/${name}/${name}-sheet.md; recipes and grids in art/characters/${name}/edits/)`;
+    return `- scene painting art/videos/${slug}/${name} (notes: art/videos/${slug}/art-notes.md; recipes and grids in art/videos/${slug}/edits/)`;
+  });
+  return [
+    "An edit request from the owner, sent from LoreScroll Studios, to be done IN CODE with the local image tool: no OpenArt, no credits. Do only what it asks, then stop. Do not run the other steps of /art, and do not change any image it does not name.",
+    lines.length ? `Images to change:\n${lines.join("\n")}` : "The request names the images to change; if it is unclear which ones, say so and stop.",
+    `The change:\n${message}`,
+    [
+      "How (the tool: .venv/Scripts/python.exe ui/tools/local_edit.py; run it with no arguments once to read its help):",
+      "1. Read the image. Find the exact pixels with zoomed grids: local_edit.py grid <image> <edits folder>/<name>-grid-<n>.jpg <x0> <y0> <x1> <y1> [zoom], then Read the grid image. Coordinates are full-image pixels. Zoom in (4x) along every edge where the area meets something that stays (a neighbouring head, a face, a weapon), and trace the outline point by point; when unsure, leave a sliver of the removed thing rather than cutting into what stays.",
+      "2. Write the recipe <edits folder>/<new file name without .png>.json: src (the current image), out (the same folder, the next -vN not used there or in old/), ops. Pick the op by what is behind the removed thing: sky, haze, smoke, plain wall -> fill, with known areas of clean background only (never a figure: by default a fill matches a 12 px ring, which picks up a neighbour's colour if the area touches one) and a texture box of clean background of the same kind; stone, brick, carving, cloth -> tile from a clean strip of the same surface; a copy of something already in the image -> clone; colour or light -> adjust. Use keep to protect a neighbour's details inside the area (e.g. dark pixels of a moustache curl). Split an area into two ops when it covers two kinds of background (stone on one side of an edge, sky on the other).",
+      "3. Try it with local_edit.py apply <recipe> --draft, Read the preview (before | after) and grid the draft (<edits folder>/<recipe>-draft.png) along every edited edge at 3-4x. Fix leftovers, bleeding colour, hard seams or repeating patterns in the recipe and try again. When it is right, run apply without --draft.",
+      "4. If the change needs something painted that is not in the image (a new figure, object, pose, expression, clothing or a different face), it cannot be done in code: say so, suggest the OpenArt edit (Edit with OpenArt, about 16-38 credits), and stop without saving a version. Removing, covering, moving or recolouring what is there is fine.",
+      `5. Add a short entry to the image's notes file: what changed, the recipe path, "edited in code, no credits", and anything the owner should look at.`,
+    ].join("\n"),
+    "Then stop and say what changed; the owner compares the versions and approves in Studio.",
   ].join("\n\n");
 }
 import { loadStatus, updateStatus, event } from "./status.mjs";
@@ -185,8 +244,9 @@ export const STAGES = {
     label: "Check names on the web",
     // after the owner approves the script: how each unchecked name is really said, from sources on the web
     tools: ({ n, slug }) => [
+      // no pronounce.py test: no sample clips (owner, 2026-11-27); the owner tests by hand when a name looks wrong
       ...BASE, "WebSearch", "WebFetch", ...files(namesRel(n, slug)),
-      ...py(`scripts/voice/pronounce.py ${n} scan *`), ...py(`scripts/voice/pronounce.py ${n} test *`),
+      ...py(`scripts/voice/pronounce.py ${n} scan *`),
     ],
     prompt: ({ n, slug }) => {
       const open = openNames(n, slug);
@@ -200,13 +260,13 @@ export const STAGES = {
         "Turn each pronunciation into a respelling in the project's format: hyphens split syllables (spoken as ONE word), CAPITALS mark the stressed syllable (none = first syllable stressed), pieces are read as English words (\"one\" sounds like \"wun\"). Example: raa-VUH-naa.",
         "Set asWritten to true only when an ordinary English reading of the spelling already gives that pronunciation (Thor, Zeus); still give the respelling.",
         "The name scanner also lists capitalised ordinary words (Latin, Tuesdays, Labyrinth) and possessives (Statius'). For an ordinary English word, set asWritten to true and confidence to high with a short note, without web searches; for a possessive, check the name itself but keep the word exactly as listed as the key.",
-        `Then make test clips so the owner can listen: run .venv/Scripts/python.exe scripts/voice/pronounce.py ${n} test <Word> "<respelling>" once per name (one Bash call each; add a second respelling only when the sources give two common ones).`,
+        "Do not make test clips or any audio (no pronounce.py test): the owner reads each respelling and tests by hand only when one looks wrong.",
         `Write the results to ${namesRel(n, slug)} (keep entries already in it for other names) as JSON:`,
         `{"checkedAt": "<ISO date>", "names": {"<Word>": {"say": "<respelling>", "ipa": "<IPA from a source, or null>", "asWritten": false, "confidence": "high|medium|low", "note": "<one sentence: origin and what the sources say>", "sources": [{"title": "<site: page>", "url": "<url you opened>"}]}}}`,
         "Do not approve or keep any pronunciation yourself (Studio approves high-confidence ones after this run; the owner decides the rest), and do not edit the script.",
       ].join("\n");
     },
-    extra: () => "This run is not a skill: there is no gate. Stop when the file is written and the clips are made. The Summary line lists each name with its respelling and confidence.",
+    extra: () => "This run is not a skill: there is no gate. Stop when the file is written. The Summary line lists each name with its respelling and confidence.",
     check: ({ n, slug }, _a, v) => {
       if (!v.ok.scriptOk) throw new HttpError(409, "Approve the script first.");
       if (!openNames(n, slug).length) throw new HttpError(409, "Every name in the script is already approved or kept as written.");
@@ -220,9 +280,13 @@ export const STAGES = {
       // wardrobes and kit cards: cut a wardrobe sheet, name its items, build and upload kit cards (never overwrite)
       ...py("ui/tools/cut_wardrobe.py *"), ...py("ui/tools/kit_card.py *"),
       ...both("node ui/tools/studio-tool.mjs name-items *"), ...both("node ui/tools/studio-tool.mjs upload *"),
+      ...both("node ui/tools/studio-tool.mjs file-info *"), // a file's size and type for openart_upload_sign
+      ...both(`node ui/tools/studio-tool.mjs plan-update ${slug} *`), // a repaint shows a new scene: its plan follows (owner, 2026-11-29)
       ...both("node ui/tools/studio-tool.mjs wait *"), // a pause between checks on a video that is still rendering
       // AI clips for this video only (download, keyframe fix, copy to its assets, frame sheet; never overwrites)
       ...both(`node scripts/art/fetch_clip.mjs * ${slug} clip-*`),
+      // fact-check each brief in the primary text before painting (owner, 2026-11-29, art/README.md)
+      ...both("node scripts/sources/search.mjs *"), ...both("node scripts/sources/show.mjs *"),
     ],
     prompt: ({ n, slug }) => `/art ${scriptRel(n, slug)}`,
     extra: ({ slug }, args) => [
@@ -231,7 +295,9 @@ export const STAGES = {
       `Call openart_account_get at the start and again at the end of the run. Say the cost before every generation round.`,
       `The owner confirmed an estimate of about ${args.estimate} credits for this run. If the next round would take this run's total past that, stop and say so instead.`,
       `Save images with: node ui/tools/studio-tool.mjs save-image ${slug} <file-name.png> <https-url>   (character sheets: add --character <name>; wardrobe sheets: add --character <name> --sub wardrobe; it never overwrites, so name repaints -v2).`,
-      `Wardrobes and kit cards (art/README.md "Character sheet and wardrobe"; skill steps 4 and 6): cut a wardrobe sheet with .venv/Scripts/python.exe ui/tools/cut_wardrobe.py art/characters/<name>/wardrobe/<name>-wardrobe-vN.png art/characters/<name>/wardrobe/cut-vN, look at items-contact.jpg, then name the pieces with node ui/tools/studio-tool.mjs name-items <name> cut-vN 01=<item-id> 02=<item-id> ... and write their kind, description and basis into art/characters/<name>/wardrobe/wardrobe.json. For a figure with plan "wear": .venv/Scripts/python.exe ui/tools/kit_card.py art/videos/${slug}/kits/<painting>-<name>.png <character sheet> <item.png ...> (items in the order the plan lists them), then openart_upload_sign (image/png, its size in bytes), node ui/tools/studio-tool.mjs upload <signURL> <kit card>, and openart_upload_metadata_get; pass that visualReference as the figure's single reference.`,
+      `Wardrobes and kit cards (art/README.md "Character sheet and wardrobe"; skill steps 4 and 6): cut a wardrobe sheet with .venv/Scripts/python.exe ui/tools/cut_wardrobe.py art/characters/<name>/wardrobe/<name>-wardrobe-vN.png art/characters/<name>/wardrobe/cut-vN, look at items-contact.jpg, then name the pieces with node ui/tools/studio-tool.mjs name-items <name> cut-vN 01=<item-id> 02=<item-id> ... and write their kind, description and basis into art/characters/<name>/wardrobe/wardrobe.json. For a figure with plan "wear": .venv/Scripts/python.exe ui/tools/kit_card.py art/videos/${slug}/kits/<painting>-<name>.png <character sheet> <item.png ...> (items in the order the plan lists them), then node ui/tools/studio-tool.mjs file-info <kit card> (its size in bytes), openart_upload_sign (image/png, that size), node ui/tools/studio-tool.mjs upload <signURL> <kit card>, and openart_upload_metadata_get; pass that visualReference as the figure's single reference.`,
+      `Paintings or sheets edited in code (a recipe in their folder's edits/ names them as "out") have no matching OpenArt resource: upload the file itself before using it as a reference or a clip's start frame. ${UPLOAD_HOW}`,
+      planFollows(slug),
       `Previews and contact sheets: .venv/Scripts/python.exe ui/tools/contact_sheet.py <art/.../out.jpg> <images...>`,
       `AI clips (skill step 8): only when the owner's message names the paintings to animate; make clips for exactly those and no others. Submit them all first, then pause with node ui/tools/studio-tool.mjs wait 100 between rounds of openart_creation_get (never check more often). Then: node scripts/art/fetch_clip.mjs <video-url> ${slug} clip-<painting-name>   (it also writes art/videos/${slug}/clips/<name>-frames.jpg: read that image to review the clip).`,
       `Your last line must be JSON on its own line: {"credits": <balance at the end>, "spent": <credits spent in this run>}`,
@@ -243,6 +309,8 @@ export const STAGES = {
       const sb = readJsonSafe(sbRel(slug));
       if (!sb && !paintings(slug).length) throw new HttpError(409, "Build and approve the storyboard plan first: it decides which paintings to make.");
       if (planOf(sb).length && !v.ok.sbOk) throw new HttpError(409, "Approve the storyboard plan first.");
+      // An edit in code spends no credits (local image tool only), so it needs no credit confirmation
+      if (args.mode === "edit" && args.method === "code") return;
       // Every art run spends credits (continuing after a sheet approval too), so each one is confirmed.
       if (args.confirmCredits !== true || !(Number(args.estimate) > 0)) throw new HttpError(409, "Confirm the credit estimate first.");
     },
@@ -252,10 +320,48 @@ export const STAGES = {
     tools: ({ slug }) => [
       ...BASE, ...files(`storyboards/${slug}.storyboard.json`),
       ...both("node scripts/validate-storyboard.mjs *"), ...both("node scripts/check-script.mjs *"),
+      // action-first briefs, fact-checked in the primary text (owner, 2026-11-29, art/README.md)
+      ...both("node scripts/sources/search.mjs *"), ...both("node scripts/sources/show.mjs *"),
     ],
     prompt: ({ n, slug }) => `/storyboard ${scriptRel(n, slug)}`,
     extra: ({ slug }) => `This is the storyboard plan (skill mode "plan"): for a painted niche, pictures are planned placeholders (visual.plan, no src); the art is painted from them after the owner approves. Do not copy paintings or make depth maps. Validate with: node scripts/validate-storyboard.mjs storyboards/${slug}.storyboard.json --plan. Do not run /pronounce yourself; list unchecked names for the owner instead.`,
-    check: (_c, _a, v) => { if (!v.ok.scriptOk) throw new HttpError(409, "Approve the script first."); },
+    check: (_c, _a, v) => {
+      if (!v.ok.scriptOk) throw new HttpError(409, "Approve the script first.");
+      // the names gate (owner, 2026-11-26): script → every name approved → storyboard
+      if (!v.ok.namesOk) throw new HttpError(409, "Approve every name first (Names, on the Script tab).");
+    },
+  },
+  // The script changed after the storyboard was built (owner, 2026-11-29): bring the storyboard's narration
+  // in line with it, changing as little as possible, instead of rebuilding the whole plan.
+  sbsync: {
+    label: "Update scene plan from script",
+    tools: ({ slug }) => [
+      ...BASE, ...files(`storyboards/${slug}.storyboard.json`),
+      ...both("node scripts/validate-storyboard.mjs *"), ...both("node scripts/check-script.mjs *"),
+    ],
+    prompt: ({ n, slug }) => {
+      const d = storyboardDrift(n, slug);
+      const sbFile = `storyboards/${slug}.storyboard.json`;
+      return [
+        `The approved script ${scriptRel(n, slug)} changed after ${sbFile} was built. Update the storyboard so that its narration matches the script's ## Narration word for word, and change as little else as possible.`,
+        d ? `They first differ at word ${d.word}: storyboard "...${d.storyboard}..." vs script "...${d.script}...". There may be more differences after that one: compare the whole narration.` : null,
+        "Read the script (Narration and Sources), the storyboard, niches/" + n + "/config.json (format, bookends) and, if it exists, the lore dossier ideas/" + n + "/" + slug + ".sources.md.",
+        "How to update, scene by scene in order (the scenes' narration joined, leaving out the intro/outro bookend scenes, must equal the script's narration):",
+        "- A scene whose words changed: change its narration to the script's words exactly. Keep its id, its whole visual (type, plan, src, camera, keep, title, caption, textPosition) and its source. Only if its source line or on-screen title/caption no longer fits the new words, update the source from the script's Sources and drop on-screen text that is no longer spoken; say so in the Summary.",
+        "- New sentences in the script: add scenes for them (one or two sentences each, the words copied exactly), at the right place. Give them the planned painting of the beat they belong to (the same visual.plan as the neighbouring scene, its brief unchanged). Only if a new line clearly shows something no planned painting covers, add a new planned painting (visual.plan with a new id, a brief from the dossier and script, figures), keeping the total within format.maxPaintings.",
+        "- Sentences the script no longer has: remove their scenes. A planned painting with no scenes left simply disappears.",
+        "- Bookend scenes (\"clip\": \"intro\" / \"outro\"): leave them as they are, except copy the bookend text from the niche config exactly if it changed.",
+        "- New or changed scenes get a durationSec of about words / format.wordsPerSecond + 0.5 (the voice step times them exactly later).",
+        "- Never touch other scenes, never re-plan pictures that still fit, never invent facts, and never set any approval.",
+        `Then run node scripts/validate-storyboard.mjs ${sbFile} --plan (without --plan when every picture is already filled) and fix until it reports no "narration differs" error.`,
+      ].filter(Boolean).join("\n");
+    },
+    extra: () => "This run is not a skill: it only updates the storyboard to the changed script. There is no gate; stop when the storyboard validates. The Summary line lists the scenes changed, added and removed by id. The owner then checks and approves the scene plan in Studio.",
+    check: ({ n, slug }, _a, v) => {
+      if (!v.ok.scriptOk) throw new HttpError(409, "Approve the script first.");
+      if (!exists(sbRel(slug))) throw new HttpError(409, "There is no storyboard yet: build the scene plan instead.");
+      if (!storyboardDrift(n, slug)) throw new HttpError(409, "The storyboard's narration already matches the script.");
+    },
   },
   briefs: {
     label: "Write clip briefs",
@@ -264,6 +370,7 @@ export const STAGES = {
       `Write the AI clip briefs for the video "${slug}". In storyboards/${slug}.storyboard.json, every planned painting (visual.plan) that has no plan.animate gets one: under 400 characters, saying what happens in a 5-second AI image-to-video clip made from that painting.`,
       "Owner's rule (art/README.md, \"Every clip is a living scene\"): play out what happens at that moment in the lore and the scene's script line as a short start-middle-end sequence, not one gesture. Every visible character moves with the whole body (steps, turns, leans, rises, kneels, reaches, speaks with changing expression) and the others react (turn, exchange glances, lean in, recoil); a hand gesture alone is never enough. Give the setting at least two motions where they fit (wind in hair, cloaks, manes, grass or trees; fire, smoke, embers; rain, snow, mist; water; drifting clouds; birds; dust; shifting light). End with one camera move that suits the beat. Look at each painting (art/videos/" + slug + "/) so the motion fits what is painted.",
       `Base each brief on the painting's brief and the narration of the scenes that show it, and only on what the script (${scriptRel(n, slug)}, with its Sources) has at that moment: nothing that happens later in the story, nothing invented, and nothing more violent than the painting's brief (keep it non-graphic).`,
+      `Each brief starts with one sentence of lore context (what has just happened, the emotion of the moment), from ${exists(dossierRel(n, slug)) ? `the approved lore dossier ${dossierRel(n, slug)}` : "the script and its Sources"}, so the clip run can open its prompt with it (art/README.md "Every clip prompt opens with the lore"). Anyone dead, asleep or unconscious in the painting is named in the brief and does not move at all.`,
       "Put the same animate on every scene with that plan id. Change nothing else in the file (no narration, ids, durations, titles, captions, briefs or pictures).",
       `Then run: node scripts/validate-storyboard.mjs storyboards/${slug}.storyboard.json --plan   (or without --plan when every picture is already filled in).`,
     ].join("\n\n"),
@@ -280,6 +387,11 @@ export const STAGES = {
     prompt: ({ n, slug }) => `/storyboard fill ${scriptRel(n, slug)}`,
     extra: ({ n, slug }) => [
       "Fill mode: put the approved paintings (and approved clips) into the planned scenes. Never change narration, scene ids, durationSec, title, caption or plan.",
+      (() => {
+        const kept = (readJsonSafe(sbRel(slug))?.scenes ?? []).filter((s) => s.visual?.keep).map((s) => s.id);
+        // (the list is as of queueing; the file is what counts, since the owner may keep more scenes while the run waits)
+        return `Any scene whose visual has "keep": true in the storyboard file when you read it is the owner's own pick in Studio${kept.length ? ` (now: ${kept.join(", ")})` : ""}. Leave each of them exactly as it is (its whole visual), even if its plan id would give another picture, and list them as kept in your table.`;
+      })(),
       "The commands, each as its own Bash call (no cd, nothing chained):",
       `  node ui/tools/studio-tool.mjs copy-art ${slug} <file.png> [<file.png> ...]     (copies paintings into renderer/public/assets/${slug}/; never overwrites)`,
       `  .venv/Scripts/python.exe scripts/art/make_depth.py renderer/public/assets/${slug}/<file.png> [...]     (name each file; no wildcards)`,
@@ -309,18 +421,43 @@ export const STAGES = {
 };
 
 const PREAMBLE = [
-  "You are running headless from Pipeline Studio. The owner reads your output and reviews the files in the Studio app; they cannot answer you during this run.",
+  "You are running headless from LoreScroll Studios. The owner reads your output and reviews the files in the Studio app; they cannot answer you during this run.",
   "Follow the skill up to its first 'stop and wait' gate, then end the run.",
   "Never approve anything: do not set any '## Status' to approved, do not approve or keep pronunciations, do not mark art, storyboards, previews or kits as approved. The owner approves in Studio.",
   "Only this stage's tools are allowed; anything else is refused. If you need another tool, say which and why, and stop.",
   "If the owner asks for a fix you cannot make with this stage's files (for example how the renderer draws transitions, timing written by the voice step, or any code in renderer/src, scripts or ui), never say it is fixed and never make a cosmetic change that only hides it. Start the Summary line with 'NOT FIXED (needs a pipeline change):', say what the code must change and where, and tell the owner to ask Claude Code for it.",
   "To read a file use the Read tool, to find or list files use Glob, to search use Grep: never cat, sed, head, ls, node -e, ffprobe or PowerShell for that (they are refused). You cannot write helper scripts.",
   "Shell commands: use the Bash tool, ONE command per call, run from the project root. Never start with cd, and never combine commands with ; && || | or redirection (> 2>&1): combined commands are refused. If a command is refused, run it again on its own in this form before giving up.",
+  "A refused command is refused ALONE. Claude Code words every refusal as 'Permission to use Bash has been denied because Claude Code is running in don't ask mode', but that only means this one command is not on this run's list: Bash itself still works, and every command on the list given at the end of these instructions runs. Never stop or report 'Bash is blocked' because of one refusal: use the listed helper for the job instead (never node -e / node -p, ls, stat, cat or a script of your own), and stop only if a listed command itself fails, quoting its error.",
   "End with one line that starts with 'Summary:' saying what you made and what the owner should look at.",
 ].join("\n");
 
+/**
+ * The shell commands a run may use, spelled out at the end of its instructions, so a run that gets one
+ * command refused knows exactly what still works (an art run once stopped, sure that "Bash is blocked",
+ * after one improvised `node -p` was refused; 2026-11-29).
+ */
+function shellList(allowed) {
+  const cmds = allowed.filter((t) => t.startsWith("Bash(") && !t.startsWith("Bash(.venv\\")).map((t) => t.slice(5, -1));
+  return cmds.length
+    ? `Shell commands this run may use (Bash tool, exactly in this form, * = your arguments); everything else is refused, which never blocks these:\n${cmds.map((c) => `- ${c}`).join("\n")}`
+    : "This run has no shell commands: use Read, Glob, Grep and the file tools only.";
+}
+
+/**
+ * Studio reads its server code once, at start. When that code is updated while it runs (a pipeline change
+ * made in chat), Claude runs would still get the old instructions and tool lists (an art run, 2026-11-29,
+ * missed a new helper this way and stalled), so they are refused until Studio is restarted.
+ */
+const LOADED_AT = Date.now();
+function assertServerCurrent() {
+  const changed = listDir("ui/server", (d) => d.isFile()).filter((f) => f.endsWith(".mjs") && mtime(`ui/server/${f}`) > LOADED_AT);
+  if (changed.length) throw new HttpError(409, `Studio was updated after it started (${changed.join(", ")}). Close Studio and start it again (start-studio.bat), then run this again, so the run gets the new instructions.`);
+}
+
 /** Build the argv for a Claude job. args: { stage, niche, slug, mode: start|resume|fresh, message?, estimate?, confirmCredits? } */
 export function buildClaude(args, ctx) {
+  assertServerCurrent();
   const st = STAGES[args.stage];
   if (!st) throw new HttpError(400, `unknown Claude stage: ${args.stage}`);
   if (!getSettings().claudeRuns) throw new HttpError(409, "Claude runs are turned off in Settings.");
@@ -333,9 +470,11 @@ export function buildClaude(args, ctx) {
   if ((mode === "resume" || mode === "edit") && !message) throw new HttpError(400, "Write what should change.");
   // An edit changes only the named images (art only): sheet:<name> or painting:<file>, both must exist.
   let targets = [];
+  const codeEdit = mode === "edit" && args.method === "code";
   if (mode === "edit") {
     if (args.stage !== "art") throw new HttpError(400, "Edits are for art only.");
     targets = Array.isArray(args.targets) ? args.targets.map(String).slice(0, 12) : [];
+    if (codeEdit && targets.some((t) => !/^(sheet|painting):/.test(t))) throw new HttpError(400, "Edits in code are for scene paintings and character sheets (clips and wardrobe sheets: use Edit with OpenArt).");
     for (const t of targets) {
       const m = t.match(/^(sheet|painting|wardrobe|clip):([\w.-]+)$/);
       if (!m) throw new HttpError(400, `bad edit target: ${t}`);
@@ -348,8 +487,16 @@ export function buildClaude(args, ctx) {
   const v = ctx.evaluate(n, slug);
   const c = { n, slug };
   st.check(c, { ...args, mode }, v);
+  // Fill must not undo the owner's own picks ("keep" scenes): copy them when the run starts (not when it is
+  // queued: the owner may change or keep scenes while it waits), put them back after the run
+  const onStart = args.stage === "fill" ? () => {
+    const kept = Object.fromEntries((readJsonSafe(sbRel(slug))?.scenes ?? []).filter((s) => s.visual?.keep).map((s) => [s.id, s.visual]));
+    atomicWrite(`ui/state/fill-keep/${slug}.json`, JSON.stringify({ at: new Date().toISOString(), scenes: kept }, null, 2) + "\n");
+  } : undefined;
   const sessionId = loadStatus(n, slug)?.claude?.[args.stage] ?? null;
-  const system = `${PREAMBLE}\n${st.extra(c, args)}`;
+  const system = codeEdit
+    ? `${PREAMBLE}\nThis is an edit in code: no OpenArt tools and no credits. Change images only with .venv/Scripts/python.exe ui/tools/local_edit.py (grid, apply); it never overwrites, so save each new version as the next -vN.`
+    : `${PREAMBLE}\n${st.extra(c, args)}`;
   const argv = [];
   // Generate buttons on the Art tab: one part of the art stage each, refused with the reason when it can't run yet
   if (focused) {
@@ -381,37 +528,48 @@ export function buildClaude(args, ctx) {
   if (focused) {
     // a fresh run: the prompt says exactly what to do and art-notes.md holds the history, so the long
     // art conversation (often 200k+ tokens, re-read on every step) is not carried along
-    argv.push("-p", artFocusPrompt(mode, n, slug, targets));
+    // the owner's note for this run (Art card, owner 2026-11-30): e.g. a decision on paintings an earlier run held back
+    const note = message ? `\n\nThe owner's note for this run (their decision; follow it, and still never invent facts):\n${message}` : "";
+    argv.push("-p", artFocusPrompt(mode, n, slug, targets) + note);
+  } else if (codeEdit) {
+    argv.push("-p", artCodeEditPrompt(n, slug, message, targets));
   } else if (mode === "edit") {
     // continue the art session when there is one (it knows the prompts), but only for this edit
-    argv.push("-p", artEditPrompt(slug, message, targets)); // fresh, like the Generate runs
+    argv.push("-p", artEditPrompt(n, slug, message, targets)); // fresh, like the Generate runs
   } else if (mode === "resume" && sessionId) {
-    argv.push("-p", `The owner's reply, from Pipeline Studio:\n\n${message}\n\nApply it, then stop at the skill's next gate.`, "--resume", sessionId);
+    argv.push("-p", `The owner's reply, from LoreScroll Studios:\n\n${message}\n\nApply it, then stop at the skill's next gate.`, "--resume", sessionId);
   } else {
     // A fresh run of the skill; a change request without a saved session rides along in the system prompt.
     argv.push("-p", st.prompt(c));
   }
-  const sys = mode !== "start" && mode !== "edit" && !focused && message && !(mode === "resume" && sessionId)
+  const allowed = codeEdit ? [
+    // edit in code: read and write this video's art folder and the character folders, the local image tool, previews; no OpenArt
+    ...BASE, ...files(`art/videos/${slug}/**`), ...files("art/characters/**"),
+    ...py("ui/tools/local_edit.py *"), ...py("ui/tools/contact_sheet.py *"),
+  ] : st.tools(c);
+  const sys0 = mode !== "start" && mode !== "edit" && !focused && message && !(mode === "resume" && sessionId)
     ? `${system}\nThe owner asked for these changes (apply them in this run):\n${message}` : system;
+  const sys = `${sys0}\n${shellList(allowed)}`;
   // AI clips and edits are mostly mechanical (submit, wait, fetch, review): their own model setting, Sonnet by default
-  const modelKey = args.stage === "art" && (mode === "clips" || mode === "edit") ? "artQuick"
-    : args.stage === "draft" && approvedDossier(n, slug) ? "draftLore" : args.stage;
+  // (an edit in code is precise visual work: tracing outlines on zoomed grids, so it gets the art model)
+  const modelKey = codeEdit ? "art" : args.stage === "art" && (mode === "clips" || mode === "edit") ? "artQuick"
+    : args.stage === "draft" && approvedDossier(n, slug) ? "draftLore" : args.stage === "sbsync" ? "storyboard" : args.stage;
   const model = getSettings().models[modelKey] ?? DEFAULT_MODELS[modelKey];
   argv.push(
     "--model", model,
     "--output-format", "stream-json", "--verbose",
     "--permission-mode", "dontAsk",
     "--append-system-prompt", sys,
-    "--allowedTools", ...st.tools(c),
+    "--allowedTools", ...allowed,
     "--disallowedTools", ...DENY,
   );
   // Keep a copy of the files this run may rewrite (Studio backups, last 20 per file).
-  const mayRewrite = { research: [dossierRel(n, slug)], draft: [scriptRel(n, slug), ideaRel(n, slug)], names: [namesRel(n, slug)], storyboard: [sbRel(slug)], fill: [sbRel(slug)], briefs: [sbRel(slug)], art: [`art/videos/${slug}/art-notes.md`, "art/README.md"],
+  const mayRewrite = { research: [dossierRel(n, slug)], draft: [scriptRel(n, slug), ideaRel(n, slug)], names: [namesRel(n, slug)], storyboard: [sbRel(slug)], sbsync: [sbRel(slug)], fill: [sbRel(slug)], briefs: [sbRel(slug)], art: [`art/videos/${slug}/art-notes.md`, "art/README.md"],
     publish: finalFor(slug) ? [`${finalFor(slug).folder}/upload-details.txt`, "FinalCut/README.md"] : [] }[args.stage] ?? [];
   for (const f of mayRewrite) if (exists(f)) backup(f);
-  const what = focused ? `generate ${mode}${targets.length ? ` (${targets.length})` : ""}` : mode === "edit" ? `edit${targets.length ? ` ${targets.map((t) => t.split(":")[1]).join(", ")}` : ""}` : mode === "resume" && sessionId ? "changes" : mode === "fresh" ? "new run" : "start";
+  const what = focused ? `generate ${mode}${targets.length ? ` (${targets.length})` : ""}` : mode === "edit" ? `${codeEdit ? "edit in code" : "edit"}${targets.length ? ` ${targets.map((t) => t.split(":")[1]).join(", ")}` : ""}` : mode === "resume" && sessionId ? "changes" : mode === "fresh" ? "new run" : "start";
   return {
-    cmd: "claude", argv, niche: n, slug, parser: "claude",
+    cmd: "claude", argv, niche: n, slug, parser: "claude", onStart,
     label: `Claude: ${st.label} ${slug} (${what})`,
     display: `claude -p "${argv[1].split("\n")[0].slice(0, 80)}" --model ${model} … (${args.stage} tools only)`,
   };
@@ -424,6 +582,7 @@ export function buildClaude(args, ctx) {
  * args: { niche, group (a backlog table heading), count (1-10) }
  */
 export function buildIdeasRun(args) {
+  assertServerCurrent();
   if (!getSettings().claudeRuns) throw new HttpError(409, "Claude runs are turned off in Settings.");
   const n = String(args.niche ?? "");
   if (!listNiches().includes(n)) throw new HttpError(400, "unknown niche");
@@ -444,7 +603,7 @@ export function buildIdeasRun(args) {
     `End with one line that starts with "Summary:" and lists the topics you added.`,
   ].join("\n\n");
   const system = [
-    "You are running headless from Pipeline Studio's Ideas screen. The owner reads your output later and cannot answer you during this run.",
+    "You are running headless from LoreScroll Studios' Ideas screen. The owner reads your output later and cannot answer you during this run.",
     `Only these tools are allowed: Read, Glob, Grep, the source library scripts, web search and fetch, and Edit on ${rel}. Anything else is refused. Do not start a video or write any other file.`,
     "To read a file use Read; to find files use Glob; to search use Grep. Shell commands: the Bash tool, ONE command per call, from the project root; never cd, never ; && || | or redirection.",
   ].join("\n");
@@ -543,9 +702,29 @@ export function afterClaude(job) {
     if (spent != null) creditNote = `; ${spent} credits spent`;
     c.creditsSpent = spent;
   }
+  // After a Fill run: the owner's kept scenes come back exactly as they were before it (owner, 2026-11-27)
+  let restored = [];
+  if (a.stage === "fill") {
+    // only this run's copy (taken when it started); a run cancelled before it started has none
+    const saved = readJsonSafe(`ui/state/fill-keep/${a.slug}.json`);
+    const ours = job.startedAt && saved?.at && Date.parse(saved.at) >= Date.parse(job.startedAt) - 1000;
+    const snap = ours ? saved.scenes ?? {} : {};
+    const sb = readJsonSafe(sbRel(a.slug));
+    if (sb && Object.keys(snap).length) {
+      for (const s of sb.scenes ?? []) {
+        if (snap[s.id] && JSON.stringify(s.visual) !== JSON.stringify(snap[s.id])) { s.visual = snap[s.id]; restored.push(s.id); }
+      }
+      if (restored.length) { backup(sbRel(a.slug)); atomicWrite(sbRel(a.slug), JSON.stringify(sb, null, 2) + "\n"); }
+    }
+  }
   updateStatus(a.niche, a.slug, (st) => {
+    if (restored.length) event(st, `Fill changed the owner's own picture picks; Studio put them back: ${restored.join(", ")}`, "studio");
     if (c?.sessionId) { st.claude ??= {}; st.claude[a.stage] = c.sessionId; }
     if (c?.creditsSpent) { st.credits ??= {}; st.credits.spent = (st.credits.spent ?? 0) + c.creditsSpent; }
+    // an art run brought a plan in line with a repainted painting (studio-tool plan-update): say why the plan needs approving again
+    if (a.stage === "art" && job.startedAt && mtime(sbRel(a.slug)) >= Date.parse(job.startedAt)) {
+      event(st, "the art run updated the storyboard plan to match a repainted painting; approve the plan again", "studio");
+    }
     // Guard: a Claude run never approves the script. Undo it if the file says approved without the owner.
     if (a.stage === "draft" && exists(scriptRel(a.niche, a.slug))) {
       const sc = readScript(a.niche, a.slug);

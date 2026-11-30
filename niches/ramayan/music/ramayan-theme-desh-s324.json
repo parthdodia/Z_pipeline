@@ -1,0 +1,47 @@
+{
+  "file": "ramayan-theme-desh-s324.wav",
+  "style": "ramayan",
+  "seed": 324,
+  "seconds": 80.0,
+  "mode": "desh",
+  "key": "D",
+  "bpm": 67.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      10.7
+    ],
+    [
+      "A",
+      10.7,
+      28.7
+    ],
+    [
+      "B",
+      28.7,
+      50.1
+    ],
+    [
+      "climax",
+      50.1,
+      60.9
+    ],
+    [
+      "resolve",
+      60.9,
+      71.6
+    ],
+    [
+      "coda",
+      71.6,
+      82.4
+    ]
+  ],
+  "storyboard": null,
+  "climax": null,
+  "climax_scenes": 2,
+  "rms_dbfs": -23.8,
+  "silent_seconds": 1.1,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

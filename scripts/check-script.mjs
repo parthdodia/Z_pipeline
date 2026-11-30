@@ -22,6 +22,14 @@ if (!(s.chosen >= 1 && s.chosen <= s.hooks.length)) errors.push(`'Chosen hook' m
 s.hooks.forEach((h, i) => {
   const n = wordCount(h);
   if (n > F.maxHookWords) (i + 1 === s.chosen ? errors : warnings).push(`hook ${i + 1} is ${n} words (max ${F.maxHookWords})`);
+  // a series built on one question form (ramayan, "Ramayan: The Why", owner 2026-11-30): every hook is that question
+  // (scripts approved before the rule keep working: for them it is a warning)
+  if (F.hookStartsWith) {
+    const out = s.status === "approved" ? warnings : errors;
+    const first = (h.trim().split(/\s+/)[0] ?? "").replace(/[^\p{L}']/gu, "");
+    if (first.toLowerCase() !== F.hookStartsWith.toLowerCase()) out.push(`hook ${i + 1} must start with "${F.hookStartsWith}" (this series opens every video with a ${F.hookStartsWith} question): "${h}"`);
+    if (!h.trim().endsWith("?")) out.push(`hook ${i + 1} must be one question ending with "?": "${h}"`);
+  }
 });
 
 if (!s.narration) errors.push("narration is empty");
@@ -41,7 +49,7 @@ else {
   const secs = estimateSeconds(s.narration, F.wordsPerSecond) + bookendSeconds(cfg);
   if (secs < F.minSec || secs > F.maxSec)
     errors.push(`estimated ${secs.toFixed(0)}s (${wordCount(s.narration)} words${cfg.bookends ? " + intro/outro" : ""}) is outside ${F.minSec}-${F.maxSec}s`);
-  const todo = uncheckedNames(s.narration, s.niche);
+  const todo = uncheckedNames(s.narration, s.niche, s.slug);
   if (todo.length) warnings.push(`names not checked for pronunciation yet: ${todo.join(", ")} (run /pronounce before the voice step)`);
   sentences(s.narration).forEach((sen) => {
     const n = wordCount(sen);

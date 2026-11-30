@@ -123,7 +123,7 @@ export function ScriptTab({ v, reload, niche, slug }: TabProps) {
               ? <button disabled={!!busy} onClick={() => call("script", { action: "clear" }, "Script back to draft")}>Back to draft</button>
               : <button className="primary" disabled={!!busy} onClick={() => call("script", { action: "approve" }, "Script approved")}>{busy ? "Checking…" : "Approve script"}</button>}
           </div>
-          <p className="small faint" style={{ marginTop: 8 }}>Approve runs check-script first and refuses on errors, then Claude checks the names on the web and Studio approves the high-confidence ones (below).</p>
+          <p className="small faint" style={{ marginTop: 8 }}>Approve runs check-script first and refuses on errors, then Claude checks the names on the web{v.nicheInfo?.namesAutoApprove === false ? " and every name waits for your approval (below)" : " and Studio approves the high-confidence ones (below)"}. When every name is approved, Studio builds the storyboard plan.</p>
         </div>
         <div className="panel">
           <div className="panel-head"><h3>Checks</h3></div>
@@ -136,7 +136,7 @@ export function ScriptTab({ v, reload, niche, slug }: TabProps) {
         </div>
       </div>
     </div>
-    <NamesSection v={v} niche={niche} slug={slug} />
+    <NamesSection v={v} niche={niche} slug={slug} reload={reload} />
     </div>
   );
 }

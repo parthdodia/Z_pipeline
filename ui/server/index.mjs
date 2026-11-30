@@ -1,4 +1,4 @@
-// Pipeline Studio server: 127.0.0.1 only. Serves ui/dist, /api, /media, SSE.
+// LoreScroll Studios server: 127.0.0.1 only. Serves ui/dist, /api, /media, SSE.
 import http from "node:http";
 import { readFileSync, existsSync, statSync, createReadStream, renameSync } from "node:fs";
 import { join, extname, normalize, resolve } from "node:path";
@@ -15,7 +15,8 @@ import { getSettings } from "./settings.mjs";
 import { afterClaude } from "./claude.mjs";
 import { recordJob } from "./credits.mjs";
 import { requestCreditCheck } from "./openart.mjs";
-import { afterTune, archiveSuperseded, autoApproveNames } from "./edits.mjs";
+import { afterTune, archiveSuperseded, autoApproveNames, startPlanWhenNamesDone } from "./edits.mjs";
+import { ctx } from "./router.mjs";
 import { listNiches } from "./files.mjs";
 import { slugsIn, evaluate } from "./board.mjs";
 
@@ -40,7 +41,7 @@ function serveIndex(res) {
   const p = join(DIST, "index.html");
   if (!existsSync(p)) {
     res.writeHead(503, { "Content-Type": "text/plain; charset=utf-8" });
-    return res.end("Pipeline Studio is not built yet. Run start-studio.bat (or: cd ui && npm run build).");
+    return res.end("LoreScroll Studios is not built yet. Run start-studio.bat (or: cd ui && npm run build).");
   }
   const html = readFileSync(p, "utf8").replace("</head>", `<meta name="studio-token" content="${TOKEN}"></head>`);
   res.writeHead(200, {
@@ -103,7 +104,7 @@ function alert(kind, text) {
   const s = getSettings();
   broadcast("alert", { kind, text, at: new Date().toISOString() });
   if (clientCount() === 0 && s.notifications) {
-    notifier.notify({ title: "Pipeline Studio", message: text, appID: "Pipeline Studio" }, () => {});
+    notifier.notify({ title: "LoreScroll Studios", message: text, appID: "LoreScroll Studios" }, () => {});
   }
 }
 function refreshNeeds(reason) {
@@ -154,6 +155,8 @@ setOnFinish((job) => {
   if (job.command === "ideas") { try { recordJob(job); } catch (e) { console.error("credit ledger:", e.message); } }
   // a web check of the names: high-confidence suggestions are approved by default (the owner's choice)
   if (job.command === "claude" && job.args?.stage === "names") { try { autoApproveNames(job); } catch (e) { console.error("auto-approve names:", e.message); } }
+  // the last name approved for a video: on to the storyboard plan (the names gate)
+  if (job.command === "pron-approve" || job.command === "pron-keep") { try { startPlanWhenNamesDone(job, ctx); } catch (e) { console.error("names gate:", e.message); } }
   // an art edit replaces images with new versions: the earlier versions go to old/ so only the newest shows
   if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "edit" && job.startedAt) {
     try { archiveSuperseded(job.args.slug, Date.parse(job.startedAt)); } catch (e) { console.error("archive after edit:", e.message); }
@@ -177,7 +180,7 @@ async function alreadyRunning() {
 server.on("error", async (e) => {
   if (e.code === "EADDRINUSE") {
     if (await alreadyRunning()) {
-      console.log(`Pipeline Studio is already running at ${URL_BASE}; opening it.`);
+      console.log(`LoreScroll Studios is already running at ${URL_BASE}; opening it.`);
       if (OPEN) openBrowser();
       process.exit(0);
     }
@@ -197,7 +200,7 @@ server.listen(PORT, "127.0.0.1", () => {
     broadcast("files", { paths });
     refreshNeeds("files");
   });
-  console.log(`Pipeline Studio: ${URL_BASE}  (this PC only; close this window to stop)`);
+  console.log(`LoreScroll Studios: ${URL_BASE}  (this PC only; close this window to stop)`);
   if (OPEN) openBrowser();
   requestCreditCheck("when Studio started", { now: true });
 });

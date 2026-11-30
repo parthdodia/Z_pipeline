@@ -1,0 +1,370 @@
+{
+  "slug": "dasharatha-curse",
+  "niche": "ramayan",
+  "title": "Dasharatha's Curse",
+  "archived": false,
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-11-30T15:24:22.293Z",
+      "hash": "sha1:25da82f3e33c6db33eac7fe91b63bc65ac9cac77"
+    },
+    "script": {
+      "approvedAt": "2026-11-30T15:58:54.249Z",
+      "hash": "sha1:83d10c0e60f3bdec7d51ac97b68d602b3ce504c8",
+      "basis": "sha1:25da82f3e33c6db33eac7fe91b63bc65ac9cac77"
+    },
+    "storyboard": {
+      "approvedAt": "2026-11-30T17:38:01.869Z",
+      "hash": "sha1:8a578bbbd7ea37ff516ed11098485598c666d5eb",
+      "basis": "sha1:83d10c0e60f3bdec7d51ac97b68d602b3ce504c8"
+    },
+    "art": {
+      "sheets": {
+        "dasharatha": "dasharatha-sheet-v1.png",
+        "kausalya": "kausalya-sheet-v1.png",
+        "the-blind-father": "the-blind-father-sheet-v1.png",
+        "the-hermit-s-son": "the-hermit-s-son-sheet-v1.png"
+      },
+      "wardrobes": {
+        "dasharatha": "dasharatha-wardrobe-v1.png"
+      },
+      "waived": {
+        "the-blind-mother": "approved",
+        "sumitra": "approved"
+      },
+      "paintings": {
+        "scene-1-hook-shot.png": "approved",
+        "scene-2-midnight.png": "approved",
+        "scene-3-archer-drive.png": "approved",
+        "scene-6-parents-wait.png": "approved",
+        "scene-9-death.png": "approved",
+        "scene-4-pitcher.png": "approved",
+        "scene-7-curse.png": "approved",
+        "scene-8-verse.png": "approved",
+        "scene-5-dying-v2.png": "approved"
+      },
+      "clips": {
+        "clip-scene-1-hook-shot.mp4": "approved",
+        "clip-scene-2-midnight.mp4": "approved",
+        "clip-scene-3-archer-drive.mp4": "approved",
+        "clip-scene-4-pitcher.mp4": "approved",
+        "clip-scene-5-dying-v2.mp4": "approved",
+        "clip-scene-6-parents-wait.mp4": "approved",
+        "clip-scene-7-curse.mp4": "approved",
+        "clip-scene-8-verse.mp4": "approved",
+        "clip-scene-9-death.mp4": "approved"
+      },
+      "approvedAt": "2026-11-30T17:56:57.146Z"
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-11-30T19:30:51.341Z",
+      "hash": "sha1:657777726b5b375cfbf5a37188ec1f4dd924f678",
+      "musicVolume": 0.1
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-30T15:13:44.885Z",
+      "event": "started from backlog: Dasharatha curse",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T15:18:51.682Z",
+      "event": "Claude research run ok ($1.31), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T15:24:22.296Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T15:25:02.897Z",
+      "event": "Claude draft run ok ($0.30), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T15:46:07.974Z",
+      "event": "script hooks edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T15:46:14.241Z",
+      "event": "script chosen hook edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T15:46:20.987Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T15:58:54.299Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T15:58:54.676Z",
+      "event": "checking King, Dasharatha, Kausalya, Sarju, Shravan on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T15:59:23.786Z",
+      "event": "Claude names run ok ($0.25), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T15:59:23.837Z",
+      "event": "names checked on the web; waiting for the owner's approval (this niche approves no name by itself): King, Dasharatha, Kausalya, Sarju, Shravan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T15:59:56.537Z",
+      "event": "every name approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T16:02:43.511Z",
+      "event": "Claude storyboard run ok ($0.61), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T16:05:54.680Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:01:20.345Z",
+      "event": "Claude art run ok ($2.73), claude-opus-5-5; 100 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T17:02:25.829Z",
+      "event": "character assets approved (approve all): dasharatha-sheet-v1.png + dasharatha-wardrobe-v1.png, kausalya-sheet-v1.png, the-blind-father-sheet-v1.png, the-hermit-s-son-sheet-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:02:28.712Z",
+      "event": "character approved for this video: the-blind-mother (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:02:29.805Z",
+      "event": "character approved for this video: sumitra (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:12:18.576Z",
+      "event": "Claude art run ok ($3.25), claude-opus-5-5; 194 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T17:16:33.806Z",
+      "event": "painting approved: scene-1-hook-shot.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:16:34.733Z",
+      "event": "painting approved: scene-2-midnight.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:16:36.039Z",
+      "event": "painting approved: scene-3-archer-drive.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:16:37.318Z",
+      "event": "painting approved: scene-5-dying.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:16:37.867Z",
+      "event": "painting approved: scene-6-parents-wait.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:16:38.553Z",
+      "event": "painting approved: scene-9-death.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:16:41.513Z",
+      "event": "painting approved: scene-4-pitcher.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:36:38.853Z",
+      "event": "painting approved: scene-7-curse.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:36:39.802Z",
+      "event": "painting approved: scene-8-verse.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:37:07.515Z",
+      "event": "the art run updated the storyboard plan to match a repainted painting; approve the plan again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T17:37:07.522Z",
+      "event": "Claude art run ok ($2.20), claude-opus-5-5; 66 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T17:38:01.875Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:43:07.590Z",
+      "event": "Claude art run ok ($0.96), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T17:43:07.609Z",
+      "event": "painting set aside: scene-5-dying.png → art/videos/dasharatha-curse/old/scene-5-dying.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:43:07.614Z",
+      "event": "edit: earlier versions moved to old/: dasharatha-curse/old/scene-5-dying.png",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T17:43:59.421Z",
+      "event": "painting approved: scene-5-dying-v2.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:53:50.104Z",
+      "event": "Claude art run ok ($1.21), claude-sonnet-5-5; 630 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T17:56:45.193Z",
+      "event": "AI clips approved (approve all): clip-scene-1-hook-shot.mp4, clip-scene-2-midnight.mp4, clip-scene-3-archer-drive.mp4, clip-scene-4-pitcher.mp4, clip-scene-5-dying-v2.mp4, clip-scene-6-parents-wait.mp4, clip-scene-7-curse.mp4, clip-scene-8-verse.mp4, clip-scene-9-death.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:56:57.146Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T17:58:01.045Z",
+      "event": "Claude fill run ok ($0.42), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T18:05:58.678Z",
+      "event": "storyboard visuals edited (name); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T19:06:34.283Z",
+      "event": "music: music-fusion-s1.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T19:06:38.448Z",
+      "event": "music approved: music-fusion-s1.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T19:19:07.447Z",
+      "event": "storyboard visuals edited (confession); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T19:19:07.595Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T19:19:21.145Z",
+      "event": "storyboard visuals edited (pitcher); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T19:19:21.269Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T19:19:30.507Z",
+      "event": "storyboard visuals edited (name); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T19:19:30.640Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T19:19:36.461Z",
+      "event": "storyboard visuals edited (verse); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T19:19:36.649Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T19:20:22.791Z",
+      "event": "storyboard visuals edited (archer); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T19:20:22.920Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T19:21:36.841Z",
+      "event": "storyboard visuals edited (pitcher); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T19:21:36.969Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T19:23:18.941Z",
+      "event": "storyboard visuals edited (pitcher); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-11-30T19:23:19.084Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-11-30T19:30:51.343Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "9f804888-0d45-4430-8906-9e5e0148e9fe",
+    "draft": "bead4afa-73e5-4e1a-9588-97b6e354987f",
+    "names": "a98644de-ef20-4de6-a821-c12c6429c988",
+    "storyboard": "4149d87d-ffe5-44fd-a6b7-4bca402ce08d",
+    "art": "16c2d542-13f4-42be-a371-998dabf1e26a",
+    "fill": "8fcb46d8-884c-4631-9922-3fedd5f8550a"
+  },
+  "credits": {
+    "spent": 990
+  },
+  "music": {
+    "approved": {
+      "file": "music-fusion-s1.wav",
+      "approvedAt": "2026-11-30T19:06:38.448Z"
+    }
+  }
+}

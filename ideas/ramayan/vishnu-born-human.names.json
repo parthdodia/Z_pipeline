@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-11-29",
+  "names": {
+    "MAN": {
+      "say": "MAN",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (capitalised for emphasis in the script); no web check needed.",
+      "sources": []
+    },
+    "Lord": {
+      "say": "LORD",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (a title); no web check needed.",
+      "sources": []
+    },
+    "Vishnu": {
+      "say": "VISH-noo",
+      "ipa": "/ˈvɪʃnu/",
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Sanskrit name of the Hindu preserver god; Wiktionary and Vocabulary.com both give /ˈvɪʃnu/ (stress on the first syllable), close to the Hindi viṣṇu [ʋɪʃ.ɳuː]; Merriam-Webster's page was blocked (403) so it was not opened.",
+      "sources": [
+        {"title": "Wiktionary: Vishnu", "url": "https://en.wiktionary.org/wiki/Vishnu"},
+        {"title": "Vocabulary.com: Vishnu", "url": "https://www.vocabulary.com/dictionary/Vishnu"}
+      ]
+    }
+  }
+}

@@ -68,7 +68,11 @@ wording) first. Paid credits are spent here, so say the cost before every genera
    - a figure without `wear`: their sheet as `resource:<id>`.
    Name each reference for its own character only; describe every figure without a reference in
    full. Indian settings: say "ancient South Indian temple architecture". Faces and key
-   figures above the bottom fifth. Submit in rounds of at most 4. Save each as
+   figures above the bottom fifth. **Action, fact-checked (owner, 2026-11-29, `art/README.md`):**
+   check the brief against the cited verse and its neighbours (`scripts/sources/show.mjs`) before
+   writing the prompt; paint the event in action, not a figure thinking about it; if the brief
+   shows a still or reflective moment where the text has action, tell me before spending credits.
+   State heads and arms per figure ("exactly ten heads, exactly two arms"). Submit in rounds of at most 4. Save each as
    `art/videos/<slug>/scene-<plan id>.png` (e.g. `scene-5-jar.png`); make `scenes-contact.jpg`; log prompts, history IDs,
    costs and verdicts in `art-notes.md`.
 7. **Review.** Look at every painting yourself: likeness to the sheets, characters kept apart,
@@ -79,15 +83,28 @@ wording) first. Paid credits are spent here, so say the cost before every genera
    with image2image from the current image (its `resource:<id>`), keeping everything else and
    changing only what I asked; same settings as the original; price checked first; saved as the
    next `-vN` with its notes updated. Never rerun the other steps or remake other images.
+   An image edited in code has no matching resource: upload the file (`studio-tool.mjs file-info`,
+   `openart_upload_sign`, `studio-tool.mjs upload`, `openart_upload_metadata_get`).
+   **Plans follow the paintings (owner, 2026-11-29):** when a repaint or edit shows a different scene
+   from its plan's brief (setting, action, figures, outfits, composition), update that plan in the
+   same run: `art/videos/<slug>/edits/plan-<id>.json` with a `reason` and the fields that change
+   (`brief`, `figures`, `wear`, `animate`, `setting`), then
+   `node ui/tools/studio-tool.mjs plan-update <slug> <id> <that file>`. Narration, titles and
+   captions never change this way. Tell me the storyboard plan needs my approval again.
 8. **AI clips (optional, after the paintings are approved).** Each painting's motion brief is its
    plan `animate` (write one from the brief when it is missing, and show it). Turn the brief into a
-   detailed image-to-video prompt and log it in `art-notes.md`. **Every clip is a living scene**
+   detailed image-to-video prompt and log it in `art-notes.md`. **The prompt opens with the lore**
+   (`art/README.md`, owner 2026-11-27): two or three sentences from the approved dossier and the
+   scene's script line (where we are in the story, what just happened, who each figure is, the
+   emotion), then the motion. Anyone dead, asleep or unconscious is named and stays completely still
+   (no breathing, no head or limb movement). **Every clip is a living scene**
    (`art/README.md`, owner 2026-11-25): a start-middle-end sequence of what happens at that moment in
    the lore and its script line; every visible character moves with the whole body (a hand gesture
    alone is never enough) and the others react; at least two setting motions where they fit (wind
    in hair, cloaks, manes, grass; fire, smoke, embers; rain, snow, mist; water; clouds; birds; dust;
    light); one camera move. Name only what must not change (faces, costumes, figure count,
-   architecture), never a long "stays still" list; keep the painting's style. Submit all
+   architecture), never a long "stays still" list (the dead, sleeping or unconscious excepted); keep
+   the painting's style. Submit all
    the clips first, then pause with `node ui/tools/studio-tool.mjs wait 100` between rounds of status
    checks (each check is a paid step). The candidates are the plan's
    `"clip": true` paintings; I pick which to make (the rest stay paintings with camera moves).

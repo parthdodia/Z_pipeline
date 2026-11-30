@@ -1,23 +1,27 @@
-// Names in the narration, shown on the Script card (owner, 2026-11-26): the web check's suggestion for
-// each name (respelling, IPA, sources), test clips, and approval: high-confidence suggestions by default
-// (Studio, after the web check), the rest by the owner (one by one or Approve all).
+// Names in the narration, shown on the Script card (owner, 2026-11-26): one line per name with what the
+// voice will say and its status, approved in one click. High-confidence web suggestions are approved by
+// Studio (except niches with names.autoApprove false), the rest by the owner (one by one or Approve all).
+// Owner, 2026-11-27: names the scanner missed can be added by hand, and no sample clips are made; the
+// owner tests a name by hand (Change) only when it looks wrong.
 import { useState } from "react";
-import { media } from "../../api";
+import { media, post } from "../../api";
 import { useLive, useJobsFor } from "../../live";
 import { JobInline } from "../../components/ui";
 import { ClaudeRun } from "../../components/claude";
 
 const DONE = ["approved", "as-written"];
 const isDone = (n: any) => DONE.includes(n.entry?.status);
+type Pick = { keep: true } | { say: string };
 
-/** What Approve all would save for a name: the web check's suggestion, else a respelling saved as testing. */
-function suggestion(n: any): { keep: true } | { say: string } | null {
+/** What the voice would say if approved now: the owner's own respelling, the web check's, else one saved as testing. */
+function suggestion(n: any): Pick | null {
+  if (n.mine) return { say: n.mine };
   if (n.web?.asWritten) return { keep: true };
   if (n.web?.say) return { say: n.web.say };
   if (n.entry?.status === "testing" && n.entry.say) return { say: n.entry.say };
   return null;
 }
-const describe = (s: { keep: true } | { say: string }) => ("keep" in s ? "keep as written" : `“${s.say}”`);
+const describe = (s: Pick) => ("keep" in s ? "keep as written" : `“${s.say}”`);
 
 function WebFinding({ w }: { w: any }) {
   return (
@@ -39,57 +43,108 @@ function WebFinding({ w }: { w: any }) {
   );
 }
 
-function NameRow({ n, niche, slug }: { n: any; niche: string; slug: string }) {
-  const { run } = useLive();
-  const [says, setSays] = useState("");
+function NameRow({ n, niche, slug, reload }: { n: any; niche: string; slug: string; reload: () => void }) {
+  const { run, toast } = useLive();
+  const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState("");
+  const [says, setSays] = useState("");
   const jobs = useJobsFor(slug).filter((j) => j.command.startsWith("pron-") && String(j.args?.word).toLowerCase() === n.word.toLowerCase());
   const status = n.entry?.status ?? "not checked";
   const done = isDone(n);
+  const pick = suggestion(n);
+  // what the line shows: the approved respelling once decided, else the suggestion waiting for approval
+  const shown = status === "as-written" ? "as written" : done ? `“${n.entry.say}”` : pick ? ("keep" in pick ? "as written" : `“${pick.say}”`) : null;
+  const pickDiffers = pick && done && ("keep" in pick ? status !== "as-written" : !(status === "approved" && n.entry.say === pick.say));
   const clips = [...n.clips].sort((a: any, b: any) => (a.version ?? 99) - (b.version ?? 99));
-  const candidates: string[] = [...new Set([...(n.web?.say ? [n.web.say] : []), ...(n.tested ?? []), ...(n.entry?.say ? [n.entry.say] : [])])];
+  const candidates: string[] = [...new Set([...(n.mine ? [n.mine] : []), ...(n.web?.say ? [n.web.say] : []), ...(n.tested ?? []), ...(n.entry?.say ? [n.entry.say] : [])])];
+  const approve = (say: string) => run("pron-approve", { niche, slug, word: n.word, say });
+  const keep = () => run("pron-keep", { niche, slug, word: n.word });
+  const remove = async () => {
+    try { await post(`/names/${niche}/${slug}`, { action: "remove", word: n.word }); toast(`${n.word} removed from the list`, "ok"); reload(); }
+    catch (e: any) { toast(e.message, "err"); }
+  };
   return (
-    <div className="panel">
-      <div className="panel-head">
-        <h3 style={{ fontSize: 17 }}>{n.word}</h3>
+    <div className="panel" style={{ padding: "8px 12px" }}>
+      <div className="row" style={{ flexWrap: "wrap", gap: 8 }}>
+        <strong style={{ fontSize: 16 }}>{n.word}</strong>
+        {shown ? <span>says {shown}</span> : <span className="muted small">no respelling yet</span>}
         <span className={`badge ${done ? "ok" : "needs"}`}>{status}</span>
-        {n.entry?.say && <span className="small muted">says “{n.entry.say}”</span>}
-        {done && n.web?.confidence === "high" && (n.web.asWritten ? status === "as-written" : n.entry?.say === n.web.say) &&
+        {n.added && <span className="badge plain" title="You added this name by hand (the scanner missed it)">added by you</span>}
+        {done && !n.added && n.web?.confidence === "high" && (n.web.asWritten ? status === "as-written" : n.entry?.say === n.web.say) &&
           <span className="badge plain" title="Studio approves high-confidence web suggestions by default; change it here any time">from the web check</span>}
+        <span className="right" />
+        {!done && pick && ("keep" in pick
+          ? <button className="primary" onClick={keep}>Approve (as written)</button>
+          : <button className="primary" onClick={() => approve(pick.say)}>Approve</button>)}
+        {!done && !pick && <button onClick={() => setOpen(true)}>Type a respelling</button>}
+        <button className="ghost" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Close" : "Change"}</button>
       </div>
-      {n.web && <WebFinding w={n.web} />}
-      <div className="grid2">
-        <div className="col">
-          <h4>Listen</h4>
-          {!clips.length && <div className="empty">No test clips yet. Test a respelling (version 0 is the word as written).</div>}
-          {clips.map((c: any) => (
-            <div key={c.file} className="row small">
-              <span style={{ width: 150 }}>{c.file === "compare.wav" ? <strong>Compare all</strong> : c.version === 0 ? "0 · as written" : `${c.version} · ${c.say}`}</span>
-              <audio controls preload="none" src={media(c.path, c.mtime)} />
-            </div>
-          ))}
-        </div>
-        <div className="col">
-          <h4>Test respellings</h4>
-          <div className="row">
-            <input value={says} onChange={(e) => setSays(e.target.value)} placeholder="RAA-vun, raa-VUH-naa" style={{ flex: 1 }} aria-label={`Respellings for ${n.word}`} />
-            <button disabled={!says.trim()} onClick={() => { run("pron-test", { niche, slug, word: n.word, says: says.split(",").map((s) => s.trim()).filter(Boolean) }); }}>Test</button>
-          </div>
-          <span className="small faint">Comma between options. Hyphens split syllables, CAPITALS mark the stress. Clips play here; nothing is saved until you approve.</span>
-          <h4 style={{ marginTop: 8 }}>Decide (you only)</h4>
-          <div className="row">
+      {jobs[0] && <div style={{ marginTop: 6 }}><JobInline id={jobs[0].id} /></div>}
+      {open && (
+        <div className="col" style={{ marginTop: 8 }}>
+          {n.web && <WebFinding w={n.web} />}
+          {pickDiffers && <div className="small muted">Suggested now: {describe(pick!)} (approved: {status === "as-written" ? "as written" : `“${n.entry.say}”`}).</div>}
+          <div className="row" style={{ flexWrap: "wrap" }}>
             {candidates.map((s) => (
-              <button key={s} className={n.entry?.say === s && status === "approved" ? "" : "primary"} disabled={n.entry?.say === s && status === "approved"} onClick={() => run("pron-approve", { niche, slug, word: n.word, say: s })}>Approve “{s}”</button>
+              <button key={s} disabled={n.entry?.say === s && status === "approved"} onClick={() => approve(s)}>Approve “{s}”</button>
             ))}
-            <button disabled={status === "as-written"} onClick={() => run("pron-keep", { niche, slug, word: n.word })}>Keep as written</button>
+            <button disabled={status === "as-written"} onClick={keep}>Keep as written</button>
+            {n.added && <button className="ghost" onClick={remove} title="Take this hand-added name off the list">Remove from list</button>}
           </div>
           <div className="row">
-            <input value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="or type the respelling you heard" style={{ flex: 1 }} aria-label="Respelling to approve" />
-            <button disabled={!custom.trim()} onClick={() => run("pron-approve", { niche, slug, word: n.word, say: custom.trim() })}>Approve this</button>
+            <input value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="Type a respelling, e.g. vaal-MEE-kee" style={{ flex: 1 }} aria-label={`Respelling for ${n.word}`}
+              onKeyDown={(e) => { if (e.key === "Enter" && custom.trim()) approve(custom.trim()); }} />
+            <button className="primary" disabled={!custom.trim()} onClick={() => approve(custom.trim())}>Approve this</button>
           </div>
-          {jobs[0] && <JobInline id={jobs[0].id} />}
+          <span className="small faint">Hyphens split syllables, CAPITALS mark the stress. The script keeps the real spelling; only the voice uses the respelling.</span>
+          <details>
+            <summary className="small">Test how it sounds (optional)</summary>
+            <div className="col" style={{ marginTop: 6 }}>
+              <div className="row">
+                <input value={says} onChange={(e) => setSays(e.target.value)} placeholder="RAA-vun, raa-VUH-naa" style={{ flex: 1 }} aria-label={`Respellings to test for ${n.word}`} />
+                <button disabled={!says.trim()} onClick={() => run("pron-test", { niche, slug, word: n.word, says: says.split(",").map((s) => s.trim()).filter(Boolean) })}>Test</button>
+              </div>
+              <span className="small faint">Comma between options. Makes short clips here; nothing is saved until you approve.</span>
+              {clips.map((c: any) => (
+                <div key={c.file} className="row small">
+                  <span style={{ width: 150 }}>{c.file === "compare.wav" ? <strong>Compare all</strong> : c.version === 0 ? "0 · as written" : `${c.version} · ${c.say}`}</span>
+                  <audio controls preload="none" src={media(c.path, c.mtime)} />
+                </div>
+              ))}
+            </div>
+          </details>
         </div>
+      )}
+    </div>
+  );
+}
+
+/** Add a name the scanner missed, with an optional respelling (Add and approve saves it as approved). */
+function AddName({ niche, slug, reload }: { niche: string; slug: string; reload: () => void }) {
+  const { run, toast } = useLive();
+  const [word, setWord] = useState("");
+  const [say, setSay] = useState("");
+  const [busy, setBusy] = useState(false);
+  const add = async (andApprove: boolean) => {
+    setBusy(true);
+    try {
+      const r = await post(`/names/${niche}/${slug}`, { action: "add", word: word.trim(), say: say.trim() || undefined });
+      if (andApprove && say.trim()) await run("pron-approve", { niche, slug, word: r.word, say: say.trim() }, { quiet: true });
+      toast(andApprove ? `${r.word} added and approved as “${say.trim()}”` : `${r.word} added`, "ok");
+      setWord(""); setSay(""); reload();
+    } catch (e: any) { toast(e.message, "err"); } finally { setBusy(false); }
+  };
+  return (
+    <div className="col" style={{ gap: 4 }}>
+      <h4>Add a missing name</h4>
+      <div className="row" style={{ flexWrap: "wrap" }}>
+        <input value={word} onChange={(e) => setWord(e.target.value)} placeholder="Name as in the script, e.g. Valmiki" style={{ flex: "1 1 180px" }} aria-label="Name to add" />
+        <input value={say} onChange={(e) => setSay(e.target.value)} placeholder="Respelling (optional), e.g. vaal-MEE-kee" style={{ flex: "1 1 220px" }} aria-label="Respelling for the added name"
+          onKeyDown={(e) => { if (e.key === "Enter" && word.trim() && !busy) add(false); }} />
+        <button disabled={!word.trim() || busy} onClick={() => add(false)}>Add</button>
+        <button className="primary" disabled={!word.trim() || !say.trim() || busy} onClick={() => add(true)}>Add and approve</button>
       </div>
+      <span className="small faint">For names the scanner missed (lower-case words, a name only at the start of sentences). It must appear in the narration. Without a respelling, type one in its row or run the web check.</span>
     </div>
   );
 }
@@ -99,7 +154,7 @@ function ApproveAll({ open, niche, slug }: { open: any[]; niche: string; slug: s
   const { run, toast } = useLive();
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
-  const picks = open.map((n) => ({ n, s: suggestion(n) })).filter((x) => x.s) as { n: any; s: { keep: true } | { say: string } }[];
+  const picks = open.map((n) => ({ n, s: suggestion(n) })).filter((x) => x.s) as { n: any; s: Pick }[];
   const without = open.filter((n) => !suggestion(n)).map((n) => n.word);
   const go = async () => {
     setBusy(true);
@@ -116,12 +171,12 @@ function ApproveAll({ open, niche, slug }: { open: any[]; niche: string; slug: s
   return (
     <>
       <button className="primary" disabled={!picks.length || busy} onClick={() => setConfirm(true)}
-        title={picks.length ? "" : "No suggestions yet: check the names on the web or test respellings first"}>
+        title={picks.length ? "" : "No suggestions yet: check the names on the web or type a respelling first"}>
         Approve all{picks.length ? ` (${picks.length})` : ""}
       </button>
       {confirm && (
         <div className="callout gold small" style={{ flexBasis: "100%" }}>
-          <strong>Approve these pronunciations?</strong> Listen to the clips first; the voice uses them from the next voice run.
+          <strong>Approve these pronunciations?</strong> The voice uses them from the next voice run.
           <ul className="md" style={{ margin: "6px 0" }}>{picks.map(({ n, s }) => <li key={n.word}>{n.word}: {describe(s)}</li>)}</ul>
           {without.length > 0 && <div className="muted">No suggestion yet, left open: {without.join(", ")}</div>}
           <div className="row" style={{ marginTop: 6 }}>
@@ -134,7 +189,7 @@ function ApproveAll({ open, niche, slug }: { open: any[]; niche: string; slug: s
   );
 }
 
-export function NamesSection({ v, niche, slug }: { v: any; niche: string; slug: string }) {
+export function NamesSection({ v, niche, slug, reload }: { v: any; niche: string; slug: string; reload: () => void }) {
   const { run } = useLive();
   const jobs = useJobsFor(slug).filter((j) => j.command === "pron-scan");
   const open = v.names.filter((n: any) => !isDone(n));
@@ -149,13 +204,18 @@ export function NamesSection({ v, niche, slug }: { v: any; niche: string; slug: 
           <ApproveAll open={open} niche={niche} slug={slug} />
           <button onClick={() => run("pron-scan", { niche, slug })}>Scan with pronounce.py</button>
         </div>
-        <p className="small muted">Every name must end up <strong>approved</strong> or <strong>as-written</strong> before the voice step. When you approve the script, Claude looks up each unchecked name on the web and suggests a respelling with its sources and test clips. Studio then approves the <strong>high-confidence</strong> ones by default (two sources agree, or the word is fine as written); medium and low ones wait for you here. Any name can be changed later. The script keeps the real spelling; only the voice uses the respelling.</p>
+        <p className="small muted">Every name must end up <strong>approved</strong> or <strong>as-written</strong> before the storyboard plan (the names gate). When you approve the script, Claude looks up each unchecked name on the web and suggests a respelling with its sources. {v.nicheInfo?.namesAutoApprove === false
+          ? <>In this niche <strong>every name waits for you</strong>.</>
+          : <>Studio approves the <strong>high-confidence</strong> ones; medium and low ones wait for you.</>}{" "}
+          If one reads wrong, use Change to type your own respelling (or test it).</p>
+        {open.length > 0 && v.ok?.scriptOk && <div className="callout gold small">Names gate: {open.length} name{open.length === 1 ? "" : "s"} still to approve ({open.map((n: any) => n.word).join(", ")}). The storyboard plan waits for them.</div>}
         {jobs[0] && <JobInline id={jobs[0].id} />}
+        <AddName niche={niche} slug={slug} reload={reload} />
         <hr />
         <ClaudeRun v={v} niche={niche} slug={slug} stage="names" chat={`/pronounce ${niche}`} disabledReason={webBlocked} />
       </div>
       {!v.names.length && <div className="panel"><div className="empty">No names found in the narration.</div></div>}
-      {[...open, ...v.names.filter((n: any) => !open.includes(n))].map((n: any) => <NameRow key={n.word} n={n} niche={niche} slug={slug} />)}
+      {[...open, ...v.names.filter((n: any) => !open.includes(n))].map((n: any) => <NameRow key={n.word} n={n} niche={niche} slug={slug} reload={reload} />)}
     </div>
   );
 }

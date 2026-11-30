@@ -2,7 +2,7 @@
 
     .venv/Scripts/python.exe scripts/music/make_score.py <out.wav> --style norse
         [--storyboard storyboards/<slug>.storyboard.json] [--climax <scene-id>] [--climax-scenes 2]
-        [--seconds 60] [--seed 7] [--key D] [--bpm 72] [--keep-midi]
+        [--seconds 60] [--seed 7] [--key D] [--bpm 72] [--mode yaman] [--keep-midi]
 
 What it writes: one through-composed piece (not a loop) with a theme and its variations, chords,
 a bass and drone, an ostinato, percussion and, at the climax, brass and choir, in six sections that
@@ -19,6 +19,8 @@ Styles (instruments and modes that suggest each tradition; an evocation, not a r
               Phrygian or Mixolydian
     hindu     flute (bansuri) theme, sitar drone plucks and fills, slow strings, hand drums; Kafi,
               Yaman or Bhairav
+    ramayan   the Ramayan series: sitar intro, bansuri theme, santoor ostinato, slow strings and soft
+              choir, hand drums, horn at the climax; Yaman, Bhupali, Desh, Shivaranjani or Hamsadhwani
     egyptian  shanai (mizmar) theme, nylon guitar (oud) ostinato, strings, doum-tek drums; Hijaz
               or Phrygian
     japanese  shakuhachi theme, koto arpeggios, soft strings, taiko and wood block; In or Hirajoshi
@@ -55,9 +57,12 @@ MODES = {
     "aeolian": [0, 2, 3, 5, 7, 8, 10], "dorian": [0, 2, 3, 5, 7, 9, 10], "phrygian": [0, 1, 3, 5, 7, 8, 10],
     "mixolydian": [0, 2, 4, 5, 7, 9, 10], "kafi": [0, 2, 3, 5, 7, 9, 10], "yaman": [0, 2, 4, 6, 7, 9, 11],
     "bhairav": [0, 1, 4, 5, 7, 8, 11], "hijaz": [0, 1, 4, 5, 7, 8, 10],
+    # ragas for the Ramayan series (owner, 2026-11-28: no Bhairav), as their swaras on the tonic Sa
+    "bhupali": [0, 2, 4, 7, 9], "desh": [0, 2, 4, 5, 7, 9, 10], "shivaranjani": [0, 2, 3, 7, 9],
+    "hamsadhwani": [0, 2, 4, 7, 11], "charukeshi": [0, 2, 4, 5, 7, 8, 10],
     "in": [0, 1, 5, 7, 8], "hirajoshi": [0, 2, 3, 7, 8],
 }
-MAJORISH = {"mixolydian", "yaman", "bhairav"}
+MAJORISH = {"mixolydian", "yaman", "bhairav", "bhupali", "desh", "hamsadhwani", "charukeshi"}
 KEYS = {"C": 48, "C#": 49, "D": 50, "D#": 51, "E": 52, "F": 53, "F#": 54, "G": 55, "G#": 56, "A": 45, "A#": 46, "B": 47}
 
 # General MIDI programs (0-based) as GeneralUser GS maps them. "perc" entries: (where, note, steps, velocity)
@@ -96,6 +101,21 @@ STYLES = {
                     [(0, 64, 84), (2, 62, 56), (3, 62, 50), (6, 60, 64), (8, 64, 78), (10, 61, 60), (12, 62, 54), (14, 60, 62)],
                     [(0, 64, 104), (1, 62, 60), (3, 62, 70), (4, 60, 70), (6, 60, 76), (8, 64, 98), (9, 61, 66), (10, 61, 72), (12, 62, 72), (14, 60, 80), (15, 60, 70)],
                     [(0, 81, 44)]],
+        },
+    },
+    # The Ramayan series tune (owner, 2026-11-28): sitar intro, bansuri theme, santoor (dulcimer) ostinato,
+    # slow strings and a soft choir, tabla-like hand drums, a horn at the climax; ragas Yaman (serene,
+    # devotional), Bhupali (auspicious), Desh (warm longing), Shivaranjani (pathos), Hamsadhwani (bright)
+    "ramayan": {
+        "modes": ["yaman", "bhupali", "desh", "shivaranjani", "hamsadhwani"], "keys": ["D", "E", "C#"], "bpm": (64, 74),
+        "lead": 73, "intro_lead": 104, "pad": 49, "pad2": 52, "drone": 104, "ost": 15, "brass": 60,
+        "perc": {
+            "taiko": [[], [], [], [], []],
+            "timp": [[], [], [], [(0, 88), (8, 76)], []],
+            "ch9": [[(0, 81, 40)], [(0, 64, 70), (4, 63, 48), (6, 62, 52), (8, 64, 64), (12, 62, 50)],
+                    [(0, 64, 82), (3, 62, 54), (4, 63, 58), (6, 62, 60), (8, 64, 76), (11, 62, 56), (12, 63, 60), (14, 62, 58)],
+                    [(0, 64, 100), (2, 62, 62), (3, 62, 66), (4, 63, 72), (6, 62, 74), (8, 64, 96), (10, 62, 68), (11, 63, 66), (12, 62, 76), (14, 63, 78)],
+                    [(0, 81, 40)]],
         },
     },
     "egyptian": {
@@ -316,10 +336,11 @@ def plan_sections(total_beats: float, bar: float, cuts: list[float], climax_at: 
             ("resolve", c1, r1, 1), ("coda", r1, end, 4)]
 
 
-def compose(style: str, seed: int, seconds: float, key: str | None, bpm_in: float | None, cuts_sec: list[float], climax_sec, climax_end_sec):
+def compose(style: str, seed: int, seconds: float, key: str | None, bpm_in: float | None, cuts_sec: list[float], climax_sec, climax_end_sec, mode_in: str | None = None):
     st = STYLES[style]
     rng = np.random.default_rng(seed)
     mode = st["modes"][int(rng.integers(len(st["modes"])))]
+    mode = mode_in or mode  # a chosen raga or mode (--mode); the seed still draws the rest
     key = key or st["keys"][int(rng.integers(len(st["keys"])))]
     bpm = bpm_in or float(rng.integers(st["bpm"][0], st["bpm"][1] + 1))
     sc = Scale(mode, KEYS[key])
@@ -575,8 +596,12 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--key", default=None, choices=sorted(KEYS))
     ap.add_argument("--bpm", type=float, default=None)
+    ap.add_argument("--mode", default=None, choices=sorted(MODES), help="a raga or mode instead of the one the seed picks")
     ap.add_argument("--keep-midi", action="store_true", help="also save the score as <out>.mid")
     a = ap.parse_args()
+    # a mode must belong to the style (ramayan: never Bhairav, owner 2026-11-28)
+    if a.mode and a.mode not in STYLES[a.style]["modes"]:
+        raise SystemExit(f"--mode {a.mode} is not one of the {a.style} style's modes: {', '.join(STYLES[a.style]['modes'])}")
     out = Path(a.out)
     if out.exists():
         raise SystemExit(f"{out} already exists (never overwrite; use another --seed or name)")
@@ -590,7 +615,7 @@ def main() -> None:
         raise SystemExit("--climax needs --storyboard")
     else:
         seconds = a.seconds or 60.0
-    song, end_beat, info = compose(a.style, a.seed, seconds, a.key, a.bpm, cuts, c0, c1)
+    song, end_beat, info = compose(a.style, a.seed, seconds, a.key, a.bpm, cuts, c0, c1, a.mode)
     stats = render(song, end_beat, seconds, out, a.keep_midi)
     licence = ("Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont "
                "by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), "

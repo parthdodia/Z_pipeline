@@ -5,8 +5,8 @@ import { checkCredits, checkedWhen } from "./credits";
 import { useJobsFor, useLive } from "../live";
 import { CopyButton, JobLog, JobState, Modal, Progress } from "./ui";
 
-export type ClaudeStage = "research" | "draft" | "names" | "art" | "storyboard" | "fill" | "briefs" | "publish";
-const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Research the lore", draft: "Draft script", names: "Check names on the web", art: "Run art", storyboard: "Build storyboard plan", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit" };
+export type ClaudeStage = "research" | "draft" | "names" | "art" | "storyboard" | "sbsync" | "fill" | "briefs" | "publish";
+const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Research the lore", draft: "Draft script", names: "Check names on the web", art: "Run art", storyboard: "Build storyboard plan", sbsync: "Update scene plan from script", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit" };
 
 /** Latest Claude job for this video and stage. */
 export function useClaudeJob(slug: string, stage: ClaudeStage) {
@@ -184,16 +184,22 @@ export function EditImage({ v, niche, slug, target, label, initial }: { v: any; 
   const [confirm, setConfirm] = useState(false);
   const enabled = v.claude?.enabled !== false;
   const busy = useJobsFor(slug).some((j) => j.command === "claude" && j.args?.stage === "art" && (j.state === "running" || j.state === "queued"));
+  // paintings and character sheets can also be edited in code (local image tool, no credits)
+  const canCode = /^(painting|sheet):/.test(target);
+  const editInCode = () => { run("claude", { stage: "art", niche, slug, mode: "edit", method: "code", message: text.trim(), targets: [target] }); setOpen(false); setText(""); };
   return (
     <>
       <button className="small" disabled={!enabled || busy} title={busy ? "An art run is going for this video" : !enabled ? "Claude runs are off (Settings)" : `Change something in ${label}`} onClick={() => setOpen(true)}>Edit</button>
       {open && (
         <Modal title={`Edit ${label}`} onClose={() => setOpen(false)}>
           <div className="col">
-            <p className="small muted">Say what should change. Claude makes one new version from this image (image-to-image), changing only that, and saves it as the next -vN; the current version is kept. Then you compare and approve.</p>
-            <textarea rows={4} autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. Make her skin a lighter olive tone and the helmet crest dark blue; keep everything else." />
+            <p className="small muted">Say what should change. Either way Claude saves a new version as the next -vN and keeps the current one; then you compare and approve.</p>
+            {canCode && <p className="small muted"><b>Edit in code (free)</b>: Claude changes the pixels itself with a local image tool: remove or cover something (extra heads, a stray object, a figure), fill it from the background around it, copy a part, or change colours. No OpenArt credits. It can't paint anything new (a new pose, face, figure or object): for that it stops and says so.</p>}
+            <p className="small muted"><b>Edit with OpenArt</b>: the image is regenerated from itself (image-to-image) with only the change asked for. It can paint new things, but costs credits and may shift small details.</p>
+            <textarea rows={4} autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. Remove the outermost head on each side; or: make her skin a lighter olive tone and the helmet crest dark blue." />
             <div className="row">
-              <button className="primary" disabled={!text.trim()} onClick={() => setConfirm(true)}>Edit with Claude</button>
+              {canCode && <button className="primary" disabled={!text.trim()} onClick={editInCode}>Edit in code (free)</button>}
+              <button className={canCode ? "" : "primary"} disabled={!text.trim()} onClick={() => setConfirm(true)}>Edit with OpenArt (credits)</button>
               <button onClick={() => setOpen(false)}>Cancel</button>
             </div>
           </div>
@@ -209,9 +215,11 @@ export function EditImage({ v, niche, slug, target, label, initial }: { v: any; 
  * A Generate button on the Art tab: the credit dialog (filled for that box), then a focused art run
  * (mode sheets | paintings | clips) that does only that part and stops at its gate.
  */
-export function GenerateArt({ v, niche, slug, mode, label, title, initial, targets, disabledReason, primary = true }: {
+export function GenerateArt({ v, niche, slug, mode, label, title, initial, targets, disabledReason, primary = true, message }: {
   v: any; niche: string; slug: string; mode: "sheets" | "paintings" | "clips"; label: string; title: string;
   initial: Partial<Counts>; targets?: string[]; disabledReason?: string | null; primary?: boolean;
+  /** the owner's note for this run (e.g. a decision on a painting an earlier run held back) */
+  message?: string;
 }) {
   const { run } = useLive();
   const [confirm, setConfirm] = useState(false);
@@ -221,7 +229,7 @@ export function GenerateArt({ v, niche, slug, mode, label, title, initial, targe
     <>
       <button className={primary ? "primary" : ""} disabled={!!reason} title={reason ?? undefined} onClick={() => setConfirm(true)}>{label}</button>
       {confirm && <CreditConfirm v={v} title={title} initial={{ sheets: 0, scene1: 0, scene2: 0, clips: 0, edits: 0, wardrobes: 0, ...initial }} onClose={() => setConfirm(false)}
-        onConfirm={(estimate) => run("claude", { stage: "art", niche, slug, mode, targets, confirmCredits: true, estimate })} />}
+        onConfirm={(estimate) => run("claude", { stage: "art", niche, slug, mode, targets, confirmCredits: true, estimate, ...(message ? { message } : {}) })} />}
     </>
   );
 }

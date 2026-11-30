@@ -94,7 +94,7 @@ function GeneralSettings() {
         </div>
       </div>
       <div className="panel small muted">
-        Pipeline Studio listens on 127.0.0.1 only. State lives in <code>ui/state/</code> (jobs, logs, settings, backups); approvals live in each video's <code>ideas/&lt;niche&gt;/&lt;slug&gt;.status.json</code>.
+        LoreScroll Studios listens on 127.0.0.1 only. State lives in <code>ui/state/</code> (jobs, logs, settings, backups); approvals live in each video's <code>ideas/&lt;niche&gt;/&lt;slug&gt;.status.json</code>.
       </div>
     </div>
   );

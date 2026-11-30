@@ -4,7 +4,7 @@ import { uncheckedNames, mp4Seconds, ROOT } from "../../scripts/lib.mjs";
 import {
   storyboardGateMatches, storyboardHash, exists, listDir, readJsonSafe, readScript, niche, listNiches, paintings, clips, fileHash, mtime, finalFor,
   sbRel, voicedRel, reportRel, previewRel, storyboardSlugs, ideaRel, scriptRel, readText, planStatus, dossierRel, readDossier,
-  previewCurrent, voicedMixHash,
+  previewCurrent, voicedMixHash, storyboardDrift, voiceCurrent, syncVoiced,
 } from "./files.mjs";
 import { loadStatus, saveStatus, backfill, event, now } from "./status.mjs";
 
@@ -113,7 +113,7 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
   let namesOk = false;
   if (!sc) stages.names = S("waiting", "Waits for the script");
   else {
-    const todo = safeRead(() => uncheckedNames(sc.narration, n)) ?? [];
+    const todo = safeRead(() => uncheckedNames(sc.narration, n, slug)) ?? [];
     if (todo.length) stages.names = S("needs-you", `Not checked yet: ${todo.join(", ")}`, { names: todo });
     else { namesOk = true; stages.names = S("done", sc.names.length ? `${sc.names.length} names checked` : "No names to check"); }
   }
@@ -123,12 +123,19 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
   let sbOk = false;
   const sbHash = sb ? storyboardHash(slug) : null;
   const sbGateOk = sb ? storyboardGateMatches(slug, g.storyboard?.hash) : false;
-  if (!exists(sbRel(slug))) stages.storyboard = S(scriptOk ? "todo" : "waiting", "No storyboard yet. Build the storyboard plan on the Scene Planning card (Claude) or with /storyboard in Claude Code.");
+  // an approval stored under an older hash (with the on-screen text) moves to today's hash while it still
+  // matches, so later on-screen text edits keep it (owner, 2026-11-30)
+  if (sbGateOk && g.storyboard.hash !== sbHash) { g.storyboard.hash = sbHash; st = saveStatus(st); }
+  if (!exists(sbRel(slug))) stages.storyboard = !scriptOk ? S("waiting", "Waits for the script approval.")
+    : !namesOk ? S("waiting", "Waits for every name to be approved (Names); Studio then builds the storyboard plan.")
+    : S("todo", "No storyboard yet. Build the storyboard plan on the Scene Planning card (Claude) or with /storyboard in Claude Code.");
   else {
     const gs = g.storyboard;
     const basisOk = !sc || gs?.basis === sc.hash;
     if (gs && sbGateOk && basisOk && (scriptOk || !sc)) { sbOk = true; stages.storyboard = S("done", `Approved ${day(gs.approvedAt)}`); }
     else if (sc && !scriptOk) stages.storyboard = S("stale", "Out of date: the script is not approved (or changed). Approve the script, then check the storyboard.");
+    // the narration is from an older script: one click brings it in line (owner, 2026-11-29)
+    else if (sc && storyboardDrift(n, slug)) stages.storyboard = S("needs-you", "The storyboard's narration is from an older script. Update scene plan from script (Scene Planning), check it, then approve.", { stale: true });
     else if (gs && sbGateOk && !basisOk) stages.storyboard = S("needs-you", "The script changed since this storyboard was approved. Check the narration, validate, approve again.", { stale: true });
     else if (gs) stages.storyboard = S("needs-you", "The storyboard changed since approval. Validate and approve again.", { stale: true });
     else stages.storyboard = S("needs-you", "Validate the storyboard and approve it.");
@@ -173,10 +180,20 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
   else if (!artOk) { fillOk = false; stages.fill = S("stale", "Filled, but the art set is not approved (or changed). Approve the art set, then check the fill."); }
   else stages.fill = S("done", `${plan.items.length} planned paintings in place`);
 
+  // A visual-only storyboard change (pictures, camera, on-screen text) goes straight into the voiced storyboard,
+  // keeping the voice run's timings and captions: no new voice run (owner, 2026-11-30). Only the preview renders again.
+  if (sbOk && fillOk && exists(voicedRel(slug))) {
+    try {
+      if (syncVoiced(slug)) { event(st, "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)", "studio"); st = saveStatus(st); }
+    } catch (e) { console.error(`sync voiced ${slug}:`, e.message); }
+  }
+
   // Voice
   let voiceOk = false;
   if (!exists(voicedRel(slug))) stages.voice = S(sbOk && fillOk ? "todo" : "waiting", plan ? "Run voice (make_voice.py) after the storyboard is filled with the approved paintings." : "Run voice (make_voice.py) after the storyboard is approved.");
-  else if (mtime(voicedRel(slug)) < mtime(sbRel(slug))) stages.voice = S("stale", "The storyboard changed after the last voice run. Run voice again.");
+  // only the narration, the scenes and the music choice need a new voice run (owner, 2026-11-30); a change to
+  // pictures, camera or on-screen text is copied into the voiced storyboard by Studio (syncVoiced)
+  else if (!voiceCurrent(slug)) stages.voice = S("stale", "The narration, the scenes or the music choice changed after the last voice run. Run voice again.");
   else if (!sbOk) stages.voice = S("stale", "Built from a storyboard that is not approved (or changed).");
   else if (!fillOk) stages.voice = S("stale", "The storyboard's paintings are not filled in (or out of date). Fill the storyboard, then run voice again.");
   else { voiceOk = true; stages.voice = S("done", exists(reportRel(slug)) ? "Voiced; read the voice report" : "Voiced"); }

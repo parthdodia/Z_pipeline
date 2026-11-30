@@ -1,7 +1,7 @@
 # Pipeline flow: v2.2 (2026-11-25)
 
 How a niche becomes finished vertical shorts. This is the one manual; `project-status.md` is the log
-of how it got here. Claude writes (in chat or from Pipeline Studio), OpenArt (GPT Image 2.5 Flare,
+of how it got here. Claude writes (in chat or from LoreScroll Studios), OpenArt (GPT Image 2.5 Flare,
 PixVerse V6; paid credits) paints and animates, and everything else is free and runs on this machine:
 Kokoro speaks, faster-whisper times the captions, Depth Anything makes depth maps, the music is made
 in code, Remotion renders.
@@ -10,7 +10,8 @@ A one-page view of this manual (private Artifact): https://claude.ai/artifact/Jx
 When this file changes, update that page too.
 
 ```
-niche ─► lore dossier from the primary sources ─► [lore OK] ─► script + names ─► [script OK]
+niche ─► lore dossier from the primary sources ─► [lore OK] ─► script ─► [script OK]
+      ─► names: web check, respellings (+ names added by hand) ─► [every name OK]
       ─► storyboard plan: scenes + planned paintings ─► [plan OK]
       ─► art: character sheets ─► [sheets OK] ─► paintings ─► [each OK] ─► AI clips (optional) ─► [each OK]
                ─► [art set OK] ─► fill the storyboard (no gate)
@@ -63,12 +64,16 @@ channel. Every Ramayana topic now goes here: the reason the text gives for a fam
 
 | Setting | Value |
 |---|---|
-| Same as lore | `format`, `theme` (so thumbnails and captions match), voice `af_nicole` at 1.2, the intro (lore's files, by path), the default music (lore's, by path), FinalCut numbering |
+| Same as lore | `theme` (so thumbnails and captions match), hook ≤16 words, ≤10 paintings, the default music (lore's, by path), FinalCut numbering |
+| Voice | **Kokoro `bm_lewis`** (British male; owner, 2026-11-28), speed 0.94, `en-gb`, about 2.7 words a second; `wordsPerSecond` 2.6 (from the samples, to check on the first voice run). Name respellings carry over; re-listened in Lewis via `out/pronunciation/ramayan/review.wav` |
+| Length | a little past a minute for more story (owner, 2026-11-26); `check-script` allows 45-75 s in total; the ending adds about 6 s, so about 130-155 words with Lewis, callback included |
 | Different | its own `niche.md` with the series rules (the why must be in the text; every version named; explain, don't excuse), `script-guide.md`, backlog `ideas/ramayan/backlog.md`, `pronunciations.json` (seeded from lore's approved Hindu names) |
-| Outro | **none for now** (owner, 2026-11-26): videos end on the last story line |
+| Intro and outro | no intro: the video opens on the hook. **Its own ending** (owner, 2026-11-28): 1 s after the last line, `niches/ramayan/video/outro.mp4` (from 2026-11-29: the title card, a palm-leaf manuscript with रामायण, a bow-and-arrow seal, a diya and RAMAYAN / THE WHY, animated with PixVerse V6 from the owner's painted image; 1080x1920, 5 s, made seekable; the download in `video/originals/`, the earlier code-made sun logo in `video/old/`) with the tag "This is Ramayan: The Why." (`voice/outro.wav`, bm_lewis 0.94, Ramayan = raa-MAA-yun). Just before it, each script's own **callback** line closes the loop on the opening image ("And that's how the Ramayana began, with a cry."): the order is verdict → callback → tag (owner, 2026-11-28) |
+| Names | `names.autoApprove: false`: the web check only suggests; the owner approves every name before the storyboard plan |
 | Sources | Valmiki as the baseline (`ramayan-griffith`, books 1-6); later tellings named. Book 7 and the Ramcharitmanas are not in the library yet |
 | Blocked words | current-politics words (`language.blockedTopics`); never the trending film's title or cast |
-| The verse | the dossier's `## The verse`: the Sanskrit shloka where the reason is spoken, from `ramayana-sanskrit` (Sanskrit Wikisource, all seven kandas), checked letter for letter by `check-dossier`, approved with the lore. It opens the YouTube and lore descriptions (Devanagari, transliteration, ref, Griffith's lines, meaning); the video is unchanged |
+| Music | **one series tune** (owner, 2026-11-28): `make_score.py --style ramayan --mode <raga>` (sitar, bansuri, santoor, strings, choir, hand drums; Yaman, Bhupali, Desh, Shivaranjani or Hamsadhwani; never Bhairav), 80 s, in `niches/ramayan/music/`; picked or generated in Library > Music; `music.perVideo: false` (no automatic tune per video) |
+| The verse | the dossier's `## The verse`: the Sanskrit shloka where the reason is spoken, from `ramayana-sanskrit` (Sanskrit Wikisource, all seven kandas), checked letter for letter by `check-dossier`, approved with the lore. It opens the YouTube and lore descriptions (Devanagari, transliteration, ref, Griffith's lines, meaning), and appears on screen in the scene where it is spoken or named: title = first half, caption = second (the renderer sets Devanagari in Nirmala UI, 46 px) |
 | Slugs | plain and unique across all niches (`kaikeyi-exile`); no shared prefix, since FinalCut folders take the slug's first word. In Studio, pick `ramayan` in the niche dropdown |
 
 ## 1. Lore dossier, then the script
@@ -118,8 +123,17 @@ briefs and the kit's "complete lore". Editing it after the script was approved m
    **Put hook N at the start** if the narration drifted from the hook.
 
 **Names** (always, for Hindu, Sanskrit and other non-English names): each name ends up **approved** (a
-respelling) or **kept as written** before any voice step. `scan` lists them; versions are made (0 =
-as written, then respellings); the owner listens and picks. Respellings: hyphens split syllables
+respelling) or **kept as written** before the storyboard plan. **▶ Gate: every name** (owner,
+2026-11-26): after the script approval, Studio's web check (Claude "names" run) suggests a respelling for
+each unchecked name, with IPA and sources (no test clips: owner, 2026-11-27). In lore Studio approves the
+high-confidence ones; in ramayan (`names.autoApprove: false` in its config) every name waits for the owner.
+The Script card shows one line per name ("Valmiki says “vaal-MEE-kee” [approved]") with an Approve button.
+Names the scanner missed (lower-case words, a name only at sentence starts) are added by hand there, with an
+optional respelling ("Add and approve" saves it at once); they are kept in
+`ideas/<niche>/<slug>.names-added.json` (Studio writes it) and count in the names gate and the checks. Until
+every name is approved, the storyboard plan is locked; approving the last one starts the storyboard plan run.
+`scan` lists them. Testing is by hand and optional (Change > Test how it sounds: 0 = as written, then
+respellings). Respellings: hyphens split syllables
 (`RAA-vun`), CAPITALS mark the stress, pieces are read as English words, exact phonemes go between
 slashes. The script and captions keep the real spelling; only the voice hears the respelling.
 
@@ -266,7 +280,7 @@ After upload, move `renderer/public/assets/<slug>/` to `archive/renderer-assets/
 
 ---
 
-## Pipeline Studio
+## LoreScroll Studios
 
 `start-studio.bat` opens http://127.0.0.1:4000 (this PC only). It runs the same scripts as the chat
 commands, on the same files; use either. The board shows every video's stage and what needs you.
@@ -407,7 +421,7 @@ npm run render -- ../storyboards/<slug>.voiced.storyboard.json
 | `sources/` | the local library of primary texts: `catalog.json`, per work the download (`raw.xml`, `raw.txt`, `raw-1.txt`..., `raw.json`), `passages.jsonl`, `meta.json` |
 | `docs/` | this manual, `project-status.md` (log), `credits-ledger.json`, references |
 | `scripts/`, `schema/`, `renderer/src/` | pipeline code (changed only on request) |
-| `ui/`, `start-studio.bat` | Pipeline Studio; its state in `ui/state/` |
+| `ui/`, `start-studio.bat` | LoreScroll Studios; its state in `ui/state/` |
 | `.claude/skills/` | `/new-niche`, `/research`, `/draft`, `/pronounce`, `/storyboard` (plan; `fill`), `/art`, `/produce`, `/publish` |
 
 ## Where we are (2026-11-25)

@@ -12,7 +12,6 @@ import { PlanPanel } from "./Storyboard";
 // Each box has its own Generate button (credit dialog, then a focused art run that does only that part
 // and stops for review); the Storyboard card then fills the storyboard.
 type ArtRibbon = "characters" | "scenes" | "clips" | "resources";
-const RIBBON_KEY = "studio.artRibbon";
 export function ArtTab({ v, reload, niche, slug }: TabProps) {
   const { toast } = useLive();
   const { call, busy } = useGate(niche, slug, reload);
@@ -22,11 +21,10 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
   const [brief, setBrief] = useState<{ id: string; scene: string; text: string } | null>(null);
   const [pick, setPick] = useState<string[]>([]);
   const [castPick, setCastPick] = useState<string[]>([]);
-  const [ribbon, setRibbonState] = useState<ArtRibbon>(() => {
-    try { const s = localStorage.getItem(RIBBON_KEY); if (s === "characters" || s === "scenes" || s === "clips" || s === "resources") return s; } catch { /* storage blocked */ }
-    return "characters";
-  });
-  const setRibbon = (k: ArtRibbon) => { setRibbonState(k); try { localStorage.setItem(RIBBON_KEY, k); } catch { /* storage blocked */ } };
+  const [paintPick, setPaintPick] = useState<string[]>([]);
+  const [paintNote, setPaintNote] = useState("");
+  // the Art card always opens on Characters, the character sheet (owner, 2026-11-30); the last tab is not remembered
+  const [ribbon, setRibbon] = useState<ArtRibbon>("characters");
   const artJob = useClaudeJob(slug, "art");
   const briefsJob = useClaudeJob(slug, "briefs");
   const writingBriefs = briefsJob?.state === "running" || briefsJob?.state === "queued";
@@ -57,6 +55,10 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
   const sheetsReason = planNotApproved ?? (!r ? "No storyboard plan" : sheetCount + wardrobeCount + (r.itemsToMake.length ? 1 : 0) === 0 ? "Nothing to generate: every sheet exists" : null);
   const toPaint = plan ? plan.items.filter((i: any) => !i.files.length) : [];
   const twoRef = toPaint.filter((i: any) => (i.figures?.length ?? 0) >= 2).length;
+  // pick single paintings to make (owner, 2026-11-30), like the clips; only ones not painted yet count
+  const paintSel = paintPick.filter((id) => toPaint.some((i: any) => i.id === id));
+  const twoRefSel = toPaint.filter((i: any) => paintSel.includes(i.id) && (i.figures?.length ?? 0) >= 2).length;
+  const togglePaint = (id: string) => setPaintPick((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   const paintReason = planNotApproved ?? (!r ? "No storyboard plan" : !toPaint.length ? "Every planned painting is painted"
     : !r.sheetsReady ? `Approve the character sheets first${r.sheetsUnapproved.length ? ` (${r.sheetsUnapproved.join(", ")})` : ""}${r.wardrobesUnapproved.length ? `; wardrobes: ${r.wardrobesUnapproved.join(", ")}` : ""}${sheetCount + wardrobeCount ? "; some are not made yet" : ""}` : null);
   // AI clips: one row per planned painting that has an approved painting
@@ -227,11 +229,20 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
       {ribbon === "scenes" && <>
       {/* Scenes: the planned paintings */}
       {plan ? (
-        <PlanPanel v={v} slug={slug} plan={plan} action={<>
+        <PlanPanel v={v} slug={slug} plan={plan} pick={{ ids: paintSel, toggle: togglePaint }} action={<>
           {paintReason && <span className="small muted">{paintReason}</span>}
+          <GenerateArt v={v} niche={niche} slug={slug} mode="paintings" label={`Generate selected${paintSel.length ? ` (${paintSel.length})` : ""}`} title={`Paintings ${paintSel.join(", ")}: confirm credits`} primary={false}
+            initial={{ scene1: paintSel.length - twoRefSel, scene2: twoRefSel }} targets={paintSel} message={paintNote.trim() || undefined}
+            disabledReason={paintReason ?? (!paintSel.length ? "Tick the paintings to make" : null)} />
           <GenerateArt v={v} niche={niche} slug={slug} mode="paintings" label="Generate all" title="Scene paintings: confirm credits"
-            initial={{ scene1: toPaint.length - twoRef, scene2: twoRef }} disabledReason={paintReason} />
-        </>} />
+            initial={{ scene1: toPaint.length - twoRef, scene2: twoRef }} message={paintNote.trim() || undefined} disabledReason={paintReason} />
+        </>}>
+          {toPaint.length > 0 && (
+            <label className="field small" style={{ marginBottom: 8 }}>Note for this run (optional): your decision on anything a run held back, e.g. "7-curse and 8-verse: keep the hermitage on purpose"
+              <input value={paintNote} onChange={(e) => setPaintNote(e.target.value)} placeholder="Leave empty to paint the plan as it is" />
+            </label>
+          )}
+        </PlanPanel>
       ) : (
         <div className="panel">
           <div className="panel-head"><h3>Planned paintings</h3></div>

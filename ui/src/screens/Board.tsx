@@ -1,5 +1,6 @@
+import { useState, type MouseEvent } from "react";
 import { Link } from "react-router-dom";
-import { media, fmtSec, type BacklogCard, type Card, type NeedsYou } from "../api";
+import { media, fmtSec, post, type BacklogCard, type Card, type NeedsYou } from "../api";
 import { useData, useLive } from "../live";
 import { CardBadges } from "../components/ui";
 import { DiscardIdea } from "./Ideas";
@@ -43,7 +44,7 @@ export default function Board() {
                     ))}
                   </details>
                 )}
-                {here.map((c) => <VideoCard key={c.slug} c={c} />)}
+                {here.map((c) => <VideoCard key={c.slug} c={c} onDone={reload} />)}
                 {!here.length && col.key !== "idea" && <div className="empty">–</div>}
               </div>
             </section>
@@ -54,7 +55,7 @@ export default function Board() {
   );
 }
 
-function VideoCard({ c }: { c: Card }) {
+function VideoCard({ c, onDone }: { c: Card; onDone: () => void }) {
   return (
     <Link to={`/video/${c.niche}/${c.slug}`} className={`card ${c.archived ? "archived" : ""}`} style={{ ["--nc" as any]: c.color }} title={c.next}>
       {c.thumb && <div className="thumb" style={{ backgroundImage: `url("${media(c.thumb)}")` }} />}
@@ -63,7 +64,32 @@ function VideoCard({ c }: { c: Card }) {
         <div className="slug">{c.slug}</div>
         <div className="small muted">{c.lengthSec ? `${c.lengthIsEstimate ? "~" : ""}${fmtSec(c.lengthSec)}` : ""}</div>
         <CardBadges c={c} />
+        <DiscardVideo c={c} onDone={onDone} />
       </div>
     </Link>
+  );
+}
+
+/**
+ * Discard a video from any column (owner, 2026-11-30): its files move to archive/discarded/<niche>/<slug>-<time>/
+ * with a manifest (nothing is deleted). Studio refuses it while a job runs, and for a video with a rendered final.
+ */
+function DiscardVideo({ c, onDone }: { c: Card; onDone: () => void }) {
+  const { toast } = useLive();
+  const [ask, setAsk] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const stop = (e: MouseEvent) => { e.preventDefault(); e.stopPropagation(); };
+  if (!ask) return <button className="small ghost" style={{ alignSelf: "flex-start" }} title="Take this video off the board (its files move to archive/discarded/)" onClick={(e) => { stop(e); setAsk(true); }}>Discard</button>;
+  return (
+    <span className="row" style={{ gap: 4 }} onClick={stop}>
+      <span className="small muted">Discard?</span>
+      <button className="small danger" disabled={busy} onClick={async (e) => {
+        stop(e); setBusy(true);
+        try { const r = await post<{ to: string }>(`/discard/${c.niche}/${c.slug}`, { confirm: c.slug }); toast(`Discarded ${c.title}: files moved to ${r.to}`, "ok"); onDone(); }
+        catch (err: any) { toast(err.message, "err"); }
+        finally { setBusy(false); setAsk(false); }
+      }}>Yes</button>
+      <button className="small" onClick={(e) => { stop(e); setAsk(false); }}>No</button>
+    </span>
   );
 }

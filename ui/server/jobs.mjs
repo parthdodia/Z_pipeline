@@ -24,8 +24,8 @@ let jobs = (readJsonSafe(`${STATE}/jobs.json`) ?? []).map((j) => {
   const oldStudioRecord = j.lane === "studio" && j.state === "failed" && j.summary === "Studio stopped while this job was running";
   if (j.state !== "running" && j.state !== "queued" && !oldStudioRecord) return j;
   // Never started: nothing failed, it just didn't run (startedAt stays null, so no end time either).
-  if (j.state === "queued" || !j.startedAt) return { ...j, state: "cancelled", summary: "Not started: Pipeline Studio closed" };
-  if (j.lane === "studio") return { ...j, state: "cancelled", endedAt: j.endedAt ?? lastSaved, summary: "Stopped when Pipeline Studio closed" };
+  if (j.state === "queued" || !j.startedAt) return { ...j, state: "cancelled", summary: "Not started: LoreScroll Studios closed" };
+  if (j.lane === "studio") return { ...j, state: "cancelled", endedAt: j.endedAt ?? lastSaved, summary: "Stopped when LoreScroll Studios closed" };
   return { ...j, state: "failed", endedAt: j.endedAt ?? lastSaved, summary: "Studio stopped while this job was running" };
 });
 const procs = new Map(); // id -> child
@@ -88,6 +88,14 @@ function start(j) {
   j.startedAt = new Date().toISOString();
   const log = join(JOBS_DIR, `${j.id}.log`);
   appendFileSync(log, `$ ${j.cmdline}\n(cwd ${b.cwd})\n\n`);
+  // work that must see the files as they are when the job starts, not when it was queued (Fill's keep snapshot)
+  if (b.onStart) {
+    try { b.onStart(); } catch (e) {
+      appendFileSync(log, `Could not start: ${e.message}\n`);
+      finish(j, "failed", null, `Could not start: ${e.message}`);
+      return;
+    }
+  }
   let child;
   try {
     child = spawn(b.cmd, b.argv, {

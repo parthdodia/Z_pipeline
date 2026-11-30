@@ -110,7 +110,7 @@ export const COMMANDS = {
       if (planned) throw new HttpError(409, `${planned} scenes still show planned pictures. Approve the art, then fill the storyboard (Storyboard card) before the voice.`);
       const n = nicheOfStoryboard(a.slug);
       if (n && exists(scriptRel(n, a.slug))) {
-        const todo = uncheckedNames(readScript(n, a.slug).narration, n);
+        const todo = uncheckedNames(readScript(n, a.slug).narration, n, a.slug);
         if (todo.length) throw new HttpError(409, `Check these names first (Names card): ${todo.join(", ")}`);
       }
       return { cmd: python(), argv: ["scripts/voice/make_voice.py", sbRel(a.slug)], slug: a.slug, niche: n };
@@ -202,6 +202,33 @@ export const COMMANDS = {
       // the UI's keys are pitches like "D3" or "Bb2"; the score takes a note name
       if (key !== "auto") argv.push("--key", key.replace(/\d/g, "").replace(/^([A-G])b$/, (_, n) => ({ D: "C#", E: "D#", G: "F#", A: "G#", B: "A#" })[n] ?? n));
       return { cmd: python(), argv, slug: a.slug, niche: nicheOfStoryboard(a.slug), writes: out };
+    },
+  },
+  // A new series tune for a niche (Library > Music; owner, 2026-11-28): make_score.py in the niche's music
+  // style, in a chosen raga or mode, 80 s (longer than any video; the renderer loops with fades if needed)
+  "series-tune": {
+    label: (a) => `Series tune for ${a.niche}: ${a.mode} (variation ${a.seed})`, lane: "music",
+    build: (a) => {
+      assertNiche(a.niche);
+      const cfg = readJsonSafe(`niches/${a.niche}/config.json`);
+      const style = cfg?.music?.style;
+      if (!style || !MUSIC_STYLES[style]) throw new HttpError(409, `niche ${a.niche} has no music style (config music.style)`);
+      const modes = Object.keys(MUSIC_STYLES[style].modes ?? {});
+      const mode = String(a.mode ?? "");
+      if (!modes.includes(mode)) throw new HttpError(400, `pick one of: ${modes.join(", ")}`);
+      const seed = Number(a.seed);
+      if (!Number.isInteger(seed) || seed < 1 || seed > 9999) throw new HttpError(400, "variation: 1 to 9999");
+      const out = `niches/${a.niche}/music/${a.niche}-theme-${mode}-s${seed}.wav`;
+      if (exists(out)) throw new HttpError(409, "That tune already exists (same raga and variation). Generate again for another.");
+      return { cmd: python(), argv: [MUSIC_SCRIPT, out, "--style", style, "--mode", mode, "--seed", String(seed), "--seconds", "80"], niche: a.niche, writes: out };
+    },
+  },
+  // Remove a word from a niche's pronunciations (Library > Pronunciations, owner only)
+  "pron-remove": {
+    label: (a) => `Remove pronunciation ${a.word}`, lane: "pron", ownerOnly: true,
+    build: (a) => {
+      assertNiche(a.niche); assertWord(a.word);
+      return { cmd: python(), argv: ["scripts/voice/pronounce.py", a.niche, "remove", a.word], niche: a.niche };
     },
   },
   studio: {

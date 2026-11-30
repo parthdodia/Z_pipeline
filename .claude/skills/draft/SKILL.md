@@ -9,7 +9,9 @@ allowed-tools: Read Bash(node scripts/check-script.mjs *) Bash(node scripts/chec
 Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
 
 1. Run `node scripts/check-niche.mjs $0`. Stop if it fails.
-2. Read `niches/$0/niche.md`, `niches/$0/style-sheet.md` and `niches/$0/config.json`.
+2. Read `niches/$0/niche.md`, `niches/$0/style-sheet.md` and `niches/$0/config.json`, and
+   `niches/$0/script-guide.md` when the niche has one: follow its beats, word budget and checklist
+   (e.g. the ramayan series ends verdict → callback line, with the fixed tag added by the voice step).
    If the idea is a file path, read it. Otherwise save it as `ideas/$0/<slug>.md`
    (topic, who it's for, the one point to remember). Pick a short lowercase-hyphen slug.
 3. **Facts.** When the video has a lore dossier (`ideas/$0/<slug>.sources.md`, written by
@@ -24,7 +26,10 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
    `- <claim> — <publisher>, <title>, <URL>`. Never invent figures, studies, quotes or links. If you
    can't verify a claim, cut it or ask me.
 4. **Hooks.** Write 3 hooks in different styles, each within `maxHookWords`, following the
-   style sheet's hook rules. Choose the strongest and say why in one line.
+   style sheet's hook rules. When the niche config sets `format.hookStartsWith` (ramayan: "Why",
+   the series is "Ramayan: The Why"; owner, 2026-11-30), every hook is one compelling question that
+   starts with that word and ends with "?": a paradox, high stakes or a gap nobody asks about, that
+   only this video answers (script-guide beat 1). Choose the strongest and say why in one line.
 5. **Narration.** It must start with the chosen hook word for word. Aim for the middle of the
    niche's length range: about `(target seconds - 0.45 x scenes) x wordsPerSecond` words
    (roughly 130-140 words for 45 seconds at 3.6 words/sec). Write for the ear: short
@@ -32,6 +37,26 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
    could misread, but keep names correctly spelled: name pronunciation is fixed in
    `niches/<niche>/pronunciations.json` (scripts/voice/pronounce.py), not in the script.
    No banned phrases.
+   **Tell it as a story, true to the source (owner, 2026-11-30).** The dossier gives the facts, not
+   the sentences: never copy its lines or the translation's wording and chain them with "then" and
+   "so". Retell the moment in fresh words the way a storyteller would: open inside the scene, let
+   the stakes build, give each turn its feeling, land the payoff. Use the vivid details the source
+   itself gives (in Griffith the sun withholds its glow and the wind fears to blow): they are the
+   best story material and they are true. The words can change; the facts, the order of events and
+   the emotions the text states cannot. Never twist a fact for the story:
+   - no swapped terms (the text's "heavenly bards" never becomes "heavenly weapons");
+   - no added titles, numbers or labels the dossier lacks ("conqueror of the three worlds",
+     "seventh avatar");
+   - no moved time, place or order ("the final battle" when the text says the war);
+   - no invented feelings, motives, speeches or details; a character feels what the text says
+     (scorn, fear, joy) and says only what the text has them say, in your words.
+   **The verse (niches with `format.verseOnScreen`, ramayan; owner 2026-11-30):** when the dossier
+   has a `## The verse`, one narration line carries its meaning, told in your words at the moment it
+   is spoken (Dasharatha: the father's curse). Add a Sources line that starts `VERSE ON SCREEN:` and
+   names that line and the verse's two halves, so the storyboard puts the verse in that scene.
+   **Fact pass before you show me:** for every narration sentence, name its dossier line ([S#] ref)
+   and check who, what, when and where match it; the narrator's own lines (verdict, callback) must
+   sound like a reading, not a report. Fix anything that drifted. List the result under Sources.
    If the niche config has `bookends`, the intro clip plays before the hook and the outro clip
    after the last line: do not write their words, and leave room for them in the length
    (`check-script` adds their seconds to its estimate).
@@ -62,8 +87,8 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
    If it warns about names not checked for pronunciation (always the case for new Hindu or
    Sanskrit names), say so in step 8 and offer to run `/pronounce` on them now. Every name must
    be checked before any voice step.
-8. Show me: the three hooks (mark the chosen one), the narration, estimated length, sources,
-   and any warnings. Ask me to approve or request changes. **Stop and wait.**
+8. Show me: the three hooks (mark the chosen one), the narration, estimated length, sources
+   (each sentence's dossier line, from the fact pass), and any warnings. Ask me to approve or request changes. **Stop and wait.**
 9. Only after I say it's approved: set `## Status` to `approved`, rerun the check, and tell me
    the next step: `/storyboard ideas/$0/<slug>.script.md` (the storyboard plan: scenes, and for
    painted niches the planned paintings, approved before any art is made).

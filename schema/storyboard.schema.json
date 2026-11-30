@@ -557,6 +557,17 @@
                       "type": "string",
                       "description": "Smaller line under the title."
                     },
+                    "textPosition": {
+                      "enum": [
+                        "top",
+                        "middle"
+                      ],
+                      "description": "Where the title and caption sit: top (default) or middle of the frame (owner, 2026-11-27)."
+                    },
+                    "keep": {
+                      "type": "boolean",
+                      "description": "The owner picked this scene's picture settings in Studio: Fill leaves the whole visual as it is (owner, 2026-11-27)."
+                    },
                     "plan": {
                       "$ref": "#/definitions/plan"
                     }
@@ -612,6 +623,17 @@
                       "type": "string",
                       "description": "Smaller line under the title."
                     },
+                    "textPosition": {
+                      "enum": [
+                        "top",
+                        "middle"
+                      ],
+                      "description": "Where the title and caption sit: top (default) or middle of the frame (owner, 2026-11-27)."
+                    },
+                    "keep": {
+                      "type": "boolean",
+                      "description": "The owner picked this scene's picture settings in Studio: Fill leaves the whole visual as it is (owner, 2026-11-27)."
+                    },
                     "plan": {
                       "$ref": "#/definitions/plan"
                     }
@@ -645,7 +667,7 @@
         "brief"
       ],
       "additionalProperties": false,
-      "description": "A planned picture (storyboard plan, approved before art). Scenes with the same id share one painting, art/videos/<slug>/scene-<id>.png (repaints -v2...). Without src the visual is a placeholder; /storyboard fill sets src and the camera. The storyboard approval covers plan, title and caption, not the filled-in fields.",
+      "description": "A planned picture (storyboard plan, approved before art). Scenes with the same id share one painting, art/videos/<slug>/scene-<id>.png (repaints -v2...). Without src the visual is a placeholder; /storyboard fill sets src and the camera. The storyboard approval covers the plan, not the on-screen text (title, caption; owner 2026-11-30) or the filled-in fields.",
       "properties": {
         "id": {
           "type": "string",

@@ -1,8 +1,112 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { media, fmtTime } from "../api";
+import { media, fmtTime, post } from "../api";
 import { useData, useLive } from "../live";
-import { FileEditor, Lightbox, Markdown } from "../components/ui";
+import { FileEditor, JobInline, Lightbox, Markdown } from "../components/ui";
+
+/** The newest job of a command family for one niche (and word), e.g. a pronunciation test or a series tune. */
+function useNicheJob(match: (j: any) => boolean) {
+  const { jobs } = useLive();
+  return Object.values(jobs).filter(match).sort((a: any, b: any) => b.createdAt.localeCompare(a.createdAt))[0] ?? null;
+}
+
+/**
+ * One pronunciation in Library > Pronunciations (owner, 2026-11-28): Edit tests a respelling in the niche's
+ * voice and approves it (or keeps the word as written); Delete removes the word (two clicks).
+ */
+function PronRow({ niche, word, entry, clips }: { niche: string; word: string; entry: any; clips: any[] }) {
+  const { run } = useLive();
+  const [open, setOpen] = useState(false);
+  const [say, setSay] = useState<string>(entry.say ?? "");
+  const [ask, setAsk] = useState(false);
+  const job = useNicheJob((j) => j.command?.startsWith("pron-") && j.args?.niche === niche && String(j.args?.word).toLowerCase() === word.toLowerCase());
+  const sorted = [...clips].sort((a, b) => (a.version ?? 99) - (b.version ?? 99));
+  const badge = entry.status === "testing" ? "needs" : "ok";
+  return (
+    <>
+      <tr>
+        <td><strong>{word}</strong></td>
+        <td className="mono">{entry.status === "as-written" ? <span className="muted">as written</span> : entry.say ?? ""}</td>
+        <td><span className={`badge ${badge}`}>{entry.status}</span></td>
+        <td style={{ whiteSpace: "nowrap", textAlign: "right" }}>
+          <button className="small" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Close" : "Edit"}</button>{" "}
+          {!ask
+            ? <button className="small ghost" onClick={() => setAsk(true)}>Delete</button>
+            : <><span className="small muted">Delete {word}?</span> <button className="small danger" onClick={() => { run("pron-remove", { niche, word }); setAsk(false); }}>Yes</button> <button className="small" onClick={() => setAsk(false)}>No</button></>}
+        </td>
+      </tr>
+      {(open || (job && (job.state === "running" || job.state === "queued"))) && (
+        <tr>
+          <td colSpan={4}>
+            <div className="col" style={{ gap: 6 }}>
+              {open && (
+                <div className="row" style={{ flexWrap: "wrap" }}>
+                  <input value={say} onChange={(e) => setSay(e.target.value)} placeholder="e.g. vaal-MEE-kee" style={{ width: 240 }} aria-label={`Respelling for ${word}`} />
+                  <button disabled={!say.trim()} onClick={() => run("pron-test", { niche, word, says: [say.trim()] })}>Test</button>
+                  <button className="primary" disabled={!say.trim()} onClick={() => run("pron-approve", { niche, word, say: say.trim() })}>Approve this</button>
+                  <button disabled={entry.status === "as-written"} onClick={() => run("pron-keep", { niche, word })}>Keep as written</button>
+                  <span className="small faint">Hyphens split syllables, CAPITALS mark the stress. Test plays 0 = as written, then yours, in the niche's voice.</span>
+                </div>
+              )}
+              {job && <JobInline id={job.id} />}
+              {open && sorted.map((c) => (
+                <div key={c.file} className="row small">
+                  <span style={{ width: 160 }}>{c.file === "compare.wav" ? <strong>Compare all</strong> : c.version === 0 ? "0 · as written" : `${c.version} · ${c.say}`}</span>
+                  <audio controls preload="none" src={media(c.path, c.mtime)} />
+                </div>
+              ))}
+            </div>
+          </td>
+        </tr>
+      )}
+    </>
+  );
+}
+
+/**
+ * The niche's one series tune (owner, 2026-11-28): every video plays it unless it has a tune of its own.
+ * Listen to the options, pick one, or generate a new one in a chosen raga.
+ */
+function SeriesTune({ niche, s }: { niche: string; s: any }) {
+  const { run, toast } = useLive();
+  const modes = Object.entries(s.modes ?? {}) as [string, string][];
+  const [mode, setMode] = useState(modes[0]?.[0] ?? "");
+  const [busy, setBusy] = useState<string | null>(null);
+  const job = useNicheJob((j) => j.command === "series-tune" && j.args?.niche === niche);
+  const running = job && (job.state === "running" || job.state === "queued");
+  const use = async (file: string) => {
+    setBusy(file);
+    try { await post(`/music/${niche}/series`, { file }); toast("Series tune set; the next Voice run uses it", "ok"); }
+    catch (e: any) { toast(e.message, "err"); } finally { setBusy(null); }
+  };
+  return (
+    <div className="panel">
+      <div className="panel-head"><h3>Series tune: {niche}</h3><span className="small muted">{s.label} style · {s.perVideo ? "videos can also get their own tune" : "every video plays this tune (no automatic tune per video)"}</span></div>
+      <p className="small muted">One tune for the whole series, composed in code (ours). Each option is 80 s, longer than any video. "Use as series tune" makes it the niche's music; a video picks it up at its next Voice run (a video that has its own tune keeps it; reset it on its Music card).</p>
+      {s.tracks.length === 0 && <div className="empty">No tunes yet: generate one below.</div>}
+      {s.tracks.map((t: any) => (
+        <div key={t.path} className="row" style={{ marginBottom: 8, flexWrap: "wrap" }}>
+          <span style={{ width: 300 }}><strong>{t.mode ? (s.modes?.[t.mode] ?? t.mode) : t.file}</strong><br /><span className="small faint">{[t.key && `${t.key}`, t.bpm && `${t.bpm} bpm`, t.seed && `variation ${t.seed}`].filter(Boolean).join(" · ")}</span></span>
+          <audio controls preload="none" src={media(t.path, t.mtime)} />
+          {s.current === t.path
+            ? <span className="badge ok">series tune</span>
+            : <button className="small" disabled={!!busy} onClick={() => use(t.path)}>{busy === t.path ? "Saving…" : "Use as series tune"}</button>}
+        </div>
+      ))}
+      <hr />
+      <div className="row" style={{ flexWrap: "wrap" }}>
+        <label className="field" style={{ minWidth: 260 }}>Raga
+          <select value={mode} onChange={(e) => setMode(e.target.value)} disabled={!!running}>
+            {modes.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+          </select>
+        </label>
+        <button className="primary" disabled={!mode || !!running} onClick={() => run("series-tune", { niche, mode, seed: 1 + Math.floor(Math.random() * 9999) })}>{running ? "Composing…" : "Generate a new tune"}</button>
+        <span className="small faint">Each new tune is a new variation in that raga (about half a minute to make). Nothing is replaced.</span>
+      </div>
+      {job && <div style={{ marginTop: 6 }}><JobInline id={job.id} /></div>}
+    </div>
+  );
+}
 
 const TABS = [
   { key: "characters", label: "Characters" }, { key: "niches", label: "Niches" }, { key: "music", label: "Music" },
@@ -48,6 +152,7 @@ export default function Library() {
       {tab === "niches" && <Niches data={data} />}
       {tab === "music" && (
         <div className="col">
+          {data.seriesTune && <SeriesTune niche={niche} s={data.seriesTune} />}
           <div className="panel">
             <h3>Niche tracks</h3>
             {data.music.map((m: any) => {
@@ -94,11 +199,11 @@ export default function Library() {
       )}
       {tab === "pronunciations" && (
         <div className="panel">
-          <p className="small muted">niches/{niche}/pronunciations.json. Changed only through pronounce.py (Names card of a video).</p>
+          <p className="small muted">niches/{niche}/pronunciations.json: how the voice says each name. Edit tests a new respelling and approves it; Delete takes the word off the list (the voice then reads it the English way, and the names check asks about it again).</p>
           <table className="t">
-            <thead><tr><th>Word</th><th>Says</th><th>Status</th></tr></thead>
+            <thead><tr><th>Word</th><th>Says</th><th>Status</th><th></th></tr></thead>
             <tbody>{Object.entries(data.pronunciations).sort(([a], [b]) => a.localeCompare(b)).map(([w, e]: [string, any]) => (
-              <tr key={w}><td>{w}</td><td className="mono">{e.say ?? ""}</td><td><span className={`badge ${e.status === "testing" ? "needs" : "ok"}`}>{e.status}</span></td></tr>
+              <PronRow key={w} niche={niche} word={w} entry={e} clips={data.pronClips?.[w] ?? []} />
             ))}</tbody>
           </table>
         </div>

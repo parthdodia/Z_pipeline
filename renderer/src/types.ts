@@ -38,6 +38,10 @@ export type Visual =
       };
       title?: string;
       caption?: string;
+      /** Where the title and caption sit: top (default) or middle of the frame. */
+      textPosition?: "top" | "middle";
+      /** The owner picked this picture in Studio; Fill leaves it (not used by the renderer). */
+      keep?: boolean;
     }
   | {
       type: "clip";
@@ -52,6 +56,10 @@ export type Visual =
       fit?: "slow" | "hold";
       title?: string;
       caption?: string;
+      /** Where the title and caption sit: top (default) or middle of the frame. */
+      textPosition?: "top" | "middle";
+      /** The owner picked this picture in Studio; Fill leaves it (not used by the renderer). */
+      keep?: boolean;
     };
 
 export type Scene = {

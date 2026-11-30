@@ -9,7 +9,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import {
   ROOT, schemaErrors, loadNiche, parseScript, words, wordCount, findPhrases, hasClaim, uncheckedNames, report, seekProblem, mp4Seconds,
-  planOf, itemsToMake,
+  planOf, itemsToMake, parseDossier,
 } from "./lib.mjs";
 
 const args = process.argv.slice(2);
@@ -156,7 +156,8 @@ sb.scenes.forEach((s) => {
     if (!v) return;
   }
   if (!F.visualTypes.includes(v.type)) errors.push(`scene ${s.id}: visual type "${v.type}" not allowed by this niche`);
-  const n = wordCount(onScreen(v));
+  // a Sanskrit verse on screen (Devanagari title/caption) has its own fixed length: only the other words count
+  const n = wordCount(onScreen(v).split(/\s+/).filter((w) => !/[ऀ-ॿ]/.test(w)).join(" "));
   if (n > F.maxOnScreenWords) warnings.push(`scene ${s.id}: ${n} words on screen (max ${F.maxOnScreenWords})`);
   if (v.type === "text" && v.emphasis && !v.text.toLowerCase().includes(v.emphasis.toLowerCase()))
     warnings.push(`scene ${s.id}: emphasis "${v.emphasis}" not found in text`);
@@ -171,8 +172,40 @@ sb.scenes.forEach((s) => {
 });
 
 if (sb.meta.niche) {
-  const todo = uncheckedNames(sb.scenes.filter((s) => !s.clip).map((s) => s.narration).join(" "), sb.meta.niche);
+  const todo = uncheckedNames(sb.scenes.filter((s) => !s.clip).map((s) => s.narration).join(" "), sb.meta.niche, sb.meta.slug);
   if (todo.length) warnings.push(`names not checked for pronunciation yet: ${todo.join(", ")} (run /pronounce)`);
+}
+
+// ---------- the verse on screen (ramayan; owner 2026-11-27, checked since 2026-11-30) ----------
+// The dossier's verse appears once, in the scene of its beat (title = first half-verse, caption = second).
+// A storyboard run once left it out (vishnu-born-human v1 showed "NO MAN" where the verse belonged), so
+// it is checked: missing = error; shown but not as in the dossier = warning (the owner may pick a spelling).
+if (F.verseOnScreen && sb.meta.niche && sb.meta.slug) {
+  const dPath = join(ROOT, "ideas", sb.meta.niche, `${sb.meta.slug}.sources.md`);
+  const d = existsSync(dPath) ? parseDossier(dPath) : null;
+  const vLine = d?.verse.find((l) => /^verse:/i.test(l));
+  const verse = vLine ? (vLine.match(/"([^"]+)"/) ?? [])[1] ?? null : null;
+  if (verse) {
+    const deva = (t) => String(t ?? "").replace(/[^ऀ-ॿ]/g, "");
+    const shown = sb.scenes.filter((s) => s.visual && /[ऀ-ॿ]/.test(`${s.visual.title ?? ""}${s.visual.caption ?? ""}`));
+    if (!shown.length) errors.push(`the dossier's verse is not on screen: put it in the scene where its words are spoken or named (title = "${verse.split("।")[0].trim()} ।", caption = the rest, ending ॥), exactly as in ${dPath.replace(ROOT, "").replace(/^[\\/]/, "")}`);
+    else {
+      const ids = [...new Set(shown.map((s) => s.visual.plan?.id ?? s.id))];
+      if (ids.length > 1) warnings.push(`the verse is on screen in more than one picture (${shown.map((s) => s.id).join(", ")}); it belongs in one scene`);
+      if (!shown.some((s) => deva(`${s.visual.title ?? ""}${s.visual.caption ?? ""}`) === deva(verse)))
+        warnings.push(`scene ${shown[0].id}: the Devanagari on screen differs from the dossier's verse (a half missing, or another spelling); check it against "## The verse"`);
+    }
+  }
+}
+
+// ---------- context labels (owner, 2026-11-30) ----------
+// Most picture scenes carry a short label (moment, time, place or who) for viewers with the sound off; a plan
+// that left them all blank (dasharatha-curse: only the verse) is flagged so it is caught before approval.
+{
+  const pics = sb.scenes.filter((s) => !s.clip && ["painting", "clip", "scene", "image", "figure"].includes(s.visual?.type));
+  const labelled = pics.filter((s) => (s.visual.title ?? "").trim() || (s.visual.caption ?? "").trim());
+  if (pics.length >= 4 && labelled.length < pics.length / 2)
+    warnings.push(`only ${labelled.length} of ${pics.length} picture scenes have on-screen text: add short context labels (the moment, time, place or who) to about two thirds of them (storyboard skill, title/caption)`);
 }
 
 // ---------- script drift ----------

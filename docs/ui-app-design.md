@@ -1,8 +1,8 @@
-# Pipeline Studio: design document (draft v0.1, 2026-11-23)
+# LoreScroll Studios: design document (draft v0.1, 2026-11-23)
 
 ## Context
 The pipeline works, but it runs through chat commands and a dozen folders: it's hard to see
-what exists, what stage each video is at, and what is waiting for the owner. **Pipeline Studio**
+what exists, what stage each video is at, and what is waiting for the owner. **LoreScroll Studios**
 is a local web app that shows the whole pipeline on one board and runs each step from buttons,
 with every approval gate as a click. The owner answered a design interview (decisions below).
 This session only writes the document; building starts in a new session.
@@ -16,7 +16,8 @@ Claude stages) built 2026-11-23** (see `docs/project-status.md` 7o and 7p).
 
 | Topic | Decision |
 |---|---|
-| Name | **Pipeline Studio** |
+| Name | **LoreScroll Studios** (renamed from Pipeline Studio, owner 2026-11-29; "Studio" for short) |
+| Logo | A square made of the two letters in a gold square border: a gold L forms the left side and base, a champagne S fills the rest (metallic gradients, depth). `ui/public/brand/logo.svg` (full, 64 px and up) and `logo-small.svg` (16-48 px: browser tab, top bar; also `ui/public/favicon.svg`); PNG and ICO renders (and `ui/public/favicon.ico`) from `ui/brand/make_logo.py`. Bump the `?v=` in `ui/index.html` when the icon changes. |
 | Claude stages | **Integrated**: buttons run Claude Code headless (`claude -p`) and stream the output; gates are Approve buttons |
 | First build session | **Dashboard + actions** (phases 1 and 2); Claude stages (phase 3) next |
 | Launch | **Double-click** `start-studio.bat` in the project root: starts the server, opens the browser |
@@ -160,6 +161,77 @@ Added 2026-11-26:
   adds rows to the end of that group's table. Its cost goes in the credits ledger as "Backlog ideas".
   Groups stay visible when empty, so a group can be refilled.
 
+### Update scene plan from script (2026-11-29)
+When the approved script changes after the storyboard was built, `storyboardDrift(n, slug)` (files.mjs, the
+same comparison as validate-storyboard's script drift) finds the first differing word. The board then says
+"The storyboard's narration is from an older script", and Scene Planning shows the difference with
+**Update scene plan from script**: the `sbsync` Claude run (storyboard model, may edit only that storyboard
+and run validate-storyboard / check-script). It changes only the scenes whose words changed, adds scenes for
+new lines (on the neighbouring beat's planned painting; a new planned painting only when needed, within
+maxPaintings), removes scenes for cut lines, and keeps pictures, camera notes, kept picks and on-screen text
+that still fit; it validates until no "narration differs" error. The owner then approves the plan as usual.
+**Rebuild storyboard plan** (a full re-plan) stays for when the whole plan should start over.
+
+### Discard a video from the board (2026-11-30)
+Every board card has **Discard** (asks Yes/No). `POST /api/discard/<niche>/<slug>` (`discardVideo`, edits.mjs) moves
+everything that belongs to the video, never deleting: `ideas/<niche>/<slug>.*`, `storyboards/<slug>.*`,
+`out/<slug>-preview*`, `art/videos/<slug>/`, `renderer/public/assets/<slug>/`, `archive/renderer-assets/<slug>/`,
+`ui/state/fill-keep/<slug>.json`, into `archive/discarded/<niche>/<slug>-<time>/` at the same relative paths, with a
+`manifest.json` (move them back to restore). Folders move file by file (a watched folder cannot be renamed whole on
+Windows). Refused while a job runs for the video, and for a video with a rendered final in FinalCut/ (use Archive).
+Shared files stay: character sheets, sources, the backlog, the credits ledger.
+
+### On-screen text and the voice (2026-11-30)
+- **Storyboard approval** covers the plan only: `storyboardHash` leaves out each visual's on-screen text
+  (`ON_SCREEN_TEXT`: title, caption, textPosition, text), so editing it keeps the approval. Approvals stored with
+  the older hash (text included) still match while unchanged, and the board moves them to today's hash.
+- **Voice** is out of date only when what make_voice.py reads changed: the scenes without their visual, source and
+  durationSec, and the music choice (`voiceCurrent`). A visual-only change (pictures, camera, on-screen text, a
+  fill) is copied into the voiced storyboard by `syncVoiced` when the board is evaluated (plan approved, fill
+  current), keeping the voice run's durations, captions, overlays and audio; a backup is kept and the history notes
+  it. The preview then shows as out of date (render it again); the voice does not.
+
+### Edit in code (2026-11-29)
+The Art tab's **Edit** on a scene painting or a character sheet offers two ways: **Edit in code (free)** and
+**Edit with OpenArt (credits)** (image-to-image, the earlier behaviour; the only way for clips and wardrobe sheets).
+Edit in code is an art-stage Claude run (`mode: "edit", method: "code"`, the art model) with no OpenArt tools and
+no credit confirmation. It may write only the video's art folder and `art/characters/**`, and run
+`ui/tools/local_edit.py` (zoomed coordinate grids; a JSON recipe in an `edits/` folder: fill from the background,
+tile a texture, clone, colour adjust; `--draft` trials) and `contact_sheet.py`. It saves the next `-vN` (never
+overwrites); Studio moves the earlier version to `old/` as after any edit. It removes, covers, moves or recolours
+what is in the image; when the request needs something newly painted, it stops and points to the OpenArt edit.
+
+### Series tune and pronunciation editing in the Library (2026-11-28)
+- **Library > Music > Series tune** (niches with `music.style`): every tune in `niches/<n>/music/` with its
+  raga, key, tempo and a player; **Use as series tune** (`POST /api/music/:niche/series {file}`) sets
+  `music.file` (and the licence from the tune's sidecar) through the schema and check-niche. **Generate a new
+  tune** runs the `series-tune` command: `make_score.py --style <music.style> --mode <raga> --seed <random>
+  --seconds 80` into `niches/<n>/music/<n>-theme-<raga>-s<seed>.wav` (never overwrites). With
+  `music.perVideo: false` the storyboard approval makes no tune per video, and a video tune made on the Music
+  card uses the niche's style.
+- **Library > Pronunciations**: each word has **Edit** (type a respelling, Test in the niche's voice with
+  `pron-test`, then Approve this / Keep as written) and **Delete** (two clicks, `pron-remove` →
+  `pronounce.py <niche> remove <word>`). The test clips (`out/pronunciation/<n>/<word>/`) are listed under the row.
+
+### Kept picks survive Fill (2026-11-27)
+Fill rebuilds each scene's picture from its plan id, so it used to undo the owner's own picks (Valmiki:
+the hook switched to clip 8 went back to clip 1 twice). Now a scene edit that changes a picture setting
+(`type`, `src`, `depth`, `motion`, `focus`, `parallax`, `flicker`, `sweep`, `fit`) sets `visual.keep: true`;
+the editor shows it as "Keep my picture" (untick to release) and the scenes table as "kept". The Fill run
+is told to leave kept scenes alone, and as a guard Studio saves their visuals before the run
+(`ui/state/fill-keep/<slug>.json`) and writes back any that changed afterwards, noting it in the history.
+The Fill check (`planStatus` → `stale`) holds kept scenes only to "shows approved art (any painting's
+clip or picture)", not to "shows this plan's newest art"; otherwise a kept pick would read as "fill
+again" forever. Fill has no approval of its own: the storyboard approval covers the plan and on-screen text.
+
+### Names gate (2026-11-26)
+After the script approval the web check runs (Claude "names" run). A niche whose config sets
+`names.autoApprove: false` (ramayan) gets no automatic approvals; others keep the high-confidence ones.
+The storyboard plan is locked until `namesOk` (every name approved or kept as written): the Claude
+storyboard stage refuses, the board shows "Waits for every name", and the Storyboard tab's button says
+why. When a `pron-approve` / `pron-keep` job for a video finishes and it was the last open name, Studio
+starts the storyboard plan run (only if the video has no storyboard yet).
+
 ---
 
 ## 5. Screens
@@ -261,12 +333,12 @@ Every save keeps a backup in `ui/state/backups/<path>/<timestamp>` (last 20 per 
   sheet approved → paint scenes) resume the session with "Approved: <items>. Continue."
 - Prompts are the existing skills: `/draft <n> <idea-file>`, `/art <script>`,
   `/storyboard <script>`, `/publish <voiced>`, plus a fixed preamble: "You are running from
-  Pipeline Studio. Stop at the gate; do not approve anything; end with a one-line summary."
+  LoreScroll Studios. Stop at the gate; do not approve anything; end with a one-line summary."
 
 | Stage | Allowed tools |
 |---|---|
 | draft | Read, Write/Edit in `ideas/<n>/`, WebSearch, WebFetch, `Bash(node scripts/check-script.mjs *)`, `Bash(node scripts/check-niche.mjs *)`, pronounce.py `scan`/`test` |
-| names | Read, WebSearch, WebFetch, Write/Edit only `ideas/<n>/<slug>.names.json`, pronounce.py `scan`/`test`. Starts by itself when the owner approves a script with unchecked names (Claude runs on); no skill and no gate. Writes suggestions with sources and makes test clips; never approves or keeps. When the run ends, Studio (`autoApproveNames`, owner's choice 2026-11-26) approves each still-open name whose suggestion is `confidence: "high"`: `pron-approve` when it has a respelling and two or more opened source URLs, `pron-keep` when `asWritten`; logged in the video's history. Medium and low stay for the owner. Default model Sonnet. |
+| names | Read, WebSearch, WebFetch, Write/Edit only `ideas/<n>/<slug>.names.json`, pronounce.py `scan` (no `test`: no sample clips, owner 2026-11-27). Starts by itself when the owner approves a script with unchecked names (Claude runs on); no skill and no gate. Writes suggestions with sources only; never approves or keeps. Names the owner adds by hand on the Script card go to `ideas/<n>/<slug>.names-added.json` (POST /api/names/<niche>/<slug>, add/remove; only Studio writes it) and count in the names gate. When the run ends, Studio (`autoApproveNames`, owner's choice 2026-11-26) approves each still-open name whose suggestion is `confidence: "high"`: `pron-approve` when it has a respelling and two or more opened source URLs, `pron-keep` when `asWritten`; logged in the video's history. Medium and low stay for the owner. Default model Sonnet. |
 | art | Read, Write/Edit in `art/`, OpenArt generate/get/folder tools, WebFetch, image download to `art/videos/<slug>/` |
 | storyboard | Read, Write in `storyboards/` and `renderer/public/assets/<slug>/`, `make_depth.py`, `validate-storyboard.mjs` |
 | publish | Read, Write in `FinalCut/<NN>-<name>/`, `make_thumbnail.py` |
@@ -308,7 +380,7 @@ Every save keeps a backup in `ui/state/backups/<path>/<timestamp>` (last 20 per 
 
 ## 9. Alerts
 - **Needs you** count = gates waiting + failed jobs + out-of-date items. Shown in the top bar,
-  on cards and in the browser tab title (`(2) Pipeline Studio`).
+  on cards and in the browser tab title (`(2) LoreScroll Studios`).
 - Chime (short local sound file) when a job finishes or a gate opens; toggle in Settings.
 - **Windows notification** via the browser Notification API (permission asked once); if no
   Studio tab is open, the server falls back to `node-notifier` (local dependency).
@@ -354,7 +426,7 @@ Every save keeps a backup in `ui/state/backups/<path>/<timestamp>` (last 20 per 
 3. Client: theme, top bar, Board, Video page read views, Ideas, Library, Jobs.
 4. Actions: job runner + whitelist, checks, voice, preview, final, depth, thumbnails,
    pronunciation test/approve/keep, gates, editing rules, set aside, mark uploaded, alerts.
-5. Docs: README (Pipeline Studio section), `docs/pipeline-flow.md` (UI as an alternative way
+5. Docs: README (LoreScroll Studios section), `docs/pipeline-flow.md` (UI as an alternative way
    to run each stage), CLAUDE.md Files list (`ui/`, `status.json`), project-status entry.
 
 **Session 2: phase 3** — Claude runner, per-stage tool lists, request-changes with resume,

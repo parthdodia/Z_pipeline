@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1b1d22"/><path d="M9 23V9h8a5 5 0 0 1 0 10h-8" fill="none" stroke="#d9a85a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LoreScroll Studios">
+  <!-- LoreScroll Studios mark, simplified for 16-48 px (browser tab, favicon). Full version: logo.svg -->
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a87633"/><stop offset="0.3" stop-color="#f7dc92"/><stop offset="0.6" stop-color="#c8913f"/><stop offset="1" stop-color="#f1cf7f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f8dc94"/><stop offset="0.5" stop-color="#c98f3c"/><stop offset="1" stop-color="#efcc7c"/>
+    </linearGradient>
+    <linearGradient id="champagne" x1="0" y1="12" x2="0" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff6dc"/><stop offset="0.5" stop-color="#e2c690"/><stop offset="1" stop-color="#fbeecd"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="#16121a"/>
+  <rect x="2.25" y="2.25" width="59.5" height="59.5" fill="none" stroke="url(#frame)" stroke-width="4.5"/>
+  <path d="M12 12H18V46H52V52H12Z" fill="url(#gold)"/>
+  <path d="M52 12H21V30.5H46V37H21V43H52V24.5H27V18H52Z" fill="url(#champagne)"/>
+</svg>

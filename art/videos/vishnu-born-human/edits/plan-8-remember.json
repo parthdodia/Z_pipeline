@@ -1,0 +1,10 @@
+{
+  "reason": "Repainted as the battle at the owner's request (scene-8-remember-v2.png, 2026-11-29): Rama shooting arrows, Ravana on his chariot; the throne-hall brief no longer described the painting.",
+  "brief": "The war before Lanka at dusk: the moment Rama's arrows beat Ravana back, before he remembers Brahma's words, safe from gods and demons but not from man [S1 6.60.2]. Ravana, as on his character sheet with exactly ten crowned heads and two arms, in his battle dress, stands on a tall golden war chariot drawn by black horses in the upper right, bow lowered, recoiling, dread dawning on his faces. Rama, as on his character sheet, in his forest-exile bark dress, stands on the ground in the left middle ground drawing his great bow; a volley of his arrows strikes the chariot. Lanka's walls and ancient South Indian temple towers in the haze, dust and war smoke, no other figures nearby, no blood. Warm golden light from the low sun on Ravana's faces, violet-indigo shadows; faces above the bottom fifth. In Griffith 6.59.17-18 Rama fights from Hanuman's back and his arrows kill the driver and horses and shatter the chariot (read in the source library; not in the dossier); this painting, made at the owner's request, shows Rama on foot and the chariot whole. The chariot, horses, banner and both outfits are design choices.",
+  "figures": ["Ravana", "Rama"],
+  "wear": {
+    "Ravana": ["cuirass-black-scale", "dhoti-black-battle", "belt-war-crescent", "bow-black-horn"],
+    "Rama": ["wrap-bark-cloth", "upper-cloth-bark", "belt-fibre-cord", "bracer-leather", "quiver-arrows", "bow-great"]
+  },
+  "animate": "Story: in the war Rama's arrows beat Ravana back, and he remembers Brahma's words: safe from gods and demons, not from man. Rama looses arrows that streak into the chariot; the horses rear; Ravana's heads lower, then lift as dread dawns, his hand tight on his bow. The banner whips, dust and smoke roll, embers drift. Slow push-in to his central face."
+}

@@ -49,6 +49,14 @@ Order for a painted niche: script approved → **storyboard plan** (this skill, 
      where they stand, the action of this beat, the place and architecture, the camera position,
      mood and light. Only what the script and its sources support. Faces and key figures above
      the bottom fifth (captions).
+     **Action first, fact-checked (owner, 2026-11-29; `art/README.md`):** every brief shows the story
+     happening: the most dramatic moment the source gives for that beat, with the figures in action
+     and the others present and reacting. A line about a thought or memory is painted as the event
+     behind it (the battle, not the king brooding in his hall), unless I ask for a quiet scene.
+     Before writing each brief, read the cited verse and the verses around it
+     (`node scripts/sources/show.mjs <work> <ref>-<ref>`) and take the place, the figures present,
+     what they do and hold, and what happens to them from the text. Where the script's wording and
+     the text disagree, flag it in your summary to me.
    - `figures`: the named figures in it, main character first. Supporting characters must never
      resemble the main character (`art/README.md`); if the beat needs someone who is not on an
      existing sheet in `art/characters/`, the brief describes them fully.
@@ -66,7 +74,21 @@ Order for a painted niche: script approved → **storyboard plan** (this skill, 
      wardrobe; name new items in kebab-case (the art run makes them). Props and armour only where
      the story and its source have them at that moment (a weapon only in the scene that uses it).
      A figure left out of `wear` uses their character sheet as it is. Same id = same wear.
-   - `title`/`caption`: only a short phrase that is spoken in that scene.
+   - `title`/`caption`: **context labels (owner, 2026-11-30).** Most scenes (about two thirds) get a
+     short label in gold capitals that tells a viewer with the sound off where they are in the story:
+     the moment ("THE CONFESSION", "THE CURSE"), the time ("YEARS EARLIER", "SIXTH NIGHT OF RAMA'S
+     EXILE"), the place ("THE SARJU, IN THE RAINS") or who ("A HERMIT'S SON", "THE BLIND FATHER");
+     verdict and callback scenes may echo their key words ("A BROKEN HEART?", "A SOUND IN THE DARK").
+     `title` is the label (1-5 words); `caption` is optional, a second short line of context. Within
+     `maxOnScreenWords` for both together; never a full narration sentence. Every label is true to the
+     dossier (a time, place or name it gives; a later tradition labelled as such: "LATER TRADITION:
+     SHRAVAN"), never a new claim. Leave some scenes clean: the hook (the strongest painting speaks
+     alone), the death or climax line, and any scene where text would cover a face. A label can change
+     when a painting returns (the verdict sees the same picture differently). One exception: when the
+     niche's style sheet asks for the verse on screen (ramayan) and the approved dossier has a `## The
+     verse` with a verse, the scene of its beat (usually the moment the words are spoken or named)
+     shows it, copied exactly from the dossier: `title` = the first half-verse ending `।`, `caption` =
+     the second ending `॥`. The renderer sets Devanagari in its own font and size.
    - Do not set `src`, `depth`, `motion` or `focus` now: fill mode sets them once the painting
      exists, because the camera depends on how it came out.
 5. **Other visuals**, only from the niche's `visualTypes`:
@@ -102,6 +124,11 @@ Order for a painted niche: script approved → **storyboard plan** (this skill, 
 
 Only after I approved the art set. Change nothing that the plan approval covers: never touch
 narration, scene ids, `durationSec`, `title`, `caption`, `source` or `plan`.
+
+**A scene whose visual has `"keep": true` is my own pick** (I chose its clip or painting, or its camera,
+in Studio; owner, 2026-11-27). Leave that scene's whole `visual` exactly as it is, even when its
+plan id would give a different picture, and say in the table that it was kept. Studio restores kept
+scenes after a fill run anyway.
 
 1. Read the storyboard and `art/videos/<slug>/art-notes.md`. For each plan id, the painting is
    the newest approved version of `art/videos/<slug>/scene-<id>.png` (`-v2`, `-v3` are repaints;

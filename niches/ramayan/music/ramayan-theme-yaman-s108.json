@@ -1,0 +1,47 @@
+{
+  "file": "ramayan-theme-yaman-s108.wav",
+  "style": "ramayan",
+  "seed": 108,
+  "seconds": 80.0,
+  "mode": "yaman",
+  "key": "C#",
+  "bpm": 74.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      9.7
+    ],
+    [
+      "A",
+      9.7,
+      25.9
+    ],
+    [
+      "B",
+      25.9,
+      48.6
+    ],
+    [
+      "climax",
+      48.6,
+      60.5
+    ],
+    [
+      "resolve",
+      60.5,
+      70.3
+    ],
+    [
+      "coda",
+      70.3,
+      81.1
+    ]
+  ],
+  "storyboard": null,
+  "climax": null,
+  "climax_scenes": 2,
+  "rms_dbfs": -22.4,
+  "silent_seconds": 1.4,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

@@ -62,7 +62,9 @@ export function Progress({ j }: { j: Job }) {
 /** Live log for one job: saved log on mount, then streamed lines. */
 export function JobLog({ id, height }: { id: string; height?: number }) {
   const { jobLines, jobs } = useLive();
-  const [saved, setSaved] = useState<{ text: string; liveAt: number }>({ text: "", liveAt: 0 });
+  // the saved log is tagged with its job id: when the view switches jobs, the old job's text is never shown under
+  // the new one, and a slow answer for a job no longer selected is dropped (it used to overwrite the newer log)
+  const [saved, setSaved] = useState<{ id: string; text: string; liveAt: number }>({ id: "", text: "", liveAt: 0 });
   const ref = useRef<HTMLDivElement>(null);
   const j = jobs[id];
   const finished = !!j && !["running", "queued"].includes(j.state);
@@ -70,10 +72,13 @@ export function JobLog({ id, height }: { id: string; height?: number }) {
   const liveLen = useRef(0);
   liveLen.current = live.length;
   useEffect(() => {
+    let current = true;
     const at = liveLen.current; // lines streamed before this fetch are already in the saved log
-    api<{ log: string }>(`/jobs/${id}/log`).then((r) => setSaved({ text: r.log, liveAt: at })).catch(() => {});
+    api<{ log: string }>(`/jobs/${id}/log`).then((r) => { if (current) setSaved({ id, text: r.log, liveAt: at }); }).catch(() => {});
+    return () => { current = false; };
   }, [id, finished]);
-  const lines = finished ? saved.text : saved.text + live.slice(saved.liveAt).map((l) => l + "\n").join("");
+  const mine = saved.id === id ? saved : { text: "", liveAt: 0 };
+  const lines = finished ? mine.text : mine.text + live.slice(mine.liveAt).map((l) => l + "\n").join("");
   useEffect(() => { ref.current?.scrollTo(0, ref.current.scrollHeight); }, [lines]);
   return <div className="joblog" ref={ref} style={height ? { maxHeight: height } : undefined}>{lines || "(no output yet)"}</div>;
 }

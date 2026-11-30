@@ -7,7 +7,7 @@ import {
 import { join, dirname, basename } from "node:path";
 import { createHash } from "node:crypto";
 import {
-  ROOT, parseScript, loadNiche, namesIn, wordCount, estimateSeconds, bookendSeconds, words, planOf, itemsToMake, characterFolder, parseDossier,
+  ROOT, parseScript, loadNiche, allNames, addedNames, textHasWord, wordCount, estimateSeconds, bookendSeconds, words, planOf, itemsToMake, characterFolder, parseDossier,
 } from "../../scripts/lib.mjs";
 import { toRel } from "./security.mjs";
 
@@ -153,7 +153,9 @@ export function readScript(n, slug) {
     estimateSec: p.narration ? estimateSeconds(p.narration, wps) + be : 0,
     bookendSec: be,
     limits: cfg ? { minSec: cfg.format.minSec, maxSec: cfg.format.maxSec } : null,
-    names: namesIn(p.narration),
+    // the scanner's names plus the ones the owner added by hand on the Names card
+    names: allNames(p.narration, n, slug),
+    added: addedNames(n, slug, p.narration),
     hash: scriptHash(p),
     hookFix: hookFix(p.hooks, p.chosen, sectionBody(s, "narration") ?? ""),
   };
@@ -222,6 +224,12 @@ export function openNames(n, slug) {
  * Suggestions only: pronunciations.json changes only when the owner approves.
  */
 export const namesRel = (n, slug) => `ideas/${n}/${slug}.names.json`;
+/** Names the owner added by hand on the Names card: { added: [{ word, say? }] }. Only Studio writes it. */
+export { addedNamesFile as addedRel } from "../../scripts/lib.mjs";
+export function handAdded(n, slug) {
+  const added = readJsonSafe(`ideas/${n}/${slug}.names-added.json`)?.added;
+  return (Array.isArray(added) ? added : []).map((a) => (typeof a === "string" ? { word: a } : a)).filter((a) => typeof a?.word === "string" && a.word.trim());
+}
 export function nameResearch(n, slug) {
   const words = readJsonSafe(namesRel(n, slug))?.names;
   return words && typeof words === "object" ? words : {};
@@ -421,13 +429,29 @@ export function previewCurrent(slug) {
   return mtime(previewRel(slug)) >= mtime(voicedRel(slug));
 }
 /**
+ * Where the storyboard's narration stops matching the script (the same comparison as validate-storyboard's
+ * "script drift"): { word, storyboard, script } with a few words of context, or null when they match.
+ * The bookend scenes (intro/outro clips) are not part of the script.
+ */
+export function storyboardDrift(n, slug) {
+  const sb = readJsonSafe(sbRel(slug));
+  if (!sb || !exists(scriptRel(n, slug))) return null;
+  const a = words((sb.scenes ?? []).filter((s) => !s.clip).map((s) => s.narration ?? "").join(" "));
+  const b = words(readScript(n, slug)?.narration ?? "");
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (i >= a.length && i >= b.length) return null;
+  const ctx = (arr) => arr.slice(Math.max(0, i - 3), i + 4).join(" ") || "(end)";
+  return { word: i + 1, storyboard: ctx(a), script: ctx(b) };
+}
+/**
  * What a storyboard approval covers: everything except its background music choice
  * (audio.music / audio.musicVolume), which is heard and approved at the preview, and, for planned
  * pictures (visual.plan), everything but the plan and the on-screen text: filling in the painting
  * (src, depth, camera, or a clip) after the art is approved keeps the approval; changing a brief does not.
  * Storyboards without plans hash exactly as before.
  */
-export function storyboardHash(slug) {
+export function storyboardHash(slug, { withText = false } = {}) {
   const sb = readJsonSafe(sbRel(slug));
   if (!sb) return null;
   if (sb.audio) { delete sb.audio.music; delete sb.audio.musicVolume; delete sb.audio.musicGapVolume; }
@@ -435,11 +459,16 @@ export function storyboardHash(slug) {
     const v = s.visual;
     if (v?.plan && (v.type === "painting" || v.type === "clip")) {
       const { animate, ...plan } = v.plan; // the clip brief can be edited without a new plan approval
-      s.visual = { plan, title: v.title ?? null, caption: v.caption ?? null };
+      s.visual = withText ? { plan, title: v.title ?? null, caption: v.caption ?? null } : { plan };
+    } else if (v && !withText) {
+      // on-screen text is edited freely, without a new approval (owner, 2026-11-30)
+      for (const k of ON_SCREEN_TEXT) delete v[k];
     }
   }
   return sha1(JSON.stringify(sb));
 }
+/** The on-screen text of a visual: edited in Studio without clearing the storyboard approval (owner, 2026-11-30). */
+export const ON_SCREEN_TEXT = ["title", "caption", "textPosition", "text"];
 
 /**
  * The storyboard's planned paintings and how far the art is: per plan id, its files in
@@ -447,10 +476,17 @@ export function storyboardHash(slug) {
  * from it (clip-scene-<id>*.mp4), and the files the storyboard uses. null when nothing is planned.
  */
 export function planStatus(slug, artGate = {}) {
-  const plan = planOf(readJsonSafe(sbRel(slug)));
+  const sbJson = readJsonSafe(sbRel(slug));
+  const plan = planOf(sbJson);
   if (!plan.length) return null;
   const pics = paintings(slug);
   const vids = clips(slug);
+  // the owner's own picks ("keep" scenes, owner 2026-11-27) may show another painting's clip or picture: they
+  // are not out of date for showing something other than their plan's newest art, only if it isn't approved
+  const fileOf = (src) => String(src ?? "").split("/").pop();
+  const keptSrcs = (id) => (sbJson?.scenes ?? []).filter((s) => s.visual?.plan?.id === id && s.visual?.keep && s.visual?.src).map((s) => fileOf(s.visual.src));
+  const planSrcs = (id) => (sbJson?.scenes ?? []).filter((s) => s.visual?.plan?.id === id && !s.visual?.keep && s.visual?.src).map((s) => fileOf(s.visual.src));
+  const approvedArt = (f) => (/\.mp4$/i.test(f) ? artGate?.clips?.[f] === "approved" : artGate?.paintings?.[f] === "approved");
   const items = plan.map((p) => {
     const re = new RegExp(`^scene-${escRe(p.id)}(?:-v(\\d+))?\\.(png|jpe?g|webp)$`, "i");
     const files = pics.filter((f) => re.test(f.file))
@@ -460,8 +496,10 @@ export function planStatus(slug, artGate = {}) {
     const clipRe = new RegExp(`^clip-scene-${escRe(p.id)}(?:-v\\d+)*\\.mp4$`, "i");
     const madeClips = vids.filter((c) => clipRe.test(c.file)).map((c) => ({ file: c.file, approved: artGate?.clips?.[c.file] === "approved" }));
     const used = p.srcs.map((x) => x.split("/").pop());
-    // out of date: the storyboard shows an older painting than the newest approved one, or a clip not approved
-    const stale = used.some((u) => (/\.mp4$/i.test(u) ? !madeClips.some((c) => c.file === u && c.approved) : !!best && u !== best.file));
+    // out of date: the storyboard shows an older painting than the newest approved one, or a clip not approved;
+    // kept scenes only need their picture to be approved art (any painting's)
+    const stale = planSrcs(p.id).some((u) => (/\.mp4$/i.test(u) ? !madeClips.some((c) => c.file === u && c.approved) : !!best && u !== best.file))
+      || keptSrcs(p.id).some((u) => !approvedArt(u));
     return {
       id: p.id, brief: p.brief, figures: p.figures, wear: p.wear, animate: p.animate, setting: p.setting, clip: p.clip, scenes: p.scenes, seconds: Math.round(p.seconds * 10) / 10,
       placeholders: p.placeholders, files, approved: best?.file ?? null, clips: madeClips, used, stale,
@@ -491,13 +529,60 @@ export function planStatus(slug, artGate = {}) {
     stale: items.filter((i) => i.stale).map((i) => i.id),
   };
 }
-/** A storyboard gate still matches: today's hash, or the whole-file hash older approvals stored. */
-export const storyboardGateMatches = (slug, gateHash) => !!gateHash && (gateHash === storyboardHash(slug) || gateHash === fileHash(sbRel(slug)));
+/**
+ * A storyboard gate still matches: today's hash (on-screen text left out), the hash approvals stored up
+ * to 2026-11-29 (with the text; it still matches while nothing it covered has changed), or the whole-file
+ * hash older approvals stored.
+ */
+export const storyboardGateMatches = (slug, gateHash) => !!gateHash
+  && (gateHash === storyboardHash(slug) || gateHash === storyboardHash(slug, { withText: true }) || gateHash === fileHash(sbRel(slug)));
+
+// ---------- the voiced storyboard follows visual-only changes (owner, 2026-11-30) ----------
+// make_voice.py reads only the narration and the scene list (ids, bookend clips) and the music choice; it copies
+// every visual, the on-screen text and the rest verbatim, and adds durations, captions, overlays and audio.
+// So a change to pictures, camera or on-screen text needs no new voice run: Studio copies it into the voiced
+// storyboard and keeps the voice run's own fields. Narration or scene changes still need the voice step.
+const canon = (x) => JSON.stringify(x, (_k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b))) : v));
+const voiceInputs = (o) => canon((o.scenes ?? []).map(({ visual, source, durationSec, ...rest }) => rest));
+
+/** Whether the voiced storyboard was made from the storyboard's current narration, scenes and music choice. */
+export function voiceCurrent(slug) {
+  const sb = readJsonSafe(sbRel(slug));
+  const v = readJsonSafe(voicedRel(slug));
+  if (!sb || !v) return false;
+  if (voiceInputs(sb) !== voiceInputs(v)) return false;
+  const own = sb.audio?.music ?? null;
+  const used = v.audio?.music ?? null;
+  // the storyboard names its own tune, or none (then the voice run copied the niche default as music.<ext>)
+  return own ? own === used : !used || /\/music\.\w+$/.test(used);
+}
+
+/**
+ * Bring the voiced storyboard in line with visual-only storyboard changes: the storyboard as it is now, with
+ * the voice run's durations, captions, overlays and audio kept. Writes only when something differs (a
+ * backup is kept); returns true when it wrote. Never runs when the narration, scenes or music choice changed.
+ */
+export function syncVoiced(slug) {
+  if (!voiceCurrent(slug)) return false;
+  const sb = readJsonSafe(sbRel(slug));
+  const v = readJsonSafe(voicedRel(slug));
+  const next = structuredClone(sb);
+  next.scenes.forEach((s, i) => { s.durationSec = v.scenes[i].durationSec; });
+  next.audio = { ...(sb.audio ?? {}), ...(v.audio ?? {}) };
+  next.captions = v.captions;
+  if (v.overlays) next.overlays = v.overlays; else delete next.overlays;
+  if (canon(next) === canon(v)) return false;
+  backup(voicedRel(slug));
+  atomicWrite(voicedRel(slug), JSON.stringify(next, null, 2) + "\n");
+  return true;
+}
 
 // ---------- music (per-video scores made by scripts/music/make_score.py) ----------
 export const MUSIC_KEYS = { G2: 98.0, A2: 110.0, Bb2: 116.54, B2: 123.47, C3: 130.81, Db3: 138.59, D3: 146.83, Eb3: 155.56, E3: 164.81, F3: 174.61, G3: 196.0 };
 export const MUSIC_STYLES = {
   hindu: { label: "Hindu", instruments: "bansuri flute theme, sitar drone and fills, slow strings, hand drums" },
+  ramayan: { label: "Ramayan", instruments: "sitar intro, bansuri theme, santoor ostinato, slow strings and soft choir, hand drums, horn at the climax",
+    modes: { yaman: "Yaman (serene, devotional)", bhupali: "Bhupali (auspicious)", desh: "Desh (warm longing)", shivaranjani: "Shivaranjani (pathos)", hamsadhwani: "Hamsadhwani (bright)" } },
   greek: { label: "Greek", instruments: "oboe (aulos) theme, pan flute, harp (lyre), strings, frame drums, brass at the climax" },
   norse: { label: "Norse", instruments: "fiddle theme (cello intro), choir and slow strings, low drone, pizzicato, taiko and timpani, French horn at the climax" },
   egyptian: { label: "Egyptian", instruments: "shanai (mizmar) theme, nylon guitar (oud) ostinato, strings, doum-tek drums, horn at the climax" },

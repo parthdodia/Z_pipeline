@@ -1,0 +1,318 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Why the Ramayana Began With a Bird",
+    "slug": "valmiki-first-verse",
+    "niche": "ramayan",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/valmiki-first-verse/music-ramayan-score-s3710-70s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "bm_lewis",
+      "speed": 0.94,
+      "lang": "en-gb",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Why was sage Valmiki asked to write The Ramayana?",
+      "durationSec": 3.8,
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-8-asks.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "1-hook-hen",
+          "brief": "Dawn on the bank of the river Tamasa. In the foreground a hen bird (a curlew, as Griffith translates) beats her wings over the body of her mate, her beak raised in a cry; the male lies on the sand, golden-crested, his wings red with blood (shown by one touch of colour, no wound). In the soft-focus distance, a small figure of the sage Valmiki stands at the water's edge, turned toward them. Low camera at bird height, reeds and still water, warm golden key light from the rising sun, violet-indigo shadows. Faces and the hen's head sit in the upper two thirds of the frame, with the bottom fifth left calm for captions. Dignified and grieving, no gore.",
+          "figures": [
+            "Valmiki"
+          ],
+          "clip": true,
+          "animate": "The hen beats her wings and cries out over her fallen mate; reeds sway and a ripple crosses the river. Far off, Valmiki turns toward the sound, his bark-cloth wrap stirring in the breeze, and a few birds lift from the far bank as the camera slowly pushes in on the hen."
+        },
+        "title": "Ramayana",
+        "textPosition": "middle",
+        "keep": true
+      }
+    },
+    {
+      "id": "river",
+      "narration": "In Valmiki's telling, the sage walks to the river Tamasa to bathe.",
+      "durationSec": 5.5,
+      "source": "Valmiki goes to the river Tamasa to bathe — [S1] 1.2.1",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-2-river.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "2-river",
+          "brief": "Early morning at the river Tamasa, a calm, sheltered bank not far from the Ganga. The hermit sage Valmiki walks down the path toward the water, wearing a bark-cloth girdle tied at his waist and a plain hermit's wrap, a water pot in his hand; he is a graceful, serene speaker, shown in three-quarter view from slightly below. Tall reeds, a few tall trees, a thatched hermitage glimpsed far behind. Warm golden key light, violet-indigo shadows, mist on the water. His face sits in the upper half, the bottom fifth left clear for captions. His age, hair, beard and build are not in the source (design choice).",
+          "figures": [
+            "Valmiki"
+          ],
+          "clip": false,
+          "animate": "Valmiki walks slowly down the bank toward the water, his wrap and the reed tips swaying in the breeze. Mist drifts across the river, light ripples on the surface, and a pair of birds crosses the sky as the camera glides alongside him."
+        }
+      }
+    },
+    {
+      "id": "birds",
+      "narration": "He sees a pair of birds playing without fear.",
+      "durationSec": 4.2,
+      "source": "He sees a pair of birds playing fearless by the bank — [S1] 1.2.2",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-3-birds-fowler.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-birds-fowler",
+          "brief": "The river bank in warm morning light. A pair of birds (curlews, as Griffith translates), the male golden-crested, play together at the water's edge, unafraid. A little behind them, half hidden in the reeds, an outcast fowler creeps forward: a lean, rough man in a dark ragged cloth, dusty brown skin, tangled hair, crouched low, his hands hidden by the reeds (the source names no weapon). Valmiki is not in this frame; only the creeping figure and the birds. Camera low and level with the birds, the fowler in soft shadow behind, golden light on the birds, violet-indigo shadow on the fowler. Birds and the fowler's head sit above the bottom fifth, which stays calm for captions.",
+          "figures": [
+            "The fowler"
+          ],
+          "clip": true,
+          "animate": "The pair of birds preen and skip together at the water's edge while the fowler creeps through the reeds behind them, step by careful step, the stalks parting around him. The river ripples, reed seed drifts in the light, and the camera pushes in slowly toward the birds."
+        }
+      }
+    },
+    {
+      "id": "fowler",
+      "narration": "A fowler creeps up and kills the male.",
+      "durationSec": 3.8,
+      "source": "A fowler creeps up and kills the male; the female mourns — [S1] 1.2.2",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-3-birds-fowler.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-birds-fowler",
+          "brief": "The river bank in warm morning light. A pair of birds (curlews, as Griffith translates), the male golden-crested, play together at the water's edge, unafraid. A little behind them, half hidden in the reeds, an outcast fowler creeps forward: a lean, rough man in a dark ragged cloth, dusty brown skin, tangled hair, crouched low, his hands hidden by the reeds (the source names no weapon). Valmiki is not in this frame; only the creeping figure and the birds. Camera low and level with the birds, the fowler in soft shadow behind, golden light on the birds, violet-indigo shadow on the fowler. Birds and the fowler's head sit above the bottom fifth, which stays calm for captions.",
+          "figures": [
+            "The fowler"
+          ],
+          "clip": true,
+          "animate": "The pair of birds preen and skip together at the water's edge while the fowler creeps through the reeds behind them, step by careful step, the stalks parting around him. The river ripples, reed seed drifts in the light, and the camera pushes in slowly toward the birds."
+        }
+      }
+    },
+    {
+      "id": "cry",
+      "narration": "The female cries out over her mate.",
+      "durationSec": 3.4,
+      "source": "A fowler creeps up and kills the male; the female mourns — [S1] 1.2.2",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-1-hook-hen.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-hen",
+          "brief": "Dawn on the bank of the river Tamasa. In the foreground a hen bird (a curlew, as Griffith translates) beats her wings over the body of her mate, her beak raised in a cry; the male lies on the sand, golden-crested, his wings red with blood (shown by one touch of colour, no wound). In the soft-focus distance, a small figure of the sage Valmiki stands at the water's edge, turned toward them. Low camera at bird height, reeds and still water, warm golden key light from the rising sun, violet-indigo shadows. Faces and the hen's head sit in the upper two thirds of the frame, with the bottom fifth left calm for captions. Dignified and grieving, no gore.",
+          "figures": [
+            "Valmiki"
+          ],
+          "clip": true,
+          "animate": "The hen beats her wings and cries out over her fallen mate; reeds sway and a ripple crosses the river. Far off, Valmiki turns toward the sound, his bark-cloth wrap stirring in the breeze, and a few birds lift from the far bank as the camera slowly pushes in on the hen."
+        }
+      }
+    },
+    {
+      "id": "curse",
+      "narration": "Valmiki is moved to pity, and a curse leaves his lips.",
+      "durationSec": 5,
+      "source": "Moved to pity, Valmiki speaks a curse on the fowler — [S1] 1.2.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-4-curse-v2.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "4-curse",
+          "brief": "Valmiki on the river bank in close three-quarter view, his face the focus: eyes full of pity, lips open as he speaks, one hand lifted toward the fowler, who flees small and dark at the edge of the frame beside the reeds. At Valmiki's feet, small and soft, the mourning hen over her mate. Bark-cloth girdle and plain hermit's wrap. Golden light on his face, violet-indigo shadows, a faint warm glow gathering at his raised hand (design choice, to show the moment of speaking). Face in the upper half, bottom fifth clear for captions.",
+          "figures": [
+            "Valmiki",
+            "The fowler"
+          ],
+          "clip": true,
+          "animate": "Valmiki, his face full of pity, steps forward and raises his hand as the words leave his lips; his wrap and the reeds are pushed by a rising wind. The fowler turns and hurries away through the reeds, the hen beats her wings below, and the camera pushes in on Valmiki's face as the light shifts."
+        },
+        "title": "A curse",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "measure",
+      "narration": "Only then does he notice the words fell into even, measured lines.",
+      "durationSec": 5.5,
+      "source": "He then notices the words fell into measured form and names it a shloka — [S1] 1.2.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-5-measure.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-measure",
+          "brief": "A moment of stillness on the river bank. Valmiki stands wondering, one hand at his chest, head slightly tilted as if hearing the words again; beside him, Bharadvaja, his pupil, listens attentively, carrying a pitcher of fresh water. Soft golden light, violet-indigo shadows, rhythmic lines of reeds and ripples that echo even, measured lines (a visual rhyme, not text). Bharadvaja's look is not in the source and is a design choice: a younger man, warm olive skin, short dark hair, a plain white wrap, clearly unlike Valmiki. Both faces above the bottom fifth.",
+          "figures": [
+            "Valmiki",
+            "Bharadvaja"
+          ],
+          "clip": false,
+          "animate": "Valmiki stands wondering, his lips silently repeating the words as Bharadvaja, pitcher in hand, turns to listen. Evening light slides across the water, ripples run in even rows, reeds sway and the camera slowly pulls back."
+        },
+        "title": "मा निषाद प्रतिष्ठां त्वमगमः शाश्वतीः समाः ।",
+        "caption": "यत् क्रौञ्चमिथुनादेकमवधीः काममोहितम् ॥",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "shloka",
+      "narration": "He names that form a shloka making him the ādikavi —the “first poet”.",
+      "durationSec": 5.9,
+      "source": "He then notices the words fell into measured form and names it a shloka — [S1] 1.2.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-6-shloka.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "6-shloka",
+          "brief": "Valmiki and his pupil Bharadvaja walk homeward along the bank at golden hour, Valmiki a little ahead, deep in thought, one hand raised as if shaping the verse in the air; Bharadvaja follows with the water pitcher, agreeing. Their hermitage is visible ahead, a thatched hut among trees with smoke rising. Warm, hopeful light, violet-indigo shadows, a sense of quiet dignity as the first poet is named. Faces in the upper half, bottom fifth clear.",
+          "figures": [
+            "Valmiki",
+            "Bharadvaja"
+          ],
+          "clip": false,
+          "animate": "Valmiki and Bharadvaja walk side by side along the bank toward the hermitage, Valmiki's hand moving as if tracing the verse in the air. Smoke curls from the hut, birds cross a glowing sky, grass sways in the breeze, and the camera tracks slowly alongside them."
+        },
+        "title": "Ādikavi",
+        "caption": "The first poet",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "brahma-comes",
+      "narration": "Brahma, the creator, comes to him and says the verse came unbidden.",
+      "durationSec": 5.5,
+      "source": "Brahma comes; says the verse came unbidden (\"unconscious\"); asks him to relate the life of Rama — [S1] Valmiki, Ramayana (Griffith), 1.2.5-1.2.6",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-7-brahma.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "7-brahma",
+          "brief": "Inside the hermitage courtyard at dusk. Brahma, the four-faced creator, sits in the place of honour, shown with four faces turned in four directions (the source gives no colour, clothes or vehicle: design choice, a golden-skinned, serene god in white with a pale gold sash, white beard, calm eyes, clearly unlike Valmiki). Valmiki, still lost in thought about the grieving bird, kneels before him, receiving him with honour, his lips still murmuring the verse. A lamp and a few offerings in the foreground, thatched roof above. Warm lamplight, violet-indigo shadows. Both faces above the bottom fifth. Revered with dignity, no comic pose.",
+          "figures": [
+            "Brahma",
+            "Valmiki"
+          ],
+          "clip": false,
+          "animate": "Brahma, seated in honour, turns his four faces slowly while Valmiki bows and then lifts his gaze, still murmuring the verse. A lamp flame flickers, incense smoke curls up into the thatch, dust motes drift in the lamplight, and the camera slowly pushes in."
+        }
+      }
+    },
+    {
+      "id": "brahma-asks",
+      "narration": "Brahma then asks him to tell the whole life of Rama in that measure.",
+      "durationSec": 6.3,
+      "source": "Brahma comes; says the verse came unbidden (\"unconscious\"); asks him to relate the life of Rama — [S1] Valmiki, Ramayana (Griffith), 1.2.5-1.2.6",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-8-asks.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "8-asks",
+          "brief": "Close two-shot of Brahma and Valmiki in the hermitage at dusk. Brahma leans slightly forward, hand extended in request, his four faces calm and kind; Valmiki listens, eyes widening with understanding. Behind them, a faint golden glow gathers in the air, a hint of the story to come (design choice, no figures in it). Same design for Brahma as in 7-brahma: golden-skinned, white garment, pale gold sash, white beard. Warm lamplight, violet-indigo shadows. Faces in the upper half, bottom fifth clear.",
+          "figures": [
+            "Brahma",
+            "Valmiki"
+          ],
+          "clip": false,
+          "animate": "Brahma leans in and extends his hand as he asks, his four faces turning gently while Valmiki's expression changes from absorption to wonder. The lamp flame flickers, a golden glow swells behind them, incense smoke drifts, and the camera slowly pushes in between the two."
+        },
+        "title": "The life of Rama",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "grief",
+      "narration": "Grief gave him the verse.",
+      "durationSec": 2.5,
+      "source": "Valmiki chooses that measure for his story — [S1] Valmiki, Ramayana (Griffith), 1.2.8",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-9-verse.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "9-verse",
+          "brief": "Valmiki alone at the hermitage in quiet evening light, seated in meditation, eyes closed, a gold glow rising in front of him like a gathering vision (the Griffith text says he saw Rama's life with his mind's eye, but no figures are drawn). Beside him on the ground a little water pot, and through the doorway, the river and the bank glimpsed in the dusk. Quiet, grave and golden, violet-indigo shadows. Face in the upper half, bottom fifth clear.",
+          "figures": [
+            "Valmiki"
+          ],
+          "clip": false,
+          "animate": "Valmiki sits in meditation, breathing slowly, his shoulders easing as a golden light grows before him. The lamp flame flickers, incense smoke curls up, fireflies drift through the doorway over the dusky river, and the camera slowly rises and pushes in."
+        },
+        "title": "Grief gave him the verse"
+      }
+    },
+    {
+      "id": "fill",
+      "narration": "Brahma asked him to fill it with Rama.",
+      "durationSec": 3.8,
+      "source": "Brahma comes; says the verse came unbidden (\"unconscious\"); asks him to relate the life of Rama — [S1] Valmiki, Ramayana (Griffith), 1.2.5-1.2.6",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-9-verse.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "9-verse",
+          "brief": "Valmiki alone at the hermitage in quiet evening light, seated in meditation, eyes closed, a gold glow rising in front of him like a gathering vision (the Griffith text says he saw Rama's life with his mind's eye, but no figures are drawn). Beside him on the ground a little water pot, and through the doorway, the river and the bank glimpsed in the dusk. Quiet, grave and golden, violet-indigo shadows. Face in the upper half, bottom fifth clear.",
+          "figures": [
+            "Valmiki"
+          ],
+          "clip": false,
+          "animate": "Valmiki sits in meditation, breathing slowly, his shoulders easing as a golden light grows before him. The lamp flame flickers, incense smoke curls up, fireflies drift through the doorway over the dusky river, and the camera slowly rises and pushes in."
+        }
+      }
+    },
+    {
+      "id": "callback",
+      "narration": "And that's how the Ramayana began, with a cry.",
+      "durationSec": 3.4,
+      "source": "The hen's cry moved him to the verse; the poem was composed in that measure — [S1] 1.2.2-1.2.3, 1.2.8",
+      "visual": {
+        "type": "clip",
+        "src": "assets/valmiki-first-verse/clip-scene-1-hook-hen.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-hen",
+          "brief": "Dawn on the bank of the river Tamasa. In the foreground a hen bird (a curlew, as Griffith translates) beats her wings over the body of her mate, her beak raised in a cry; the male lies on the sand, golden-crested, his wings red with blood (shown by one touch of colour, no wound). In the soft-focus distance, a small figure of the sage Valmiki stands at the water's edge, turned toward them. Low camera at bird height, reeds and still water, warm golden key light from the rising sun, violet-indigo shadows. Faces and the hen's head sit in the upper two thirds of the frame, with the bottom fifth left calm for captions. Dignified and grieving, no gore.",
+          "figures": [
+            "Valmiki"
+          ],
+          "clip": true,
+          "animate": "The hen beats her wings and cries out over her fallen mate; reeds sway and a ripple crosses the river. Far off, Valmiki turns toward the sound, his bark-cloth wrap stirring in the breeze, and a few birds lift from the far bank as the camera slowly pushes in on the hen."
+        }
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "This is Ramayan: The Why.",
+      "durationSec": 5.3
+    }
+  ]
+}

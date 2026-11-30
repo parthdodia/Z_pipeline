@@ -5,6 +5,8 @@ import { sceneFrames, type Storyboard } from "./types";
 import { Hanuman2D, TOTAL_FRAMES } from "./shorts/hanuman2d/Hanuman2D";
 import { GildedPilot, PILOT_FRAMES } from "./shorts/gilded/GildedPilot";
 import { AngularPilot, ANGULAR_FRAMES } from "./shorts/gilded/AngularPilot";
+import { RamayanOutro, OUTRO_FPS, OUTRO_FRAMES } from "./shorts/ramayan-outro/RamayanOutro";
+import { RamayanManuscript, MANUSCRIPT_FPS, MANUSCRIPT_FRAMES } from "./shorts/ramayan-outro/RamayanManuscript";
 import demo from "../../storyboards/demo.storyboard.json";
 
 // Size, fps and length all come from the storyboard, so any storyboard renders
@@ -25,6 +27,10 @@ export const Root = () => (
   <Composition id="GildedPilot" component={GildedPilot} durationInFrames={PILOT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="AngularPilot" component={AngularPilot} durationInFrames={ANGULAR_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="PoseSheet" component={PoseSheet} durationInFrames={60} fps={30} width={1500} height={2100} />
+  {/* the Ramayan niche's ending logo video (niches/ramayan/video/outro.mp4) */}
+  <Composition id="RamayanOutro" component={RamayanOutro} durationInFrames={OUTRO_FRAMES} fps={OUTRO_FPS} width={1080} height={1920} />
+  {/* ending option 1: the palm-leaf manuscript (owner reviews before it replaces the logo above) */}
+  <Composition id="RamayanManuscript" component={RamayanManuscript} durationInFrames={MANUSCRIPT_FRAMES} fps={MANUSCRIPT_FPS} width={1080} height={1920} />
   <Composition
     id="Short"
     component={Video}

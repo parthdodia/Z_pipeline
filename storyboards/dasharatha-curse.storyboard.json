@@ -1,0 +1,447 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Dasharatha's Curse",
+    "slug": "dasharatha-curse",
+    "niche": "ramayan",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/dasharatha-curse/music-fusion-s1.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "bm_lewis",
+      "speed": 0.94,
+      "lang": "en-gb",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Why did King Dasharatha believe one arrow, shot in his youth, would kill him?",
+      "durationSec": 5.8,
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-1-hook-shot.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-shot",
+          "brief": "A rainy night on the bank of the river Sarju. In the foreground the young regent prince Dasharatha stands braced in his chariot, bow drawn to the ear, the glittering arrow just leaving the string, his face set and eager, eyes fixed on the unseen dark ahead (he shoots by sound). Beyond the chariot rail the river bank falls into deep shadow; nothing is visible at the water but a faint ripple and a heavy curtain of rain. Wet hills and dark clouds behind. Low camera at the chariot's side, slightly below him. Warm golden light only on the prince and the arrow's flash, violet-indigo night shadows. His face and bow sit in the upper two thirds of the frame, bottom fifth left calm for captions. Source: Valmiki 2.63.4-2.63.5 (he drove his car down the Sarju bank at night, drew a shaft that glittered bright and let it fly at the sound). His age, looks and clothes are not in the source (design choice).",
+          "figures": [
+            "Dasharatha"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "prince-hunting-tunic",
+              "bow-and-quiver"
+            ]
+          },
+          "animate": "The prince releases the arrow; his cloak snaps back and the bowstring shivers. Rain lashes across the frame, a flash of lightning lights the far hills for an instant, the chariot rocks as the horses stamp, and the camera pushes in slowly on his face."
+        }
+      }
+    },
+    {
+      "id": "confession",
+      "narration": "Six nights after Rama left, the sleepless king told Kausalya of his old sin.",
+      "durationSec": 6.2,
+      "source": "Six nights after Rama left, the sleepless king tells Kausalya of his old sin, from his youth — [S1] Valmiki, Ramayana, Book II, 2.63.1",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-2-midnight.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "2-midnight",
+          "brief": "Midnight in the royal bedchamber at Ayodhya. The old King Dasharatha has raised himself up from his couch, face wet with tears, one hand pressed to his chest, speaking to Queen Kausalya in a low confession. Kausalya sits up beside him, awake and mourning for Rama, one hand lifted to her mouth as she listens, her eyes on him. A single oil lamp burns on a stand between them; deep shadows around the carved bed and pillars. Medium shot from the foot of the bed, level with their faces. Warm lamplight on both faces, violet-indigo shadows. Faces in the upper half, bottom fifth clear for captions. Source: Valmiki 2.63.1 (the king awakes from troubled rest at midnight, sixth night after Rama's exile, and speaks to Kausalya who still moaned for Rama). Their age, clothes and the room are not in the source (design choice).",
+          "figures": [
+            "Dasharatha",
+            "Kausalya"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "old-king-night-robe"
+            ]
+          },
+          "animate": "The king speaks and shudders, his hand pressing his chest; Kausalya slowly lowers her hand from her mouth and turns fully toward him. The lamp flame trembles, shadows sway across the pillars, a curtain stirs in a night draught, and the camera drifts slowly in."
+        },
+        "title": "THE CONFESSION"
+      }
+    },
+    {
+      "id": "archer",
+      "narration": "As a prince, he could hit what he could only hear.",
+      "durationSec": 4.7,
+      "source": "As a young prince (before his marriage) he was famed for shooting at what he could only hear — [S1] 2.63.2-2.63.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-3-archer-drive.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-archer-drive",
+          "brief": "The young regent prince Dasharatha drives his own chariot at speed down the Sarju river bank in the first rains, bow in his left hand and reins in his right, head turned and tilted to catch a sound in the dark, eager for the hunt (he longed to kill an elephant, buffalo or tiger at the water). Wet hills streaming with rain behind him, the river a dark band to one side, rain-bent grass, the chariot wheels throwing up mud. Three-quarter view from the front-left, camera low. Warm golden light on the prince, violet-indigo shadows. His face in the upper half, bottom fifth clear for captions. Source: Valmiki 2.63.2-2.63.4 (archer prince who shoots by sound; 'Down Sarju's bank my car I drove'). No charioteer or horses are named (design choice: he drives himself, horses at the edge of frame).",
+          "figures": [
+            "Dasharatha"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "prince-hunting-tunic",
+              "bow-and-quiver"
+            ]
+          },
+          "animate": "The chariot races along the bank, the prince's cloak streaming behind him and his head cocked toward the night. Rain slants across the frame, spray flies from the wheels, wet grass whips in the wind, and the camera tracks alongside."
+        },
+        "title": "YEARS EARLIER"
+      }
+    },
+    {
+      "id": "pitcher",
+      "narration": "One rainy night by the Sarju, he heard a pitcher filling.",
+      "durationSec": 4.7,
+      "source": "In the rains, at night, on the Sarju bank, he heard a pitcher filling and took it for an elephant drinking — [S1] 2.63.3-2.63.4",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-4-pitcher.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "4-pitcher",
+          "brief": "Pitch-dark night at the Sarju's edge, rain falling. In the foreground, small and half hidden in deep shade, a young hermit kneels at the water's edge and dips a clay pitcher into the stream; he wears bark and skin, hair in a matted coil; his face is turned down, unaware. Far behind him on the bank above, a small chariot stands still with the young prince Dasharatha upright in it, head turned, listening. The water's surface catches the only light. Camera low at the water, ripples leading the eye from the pitcher to the distant chariot. Soft golden light on the pitcher and the boy's hands, violet-indigo shadows. Boy's face in the upper two thirds, bottom fifth left calm for captions. Source: Valmiki 2.63.4 ('I heard a pitcher slowly fill'), 2.63.5-2.63.6 (jar, bark and skin, matted hair). The boy's age and face are not in the source (design choice).",
+          "figures": [
+            "The hermit's son",
+            "Dasharatha"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "prince-hunting-tunic",
+              "bow-and-quiver"
+            ]
+          },
+          "animate": "The boy dips the pitcher and it gurgles full; ripples spread across the dark water. Far behind him the prince slowly turns his head toward the sound. Rain pocks the river, mist drifts off the bank, a night bird lifts from the reeds, and the camera glides low toward the water."
+        },
+        "title": "THE SARJU RIVER",
+        "caption": "(Now Saryu)"
+      }
+    },
+    {
+      "id": "shot",
+      "narration": "Thinking it an elephant, he shot. A human voice cried out.",
+      "durationSec": 4.7,
+      "source": "He shot at the sound; a human voice cried out — [S1] 2.63.5",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-1-hook-shot.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-shot",
+          "brief": "A rainy night on the bank of the river Sarju. In the foreground the young regent prince Dasharatha stands braced in his chariot, bow drawn to the ear, the glittering arrow just leaving the string, his face set and eager, eyes fixed on the unseen dark ahead (he shoots by sound). Beyond the chariot rail the river bank falls into deep shadow; nothing is visible at the water but a faint ripple and a heavy curtain of rain. Wet hills and dark clouds behind. Low camera at the chariot's side, slightly below him. Warm golden light only on the prince and the arrow's flash, violet-indigo night shadows. His face and bow sit in the upper two thirds of the frame, bottom fifth left calm for captions. Source: Valmiki 2.63.4-2.63.5 (he drove his car down the Sarju bank at night, drew a shaft that glittered bright and let it fly at the sound). His age, looks and clothes are not in the source (design choice).",
+          "figures": [
+            "Dasharatha"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "prince-hunting-tunic",
+              "bow-and-quiver"
+            ]
+          },
+          "animate": "The prince releases the arrow; his cloak snaps back and the bowstring shivers. Rain lashes across the frame, a flash of lightning lights the far hills for an instant, the chariot rocks as the horses stamp, and the camera pushes in slowly on his face."
+        },
+        "title": "AN ELEPHANT?"
+      }
+    },
+    {
+      "id": "dying",
+      "narration": "A young hermit lay dying, and his blind parents would die with him.",
+      "durationSec": 5.5,
+      "source": "The young hermit, dying, says one arrow kills his old, blind parents with him (they later die on the pyre) — [S1] 2.63.6, 2.64.13",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-5-dying-v2.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-dying",
+          "brief": "The Sarju shore, night turning to first grey light. The young hermit lies on the sand with the arrow in his side, matted hair unbound, his clay pitcher empty on the ground beside him, dust on his skin (shown by one touch of dark red, no wound). He has raised his dying eyes to the prince and is speaking, one hand reaching toward the path to his parents' cottage. The young prince Dasharatha has just thrown down his bow, which lies in the sand, and kneels over him, hands open, face stricken. High-angle three-quarter view over the prince's shoulder, rain thinning. Warm golden light on the boy's face, violet-indigo shadows. Both faces in the upper two thirds, bottom fifth calm for captions. Dignified and grieving, no gore. Source: Valmiki 2.63.7-2.63.8. Note: Griffith has the boy cry out 'in the calm of morning' while the hunt is at night; the brief takes the grey hour between.",
+          "figures": [
+            "The hermit's son",
+            "Dasharatha"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "prince-hunting-tunic"
+            ]
+          },
+          "animate": "The boy's chest rises and falls as he speaks, his reaching hand trembling toward the path; the prince kneels closer, hands shaking above him. Rain thins and drips from the reeds, mist moves across the grey water, the empty pitcher rocks on its side, and the camera pushes in slowly."
+        },
+        "title": "A HERMIT'S SON"
+      }
+    },
+    {
+      "id": "name",
+      "narration": "Valmiki never names the boy. Later tradition calls him Shravan.",
+      "durationSec": 4.3,
+      "source": "Valmiki never names the boy; the name Shravan comes from later tradition (which text first has it was not checked) — [S1] 2.63.5-2.64.13, [S2] 2.63-2.64 (dossier, \"Not in the sources\")",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-6-parents-wait.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "6-parents-wait",
+          "brief": "Grey first light at a small thatched hermit cottage in the wood. An old, blind hermit couple sit side by side on the ground at the doorway 'like birds with clipped wings', unguided: the father (sage) with his face lifted and turned toward the path, the mother (votaress) with a hand on his arm, both with clouded sightless eyes, thin, in plain hermit cloth. They are waiting and talking of their son's return. A narrow path leads away from them into mist. Medium shot, level with their faces, a little from the side. Soft golden dawn light on their faces, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 2.64.1 (feeble and blind, side by side, talking of their returning child). Their names, clothes and looks are not in the source (design choice).",
+          "figures": [
+            "The blind father",
+            "The blind mother"
+          ],
+          "clip": false,
+          "animate": "The old father tilts his face toward the path and says something to his wife; she presses his arm and turns her head the same way. Mist drifts along the path, smoke thins from a small cook-fire, dawn light creeps across the thatch, a bird calls, and the camera pushes in slowly."
+        }
+      }
+    },
+    {
+      "id": "confess",
+      "narration": "The prince confessed to the father.",
+      "durationSec": 2.8,
+      "source": "He went to the blind father and confessed everything — [S1] 2.64.1-2.64.4",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-7-curse.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "7-curse",
+          "brief": "Grey first light on the bank of the river Sarju, at the spot where the boy fell, below the little path to the hermitage (design choice: two thatched huts with hearth smoke up the path tie the place to the hermitage). The dead boy lies on his back on the wet sand, covered to the chest with his own bark cloth and spotted blackbuck skin, matted hair unbound, eyes closed (shown with respect, no wound; the covering is a design choice, the text has his skin dress stained with gore). The blind father, grey and thin, kneels weeping at the left, his hand laid on his son's chest, his sightless face lifted toward the king, his other arm raised high and stretched toward him in the act of cursing. The blind mother, veiled in off-white, kneels at the boy's head, cradling it, weeping. The young prince Dasharatha stands at the right in a suppliant attitude, head bowed, palms joined, a filled clay water pitcher at his feet, the grey river and misty far bank behind him. Medium-wide shot, camera low, the father's raised arm and the prince's bowed head forming a diagonal. Warm golden light on the father's face and hand, violet-indigo shadows. Faces in the upper two thirds, bottom fifth wet sand. Source: Valmiki 2.64.1-2.64.12 (he filled the pitcher, came by the path and confessed at the cottage; he led the parents to the body, 2.64.5-2.64.6; the father lays his hands on the dead boy and, with the prince standing 'in suppliant attitude', curses 'as I mourn a slaughtered child, so shalt thou'). No weapon or blood shown.",
+          "figures": [
+            "The blind father",
+            "Dasharatha",
+            "The blind mother",
+            "The hermit's son"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "prince-hunting-tunic"
+            ]
+          },
+          "animate": "The blind father weeps and thrusts his raised arm toward the king as he speaks the curse; the prince's head sinks lower and his joined hands tremble; the mother rocks over her son's head. The dead boy lies completely still. Mist drifts over the grey river, reeds bend in the wind, hearth smoke drifts from the huts up the path, and the camera pushes in slowly."
+        },
+        "title": "THE BLIND FATHER"
+      }
+    },
+    {
+      "id": "weep",
+      "narration": "Weeping for his only son, the father cursed him.",
+      "durationSec": 3.9,
+      "source": "The father mourns his only son, then lays the curse: as he grieves for his son, so the king will mourn a son and die — [S1] 2.64.6-2.64.12, [S2] 2.64.55 (the verse)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-7-curse.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "7-curse",
+          "brief": "Grey first light on the bank of the river Sarju, at the spot where the boy fell, below the little path to the hermitage (design choice: two thatched huts with hearth smoke up the path tie the place to the hermitage). The dead boy lies on his back on the wet sand, covered to the chest with his own bark cloth and spotted blackbuck skin, matted hair unbound, eyes closed (shown with respect, no wound; the covering is a design choice, the text has his skin dress stained with gore). The blind father, grey and thin, kneels weeping at the left, his hand laid on his son's chest, his sightless face lifted toward the king, his other arm raised high and stretched toward him in the act of cursing. The blind mother, veiled in off-white, kneels at the boy's head, cradling it, weeping. The young prince Dasharatha stands at the right in a suppliant attitude, head bowed, palms joined, a filled clay water pitcher at his feet, the grey river and misty far bank behind him. Medium-wide shot, camera low, the father's raised arm and the prince's bowed head forming a diagonal. Warm golden light on the father's face and hand, violet-indigo shadows. Faces in the upper two thirds, bottom fifth wet sand. Source: Valmiki 2.64.1-2.64.12 (he filled the pitcher, came by the path and confessed at the cottage; he led the parents to the body, 2.64.5-2.64.6; the father lays his hands on the dead boy and, with the prince standing 'in suppliant attitude', curses 'as I mourn a slaughtered child, so shalt thou'). No weapon or blood shown.",
+          "figures": [
+            "The blind father",
+            "Dasharatha",
+            "The blind mother",
+            "The hermit's son"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "prince-hunting-tunic"
+            ]
+          },
+          "animate": "The blind father weeps and thrusts his raised arm toward the king as he speaks the curse; the prince's head sinks lower and his joined hands tremble; the mother rocks over her son's head. The dead boy lies completely still. Mist drifts over the grey river, reeds bend in the wind, hearth smoke drifts from the huts up the path, and the camera pushes in slowly."
+        },
+        "title": "THE CURSE"
+      }
+    },
+    {
+      "id": "verse",
+      "narration": "As I grieve for my son, so you will die grieving for yours.",
+      "durationSec": 5.5,
+      "source": "The father mourns his only son, then lays the curse: as he grieves for his son, so the king will mourn a son and die — [S1] 2.64.6-2.64.12, [S2] 2.64.55 (the verse)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-8-verse.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "8-verse",
+          "brief": "Close, low-angle view of the blind old father at the moment of the curse: standing now over the boy's body, his sightless eyes open and wet, his right arm raised high with a pointing finger toward the young prince, his mouth open as he speaks. At the lower edge of frame, the prince Dasharatha kneels with his head bowed and hands open, partly cut by the frame. Behind them the grey dawn sky and a few thatch roofs of the hermitage. Faces in the middle band of the frame, the Devanagari verse sits clear at the top and the bottom fifth stays calm for captions. Gold light on the father's raised hand and face, violet-indigo shadow elsewhere. Source: Valmiki 2.64.12 and 2.64.55 ('Bereft and suffering e'en as I, so shalt thou mourn thy son, and die').",
+          "figures": [
+            "The blind father",
+            "Dasharatha"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "prince-hunting-tunic"
+            ]
+          },
+          "animate": "The father speaks the curse, his raised arm trembling, his white hair and cloth stirring in a rising wind; below him the prince flinches and bows lower. Dawn light sweeps across the faces, ash drifts from the hearth, a crow lifts from a roof, and the camera pushes in slowly on the raised hand."
+        },
+        "title": "पुत्र व्यसनजम् दुह्खम् यद् एतन् मम साम्प्रतम् ।",
+        "caption": "एवम् त्वम् पुत्र शोकेन राजन् कालम् करिष्यसि॥",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "years",
+      "narration": "Years later, the curse came home.",
+      "durationSec": 2.8,
+      "source": "Years later the deed \"has borne the fruit\" — [S1] 2.64.12-2.64.13 (the punishment set far off; \"in my youthful prime\")",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-9-death.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "9-death",
+          "brief": "Midnight in the royal bedchamber at Ayodhya, the moment of Dasharatha's death. The old king lies propped on his couch, one trembling hand stretched out into empty air toward the absent Rama, his eyes failing and unfocused, his lips open as he calls for his son. Queen Kausalya and Queen Sumitra kneel on either side of the bed, keeping watch, Kausalya holding his other hand, Sumitra weeping with hands joined. The lamp on its stand burns low, its flame bent and faint. Wide shot from the foot of the bed, symmetrical, the king's reaching hand at the centre. Warm failing lamplight on the king's face and hand, violet-indigo shadows filling the chamber. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 2.64.14-2.64.17 ('Kausalya and Sumitra kept their watch beside him as he wept ... grieving for his darling died'). The deathbed furnishings are not in the source (design choice).",
+          "figures": [
+            "Dasharatha",
+            "Kausalya",
+            "Sumitra"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "old-king-night-robe"
+            ]
+          },
+          "animate": "The king's reaching hand trembles in the air and his lips move, calling for Rama; Kausalya tightens her hold on his other hand and Sumitra bows her head weeping. The lamp flame gutters and sinks, shadows crawl across the pillars, a curtain stirs in the night wind, and the camera pushes in slowly toward his hand."
+        },
+        "title": "YEARS LATER"
+      }
+    },
+    {
+      "id": "calling",
+      "narration": "Calling for Rama, Dasharatha died at midnight.",
+      "durationSec": 3.1,
+      "source": "Calling for Rama, Dasharatha died at midnight, grieving — [S1] 2.64.16-2.64.17",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-9-death.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "9-death",
+          "brief": "Midnight in the royal bedchamber at Ayodhya, the moment of Dasharatha's death. The old king lies propped on his couch, one trembling hand stretched out into empty air toward the absent Rama, his eyes failing and unfocused, his lips open as he calls for his son. Queen Kausalya and Queen Sumitra kneel on either side of the bed, keeping watch, Kausalya holding his other hand, Sumitra weeping with hands joined. The lamp on its stand burns low, its flame bent and faint. Wide shot from the foot of the bed, symmetrical, the king's reaching hand at the centre. Warm failing lamplight on the king's face and hand, violet-indigo shadows filling the chamber. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 2.64.14-2.64.17 ('Kausalya and Sumitra kept their watch beside him as he wept ... grieving for his darling died'). The deathbed furnishings are not in the source (design choice).",
+          "figures": [
+            "Dasharatha",
+            "Kausalya",
+            "Sumitra"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "old-king-night-robe"
+            ]
+          },
+          "animate": "The king's reaching hand trembles in the air and his lips move, calling for Rama; Kausalya tightens her hold on his other hand and Sumitra bows her head weeping. The lamp flame gutters and sinks, shadows crawl across the pillars, a curtain stirs in the night wind, and the camera pushes in slowly toward his hand."
+        }
+      }
+    },
+    {
+      "id": "broken-heart",
+      "narration": "They will say he died of a broken heart.",
+      "durationSec": 3.9,
+      "source": "Verdict and callback (the narrator's reading): not simply a broken heart; the king himself ties his death to the curse — [S1] 2.64.13, 2.64.17 (dossier, \"What people believe vs what the sources say\")",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-2-midnight.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "2-midnight",
+          "brief": "Midnight in the royal bedchamber at Ayodhya. The old King Dasharatha has raised himself up from his couch, face wet with tears, one hand pressed to his chest, speaking to Queen Kausalya in a low confession. Kausalya sits up beside him, awake and mourning for Rama, one hand lifted to her mouth as she listens, her eyes on him. A single oil lamp burns on a stand between them; deep shadows around the carved bed and pillars. Medium shot from the foot of the bed, level with their faces. Warm lamplight on both faces, violet-indigo shadows. Faces in the upper half, bottom fifth clear for captions. Source: Valmiki 2.63.1 (the king awakes from troubled rest at midnight, sixth night after Rama's exile, and speaks to Kausalya who still moaned for Rama). Their age, clothes and the room are not in the source (design choice).",
+          "figures": [
+            "Dasharatha",
+            "Kausalya"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "old-king-night-robe"
+            ]
+          },
+          "animate": "The king speaks and shudders, his hand pressing his chest; Kausalya slowly lowers her hand from her mouth and turns fully toward him. The lamp flame trembles, shadows sway across the pillars, a curtain stirs in a night draught, and the camera drifts slowly in."
+        },
+        "title": "A BROKEN HEART?"
+      }
+    },
+    {
+      "id": "truth",
+      "narration": "The truth is, he died of the grief he once caused.",
+      "durationSec": 4.7,
+      "source": "Verdict and callback (the narrator's reading): not simply a broken heart; the king himself ties his death to the curse — [S1] 2.64.13, 2.64.17 (dossier, \"What people believe vs what the sources say\")",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-7-curse.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "7-curse",
+          "brief": "Grey first light on the bank of the river Sarju, at the spot where the boy fell, below the little path to the hermitage (design choice: two thatched huts with hearth smoke up the path tie the place to the hermitage). The dead boy lies on his back on the wet sand, covered to the chest with his own bark cloth and spotted blackbuck skin, matted hair unbound, eyes closed (shown with respect, no wound; the covering is a design choice, the text has his skin dress stained with gore). The blind father, grey and thin, kneels weeping at the left, his hand laid on his son's chest, his sightless face lifted toward the king, his other arm raised high and stretched toward him in the act of cursing. The blind mother, veiled in off-white, kneels at the boy's head, cradling it, weeping. The young prince Dasharatha stands at the right in a suppliant attitude, head bowed, palms joined, a filled clay water pitcher at his feet, the grey river and misty far bank behind him. Medium-wide shot, camera low, the father's raised arm and the prince's bowed head forming a diagonal. Warm golden light on the father's face and hand, violet-indigo shadows. Faces in the upper two thirds, bottom fifth wet sand. Source: Valmiki 2.64.1-2.64.12 (he filled the pitcher, came by the path and confessed at the cottage; he led the parents to the body, 2.64.5-2.64.6; the father lays his hands on the dead boy and, with the prince standing 'in suppliant attitude', curses 'as I mourn a slaughtered child, so shalt thou'). No weapon or blood shown.",
+          "figures": [
+            "The blind father",
+            "Dasharatha",
+            "The blind mother",
+            "The hermit's son"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "prince-hunting-tunic"
+            ]
+          },
+          "animate": "The blind father weeps and thrusts his raised arm toward the king as he speaks the curse; the prince's head sinks lower and his joined hands tremble; the mother rocks over her son's head. The dead boy lies completely still. Mist drifts over the grey river, reeds bend in the wind, hearth smoke drifts from the huts up the path, and the camera pushes in slowly."
+        },
+        "title": "THE GRIEF HE CAUSED"
+      }
+    },
+    {
+      "id": "sound",
+      "narration": "And it all began with a sound in the dark.",
+      "durationSec": 4.3,
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-curse/clip-scene-1-hook-shot.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-shot",
+          "brief": "A rainy night on the bank of the river Sarju. In the foreground the young regent prince Dasharatha stands braced in his chariot, bow drawn to the ear, the glittering arrow just leaving the string, his face set and eager, eyes fixed on the unseen dark ahead (he shoots by sound). Beyond the chariot rail the river bank falls into deep shadow; nothing is visible at the water but a faint ripple and a heavy curtain of rain. Wet hills and dark clouds behind. Low camera at the chariot's side, slightly below him. Warm golden light only on the prince and the arrow's flash, violet-indigo night shadows. His face and bow sit in the upper two thirds of the frame, bottom fifth left calm for captions. Source: Valmiki 2.63.4-2.63.5 (he drove his car down the Sarju bank at night, drew a shaft that glittered bright and let it fly at the sound). His age, looks and clothes are not in the source (design choice).",
+          "figures": [
+            "Dasharatha"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "prince-hunting-tunic",
+              "bow-and-quiver"
+            ]
+          },
+          "animate": "The prince releases the arrow; his cloak snaps back and the bowstring shivers. Rain lashes across the frame, a flash of lightning lights the far hills for an instant, the chariot rocks as the horses stamp, and the camera pushes in slowly on his face."
+        },
+        "title": "A SOUND IN THE DARK"
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "This is Ramayan: The Why.",
+      "durationSec": 5.3
+    }
+  ]
+}

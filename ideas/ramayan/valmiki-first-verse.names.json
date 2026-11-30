@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-11-26",
+  "names": {
+    "Valmiki": {
+      "say": "vaal-MEE-kee",
+      "ipa": "/vɑlˈmi ki/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit/Hindi वाल्मीकि (Vālmīki), stress on the long ī; Dictionary.com gives vahl-MEE-kee, but the Wiktionary page only has an audio file, so only one source gives the sound in text.",
+      "sources": [
+        {"title": "Dictionary.com: Valmiki", "url": "https://www.dictionary.com/browse/valmiki"},
+        {"title": "Wiktionary: Valmiki (audio only, no IPA)", "url": "https://en.wiktionary.org/wiki/Valmiki"}
+      ]
+    },
+    "The": {
+      "say": "the",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (start of the title 'The Ramayana'); no web check needed. Do not use the respelling 'thuh': the voice reads it as 'th-uh' with a hard th.",
+      "sources": []
+    },
+    "Ramayana": {
+      "say": "raa-MAA-yun",
+      "ipa": "/rɑˈmɑ jə nə/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit रामायण (Rāmāyaṇa); Dictionary.com (US) stresses the second syllable (rah-MAH-yuh-nuh), Collins gives /rɑːˈmaɪənə/, Vocabulary.com stresses the first (/ˈrɑməˌjɑnə/); the Hindi form drops the final a, hence raa-MAA-yun.",
+      "sources": [
+        {"title": "Dictionary.com: Ramayana", "url": "https://www.dictionary.com/browse/ramayana"},
+        {"title": "Vocabulary.com: Ramayana", "url": "https://www.vocabulary.com/dictionary/Ramayana"},
+        {"title": "Wiktionary: Ramayana (audio only, no IPA)", "url": "https://en.wiktionary.org/wiki/Ramayana"}
+      ]
+    },
+    "Tamasa": {
+      "say": "tum-SAA",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Sanskrit तमसा/तामसा, the river now called Tamsa or Tons; no dictionary or pronunciation page I opened gives its sound (Wiktionary has no entry), so tum-SAA is my Hindi-style reading (a-vowels short, final long aa), not a sourced one.",
+      "sources": [
+        {"title": "Wikipedia: Tamsa River (name only, no pronunciation)", "url": "https://en.wikipedia.org/wiki/Tamsa_River"}
+      ]
+    }
+  }
+}

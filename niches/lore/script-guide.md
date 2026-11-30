@@ -198,6 +198,19 @@ The script is heard once, at speed, often without sound-on attention. Write for 
 - **Tense:** past tense for the story; present tense only for the verdict's "they will say" and
   the moral.
 
+### Tell it as a story, true to the source (owner, 2026-11-30)
+The dossier gives the facts, not the sentences. A script that copies its lines (or the
+translation's wording) and links them with "then" and "so" is a summary; it loses the viewer.
+Retell each moment the way a storyteller would, in fresh words, and keep every fact, the order of
+events and the emotions the text states.
+- **Open inside the moment**, let the stakes rise, give each turn its feeling, land the payoff.
+- **Use the source's own vivid details**: they are the best story material and they are true.
+- **Change the words, never the facts.** No swapped terms, no added titles, numbers or labels the
+  dossier lacks, no moved time, place or order, no invented feelings, motives or speeches. A figure
+  feels what the text says and says only what the text has them say, in our words.
+- **Fact pass:** before showing the script, match every sentence to its dossier line and check who,
+  what, when and where; list it under Sources.
+
 ---
 
 ## 7. Tone and respect
@@ -274,6 +287,8 @@ What makes it work:
 | Ending on a question or "follow for more" | End on the verdict or moral; the outro follows |
 | Over 105 words | Cut escalation first, never the hook or verdict |
 | A line nobody can paint | Replace it with a concrete moment from the source |
+| The dossier's lines copied and chained with "then", "so" | Retell the moment in fresh words: scene, stakes, feeling, payoff (section 6) |
+| A fact bent for the story (a swapped term, an added title or number, a moved time or place) | Match each sentence to its dossier line; change the words, never the fact |
 
 ---
 
@@ -317,6 +332,8 @@ remember (see `kumbhakarna-loyalty.md`). The worksheet can sit below those lines
 - [ ] 90-135 words in total; `check-script` estimate is within 35-70 s.
 - [ ] No intro or outro words in the narration.
 - [ ] Every factual line traces to a source listed under `## Sources`, opened in this session.
+- [ ] Reads as a story told in fresh words, not the dossier's lines in a row; it keeps the source's vivid details and the emotions it states.
+- [ ] Fact pass done: every sentence matches its dossier line (who, what, when, where); no swapped term, added title or number, moved time or place, or invented feeling.
 - [ ] Every later version is labelled; interpretations sound like interpretations.
 - [ ] Has a verdict: "They will say X. The truth is Y."
 - [ ] At least one reversal or mirrored pair; the verdict calls back to the hook or origin.

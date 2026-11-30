@@ -3,7 +3,7 @@
 | File | What it is | Read it when |
 |---|---|---|
 | [pipeline-flow.md](pipeline-flow.md) | **The manual**: stages, gates, settings, commands, Studio buttons, which Claude model where, pre-publish checklist, lessons, what was decided against, where we are | Making a video |
-| [ui-app-design.md](ui-app-design.md) | **Pipeline Studio** design: local web UI (board, buttons, approvals, Claude runs), decisions, data model, screens, security, build plan | Building or changing the UI |
+| [ui-app-design.md](ui-app-design.md) | **LoreScroll Studios** design: local web UI (board, buttons, approvals, Claude runs), decisions, data model, screens, security, build plan | Building or changing the UI |
 | [project-status.md](project-status.md) | Running log of what was built, decided and tested (history; older sections are out of date by design) | Finding out why something is the way it is |
 | [credits-ledger.json](credits-ledger.json) | Every OpenArt credit and Studio Claude run, with its source; shown in Studio under Settings > Credit usage | Adding a spend made in chat |
 | [gilded-style-prompt.md](gilded-style-prompt.md) | Master prompt and settings for the gilded art style | Generating art in that style |

@@ -1,0 +1,25 @@
+{
+  "character": "brahma",
+  "sheet": "brahma-wardrobe-v1.png",
+  "made": "2026-11-26, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / valmiki-first-verse, history ouyizVCvLV4pb1gSvSaL, resource LNAi4XJdr8Zhu8TfNyED",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (12 pieces), named copies in items/",
+  "sets": {
+    "divine": "divine dress in white and pale gold (the plan's look for 7-brahma, 8-asks): dhoti-white-silk, sash-pale-gold, crown-gold-tiered",
+    "ritual": "ritual dress of the creator at the sacrifice, in crimson: dhoti-crimson, shawl-crimson, girdle-gold-plaques",
+    "shared": "lotus-pink, palm-leaf-vedas, water-pot-gold, crystal-beads, armlet-gold-left, armlet-gold-right"
+  },
+  "items": {
+    "dhoti-white-silk": { "file": "items/dhoti-white-silk.png", "kind": "garment", "set": "divine", "description": "Long wrap of white silk (reads warm cream) with front pleats and a broad pale-gold border at the hem (came out about calf-length)", "basis": "design choice from the approved storyboard plan (7-brahma, 8-asks: 'in white', 'white garment'); the text gives no clothing [S1 1.2.5]" },
+    "sash-pale-gold": { "file": "items/sash-pale-gold.png", "kind": "garment", "set": "divine", "description": "Long pale-gold silk sash with fringed ends, shown as a diagonal loop", "basis": "design choice from the approved storyboard plan (7-brahma, 8-asks: 'a pale gold sash')" },
+    "crown-gold-tiered": { "file": "items/crown-gold-tiered.png", "kind": "jewellery", "set": "divine", "description": "Tall tiered gold crown tapering to a lotus-bud finial, set with pale-blue teardrop gems", "basis": "design choice (traditional iconography of a god); no crown in the text" },
+    "dhoti-crimson": { "file": "items/dhoti-crimson.png", "kind": "garment", "set": "ritual", "description": "Wrap of deep crimson-red silk with front pleats and a narrow gold border (came out about calf-length)", "basis": "design choice (a second outfit, owner's wardrobe rule); not in the text" },
+    "shawl-crimson": { "file": "items/shawl-crimson.png", "kind": "garment", "set": "ritual", "description": "Crimson-red silk upper shawl with a narrow gold border, draped (reads like a short shoulder cape)", "basis": "design choice; not in the text" },
+    "girdle-gold-plaques": { "file": "items/girdle-gold-plaques.png", "kind": "jewellery", "set": "ritual", "description": "Broad waist girdle of linked gold lotus plaques with a hanging gold fringe", "basis": "design choice; not in the text" },
+    "lotus-pink": { "file": "items/lotus-pink.png", "kind": "prop", "set": "shared", "description": "Open pink lotus on a long green stem (the cut carries a tiny speck of the crimson dhoti hem at its top-right corner)", "basis": "design choice (traditional iconography of Brahma); not in the text, which names no held object [S1 1.2.5]" },
+    "palm-leaf-vedas": { "file": "items/palm-leaf-vedas.png", "kind": "prop", "set": "shared", "description": "Bound palm-leaf manuscript between carved dark wooden covers, tied with red string", "basis": "design choice (traditional iconography: the Vedas); not in the text" },
+    "water-pot-gold": { "file": "items/water-pot-gold.png", "kind": "prop", "set": "shared", "description": "Polished gold water pot with a slim spout and an arched handle", "basis": "design choice (traditional iconography); kept gold so it never reads as Valmiki's dark gourd pot" },
+    "crystal-beads": { "file": "items/crystal-beads.png", "kind": "jewellery", "set": "shared", "description": "Loop of clear crystal prayer beads with a small gold tassel", "basis": "design choice (traditional iconography); crystal so it never reads as Valmiki's brown rudraksha" },
+    "armlet-gold-left": { "file": "items/armlet-gold-left.png", "kind": "jewellery", "set": "shared", "description": "Broad gold armlet with a raised lotus motif (one of a pair)", "basis": "design choice; not in the text" },
+    "armlet-gold-right": { "file": "items/armlet-gold-right.png", "kind": "jewellery", "set": "shared", "description": "Broad gold armlet with a raised lotus motif (one of a pair)", "basis": "design choice; not in the text" }
+  }
+}

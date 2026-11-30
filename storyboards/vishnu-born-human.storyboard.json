@@ -1,0 +1,452 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Vishnu Born Human",
+    "slug": "vishnu-born-human",
+    "niche": "ramayan",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/vishnu-born-human/music-ramayan-score-s6445-72s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "bm_lewis",
+      "speed": 0.94,
+      "lang": "en-gb",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Why did a god have to be born as a man to stop Ravana?",
+      "durationSec": 5.1,
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-1-hook-lord.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-lord",
+          "brief": "Ravana, lord of the giants, seated enormous on a golden throne at the top of a wide dais in his vast court, his ten heads in one row under gold crowns set with rubies, front-on, painted as on his character sheet. Low heroic camera looking up at him. At the foot of the dais a few small gods and saints in pale robes shrink back, the sun-glow and the wind dimmed behind pillars to show that even they hold back in fear [S1 1.14.3]. Warm golden key light on Ravana, violet-indigo shadows in the hall. His faces sit in the upper two thirds of the frame, the bottom fifth left calm for captions. The golden throne is from [S1 6.60.2]; the court's architecture is a design choice.",
+          "figures": [
+            "Ravana"
+          ],
+          "clip": false,
+          "animate": "Ravana sits unmoving as his ten heads turn slowly, one by one, to look down at the small gods and saints, who shrink back and bow. Lamp flames flicker on the pillars, incense smoke drifts across the dais, and the camera pushes slowly up toward his central head."
+        },
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "lord",
+      "narration": "Ravana was the conqueror of the 3 worlds.",
+      "durationSec": 3.7,
+      "source": "Ravana, lord of the giants, torments gods and saints, made bold by a boon from Brahma — [S1] Valmiki, Ramayana (Griffith), 1.14.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-1-hook-lord.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-lord",
+          "brief": "Ravana, lord of the giants, seated enormous on a golden throne at the top of a wide dais in his vast court, his ten heads in one row under gold crowns set with rubies, front-on, painted as on his character sheet. Low heroic camera looking up at him. At the foot of the dais a few small gods and saints in pale robes shrink back, the sun-glow and the wind dimmed behind pillars to show that even they hold back in fear [S1 1.14.3]. Warm golden key light on Ravana, violet-indigo shadows in the hall. His faces sit in the upper two thirds of the frame, the bottom fifth left calm for captions. The golden throne is from [S1 6.60.2]; the court's architecture is a design choice.",
+          "figures": [
+            "Ravana"
+          ],
+          "clip": false,
+          "animate": "Ravana sits unmoving as his ten heads turn slowly, one by one, to look down at the small gods and saints, who shrink back and bow. Lamp flames flicker on the pillars, incense smoke drifts across the dais, and the camera pushes slowly up toward his central head."
+        },
+        "title": "CONQUEROR "
+      }
+    },
+    {
+      "id": "boon",
+      "narration": "Brahma had given him a boon.",
+      "durationSec": 2.8,
+      "source": "Ravana, lord of the giants, torments gods and saints, made bold by a boon from Brahma — [S1] Valmiki, Ramayana (Griffith), 1.14.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-2-boon-v2.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "2-boon",
+          "brief": "Dusk on a bare forest plateau. Ravana kneels in the lower foreground before a blazing sacrificial fire, palms joined, his ten heads bowed in a row, painted as on his character sheet (ruby-and-gold crowns, bronze skin). Opposite him, above the flames, Brahma stands in glowing light with his four faces and four arms as on his sheet, one right hand raised in blessing: the giver of the boon, who agrees to what Ravana asks [S1 1.14.4]. Smoke and sparks rise between them. Warm golden light from Brahma and the fire, violet-indigo shadows in the trees. Brahma's faces and Ravana's heads sit above the bottom fifth, which stays calm for captions. Ravana's penance at a fire is from the Sanskrit of Book 7 (my reading only, [S2 7.10]); the place is a design choice.",
+          "figures": [
+            "Brahma",
+            "Ravana"
+          ],
+          "clip": true,
+          "animate": "Brahma raises his hand and light spreads from it over the kneeling Ravana, whose ten heads lift slowly toward him. Flames lean and roar, sparks and smoke spiral upward, trees bend in the heat and the sky darkens to dusk as the camera pushes in between the two."
+        },
+        "title": "A BOON",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "asked",
+      "narration": "Ravana asked to be safe from demons, gods, heavenly weapons and spirits, and Brahma agreed.",
+      "durationSec": 6.2,
+      "source": "The full boon in Book 1: Ravana asked to be safe from demons, gods, heavenly bards and spirits, and Brahma agreed; in his scorn he never named man — [S1] 1.14.4; Sanskrit: gandharvas, yakshas, gods, danavas, rakshasas, [S2] 1.15.13-14 (the verse). The lists differ between tellings, see the dossier's \"Versions that disagree\"",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-2-boon-v2.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "2-boon",
+          "brief": "Dusk on a bare forest plateau. Ravana kneels in the lower foreground before a blazing sacrificial fire, palms joined, his ten heads bowed in a row, painted as on his character sheet (ruby-and-gold crowns, bronze skin). Opposite him, above the flames, Brahma stands in glowing light with his four faces and four arms as on his sheet, one right hand raised in blessing: the giver of the boon, who agrees to what Ravana asks [S1 1.14.4]. Smoke and sparks rise between them. Warm golden light from Brahma and the fire, violet-indigo shadows in the trees. Brahma's faces and Ravana's heads sit above the bottom fifth, which stays calm for captions. Ravana's penance at a fire is from the Sanskrit of Book 7 (my reading only, [S2 7.10]); the place is a design choice.",
+          "figures": [
+            "Brahma",
+            "Ravana"
+          ],
+          "clip": true,
+          "animate": "Brahma raises his hand and light spreads from it over the kneeling Ravana, whose ten heads lift slowly toward him. Flames lean and roar, sparks and smoke spiral upward, trees bend in the heat and the sky darkens to dusk as the camera pushes in between the two."
+        }
+      }
+    },
+    {
+      "id": "scorn",
+      "narration": "But in his scorn, he never named MAN.",
+      "durationSec": 3.5,
+      "source": "The full boon in Book 1: Ravana asked to be safe from demons, gods, heavenly bards and spirits, and Brahma agreed; in his scorn he never named man — [S1] 1.14.4; Sanskrit: gandharvas, yakshas, gods, danavas, rakshasas, [S2] 1.15.13-14 (the verse). The lists differ between tellings, see the dossier's \"Versions that disagree\"",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-3-scorn.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-scorn",
+          "brief": "Ravana in close three-quarter view on a dusk terrace of his palace, his ten heads in a row with lips curled in scorn, chins raised, eyes looking away and down, painted as on his character sheet. Far below him on the terrace steps, small and ignored in the lower distance, stands one lone ordinary man in plain undyed cloth, bare-headed, dark-haired, empty-handed, a quiet figure the giants overlook. Warm golden key light on Ravana's faces, violet-indigo shadows, the man half in shade. Ravana's heads sit in the upper two thirds; the small man stays above the bottom fifth. The man is a symbol of the unnamed 'man' and a design choice; the text names no such figure. Composition for the camera: Ravana fills the upper half and the lone man stands clearly visible, small and lit, in the lower third, with open steps between them, so the camera can travel down from Ravana to the man at the verdict.",
+          "figures": [
+            "Ravana"
+          ],
+          "clip": false,
+          "animate": "Ravana's ten heads turn away one after another with a sneer, and his crowns catch the light. Far below, the lone man stands still and looks up, his cloth stirring in the evening wind. Banners ripple on the terrace, a few swallows cross the dusk sky, and the camera slowly pulls back."
+        },
+        "title": "तेन गन्धर्वयक्षाणां देवदानवरक्षसाम् । अवध्योऽस्मीति वागुक्ता तथेत्युक्तं च तन्मया॥",
+        "textPosition": "middle",
+        "caption": "नाकीर्तयदवज्ञानात् तद् रक्षो मानुषांस्तदा । तस्मात् स मानुषाद् वध्यो मृत्युर्नान्योऽस्य विद्यते॥"
+      }
+    },
+    {
+      "id": "torment",
+      "narration": "Then he started tormenting gods and saints.",
+      "durationSec": 3.1,
+      "source": "Ravana, lord of the giants, torments gods and saints, made bold by a boon from Brahma — [S1] Valmiki, Ramayana (Griffith), 1.14.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-4-torment.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "4-torment",
+          "brief": "A forest hermitage at dusk. Ravana strides in the centre foreground, painted as on his character sheet, ten heads and ruby-and-gold crowns, his arm sweeping out over the scene. Behind him a band of giants (rakshasas), each fully described here: broad, grey-violet skin, shaggy black hair, iron collars and rough dark leather, no resemblance to Ravana. They tip over a sacrificial fire and scatter the offerings. Saints in ochre robes with white beards flee with their hands raised, and a few gods in pale robes stand small in the sky, the sun dimmed by smoke and the trees bending under a hard wind [S1 1.14.3]. Violence only by its moment: no wounds, no blood. Warm firelight, violet-indigo shadows; heads above the bottom fifth. The hermitage is a design choice.",
+          "figures": [
+            "Ravana"
+          ],
+          "clip": false,
+          "animate": "Ravana strides forward and sweeps his arm as the giants behind him overturn the sacrificial fire; the saints in ochre flee with their robes flying and the small gods in the sky draw back. Smoke rolls across the grove, sparks fly, the trees bend in a hard wind and the camera pushes in on Ravana."
+        },
+        "title": "TORMENTING GODS AND SAINTS"
+      }
+    },
+    {
+      "id": "begged",
+      "narration": "They begged Brahma for a cure.",
+      "durationSec": 2.8,
+      "source": "The gods go to Brahma and ask for a cure; Brahma finds one way, that only a man can kill him — [S1] 1.14.3-1.14.4",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-5-plea.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-plea",
+          "brief": "Brahma stands in the upper centre of a bright cloud hall, wearing the white silk dhoti, pale-gold sash and tiered gold crown of his divine look, four faces and four arms as on his sheet, one hand raised in thought as he considers. Below him the gods kneel in a half circle with hands joined, led by Indra: deep olive-brown skin, silver-blue crown, sky-blue robe, bare hands, fully described here and never like Brahma's golden skin and gold crown. Behind Indra a few other gods in varied colours (coral, jade, ivory), smaller. Warm golden light from Brahma, violet-indigo shadows in the clouds. Brahma's faces and Indra's face sit above the bottom fifth, which stays calm for captions. Brahma's seat and the hall are design choices; the text names only the gods led by Indra and Brahma's thought [S1 1.14.3-1.14.4]. Composition for the camera: Brahma's raised hand is clearly readable in the upper centre, so the camera can push in on it at the verdict.",
+          "figures": [
+            "Brahma",
+            "Indra"
+          ],
+          "clip": false,
+          "wear": {
+            "Brahma": [
+              "dhoti-white-silk",
+              "sash-pale-gold",
+              "crown-gold-tiered"
+            ]
+          },
+          "animate": "The kneeling gods bow and plead with joined hands while Indra lifts his face to Brahma. Brahma's four faces turn thoughtfully and then one hand rises as if a way has been found. Clouds drift through the hall, a soft golden light pulses around him, and the camera slowly rises toward his faces."
+        }
+      }
+    },
+    {
+      "id": "oneway",
+      "narration": "Brahma found one way: only a man could kill him.",
+      "durationSec": 4.3,
+      "source": "The gods go to Brahma and ask for a cure; Brahma finds one way, that only a man can kill him — [S1] 1.14.3-1.14.4",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-5-plea.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-plea",
+          "brief": "Brahma stands in the upper centre of a bright cloud hall, wearing the white silk dhoti, pale-gold sash and tiered gold crown of his divine look, four faces and four arms as on his sheet, one hand raised in thought as he considers. Below him the gods kneel in a half circle with hands joined, led by Indra: deep olive-brown skin, silver-blue crown, sky-blue robe, bare hands, fully described here and never like Brahma's golden skin and gold crown. Behind Indra a few other gods in varied colours (coral, jade, ivory), smaller. Warm golden light from Brahma, violet-indigo shadows in the clouds. Brahma's faces and Indra's face sit above the bottom fifth, which stays calm for captions. Brahma's seat and the hall are design choices; the text names only the gods led by Indra and Brahma's thought [S1 1.14.3-1.14.4]. Composition for the camera: Brahma's raised hand is clearly readable in the upper centre, so the camera can push in on it at the verdict.",
+          "figures": [
+            "Brahma",
+            "Indra"
+          ],
+          "clip": false,
+          "wear": {
+            "Brahma": [
+              "dhoti-white-silk",
+              "sash-pale-gold",
+              "crown-gold-tiered"
+            ]
+          },
+          "animate": "The kneeling gods bow and plead with joined hands while Indra lifts his face to Brahma. Brahma's four faces turn thoughtfully and then one hand rises as if a way has been found. Clouds drift through the hall, a soft golden light pulses around him, and the camera slowly rises toward his faces."
+        }
+      }
+    },
+    {
+      "id": "vishnu-asked",
+      "narration": "So the gods asked Lord Vishnu to be born a man.",
+      "durationSec": 4.7,
+      "source": "The gods ask Vishnu to be born as a man and slay Ravana; Vishnu agrees — [S1] 1.14.5-1.14.8",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-6-vishnu.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "6-vishnu",
+          "brief": "Vishnu descends through bright clouds riding his great eagle (a huge golden-brown eagle with wide spread wings, fully described here), crowned with glory like a flame, in saffron robes, bracelets of fine gold, holding the shell, the mace and the discus in his hands, lotus-eyed [S1 1.14.4, 1.15.1]. His skin colour is not in the text: a design choice (deep cool slate-blue, distinct from Brahma's gold and Ravana's bronze). Below him, Indra (deep olive-brown skin, silver-blue crown, sky-blue robe) and the gods kneel and look up with joined hands. Camera low looking up, warm golden light from Vishnu, violet-indigo shadows. Vishnu's face sits in the upper half, the bottom fifth left calm for captions.",
+          "figures": [
+            "Vishnu",
+            "Indra"
+          ],
+          "clip": true,
+          "wear": {
+            "Vishnu": [
+              "robe-saffron",
+              "crown-gold-flame",
+              "bracelets-gold",
+              "shell",
+              "mace",
+              "discus"
+            ]
+          },
+          "animate": "The eagle glides down through the clouds, wings beating slowly, and Vishnu lowers an open hand toward the kneeling gods, who look up as he listens and then nods. His saffron robe and the eagle's feathers ripple, clouds stream past, light blooms around his crown, and the camera tilts up to follow him."
+        },
+        "title": "LORD VISHNU"
+      }
+    },
+    {
+      "id": "agreed",
+      "narration": "He agreed.",
+      "durationSec": 1.2,
+      "source": "The gods ask Vishnu to be born as a man and slay Ravana; Vishnu agrees — [S1] 1.14.5-1.14.8",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-6-vishnu.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "6-vishnu",
+          "brief": "Vishnu descends through bright clouds riding his great eagle (a huge golden-brown eagle with wide spread wings, fully described here), crowned with glory like a flame, in saffron robes, bracelets of fine gold, holding the shell, the mace and the discus in his hands, lotus-eyed [S1 1.14.4, 1.15.1]. His skin colour is not in the text: a design choice (deep cool slate-blue, distinct from Brahma's gold and Ravana's bronze). Below him, Indra (deep olive-brown skin, silver-blue crown, sky-blue robe) and the gods kneel and look up with joined hands. Camera low looking up, warm golden light from Vishnu, violet-indigo shadows. Vishnu's face sits in the upper half, the bottom fifth left calm for captions.",
+          "figures": [
+            "Vishnu",
+            "Indra"
+          ],
+          "clip": true,
+          "wear": {
+            "Vishnu": [
+              "robe-saffron",
+              "crown-gold-flame",
+              "bracelets-gold",
+              "shell",
+              "mace",
+              "discus"
+            ]
+          },
+          "animate": "The eagle glides down through the clouds, wings beating slowly, and Vishnu lowers an open hand toward the kneeling gods, who look up as he listens and then nods. His saffron robe and the eagle's feathers ripple, clouds stream past, light blooms around his crown, and the camera tilts up to follow him."
+        }
+      }
+    },
+    {
+      "id": "born",
+      "narration": "Rama was born as Vishnu's 7th avatar.",
+      "durationSec": 3.1,
+      "source": "Rama is born from half of Vishnu's vigour — [S1] 1.19.1",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-7-rama-born.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "7-rama-born",
+          "brief": "A palace chamber at dawn in Ayodhya. Queen Kausalya (warm medium-brown skin, dark hair coiled with a gold pin, a rose-and-ivory sari, gold bangles; fully described here and never like Rama) sits holding the newborn Rama in her arms and looks down at him with tender joy. The infant is lotus-eyed, with red lips and heavenly marks of grace [S1 1.19.1]; his skin colour is not in the text (design choice, a soft warm tone). A few maids in soft focus behind her, brass lamps still burning, a lattice window with the first sunrise. Camera slightly above, close. Warm golden dawn light, violet-indigo shadows. Faces above the bottom fifth. The chamber is a design choice.",
+          "figures": [
+            "Rama",
+            "Kausalya"
+          ],
+          "clip": false,
+          "animate": "Kausalya lifts the newborn Rama a little and smiles at him as he opens his lotus eyes and stirs, one tiny hand reaching out. The maids behind her bow with joined hands. Lamp flames flutter, sheer curtains drift in the morning breeze, sunlight spreads across the floor, and the camera slowly pushes in."
+        },
+        "title": "7TH AVATAR"
+      }
+    },
+    {
+      "id": "years",
+      "narration": "Years later, in the final battle with Rama, Ravana remembered Brahma's words.",
+      "durationSec": 5.1,
+      "source": "Years later, in the war, Ravana remembers he is safe from gods and demons but not from man — [S1] 6.60.2",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-8-remember-v2.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "8-remember",
+          "brief": "The war before Lanka at dusk: the moment Rama's arrows beat Ravana back, before he remembers Brahma's words, safe from gods and demons but not from man [S1 6.60.2]. Ravana, as on his character sheet with exactly ten crowned heads and two arms, in his battle dress, stands on a tall golden war chariot drawn by black horses in the upper right, bow lowered, recoiling, dread dawning on his faces. Rama, as on his character sheet, in his forest-exile bark dress, stands on the ground in the left middle ground drawing his great bow; a volley of his arrows strikes the chariot. Lanka's walls and ancient South Indian temple towers in the haze, dust and war smoke, no other figures nearby, no blood. Warm golden light from the low sun on Ravana's faces, violet-indigo shadows; faces above the bottom fifth. In Griffith 6.59.17-18 Rama fights from Hanuman's back and his arrows kill the driver and horses and shatter the chariot (read in the source library; not in the dossier); this painting, made at the owner's request, shows Rama on foot and the chariot whole. The chariot, horses, banner and both outfits are design choices.",
+          "figures": [
+            "Ravana",
+            "Rama"
+          ],
+          "clip": true,
+          "animate": "Story: in the war Rama's arrows beat Ravana back, and he remembers Brahma's words: safe from gods and demons, not from man. Rama looses arrows that streak into the chariot; the horses rear; Ravana's heads lower, then lift as dread dawns, his hand tight on his bow. The banner whips, dust and smoke roll, embers drift. Slow push-in to his central face.",
+          "wear": {
+            "Ravana": [
+              "cuirass-black-scale",
+              "dhoti-black-battle",
+              "belt-war-crescent",
+              "bow-black-horn"
+            ],
+            "Rama": [
+              "wrap-bark-cloth",
+              "upper-cloth-bark",
+              "belt-fibre-cord",
+              "bracer-leather",
+              "quiver-arrows",
+              "bow-great"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "safe",
+      "narration": "Safe from gods and demons, but not from man.",
+      "durationSec": 3.9,
+      "source": "Years later, in the war, Ravana remembers he is safe from gods and demons but not from man — [S1] 6.60.2",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-8-remember-v2.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "8-remember",
+          "brief": "The war before Lanka at dusk: the moment Rama's arrows beat Ravana back, before he remembers Brahma's words, safe from gods and demons but not from man [S1 6.60.2]. Ravana, as on his character sheet with exactly ten crowned heads and two arms, in his battle dress, stands on a tall golden war chariot drawn by black horses in the upper right, bow lowered, recoiling, dread dawning on his faces. Rama, as on his character sheet, in his forest-exile bark dress, stands on the ground in the left middle ground drawing his great bow; a volley of his arrows strikes the chariot. Lanka's walls and ancient South Indian temple towers in the haze, dust and war smoke, no other figures nearby, no blood. Warm golden light from the low sun on Ravana's faces, violet-indigo shadows; faces above the bottom fifth. In Griffith 6.59.17-18 Rama fights from Hanuman's back and his arrows kill the driver and horses and shatter the chariot (read in the source library; not in the dossier); this painting, made at the owner's request, shows Rama on foot and the chariot whole. The chariot, horses, banner and both outfits are design choices.",
+          "figures": [
+            "Ravana",
+            "Rama"
+          ],
+          "clip": true,
+          "animate": "Story: in the war Rama's arrows beat Ravana back, and he remembers Brahma's words: safe from gods and demons, not from man. Rama looses arrows that streak into the chariot; the horses rear; Ravana's heads lower, then lift as dread dawns, his hand tight on his bow. The banner whips, dust and smoke roll, embers drift. Slow push-in to his central face.",
+          "wear": {
+            "Ravana": [
+              "cuirass-black-scale",
+              "dhoti-black-battle",
+              "belt-war-crescent",
+              "bow-black-horn"
+            ],
+            "Rama": [
+              "wrap-bark-cloth",
+              "upper-cloth-bark",
+              "belt-fibre-cord",
+              "bracer-leather",
+              "quiver-arrows",
+              "bow-great"
+            ]
+          }
+        },
+        "title": "NOT FROM MAN"
+      }
+    },
+    {
+      "id": "loophole",
+      "narration": "They will say the gods found a loophole.",
+      "durationSec": 3.5,
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-5-plea.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-plea",
+          "brief": "Brahma stands in the upper centre of a bright cloud hall, wearing the white silk dhoti, pale-gold sash and tiered gold crown of his divine look, four faces and four arms as on his sheet, one hand raised in thought as he considers. Below him the gods kneel in a half circle with hands joined, led by Indra: deep olive-brown skin, silver-blue crown, sky-blue robe, bare hands, fully described here and never like Brahma's golden skin and gold crown. Behind Indra a few other gods in varied colours (coral, jade, ivory), smaller. Warm golden light from Brahma, violet-indigo shadows in the clouds. Brahma's faces and Indra's face sit above the bottom fifth, which stays calm for captions. Brahma's seat and the hall are design choices; the text names only the gods led by Indra and Brahma's thought [S1 1.14.3-1.14.4]. Composition for the camera: Brahma's raised hand is clearly readable in the upper centre, so the camera can push in on it at the verdict.",
+          "figures": [
+            "Brahma",
+            "Indra"
+          ],
+          "clip": false,
+          "wear": {
+            "Brahma": [
+              "dhoti-white-silk",
+              "sash-pale-gold",
+              "crown-gold-tiered"
+            ]
+          },
+          "animate": "The kneeling gods bow and plead with joined hands while Indra lifts his face to Brahma. Brahma's four faces turn thoughtfully and then one hand rises as if a way has been found. Clouds drift through the hall, a soft golden light pulses around him, and the camera slowly rises toward his faces."
+        }
+      }
+    },
+    {
+      "id": "truth",
+      "narration": "The truth is, Ravana left it open himself.",
+      "durationSec": 3.5,
+      "source": "Verdict and callback (the narrator's reading, not a quote): Ravana himself left men out, so the gap was his own — [S1] 1.14.4; [S2] 7.10.19-20 (not used in the narration)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-3-scorn.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-scorn",
+          "brief": "Ravana in close three-quarter view on a dusk terrace of his palace, his ten heads in a row with lips curled in scorn, chins raised, eyes looking away and down, painted as on his character sheet. Far below him on the terrace steps, small and ignored in the lower distance, stands one lone ordinary man in plain undyed cloth, bare-headed, dark-haired, empty-handed, a quiet figure the giants overlook. Warm golden key light on Ravana's faces, violet-indigo shadows, the man half in shade. Ravana's heads sit in the upper two thirds; the small man stays above the bottom fifth. The man is a symbol of the unnamed 'man' and a design choice; the text names no such figure. Composition for the camera: Ravana fills the upper half and the lone man stands clearly visible, small and lit, in the lower third, with open steps between them, so the camera can travel down from Ravana to the man at the verdict.",
+          "figures": [
+            "Ravana"
+          ],
+          "clip": false,
+          "animate": "Ravana's ten heads turn away one after another with a sneer, and his crowns catch the light. Far below, the lone man stands still and looks up, his cloth stirring in the evening wind. Banners ripple on the terrace, a few swallows cross the dusk sky, and the camera slowly pulls back."
+        }
+      }
+    },
+    {
+      "id": "unsaid",
+      "narration": "One word left unsaid, which led to Ravana's end.",
+      "durationSec": 3.9,
+      "source": "Verdict and callback (the narrator's reading, not a quote): Ravana himself left men out, so the gap was his own — [S1] 1.14.4; [S2] 7.10.19-20 (not used in the narration)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishnu-born-human/clip-scene-3-scorn.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-scorn",
+          "brief": "Ravana in close three-quarter view on a dusk terrace of his palace, his ten heads in a row with lips curled in scorn, chins raised, eyes looking away and down, painted as on his character sheet. Far below him on the terrace steps, small and ignored in the lower distance, stands one lone ordinary man in plain undyed cloth, bare-headed, dark-haired, empty-handed, a quiet figure the giants overlook. Warm golden key light on Ravana's faces, violet-indigo shadows, the man half in shade. Ravana's heads sit in the upper two thirds; the small man stays above the bottom fifth. The man is a symbol of the unnamed 'man' and a design choice; the text names no such figure. Composition for the camera: Ravana fills the upper half and the lone man stands clearly visible, small and lit, in the lower third, with open steps between them, so the camera can travel down from Ravana to the man at the verdict.",
+          "figures": [
+            "Ravana"
+          ],
+          "clip": false,
+          "animate": "Ravana's ten heads turn away one after another with a sneer, and his crowns catch the light. Far below, the lone man stands still and looks up, his cloth stirring in the evening wind. Banners ripple on the terrace, a few swallows cross the dusk sky, and the camera slowly pulls back."
+        }
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "This is Ramayan: The Why.",
+      "durationSec": 5.3
+    }
+  ]
+}

@@ -44,33 +44,51 @@ is about exactly that ("Valmiki never says why...").
 
 ## 2. The shape of a video
 
-Every short runs **35-70 seconds** (config `minSec`/`maxSec`). The intro is added automatically by
-the voice step; the script never contains its words. **There is no outro for now** (owner,
-2026-11-26): the video ends on the last story line.
+Aim for **about 60-70 seconds**, a little past a minute, so the story has room for one more beat
+(owner, 2026-11-26); `check-script` allows 45-75 s in total (config `minSec`/`maxSec`). **There is no intro**:
+the video opens on the hook. **The ending** (owner, 2026-11-28): the script's last line is a **callback** to
+the opening image (beat 8), then the voice step adds 1 s of silence and the fixed tag "This is Ramayan: The
+Why." over the Ramayan logo video. The script never contains the tag.
 
 | Part | Who makes it | Words |
 |---|---|---|
-| **Intro**: lore's question-mark video, "Have you ever wondered why?", 0.4 s pause (about 2.1 s) | automatic | 0 |
-| **Hook** | script | 8-16 |
+| **Hook**: the first words of the video, over its strongest painting | script | 8-16 |
 | Pause (a storyboard scene with empty narration, title on screen) | storyboard | 0 |
-| **Story beats**: origin → choice → escalation → climax → reframe | script | 60-85 |
-| **Verdict + moral** (the last thing heard) | script | 15-20 |
+| **Story beats**: origin → choice → escalation → climax → reframe | script | 100-115 |
+| **Verdict** | script | 12-18 |
+| **Callback**: the last line, back to the opening image | script | 6-12 |
+| **Tag**: 1 s pause, Ramayan logo video, "This is Ramayan: The Why." (about 6 s) | automatic | 0 |
 
-**Word budget: about 90-135 words**, hook included (af_nicole at speed 1.2; config
-`wordsPerSecond` 2.4). With no outro there are about 5 seconds to spare compared with lore, but
-the `check-script` estimate is the judge: keep it inside 35-70 s.
+**Word budget: about 130-155 words**, hook and callback included (bm_lewis at speed 0.94; config
+`wordsPerSecond` 2.6, from the voice samples, to check after the first real voice run). `check-script`'s
+estimate, tag included: 130 words ≈ 62 s, 140 ≈ 67 s, 150 ≈ 71 s, 160 ≈ 76 s (75 s is the limit). The extra time over a lore short goes to **the story**: a second escalation step, the other
+side's words, or the scene right after the choice. Never to padding or a longer hook.
 
 ---
 
 ## 3. The beats
 
-Eight beats. Short topics can merge two, but the order never changes and the hook, the choice and
-the verdict are never cut.
+Eight beats. Short topics can merge two, but the order never changes and the hook, the choice, the
+verdict and the callback are never cut.
 
-### Beat 1: Hook (1 sentence, 16 words or fewer)
-- **Job:** set the famous moment against the question nobody asks. It follows "Have you ever
-  wondered why?", so it can start "Why ...". Don't repeat "wondered".
+### Beat 1: Hook (one Why question, 16 words or fewer)
+- **Always a Why question (owner, 2026-11-30).** The series is "Ramayan: The Why", so every video
+  opens with one question that starts with "Why" and ends with "?". `check-script` refuses anything
+  else (`format.hookStartsWith`). No statement first, no "Was...?", "Who...?" or "What...?".
+- **Job:** a question so interesting the viewer has to stay for the answer. There is no intro: the
+  hook is the first thing heard, so it must grab in the first two seconds.
 - Name the character in the first five words.
+- **What makes a Why compelling** (aim for at least two):
+  - **A paradox or contradiction** inside the question: two true things that seem not to fit
+    ("Why did King Dasharatha believe one arrow, shot in his youth, would kill him?").
+  - **High stakes or a shock word** the viewer did not expect: a killing, a curse, a lie, an exile.
+  - **A gap in what everyone knows**: the famous moment plus the reason nobody asks about.
+  - **Specific, concrete words** (an arrow, a sound in the dark, golden sandals), not abstractions
+    ("his fate", "a big mistake").
+  - **Answerable only by this video**: the answer is the reason the source gives, which the verdict
+    pays off. Never a question the text cannot answer, and never one that bends a fact to sound bigger.
+- Weak: "Why did Dasharatha die in grief?" (everyone already thinks they know: Rama left). Strong: the
+  same story asked from the angle nobody expects.
 - Picture: open on the strongest painting, never a title card.
 
 ### Beat 2: Origin (1-2 sentences, 6-15 words)
@@ -99,27 +117,36 @@ the verdict are never cut.
 - **Explain, don't excuse:** *"The truth is, she was persuaded"* is fine. *"The truth is, she was
   innocent"* is a judgment the text doesn't make.
 
-### Beat 8: Moral (1 line, optional)
-- One sentence that works as a caption on its own, about people, not only the story. With no
-  outro, the verdict or the moral is the last thing heard: make it land. Never end on a question
-  or a call to action.
+### Beat 8: Callback (1 short line, the last line of the script; owner, 2026-11-28)
+- **Job:** close the loop. Name the opening image again and say what it started (or ended), so the
+  viewer gets the "that's why" as the video ends: *"And that's how the Ramayana began, with a cry."*
+  Then the tag follows: "This is Ramayan: The Why."
+- The image must be in the story (the dossier), not a new fact or a new metaphor: Valmiki's "cry" is
+  the hen's cry that moved him to the verse.
+- "And that's how [it] began/ended, with [the image]." is the usual shape, not a template. Vary it
+  across the series: *"It all began with a cry."*, *"Fourteen years of exile, and it began with a
+  whisper."*
+- It replaces the old separate moral (the callback does that job). Never end on a question or a call
+  to action; the tag already names the series.
 
 ---
 
 ## 4. Hook patterns
 
-All 16 words or fewer; all name the character.
+Every hook is one question that starts with "Why" and ends with "?" (owner, 2026-11-30); 16 words or
+fewer; names the character in the first five words.
 
 | Pattern | Shape | Example (topic ideas, unverified) |
 |---|---|---|
-| Why + the choice | Why did [character] [famous act]? | *Why did Kaikeyi demand Rama's exile?* |
-| First, then | [Character] was [A] at first. Why [B]? | *Kaikeyi was overjoyed at first. Why did she demand the exile?* |
-| Knew it | Why did [character] do it, knowing [cost]? | *Why did Maricha become the golden deer, knowing it would kill him?* |
-| Who talked them into it | [Famous act]. But who talked [them] into it? | *Ravana took Sita. But who talked him into it?* |
-| Why + the famous detail | Why does/did [character] [famous detail]? | *Why did Hanuman carry the whole mountain?* |
-| Never in Valmiki | Was [famous detail] really in the Ramayana? | *Was Ahalya really turned to stone?* |
+| The paradox | Why did [character] [act] when [what makes it strange]? | *Why did Kaikeyi, overjoyed at Rama's crowning, demand his exile hours later?* |
+| Knew the cost | Why did [character] do it, knowing [cost]? | *Why did Maricha become the golden deer, knowing it would kill him?* |
+| The hidden cause | Why did [famous outcome] really begin with [small, concrete thing]? | *Why did King Dasharatha's death begin with a sound in the dark?* |
+| The one who pushed | Why did [character] [act], and who talked them into it? | *Why did Ravana take Sita, when his own uncle begged him not to?* |
+| The famous detail | Why did [character] [famous detail]? | *Why did Hanuman carry the whole mountain?* |
+| Not in Valmiki | Why does everyone believe [detail] Valmiki never wrote? | *Why does everyone believe Ahalya turned to stone?* |
 
-Write three hooks in different patterns at `/draft`; pick the one with the sharpest contrast.
+Write three hooks in different patterns at `/draft`, test each against the "what makes a Why
+compelling" list in Beat 1, and pick the one a viewer could least answer on their own.
 
 ---
 
@@ -131,7 +158,7 @@ Every line in the script is one of three kinds, and it must **sound** like its k
 |---|---|---|
 | **Source** | What Valmiki (or another named primary text) says | Stated plainly; "In Valmiki's telling..." when it helps |
 | **Later telling** | Ramcharitmanas, Adhyatma Ramayana, Kamba Ramayanam, a Purana, folk or TV tradition | Named every time: *"In Tulsidas's telling..."*, *"A later tradition says..."* |
-| **Interpretation** | The narrator's reading (reframe, verdict, moral) | Clearly a judgement, not a report |
+| **Interpretation** | The narrator's reading (reframe, verdict, callback) | Clearly a judgement, not a report |
 
 Rules:
 - **The why is quoted in the dossier.** The passage where the reason is given is in the lore dossier
@@ -162,7 +189,27 @@ Rules:
 - **Banned phrases** (config): lore's list plus "myth busted", "debunk", "the real story", "fake".
   Also avoid: "little did they know", "crazy", "insane", addressing the viewer ("you"), asking for
   likes.
-- **Tense:** past tense for the story; present tense only for "they will say" and the moral.
+- **Tense:** past tense for the story; present tense only for "they will say"; the callback looks back ("And that's how… began").
+
+### Tell it as a story, true to the source (owner, 2026-11-30)
+The dossier gives the facts, not the sentences. A script that copies its lines and links them with
+"then" and "so" is a summary; it loses the viewer. Retell each moment the way a storyteller would,
+in fresh words, and keep every fact, the order of events and the emotions the text states.
+- **Open inside the moment**, let the stakes rise, give each turn its feeling, land the payoff.
+- **Use the source's own vivid details**: they are the best story material and they are true (in
+  Griffith 1.14.3 the sun withholds its glow and the wind fears to blow while Ravana rages).
+- **Change the words, never the facts.** No swapped terms ("heavenly bards" never becomes "heavenly
+  weapons"); no added titles, numbers or labels the dossier lacks ("conqueror of the three worlds",
+  "seventh avatar"); no moved time, place or order ("the final battle" when the text says the war);
+  no invented feelings, motives or speeches. A figure feels what the text says and says only what
+  the text has them say, in our words.
+- **Fact pass:** before showing the script, match every sentence to its dossier line and check who,
+  what, when and where; list it under Sources.
+
+| Summary (avoid) | Story (aim for), same facts |
+|---|---|
+| "Ravana asked to be safe from gods, demons, bards and spirits, and Brahma agreed. But in his scorn he never named man." | "No god could kill him. No demon. No heavenly bard, no spirit of the air. Brahma said, so be it. But Ravana, in his scorn, never named man." |
+| "Then he started tormenting gods and saints." | "Bold with his boon, he tormented gods and saints. The sun held back its light. The wind was afraid to blow." |
 
 ---
 
@@ -197,8 +244,9 @@ Rules:
 ## 9. Annotated example: Kumbhakarna (lore #11, approved 2026-11-22)
 
 The channel's first Ramayana choice video, made in the lore niche before this series existed (so it
-has lore's outro). It shows the shape this series uses: a choice, a reason, a verdict that flips the
-famous word. 97 words, 54.1 s final.
+has lore's intro and outro, and is shorter than this series aims for). It shows the shape this series
+uses: a choice, a reason, a verdict that flips the famous word. 97 words, 54.1 s final; a ramayan
+script has about 40-50 more words for the story.
 
 | # | Line | Beat | Kind |
 |---|---|---|---|
@@ -225,8 +273,10 @@ Add it here once approved.
 | Calling a version a myth or wrong | Say where it comes from instead |
 | Verdict that excuses or condemns | Say what the choice was, not whether it was right |
 | Too many names | Roles for minor figures |
-| Ending on a question or "follow for more" | End on the verdict or moral |
+| Ending on a question or "follow for more" | End on the callback; the tag names the series |
 | "Valmiki never..." from one failed search | Check the cantos around it and a second translation first |
+| The dossier's lines copied and chained with "then", "so" | Retell the moment in fresh words: scene, stakes, feeling, payoff (section 6) |
+| A fact bent for the story (a swapped term, an added title or number, a moved time or place) | Match each sentence to its dossier line; change the words, never the fact |
 
 ---
 
@@ -255,7 +305,7 @@ Beats:
   Climax:
   Reframe (mirrored pair, optional):
   Verdict: They will say ______. The truth is ______.
-  Moral (optional):
+  Callback (last line, back to the opening image): ______
 Paintings (up to 10) and which ones the verdict returns to:
 Cluster and character sheets (existing / new):
 (Lines marked "to verify" are leads for /research: the dossier checks them against the text.)
@@ -275,10 +325,13 @@ Cluster and character sheets (existing / new):
 
 ## 12. Check before you approve the script
 
-- [ ] Names the character in the hook; hook is 16 words or fewer.
+- [ ] Hook is one Why question ending in "?", 16 words or fewer, naming the character; it has a paradox, high stakes or a gap nobody asks about, and the video answers it.
 - [ ] The reason in beat 3 traces to a quoted passage in the approved dossier.
-- [ ] 90-135 words in total; `check-script` estimate is within 35-70 s.
-- [ ] No intro words in the narration.
+- [ ] Reads as a story told in fresh words, not the dossier's lines in a row; it keeps the source's vivid details and the emotions it states.
+- [ ] Fact pass done: every sentence matches its dossier line (who, what, when, where); no swapped term, added title or number, moved time or place, or invented feeling.
+- [ ] About 130-155 words; `check-script` estimate (tag included) about 62-73 s (45-75 s allowed).
+- [ ] Ends verdict → callback; the callback names an image from the story (the opening one if possible), not a new fact; no tag words in the script.
+- [ ] The hook works as the very first words (no intro before it).
 - [ ] Every later telling is named; interpretations sound like interpretations; no version called wrong.
 - [ ] Has a verdict: "They will say X. The truth is Y." It explains, it doesn't excuse or condemn.
 - [ ] At least one reversal or mirrored pair; the verdict calls back to the hook or origin.

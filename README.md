@@ -33,7 +33,7 @@ niches/<name>/               everything niche-specific (the code never changes p
   music/                       background music for every video of the niche
 niches/_template/            copy this to start a niche (or run /new-niche)
 ideas/<niche>/               <slug>.md ideas and <slug>.script.md scripts;
-                               <slug>.status.json = the owner's approvals (Pipeline Studio)
+                               <slug>.status.json = the owner's approvals (LoreScroll Studios)
 art/                         painted art (rules: art/README.md, prompts: art/prompt-templates.md)
   characters/<name>/           reusable character sheets (Kumbhakarna, Ravana)
   videos/<slug>/               one video's paintings + art-notes.md; replaced versions in old/;
@@ -58,15 +58,15 @@ renderer/                    Remotion project (niche-agnostic)
   public/assets/<slug>/        per-video voice, images and copied intro/outro videos
   experiments/                 renderer experiments (Ramayan rig)
 models/                      Kokoro voice + depth model (downloaded, not in git)
-ui/                          Pipeline Studio: local web app (server/, src/, schema/; state/ not in git)
-start-studio.bat             double-click to start Pipeline Studio
+ui/                          LoreScroll Studios: local web app (server/, src/, schema/; state/ not in git)
+start-studio.bat             double-click to start LoreScroll Studios
 
 docs/                        how-to, status log, findings (see docs/README.md)
 experiments/                 research and tests outside the pipeline
 _incoming/                   imported originals and backups (not in git)
 ```
 
-## Pipeline Studio (local web app)
+## LoreScroll Studios (local web app)
 Double-click `start-studio.bat`. The first run installs `ui/node_modules` and builds `ui/dist`;
 then it starts the server and opens http://127.0.0.1:4000 (this PC only, no login). Close the
 window to stop it. Design: [docs/ui-app-design.md](docs/ui-app-design.md).

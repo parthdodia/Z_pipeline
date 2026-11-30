@@ -245,29 +245,47 @@ export const Painting = ({ visual, theme, frames, runOffset, runFrames, fadeIn, 
   return (
     <AbsoluteFill style={{ opacity, backgroundColor: theme.background, overflow: "hidden" }}>
       <Canvas src={visual.src} depth={visual.depth} mask={rp?.mask} width={width} height={height} cam={cam} flicker={flicker} sweep={sweep} ripple={ripple} />
-      <SceneTitle title={visual.title} caption={visual.caption} theme={theme} />
+      <SceneTitle title={visual.title} caption={visual.caption} theme={theme} position={visual.textPosition} />
     </AbsoluteFill>
   );
 };
 
-/** Title and caption over a full-screen picture (paintings and clips); eases in over the scene's first frames. */
-export const SceneTitle = ({ title, caption, theme }: { title?: string; caption?: string; theme: Theme }) => {
+// Devanagari (a Sanskrit verse on screen, owner 2026-11-27): the theme's font (Cinzel) has no Devanagari letters,
+// and letter-spacing or capitals break the headline bar that joins them. Such a line gets Windows' Devanagari
+// font, normal spacing and room for the vowel signs above and below.
+const DEVANAGARI = /[ऀ-ॿ]/;
+// A verse line is long, so it is drawn smaller than a Latin title, to keep each half-verse on one row.
+const devaStyle = (s: string | undefined, theme: Theme, fontSize: number) => (s && DEVANAGARI.test(s)
+  ? { fontFamily: `"Nirmala UI", "Mangal", "Noto Serif Devanagari", ${theme.fontFamily}`, letterSpacing: 0, textTransform: "none" as const, lineHeight: 1.4, fontSize }
+  : {});
+
+// a danda (। ॥) never starts a row: the space before it becomes a no-break space
+const keepDanda = (s?: string) => (s && DEVANAGARI.test(s) ? s.replace(/\s+([।॥])/g, " $1") : s);
+
+/**
+ * Title and caption over a full-screen picture (paintings and clips); eases in over the scene's first frames.
+ * position: "top" (default, from 150 px down) or "middle" (centred in the frame, above the spoken captions'
+ * band; owner, 2026-11-27). The right side stays clear of the Shorts buttons either way.
+ */
+export const SceneTitle = ({ title: t, caption: c, theme, position = "top" }: { title?: string; caption?: string; theme: Theme; position?: "top" | "middle" }) => {
   const f = useCurrentFrame();
+  const title = keepDanda(t), caption = keepDanda(c);
   if (!title && !caption) return null;
   const textIn = interpolate(f, [6, 20], [0, 1], clamp);
   const shadow = "0 3px 8px rgba(0,0,0,.9), 0 0 30px rgba(0,0,0,.7)";
+  const middle = position === "middle";
   return (
     <AbsoluteFill style={{
-      padding: "150px 130px 0 86px", justifyContent: "flex-start", alignItems: "center", textAlign: "center",
+      padding: middle ? "0 130px 0 86px" : "150px 130px 0 86px", justifyContent: middle ? "center" : "flex-start", alignItems: "center", textAlign: "center",
       opacity: textIn, transform: `translateY(${lerp(24, 0, textIn)}px)`,
     }}>
       {title && (
-        <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, color: theme.accent, letterSpacing: "0.06em", textTransform: "uppercase", textShadow: shadow }}>
+        <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, color: theme.accent, letterSpacing: "0.06em", textTransform: "uppercase", textShadow: shadow, ...devaStyle(title, theme, 46) }}>
           {title}
         </div>
       )}
       {caption && (
-        <div style={{ fontSize: 48, fontWeight: 700, marginTop: 18, color: theme.text, textShadow: shadow }}>{caption}</div>
+        <div style={{ fontSize: 48, fontWeight: 700, marginTop: 18, color: theme.text, textShadow: shadow, ...devaStyle(caption, theme, 46) }}>{caption}</div>
       )}
     </AbsoluteFill>
   );

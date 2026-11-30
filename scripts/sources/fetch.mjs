@@ -192,10 +192,56 @@ const fromDeva = (s) => Number(String(s).trim().replace(/[०-९]/g, (d) => DEV
 /** The page titles of a "verses" work: <book>/<kanda>/सर्गः <n> for every sarga of every kanda (read.kandas). */
 const versePages = (r) => (r.kandas ?? []).flatMap(([kanda, sargas]) =>
   Array.from({ length: sargas }, (_, i) => `${kanda}/${r.sargaPrefix ?? "सर्गः "}${toDeva(i + 1)}`));
+// a work on another language's Wikisource names that site's API as its origin (e.g. sa.wikisource.org)
+const wsApi = (w) => (/^https:\/\/[a-z-]+\.wikisource\.org\/w\/api\.php$/.test(w.origin ?? "") ? w.origin : WIKISOURCE_API);
+const UA = "lore-pipeline-library/1.0 (personal research; local use)";
+const pause = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
+/**
+ * The wikitext of many pages, 50 per request (POST action=query): about 15 requests for a whole epic
+ * instead of one per page, which the site rate-limits hard. Waits when asked (429) and retries network
+ * errors, so one dropped connection does not lose the whole download.
+ */
+async function wikitextPages(api, titles) {
+  const got = new Map();
+  for (let i = 0; i < titles.length; i += 50) {
+    if (i) await pause(3);
+    const batch = titles.slice(i, i + 50);
+    const body = new URLSearchParams({ action: "query", prop: "revisions", rvprop: "content", rvslots: "main", format: "json", formatversion: "2", redirects: "1", titles: batch.join("|") });
+    let j = null;
+    for (let tries = 1; !j; tries++) {
+      let r;
+      try { r = await fetch(api, { method: "POST", body, headers: { "User-Agent": UA }, signal: AbortSignal.timeout(240000) }); }
+      catch (e) {
+        if (tries >= 6) throw new Error(`download failed after ${tries} tries: ${e.cause?.code ?? e.message}`);
+        console.log(`      network error (${e.cause?.code ?? e.message}): trying again in ${15 * tries}s`);
+        await pause(15 * tries); continue;
+      }
+      if (r.status === 429 && tries < 6) {
+        const s = Math.min(120, Number(r.headers.get("retry-after")) || 30 * tries);
+        console.log(`      busy (429): waiting ${s}s before trying again`);
+        await pause(s); continue;
+      }
+      if (!r.ok) throw new Error(`download failed: ${r.status} ${r.statusText}`);
+      j = await r.json();
+    }
+    // the API may normalise or redirect a title: map each page back to the title asked for
+    const from = (list) => Object.fromEntries((list ?? []).map((x) => [x.to, x.from]));
+    const norm = from(j.query?.normalized), redir = from(j.query?.redirects);
+    for (const p of j.query?.pages ?? []) {
+      const viaRedirect = redir[p.title] ?? p.title;
+      const asked = norm[viaRedirect] ?? viaRedirect;
+      if (p.missing || !p.revisions) throw new Error(`Wikisource page not found: ${asked}`);
+      got.set(asked, p.revisions[0].slots.main.content);
+    }
+    console.log(`      ${Math.min(i + 50, titles.length)} of ${titles.length} pages`);
+  }
+  const missing = titles.filter((t) => !got.has(t));
+  if (missing.length) throw new Error(`pages missing from the download: ${missing.slice(0, 5).join(", ")}${missing.length > 5 ? ` and ${missing.length - 5} more` : ""}`);
+  return titles.map((t) => ({ title: t, wikitext: got.get(t) }));
+}
 function wikisourceUrls(w) {
   const r = w.read ?? {};
-  // a work on another language's Wikisource names that site's API as its origin (e.g. sa.wikisource.org)
-  const api = /^https:\/\/[a-z-]+\.wikisource\.org\/w\/api\.php$/.test(w.origin ?? "") ? w.origin : WIKISOURCE_API;
+  const api = wsApi(w);
   const pages = r.verses ? versePages(r) : r.pages ?? [];
   return [r.book, ...pages.map((p) => `${r.book}/${p}`)].map((t) =>
     `${api}?action=parse&format=json&formatversion=2&prop=text&redirects=1&disablelimitreport=1&disableeditsection=1&page=${encodeURIComponent(t)}`);
@@ -206,32 +252,90 @@ function wikisourceUrls(w) {
  * colophon line is left out. A shloka numbered as a pair (॥ २०-२१॥) takes its first number.
  */
 function readVerses(raw, cfg) {
-  const [, ...pages] = JSON.parse(raw);
+  // the download is either the pages' wikitext ({format:"wikitext", pages:[{title, wikitext}]}, fetched 50 at a
+  // time) or rendered HTML ([main page, ...pages] with html, one page per request)
+  const j = JSON.parse(raw);
+  const pages = Array.isArray(j) ? j.slice(1) : j.pages;
   const kandaNo = Object.fromEntries((cfg.kandas ?? []).map(([k], i) => [k, i + 1]));
   const prefix = cfg.sargaPrefix ?? "सर्गः ";
   const out = [];
   const used = new Set();
+  const verseFixes = [];
+  const jumpsKept = [];
   for (const p of pages) {
     const [, kanda, sargaTitle] = p.title.split("/");
     const k = kandaNo[kanda], s = fromDeva((sargaTitle ?? "").replace(prefix.trim(), ""));
     if (!k || !s) throw new Error(`unexpected page title "${p.title}" (expected <book>/<kanda>/${prefix}<n>)`);
-    const poems = [...p.html.matchAll(/<div class="poem">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+    const poems = p.wikitext != null
+      // verses sit in <poem> on some pages and in <div class="verse"><pre> on others (296 sargas, typed with
+      // the words split apart, padapāṭha-style)
+      // (some leave <pre> unclosed: the block then runs to the next </div>, section heading or the page's end)
+      ? [...p.wikitext.matchAll(/<(poem|pre)[^>]*>([\s\S]*?)(?:<\/\1>|<\/div>|\n==|$)/g)].map((m) => m[2])
+      : [...p.html.matchAll(/<div class="poem">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+    // a page with no block at all (Ayodhya 86): the verses follow its bold title line, up to the next section
+    if (!poems.length && p.wikitext != null) {
+      const at = p.wikitext.search(/'''[^'\n]*॥[^'\n]*'''/);
+      if (at >= 0) poems.push(p.wikitext.slice(at).split(/\n==/)[0]);
+    }
     if (!poems.length) throw new Error(`"${p.title}": no poem block; check the page before reading it`);
-    const t = decode(poems.join("\n").replace(/<b>[\s\S]*?<\/b>/g, "").replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, ""))
+    const t = (p.wikitext != null
+      // wikitext: bold colophons ('''...'''), comments, templates, footnotes and link markup out; link text kept
+      ? decode(poems.join("\n")).replace(/'''[\s\S]*?'''/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>/g, "")
+        .replace(/\{\{[^{}]*\}\}/g, "").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/<[^>]+>/g, "").replace(/''/g, "")
+      : decode(poems.join("\n").replace(/<b>[\s\S]*?<\/b>/g, "").replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, "")))
       .replace(/&nbsp;/g, " ").replace(/​/g, "");
-    const re = /([\s\S]*?)॥\s*([०-९0-9]+)(?:\s*[-–]\s*[०-९0-9]+)?\s*॥/g;
-    let m, n = 0;
+    // a shloka ends with its number: ॥ १२॥, a pair ॥ २०-२१॥ (first number), or kanda-sarga-shloka ॥१-२-१२॥
+    // (some kandas' pages; last number). A bare ॥<kanda>-<sarga>॥ is a heading, not a shloka.
+    // find the numbers first, then take the text between them: one pass (a lazy "anything, then a number"
+    // pattern backtracks over long stretches without a number and hung for minutes on some pages)
+    // the pages write the double danda as ॥ or as two singles (।।), and separate numbers with - or .:
+    // ॥ १२॥, ॥२-९-१२॥, ।। २.९२.१२ ।।, ॥ ३.१२ ॥ (sarga.shloka), ॥ २०-२१॥ (a pair)
+    const re = /(?:॥|।।|\|\|)\s*([०-९0-9]+(?:\s*[-–.]\s*[०-९0-9]+){0,3})\s*(?:॥|।।|\|\|)/g;
+    // the shloka's own number, and the last number it covers (a pair ॥२०-२१॥ covers 20 and 21)
+    const readNum = (mark) => {
+      const nums = mark.split(/[-–.]/).map(fromDeva);
+      const three = nums.length >= 3;
+      const sargaFirst = nums.length === 2 && mark.includes(".") && nums[0] === s; // ॥ ३.१२ ॥ = sarga 3, shloka 12
+      const v = three ? nums[2] : sargaFirst ? nums[1] : nums[0];
+      const end = three ? (nums[3] ?? v) : !sargaFirst && nums.length === 2 && nums[1] === nums[0] + 1 ? nums[1] : v;
+      return { nums, v, end };
+    };
+    // first every numbered stretch of text on the page, then their numbers (a jump is checked against the next one)
+    const marks = [];
+    let m, n = 0, from = 0, last = 0;
     while ((m = re.exec(t))) {
-      const text = m[1].replace(/\s+/g, " ").trim();
-      if (!/\p{L}/u.test(text)) continue;
-      let ref = `${k}.${s}.${fromDeva(m[2])}`;
-      for (let x = 0; used.has(ref); x++) ref = `${k}.${s}.${fromDeva(m[2])}${"bcdefghijk"[x]}`;
+      const text = t.slice(from, m.index).replace(/\s+/g, " ").trim();
+      from = m.index + m[0].length;
+      if (/\p{L}/u.test(text)) marks.push({ text, mark: m[1].trim(), ...readNum(m[1].trim()) });
+    }
+    for (let i = 0; i < marks.length; i++) {
+      const { text, mark, nums } = marks[i];
+      let { v, end } = marks[i];
+      // a bare ॥<kanda>-<sarga>॥ is a heading or the closing colophon (its text names the sarga: "... सर्गः"),
+      // unless it is the next shloka in order with verse text (Bala 2 opens with the pair ॥ १-२॥, Aranya 3's
+      // shloka 3 can be marked ॥ ३.३ ॥)
+      if (nums.length === 2 && nums[0] === k && nums[1] === s && (/सर्ग/.test(text) || v !== last + 1)) continue;
+      // a number the page repeats or jumps to (typos on the site: Bala 29 marks 23 shlokas "२५") is replaced by
+      // the next number in order, and reported; the text is untouched. A jump the next shloka continues from
+      // (॥ १०॥ then ॥ १८॥ ॥ १९॥: verses missing from the page) is real and keeps the page's numbers.
+      const next = marks.slice(i + 1).find((x) => !(x.nums.length === 2 && x.nums[0] === k && x.nums[1] === s));
+      const jumpIsReal = v > last + 5 && next && next.v > end && next.v <= end + 3;
+      if (jumpIsReal) jumpsKept.push(`${k}.${s}: ${last} to "${mark}"`);
+      else if (used.has(`${k}.${s}.${v}`) || v > last + 5 || v < 1) {
+        verseFixes.push(`${k}.${s}: "${mark}" read as ${last + 1}`);
+        v = last + 1; end = v;
+      }
+      last = Math.max(last, end);
+      let ref = `${k}.${s}.${v}`;
+      for (let x = 0; used.has(ref); x++) ref = `${k}.${s}.${v}${x < 10 ? "bcdefghijk"[x] : `x${x}`}`;
       used.add(ref);
       out.push({ ref, text: `${text}॥`, in: `${kanda} ${sargaTitle}` });
       n++;
     }
     if (!n) throw new Error(`"${p.title}": no numbered shlokas found`);
   }
+  if (jumpsKept.length) console.log(`      ${jumpsKept.length} jump(s) in the shloka numbers kept as the pages have them (the next shloka continues from each; verses missing from the page): ${jumpsKept.slice(0, 8).join("; ")}${jumpsKept.length > 8 ? `; and ${jumpsKept.length - 8} more` : ""}`);
+  if (verseFixes.length) console.log(`      ${verseFixes.length} shloka number(s) on the pages repeated or out of order, numbered in order instead: ${verseFixes.slice(0, 8).join("; ")}${verseFixes.length > 8 ? `; and ${verseFixes.length - 8} more` : ""}`);
   return { passages: out, licence: null };
 }
 // walks <div>/<dl> tags with their nesting: drops whole divs whose class matches `drop` (the site's header,
@@ -305,18 +409,43 @@ for (const id of ids) {
   const rawNames = w.format === "perseus-tei" ? ["raw.xml"] : w.format === "wikisource" ? ["raw.json"]
     : urls.length > 1 ? urls.map((_, i) => `raw-${i + 1}.txt`) : ["raw.txt"];
   const raws = [];
+  // a download kept from an earlier try that could not be read (raw files, no passages yet)
+  let useSaved = false;
   if (rebuild) {
     if (!rawNames.every((f) => existsSync(join(dir, f)))) { console.error(`ERROR ${id}: not downloaded yet, nothing to rebuild`); process.exitCode = 1; continue; }
     for (const f of rawNames) raws.push(readFileSync(join(dir, f), "utf8"));
-  } else if (!dry && existsSync(join(dir, "passages.jsonl"))) {
-    if (!refresh) { console.log(`SKIP  ${id}: already downloaded (use --refresh to download again, --rebuild to re-read the saved copy)`); continue; }
-    const old = join(dir, "old", new Date().toISOString().slice(0, 10));
-    mkdirSync(old, { recursive: true });
-    for (const f of readdirSync(dir)) if (f !== "old") renameSync(join(dir, f), join(old, f));
+  } else {
+    const hasPassages = existsSync(join(dir, "passages.jsonl"));
+    const savedRaws = rawNames.filter((f) => existsSync(join(dir, f)));
+    if (!dry && hasPassages && !refresh) { console.log(`SKIP  ${id}: already downloaded (use --refresh to download again, --rebuild to re-read the saved copy)`); continue; }
+    if (refresh) {
+      // download again: what is there now moves to old/<date>/ (a dry run moves nothing and downloads afresh)
+      if (!dry && (hasPassages || savedRaws.length)) {
+        const old = join(dir, "old", new Date().toISOString().slice(0, 10));
+        mkdirSync(old, { recursive: true });
+        for (const f of readdirSync(dir)) if (f !== "old") renameSync(join(dir, f), join(old, f));
+      }
+    } else if (!hasPassages && savedRaws.length) {
+      if (savedRaws.length < rawNames.length) { console.error(`ERROR ${id}: only part of an earlier download is saved in sources/${id}/; use --refresh to download it again`); process.exitCode = 1; continue; }
+      // read that copy (a dry run too), don't fetch again
+      console.log(`      using the download already saved in sources/${id}/ (use --refresh to download again)`);
+      for (const f of rawNames) raws.push(readFileSync(join(dir, f), "utf8"));
+      useSaved = true;
+    }
   }
   let failed = false;
   const pages = [];
-  for (const u of rebuild ? [] : urls) {
+  // a verse text (read.verses): the pages' wikitext, 50 at a time, instead of one rendered page per request
+  const batched = w.format === "wikisource" && !!w.read?.verses;
+  if (batched && !rebuild && !useSaved) {
+    try {
+      const titles = versePages(w.read).map((p) => `${w.read.book}/${p}`);
+      raws.push(JSON.stringify({ format: "wikitext", pages: await wikitextPages(wsApi(w), titles) }));
+    } catch (e) { console.error(`ERROR ${id}: ${e.message}`); process.exitCode = 1; continue; }
+    // keep it on disk before reading it, so a reading problem never costs the download
+    if (!dry) { mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, rawNames[0]), raws[0], { flag: "wx" }); }
+  }
+  for (const u of rebuild || batched || useSaved ? [] : urls) {
     const wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
     if (pages.length) await wait(1.5); // Wikisource: one page at a time, gently
     let r;
@@ -334,14 +463,24 @@ for (const id of ids) {
     pages.push({ title: j.parse.title, html: j.parse.text });
   }
   if (failed) { process.exitCode = 1; continue; }
-  if (w.format === "wikisource" && !rebuild) raws.push(JSON.stringify(pages));
+  if (w.format === "wikisource" && !rebuild && !batched && !useSaved) raws.push(JSON.stringify(pages));
   let res;
   try {
     if (w.format === "perseus-tei") res = readPerseus(raws[0]);
     else if (w.format === "plain-text") res = readPlain(raws, w.read ?? {});
     else if (w.format === "wikisource") res = w.read?.verses ? readVerses(raws[0], w.read) : readWikisource(raws[0], w.read ?? {});
     else throw new Error(`no reader for format "${w.format}"`);
-  } catch (e) { console.error(`ERROR ${id}: ${e.message}`); process.exitCode = 1; continue; }
+  } catch (e) {
+    console.error(`ERROR ${id}: ${e.message}`); process.exitCode = 1;
+    // keep a fresh download that could not be read, so a fix to the reading rules can re-read it (--rebuild)
+    // instead of downloading everything again
+    if (!rebuild && !dry && raws.length && !rawNames.some((f) => existsSync(join(dir, f)))) {
+      mkdirSync(dir, { recursive: true });
+      raws.forEach((t, i) => writeFileSync(join(dir, rawNames[i]), t, { flag: "wx" }));
+      console.error(`      the download is saved in sources/${id}/; after fixing the reader: node scripts/sources/fetch.mjs ${id} --rebuild`);
+    }
+    continue;
+  }
   if (!res.passages.length) { console.error(`ERROR ${id}: no passages found; the file's layout may have changed`); process.exitCode = 1; continue; }
   if (dry) {
     const ps = res.passages, pick = (k) => ps[Math.min(ps.length - 1, Math.floor(ps.length * k))];
@@ -352,8 +491,10 @@ for (const id of ids) {
   mkdirSync(dir, { recursive: true });
   // a rebuild re-reads the saved download and replaces only the files made from it (passages, meta)
   const flag = rebuild ? "w" : "wx";
-  if (!rebuild) raws.forEach((t, i) => writeFileSync(join(dir, rawNames[i]), t, { flag: "wx" }));
-  const prev = rebuild ? JSON.parse(readFileSync(join(dir, "meta.json"), "utf8")) : null;
+  // (a batched verse download, or a copy saved after a failed read, is already on disk)
+  if (!rebuild) raws.forEach((t, i) => { if (!existsSync(join(dir, rawNames[i]))) writeFileSync(join(dir, rawNames[i]), t, { flag: "wx" }); });
+  // (a download saved after a failed read has no meta.json yet)
+  const prev = rebuild && existsSync(join(dir, "meta.json")) ? JSON.parse(readFileSync(join(dir, "meta.json"), "utf8")) : null;
   writeFileSync(join(dir, "passages.jsonl"), res.passages.map((p) => JSON.stringify(p)).join("\n") + "\n", { flag });
   const meta = {
     id, downloaded: prev?.downloaded ?? new Date().toISOString(), ...(rebuild ? { rebuilt: new Date().toISOString() } : {}),
