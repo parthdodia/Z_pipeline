@@ -1,0 +1,22 @@
+{
+  "slug": "bharata-sandals",
+  "niche": "ramayan",
+  "title": "Bharata sandals: He refused the throne his mother had won for him",
+  "archived": false,
+  "gates": {},
+  "history": [
+    {
+      "at": "2026-12-04T18:53:04.732Z",
+      "event": "started from backlog: Bharata sandals",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T19:00:01.401Z",
+      "event": "Claude research run ok ($2.49), claude-opus-5-5",
+      "by": "studio"
+    }
+  ],
+  "claude": {
+    "research": "b7f7f532-0432-4afe-9a11-14b8f8f994b5"
+  }
+}

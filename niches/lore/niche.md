@@ -59,16 +59,19 @@ about 4% faster, not yet measured):
 4. **Escalation**: two or three concrete events from the source.
 5. **Climax**: the famous moment, told plainly.
 6. **Reframe**: what it really meant, as a mirrored pair of lines.
-7. **Verdict**: "They will say X. But the truth is Y."
-8. **Moral**: one quotable line (can be the verdict itself).
-9. **Outro** (automatic): 1.0 s pause, then the logo video with "Every myth hides a reason, and every reason tells a story."
+7. **Ending** (owner, 2026-12-01): seven options, one in each of the seven shapes (Mirror, Irony, Words come
+   true, Short flip, What it set in motion, Last image, Question answered; script-guide beat 7, config
+   `endingShapes`); `/draft` recommends one, the owner picks on the Script card, as with the hooks. One
+   quotable line or two. The old verdict "They will say X. But the truth is Y." + moral is retired, so
+   the videos don't all end the same way.
+8. **Outro** (automatic): 1.0 s pause, then the logo video with "Every myth hides a reason, and every reason tells a story."
 
 Writing rules: short declarative sentences; at least one "not X, but Y" reversal; interpretations
 sound like interpretations; later traditions are named as such; tragic moments told with restraint.
 
 Visual plan (living illustration): one painted image per beat (up to 10 per video, config `maxPaintings`), planned in the storyboard and approved before any art is made, in the channel style, one main camera
 move per image, and the beat's key word cues the motion (push in, light or colour shift, glow).
-The hook opens on the strongest image, never a generic card; the verdict returns to the opening
+The hook opens on the strongest image, never a generic card; the ending returns to the opening
 image, changed.
 
 ## Intro and outro (bookends, in the pipeline since 2026-11-21)

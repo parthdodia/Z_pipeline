@@ -1,0 +1,292 @@
+{
+  "slug": "maricha-deer",
+  "niche": "ramayan",
+  "title": "Maricha and the Golden Deer",
+  "archived": false,
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-12-02T21:48:26.151Z",
+      "hash": "sha1:7673dc8433749b3fd97491a591773447ea0f4857"
+    },
+    "script": {
+      "approvedAt": "2026-12-03T15:26:55.952Z",
+      "hash": "sha1:a6db3563887ab2fd82407ad7d1360005cb5f2597",
+      "basis": "sha1:7673dc8433749b3fd97491a591773447ea0f4857"
+    },
+    "storyboard": {
+      "approvedAt": "2026-12-03T16:01:09.737Z",
+      "hash": "sha1:a50d558fe249603db58edbd8e2d340cb299eb7de",
+      "basis": "sha1:a6db3563887ab2fd82407ad7d1360005cb5f2597"
+    },
+    "art": {
+      "sheets": {
+        "lakshmana": "lakshmana-sheet-v2.png",
+        "maricha": "maricha-sheet-v1.png",
+        "maricha-golden-deer": "maricha-golden-deer-sheet-v1.png",
+        "rama": "rama-sheet-v1.png",
+        "rama-boy": "rama-boy-sheet-v1.png",
+        "ravana": "ravana-sheet-v2.png",
+        "sita": "sita-sheet-v1.png",
+        "vishvamitra": "vishvamitra-sheet-v1.png"
+      },
+      "wardrobes": {
+        "lakshmana": "lakshmana-wardrobe-v1.png",
+        "maricha": "maricha-wardrobe-v1.png",
+        "rama": "rama-wardrobe-v1.png",
+        "rama-boy": "rama-wardrobe-v1.png",
+        "ravana": "ravana-wardrobe-v1.png",
+        "sita": "sita-wardrobe-v1.png",
+        "vishvamitra": "vishvamitra-wardrobe-v1.png"
+      },
+      "paintings": {
+        "scene-1-hook-arrow.png": "approved",
+        "scene-2-ocean-arrow.png": "approved",
+        "scene-3-deer-charge.png": "approved",
+        "scene-4-hermitage-visits.png": "approved",
+        "scene-5-threat.png": "approved",
+        "scene-6-the-choice.png": "approved",
+        "scene-8-brother-warns.png": "approved",
+        "scene-9-giant-cry.png": "approved",
+        "scene-7-golden-deer.png": "approved"
+      },
+      "clips": {
+        "clip-scene-1-hook-arrow.mp4": "approved",
+        "clip-scene-2-ocean-arrow.mp4": "approved",
+        "clip-scene-3-deer-charge.mp4": "approved",
+        "clip-scene-4-hermitage-visits.mp4": "approved",
+        "clip-scene-5-threat.mp4": "approved",
+        "clip-scene-6-the-choice.mp4": "approved",
+        "clip-scene-8-brother-warns.mp4": "approved",
+        "clip-scene-9-giant-cry.mp4": "approved",
+        "clip-scene-7-golden-deer.mp4": "approved"
+      },
+      "approvedAt": "2026-12-03T18:41:03.951Z"
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-03T19:24:42.214Z",
+      "hash": "sha1:2fd4bb49b10e996fea0647a98bf32322eeed3b1a",
+      "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-03T20:09:16.058Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-02T17:46:54.901Z",
+      "event": "started from backlog: Maricha deer",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T17:52:41.127Z",
+      "event": "Claude research run ok ($1.40), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T21:48:26.157Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T21:50:21.261Z",
+      "event": "Claude draft run ok ($0.52), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T21:53:03.544Z",
+      "event": "script chosen hook edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T21:53:19.435Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T21:53:19.608Z",
+      "event": "checking Maricha, Sita on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T21:53:48.849Z",
+      "event": "Claude names run ok ($0.21), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T21:53:48.861Z",
+      "event": "names checked on the web; waiting for the owner's approval (this niche approves no name by itself): Maricha, Sita",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T21:54:23.085Z",
+      "event": "every name approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T21:57:26.794Z",
+      "event": "Claude storyboard run ok ($0.70), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T15:26:21.925Z",
+      "event": "script narration edited after approval: back to draft; storyboard, voice, preview and kit are out of date",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T15:26:36.055Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T15:26:49.058Z",
+      "event": "script hooks edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T15:26:50.899Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T15:26:55.957Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T15:27:33.868Z",
+      "event": "Claude sbsync run ok ($0.23), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T15:27:52.779Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T15:35:37.615Z",
+      "event": "Claude art run ok ($2.74), claude-opus-5-5; 60 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T16:01:09.741Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T17:52:26.869Z",
+      "event": "character assets approved (approve all): lakshmana-sheet-v2.png + lakshmana-wardrobe-v1.png, maricha-sheet-v1.png + maricha-wardrobe-v1.png, maricha-golden-deer-sheet-v1.png, rama-sheet-v1.png + rama-wardrobe-v1.png, rama-boy-sheet-v1.png + rama-wardrobe-v1.png, ravana-sheet-v2.png + ravana-wardrobe-v1.png, sita-sheet-v1.png + sita-wardrobe-v1.png, vishvamitra-sheet-v1.png + vishvamitra-wardrobe-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T18:03:09.255Z",
+      "event": "Claude art run ok ($4.67), claude-opus-5-5; 293 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T18:05:12.559Z",
+      "event": "paintings approved (approve all): scene-1-hook-arrow.png, scene-2-ocean-arrow.png, scene-3-deer-charge.png, scene-4-hermitage-visits.png, scene-5-threat.png, scene-6-the-choice.png, scene-8-brother-warns.png, scene-9-giant-cry.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T18:10:42.411Z",
+      "event": "Claude art run ok ($0.80), claude-sonnet-5-5; 560 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T18:22:06.739Z",
+      "event": "AI clips approved (approve all): clip-scene-1-hook-arrow.mp4, clip-scene-2-ocean-arrow.mp4, clip-scene-3-deer-charge.mp4, clip-scene-4-hermitage-visits.mp4, clip-scene-5-threat.mp4, clip-scene-6-the-choice.mp4, clip-scene-8-brother-warns.mp4, clip-scene-9-giant-cry.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T18:23:50.537Z",
+      "event": "Claude art run ok ($0.64), claude-opus-5-5; 0 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T18:31:19.071Z",
+      "event": "painting approved: scene-7-golden-deer.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T18:40:22.947Z",
+      "event": "Claude art run ok ($0.46), claude-sonnet-5-5; 70 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T18:40:59.916Z",
+      "event": "AI clips approved (approve all): clip-scene-7-golden-deer.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T18:41:03.951Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T18:42:39.867Z",
+      "event": "Claude fill run ok ($0.52), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T18:46:40.958Z",
+      "event": "music: music-ramayan-score-s1838-76s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T18:46:40.967Z",
+      "event": "new ramayan tune in use: music-ramayan-score-s1838-76s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T18:46:58.965Z",
+      "event": "music approved: music-ramayan-score-s1838-76s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T19:24:42.222Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T19:49:26.700Z",
+      "event": "Claude publish run ok ($0.53), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T20:09:16.058Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T14:18:37.616Z",
+      "event": "marked uploaded 2026-12-04",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "db84e83c-04e3-4f9d-bbec-e3dd08ea57ee",
+    "draft": "bdd8afca-7b6d-4841-87ab-c61f5c6a353b",
+    "names": "1139e585-637f-40b4-a823-337b90a1ee70",
+    "storyboard": "94997ae2-8a78-4334-bb61-3ecb2b757a92",
+    "sbsync": "a9df85d5-4806-4124-a54b-4fc55f856e40",
+    "art": "d5efbcd1-83e4-4f01-9897-dbc2c3383415",
+    "fill": "d043aba8-14c3-4844-8916-ee3ad4037c26",
+    "publish": "67dd859b-c043-493f-8760-184ecb516995"
+  },
+  "credits": {
+    "spent": 983
+  },
+  "music": {
+    "style": "ramayan",
+    "approved": {
+      "file": "music-ramayan-score-s1838-76s.wav",
+      "approvedAt": "2026-12-03T18:46:58.965Z"
+    }
+  },
+  "uploaded": {
+    "date": "2026-12-04",
+    "youtube": "https://youtube.com/shorts/DIHM8yWgja8",
+    "instagram": "https://www.instagram.com/p/Dgh5e7EObX7/"
+  }
+}

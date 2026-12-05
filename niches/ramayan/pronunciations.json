@@ -1,5 +1,9 @@
 {
   "words": {
+    "Ayodhya": {
+      "say": "uh-YOHD-yuh",
+      "status": "approved"
+    },
     "Brahma": {
       "say": "BRUHM-HAA",
       "status": "approved"
@@ -16,6 +20,10 @@
       "say": "in-DRAA-sun",
       "status": "approved"
     },
+    "Kanda": {
+      "say": "KAAND",
+      "status": "approved"
+    },
     "Kausalya": {
       "say": "kow-SHUL-yaa",
       "status": "approved"
@@ -27,11 +35,19 @@
       "say": "KUMBH-karn",
       "status": "approved"
     },
+    "Lanka": {
+      "say": "LUNG-kaa",
+      "status": "approved"
+    },
     "Lord": {
       "status": "as-written"
     },
     "MAN": {
       "status": "as-written"
+    },
+    "Maricha": {
+      "say": "maa-REE-chaa",
+      "status": "approved"
     },
     "Nidrasana": {
       "say": "nid-RAA-sun",
@@ -64,12 +80,23 @@
       "say": "SHRAH-vun",
       "status": "approved"
     },
+    "Sita": {
+      "say": "SEE-taa",
+      "status": "approved"
+    },
     "Tamasa": {
       "say": "tum-SAA",
       "status": "approved"
     },
     "The": {
       "status": "as-written"
+    },
+    "Then": {
+      "status": "as-written"
+    },
+    "Uttara": {
+      "say": "UT-tur",
+      "status": "approved"
     },
     "Valmiki": {
       "say": "vaal-MEE-kee",

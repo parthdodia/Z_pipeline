@@ -28,7 +28,9 @@ Full step-by-step flow, settings and commands: `docs/pipeline-flow.md`.
    translation), each line with its [S#] source, versions, believed-vs-sources, what the text says about the
    characters -> `ideas/<niche>/<slug>.sources.md`. I approve it before the script (Studio: Lore card).
 3. `/draft <niche> <idea>`  3 hooks + script, written only from the approved dossier (no new research; Sources cite
-   its [S#] ids) -> `ideas/<niche>/<slug>.script.md` (status draft -> approved). When I approve the
+   its [S#] ids) -> `ideas/<niche>/<slug>.script.md` (status draft -> approved). In niches with
+   `format.endingShapes` (ramayan and lore, 2026-12-01) it also offers one ending in each of the 7 shapes; I pick the
+   opening and the ending on the Script card ("Use this"; Studio rewrites the narration's opening or close). When I approve the
    script, Studio looks up each unchecked name on the web (Claude "names" run: respelling, IPA, sources ->
    `ideas/<niche>/<slug>.names.json`; no test clips, 2026-11-27: I test by hand only when a name reads
    wrong). Studio then approves the high-confidence ones by
@@ -183,7 +185,10 @@ approval covers the plan, not the on-screen text (title, caption, text position;
 - On-screen text gives context (owner, 2026-11-30): about two thirds of the scenes carry a short label in gold
   capitals (the moment, time, place or who: "THE CONFESSION", "YEARS EARLIER", "THE SARJU, IN THE RAINS"), true to
   the dossier; the hook, the climax line and the verse scene stay clean. Storyboard skill (title/caption) and each
-  style sheet; validate-storyboard warns when under half of the picture scenes have any.
+  style sheet; validate-storyboard warns when under half of the picture scenes have any. **Names first (owner,
+  2026-12-01):** a person or place the narration gives only by role ("a hermit's son", "that kingdom") gets its
+  dossier name on screen where it first appears (title = the name, caption = who or where: "RISHYASRINGA" / "THE
+  HERMIT'S SON", "ANGA" / "KING LOMAPADA'S LAND"), so viewers get the context the short has no time to say.
 - Plans follow the paintings (owner, 2026-11-29): when a repaint or edit shows a different scene from its
   plan's brief, update that plan (brief, figures, wear, animate) in the same step with
   `node ui/tools/studio-tool.mjs plan-update <slug> <plan id> <art/videos/<slug>/edits/plan-<id>.json>`; it never

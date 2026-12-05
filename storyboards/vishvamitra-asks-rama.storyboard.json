@@ -1,0 +1,501 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Vishvamitra Asks for Rama",
+    "slug": "vishvamitra-asks-rama",
+    "niche": "ramayan",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/vishvamitra-asks-rama/music-ramayan-score-s361-77s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "bm_lewis",
+      "speed": 0.94,
+      "lang": "en-gb",
+      "align": "whisper"
+    },
+    "musicVolume": 0.18
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Why did King Dasharatha promise a sage anything, then faint at what he asked?",
+      "durationSec": 5.8,
+      "source": "The king promises before hearing the request, then faints at it — [S1 1.20.5] \"Without reserve I grant it now\"; [S1 1.21.5] \"Fell prostrate and lay fainting there.\"",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-1-faint-hall.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-faint-hall",
+          "brief": "Ayodhya's royal hall, moments after the request. King Dasharatha, stabbed by the sage's words, is collapsing backwards from his throne, one hand clutching his chest, the other flung out, crown tilting, his face white with pain. Courtiers and the priest Vasishtha lunge forward to catch him. Facing him at the centre, the sage Vishvamitra stands tall and still, blazing with a fierce glow, one hand raised mid-speech. Carved pillars, oil lamps, drifting incense. Camera at mid-height, slightly low, the falling king and the standing sage in the same frame. Warm golden key light on the sage's glow and the king's face, violet-indigo shadows. Faces in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.21.5 (the king 'stabbed with pangs too sharp to bear, fell prostrate and lay fainting there'), 1.20.2-1.20.3 (the hall, Vasishtha present). The king's age, crown and looks, and the sage's looks, are not in the source (design choice); the sheet's king is drawn young, the king here is a father of grown sons, so he needs ageing in the prompt.",
+          "figures": [
+            "Dasharatha",
+            "Vishvamitra",
+            "Vasishtha"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "crown-gold-ruby",
+              "necklace-gold-ruby"
+            ]
+          },
+          "animate": "The king crumples backwards and the courtiers rush to catch him; his crown slips and his hand drops from his chest. The sage stands unmoving, his raised hand lowering slowly while his glow flares. Lamp flames lurch, incense smoke swirls, a pillar curtain sways, and the camera pushes in slowly on the falling king."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "narration": "Vishvamitra came to Ayodhya's gate, blazing like fire.",
+      "durationSec": 3.5,
+      "source": "Vishvamitra stood at the gate of Ayodhya, blazing like fire — [S1 1.20.1-1.20.4] arrives at the gate; \"Resplendent like the burning fire\" (Characters)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-2-gate-arrival.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "2-gate-arrival",
+          "brief": "The great gate of Ayodhya at dusk. The hermit Vishvamitra, son of Gadhi, strides in through the gate and halts, glowing 'with celestial light', his whole figure edged in a fierce fire-like radiance, one hand raised to the warders who bow low and scatter to run to their master. Spearmen at the gateposts, tall carved gate towers, banners, the city's lamps behind. Camera low in front of him so he looms. Warm golden fire-glow on the sage and the gate, violet-indigo shadows. His face in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.20.1-1.20.2 ('Haste, warders, to your master run, And say that here stands Gádhi's son'; 'glowing with celestial light'; Resplendent like the burning fire). His face, age, beard, hair and clothes are not in the source (design choice).",
+          "figures": [
+            "Vishvamitra"
+          ],
+          "clip": false,
+          "animate": "The sage walks forward and stops, his robe swinging, the glow around him pulsing like flame while the warders bow and hurry away. Banners snap in the evening wind, sparks of dust drift in the light, torches flare along the walls, and the camera tilts up slowly to him."
+        },
+        "title": "AYODHYA",
+        "caption": "THE GATE",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "welcome",
+      "narration": "The king ran out, overjoyed, and swore to grant his wish unheard.",
+      "durationSec": 5.1,
+      "source": "The king ran out, overjoyed, and swore to grant his wish unheard — [S1 1.20.1-1.20.5] (Characters: \"overjoyed at the sage's visit\"); [S2 1.18.57-1.18.58]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-2-gate-arrival.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "2-gate-arrival",
+          "brief": "The great gate of Ayodhya at dusk. The hermit Vishvamitra, son of Gadhi, strides in through the gate and halts, glowing 'with celestial light', his whole figure edged in a fierce fire-like radiance, one hand raised to the warders who bow low and scatter to run to their master. Spearmen at the gateposts, tall carved gate towers, banners, the city's lamps behind. Camera low in front of him so he looms. Warm golden fire-glow on the sage and the gate, violet-indigo shadows. His face in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.20.1-1.20.2 ('Haste, warders, to your master run, And say that here stands Gádhi's son'; 'glowing with celestial light'; Resplendent like the burning fire). His face, age, beard, hair and clothes are not in the source (design choice).",
+          "figures": [
+            "Vishvamitra"
+          ],
+          "clip": false,
+          "animate": "The sage walks forward and stops, his robe swinging, the glow around him pulsing like flame while the warders bow and hurry away. Banners snap in the evening wind, sparks of dust drift in the light, torches flare along the walls, and the camera tilts up slowly to him."
+        }
+      }
+    },
+    {
+      "id": "demons",
+      "narration": "Demons kept wrecking the sage's rite, flinging flesh and blood on the altar.",
+      "durationSec": 5.5,
+      "source": "Demons kept wrecking the sage's rite, flinging flesh and blood on the altar — [S1 1.21.1-1.21.2] \"Throw bits of bleeding flesh, and o'er The altar shed a stream of gore.\"",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-3-rite-demons.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-rite-demons",
+          "brief": "Night at the sage's sacrificial fire in the forest, just as the rite nears its end. Two shape-changing fiends swoop down out of the dark sky over the altar, hurling bloody lumps of flesh and pouring a stream of blood across the sacred fire and the grass; the flames recoil. Vishvamitra sits cross-legged beside the altar in the rite, face lined with grief and effort, lips closed (the rite forbids him to curse), hands still on the ladle. The fiends are lean, grey-green, wild-haired, gold rings on their arms (Maricha: 'arms with golden rings'), clearly nothing like the sage or any prince. Camera low at the altar looking up, fire in the foreground. Warm firelight on the sage and the altar, violet-indigo shadows, blood kept to a dark splash, no wounds. Faces in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.21.1-1.21.2 (the fiends 'throw bits of bleeding flesh, and o'er the altar shed a stream of gore'; the sage leaves the spot 'spent with fruitless labour'), 1.32.2 ('like vast clouds' they rush down). The sage's looks and the fiends' faces are not in the source (design choice); this is the earlier rite, told by the sage, painted from his words.",
+          "figures": [
+            "Vishvamitra",
+            "Maricha",
+            "Subahu"
+          ],
+          "clip": true,
+          "animate": "The two fiends dive over the altar and fling flesh and blood across the fire; the flames flare and duck while the sage bends over the ladle, rocking as if battered, still silent. Smoke rolls across the grove, sparks whirl up, leaves shake in the demons' wind, and the camera pulls back slowly."
+        },
+        "title": "MARICHA AND SUBAHU",
+        "caption": "SENT BY RAVANA"
+      }
+    },
+    {
+      "id": "curse",
+      "narration": "It forbade a curse.",
+      "durationSec": 2,
+      "source": "His rite forbade a curse — [S1 1.21.2] \"The muttered curse, the threatening word, In such a rite must ne'er be heard.\"; [S2 1.19.7-1.19.8]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-3-rite-demons.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-rite-demons",
+          "brief": "Night at the sage's sacrificial fire in the forest, just as the rite nears its end. Two shape-changing fiends swoop down out of the dark sky over the altar, hurling bloody lumps of flesh and pouring a stream of blood across the sacred fire and the grass; the flames recoil. Vishvamitra sits cross-legged beside the altar in the rite, face lined with grief and effort, lips closed (the rite forbids him to curse), hands still on the ladle. The fiends are lean, grey-green, wild-haired, gold rings on their arms (Maricha: 'arms with golden rings'), clearly nothing like the sage or any prince. Camera low at the altar looking up, fire in the foreground. Warm firelight on the sage and the altar, violet-indigo shadows, blood kept to a dark splash, no wounds. Faces in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.21.1-1.21.2 (the fiends 'throw bits of bleeding flesh, and o'er the altar shed a stream of gore'; the sage leaves the spot 'spent with fruitless labour'), 1.32.2 ('like vast clouds' they rush down). The sage's looks and the fiends' faces are not in the source (design choice); this is the earlier rite, told by the sage, painted from his words.",
+          "figures": [
+            "Vishvamitra",
+            "Maricha",
+            "Subahu"
+          ],
+          "clip": true,
+          "animate": "The two fiends dive over the altar and fling flesh and blood across the fire; the flames flare and duck while the sage bends over the ladle, rocking as if battered, still silent. Smoke rolls across the grove, sparks whirl up, leaves shake in the demons' wind, and the camera pulls back slowly."
+        }
+      }
+    },
+    {
+      "id": "request",
+      "narration": "So he asked for Rama, the king's eldest, the boy with the raven's-wing locks.",
+      "durationSec": 5.4,
+      "source": "He asked for Rama, the king's eldest, the boy with the raven's-wing locks — [S1 1.21.2-1.21.3] \"Give me thy son, thine eldest born, Whom locks like raven's wings adorn.\" (VERSE ON SCREEN: [S2 1.19.8-1.19.9])",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-4-request.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "4-request",
+          "brief": "Ayodhya's royal hall, the request. Vishvamitra stands at the centre before the throne, one arm stretched out in an open-handed demand toward the king, his glow steady, his face grave and certain. King Dasharatha sits upright on the throne, rigid, hands gripping the arms of it, his face beginning to break as the words land; Vasishtha sits among the seated sages to one side, watching. Behind the king, in the shadow of a pillar, a boy of about fifteen stands with a black side-lock of hair at each temple (the raven's-wing locks), listening, still. Carved pillars, lamps. Camera at mid-height from the side so the sage's arm points across the frame to the king. Warm golden light on the sage and the king, violet-indigo shadows. Faces in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.21.2 ('Give me thy son, thine eldest born, Whom locks like raven's wings adorn'), 1.21.3-1.21.4 (the sage's argument, ten nights), Sanskrit काकपक्षधरं 1.19.9. The boy being present at the request is NOT in the source (Rama is called only at 1.24.1); remove him if the owner prefers, and the verse says the locks are his. Rama's words, feelings and age are not stated (dossier).",
+          "figures": [
+            "Vishvamitra",
+            "Dasharatha",
+            "Vasishtha",
+            "Rama"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "crown-gold-ruby",
+              "necklace-gold-ruby"
+            ],
+            "Rama": [
+              "dhoti-yellow-silk"
+            ]
+          },
+          "animate": "The sage's outstretched hand holds steady while the king grips the throne and his face tightens; the boy in the shadow lifts his eyes. Lamp flames waver, incense smoke curls, a curtain stirs, and the camera drifts in on the sage and king."
+        },
+        "title": "तथाभूता हि सा चर्या न शापस्तत्र मुच्यते । स्वपुत्रं राजशार्दूल रामं सत्यपराक्रमम्॥ ",
+        "caption": "काकपक्षधरं शूरं ज्येष्ठं मे दातुमर्हसि । शक्तो ह्येष मया गुप्तो दिव्येन स्वेन तेजसा॥",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "power",
+      "narration": "His own power would shield him.",
+      "durationSec": 2.8,
+      "source": "His own power would shield him — [S1 1.21.2-1.21.3] \"My power shall shield the youth from harm\"",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-4-request.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "4-request",
+          "brief": "Ayodhya's royal hall, the request. Vishvamitra stands at the centre before the throne, one arm stretched out in an open-handed demand toward the king, his glow steady, his face grave and certain. King Dasharatha sits upright on the throne, rigid, hands gripping the arms of it, his face beginning to break as the words land; Vasishtha sits among the seated sages to one side, watching. Behind the king, in the shadow of a pillar, a boy of about fifteen stands with a black side-lock of hair at each temple (the raven's-wing locks), listening, still. Carved pillars, lamps. Camera at mid-height from the side so the sage's arm points across the frame to the king. Warm golden light on the sage and the king, violet-indigo shadows. Faces in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.21.2 ('Give me thy son, thine eldest born, Whom locks like raven's wings adorn'), 1.21.3-1.21.4 (the sage's argument, ten nights), Sanskrit काकपक्षधरं 1.19.9. The boy being present at the request is NOT in the source (Rama is called only at 1.24.1); remove him if the owner prefers, and the verse says the locks are his. Rama's words, feelings and age are not stated (dossier).",
+          "figures": [
+            "Vishvamitra",
+            "Dasharatha",
+            "Vasishtha",
+            "Rama"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "crown-gold-ruby",
+              "necklace-gold-ruby"
+            ],
+            "Rama": [
+              "dhoti-yellow-silk"
+            ]
+          },
+          "animate": "The sage's outstretched hand holds steady while the king grips the throne and his face tightens; the boy in the shadow lifts his eyes. Lamp flames waver, incense smoke curls, a curtain stirs, and the camera drifts in on the sage and king."
+        }
+      }
+    },
+    {
+      "id": "faint",
+      "narration": "The king fell senseless.",
+      "durationSec": 2,
+      "source": "The king fell senseless — [S1 1.21.5]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-1-faint-hall.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-faint-hall",
+          "brief": "Ayodhya's royal hall, moments after the request. King Dasharatha, stabbed by the sage's words, is collapsing backwards from his throne, one hand clutching his chest, the other flung out, crown tilting, his face white with pain. Courtiers and the priest Vasishtha lunge forward to catch him. Facing him at the centre, the sage Vishvamitra stands tall and still, blazing with a fierce glow, one hand raised mid-speech. Carved pillars, oil lamps, drifting incense. Camera at mid-height, slightly low, the falling king and the standing sage in the same frame. Warm golden key light on the sage's glow and the king's face, violet-indigo shadows. Faces in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.21.5 (the king 'stabbed with pangs too sharp to bear, fell prostrate and lay fainting there'), 1.20.2-1.20.3 (the hall, Vasishtha present). The king's age, crown and looks, and the sage's looks, are not in the source (design choice); the sheet's king is drawn young, the king here is a father of grown sons, so he needs ageing in the prompt.",
+          "figures": [
+            "Dasharatha",
+            "Vishvamitra",
+            "Vasishtha"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "crown-gold-ruby",
+              "necklace-gold-ruby"
+            ]
+          },
+          "animate": "The king crumples backwards and the courtiers rush to catch him; his crown slips and his hand drops from his chest. The sage stands unmoving, his raised hand lowering slowly while his glow flares. Lamp flames lurch, incense smoke swirls, a pillar curtain sways, and the camera pushes in slowly on the falling king."
+        }
+      }
+    },
+    {
+      "id": "refuse",
+      "narration": "Then he refused.",
+      "durationSec": 1.6,
+      "source": "Then he refused — [S1 1.22.1-1.22.4]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-5-refusal.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-refusal",
+          "brief": "Ayodhya's royal hall. King Dasharatha, risen from his faint, clings to the arm of a courtier with one hand while the other is flung out, palm forward, in refusal, his face wet and pleading; he is half-kneeling, bowed in grief, with his bow lying on the floor beside him (he offers to fight 'bow in hand' himself). Vishvamitra stands rigid a few paces away, jaw set, glow dimmed to a banked ember. A boy of about fifteen, Rama, with a black side-lock at each temple, stands at the edge of the frame between them, silent. Carved pillars, lamps. Camera at mid-height, tilted slightly to add strain. Warm golden light on the king's face, violet-indigo shadows. Faces in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.22.1-1.22.2 ('My son is but a child, I ween; This year he will be just sixteen'; 'Of Ráma reft, to live one hour'; 'Ráma, my child, thou must not take'), 1.22.4 ('No, I will not let my young child go'). Rama's presence at the refusal is not in the source (design choice, as in 4-request).",
+          "figures": [
+            "Dasharatha",
+            "Vishvamitra",
+            "Rama"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby"
+            ],
+            "Rama": [
+              "dhoti-yellow-silk"
+            ]
+          },
+          "animate": "The king shakes his head and thrusts out his refusing hand, trembling, while the courtier holds him up; the sage's jaw tightens and his glow slowly brightens again. Lamps gutter, incense drifts sideways, a curtain billows, and the camera creeps closer to the king's face."
+        },
+        "title": "A FATHER'S REFUSAL"
+      }
+    },
+    {
+      "id": "boy",
+      "narration": "Rama was not yet sixteen. The king could not live one hour without his son.",
+      "durationSec": 6.2,
+      "source": "Rama not yet sixteen — [S1 1.22.1] \"This year he will be just sixteen\"; [S2 1.20.2] \"short of sixteen\"; the king could not live one hour without his son — [S1 1.22.1-1.22.2] \"Of Ráma reft, to live one hour\"",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-5-refusal.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-refusal",
+          "brief": "Ayodhya's royal hall. King Dasharatha, risen from his faint, clings to the arm of a courtier with one hand while the other is flung out, palm forward, in refusal, his face wet and pleading; he is half-kneeling, bowed in grief, with his bow lying on the floor beside him (he offers to fight 'bow in hand' himself). Vishvamitra stands rigid a few paces away, jaw set, glow dimmed to a banked ember. A boy of about fifteen, Rama, with a black side-lock at each temple, stands at the edge of the frame between them, silent. Carved pillars, lamps. Camera at mid-height, tilted slightly to add strain. Warm golden light on the king's face, violet-indigo shadows. Faces in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.22.1-1.22.2 ('My son is but a child, I ween; This year he will be just sixteen'; 'Of Ráma reft, to live one hour'; 'Ráma, my child, thou must not take'), 1.22.4 ('No, I will not let my young child go'). Rama's presence at the refusal is not in the source (design choice, as in 4-request).",
+          "figures": [
+            "Dasharatha",
+            "Vishvamitra",
+            "Rama"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby"
+            ],
+            "Rama": [
+              "dhoti-yellow-silk"
+            ]
+          },
+          "animate": "The king shakes his head and thrusts out his refusing hand, trembling, while the courtier holds him up; the sage's jaw tightens and his glow slowly brightens again. Lamps gutter, incense drifts sideways, a curtain billows, and the camera creeps closer to the king's face."
+        }
+      }
+    },
+    {
+      "id": "anger",
+      "narration": "The sage's anger shook the earth.",
+      "durationSec": 2.8,
+      "source": "The sage's anger shook the earth — [S1 1.23.1-1.23.2] \"Earth rocked and reeled throughout her frame\"",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-6-anger-vasishtha.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "6-anger-vasishtha",
+          "brief": "Ayodhya's royal hall as the earth rocks. Vishvamitra stands at the centre, arm thrust out at the king, face blazing with fury, his glow flaring into a tongue of fire; the floor cracks, pillars lean, lamps tumble, banners snap sideways, courtiers stagger and shield their faces. King Dasharatha cowers back on the throne. In the foreground the old priest Vasishtha, white-robed and white-bearded, steps calmly between them with one hand raised to the king, the only still figure, about to speak. Camera low, tilted, the room tipping. Warm golden-red light from the sage's fire, violet-indigo shadows. Faces in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.23.1-1.23.2 ('fury in his bosom burned', 'Earth rocked and reeled throughout her frame, And fear upon the Immortals came', Vasishtha 'saw the whole world convulsed with dread, and thus unto the monarch said'). The gods themselves are not painted.",
+          "figures": [
+            "Vishvamitra",
+            "Vasishtha",
+            "Dasharatha"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "crown-gold-ruby",
+              "necklace-gold-ruby"
+            ]
+          },
+          "animate": "The sage's fire flares and his arm sweeps down as the hall shudders; pillars sway, lamps tumble, the courtiers stagger. Vasishtha raises his hand and holds firm in the middle of it. Dust rains from the ceiling, banners whip, flames bend, and the camera shakes and pushes in."
+        },
+        "title": "VISHVAMITRA'S ANGER"
+      }
+    },
+    {
+      "id": "vasishtha",
+      "narration": "Vasishtha reminded the king that one who swears and then refuses loses his merit.",
+      "durationSec": 5.8,
+      "source": "Vasishtha: one who swears and then refuses loses his merit — [S1 1.23.2] \"If thou have sworn and now refuse Thou must thy store of merit lose.\"",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-6-anger-vasishtha.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "6-anger-vasishtha",
+          "brief": "Ayodhya's royal hall as the earth rocks. Vishvamitra stands at the centre, arm thrust out at the king, face blazing with fury, his glow flaring into a tongue of fire; the floor cracks, pillars lean, lamps tumble, banners snap sideways, courtiers stagger and shield their faces. King Dasharatha cowers back on the throne. In the foreground the old priest Vasishtha, white-robed and white-bearded, steps calmly between them with one hand raised to the king, the only still figure, about to speak. Camera low, tilted, the room tipping. Warm golden-red light from the sage's fire, violet-indigo shadows. Faces in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.23.1-1.23.2 ('fury in his bosom burned', 'Earth rocked and reeled throughout her frame, And fear upon the Immortals came', Vasishtha 'saw the whole world convulsed with dread, and thus unto the monarch said'). The gods themselves are not painted.",
+          "figures": [
+            "Vishvamitra",
+            "Vasishtha",
+            "Dasharatha"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "crown-gold-ruby",
+              "necklace-gold-ruby"
+            ]
+          },
+          "animate": "The sage's fire flares and his arm sweeps down as the hall shudders; pillars sway, lamps tumble, the courtiers stagger. Vasishtha raises his hand and holds firm in the middle of it. Dust rains from the ceiling, banners whip, flames bend, and the camera shakes and pushes in."
+        },
+        "title": "VASISHTHA",
+        "caption": "THE ROYAL PRIEST"
+      }
+    },
+    {
+      "id": "called",
+      "narration": "And the king, of his own free will, gladly called Rama and his brother.",
+      "durationSec": 5.8,
+      "source": "The king, of his own free will and gladly, called Rama and his brother — [S1 1.24.1]; [S2 1.22.1] \"प्रहृष्टवदनो राममाजुहाव सलक्ष्मणम्\"",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-7-called.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "7-called",
+          "brief": "Ayodhya's royal hall, the parting. King Dasharatha, face open and glad, stands with one arm stretched out calling, his other hand on the head of Rama, who steps forward in the front of the frame, a boy of about fifteen with a black side-lock at each temple, bow in hand, quiver on his back, leather guard on his forearm, calm. Behind Rama, Lakshmana, a little younger and shorter, armed the same way, follows close. Vishvamitra waits at the side, glow quiet. Rama's mother and Vasishtha lay their hands in blessing. Soft petals fall through the hall and a breeze stirs the banners. Camera at mid-height, front-on. Warm golden light on the two boys, violet-indigo shadows. Faces in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.24.1 (the king 'of his own free will, bade with quick zeal and joyful cheer Ráma and Lakshmaṇ hasten near'; 'Mother and sire in loving care Sped their dear son with rite and prayer: Vaśishṭha blessed him'; 'A flowery rain' fell from heaven; 'bow-armed Ráma, whose locks were like the raven's wing'), 1.24.2 (guard on arm and hand, quiver, bow, sword). Lakshmana's looks, Rama's mother's name and looks and the boys' ages are not in the source (design choice; Rama's mother is not named in these lines: do not name her).",
+          "figures": [
+            "Rama",
+            "Lakshmana",
+            "Dasharatha",
+            "Vishvamitra",
+            "Vasishtha"
+          ],
+          "clip": false,
+          "wear": {
+            "Rama": [
+              "dhoti-yellow-silk",
+              "quiver-arrows",
+              "bracer-leather",
+              "bow-great"
+            ],
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "crown-gold-ruby",
+              "necklace-gold-ruby"
+            ]
+          },
+          "animate": "The king, smiling, bends and kisses Rama's head as the boys step forward; the flowers drift down and the banners ripple. Lakshmana settles his quiver, the sage turns to lead, and the others lower their hands in blessing. Petals swirl in the breeze, lamplight flickers, and the camera pushes in gently."
+        },
+        "title": "LAKSHMANA",
+        "caption": "RAMA'S BROTHER"
+      }
+    },
+    {
+      "id": "arrows",
+      "narration": "Rama's arrows struck one demon dead, and the rite was finished.",
+      "durationSec": 4.7,
+      "source": "Rama's arrows struck one demon dead, and the rite was finished — [S1 1.32.4] \"It struck Suváhu on the chest, And dead to earth he came.\" ... \"Perfect before, this calm retreat Is now more perfect still.\" (Maricha was hurled away alive [S1 1.32.3]; the line says only that one died)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-8-arrows.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "8-arrows",
+          "brief": "The sage's hermitage grove on the sixth day, the rite at its climax. In the foreground Rama, a boy of about fifteen with a black side-lock at each temple, stands braced on one knee, bow drawn to his ear, a flaming arrow just leaving the string; beside him Lakshmana, bow ready, watching the sky. Above the grove two fiends rush down from the clouds raining blood: one is struck on the chest and thrown back, tumbling away through the sky (Maricha, hurled far, alive); the other falls dead to the ground in a burst of flame (Subahu). The sacred fire blazes on the altar behind, the seated saints watching in awe and Vishvamitra rising among them with the rite complete. Camera low behind Rama's shoulder, looking up past the bow at the fiends. Warm golden fire-glow on Rama and the altar, violet-indigo storm shadows. Faces in the upper two thirds, bottom fifth clear for captions. Violence shown by its moment, no wounds. Source: Valmiki 1.32.2-1.32.4 (Maricha struck on the breast and hurled a hundred leagues; 'Aglow with living flame, It struck Suváhu on the chest, And dead to earth he came'; 'Success at last the rite had crowned'). Rama's stance and the fiends' faces are not in the source (design choice).",
+          "figures": [
+            "Rama",
+            "Lakshmana",
+            "Subahu",
+            "Maricha",
+            "Vishvamitra"
+          ],
+          "clip": true,
+          "wear": {
+            "Rama": [
+              "dhoti-yellow-silk",
+              "quiver-arrows",
+              "bracer-leather",
+              "bow-great"
+            ]
+          },
+          "animate": "Rama looses the flaming arrow; the stricken fiend is hurled backwards through the sky while the other crashes down in a burst of fire. Lakshmana swings his bow after them, the saints lift their hands, and the altar flame leaps high. Blood-red clouds tear apart, sparks and ash fly, the grass flattens in the blast, and the camera pushes in over Rama's shoulder."
+        },
+        "title": "SUBAHU",
+        "caption": "FELL DEAD"
+      }
+    },
+    {
+      "id": "grant",
+      "narration": "\"Without reserve I grant it now.\" Then the sage named his son, and the word held.",
+      "durationSec": 6.6,
+      "source": "Ending (Words come true): \"Without reserve I grant it now\" — [S1 1.20.5]; the sage asked for his son — [S1 1.21.2]; he gave Rama to the sage — [S1 1.24.1]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/vishvamitra-asks-rama/clip-scene-9-departure.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "9-departure",
+          "brief": "The three set out from Ayodhya's gate at dawn along the road toward the Sarju. In front, the hermit Vishvamitra walks first, staff-less, glowing faintly. Behind him, bow in hand, Rama, a boy of about fifteen with a black side-lock at each temple, walking calmly; behind Rama, Lakshmana, closely following, armed the same way. On the gate wall behind them King Dasharatha stands bent over the parapet with one hand raised in farewell, small and far away, watching his son go. A light breeze lifts the banners and flower petals drift down. Wide shot, camera low behind the three, the long road ahead. Warm golden dawn light on their backs, violet-indigo shadows. Faces (turned in profile or three-quarter) in the upper two thirds, bottom fifth clear for captions. Source: Valmiki 1.24.1 ('The hermit led: behind him came The bow-armed Ráma, dear to fame, Whose locks were like the raven's wing: Then Lakshmaṇ, closely following'; the Wind-God's breeze, 'a flowery rain'), 1.24.2 (guards, quiver, bow, sword). The king watching from the wall is not in the source (design choice).",
+          "figures": [
+            "Vishvamitra",
+            "Rama",
+            "Lakshmana",
+            "Dasharatha"
+          ],
+          "clip": false,
+          "wear": {
+            "Rama": [
+              "dhoti-yellow-silk",
+              "quiver-arrows",
+              "bracer-leather",
+              "bow-great"
+            ],
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "crown-gold-ruby",
+              "necklace-gold-ruby"
+            ]
+          },
+          "animate": "The sage leads on with steady strides, Rama and Lakshmana following in step; far behind, the king's raised hand slowly lowers on the wall. Banners ripple, petals drift across the road, morning mist lifts off the fields, a flight of birds crosses the sky, and the camera follows slowly behind them."
+        },
+        "title": "PROMISE",
+        "caption": "FULFILLED"
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "This is Ramayan: The Why.",
+      "durationSec": 5.3
+    }
+  ]
+}

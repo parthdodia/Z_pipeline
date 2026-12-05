@@ -3,7 +3,7 @@ import { NavLink, Link, Route, Routes, useNavigate } from "react-router-dom";
 import { useLive } from "./live";
 import { CreditLine } from "./components/credits";
 import Board from "./screens/Board";
-import VideoPage, { CARD_LABEL } from "./screens/Video";
+import VideoPage from "./screens/Video";
 import Ideas from "./screens/Ideas";
 import Library from "./screens/Library";
 import Jobs from "./screens/Jobs";
@@ -11,7 +11,10 @@ import Uploaded from "./screens/Uploaded";
 import SettingsScreen from "./screens/Settings";
 
 function NeedsYouMenu() {
-  const { needsYou } = useLive();
+  const { needsYou, meta } = useLive();
+  // stage keys (sources, names) shown by the names used everywhere else in Studio (Lore, Names)
+  const label = (k: string) => meta?.stages.find((s) => s.key === k)?.label ?? k;
+  const many = (meta?.niches.length ?? 0) > 1;
   const [open, setOpen] = useState(false);
   const nav = useNavigate();
   const n = needsYou?.total ?? 0;
@@ -26,7 +29,7 @@ function NeedsYouMenu() {
           {needsYou?.items.map((i) => (
             <div key={`${i.slug}/${i.stage}`} className="job-row" onClick={() => { setOpen(false); nav(`/video/${i.niche}/${i.slug}/${tabFor(i.stage)}`); }}>
               <div className="col" style={{ gap: 2 }}>
-                <strong className="small">{i.title} · {CARD_LABEL[i.stage] ?? i.stage}</strong>
+                <strong className="small">{i.title} · {label(i.stage)}{many && <span className="faint" style={{ fontWeight: 400 }}> · {i.niche}</span>}</strong>
                 <span className="small muted">{i.detail}</span>
               </div>
             </div>
@@ -41,7 +44,7 @@ function NeedsYouMenu() {
     </div>
   );
 }
-export const tabFor = (stage: string) => (stage === "kit" || stage === "uploaded" || stage === "final" ? "final" : stage);
+export const tabFor = (stage: string) => (stage === "kit" || stage === "uploaded" || stage === "final" ? "final" : stage === "names" ? "script" : stage);
 
 function TopBar() {
   const { meta, niche, setNiche, archive, setArchive, jobs } = useLive();

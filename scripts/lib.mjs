@@ -265,7 +265,13 @@ const CLAIM = /\d|\b(percent|million|billion|trillion|thousand|study|studies|res
 export const hasClaim = (text) => CLAIM.test(text);
 
 // ---------- script files ----------
-// ideas/<niche>/<slug>.script.md with sections: Hooks, Chosen hook, Narration, Sources, Status
+/** One ending option: "[Mirror] In his youth..." -> { shape: "Mirror", text: "In his youth..." }. */
+export function parseEnding(item) {
+  const m = String(item).match(/^\[([^\]]+)\]\s*(.*)$/);
+  return m ? { shape: m[1].trim(), text: m[2].trim() } : { shape: "", text: String(item).trim() };
+}
+
+// ideas/<niche>/<slug>.script.md with sections: Hooks, Chosen hook, [Endings, Chosen ending,] Narration, Sources, Status
 export function parseScript(path) {
   const md = fixQuotes(readFileSync(path, "utf8"));
   const sections = {};
@@ -287,6 +293,10 @@ export function parseScript(path) {
     has: (k) => k in sections,
     hooks: listItems("hooks"),
     chosen: parseInt(body("chosen hook"), 10),
+    // Ending options (niches whose config lists format.endingShapes; ramayan, owner 2026-12-01):
+    // "1. [Mirror] <the spoken line(s)>"; the owner picks one, the narration ends with it word for word
+    endings: listItems("endings").map(parseEnding),
+    chosenEnding: parseInt(body("chosen ending"), 10),
     narration: body("narration").replace(/\s+/g, " ").trim(),
     sources: listItems("sources").filter((s) => !/^none\b/i.test(s)),
     status: body("status").toLowerCase().split(/\s/)[0] || "",

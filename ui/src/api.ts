@@ -17,8 +17,18 @@ export class ApiError extends Error {
   constructor(status: number, message: string) { super(message); this.status = status; }
 }
 
+/**
+ * Read-only lock for an uploaded video's page: while set, every write from the page is refused here with a message,
+ * except the few that belong after an upload (recording results, the upload links, archiving). The page sets it while
+ * the video is uploaded and not reopened, and clears it when it closes.
+ */
+let writeLock: string | null = null;
+const AFTER_UPLOAD = /^\/(results|uploaded)\/|^\/gate\/[^/]+\/[^/]+\/archive$|^\/credits\//;
+export function setWriteLock(message: string | null) { writeLock = message; }
+
 export async function api<T = any>(path: string, opts: { method?: string; body?: unknown } = {}, retried = false): Promise<T> {
   const method = opts.method ?? (opts.body !== undefined ? "POST" : "GET");
+  if (writeLock && method !== "GET" && !AFTER_UPLOAD.test(path)) throw new ApiError(423, writeLock);
   const r = await fetch(`/api${path}`, {
     method,
     credentials: "same-origin",
@@ -56,7 +66,7 @@ export function lsSet(k: string, v: string) { try { localStorage.setItem(k, v); 
 
 // ---------- types (the parts the client uses) ----------
 export type StageState = "done" | "needs-you" | "todo" | "stale" | "waiting" | "skipped";
-export interface Stage { key: string; label: string; column: string; state: StageState; detail: string; stale?: boolean; names?: string[] }
+export interface Stage { key: string; label: string; column: string; state: StageState; detail: string; stale?: boolean; names?: string[]; notNeeded?: boolean }
 export interface Card {
   slug: string; niche: string; title: string; archived: boolean; color: string; column: string; stages: Stage[];
   next: string; needsYou: number; outOfDate: number; running: boolean; failed: { id: string; label: string; summary: string } | null;
@@ -82,6 +92,7 @@ export interface Credits {
 export interface Meta {
   niches: { name: string; color: string; painted: boolean }[];
   columns: { key: string; label: string }[];
+  stages: { key: string; label: string; column: string }[];
   settings: Settings; credits: Credits;
   needsYou: NeedsYou; running: number;
 }

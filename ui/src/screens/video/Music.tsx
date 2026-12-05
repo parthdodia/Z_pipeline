@@ -138,7 +138,7 @@ export function MusicPanel({ v, niche, slug, reload }: { v: any; niche: string; 
             {" "}Auto climax: the plan's first key action beat (a clip candidate) after the opening.
           </div>
           <div className="row">
-            <button className="primary" disabled={!sbPath || pending} onClick={() => tune(true)}>{usingOwn ? "Regenerate (new score, use it)" : "Generate score (use it)"}</button>
+            <button className={usingOwn ? "" : "primary"} disabled={!sbPath || pending} onClick={() => tune(true)}>{usingOwn ? "Regenerate (new score, use it)" : "Generate score (use it)"}</button>
             <button disabled={!sbPath || pending} onClick={() => tune(false)}>Make one to compare</button>
           </div>
           <span className="small faint">Each score is new (theme, mode, key and chords change each time): composed in code by scripts/music/make_score.py and played with the GeneralUser GS instruments (licensed for commercial music) through FluidSynth, so it is ours. It is as long as the video and follows the story: intro, theme, build, climax, the theme again, quiet ending. Old tunes are kept below; nothing is overwritten.</span>

@@ -7,7 +7,7 @@ import { parseScript, schemaErrors, mp4Seconds, planOf } from "../../scripts/lib
 import { getSettings } from "./settings.mjs";
 import { HttpError, assertSlug, assertWord, assertSay, safePath, toRel } from "./security.mjs";
 import {
-  abs, exists, readText, readJsonSafe, saveWithBackup, backup, atomicWrite, setSection, setTitle, scriptHash, readScript,
+  abs, exists, readText, readJsonSafe, saveWithBackup, backup, atomicWrite, setSection, setTitle, scriptHash, readScript, hookFix, endingFix,
   scriptRel, ideaRel, sbRel, voicedRel, previewRel, previewMix, previewCurrent, voicedMixHash, fileHash, mtime, listNiches, listDir, paintings, clips, artDir,
   setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax, openNames, nameResearch, researchFor, handAdded, addedRel,
   DISCARDED_HEADING,
@@ -17,7 +17,7 @@ import { evaluate } from "./board.mjs";
 import * as boardMod from "./board.mjs";
 import { enqueue, runAndWait, musicPending } from "./jobs.mjs";
 
-const SCRIPT_SECTIONS = { title: "Title", hooks: "Hooks", "chosen hook": "Chosen hook", narration: "Narration", sources: "Sources", notes: "Notes" };
+const SCRIPT_SECTIONS = { title: "Title", hooks: "Hooks", "chosen hook": "Chosen hook", endings: "Endings", "chosen ending": "Chosen ending", narration: "Narration", sources: "Sources", notes: "Notes" };
 const VISUAL_FIELDS = new Set(["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "clipSec", "brief", "animate", "keep"]);
 // the picture settings: an owner edit to any of them marks the scene "keep", so Fill leaves it (owner, 2026-11-27)
 const PICTURE_FIELDS = ["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "fit"];
@@ -73,11 +73,26 @@ export async function saveFile(body, ctx) {
 async function saveScriptSection(n, slug, body) {
   const rel = scriptRel(n, slug);
   if (!exists(rel)) throw new HttpError(404, "script not found");
-  const section = String(body.section ?? "").toLowerCase();
-  if (!(section in SCRIPT_SECTIONS)) throw new HttpError(400, `editable sections: ${Object.keys(SCRIPT_SECTIONS).join(", ")}`);
   const before = readScript(n, slug);
-  const content = text(body.body, 50000);
-  let md = section === "title" ? setTitle(before.md, content.split("\n")[0]) : setSection(before.md, section, content, SCRIPT_SECTIONS[section]);
+  let section, content, md;
+  if (body.choose) {
+    // the owner picks a hook or an ending (owner, 2026-12-01): set the pick and put it in the narration in one save
+    const kind = body.choose.kind === "ending" ? "ending" : body.choose.kind === "hook" ? "hook" : null;
+    const i = parseInt(body.choose.index, 10);
+    const count = kind === "hook" ? before.hooks.length : before.endings.length;
+    if (!kind || !(i >= 1 && i <= count)) throw new HttpError(400, `choose: { kind: "hook" | "ending", index: 1-${count || 3} }`);
+    section = kind === "hook" ? "chosen hook" : "chosen ending";
+    content = String(i);
+    md = setSection(before.md, section, content, SCRIPT_SECTIONS[section]);
+    const narration = before.raw.narration;
+    const fix = kind === "hook" ? hookFix(before.hooks, i, narration) : endingFix(before.endings, i, narration);
+    if (fix) md = setSection(md, "narration", fix.narration, "Narration");
+  } else {
+    section = String(body.section ?? "").toLowerCase();
+    if (!(section in SCRIPT_SECTIONS)) throw new HttpError(400, `editable sections: ${Object.keys(SCRIPT_SECTIONS).join(", ")}`);
+    content = text(body.body, 50000);
+    md = section === "title" ? setTitle(before.md, content.split("\n")[0]) : setSection(before.md, section, content, SCRIPT_SECTIONS[section]);
+  }
   saveWithBackup(rel, md);
   const after = parseScript(abs(rel));
   let backToDraft = false;
@@ -93,8 +108,11 @@ async function saveScriptSection(n, slug, body) {
     } else event(st, `script ${section} edited`);
     if (section === "title") st.title = content.split("\n")[0].trim();
   });
-  const job = enqueue("check-script", { niche: n, slug });
-  return { saved: rel, backToDraft, job: job.id };
+  // two quick saves (e.g. Use this on a hook, then on an ending): the second must not fail just because the
+  // first save's check is still running; the save stands, and Approve runs check-script again anyway
+  let job = null;
+  try { job = enqueue("check-script", { niche: n, slug }); } catch (e) { if (e?.status !== 409) throw e; }
+  return { saved: rel, backToDraft, job: job?.id ?? null };
 }
 
 // ---------- storyboard (visual fields only) ----------

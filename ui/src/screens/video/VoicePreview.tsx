@@ -20,9 +20,9 @@ export function VoiceTab({ v, niche, slug, reload }: TabProps) {
         <div className="panel">
           <div className="panel-head"><h3>Voice</h3>{voice && <span className="small muted">{fmtSec(voice.total)} across {voice.scenes.length} scenes</span>}</div>
           <p className="small muted">{stage.detail}</p>
-          {unchecked.length > 0 && <div className="callout gold small" style={{ marginBottom: 8 }}>Check these names first (Names card): {unchecked.join(", ")}</div>}
+          {unchecked.length > 0 && <div className="callout gold small" style={{ marginBottom: 8 }}>Check these names first (Script card, Names): {unchecked.join(", ")}</div>}
           <div className="row">
-            <button className="primary" disabled={!v.storyboard || unchecked.length > 0 || v.music?.pending || v.storyboard?.plan?.placeholders > 0}
+            <button className={stage.state === "done" ? "" : "primary"} disabled={!v.storyboard || unchecked.length > 0 || v.music?.pending || v.storyboard?.plan?.placeholders > 0}
               title={v.storyboard?.plan?.placeholders > 0 ? "Fill the storyboard with the approved paintings first (Storyboard card)" : v.music?.pending ? "A tune is being made for this video" : ""}
               onClick={() => run("voice", { slug })}>Run voice (make_voice.py)</button>
             {v.storyboard?.plan?.placeholders > 0 && <span className="small muted">Fill the storyboard first: {v.storyboard.plan.placeholders} scenes still show planned pictures.</span>}

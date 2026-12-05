@@ -19,8 +19,13 @@ sweeps across it; backgrounds are near-black; type is gold, serif, spaced.
 - Short phrases in gold capitals, never full sentences. One emphasised word at most.
 - **Context labels on most scenes (owner, 2026-11-30):** about two thirds of the scenes carry a 1-5 word label
   that orients a viewer with the sound off: the moment, the time, the place or who ("THE LABYRINTH", "YEARS
-  LATER", "THE KING OF CRETE"); verdict and callback scenes may echo their key words. True to the source,
+  LATER", "THE KING OF CRETE"); ending scenes may echo their key words. True to the source,
   never a new claim. The hook and the climax line stay clean.
+- **Names on screen (owner, 2026-12-01):** when the narration says a role or a place without its name
+  ("the king of Crete", "a craftsman", "the island"), the scene where it first appears shows the name from
+  the dossier: title = the name, caption = who or where ("MINOS" / "KING OF CRETE"; "DAEDALUS" / "THE
+  CRAFTSMAN"; "PASIPHAE" / "MINOS'S QUEEN"). Name labels come first when a scene could take a name or a
+  moment. Only names the dossier (or the script's sources) gives.
 
 ## Captions
 - Uppercase serif, 3-4 words, current word highlighted in pale gold.

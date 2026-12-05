@@ -11,7 +11,7 @@ import {
   storyboardDrift, finalFolders, parseUploadDetails, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
   nameResearch, researchFor, namesRel, handAdded, addedRel,
 } from "./files.mjs";
-import { evaluate, board, needsYouTotal, COLUMNS, STAGES, uploadedVideos } from "./board.mjs";
+import { evaluate, board, needsYouTotal, COLUMNS, STAGES, uploadedVideos, frozenAfterUpload } from "./board.mjs";
 import { slugsIn } from "./board.mjs";
 import {
   enqueue, listJobs, getJob, cancel, retry, dismiss, readLog, jobsFor, failedCount, lastRun, runningCount, musicPending,
@@ -21,6 +21,12 @@ import { subscribe, broadcast } from "./events.mjs";
 import { requestCreditCheck } from "./openart.mjs";
 import { getSettings, saveSettings, getCredits, saveCredits } from "./settings.mjs";
 import { usage } from "./credits.mjs";
+
+// The Needs-you total across every niche evaluates every video (the slowest thing Studio does). index.mjs keeps it
+// current (refreshed on file changes and job events, pushed to the page as "needs"); requests reuse that copy.
+let needsCache = () => null;
+export function setNeedsCache(f) { needsCache = f; }
+const needsNow = () => needsCache() ?? needsYouTotal(jobsFor, failedCount());
 
 export const ctx = {
   jobsFor,
@@ -56,11 +62,12 @@ const testedSays = (n, w) => [...new Set(listJobs().filter((j) => j.command === 
 
 const MOTIONS = ["push-in", "pull-out", "pan-left", "pan-right", "rise", "fall"];
 
-function videoDetails(n, slug) {
+function videoDetails(n, slug, live = false) {
   if (!listNiches().includes(n)) throw new HttpError(404, "no such niche");
   assertSlug(slug);
   if (!slugsIn(n).includes(slug)) throw new HttpError(404, "no such video");
-  const v = evaluate(n, slug, jobsFor);
+  // an uploaded video shows its leftovers as not needed, unless the owner reopened it (?live=1)
+  const v = live ? evaluate(n, slug, jobsFor) : frozenAfterUpload(evaluate(n, slug, jobsFor));
   const info = niche(n);
   const st = v.status;
   const sc = exists(scriptRel(n, slug)) ? readScript(n, slug) : null;
@@ -248,15 +255,15 @@ export async function handleApi(req, res, url, port) {
     if (a === "meta") return json(res, 200, {
       niches: listNiches().map((n) => ({ name: n, color: niche(n).color, painted: niche(n).painted })),
       columns: COLUMNS, stages: STAGES, settings: getSettings(), credits: getCredits(),
-      needsYou: needsYouTotal(jobsFor, failedCount()), running: runningCount(),
+      needsYou: needsNow(), running: runningCount(),
     });
     if (a === "board") {
       const n = q.get("niche") || "lore";
       if (!listNiches().includes(n)) throw new HttpError(404, "no such niche");
       const backlogCards = backlog(n).cards;
-      return json(res, 200, { niche: n, cards: board(n, jobsFor), backlog: backlogCards, needsYou: needsYouTotal(jobsFor, failedCount()), running: runningCount() });
+      return json(res, 200, { niche: n, cards: board(n, jobsFor), backlog: backlogCards, needsYou: needsNow(), running: runningCount() });
     }
-    if (a === "video" && b && c) return json(res, 200, videoDetails(b, c));
+    if (a === "video" && b && c) return json(res, 200, videoDetails(b, c, q.get("live") === "1"));
     if (a === "backlog" && b) {
       if (!listNiches().includes(b)) throw new HttpError(404, "no such niche");
       const ideas = slugsIn(b).filter((s) => exists(ideaRel(b, s))).map((s) => ({ slug: s, path: ideaRel(b, s), text: readText(ideaRel(b, s)), hasScript: exists(scriptRel(b, s)) }));

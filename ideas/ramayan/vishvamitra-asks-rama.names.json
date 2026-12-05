@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-02",
+  "names": {
+    "Ayodhya": {
+      "say": "uh-YOHD-yuh",
+      "ipa": "/ə.joːd̪ʱ.jɑː/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit/Hindi city name; search results (Wiktionary Hindi IPA, Dictionary.com 'uh-yohd-yuh', Collins British IPA) agree on stress on 'yohd', but I could not open the pages (no fetch tool this run), so only search snippets back it.",
+      "sources": [
+        {"title": "Wiktionary: अयोध्या (Hindi/Sanskrit IPA, from search result)", "url": "https://en.wiktionary.com/wiki/%E0%A4%85%E0%A4%AF%E0%A5%8B%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE"},
+        {"title": "Dictionary.com: Ayodhya", "url": "https://www.dictionary.com/browse/ayodhya"},
+        {"title": "Pronounce Names: Ayodhya", "url": "https://pronouncenames.com/ayodhya"}
+      ]
+    },
+    "Then": {
+      "say": "then",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (sentence-initial capital), not a name.",
+      "sources": []
+    }
+  }
+}

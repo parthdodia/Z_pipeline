@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-03",
+  "names": {
+    "Uttara": {
+      "say": "UT-tur",
+      "ipa": "/ʊt̪.t̪əɾ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit uttara ('north, later'); Wiktionary's Hindi entry gives /ʊt̪.t̪əɾ/ (final short a silent, stress on the first syllable); its Sanskrit lines (ut-ta-ra) were only seen in a summary, so one source is firmly confirmed.",
+      "sources": [
+        {"title": "Wiktionary: उत्तर (Hindi pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0"},
+        {"title": "Wikipedia: Uttara (meaning 'north' in Sanskrit; no IPA given)", "url": "https://en.wikipedia.org/wiki/Uttara"}
+      ]
+    },
+    "Kanda": {
+      "say": "KAAND",
+      "ipa": "/kɑːɳɖ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit kāṇḍa ('chapter, book'); Wiktionary gives Hindi /kɑːɳɖ/ (final a silent, long first vowel, retroflex d) and Classical Sanskrit /kɑːɳ.ɖɐ/; no dictionary gives the compound 'Uttara Kanda', and the English TTS cannot make the retroflex sound, so 'KAAND' is the nearest.",
+      "sources": [
+        {"title": "Wiktionary: काण्ड (Hindi, Sanskrit pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1"},
+        {"title": "Wikipedia: Kanda (disambiguation; Kāṇḍa = 'chapter', no IPA)", "url": "https://en.wikipedia.org/wiki/Kanda"}
+      ]
+    },
+    "Lanka": {
+      "say": "LUNG-kaa",
+      "ipa": "/ləŋ.kɑː/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Sanskrit Laṅkā; Wikipedia gives Sanskrit [ˈlɐŋkaː] and Wiktionary gives Hindi /ləŋ.kɑː/ and Sanskrit /l̪ɐŋ.kɑː/, all LUNG-kaa with a long final aa; the English form /ˈlæŋkə/ (LANG-kuh) differs, but the Hindi/Sanskrit reading is the one asked for.",
+      "sources": [
+        {"title": "Wikipedia: Lanka", "url": "https://en.wikipedia.org/wiki/Lanka"},
+        {"title": "Wiktionary: लंका (Hindi pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%B2%E0%A4%82%E0%A4%95%E0%A4%BE"},
+        {"title": "Wiktionary: लङ्का (Sanskrit pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%B2%E0%A4%99%E0%A5%8D%E0%A4%95%E0%A4%BE"}
+      ]
+    }
+  }
+}

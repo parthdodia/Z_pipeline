@@ -10,6 +10,8 @@ interface Live {
   archive: boolean; setArchive: (b: boolean) => void;
   filesVersion: number;
   jobs: Record<string, Job>;
+  /** false until the job list has loaded once (an empty list before that means "not loaded yet", not "none") */
+  jobsReady: boolean;
   jobLines: Record<string, string[]>;
   needsYou: NeedsYou | null;
   run: (command: string, args?: any, opts?: { quiet?: boolean }) => Promise<string | null>;
@@ -43,6 +45,7 @@ export function LiveProvider({ children }: { children: ReactNode }) {
   const [archive, setArchiveState] = useState(() => lsGet("studio.archive", "0") === "1");
   const [filesVersion, setFilesVersion] = useState(0);
   const [jobs, setJobs] = useState<Record<string, Job>>({});
+  const [jobsReady, setJobsReady] = useState(false);
   const [jobLines, setJobLines] = useState<Record<string, string[]>>({});
   const [needsYou, setNeedsYou] = useState<NeedsYou | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -63,7 +66,7 @@ export function LiveProvider({ children }: { children: ReactNode }) {
     reloadMeta();
     // the full job list, on load and again on every (re)connect: jobs that started or finished while the page was
     // disconnected (e.g. Studio restarted) would otherwise be missing, and Jobs would open on an older one
-    const reloadJobs = () => api<{ jobs: Job[] }>("/jobs").then((r) => setJobs(Object.fromEntries(r.jobs.map((j) => [j.id, j])))).catch(() => {});
+    const reloadJobs = () => api<{ jobs: Job[] }>("/jobs").then((r) => { setJobs(Object.fromEntries(r.jobs.map((j) => [j.id, j]))); setJobsReady(true); }).catch(() => {});
     reloadJobs();
     const es = new EventSource("/api/events");
     let bump: number | undefined;
@@ -120,8 +123,8 @@ export function LiveProvider({ children }: { children: ReactNode }) {
     meta, reloadMeta, niche,
     setNiche: (n) => { lsSet("studio.niche", n); setNicheState(n); },
     archive, setArchive: (b) => { lsSet("studio.archive", b ? "1" : "0"); setArchiveState(b); },
-    filesVersion, jobs, jobLines, needsYou, run, toast, toasts,
-  }), [meta, reloadMeta, niche, archive, filesVersion, jobs, jobLines, needsYou, run, toast, toasts]);
+    filesVersion, jobs, jobsReady, jobLines, needsYou, run, toast, toasts,
+  }), [meta, reloadMeta, niche, archive, filesVersion, jobs, jobsReady, jobLines, needsYou, run, toast, toasts]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

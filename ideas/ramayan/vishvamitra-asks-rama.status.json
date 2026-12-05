@@ -1,0 +1,299 @@
+{
+  "slug": "vishvamitra-asks-rama",
+  "niche": "ramayan",
+  "title": "Vishvamitra Asks for Rama",
+  "archived": false,
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-12-01T21:16:29.702Z",
+      "hash": "sha1:2b50b462dfb42cc82e71702a2ae841c4d800d7bb"
+    },
+    "script": {
+      "approvedAt": "2026-12-02T15:48:47.737Z",
+      "hash": "sha1:6198bf55e0685fd812a19bb157ae2ec80dd8c1e0",
+      "basis": "sha1:2b50b462dfb42cc82e71702a2ae841c4d800d7bb"
+    },
+    "storyboard": {
+      "approvedAt": "2026-12-02T17:08:41.294Z",
+      "hash": "sha1:d329e3a82b5bf552949f18226e61bf150f926fca",
+      "basis": "sha1:6198bf55e0685fd812a19bb157ae2ec80dd8c1e0"
+    },
+    "art": {
+      "sheets": {
+        "dasharatha": "dasharatha-sheet-v1.png",
+        "lakshmana": "lakshmana-sheet-v1.png",
+        "maricha": "maricha-sheet-v1.png",
+        "rama": "rama-sheet-v1.png",
+        "vasishtha": "vasishtha-sheet-v1.png",
+        "vishvamitra": "vishvamitra-sheet-v1.png"
+      },
+      "wardrobes": {
+        "dasharatha": "dasharatha-wardrobe-v1.png",
+        "lakshmana": "lakshmana-wardrobe-v1.png",
+        "rama": "rama-wardrobe-v1.png",
+        "vishvamitra": "vishvamitra-wardrobe-v1.png"
+      },
+      "waived": {
+        "subahu": "approved"
+      },
+      "paintings": {
+        "scene-1-faint-hall.png": "approved",
+        "scene-2-gate-arrival.png": "approved",
+        "scene-3-rite-demons.png": "approved",
+        "scene-4-request.png": "approved",
+        "scene-5-refusal.png": "approved",
+        "scene-6-anger-vasishtha.png": "approved",
+        "scene-7-called.png": "approved",
+        "scene-8-arrows.png": "approved",
+        "scene-9-departure.png": "approved"
+      },
+      "clips": {
+        "clip-scene-1-faint-hall.mp4": "approved",
+        "clip-scene-2-gate-arrival.mp4": "approved",
+        "clip-scene-3-rite-demons.mp4": "approved",
+        "clip-scene-4-request.mp4": "approved",
+        "clip-scene-5-refusal.mp4": "approved",
+        "clip-scene-6-anger-vasishtha.mp4": "approved",
+        "clip-scene-7-called.mp4": "approved",
+        "clip-scene-8-arrows.mp4": "approved",
+        "clip-scene-9-departure.mp4": "approved"
+      },
+      "approvedAt": "2026-12-02T20:34:06.341Z"
+    },
+    "preview": {
+      "notes": [],
+      "musicVolume": 0.18,
+      "approvedAt": "2026-12-03T15:08:33.880Z",
+      "hash": "sha1:62ed3bf28b81a91a900d47107c210e0ad31aeabe"
+    },
+    "kit": {
+      "approvedAt": "2026-12-03T15:19:18.602Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-01T20:18:50.963Z",
+      "event": "started from backlog: Vishvamitra asks Rama",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T20:24:48.418Z",
+      "event": "Claude research run ok ($2.21), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T21:16:29.707Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T21:18:49.910Z",
+      "event": "Claude draft run ok ($0.40), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T15:48:13.094Z",
+      "event": "script chosen ending edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T15:48:47.742Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T15:48:47.868Z",
+      "event": "checking Ayodhya, Then on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T15:49:06.429Z",
+      "event": "Claude names run ok ($0.21), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T15:49:06.439Z",
+      "event": "names checked on the web; waiting for the owner's approval (this niche approves no name by itself): Ayodhya, Then",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T16:54:50.674Z",
+      "event": "every name approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T16:57:52.058Z",
+      "event": "Claude storyboard run ok ($0.76), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T17:08:41.296Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T17:15:57.338Z",
+      "event": "Claude art run ok ($3.10), claude-opus-5-5; 100 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T17:25:01.235Z",
+      "event": "character assets approved (approve all): dasharatha-sheet-v1.png + dasharatha-wardrobe-v1.png, lakshmana-sheet-v1.png + lakshmana-wardrobe-v1.png, maricha-sheet-v1.png, rama-sheet-v1.png + rama-wardrobe-v1.png, vasishtha-sheet-v1.png, vishvamitra-sheet-v1.png + vishvamitra-wardrobe-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T17:25:05.154Z",
+      "event": "character approved for this video: subahu (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T17:49:25.157Z",
+      "event": "Claude art run ok ($4.78), claude-opus-5-5; 292 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T18:03:38.965Z",
+      "event": "paintings approved (approve all): scene-1-faint-hall.png, scene-2-gate-arrival.png, scene-3-rite-demons.png, scene-4-request.png, scene-5-refusal.png, scene-6-anger-vasishtha.png, scene-7-called.png, scene-8-arrows.png, scene-9-departure.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T18:11:14.387Z",
+      "event": "Claude art run ok ($1.02), claude-sonnet-5-5; 630 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T20:33:36.393Z",
+      "event": "AI clips approved (approve all): clip-scene-1-faint-hall.mp4, clip-scene-2-gate-arrival.mp4, clip-scene-3-rite-demons.mp4, clip-scene-4-request.mp4, clip-scene-5-refusal.mp4, clip-scene-6-anger-vasishtha.mp4, clip-scene-7-called.mp4, clip-scene-8-arrows.mp4, clip-scene-9-departure.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T20:34:06.341Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T20:35:01.145Z",
+      "event": "Claude fill run ok ($0.40), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T20:41:11.021Z",
+      "event": "music: music-ramayan-score-s361-77s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T20:41:11.028Z",
+      "event": "new ramayan tune in use: music-ramayan-score-s361-77s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T20:42:06.302Z",
+      "event": "music approved: music-ramayan-score-s361-77s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T20:57:37.865Z",
+      "event": "storyboard visuals edited (gate); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T20:57:38.097Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T20:57:45.717Z",
+      "event": "storyboard visuals edited (welcome); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T20:57:45.866Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T20:58:32.305Z",
+      "event": "storyboard visuals edited (request); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T20:58:32.504Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T21:40:23.421Z",
+      "event": "storyboard visuals edited (boy); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T21:40:23.515Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T21:47:53.841Z",
+      "event": "storyboard visuals edited (grant); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T21:47:53.959Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T14:04:25.915Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T15:01:02.629Z",
+      "event": "Claude publish run ok ($0.44), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T15:08:29.676Z",
+      "event": "music level 0.1 → 0.18 (set at the preview; the final uses it); preview approval cleared (approve again at this level)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T15:08:33.883Z",
+      "event": "preview approved (music at 0.18)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T15:19:18.602Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T15:23:46.527Z",
+      "event": "marked uploaded 2026-12-03",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "84a10545-b507-464d-bdd4-74ff545019ee",
+    "draft": "fb07d512-1dd5-4b68-bee0-da0be3fab423",
+    "names": "37fa4b9b-f117-42dc-8d90-e6d4fbe3c064",
+    "storyboard": "3c4e57f7-c3ba-466b-86ac-bada792ec4eb",
+    "art": "323ee5a1-2059-4dc6-959d-92c7cc7052dd",
+    "fill": "05fe8358-4243-4036-8e25-02757af516ed",
+    "publish": "b51f14ab-2c27-432f-896a-7f4dffc4bcc5"
+  },
+  "credits": {
+    "spent": 1022
+  },
+  "music": {
+    "style": "ramayan",
+    "approved": {
+      "file": "music-ramayan-score-s361-77s.wav",
+      "approvedAt": "2026-12-02T20:42:06.302Z"
+    }
+  },
+  "uploaded": {
+    "date": "2026-12-03",
+    "youtube": "https://youtube.com/shorts/GIRb_0scZQY",
+    "instagram": "https://www.instagram.com/p/DgfcPrPuEb5/"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "character": "rishyasringa",
+  "sheet": "rishyasringa-wardrobe-v1.png",
+  "made": "2026-12-01, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / dasharatha-sacrifice, history EWvCCd4XGFGi0SxOdGGv, resource ssnbaHsFzkYHq1CBYbjw",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (10 pieces), named copies in items/",
+  "sets": {
+    "forest": "the forest hermit's dress, undyed bark, spotted hide and grass, no jewellery: wrap-bark-cloth, deerskin-spotted, girdle-munja-grass",
+    "rite": "the priest's dress for the rites at Ayodhya, raw tussar silk with a dark-brown border: dhoti-tussar-silk, upper-cloth-tussar, garland-jasmine",
+    "shared": "sacred-thread, ladle-ghee-wood, water-pot-clay, fire-sticks-bundle"
+  },
+  "items": {
+    "wrap-bark-cloth": { "file": "items/wrap-bark-cloth.png", "kind": "garment", "set": "forest", "description": "Knee-length wrap of pale-fawn beaten tree-bark strips with a folded waistband and a ragged, frayed lower edge", "basis": "the storyboard plan's 'plain undyed bark cloth' (5-deer, 6-lure, 1-hook-anga); the text gives no clothes [S1 1.8.2; dossier Characters], so a design choice from the forest-hermit tradition" },
+    "deerskin-spotted": { "file": "items/deerskin-spotted.png", "kind": "garment", "set": "forest", "description": "Golden-tawny spotted-deer (chital) hide with rows of white spots and a pale belly edge, draped as if over one shoulder", "basis": "the plan's 'deerskin over one shoulder' (5-deer, 6-lure) and 'Bred with the deer that round him roam' [S1 1.8.2]; the spotted hide is a design choice, so he never wears the black-and-white blackbuck skin of the hermit's son in dasharatha-curse" },
+    "girdle-munja-grass": { "file": "items/girdle-munja-grass.png", "kind": "garment", "set": "forest", "description": "Thin girdle of twisted pale-green and straw-coloured munja grass, knotted, with two short hanging ends", "basis": "he lives by 'those laws ... Which lives of youthful Bráhmans guide' [S1 1.8.2]; the grass girdle of a young Brahman student is a design choice from that, not named in the text" },
+    "dhoti-tussar-silk": { "file": "items/dhoti-tussar-silk.png", "kind": "garment", "set": "rite", "description": "Ankle-length pleated dhoti in muted golden-beige with a narrow dark-brown border at the hem. Asked for as raw tussar silk; it came out with a streaky, wood-grain look close to the bark wrap", "basis": "design choice: he leads the horse rite and the second rite at Ayodhya [S1 1.11.1, 1.14.1], dress not stated; kept clear of the king's saffron and crimson and of Vasishtha's white" },
+    "upper-cloth-tussar": { "file": "items/upper-cloth-tussar.png", "kind": "garment", "set": "rite", "description": "Long upper cloth of the same golden-beige cloth with the same dark-brown border, in a draped fold (the cut carries a small tan speck below its bottom-left corner)", "basis": "design choice (as dhoti-tussar-silk)" },
+    "garland-jasmine": { "file": "items/garland-jasmine.png", "kind": "jewellery", "set": "rite", "description": "Long loop garland of white jasmine buds and small green leaves", "basis": "design choice: he is honoured as a guest in Ayodhya, 'Graced like the king with love and praise' [S1 1.10.6]; no garland is in the text" },
+    "sacred-thread": { "file": "items/sacred-thread.png", "kind": "jewellery", "set": "shared", "description": "Sacred thread of fine white cotton strands in a long loop with a small knot", "basis": "design choice: a Brahman, son of Vibhandaka of Kashyapa's race [S1 1.8.2, 1.9.6]; the thread is not mentioned" },
+    "ladle-ghee-wood": { "file": "items/ladle-ghee-wood.png", "kind": "prop", "set": "shared", "description": "Long wooden ghee ladle of pale wood with a deep round bowl and a carved end, laid diagonally", "basis": "the plan's 'ladle of ghee' (8-second-rite); he makes the offering into the fire [S2 1.15.3, my reading in the dossier]; the ladle's look is a design choice" },
+    "water-pot-clay": { "file": "items/water-pot-clay.png", "kind": "prop", "set": "shared", "description": "Round-bellied unglazed red-brown clay water pot with a short spout and a loop handle", "basis": "the plan's 'clay water pot' at his hut (5-deer); he gives his guests 'water for their feet' [S1 1.9.7]; the look is a design choice" },
+    "fire-sticks-bundle": { "file": "items/fire-sticks-bundle.png", "kind": "prop", "set": "shared", "description": "Bundle of straight pale fire sticks tied in the middle with a twist of grass", "basis": "his care to 'nurse the holy fire' [S1 1.8.2]; the plan's 5-deer has him feeding the fire a stick; the bundle is a design choice" }
+  }
+}

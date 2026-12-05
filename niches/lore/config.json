@@ -5,6 +5,16 @@
     "maxSec": 70,
     "wordsPerSecond": 2.4,
     "maxHookWords": 16,
+    "endingShapes": [
+      "Mirror",
+      "Irony",
+      "Words come true",
+      "Short flip",
+      "What it set in motion",
+      "Last image",
+      "Question answered"
+    ],
+    "maxEndingWords": 25,
     "maxOnScreenWords": 8,
     "maxSentenceWords": 22,
     "maxPaintings": 10,

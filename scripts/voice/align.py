@@ -78,6 +78,51 @@ def _close(said: "Word", got: str) -> bool:
     return len(a) == len(b) and difflib.SequenceMatcher(None, a, b).ratio() >= 0.75
 
 
+# Numbers: the voice reads "3" as "three" and "7th" as "seventh", and Whisper writes either form. The same number
+# in digits and in words is not a difference to review (owner, 2026-11-30: those notes hid the real ones).
+_ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+         "seventeen eighteen nineteen").split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+_ORD = {"one": "first", "two": "second", "three": "third", "five": "fifth", "eight": "eighth", "nine": "ninth",
+        "twelve": "twelfth"}
+
+
+def _num_words(n: int) -> str:
+    """0-9999 as words run together, without "and": 21 -> twentyone, 105 -> onehundredfive."""
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("" if n % 10 == 0 else _ONES[n % 10])
+    if n < 1000:
+        return _ONES[n // 100] + "hundred" + ("" if n % 100 == 0 else _num_words(n % 100))
+    return _num_words(n // 1000) + "thousand" + ("" if n % 1000 == 0 else _num_words(n % 1000))
+
+
+def _ordinal(words: str) -> str:
+    for w, o in _ORD.items():
+        if words.endswith(w):
+            return words[: -len(w)] + o
+    return words[:-1] + "ieth" if words.endswith("y") else words + "th"
+
+
+def _spoken(norm: str) -> str:
+    """A normalised token as it is spoken: digits and ordinals (7th) become words; anything else stays."""
+    if re.fullmatch(r"\d{1,4}", norm):
+        return _num_words(int(norm))
+    m = re.fullmatch(r"(\d{1,4})(st|nd|rd|th)", norm)
+    return _ordinal(_num_words(int(m.group(1)))) if m else norm
+
+
+def _same_number(said: list[str], heard: list[str]) -> bool:
+    """True when the only difference is a number written in digits on one side and in words on the other
+    ("3"/"three", "7th"/"seventh", "twenty-one"/"21")."""
+    if not any(re.search(r"\d", t) for t in said + heard):
+        return False
+    a = "".join(_spoken(t) for t in said).replace("and", "")
+    b = "".join(_spoken(t) for t in heard).replace("and", "")
+    return a == b
+
+
 def script_words(narration: str) -> list[Word]:
     words = []
     for raw in narration.split():
@@ -151,7 +196,9 @@ def reconcile(
         elif op == "replace":
             said = " ".join(w.text for w in words[i1:i2])
             got = " ".join(h[0].strip() for h in heard[j1:j2])
-            if not all(w.norm in trusted for w in words[i1:i2]):
+            if _same_number([w.norm for w in words[i1:i2]], h_norm[j1:j2]):
+                pass  # the same number in digits and in words: timed, not a note
+            elif not all(w.norm in trusted for w in words[i1:i2]):
                 minor = i2 - i1 == j2 - j1 and all(_close(words[i1 + k], h_norm[j1 + k]) for k in range(i2 - i1))
                 notes.append(f'{MINOR if minor else ""}script "{said}" but heard "{got}"')
             _spread(words[i1:i2], heard[j1][1], heard[j2 - 1][2])

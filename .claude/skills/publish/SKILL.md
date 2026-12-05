@@ -70,7 +70,7 @@ line and is spaced out with blank lines: see step 4.)
 
    <paragraph 2: what the video tells, in fresh words, 3-5 sentences>
 
-   "<the video's verdict line(s), quoted as its message>"
+   "<the video's ending line(s) (its chosen ending, or the verdict in older videos), quoted as its message>"
 
    📜 Sources: <the texts, books and translator in one line>; Sanskrit text: Wikisource.
 

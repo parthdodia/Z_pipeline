@@ -1,0 +1,309 @@
+{
+  "slug": "kumbhakarna-brother",
+  "niche": "ramayan",
+  "title": "Kumbhakarna: The Brother Who Warned, Then Fought",
+  "archived": false,
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-12-03T19:25:10.401Z",
+      "hash": "sha1:9325916480661671a1798497da55523d3c913e06"
+    },
+    "script": {
+      "approvedAt": "2026-12-03T20:07:24.898Z",
+      "hash": "sha1:742d527b603e9723b76b2e73e0a3cfccb3d93112",
+      "basis": "sha1:9325916480661671a1798497da55523d3c913e06"
+    },
+    "storyboard": {
+      "approvedAt": "2026-12-03T21:18:03.427Z",
+      "hash": "sha1:a993109bb87daeb375c620f8d2c80b07e616a2c5",
+      "basis": "sha1:742d527b603e9723b76b2e73e0a3cfccb3d93112"
+    },
+    "art": {
+      "sheets": {
+        "brahma": "brahma-sheet-v1.png",
+        "kumbhakarna": "kumbhakarna-sheet-v1.png",
+        "rama": "rama-sheet-v1.png",
+        "ravana": "ravana-sheet-v2.png"
+      },
+      "wardrobes": {
+        "brahma": "brahma-wardrobe-v1.png",
+        "rama": "rama-wardrobe-v1.png",
+        "ravana": "ravana-wardrobe-v1.png"
+      },
+      "waived": {
+        "saraswati": "approved"
+      },
+      "paintings": {
+        "scene-1-hook-farewell.png": "approved",
+        "scene-2-born-strong.png": "approved",
+        "scene-3-curse-plea.png": "approved",
+        "scene-4-boon.png": "approved",
+        "scene-5-elephants.png": "approved",
+        "scene-6-bow.png": "approved",
+        "scene-7-laugh.png": "approved",
+        "scene-8-frown.png": "approved",
+        "scene-9-verse.png": "approved",
+        "scene-10-battle.png": "approved"
+      },
+      "clips": {
+        "clip-scene-1-hook-farewell.mp4": "approved",
+        "clip-scene-10-battle.mp4": "approved",
+        "clip-scene-2-born-strong.mp4": "approved",
+        "clip-scene-3-curse-plea.mp4": "approved",
+        "clip-scene-4-boon.mp4": "approved",
+        "clip-scene-5-elephants.mp4": "approved",
+        "clip-scene-6-bow.mp4": "approved",
+        "clip-scene-7-laugh.mp4": "approved",
+        "clip-scene-8-frown.mp4": "approved",
+        "clip-scene-9-verse.mp4": "approved"
+      },
+      "approvedAt": "2026-12-04T18:51:37.885Z"
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-05T16:48:19.849Z",
+      "hash": "sha1:55984253c3e92af9ef9f360990c611234c35f3a0",
+      "musicVolume": 0.1
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-03T19:06:30.864Z",
+      "event": "new idea",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T19:11:37.473Z",
+      "event": "Claude research run ok ($1.80), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T19:25:10.405Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T19:26:50.052Z",
+      "event": "Claude draft run ok ($0.46), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T20:07:24.905Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T20:07:25.057Z",
+      "event": "checking Uttara, Kanda, Lanka on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T20:08:52.650Z",
+      "event": "Claude names run ok ($0.33), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T20:08:52.663Z",
+      "event": "names checked on the web; waiting for the owner's approval (this niche approves no name by itself): Uttara, Kanda, Lanka",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T20:09:44.872Z",
+      "event": "every name approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T20:12:50.208Z",
+      "event": "Claude storyboard run ok ($0.77), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-03T20:13:08.026Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T21:18:03.428Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T21:18:17.800Z",
+      "event": "character assets approved (approve all): brahma-sheet-v1.png + brahma-wardrobe-v1.png, kumbhakarna-sheet-v1.png, rama-sheet-v1.png + rama-wardrobe-v1.png, ravana-sheet-v2.png + ravana-wardrobe-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T21:18:22.159Z",
+      "event": "character approved for this video: saraswati (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-03T21:24:45.799Z",
+      "event": "Claude art run ok ($2.55), claude-opus-5-5; 126 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T18:42:23.301Z",
+      "event": "paintings approved (approve all): scene-1-hook-farewell.png, scene-2-born-strong.png, scene-3-curse-plea.png, scene-4-boon.png, scene-5-elephants.png, scene-6-bow.png, scene-7-laugh.png, scene-8-frown.png, scene-9-verse.png, scene-10-battle.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T18:50:44.201Z",
+      "event": "Claude art run ok ($1.20), claude-sonnet-5-5; 700 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T18:51:32.473Z",
+      "event": "AI clips approved (approve all): clip-scene-1-hook-farewell.mp4, clip-scene-10-battle.mp4, clip-scene-2-born-strong.mp4, clip-scene-3-curse-plea.mp4, clip-scene-4-boon.mp4, clip-scene-5-elephants.mp4, clip-scene-6-bow.mp4, clip-scene-7-laugh.mp4, clip-scene-8-frown.mp4, clip-scene-9-verse.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T18:51:37.885Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T18:52:29.878Z",
+      "event": "Claude fill run ok ($0.36), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T18:57:44.804Z",
+      "event": "music: music-ramayan-score-s6639-74s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T18:57:44.808Z",
+      "event": "new ramayan tune in use: music-ramayan-score-s6639-74s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T19:34:50.427Z",
+      "event": "music approved: music-ramayan-score-s6639-74s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T20:15:18.939Z",
+      "event": "storyboard visuals edited (born); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T20:15:19.047Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T20:15:58.968Z",
+      "event": "storyboard visuals edited (boon); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T20:15:59.048Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T20:16:11.508Z",
+      "event": "storyboard visuals edited (woken); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T20:16:11.630Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T20:16:31.622Z",
+      "event": "storyboard visuals edited (laugh); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T20:16:31.718Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T20:16:39.743Z",
+      "event": "storyboard visuals edited (frown); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T20:16:39.833Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T20:17:01.396Z",
+      "event": "storyboard visuals edited (spear); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T20:17:01.487Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T20:17:12.648Z",
+      "event": "storyboard visuals edited (spear); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T20:17:12.745Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T20:17:20.904Z",
+      "event": "storyboard visuals edited (verse); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T20:17:20.992Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T21:45:20.023Z",
+      "event": "storyboard visuals edited (boon); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T21:45:20.166Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-04T21:45:28.091Z",
+      "event": "storyboard visuals edited (spear); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-04T21:45:28.191Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-05T16:48:19.857Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "f81921f9-ad9c-4dfe-9cd1-34b1fda570f4",
+    "draft": "b33c45b2-5498-463d-8632-e3315bd2e704",
+    "names": "08ac679d-fc75-4137-942e-0b3e08896d96",
+    "storyboard": "492c8cde-9a71-4f95-a28e-b989c185b727",
+    "art": "461c4056-78fc-4361-9a4e-0da074e622ce",
+    "fill": "5bb14d38-a0c9-4ddd-9370-adf70aa54982"
+  },
+  "credits": {
+    "spent": 826
+  },
+  "music": {
+    "style": "ramayan",
+    "approved": {
+      "file": "music-ramayan-score-s6639-74s.wav",
+      "approvedAt": "2026-12-04T19:34:50.427Z"
+    }
+  }
+}

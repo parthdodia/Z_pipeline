@@ -56,6 +56,8 @@ export default function Board() {
 }
 
 function VideoCard({ c, onDone }: { c: Card; onDone: () => void }) {
+  // what the video needs from the owner, said on the card (the first stage waiting for them)
+  const need = c.stages.find((s) => s.state === "needs-you" || s.state === "stale");
   return (
     <Link to={`/video/${c.niche}/${c.slug}`} className={`card ${c.archived ? "archived" : ""}`} style={{ ["--nc" as any]: c.color }} title={c.next}>
       {c.thumb && <div className="thumb" style={{ backgroundImage: `url("${media(c.thumb)}")` }} />}
@@ -64,6 +66,7 @@ function VideoCard({ c, onDone }: { c: Card; onDone: () => void }) {
         <div className="slug">{c.slug}</div>
         <div className="small muted">{c.lengthSec ? `${c.lengthIsEstimate ? "~" : ""}${fmtSec(c.lengthSec)}` : ""}</div>
         <CardBadges c={c} />
+        {need && <div className="ask small"><strong>{need.label}:</strong> {need.detail}</div>}
         <DiscardVideo c={c} onDone={onDone} />
       </div>
     </Link>

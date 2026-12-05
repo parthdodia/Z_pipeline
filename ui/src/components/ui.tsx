@@ -18,7 +18,7 @@ export function Markdown({ text }: { text: string }) {
 const STATE_LABEL: Record<string, string> = {
   done: "Done", "needs-you": "Needs you", todo: "To do", stale: "Out of date", waiting: "Waiting", skipped: "Skipped",
 };
-export const stateLabel = (s: Stage) => (s.stale && s.state === "needs-you" ? "Out of date" : STATE_LABEL[s.state]);
+export const stateLabel = (s: Stage) => (s.notNeeded ? "Not needed" : s.stale && s.state === "needs-you" ? "Out of date" : STATE_LABEL[s.state]);
 export function StateBadge({ s }: { s: Stage }) {
   const cls = s.state === "done" ? "ok" : s.state === "needs-you" ? (s.stale ? "stale" : "needs") : s.state === "stale" ? "stale" : s.state === "todo" ? "run" : "plain";
   return <span className={`badge ${cls}`}>{stateLabel(s)}</span>;

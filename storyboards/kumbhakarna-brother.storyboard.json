@@ -1,0 +1,390 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Kumbhakarna: The Brother Who Warned, Then Fought",
+    "slug": "kumbhakarna-brother",
+    "niche": "ramayan",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/kumbhakarna-brother/music-ramayan-score-s6639-74s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "bm_lewis",
+      "speed": 0.94,
+      "lang": "en-gb",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Why did Kumbhakarna tell Ravana he was wrong, then take up his spear for him?",
+      "durationSec": 6.2,
+      "source": "he told Ravana he had erred, then took his spear and went out to fight for him — [S1] Valmiki, Griffith, 6.63.1, 6.65.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-1-hook-farewell.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-farewell",
+          "brief": "Ravana's throne hall in golden Lanka, firelit braziers and a red canopy. Kumbhakarna, colossal, seen from behind in the left foreground (maroon dhoti, blue sash, gold armlets, crown), faces his brother Ravana, small and far on a high golden throne at the top of the steps. Brothers face to face before the war (Valmiki 6.62.1-6.63.1). In this picture Ravana has ten heads (painted for lore #11 before the series chose one head). Reused from lore #11 (kumbhakarna-loyalty), owner 2026-12-03.",
+          "figures": [
+            "Kumbhakarna",
+            "Ravana"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "Kumbhakarna's chain and garlands swing as he takes a heavy stride and turns his head back toward the throne; Ravana leans forward and lifts a hand. Torch and brazier flames flicker, embers drift, cloth and banners stir, and the camera pushes in slowly on his face."
+        }
+      }
+    },
+    {
+      "id": "born",
+      "narration": "Kumbhakarna was born so strong he ate a thousand men.",
+      "durationSec": 4.3,
+      "source": "Kumbhakarna was born so strong he ate a thousand men — [S1] 6.61.2",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-2-born-strong.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "2-born-strong",
+          "brief": "Kumbhakarna, colossal, towers over a dark mountain forest at dusk (maroon dhoti, blue sash, gold armlets, pearls and a garland); heavenly beings flee from him across the violet sky. Born so strong he ate a thousand men, and the gods fled from him (Valmiki 6.61.2-6.61.3); no violence shown. Reused from lore #11 (kumbhakarna-loyalty), owner 2026-12-03.",
+          "figures": [
+            "Kumbhakarna"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "Kumbhakarna swings the torn tusk and roars; Indra is flung back through the clouds, the thunderbolt tumbling from his hand, gods scattering behind. Storm clouds boil, wind whips the garlands and loincloth, dust rises from the fields below, and the camera pulls back from the blow."
+        },
+        "title": "AT HIS BIRTH",
+        "caption": "INDRA FLEES HIS BLOW",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "curse",
+      "narration": "Brahma cursed him to lie like the dead.",
+      "durationSec": 3.5,
+      "source": "Brahma cursed him to lie like the dead — [S1] 6.61.3 (\"Thou like the dead henceforth shalt be\")",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-3-curse-plea.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-curse-plea",
+          "brief": "Kumbhakarna lies asleep like the dead on a golden bed in a dim, firelit stone chamber of Lanka, hanging lamps above. Brahma's curse, softened at Ravana's plea: six months asleep, one day awake (Valmiki 6.61.3-6.61.4; the golden bed 6.60.4). Reused from lore #11 (kumbhakarna-loyalty), owner 2026-12-03.",
+          "figures": [
+            "Kumbhakarna"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "Brahma's golden light flares from his raised hand and Kumbhakarna sags, his head dropping and his huge body sinking slack, while Ravana clutches Brahma's feet and looks up. Clouds drift, lotus petals fall, the light beam shimmers and the camera pushes in slowly."
+        },
+        "title": "BRAHMA'S CURSE",
+        "caption": "LIKE THE DEAD"
+      }
+    },
+    {
+      "id": "plea",
+      "narration": "At Ravana's plea, it became six months asleep, one day awake.",
+      "durationSec": 4.7,
+      "source": "At Ravana's plea, it became six months asleep, one day awake — [S1] 6.61.4",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-3-curse-plea.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-curse-plea",
+          "brief": "Kumbhakarna lies asleep like the dead on a golden bed in a dim, firelit stone chamber of Lanka, hanging lamps above. Brahma's curse, softened at Ravana's plea: six months asleep, one day awake (Valmiki 6.61.3-6.61.4; the golden bed 6.60.4). Reused from lore #11 (kumbhakarna-loyalty), owner 2026-12-03.",
+          "figures": [
+            "Kumbhakarna"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "Brahma's golden light flares from his raised hand and Kumbhakarna sags, his head dropping and his huge body sinking slack, while Ravana clutches Brahma's feet and looks up. Clouds drift, lotus petals fall, the light beam shimmers and the camera pushes in slowly."
+        },
+        "title": "RAVANA'S PLEA"
+      }
+    },
+    {
+      "id": "boon",
+      "narration": "The Uttara Kanda tells it as a boon: Saraswati entered his speech, and he asked for years of sleep.",
+      "durationSec": 7.8,
+      "source": "The Uttara Kanda tells it as a boon: Saraswati entered his speech, and he asked for years of sleep — [S2] Uttara Kanda 7.10.40-7.10.45",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-4-boon.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "4-boon",
+          "brief": "A mountain place of penance with a small sacred fire on a stone altar. Kumbhakarna kneels with palms joined; above him Brahma sits on a lotus in golden light, and Saraswati, with her vina, flows down as a ribbon of light into his mouth. The Uttara Kanda's account: Saraswati enters his speech and he asks for years of sleep (7.10.40-7.10.45). Reused from lore #11 (kumbhakarna-loyalty), owner 2026-12-03.",
+          "figures": [
+            "Kumbhakarna",
+            "Brahma",
+            "Saraswati"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "Saraswati descends in a drifting glow and dissolves into a ribbon of light that flows into Kumbhakarna's mouth as he speaks; Brahma lifts his hand in blessing. The altar fire flickers, mist rolls over the ridges, a beam of light shifts through the clouds, petals drift, and the camera pushes in slowly."
+        },
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "woken",
+      "narration": "When the war went badly, Ravana had him woken.",
+      "durationSec": 3.9,
+      "source": "When the war went badly, Ravana had him woken — [S1] 6.60.2-6.60.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-5-elephants.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-elephants",
+          "brief": "A cave a league each way, sweet with flowers and bright with golden ornament (Valmiki 6.60.4-6.60.6). On a vast golden bed lies the sleeping Kumbhakarna, colossal, limbs outspread, in his diadem and armlets (no armour), breath fierce. Around him the giant guards of Ravana beat conchs, drums and cymbals and swing clubs and maces on his chest. Heavy elephants are driven across the bed, their feet stamping on his limbs and chest; the stamping breaks his sleep and he is starting up, eyes just opening blazing amber, face red with wrath, the guards recoiling. Heaped venison and garlands at the foot of the bed, incense smoke, hanging lamps. Camera low from the foot of the bed, his awakening face in the upper two thirds, bottom fifth calm for captions. Warm golden key light, violet-indigo shadows. Violence is shown by its moment: no wounds. Reuses the lore video's scene-5-sleep chamber look.",
+          "figures": [
+            "Kumbhakarna"
+          ],
+          "clip": true,
+          "wear": {},
+          "animate": "Elephants stamp across the golden bed and Kumbhakarna heaves up, eyes blazing open, shaking the guards off; drums, conchs and clubs jolt and the giants stumble back. Lamp flames gutter, incense smoke and flower petals whirl, dust shakes down from the ceiling, and the camera pushes in on his face."
+        }
+      }
+    },
+    {
+      "id": "elephants",
+      "narration": "It took trampling elephants.",
+      "durationSec": 2,
+      "source": "It took trampling elephants — [S1] 6.60.4-6.60.6",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-5-elephants.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-elephants",
+          "brief": "A cave a league each way, sweet with flowers and bright with golden ornament (Valmiki 6.60.4-6.60.6). On a vast golden bed lies the sleeping Kumbhakarna, colossal, limbs outspread, in his diadem and armlets (no armour), breath fierce. Around him the giant guards of Ravana beat conchs, drums and cymbals and swing clubs and maces on his chest. Heavy elephants are driven across the bed, their feet stamping on his limbs and chest; the stamping breaks his sleep and he is starting up, eyes just opening blazing amber, face red with wrath, the guards recoiling. Heaped venison and garlands at the foot of the bed, incense smoke, hanging lamps. Camera low from the foot of the bed, his awakening face in the upper two thirds, bottom fifth calm for captions. Warm golden key light, violet-indigo shadows. Violence is shown by its moment: no wounds. Reuses the lore video's scene-5-sleep chamber look.",
+          "figures": [
+            "Kumbhakarna"
+          ],
+          "clip": true,
+          "wear": {},
+          "animate": "Elephants stamp across the golden bed and Kumbhakarna heaves up, eyes blazing open, shaking the guards off; drums, conchs and clubs jolt and the giants stumble back. Lamp flames gutter, incense smoke and flower petals whirl, dust shakes down from the ceiling, and the camera pushes in on his face."
+        },
+        "title": "THE WAKING"
+      }
+    },
+    {
+      "id": "bowed",
+      "narration": "He bowed to his brother and was sent to save Lanka.",
+      "durationSec": 4.7,
+      "source": "He bowed to his brother and was sent to save Lanka — [S1] 6.62.1-6.62.2 (\"The younger pressed the elder's feet\" ... \"Go forth, our threatened Lanká save\")",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-6-bow.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "6-bow",
+          "brief": "Ravana's chamber in Lanka, gems and golden fretwork on the gate (Valmiki 6.62.1-6.62.2). Ravana (the series' one-headed Ravana, bronze skin, curled moustache, ruby crown with crescent, ivory and yellow court silks), who sat in dark despair, has started up from his seat with joy blazing in his eyes, one arm drawing his giant brother near with the other flung out toward the walls beyond, sending him to war, face fierce and urgent. Kumbhakarna, colossal and bowing low at the foot of the seat, hands pressing his brother's feet, diadem and armlets (no armour), head bowed so his face is in profile. Flower petals still in his hair from the rain of flowers cast on him in the street. Lamplight, carved pillars, courtiers kneeling at the sides. Camera slightly raised so both faces are in the upper two thirds, bottom fifth calm for captions. Warm golden key light, violet-indigo shadows. Poses are design choices.",
+          "figures": [
+            "Kumbhakarna",
+            "Ravana"
+          ],
+          "clip": false,
+          "wear": {
+            "Ravana": [
+              "dhoti-ivory-silk",
+              "upper-cloth-yellow-silk",
+              "belt-gold-ruby",
+              "crown-gold-ruby-crescent",
+              "pearls-ruby-pendant"
+            ]
+          },
+          "animate": "Kumbhakarna bows lower and presses his brother's feet; Ravana rises, grips his shoulder and flings an arm toward Lanka's walls. Flower petals fall, lamp flames flicker, incense smoke curls and the camera pushes in slowly between the two faces."
+        },
+        "title": "THE BROTHERS MEET"
+      }
+    },
+    {
+      "id": "laugh",
+      "narration": "Kumbhakarna laughed. We warned you, he said, and you would not hear.",
+      "durationSec": 5.1,
+      "source": "Kumbhakarna laughed. We warned you, he said, and you would not hear — [S1] 6.63.1 (\"We warned thee, but thou wouldst not hear\")",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-7-laugh.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "7-laugh",
+          "brief": "Ravana's throne hall in Lanka, braziers burning. Kumbhakarna, colossal, stands at the left before the throne, one huge hand held open as he speaks his warning; Ravana on the golden throne at the right turns his heads away, not hearing (Valmiki 6.63.1: 'We warned thee, but thou wouldst not hear'). In this picture Ravana has ten heads (painted for lore #11). Reused from lore #11 (kumbhakarna-loyalty), owner 2026-12-03.",
+          "figures": [
+            "Kumbhakarna",
+            "Ravana"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "Kumbhakarna throws his head back in a bitter laugh and sweeps an open hand toward the throne; Ravana stiffens, his jaw tightening, courtiers shrinking back. Braziers flare and flicker, embers drift, banners stir and the camera pushes in slowly."
+        }
+      }
+    },
+    {
+      "id": "frown",
+      "narration": "Ravana frowned: no time for blame. Mend your king's errors.",
+      "durationSec": 4.3,
+      "source": "Ravana frowned: no time for blame. Mend your king's errors — [S1] 6.63.2; [S2] 6.63.27-6.63.28",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-8-frown.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "8-frown",
+          "brief": "Ravana's council hall in Lanka (Valmiki 6.63.2-6.63.3: the monarch frowned, moved by passion, and rebuked him: 'Wilt thou thine elder brother school ... no time for vain reproach is this. Up, brother; let thy loving care the errors of thy king repair.' Seeing his anger, the younger answered softly). Ravana (the series' one-headed Ravana, bronze skin, curled moustache, ruby crown, ivory and yellow court silks) has risen from the golden throne, one finger raised in angry reproach, brow knotted, leaning toward his brother. Kumbhakarna, colossal, stands before him with head lowered to his brother's height, the laugh gone from his face, one hand pressed to his chest, listening, his expression softening to calm and sorrowful, in diadem and armlets (no armour). Courtiers watching from the pillars. Braziers, firelight, golden pillars. Faces in the upper two thirds, bottom fifth calm for captions. Warm golden key light, violet-indigo shadows. Poses are design choices.",
+          "figures": [
+            "Ravana",
+            "Kumbhakarna"
+          ],
+          "clip": false,
+          "wear": {
+            "Ravana": [
+              "dhoti-ivory-silk",
+              "upper-cloth-yellow-silk",
+              "belt-gold-ruby",
+              "crown-gold-ruby-crescent",
+              "pearls-ruby-pendant"
+            ]
+          },
+          "animate": "Ravana stabs a finger at his brother, brow knotted; Kumbhakarna lowers his head, lays a hand on his chest and his face softens. Braziers flicker, embers drift, cloth stirs and the camera pushes in slowly between them."
+        },
+        "title": "THE KING'S REPLY",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "softly",
+      "narration": "Kumbhakarna answered softly.",
+      "durationSec": 1.6,
+      "source": "Kumbhakarna answered softly — [S2] 6.63.29; [S1] 6.63.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-8-frown.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "8-frown",
+          "brief": "Ravana's council hall in Lanka (Valmiki 6.63.2-6.63.3: the monarch frowned, moved by passion, and rebuked him: 'Wilt thou thine elder brother school ... no time for vain reproach is this. Up, brother; let thy loving care the errors of thy king repair.' Seeing his anger, the younger answered softly). Ravana (the series' one-headed Ravana, bronze skin, curled moustache, ruby crown, ivory and yellow court silks) has risen from the golden throne, one finger raised in angry reproach, brow knotted, leaning toward his brother. Kumbhakarna, colossal, stands before him with head lowered to his brother's height, the laugh gone from his face, one hand pressed to his chest, listening, his expression softening to calm and sorrowful, in diadem and armlets (no armour). Courtiers watching from the pillars. Braziers, firelight, golden pillars. Faces in the upper two thirds, bottom fifth calm for captions. Warm golden key light, violet-indigo shadows. Poses are design choices.",
+          "figures": [
+            "Ravana",
+            "Kumbhakarna"
+          ],
+          "clip": false,
+          "wear": {
+            "Ravana": [
+              "dhoti-ivory-silk",
+              "upper-cloth-yellow-silk",
+              "belt-gold-ruby",
+              "crown-gold-ruby-crescent",
+              "pearls-ruby-pendant"
+            ]
+          },
+          "animate": "Ravana stabs a finger at his brother, brow knotted; Kumbhakarna lowers his head, lays a hand on his chest and his face softens. Braziers flicker, embers drift, cloth stirs and the camera pushes in slowly between them."
+        }
+      }
+    },
+    {
+      "id": "verse",
+      "narration": "He had warned him out of a brother's love. Out of that same love, he would fight.",
+      "durationSec": 7,
+      "source": "He had warned him out of a brother's love. Out of that same love, he would fight — [S2] 6.63.33-6.63.34 (the Sanskrit only; Griffith skips these lines; the dossier's reading); verse [S3]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-9-verse.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "9-verse",
+          "brief": "Ravana's council hall in Lanka, close on the two brothers (Valmiki 6.63.33-6.63.34: 'I said it out of kinship and a brother's love, O king ... watch me cut down your enemies in battle'; 6.63.3: 'This day shalt thou see the Vanar legions turn and flee'). Kumbhakarna, colossal, now stands tall and calm before the throne, his black iron spear not yet taken: one hand open over his heart, the other pointing out through the great hall doors to the war-lit sky and the ocean beyond where Rama's host waits, jaw set, eyes steady on his brother, sorrow and resolve together (diadem and armlets, no armour). Ravana (the series' one-headed Ravana, bronze skin, curled moustache, ruby crown, ivory and yellow court silks) sits on the golden throne below him, the anger gone from his face, looking up at his brother, relief and hope in his eyes. Orange firelight from the hall doors across the floor. Keep the upper strip clear of faces (the Sanskrit verse is set across the top); both faces in the middle third, bottom fifth calm for captions. Warm golden key light, violet-indigo shadows. Poses are design choices.",
+          "figures": [
+            "Kumbhakarna",
+            "Ravana"
+          ],
+          "clip": false,
+          "wear": {
+            "Ravana": [
+              "dhoti-ivory-silk",
+              "upper-cloth-yellow-silk",
+              "belt-gold-ruby",
+              "crown-gold-ruby-crescent",
+              "pearls-ruby-pendant"
+            ]
+          },
+          "animate": "Kumbhakarna presses a hand to his heart, then points steadily out through the doors toward the glowing war-sky; Ravana looks up at him, his face easing. Braziers flicker, firelight washes across the floor, embers drift and the camera pushes in slowly."
+        }
+      }
+    },
+    {
+      "id": "spear",
+      "narration": "He took his iron spear and fell to Rama's arrows.",
+      "durationSec": 4.3,
+      "source": "He took his iron spear and fell to Rama's arrows — [S1] 6.65.3 (spear of black iron), 6.67.13-6.67.14",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-10-battle.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "10-battle",
+          "brief": "The battlefield before the golden walls and gate towers of Lanka at dusk, dust rising. Kumbhakarna, colossal, in battle dress, strides forward with his black iron spear and a garland; small in the right foreground, Rama in yellow draws his great bow against him (Valmiki 6.65.3, 6.67.13-6.67.14). Reused from lore #11 (kumbhakarna-loyalty), owner 2026-12-03.",
+          "figures": [
+            "Kumbhakarna",
+            "Rama"
+          ],
+          "clip": true,
+          "wear": {},
+          "animate": "Rama looses; a blazing arrow streaks in and bursts against Kumbhakarna's shoulder in a flare of gold, and the giant staggers mid-stride, spear swinging, head thrown back as he keeps his eyes on Rama. Dust and smoke roll across the field, banners whip, vanaras scatter, embers fly and the camera pulls back as he reels."
+        },
+        "title": "अवश्यं तु हितं वाच्यं सर्वावस्थं मया तव। बन्धुभावादभिहितं भ्रातृस्नेहाच्च पार्थिव॥",
+        "caption": "सदृशं यच्च कालेऽस्मिन् कर्तुं स्नेहेन बन्धुना। शत्रूणां कदनं पश्य क्रियमाणं मया रणे॥",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "ending",
+      "narration": "At the boon, the gods chose his words. At the war, he chose his own.",
+      "durationSec": 6.2,
+      "source": "Ending, Mirror (the narrator's reading): in the Uttara Kanda account Saraswati speaks for him at the boon; at the war he gives his own counsel and his own reason — [S2] 7.10.41-7.10.45; [S1] 6.63.1, [S2] 6.63.33-6.63.34",
+      "visual": {
+        "type": "clip",
+        "src": "assets/kumbhakarna-brother/clip-scene-1-hook-farewell.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-farewell",
+          "brief": "Ravana's throne hall in golden Lanka, firelit braziers and a red canopy. Kumbhakarna, colossal, seen from behind in the left foreground (maroon dhoti, blue sash, gold armlets, crown), faces his brother Ravana, small and far on a high golden throne at the top of the steps. Brothers face to face before the war (Valmiki 6.62.1-6.63.1). In this picture Ravana has ten heads (painted for lore #11 before the series chose one head). Reused from lore #11 (kumbhakarna-loyalty), owner 2026-12-03.",
+          "figures": [
+            "Kumbhakarna",
+            "Ravana"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "Kumbhakarna's chain and garlands swing as he takes a heavy stride and turns his head back toward the throne; Ravana leans forward and lifts a hand. Torch and brazier flames flicker, embers drift, cloth and banners stir, and the camera pushes in slowly on his face."
+        }
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "This is Ramayan: The Why.",
+      "durationSec": 2.2
+    }
+  ]
+}

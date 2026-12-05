@@ -1,0 +1,555 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Maricha and the Golden Deer",
+    "slug": "maricha-deer",
+    "niche": "ramayan",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/maricha-deer/music-ramayan-score-s1838-76s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "bm_lewis",
+      "speed": 0.94,
+      "lang": "en-gb",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Why would Maricha rather die by Rama's arrow than by Ravana's hand?",
+      "durationSec": 5.1,
+      "source": "Maricha would rather die by Rama than by his king; this is the reason for his yes — [S1] 3.41.4",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-1-hook-arrow.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-arrow",
+          "brief": "The Dandaka forest, a shady glade. In the middle of the frame the golden deer is struck: Rama's blazing arrow, like a fiery serpent trailing sparks, has just pierced its chest, and the deer is caught a foot off the ground mid-spring, silver-spotted gold coat, sapphire-tipped branching horns and rainbow-coloured tail flaring, its glow lighting the trees, its outline already starting to swell and darken into a giant's shape at the edges. In the right foreground Rama, in forest-exile bark dress, stands braced with the great bow still held out, face set, smaller in frame. Low camera in front of the deer, leaves and dust flying, dark trees behind. Warm golden light on the deer and the arrow, violet-indigo shadows. The deer's head and the arrow in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.44.3 ('like a fiery serpent went the arrow ... stood quivering in Maricha's heart'; 'Scarce from the ground one foot he sprang'), 3.42.5-3.42.6 (the deer's look). Rama's face is a design choice.",
+          "figures": [
+            "Maricha (golden deer)",
+            "Rama"
+          ],
+          "clip": true,
+          "wear": {
+            "Rama": [
+              "wrap-bark-cloth",
+              "upper-cloth-bark",
+              "belt-fibre-cord",
+              "bow-great",
+              "quiver-arrows"
+            ]
+          },
+          "animate": "The arrow streaks in and strikes; the deer springs a foot into the air and its golden glow flares, then gutters. Sparks trail the arrow, leaves and dust burst up, a bird bolts from the trees, light flickers through the branches and the camera pushes in on the deer."
+        }
+      }
+    },
+    {
+      "id": "ocean",
+      "narration": "Once, as a boy, Rama hurled Maricha into the ocean with one arrow, and spared his life.",
+      "durationSec": 7,
+      "source": "Maricha is hurled into the ocean by Rama's arrow at Vishvamitra's sacrifice, and his life is spared — [S1] Valmiki, Book I 1.32.1-1.32.4 (Griffith); Maricha's own telling 3.38.7-3.38.8 (\"He would not kill ... My forfeit life he chose to save\")",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-2-ocean-arrow.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "2-ocean-arrow",
+          "brief": "Vishvamitra's sacrifice in a forest hermitage, the sixth day. On the left, on the sacrificial ground, the boy Rama (dark, beardless, waving hair, one yellow robe, a gold chain at his neck) stands braced, great bow drawn, having just loosed an arrow. At the upper right the fiend Maricha, struck on the chest, is flung backwards through the sky by the blow, limbs thrown wide, spinning away over a far grey sea on the horizon, a trail of blood-flecked smoke behind him. Subahu and other fiends still dive out of the dark cloud above the altar, Subahu told apart from Maricha by different skin (pale ash-white) and a bald head. The sage Vishvamitra sits behind the altar fire, calm and unmoved. Low camera looking up at the boy and the sky. Warm golden light on the boy and the altar fire, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.32.1-1.32.4 ('hurled a hundred leagues away, in ocean's flood he fell'), 3.38.6-3.38.7 (Rama as a boy: one robe, a gold chain). Rama's age 'twelve' is Maricha's retelling [3.38.4].",
+          "figures": [
+            "Rama (boy)",
+            "Maricha",
+            "Vishvamitra"
+          ],
+          "clip": false,
+          "wear": {
+            "Rama (boy)": [
+              "dhoti-yellow-silk",
+              "bow-great"
+            ]
+          },
+          "animate": "Rama releases the arrow and holds his pose; the fiend is thrown backward across the sky, spinning away toward the sea. The altar fire flares, smoke and blood-red cloud churn overhead, leaves and ash whirl, and the camera tilts up to follow the flung body."
+        },
+        "title": "VISHVAMITRA'S SACRIFICE"
+      }
+    },
+    {
+      "id": "charge",
+      "narration": "Later, as a deer, he charged Rama in exile.",
+      "durationSec": 3.9,
+      "source": "Later, in deer shape with two companions, Maricha charged Rama, then an exile; Rama loosed three arrows, the two companions died and Maricha, who knew those arrows, fled — [S1] 3.39.1-3.39.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-3-deer-charge.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-deer-charge",
+          "brief": "A shady glade in the Dandaka forest. Rama, in exile bark dress, stands firm on the left, bow drawn, having just loosed the first of three arrows, his face calm and fixed. Charging at him across the clearing, three fiends in deer shape, none of them golden: in front Maricha as a huge dark ash-grey stag with long curved horns lowered and burning yellow eyes; behind him two companions with brown-black hides. As the arrows streak across, the two companions are struck mid-charge and tumble, while Maricha in front wheels away to flee, his head turned back in terror. Dust and torn leaves fly, trees slanting. Camera low, three-quarter view from Rama's right. Warm golden light on Rama and the arrows, violet-indigo shadows. Faces and horns in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.39.1-3.39.3 (deer shape, flesh-eating deer, horn charge, three arrows, two companions slain, Maricha escapes by rapid flight), 3.39.3 (Rama in deerskin and bark coat, bow in hand). The deer-forms' colours and the glade are design choices.",
+          "figures": [
+            "Rama",
+            "Maricha"
+          ],
+          "clip": true,
+          "wear": {
+            "Rama": [
+              "wrap-bark-cloth",
+              "upper-cloth-bark",
+              "belt-fibre-cord",
+              "bow-great",
+              "quiver-arrows"
+            ]
+          },
+          "animate": "Rama's arrows streak across the glade; the two rear deer-fiends are hit and tumble while Maricha swerves and bolts away, head turning back. Dust billows from hooves, torn leaves and grass whirl, Rama's bark cloth whips in the wind, and the camera pulls back slowly."
+        },
+        "title": "THE DANDAKA FOREST",
+        "caption": "RAMA IN EXILE"
+      }
+    },
+    {
+      "id": "arrows",
+      "narration": "Three arrows flew. Two companions died. Maricha fled.",
+      "durationSec": 3.5,
+      "source": "Later, in deer shape with two companions, Maricha charged Rama, then an exile; Rama loosed three arrows, the two companions died and Maricha, who knew those arrows, fled — [S1] 3.39.1-3.39.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-3-deer-charge.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-deer-charge",
+          "brief": "A shady glade in the Dandaka forest. Rama, in exile bark dress, stands firm on the left, bow drawn, having just loosed the first of three arrows, his face calm and fixed. Charging at him across the clearing, three fiends in deer shape, none of them golden: in front Maricha as a huge dark ash-grey stag with long curved horns lowered and burning yellow eyes; behind him two companions with brown-black hides. As the arrows streak across, the two companions are struck mid-charge and tumble, while Maricha in front wheels away to flee, his head turned back in terror. Dust and torn leaves fly, trees slanting. Camera low, three-quarter view from Rama's right. Warm golden light on Rama and the arrows, violet-indigo shadows. Faces and horns in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.39.1-3.39.3 (deer shape, flesh-eating deer, horn charge, three arrows, two companions slain, Maricha escapes by rapid flight), 3.39.3 (Rama in deerskin and bark coat, bow in hand). The deer-forms' colours and the glade are design choices.",
+          "figures": [
+            "Rama",
+            "Maricha"
+          ],
+          "clip": true,
+          "wear": {
+            "Rama": [
+              "wrap-bark-cloth",
+              "upper-cloth-bark",
+              "belt-fibre-cord",
+              "bow-great",
+              "quiver-arrows"
+            ]
+          },
+          "animate": "Rama's arrows streak across the glade; the two rear deer-fiends are hit and tumble while Maricha swerves and bolts away, head turning back. Dust billows from hooves, torn leaves and grass whirl, Rama's bark cloth whips in the wind, and the camera pulls back slowly."
+        }
+      }
+    },
+    {
+      "id": "visit-1",
+      "narration": "Ravana came for help stealing Sita. Maricha sent him home.",
+      "durationSec": 4.3,
+      "source": "Ravana came first to ask his help to carry off Sita; Maricha warned him off and Ravana returned to Lanka — [S1] 3.31.1, 3.31.14, 3.31.19-3.31.21",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-4-hermitage-visits.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "4-hermitage-visits",
+          "brief": "Maricha's hermitage by the sea: a bare hut of branches on a rocky shore, grey surf behind. Maricha, now a hermit in deerskin with his matted hair coiled up on his head, lean and grey-skinned with gold rings on his arms, recoils with one hand raised in refusal, his face drawn and pale. Facing him on the left Ravana, the towering king in ivory silk with a ruby crown, steps forward from his landed jewelled flying car, one arm stretched out as he presses his demand. Camera at eye level, medium-wide. Warm golden light on Ravana and the car, violet-indigo shadows on the hut; faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.35.9 (the hermitage, deerskin garb and matted hair), 3.31.15 (Ravana arrives in a flying car), 3.31.19-3.31.21 (Maricha warns him off), 3.36.5 (Maricha turned pale). Maricha's face and skin follow his sheet; the hut and shore are design choices. Ravana has one head: the owner's design choice for the series (2026-12-03); the text gives him ten.",
+          "figures": [
+            "Maricha",
+            "Ravana"
+          ],
+          "clip": false,
+          "animate": "Ravana presses forward with his arm out; Maricha shakes his head and backs away, deerskin swinging. Sea spray drives across the rocks, the hut's branches shiver in the wind, gulls wheel, the car's jewels flash, and the camera drifts slowly in.",
+          "wear": {
+            "Ravana": [
+              "dhoti-ivory-silk",
+              "upper-cloth-yellow-silk",
+              "belt-gold-ruby",
+              "crown-gold-ruby-crescent",
+              "pearls-ruby-pendant"
+            ]
+          }
+        },
+        "title": "RAVANA'S FIRST VISIT"
+      }
+    },
+    {
+      "id": "visit-2",
+      "narration": "He returned, asking for a golden deer. Maricha turned pale.",
+      "durationSec": 4.3,
+      "source": "Ravana returned after Surpanakha reached Lanka and named the plan: Maricha to become a golden deer — [S1] 3.32.1, 3.35.9, 3.36.3-3.36.4; Maricha turned pale with terror — [S1] 3.36.5",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-4-hermitage-visits.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "4-hermitage-visits",
+          "brief": "Maricha's hermitage by the sea: a bare hut of branches on a rocky shore, grey surf behind. Maricha, now a hermit in deerskin with his matted hair coiled up on his head, lean and grey-skinned with gold rings on his arms, recoils with one hand raised in refusal, his face drawn and pale. Facing him on the left Ravana, the towering king in ivory silk with a ruby crown, steps forward from his landed jewelled flying car, one arm stretched out as he presses his demand. Camera at eye level, medium-wide. Warm golden light on Ravana and the car, violet-indigo shadows on the hut; faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.35.9 (the hermitage, deerskin garb and matted hair), 3.31.15 (Ravana arrives in a flying car), 3.31.19-3.31.21 (Maricha warns him off), 3.36.5 (Maricha turned pale). Maricha's face and skin follow his sheet; the hut and shore are design choices. Ravana has one head: the owner's design choice for the series (2026-12-03); the text gives him ten.",
+          "figures": [
+            "Maricha",
+            "Ravana"
+          ],
+          "clip": false,
+          "animate": "Ravana presses forward with his arm out; Maricha shakes his head and backs away, deerskin swinging. Sea spray drives across the rocks, the hut's branches shiver in the wind, gulls wheel, the car's jewels flash, and the camera drifts slowly in.",
+          "wear": {
+            "Ravana": [
+              "dhoti-ivory-silk",
+              "upper-cloth-yellow-silk",
+              "belt-gold-ruby",
+              "crown-gold-ruby-crescent",
+              "pearls-ruby-pendant"
+            ]
+          }
+        },
+        "title": "THE SECOND VISIT"
+      }
+    },
+    {
+      "id": "warning",
+      "narration": "Lanka, he warned, would be lost for Sita's sake.",
+      "durationSec": 3.9,
+      "source": "Maricha turned pale with terror and warned that Lanka would be lost for Sita's sake — [S1] 3.36.5, 3.37.3, 3.38.8",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-5-threat.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-threat",
+          "brief": "Inside Maricha's hermitage hut at evening, the open doorway showing the grey sea. Ravana looms at the right, towering, a curved sword drawn and raised in one hand and the other arm thrust at Maricha, his crowned head thrust forward, his face blazing with fury. Maricha, in deerskin with his matted hair coiled up, cringes back on the left, pale, one palm raised to ward off the blow, his other hand pointing out at the sea toward Lanka in warning. Camera low, from Maricha's side looking up at Ravana. Warm golden light from the doorway on Ravana's blade and crown, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.37.3 (Lanka lost for Sita's sake), 3.40.5-3.40.6 ('Oppose me, and this very day Thou diest by this hand'). The sword and the room are design choices; the text says only 'by this hand'. Ravana has one head: the owner's design choice for the series (2026-12-03); the text gives him ten.",
+          "figures": [
+            "Ravana",
+            "Maricha"
+          ],
+          "clip": false,
+          "animate": "Ravana swings his blade up and roars; Maricha flinches back with his palm raised. The doorway light flares and dims, a lamp flame gutters, spray blows through the door, curtains of deerskin sway, and the camera pushes in slowly from below.",
+          "wear": {
+            "Ravana": [
+              "dhoti-ivory-silk",
+              "upper-cloth-yellow-silk",
+              "belt-gold-ruby",
+              "crown-gold-ruby-crescent",
+              "pearls-ruby-pendant",
+              "sword-crescent"
+            ]
+          }
+        },
+        "title": "LANKA",
+        "caption": "RAVANA'S CITY"
+      }
+    },
+    {
+      "id": "threat",
+      "narration": "Ravana raged: help, or die this very day.",
+      "durationSec": 3.5,
+      "source": "Ravana threatened that Maricha would die by his hand that very day if he refused — [S1] 3.40.6",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-5-threat.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-threat",
+          "brief": "Inside Maricha's hermitage hut at evening, the open doorway showing the grey sea. Ravana looms at the right, towering, a curved sword drawn and raised in one hand and the other arm thrust at Maricha, his crowned head thrust forward, his face blazing with fury. Maricha, in deerskin with his matted hair coiled up, cringes back on the left, pale, one palm raised to ward off the blow, his other hand pointing out at the sea toward Lanka in warning. Camera low, from Maricha's side looking up at Ravana. Warm golden light from the doorway on Ravana's blade and crown, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.37.3 (Lanka lost for Sita's sake), 3.40.5-3.40.6 ('Oppose me, and this very day Thou diest by this hand'). The sword and the room are design choices; the text says only 'by this hand'. Ravana has one head: the owner's design choice for the series (2026-12-03); the text gives him ten.",
+          "figures": [
+            "Ravana",
+            "Maricha"
+          ],
+          "clip": false,
+          "animate": "Ravana swings his blade up and roars; Maricha flinches back with his palm raised. The doorway light flares and dims, a lamp flame gutters, spray blows through the door, curtains of deerskin sway, and the camera pushes in slowly from below.",
+          "wear": {
+            "Ravana": [
+              "dhoti-ivory-silk",
+              "upper-cloth-yellow-silk",
+              "belt-gold-ruby",
+              "crown-gold-ruby-crescent",
+              "pearls-ruby-pendant",
+              "sword-crescent"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verse-1",
+      "narration": "Rama would soon kill Ravana too, said Maricha.",
+      "durationSec": 3.5,
+      "source": "Rama will kill Ravana soon; Maricha would rather die by Rama than by his king; this is the reason for his yes — [S1] 3.41.4; [S2] 3.41.17 (my reading)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-6-the-choice.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "6-the-choice",
+          "brief": "The same hut, a moment later. Maricha has risen to his full towering height, no longer cringing: chest squared to Ravana's raised blade, chin up, one arm stretched out toward the forest where Rama is, the other hand open at his side, his eyes steady and calm. Ravana half in shadow at the right, sword still raised but wavering, taken aback, his head turned toward Maricha. Camera low, looking up at Maricha. Warm golden light from the doorway on Maricha's face and chest, violet-indigo shadows on Ravana. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.41.4 ('Me first perchance will Rama kill, But soon his hand thy blood will spill. I die, and if by Rama slain And not by thee, I count it gain'). The pose is a design choice. Ravana has one head: the owner's design choice for the series (2026-12-03); the text gives him ten.",
+          "figures": [
+            "Maricha",
+            "Ravana"
+          ],
+          "clip": false,
+          "animate": "Maricha draws himself up and thrusts his arm out toward the forest while Ravana's raised sword trembles and lowers a little. Light from the doorway brightens on Maricha's face, hut curtains billow, dust turns in the beam, and the camera rises slowly on his face.",
+          "wear": {
+            "Ravana": [
+              "dhoti-ivory-silk",
+              "upper-cloth-yellow-silk",
+              "belt-gold-ruby",
+              "crown-gold-ruby-crescent",
+              "pearls-ruby-pendant",
+              "sword-crescent"
+            ]
+          }
+        },
+        "title": "THE CHOICE"
+      }
+    },
+    {
+      "id": "verse",
+      "narration": "For himself, better to die by Rama than by his king.",
+      "durationSec": 4.7,
+      "source": "VERSE ON SCREEN: the lines \"Rama would soon kill Ravana too, said Maricha. For himself, better to die by Rama than by his king.\" carry the verse — [S2] 3.41.17, [S3]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-6-the-choice.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "6-the-choice",
+          "brief": "The same hut, a moment later. Maricha has risen to his full towering height, no longer cringing: chest squared to Ravana's raised blade, chin up, one arm stretched out toward the forest where Rama is, the other hand open at his side, his eyes steady and calm. Ravana half in shadow at the right, sword still raised but wavering, taken aback, his head turned toward Maricha. Camera low, looking up at Maricha. Warm golden light from the doorway on Maricha's face and chest, violet-indigo shadows on Ravana. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.41.4 ('Me first perchance will Rama kill, But soon his hand thy blood will spill. I die, and if by Rama slain And not by thee, I count it gain'). The pose is a design choice. Ravana has one head: the owner's design choice for the series (2026-12-03); the text gives him ten.",
+          "figures": [
+            "Maricha",
+            "Ravana"
+          ],
+          "clip": false,
+          "animate": "Maricha draws himself up and thrusts his arm out toward the forest while Ravana's raised sword trembles and lowers a little. Light from the doorway brightens on Maricha's face, hut curtains billow, dust turns in the beam, and the camera rises slowly on his face.",
+          "wear": {
+            "Ravana": [
+              "dhoti-ivory-silk",
+              "upper-cloth-yellow-silk",
+              "belt-gold-ruby",
+              "crown-gold-ruby-crescent",
+              "pearls-ruby-pendant",
+              "sword-crescent"
+            ]
+          }
+        },
+        "title": "मां निहत्य तु रामोऽसावचिरात् त्वां वधिष्यति।",
+        "caption": "अनेन कृतकृत्योऽस्मि म्रिये चाप्यरिणा हतः॥"
+      }
+    },
+    {
+      "id": "deer",
+      "narration": "So he became the deer, gold with silver spots. Sita asked for it.",
+      "durationSec": 5.5,
+      "source": "He becomes a deer of gold with silver spots — [S1] 3.42.5-3.42.7; Sita sees and asks for it; Lakshmana warns it may be Maricha — [S1] 3.42.8-3.43.2, 3.43.9",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-7-golden-deer.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "7-golden-deer",
+          "brief": "A glade before Rama's leaf cottage in Dandaka, plantains and cassia in bloom. At the centre the golden deer stands on a small rise: coat of gold flecked with silver drops, sapphire-tipped branching horns, black-and-white face, turquoise and ruby at ears and head, lazulite hoofs, a rainbow-coloured tail, one foreleg lifted, head turned toward the cottage, glowing and lighting the trees. In the left foreground Sita, who was gathering spring flowers (mango sprays and Ashoka blossom spill from her basket), points at the deer with one hand, calling to her husband, her face lit with wonder. Behind her at the cottage door Rama (exile bark dress) and Lakshmana turn to look. Camera slightly low, over Sita's shoulder toward the deer. Warm golden light from the deer on Sita's face, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.42.5-3.42.8 (the deer's look, Sita sees it), 3.43.1, 3.43.5. Sita's face, clothes and jewels are not in the source (design choice).",
+          "figures": [
+            "Maricha (golden deer)",
+            "Sita",
+            "Rama",
+            "Lakshmana"
+          ],
+          "clip": true,
+          "wear": {
+            "Rama": [
+              "wrap-bark-cloth",
+              "upper-cloth-bark",
+              "belt-fibre-cord"
+            ],
+            "Lakshmana": [
+              "dhoti-indigo-short",
+              "sash-tan-cotton"
+            ]
+          },
+          "animate": "The deer lifts its head and trots a few steps, its coat shimmering gold and silver. Sita drops her flowers and reaches toward it; Rama and Lakshmana step out of the cottage door. Blossom petals drift, leaves stir, the deer's glow pulses on the plantains, and the camera pushes in slowly."
+        },
+        "title": "THE GOLDEN DEER"
+      }
+    },
+    {
+      "id": "brother",
+      "narration": "Rama's brother warned it might be Maricha.",
+      "durationSec": 3.1,
+      "source": "Sita sees and asks for it; Lakshmana warns it may be Maricha — [S1] 3.42.8-3.43.2, 3.43.9",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-8-brother-warns.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "8-brother-warns",
+          "brief": "Rama's leaf cottage, afternoon. In the left foreground Lakshmana, bow in hand, one hand clutching his brother's arm and the other pointing at the golden deer, a far gleam among the trees, his face urgent in warning. Rama, with a sword with a golden hilt at his hip, a triple-curved bow and two quivers, is already striding away from the cottage toward the deer, his face set. Sita stands in the cottage doorway, one hand on the post, watching. The deer is a distant gleam among the trees, half vanished. Camera at ground level behind Lakshmana, faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.43.2 (Lakshmana's warning), 3.43.9-3.43.11 (Rama goes, Lakshmana stays to guard Sita), 3.44.1 (golden-hilted sword, triple-curved bow, two quivers). The cottage and clothes are design choices.",
+          "figures": [
+            "Lakshmana",
+            "Rama",
+            "Sita"
+          ],
+          "clip": false,
+          "wear": {
+            "Rama": [
+              "wrap-bark-cloth",
+              "upper-cloth-bark",
+              "belt-fibre-cord",
+              "bow-great",
+              "quiver-arrows",
+              "sword-scabbard"
+            ],
+            "Lakshmana": [
+              "dhoti-indigo-short",
+              "sash-tan-cotton",
+              "bow-ash-wood",
+              "quiver-indigo"
+            ]
+          },
+          "animate": "Lakshmana points and pleads, gripping his brother's arm; Rama gently pulls free and strides off toward the trees. Sita watches from the doorway as the deer's gleam flickers between trunks. Leaves stir, cottage thatch rustles, dust rises under Rama's feet, and the camera tracks slowly after him."
+        },
+        "title": "LAKSHMANA",
+        "caption": "RAMA'S BROTHER"
+      }
+    },
+    {
+      "id": "lure",
+      "narration": "The deer drew Rama far away.",
+      "durationSec": 2.8,
+      "source": "The deer leads Rama far from the cottage; his arrow strikes its heart — [S1] 3.44.1-3.44.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-8-brother-warns.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "8-brother-warns",
+          "brief": "Rama's leaf cottage, afternoon. In the left foreground Lakshmana, bow in hand, one hand clutching his brother's arm and the other pointing at the golden deer, a far gleam among the trees, his face urgent in warning. Rama, with a sword with a golden hilt at his hip, a triple-curved bow and two quivers, is already striding away from the cottage toward the deer, his face set. Sita stands in the cottage doorway, one hand on the post, watching. The deer is a distant gleam among the trees, half vanished. Camera at ground level behind Lakshmana, faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.43.2 (Lakshmana's warning), 3.43.9-3.43.11 (Rama goes, Lakshmana stays to guard Sita), 3.44.1 (golden-hilted sword, triple-curved bow, two quivers). The cottage and clothes are design choices.",
+          "figures": [
+            "Lakshmana",
+            "Rama",
+            "Sita"
+          ],
+          "clip": false,
+          "wear": {
+            "Rama": [
+              "wrap-bark-cloth",
+              "upper-cloth-bark",
+              "belt-fibre-cord",
+              "bow-great",
+              "quiver-arrows",
+              "sword-scabbard"
+            ],
+            "Lakshmana": [
+              "dhoti-indigo-short",
+              "sash-tan-cotton",
+              "bow-ash-wood",
+              "quiver-indigo"
+            ]
+          },
+          "animate": "Lakshmana points and pleads, gripping his brother's arm; Rama gently pulls free and strides off toward the trees. Sita watches from the doorway as the deer's gleam flickers between trunks. Leaves stir, cottage thatch rustles, dust rises under Rama's feet, and the camera tracks slowly after him."
+        },
+        "title": "FAR FROM THE COTTAGE"
+      }
+    },
+    {
+      "id": "heart",
+      "narration": "One arrow struck its heart.",
+      "durationSec": 2.4,
+      "source": "The deer leads Rama far from the cottage; his arrow strikes its heart — [S1] 3.44.1-3.44.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-1-hook-arrow.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-arrow",
+          "brief": "The Dandaka forest, a shady glade. In the middle of the frame the golden deer is struck: Rama's blazing arrow, like a fiery serpent trailing sparks, has just pierced its chest, and the deer is caught a foot off the ground mid-spring, silver-spotted gold coat, sapphire-tipped branching horns and rainbow-coloured tail flaring, its glow lighting the trees, its outline already starting to swell and darken into a giant's shape at the edges. In the right foreground Rama, in forest-exile bark dress, stands braced with the great bow still held out, face set, smaller in frame. Low camera in front of the deer, leaves and dust flying, dark trees behind. Warm golden light on the deer and the arrow, violet-indigo shadows. The deer's head and the arrow in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 3.44.3 ('like a fiery serpent went the arrow ... stood quivering in Maricha's heart'; 'Scarce from the ground one foot he sprang'), 3.42.5-3.42.6 (the deer's look). Rama's face is a design choice.",
+          "figures": [
+            "Maricha (golden deer)",
+            "Rama"
+          ],
+          "clip": true,
+          "wear": {
+            "Rama": [
+              "wrap-bark-cloth",
+              "upper-cloth-bark",
+              "belt-fibre-cord",
+              "bow-great",
+              "quiver-arrows"
+            ]
+          },
+          "animate": "The arrow streaks in and strikes; the deer springs a foot into the air and its golden glow flares, then gutters. Sparks trail the arrow, leaves and dust burst up, a bird bolts from the trees, light flickers through the branches and the camera pushes in on the deer."
+        }
+      }
+    },
+    {
+      "id": "cry",
+      "narration": "Dying, Maricha cried in Rama's voice, as ordered.",
+      "durationSec": 3.5,
+      "source": "Dying, Maricha cries out in Rama's voice, remembering his lord's command; Ravana ordered the cry — [S1] 3.40.5, 3.44.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-9-giant-cry.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "9-giant-cry",
+          "brief": "The deep forest, just after the arrow. Maricha lies on the ground half-risen on one arm in his huge giant shape, smeared with blood, head thrown back, mouth wide open crying out in a borrowed voice, the golden deer's skin and gems falling away from him in a drift of fading golden light around his body (the borrowed form thrown aside). In the background right Rama stands with his bow lowered, turning his face toward the distant cottage, dread dawning on it, one hand rising toward his ear. Camera low at Maricha's head level. Warm golden light from the fading gold on Maricha's face, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Violence shown by its moment, not its wound: a dark smear only, no gore. Source: Valmiki 3.44.3-3.44.4 ('He threw his borrowed form aside ... Ho, Sita, Lakshman ... the tone He borrowed was like Rama's own'; 'smeared with blood'). The forest and poses are design choices.",
+          "figures": [
+            "Maricha",
+            "Rama"
+          ],
+          "clip": false,
+          "wear": {
+            "Rama": [
+              "wrap-bark-cloth",
+              "upper-cloth-bark",
+              "belt-fibre-cord",
+              "bow-great"
+            ]
+          },
+          "animate": "Maricha heaves up on one arm and cries out as the golden deer-skin dissolves into sparks around him; Rama in the background turns sharply toward the far cottage with dread. Gold motes drift upward, leaves shiver, mist creeps over the ground, a flock of birds bursts from the trees, and the camera pulls back slowly."
+        },
+        "title": "THE CRY IN RAMA'S VOICE"
+      }
+    },
+    {
+      "id": "choice",
+      "narration": "Not a willing yes. A choice between two deaths.",
+      "durationSec": 3.9,
+      "source": "Ending 4 is the narrator's reading: he said yes only after the threat, choosing death by Rama over death by his king — [S1] 3.39.5, 3.40.6, 3.41.4 (dossier, believed vs sources)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/maricha-deer/clip-scene-9-giant-cry.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "9-giant-cry",
+          "brief": "The deep forest, just after the arrow. Maricha lies on the ground half-risen on one arm in his huge giant shape, smeared with blood, head thrown back, mouth wide open crying out in a borrowed voice, the golden deer's skin and gems falling away from him in a drift of fading golden light around his body (the borrowed form thrown aside). In the background right Rama stands with his bow lowered, turning his face toward the distant cottage, dread dawning on it, one hand rising toward his ear. Camera low at Maricha's head level. Warm golden light from the fading gold on Maricha's face, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Violence shown by its moment, not its wound: a dark smear only, no gore. Source: Valmiki 3.44.3-3.44.4 ('He threw his borrowed form aside ... Ho, Sita, Lakshman ... the tone He borrowed was like Rama's own'; 'smeared with blood'). The forest and poses are design choices.",
+          "figures": [
+            "Maricha",
+            "Rama"
+          ],
+          "clip": false,
+          "wear": {
+            "Rama": [
+              "wrap-bark-cloth",
+              "upper-cloth-bark",
+              "belt-fibre-cord",
+              "bow-great"
+            ]
+          },
+          "animate": "Maricha heaves up on one arm and cries out as the golden deer-skin dissolves into sparks around him; Rama in the background turns sharply toward the far cottage with dread. Gold motes drift upward, leaves shiver, mist creeps over the ground, a flock of birds bursts from the trees, and the camera pulls back slowly."
+        }
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "This is Ramayan: The Why.",
+      "durationSec": 5.3
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "character": "rama",
+  "sheet": "rama-wardrobe-v1.png",
+  "made": "2026-11-29, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / vishnu-born-human, history fmAD3Tso5zeSLZirONkD, resource rsctVX3ZnKAGSvv9eqKs",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (11 pieces), named copies in items/",
+  "sets": {
+    "court": "royal court dress of Ayodhya in yellow, forest green and gold with emeralds: dhoti-yellow-silk, shawl-green-silk, crown-gold-emerald, necklace-gold-emerald",
+    "exile": "forest exile and travel dress of bark cloth, no jewellery: wrap-bark-cloth, upper-cloth-bark, belt-fibre-cord",
+    "shared": "quiver-arrows, bracer-leather, sword-scabbard, bow-great"
+  },
+  "items": {
+    "dhoti-yellow-silk": { "file": "items/dhoti-yellow-silk.png", "kind": "garment", "set": "court", "description": "Ankle-length dhoti of rich turmeric-yellow silk with front pleats and a patterned gold border at the hem (the cut carries a tiny dark sliver at its bottom-right edge)", "basis": "design choice; yellow cloth (pitambara) follows tradition (Ramcharitmanas, noted in experiments/ramayan/characters/rama/rama-prompt.md); not in this video's dossier" },
+    "shawl-green-silk": { "file": "items/shawl-green-silk.png", "kind": "garment", "set": "court", "description": "Long upper shawl of deep forest-green silk with a narrow gold border, hanging in a diagonal drape", "basis": "design choice (kept green so his court dress never echoes Ravana's ivory and golden-yellow); not in the text" },
+    "crown-gold-emerald": { "file": "items/crown-gold-emerald.png", "kind": "jewellery", "set": "court", "description": "Tall tiered conical gold crown set with emeralds, a radiant gold sun-disc on its front, spire finial", "basis": "design choice (the sun-disc for the solar line of Ikshvaku, whose heir he is [S1 6.119.2]); the crown's look is not in the text" },
+    "necklace-gold-emerald": { "file": "items/necklace-gold-emerald.png", "kind": "jewellery", "set": "court", "description": "Collar necklace of linked square gold plaques with a large hanging emerald pendant", "basis": "design choice; not in the text" },
+    "wrap-bark-cloth": { "file": "items/wrap-bark-cloth.png", "kind": "garment", "set": "exile", "description": "Knee-length wrap of layered tan-ochre tree-bark strips with a folded waistband and frayed lower edge (thin stray marks at its left edge)", "basis": "design choice from tradition: bark garments for the forest exile (Valmiki's Ayodhya Kanda and the Ramcharitmanas 'municira'; not opened in this run, not in the dossier)" },
+    "upper-cloth-bark": { "file": "items/upper-cloth-bark.png", "kind": "garment", "set": "exile", "description": "Short folded upper cloth of the same tan-ochre bark cloth with frayed ends", "basis": "design choice (as wrap-bark-cloth)" },
+    "belt-fibre-cord": { "file": "items/belt-fibre-cord.png", "kind": "garment", "set": "exile", "description": "Thick twisted belt of brown plant fibre tied in a knot, two hanging tasselled ends", "basis": "design choice; not in the text" },
+    "quiver-arrows": { "file": "items/quiver-arrows.png", "kind": "prop", "set": "shared", "description": "Tall cylindrical dark-brown leather quiver with gold bands and a shoulder strap, full of arrows with white fletching (the cut carries a scrap of the bark upper cloth's fringe at its top-right corner)", "basis": "Rama's arrows drive Ravana back in the war [S1 6.60.2 context, dossier story 14]; the quiver's look is a design choice" },
+    "bracer-leather": { "file": "items/bracer-leather.png", "kind": "prop", "set": "shared", "description": "Single laced brown leather archer's forearm guard", "basis": "design choice (an archer's guard); not in the text" },
+    "sword-scabbard": { "file": "items/sword-scabbard.png", "kind": "prop", "set": "shared", "description": "Straight sword in a plain dark-wood scabbard with a simple gold hilt and round pommel, laid diagonally (tiny bark-fringe specks at the top of the cut)", "basis": "design choice; not in the dossier" },
+    "bow-great": { "file": "items/bow-great.png", "kind": "prop", "set": "shared", "description": "Very tall recurved war bow of dark polished wood, strung, with a gold-bound grip and gold tips (thin at this scale; a tiny speck at its top-left)", "basis": "Rama the archer: his arrows beat Ravana back [S1 6.60.2 context]; the bow's look is a design choice" }
+  }
+}

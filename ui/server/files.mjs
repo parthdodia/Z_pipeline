@@ -64,8 +64,29 @@ export function saveWithBackup(rel, content) {
 
 // ---------- niches ----------
 export const listNiches = () => listDir("niches", (d) => d.isDirectory() && !d.name.startsWith("_"));
+/**
+ * loadNiche() re-reads and schema-checks config.json (compiling the schema again each call): about 40 ms, called many
+ * times per board. Cached until config.json or the schema changes; each caller gets its own copy.
+ */
+const nicheCache = new Map();
+function loadNicheCached(name) {
+  const key = `${mtime(`niches/${name}/config.json`)}:${mtime("schema/niche-config.schema.json")}`;
+  let hit = nicheCache.get(name);
+  if (!hit || hit.key !== key) { hit = { key, value: loadNiche(name) }; nicheCache.set(name, hit); }
+  return structuredClone(hit.value);
+}
+/** The intro + outro seconds a niche adds (reads the clips' headers): cached until the config or a bookend file changes. */
+const bookendCache = new Map();
+function bookendSecondsCached(name, cfg) {
+  const be = cfg.bookends ?? {};
+  const files = [be.intro?.file, be.outro?.file, be.outro?.video].filter(Boolean);
+  const key = [mtime(`niches/${name}/config.json`), ...files.map((f) => `${f}@${mtime(f)}`)].join("|");
+  let hit = bookendCache.get(name);
+  if (!hit || hit.key !== key) { hit = { key, value: safe(() => bookendSeconds(cfg), 0) }; bookendCache.set(name, hit); }
+  return hit.value;
+}
 export function niche(name) {
-  const { cfg, error } = loadNiche(name);
+  const { cfg, error } = loadNicheCached(name);
   return {
     name, cfg: cfg ?? null, error: error ?? null,
     painted: !!cfg?.format?.visualTypes?.includes("painting"),
@@ -129,8 +150,14 @@ export function readDossier(n, slug) {
   return { ...rest, path: rel, text: readText(rel) };
 }
 
-/** What an approval of the script covers: hooks, chosen hook, narration and sources. */
-export const scriptHash = (p) => sha1(JSON.stringify({ hooks: p.hooks, chosen: p.chosen, narration: p.narration, sources: p.sources }));
+/**
+ * What an approval of the script covers: hooks, chosen hook, narration and sources, plus the ending options
+ * and the chosen ending when the script has them (left out otherwise, so older approvals still match).
+ */
+export const scriptHash = (p) => sha1(JSON.stringify({
+  hooks: p.hooks, chosen: p.chosen, narration: p.narration, sources: p.sources,
+  ...(p.endings?.length ? { endings: p.endings, chosenEnding: p.chosenEnding } : {}),
+}));
 
 export function readScript(n, slug) {
   const rel = scriptRel(n, slug);
@@ -138,14 +165,20 @@ export function readScript(n, slug) {
   const md = readText(rel);
   const p = parseScript(abs(rel));
   const s = splitSections(md);
-  const { cfg } = loadNiche(n);
+  const { cfg } = loadNicheCached(n);
   const wps = cfg?.format?.wordsPerSecond ?? 3.6;
-  const be = cfg ? safe(() => bookendSeconds(cfg), 0) : 0;
+  const be = cfg ? bookendSecondsCached(n, cfg) : 0;
   return {
     path: rel, md, title: p.title, hooks: p.hooks, chosen: p.chosen, narration: p.narration,
     sources: p.sources, status: p.status,
+    // ending options (niches with format.endingShapes; owner 2026-12-01): shapes offered, the pick, the length with each
+    endingShapes: cfg?.format?.endingShapes ?? null,
+    endings: p.endings, chosenEnding: p.chosenEnding,
+    endingSec: optionSeconds(p, "ending", sectionBody(s, "narration") ?? "", wps, be),
+    hookSec: optionSeconds(p, "hook", sectionBody(s, "narration") ?? "", wps, be),
     raw: {
       hooks: sectionBody(s, "hooks") ?? "", chosen: sectionBody(s, "chosen hook") ?? "",
+      endings: sectionBody(s, "endings") ?? "", chosenEnding: sectionBody(s, "chosen ending") ?? "",
       narration: sectionBody(s, "narration") ?? "", sources: sectionBody(s, "sources") ?? "",
       notes: sectionBody(s, "notes") ?? "",
     },
@@ -158,7 +191,19 @@ export function readScript(n, slug) {
     added: addedNames(n, slug, p.narration),
     hash: scriptHash(p),
     hookFix: hookFix(p.hooks, p.chosen, sectionBody(s, "narration") ?? ""),
+    endingFix: endingFix(p.endings, p.chosenEnding, sectionBody(s, "narration") ?? ""),
   };
+}
+
+/** The estimated length with each hook or ending option in place of the current one (null when it can't be placed). */
+function optionSeconds(p, kind, narration, wps, be) {
+  const list = kind === "hook" ? p.hooks : p.endings;
+  if (!list?.length || !narration.trim()) return null;
+  return list.map((_, i) => {
+    const fix = kind === "hook" ? hookFix(p.hooks, i + 1, narration) : endingFix(p.endings, i + 1, narration);
+    const text = fix ? fix.narration : narration;
+    return Math.round(estimateSeconds(text.replace(/\s+/g, " "), wps) + be);
+  });
 }
 
 /** A token that ends a sentence: "box?", "world.", "him!\"" */
@@ -204,6 +249,45 @@ export function hookFix(hooks, chosen, narration) {
   }
   lines[i] = rest ? `${hook} ${rest}` : hook;
   return { hook, replaced, narration: lines.join("\n") };
+}
+/**
+ * The mirror of hookFix for the ending options (owner, 2026-12-01): check-script requires the narration to end
+ * with the chosen ending word for word. Proposes a narration that does, touching only the end:
+ * - if the narration ends with one of the listed endings, starting on a sentence boundary, it is swapped
+ *   (the longest such ending);
+ * - otherwise as many closing sentences as the chosen ending has are replaced.
+ */
+export function endingFix(endings, chosen, narration) {
+  const ending = endings?.[chosen - 1]?.text;
+  if (!ending || !narration.trim()) return null;
+  const ew = words(ending);
+  const all = words(narration);
+  if (all.slice(all.length - ew.length).join(" ") === ew.join(" ")) return null;
+  const lines = narration.split("\n");
+  let i = lines.length - 1;
+  while (i > 0 && !lines[i].trim()) i--;
+  const tokens = lines[i].trim().split(/\s+/);
+  const lastWords = words(lines[i]);
+  // tokens (from the end) needed to cover `n` words
+  const tokensFor = (n) => { let used = 0, k = 0; while (k < tokens.length && used < n) { used += words(tokens[tokens.length - 1 - k]).length; k++; } return k; };
+  const closer = endings
+    .map((e) => words(e.text))
+    .filter((w) => w.length && lastWords.slice(lastWords.length - w.length).join(" ") === w.join(" "))
+    .map((w) => tokensFor(w.length))
+    .filter((k) => k === tokens.length || ENDS_SENTENCE.test(tokens[tokens.length - 1 - k]))
+    .sort((a, b) => b - a)[0];
+  let rest, replaced;
+  if (closer) {
+    rest = tokens.slice(0, tokens.length - closer).join(" ");
+    replaced = "old ending";
+  } else {
+    const n = Math.max(1, splitSentences(ending).length);
+    const sents = splitSentences(lines[i]);
+    rest = sents.slice(0, Math.max(0, sents.length - n)).join(" ");
+    replaced = n === 1 ? "last sentence" : `last ${n} sentences`;
+  }
+  lines[i] = rest ? `${rest} ${ending}` : ending;
+  return { ending, replaced, narration: lines.join("\n") };
 }
 const safe = (f, d) => { try { return f(); } catch { return d; } };
 

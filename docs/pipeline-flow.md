@@ -66,9 +66,9 @@ channel. Every Ramayana topic now goes here: the reason the text gives for a fam
 |---|---|
 | Same as lore | `theme` (so thumbnails and captions match), hook ≤16 words, ≤10 paintings, the default music (lore's, by path), FinalCut numbering |
 | Voice | **Kokoro `bm_lewis`** (British male; owner, 2026-11-28), speed 0.94, `en-gb`, about 2.7 words a second; `wordsPerSecond` 2.6 (from the samples, to check on the first voice run). Name respellings carry over; re-listened in Lewis via `out/pronunciation/ramayan/review.wav` |
-| Length | a little past a minute for more story (owner, 2026-11-26); `check-script` allows 45-75 s in total; the ending adds about 6 s, so about 130-155 words with Lewis, callback included |
+| Length | a little past a minute for more story (owner, 2026-11-26); `check-script` allows 45-75 s in total; the ending adds about 6 s, so about 130-155 words with Lewis, ending included |
 | Different | its own `niche.md` with the series rules (the why must be in the text; every version named; explain, don't excuse), `script-guide.md`, backlog `ideas/ramayan/backlog.md`, `pronunciations.json` (seeded from lore's approved Hindu names) |
-| Intro and outro | no intro: the video opens on the hook. **Its own ending** (owner, 2026-11-28): 1 s after the last line, `niches/ramayan/video/outro.mp4` (from 2026-11-29: the title card, a palm-leaf manuscript with रामायण, a bow-and-arrow seal, a diya and RAMAYAN / THE WHY, animated with PixVerse V6 from the owner's painted image; 1080x1920, 5 s, made seekable; the download in `video/originals/`, the earlier code-made sun logo in `video/old/`) with the tag "This is Ramayan: The Why." (`voice/outro.wav`, bm_lewis 0.94, Ramayan = raa-MAA-yun). Just before it, each script's own **callback** line closes the loop on the opening image ("And that's how the Ramayana began, with a cry."): the order is verdict → callback → tag (owner, 2026-11-28) |
+| Intro and outro | no intro: the video opens on the hook. **Its own ending** (owner, 2026-11-28): 1 s after the last line, `niches/ramayan/video/outro.mp4` (from 2026-11-29: the title card, a palm-leaf manuscript with रामायण, a bow-and-arrow seal, a diya and RAMAYAN / THE WHY, animated with PixVerse V6 from the owner's painted image; 1080x1920, 5 s, made seekable; the download in `video/originals/`, the earlier code-made sun logo in `video/old/`) with the tag "This is Ramayan: The Why." (`voice/outro.wav`, bm_lewis 0.94, Ramayan = raa-MAA-yun). Just before it, each script's **chosen ending**: /draft offers seven endings, one in each shape (Mirror, Irony, Words come true, Short flip, What it set in motion, Last image, Question answered; config `endingShapes`) and I pick one on the Script card, as with the hooks (owner, 2026-12-01; the old verdict → callback close is retired) |
 | Names | `names.autoApprove: false`: the web check only suggests; the owner approves every name before the storyboard plan |
 | Sources | Valmiki as the baseline (`ramayan-griffith`, books 1-6); later tellings named. Book 7 and the Ramcharitmanas are not in the library yet |
 | Blocked words | current-politics words (`language.blockedTopics`); never the trending film's title or cast |
@@ -91,7 +91,7 @@ It writes `ideas/<niche>/<slug>.sources.md`:
 | Sources | `[S1]` author, work, book and lines, translator and year, site, link, date opened |
 | The story | the whole myth in the source's order, 8-15 lines, each citing `[S# book.lines]`, short exact quotes (25 words or fewer) |
 | Versions that disagree | other versions and which is older; later retellings labelled |
-| What people believe vs what the sources say | where the hook and "They will say X. The truth is Y" come from |
+| What people believe vs what the sources say | where the hook and the ending come from |
 | Characters | what the text says about looks, clothes and props; what it leaves out (design choices) |
 | Not in the sources | popular details the texts don't have; open questions |
 
@@ -115,12 +115,20 @@ briefs and the kit's "complete lore". Editing it after the script was approved m
 **Script** (`/draft`; Studio: Script card, **Draft script**, Sonnet, no web tools):
 1. **Facts:** only from the approved dossier; every Sources line cites its `[S#]` ids; no new research. A
    fact the dossier lacks goes back to `/research`. (Videos made before dossiers keep their old scripts.)
-2. **Hooks:** three in different styles; the best one is chosen, with a reason.
-3. **Narration:** opens with the chosen hook word for word; written for the ear; real spellings;
-   no intro or outro lines (the bookends add them); pauses go in `## Notes`.
-4. Check: `node scripts/check-script.mjs <script>` (hook, length incl. intro/outro, banned phrases,
+2. **Hooks:** three in different styles; the best one is recommended, with a reason. I pick the
+   opening: **Use this** on any hook (Script card) sets it and rewrites the narration's opening.
+2b. **Endings** (niches with `format.endingShapes`: ramayan and lore; owner 2026-12-01): seven endings, one in
+   each shape (Mirror, Irony, Words come true, Short flip, What it set in motion, Last image, Question
+   answered; menu in the niche's script-guide, beat 7). One is recommended (preferring a shape the last
+   two videos didn't use); I pick with **Use this**, and Studio rewrites the narration's close. Each
+   option shows the video's estimated length with it.
+3. **Narration:** opens with the chosen hook word for word (and ends with the chosen ending); written for
+   the ear; real spellings; no intro or outro lines (the bookends add them); pauses go in `## Notes`.
+4. Check: `node scripts/check-script.mjs <script>` (hook, endings, length incl. intro/outro, banned phrases,
    unchecked names; with a dossier, every `[S#]` must exist in it). Studio: **Draft script (Claude)**, edit by section, **Run checks**,
-   **Put hook N at the start** if the narration drifted from the hook.
+   **Put hook N at the start** / **Put ending N at the close** if the narration drifted from them.
+   Picking another hook or ending after approval sends the script back to draft (approve it again; then
+   **Update scene plan from script** if the storyboard exists).
 
 **Names** (always, for Hindu, Sanskrit and other non-English names): each name ends up **approved** (a
 respelling) or **kept as written** before the storyboard plan. **▶ Gate: every name** (owner,
@@ -170,7 +178,11 @@ The storyboard comes before any art, so the owner approves the shot list before 
 | `animate` | one or two sentences on what an AI clip of it would show (not covered by the approval) |
 
 Rules: one painting covers 1-3 consecutive scenes (about 4-8 s); intro, hook and pause share the hook's
-painting (the strongest image); the verdict may return to an earlier one; at most `maxPaintings`.
+painting (the strongest image); the ending may return to an earlier one; at most `maxPaintings`.
+On-screen text: context labels on about two thirds of the scenes, **names first** (owner, 2026-12-01): a
+person or place the narration gives only by role ("a hermit's son", "that kingdom") shows its dossier name
+where it first appears (title = name, caption = who or where: "RISHYASRINGA" / "THE HERMIT'S SON",
+"ANGA" / "KING LOMAPADA'S LAND").
 Check: `node scripts/validate-storyboard.mjs <storyboard> --plan` (adds the plan checks; without
 `--plan` a planned painting is an error).
 

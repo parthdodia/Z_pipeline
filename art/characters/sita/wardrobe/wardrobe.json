@@ -1,0 +1,24 @@
+{
+  "character": "sita",
+  "sheet": "sita-wardrobe-v1.png",
+  "made": "2026-12-03, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / maricha-deer, history wArJA5v2RsQMGd6jOc2h, resource 948cOQTuSj2y5ZPRJhUT",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (11 pieces), named copies in items/",
+  "sets": {
+    "court": "palace dress of Ayodhya in lotus-pink silk and gold: sari-lotus-pink, bodice-lotus-pink, girdle-gold-bells",
+    "exile": "forest exile dress: sari-amber-silk, bodice-amber-silk, mantle-bark-cloth, basket-flowers",
+    "shared": "hair-jewel-pearl, necklace-pearl-gold, bangles-gold, anklet-gold-bells"
+  },
+  "items": {
+    "sari-lotus-pink": { "file": "items/sari-lotus-pink.png", "kind": "garment", "set": "court", "description": "Full-length sari of deep lotus-pink silk with a wide woven gold border, front pleats, the end draped over one shoulder", "basis": "'Sita, in her silks arrayed' before the exile [S1 2.37.3]; the colour and border are a design choice (pink and gold keep her apart from Rama's yellow and green, Ravana's ivory and ruby, Lakshmana's indigo and Kausalya's blue and silver)" },
+    "bodice-lotus-pink": { "file": "items/bodice-lotus-pink.png", "kind": "garment", "set": "court", "description": "Short-sleeved fitted bodice of lotus-pink silk with patterned gold trim at the neck and sleeves", "basis": "design choice (matches the sari); not in the text" },
+    "girdle-gold-bells": { "file": "items/girdle-gold-bells.png", "kind": "jewellery", "set": "court", "description": "Broad waist girdle of square gold plaques embossed with lotus flowers, hung with a fringe of tiny gold bells", "basis": "design choice; 'robes and gems of price' were given to her from the royal treasure [S1 2.39.3], their look is not in the text" },
+    "sari-amber-silk": { "file": "items/sari-amber-silk.png", "kind": "garment", "set": "exile", "description": "Full-length sari of warm amber-honey silk with a narrow gold border, simply pleated, end over one shoulder", "basis": "in the forest Ravana sees her 'Arrayed in silks of amber hue' [S1 3.47.6], the day of the golden deer" },
+    "bodice-amber-silk": { "file": "items/bodice-amber-silk.png", "kind": "garment", "set": "exile", "description": "Plain short-sleeved bodice of amber silk with a thin gold edge", "basis": "design choice (matches the amber sari [S1 3.47.6])" },
+    "mantle-bark-cloth": { "file": "items/mantle-bark-cloth.png", "kind": "garment", "set": "exile", "description": "Rough shoulder mantle of reddish-brown bark-cloth strips with frayed edges, tied at the throat with a bark string (redder than Rama's tan-ochre bark so the two read apart)", "basis": "Rama 'tied The rough bark mantle on her, o'er The silken raiment that she wore' [S1 2.37.4]; colour and cut are a design choice" },
+    "basket-flowers": { "file": "items/basket-flowers.png", "kind": "prop", "set": "exile", "description": "Shallow round woven cane basket full of pale mango-blossom sprays and bright orange-red Ashoka flowers", "basis": "she was gathering spring flowers, 'plucked the mango's spray, and now The bloom from an Asoka bough', when she saw the deer [S1 3.42.8, 3.43.1]; the basket is a design choice" },
+    "hair-jewel-pearl": { "file": "items/hair-jewel-pearl.png", "kind": "jewellery", "set": "shared", "description": "Round gold rosette of faceted petals set with one large luminous pearl-white gem, worn at the top of her braid", "basis": "later she sends Rama 'the gem She loosened from her diadem' [S1 5.38.4-5.38.5]; its look is a design choice" },
+    "necklace-pearl-gold": { "file": "items/necklace-pearl-gold.png", "kind": "jewellery", "set": "shared", "description": "Necklace of small pearls between gold beads with a teardrop gold pendant", "basis": "design choice; she keeps gems in the forest (Anasuya's gift 'These gems thy limbs to ornament' [S1 2.118.5]; robes and gems for the exile years [S1 2.39.3])" },
+    "bangles-gold": { "file": "items/bangles-gold.png", "kind": "jewellery", "set": "shared", "description": "Stack of thin plain gold bangles", "basis": "design choice (as necklace-pearl-gold [S1 2.118.5])" },
+    "anklet-gold-bells": { "file": "items/anklet-gold-bells.png", "kind": "jewellery", "set": "shared", "description": "Single gold anklet with a row of tiny hanging gold bells", "basis": "design choice (as necklace-pearl-gold [S1 2.118.5])" }
+  }
+}

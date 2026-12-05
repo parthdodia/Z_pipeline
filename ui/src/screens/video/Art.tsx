@@ -262,12 +262,15 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         {!a.paintings.length && <div className="empty">No scene paintings in art/videos/{slug}/ yet.</div>}
         <div className="paintings">
           {a.paintings.map((p: any) => (
-            <div key={p.file} className={`painting ${p.approved ? "approved" : ""}`}>
-              <img src={media(p.path, p.mtime)} alt={p.file} loading="lazy" onClick={() => setZoom(media(p.path, p.mtime))} />
+            <div key={p.file} className={`painting card ${p.approved ? "approved" : ""}`}>
+              <div className="media">
+                <img src={media(p.path, p.mtime)} alt={p.file} loading="lazy" onClick={() => setZoom(media(p.path, p.mtime))} />
+                {p.approved && <span className="badge ok">approved</span>}
+              </div>
               <div className="meta">
-                <div className="row"><span className="mono">{p.file}</span>{p.approved && <span className="badge ok right">approved</span>}</div>
+                <div className="mono file-name">{p.file}</div>
                 {p.repaint && <div className="callout stale small">Repaint: {p.repaint}</div>}
-                <div className="row">
+                <div className="row actions">
                   {p.approved
                     ? <button className="small" onClick={() => call("art", { action: "painting", file: p.file, value: null })}>Unapprove</button>
                     : <button className="small primary" onClick={() => call("art", { action: "painting", file: p.file, value: "approved" })}>Approve</button>}
@@ -347,13 +350,16 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         {!clips.length && <div className="empty">The AI clips appear here for review.</div>}
         <div className="paintings">
           {clips.map((c: any) => (
-            <div key={c.file} className={`painting ${c.approved ? "approved" : ""}`}>
-              <video controls muted loop preload="metadata" src={media(c.path, c.mtime)} style={{ width: "100%", aspectRatio: "9 / 16", background: "#000", display: "block" }} />
+            <div key={c.file} className={`painting card ${c.approved ? "approved" : ""}`}>
+              <div className="media">
+                <video controls muted loop preload="metadata" src={media(c.path, c.mtime)} style={{ width: "100%", aspectRatio: "9 / 16", background: "#000", display: "block" }} />
+                {c.approved && <span className="badge ok">approved</span>}
+              </div>
               <div className="meta">
-                <div className="row"><span className="mono">{c.file}</span>{c.approved && <span className="badge ok right">approved</span>}</div>
+                <div className="mono file-name">{c.file}</div>
                 {c.frames && <img src={media(c.frames, c.mtime)} alt={`${c.file} frames`} loading="lazy" style={{ aspectRatio: "auto", cursor: "zoom-in" }} onClick={() => setZoom(media(c.frames, c.mtime))} />}
                 {!c.inAssets && <div className="callout stale small">Not in renderer/public/assets/{slug}/; fetch it with scripts/art/fetch_clip.mjs.</div>}
-                <div className="row">
+                <div className="row actions">
                   {c.approved
                     ? <button className="small" onClick={() => call("art", { action: "clip", file: c.file, value: null })}>Unapprove</button>
                     : <button className="small primary" onClick={() => call("art", { action: "clip", file: c.file, value: "approved" }, `${c.file} approved`)}>Approve</button>}

@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-02",
+  "names": {
+    "Maricha": {
+      "say": "maa-REE-chaa",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Sanskrit Mārīca (मारीच), a rakshasa in the Ramayana; only a name-meaning site gives \"muh-REE-chah\" (stress on the second syllable, long ī) and no IPA was found; I could not open pages (no page-fetch tool this run), so this rests on search snippets.",
+      "sources": [
+        { "title": "Wikipedia: Maricha (IAST Mārīca, search result only, not opened)", "url": "https://en.wikipedia.org/wiki/Maricha" },
+        { "title": "Ask-Oracle: Maricha, Hindu name pronunciation (search snippet only, not opened)", "url": "https://www.ask-oracle.com/baby-name/maricha/" }
+      ]
+    },
+    "Sita": {
+      "say": "SEE-taa",
+      "ipa": "/siː.t̪ɑː/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit/Hindi Sītā: search snippets of Wiktionary (Delhi Hindi /siː.t̪ɑː/), Wikipedia (Sanskrit [ˈsiːtaː]) and Dictionary.com (US see-tah) agree, but I could not open the pages, so not high; English readers' \"SIGH-tuh\" or \"SEE-duh\" is not the usual pronunciation.",
+      "sources": [
+        { "title": "Wiktionary mirror: सीता (search result only, not opened)", "url": "https://kaweah.freedombox.rocks/kiwix/wiktionary_en_all_maxi_2023-04/%E0%A4%B8%E0%A5%80%E0%A4%A4%E0%A4%BE" },
+        { "title": "Dictionary.com: Sita (search result only, not opened)", "url": "https://www.dictionary.com/browse/sita" },
+        { "title": "Wikipedia: Sita (search result only, not opened)", "url": "https://en.wikipedia.com/wiki/Sita" }
+      ]
+    }
+  }
+}

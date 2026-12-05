@@ -46,20 +46,20 @@ is about exactly that ("Valmiki never says why...").
 
 Aim for **about 60-70 seconds**, a little past a minute, so the story has room for one more beat
 (owner, 2026-11-26); `check-script` allows 45-75 s in total (config `minSec`/`maxSec`). **There is no intro**:
-the video opens on the hook. **The ending** (owner, 2026-11-28): the script's last line is a **callback** to
-the opening image (beat 8), then the voice step adds 1 s of silence and the fixed tag "This is Ramayan: The
-Why." over the Ramayan logo video. The script never contains the tag.
+the video opens on the hook. **The ending** (owner, 2026-12-01): the script's last line(s) are **the ending
+the owner picks** from seven options, one in each shape (beat 7), then the voice step adds 1 s of silence
+and the fixed tag "This is Ramayan: The Why." over the Ramayan logo video. The script never contains the tag.
+**The owner chooses the opening and the ending** on the Script card (three hooks, seven endings).
 
 | Part | Who makes it | Words |
 |---|---|---|
-| **Hook**: the first words of the video, over its strongest painting | script | 8-16 |
+| **Hook**: the first words of the video, over its strongest painting (owner picks 1 of 3) | script | 8-16 |
 | Pause (a storyboard scene with empty narration, title on screen) | storyboard | 0 |
-| **Story beats**: origin → choice → escalation → climax → reframe | script | 100-115 |
-| **Verdict** | script | 12-18 |
-| **Callback**: the last line, back to the opening image | script | 6-12 |
+| **Story beats**: origin → choice → escalation → climax → reframe | script | 105-125 |
+| **Ending**: one or two lines in one of the seven shapes (owner picks 1 of 7) | script | 8-25 |
 | **Tag**: 1 s pause, Ramayan logo video, "This is Ramayan: The Why." (about 6 s) | automatic | 0 |
 
-**Word budget: about 130-155 words**, hook and callback included (bm_lewis at speed 0.94; config
+**Word budget: about 130-155 words**, hook and ending included (bm_lewis at speed 0.94; config
 `wordsPerSecond` 2.6, from the voice samples, to check after the first real voice run). `check-script`'s
 estimate, tag included: 130 words ≈ 62 s, 140 ≈ 67 s, 150 ≈ 71 s, 160 ≈ 76 s (75 s is the limit). The extra time over a lore short goes to **the story**: a second escalation step, the other
 side's words, or the scene right after the choice. Never to padding or a longer hook.
@@ -68,8 +68,8 @@ side's words, or the scene right after the choice. Never to padding or a longer 
 
 ## 3. The beats
 
-Eight beats. Short topics can merge two, but the order never changes and the hook, the choice, the
-verdict and the callback are never cut.
+Seven beats. Short topics can merge two, but the order never changes and the hook, the choice and
+the ending are never cut.
 
 ### Beat 1: Hook (one Why question, 16 words or fewer)
 - **Always a Why question (owner, 2026-11-30).** The series is "Ramayan: The Why", so every video
@@ -111,23 +111,51 @@ verdict and the callback are never cut.
 - **Job:** what the choice really meant, in two lines built the same way. This is
   interpretation, and it must sound like the narrator's reading.
 
-### Beat 7: Verdict (2 sentences: "They will say X. The truth is Y.")
-- **Job:** the remembered version against the reason. X is how the character is remembered; Y is
-  what the text shows. Y echoes or flips a word from X.
-- **Explain, don't excuse:** *"The truth is, she was persuaded"* is fine. *"The truth is, she was
-  innocent"* is a judgment the text doesn't make.
+### Beat 7: The ending (one option in each of the seven shapes; the owner picks one; owner, 2026-12-01)
+- **Job:** land the "that's why" in one or two lines (8-25 words, at most `maxEndingWords` 28), then
+  the tag follows: "This is Ramayan: The Why."
+- **Why options:** the old fixed close ("They will say X. The truth is Y." + "And that's how... began")
+  made every video end the same way. Now `/draft` writes **seven endings, one in each shape**
+  of the menu below (in its order; owner 2026-12-01: "all the shapes to choose from"), picks the one it recommends (`## Chosen ending`) and ends the narration with it.
+  The owner can switch with **Use this** on the Script card; Studio rewrites the close to match.
+- **Recommend fresh:** prefer a shape the last two approved videos in this niche did not use (their
+  shapes are in their scripts' `## Endings`, at the chosen number), and the shape the story is built
+  for (a curse suits *Words come true*, a boon with a gap suits *Irony*).
+- **True to the dossier:** every ending is the narrator's reading of facts in the dossier. Quoted words
+  only from the dossier; an image only if it is in the story; no new fact, metaphor or motive.
+- **Explain, don't excuse or condemn.** Never end on a call to action. A question is allowed only in
+  *Question answered*, and only when the next words answer it.
+- **Retired:** "They will say X. The truth is Y." (check-script warns) and "And that's how [it] began,
+  with [image]." as a default (still fine inside *Last image* or *What it set in motion*, now and then).
 
-### Beat 8: Callback (1 short line, the last line of the script; owner, 2026-11-28)
-- **Job:** close the loop. Name the opening image again and say what it started (or ended), so the
-  viewer gets the "that's why" as the video ends: *"And that's how the Ramayana began, with a cry."*
-  Then the tag follows: "This is Ramayan: The Why."
-- The image must be in the story (the dossier), not a new fact or a new metaphor: Valmiki's "cry" is
-  the hen's cry that moved him to the verse.
-- "And that's how [it] began/ended, with [the image]." is the usual shape, not a template. Vary it
-  across the series: *"It all began with a cry."*, *"Fourteen years of exile, and it began with a
-  whisper."*
-- It replaces the old separate moral (the callback does that job). Never end on a question or a call
-  to action; the tag already names the series.
+**The menu** (examples are illustrations from the series' stories, to check against each dossier):
+
+| Shape | How it works | Example |
+|---|---|---|
+| **Mirror** | The first moment and the last side by side, built the same way; no comment, the viewer sees the link. | *"In his youth, a father wept for a son he would never see again. At midnight, Dasharatha died calling for his."* |
+| **Irony** | One line that turns the character's own choice back on them. | *"Ravana feared every god in heaven. He never thought a man was worth fearing."* |
+| **Words come true** | Repeat the curse, boon or warning from earlier (in your words, from the dossier), now fulfilled. | *"'You too will die grieving for a son.' Years later, the words found him."* (only with the curse as the dossier gives it) |
+| **Short flip** | The old verdict stripped bare: two short fragments, the remembered version and the reason. No "they will say". | *"Not a broken heart. An old debt."* |
+| **What it set in motion** | End on what this moment caused next in the epic; makes the viewer want the next video. | *"So the god of all three worlds was born a prince, in a palace in Ayodhya."* |
+| **Last image** | End on one concrete picture from the story, unexplained; strongest when the painting carries it. | *"A hunter's arrow, a bird's cry, and the first verse ever spoken."* |
+| **Question answered** | Ask the hook again in two or three words, answer it in one line. Clear; use it sparingly. | *"Why a man? Because a man was the one thing Ravana never asked to be safe from."* |
+
+Script format (`check-script` enforces it: one ending per shape in config `endingShapes`, in its order):
+```
+## Endings
+1. [Mirror] ...
+2. [Irony] Ravana feared every god in heaven. He never thought a man was worth fearing.
+3. [Words come true] ...
+4. [Short flip] ...
+5. [What it set in motion] So the god of all three worlds was born a prince, in a palace in Ayodhya.
+6. [Last image] ...
+7. [Question answered] ...
+
+## Chosen ending
+2
+```
+The narration ends with the chosen ending word for word. All seven must fit the length limit, so any
+of them can be picked (`check-script` warns when one would not).
 
 ---
 
@@ -184,12 +212,12 @@ Rules:
 - **Spell out** numbers as words, no abbreviations, parentheses, slashes or symbols.
 - **Names stay correctly spelled** (Kaikeyi, not "Kai-kay-ee"). Pronunciation is fixed in this
   niche's `pronunciations.json` with `/pronounce`.
-- **Devices** (use at least the first two): a *not X, but Y* reversal; a mirrored pair; a callback
-  from the verdict to the hook; the rule of three for escalation.
+- **Devices** (use at least the first two): a *not X, but Y* reversal; a mirrored pair; an ending
+  that returns to the hook or the opening image; the rule of three for escalation.
 - **Banned phrases** (config): lore's list plus "myth busted", "debunk", "the real story", "fake".
   Also avoid: "little did they know", "crazy", "insane", addressing the viewer ("you"), asking for
   likes.
-- **Tense:** past tense for the story; present tense only for "they will say"; the callback looks back ("And that's how… began").
+- **Tense:** past tense for the story; the ending may step back into the present for its reading ("Not a broken heart. An old debt.").
 
 ### Tell it as a story, true to the source (owner, 2026-11-30)
 The dossier gives the facts, not the sentences. A script that copies its lines and links them with
@@ -233,7 +261,7 @@ in fresh words, and keep every fact, the order of events and the emotions the te
 - **One line ≈ 3-8 seconds on screen.**
 - **The key word cues the motion** (gift, boon, sandals, fire, mountain): put it where the camera
   can push in or the light can sweep.
-- **Open on the strongest image; the verdict returns to earlier images, now seen differently.**
+- **Open on the strongest image; the ending may return to an earlier image, now seen differently.**
 - **Reuse the cast.** Topics come in clusters (`ideas/ramayan/backlog.md`) that share character
   sheets; a new sheet costs about 20 credits, a scene painting 24-30. Recurring characters who
   change clothes get a neutral sheet plus a wardrobe (`art/README.md`).
@@ -258,6 +286,10 @@ script has about 40-50 more words for the story.
 | 6-8 | When war came, Ravana needed him. He repeated the advice Ravana had ignored. Then he fought for his brother, and fell to Rama. | Climax | Source |
 | 9 | They will say he was the brother who slept. The truth is, he was the only one awake. | Verdict + moral | Interpretation |
 
+Its "They will say... The truth is..." verdict is the close this series has retired (2026-12-01):
+today it would be one of three ending options, e.g. *Short flip*: "Not the brother who slept. The only
+one awake."
+
 The worked example for this series will be its first approved script (planned: `kaikeyi-exile`).
 Add it here once approved.
 
@@ -271,9 +303,10 @@ Add it here once approved.
 | Retelling the famous story at length | One line in the climax; spend the words on the reason |
 | A later telling told as Valmiki | Name it: "In Tulsidas's telling..." |
 | Calling a version a myth or wrong | Say where it comes from instead |
-| Verdict that excuses or condemns | Say what the choice was, not whether it was right |
+| Ending that excuses or condemns | Say what the choice was, not whether it was right |
 | Too many names | Roles for minor figures |
-| Ending on a question or "follow for more" | End on the callback; the tag names the series |
+| Ending on an open question or "follow for more" | End on the chosen ending; the tag names the series |
+| Every video ends the same way ("They will say...", "And that's how... began") | Seven endings, one per shape; recommend one the last two videos didn't use |
 | "Valmiki never..." from one failed search | Check the cantos around it and a second translation first |
 | The dossier's lines copied and chained with "then", "so" | Retell the moment in fresh words: scene, stakes, feeling, payoff (section 6) |
 | A fact bent for the story (a swapped term, an added title or number, a moved time or place) | Match each sentence to its dossier line; change the words, never the fact |
@@ -304,9 +337,12 @@ Beats:
   Escalation (2-3 paintable events):
   Climax:
   Reframe (mirrored pair, optional):
-  Verdict: They will say ______. The truth is ______.
-  Callback (last line, back to the opening image): ______
-Paintings (up to 10) and which ones the verdict returns to:
+Ending ideas (one per shape: Mirror, Irony, Words come true, Short flip,
+  What it set in motion, Last image, Question answered; I pick one at the script):
+  1. [shape]
+  2. [shape]
+  3. [shape]
+Paintings (up to 10) and which one the ending returns to:
 Cluster and character sheets (existing / new):
 (Lines marked "to verify" are leads for /research: the dossier checks them against the text.)
 ```
@@ -330,11 +366,11 @@ Cluster and character sheets (existing / new):
 - [ ] Reads as a story told in fresh words, not the dossier's lines in a row; it keeps the source's vivid details and the emotions it states.
 - [ ] Fact pass done: every sentence matches its dossier line (who, what, when, where); no swapped term, added title or number, moved time or place, or invented feeling.
 - [ ] About 130-155 words; `check-script` estimate (tag included) about 62-73 s (45-75 s allowed).
-- [ ] Ends verdict → callback; the callback names an image from the story (the opening one if possible), not a new fact; no tag words in the script.
+- [ ] Seven endings, one in each shape; the chosen one is the narration's last words; each is true to the dossier (no new fact, image or motive); no tag words in the script.
 - [ ] The hook works as the very first words (no intro before it).
 - [ ] Every later telling is named; interpretations sound like interpretations; no version called wrong.
-- [ ] Has a verdict: "They will say X. The truth is Y." It explains, it doesn't excuse or condemn.
-- [ ] At least one reversal or mirrored pair; the verdict calls back to the hook or origin.
+- [ ] The ending explains, it doesn't excuse or condemn; not the retired "They will say X. The truth is Y."
+- [ ] At least one reversal or mirrored pair; the ending returns to the hook or the opening image.
 - [ ] No sentence over 22 words; no banned phrases; no "you"; no call to action.
 - [ ] Respectful of every figure and tradition; violence in one plain verb; no film references.
 - [ ] At most four named figures; every new name sent to `/pronounce`.

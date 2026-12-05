@@ -70,3 +70,19 @@ palette complements Kumbhakarna's (blue-black, gold, maroon, dark blue).
   earrings, bracelets), which the wardrobe's battle set would change. It was not remade (owner's instruction). To dress
   him from the wardrobe, a neutral version is needed first (image2image from this sheet, costume only, 34 credits).
 - Status: wardrobe **waiting for the owner's approval**.
+
+## v2: one head, neutral (2026-12-03, maricha-deer, in chat at the owner's request)
+- **The owner wants a single-headed Ravana for the series.** Design choice against the text: Valmiki gives him ten
+  heads (Yuddha 59, table above). v1 (ten heads, court dress) is kept in this folder for any later ten-headed scene;
+  Studio uses the newest version, so v2 is the default from maricha-deer on.
+- `ravana-sheet-v2.png` (3584x2016) + preview. GPT Image 2.5 Flare **image2image** from v1 (resource
+  `glSU0zJ8Xlretwa4OhJu`), 16:9, 4k, medium, png: 34 credits. OpenArt: Personal Project / `maricha-deer`, history
+  `sabjFHxNToj23l8gixbQ`, resource `p5H4db2vukP46qUFMNlV`.
+- Asked: keep the layout, face, moustache, reddened eyes, bronze-brown skin, long straight hair, build and scars; change
+  only (1) one head on one neck, no extra or ghost heads, and (2) a neutral base: plain dark charcoal-grey cotton
+  wrap with a thin cord, no crown, earrings, pearls, bracelets, rings, sandal paste, sash or silk; empty hands.
+- Hits: exactly one head in all six views; same face, curled moustache, reddened eyes, long straight black hair; plain
+  charcoal wrap, bare chest and feet, empty hands, no jewellery. Now his wardrobe (court and battle sets) can dress him.
+- Notes: the pale scars came out reddish, so they read a little like the old sandal-paste streaks; the skin is a
+  shade more orange than v1.
+- Status: **waiting for the owner's approval.**

@@ -1,9 +1,77 @@
 {
   "slug": "dasharatha-sacrifice",
   "niche": "ramayan",
-  "title": "Dasharatha sacrifice: The king had no son to carry on his line; he ...",
+  "title": "Dasharatha's Sacrifice",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-12-01T16:00:02.139Z",
+      "hash": "sha1:6ca69a07a7f3b581196a137c5cdeabc990399ba1"
+    },
+    "script": {
+      "approvedAt": "2026-12-01T16:16:02.387Z",
+      "hash": "sha1:f34c8513dee0c88e99a35fc5e463d87279b3b542",
+      "basis": "sha1:6ca69a07a7f3b581196a137c5cdeabc990399ba1"
+    },
+    "storyboard": {
+      "approvedAt": "2026-12-01T16:25:49.711Z",
+      "hash": "sha1:c56b3ca3ad6713cbb46d10a7f1ac73d5b01771a5",
+      "basis": "sha1:f34c8513dee0c88e99a35fc5e463d87279b3b542"
+    },
+    "art": {
+      "sheets": {
+        "dasharatha": "dasharatha-sheet-v1.png",
+        "rishyasringa": "rishyasringa-sheet-v1.png",
+        "sumantra": "sumantra-sheet-v1.png",
+        "kausalya": "kausalya-sheet-v1.png",
+        "vasishtha": "vasishtha-sheet-v1.png"
+      },
+      "wardrobes": {
+        "dasharatha": "dasharatha-wardrobe-v1.png",
+        "rishyasringa": "rishyasringa-wardrobe-v1.png"
+      },
+      "waived": {
+        "lomapada": "approved",
+        "the-being-from-the-fire": "approved",
+        "sumitra": "approved",
+        "kaikeyi": "approved"
+      },
+      "paintings": {
+        "scene-1-hook-anga.png": "approved",
+        "scene-2-horse-idea.png": "approved",
+        "scene-3-priests-council.png": "approved",
+        "scene-4-sumantra-tale.png": "approved",
+        "scene-5-deer.png": "approved",
+        "scene-6-lure.png": "approved",
+        "scene-7-horse-return.png": "approved",
+        "scene-8-second-rite.png": "approved",
+        "scene-9-vase.png": "approved",
+        "scene-10-queens.png": "approved"
+      },
+      "clips": {
+        "clip-scene-1-hook-anga.mp4": "approved",
+        "clip-scene-10-queens.mp4": "approved",
+        "clip-scene-2-horse-idea.mp4": "approved",
+        "clip-scene-3-priests-council.mp4": "approved",
+        "clip-scene-4-sumantra-tale.mp4": "approved",
+        "clip-scene-5-deer.mp4": "approved",
+        "clip-scene-6-lure.mp4": "approved",
+        "clip-scene-7-horse-return.mp4": "approved",
+        "clip-scene-8-second-rite.mp4": "approved",
+        "clip-scene-9-vase.mp4": "approved"
+      },
+      "approvedAt": "2026-12-01T17:55:18.816Z"
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-01T19:55:16.164Z",
+      "hash": "sha1:46fa14181108ac8e367b90f864815f1ce6ba90dc",
+      "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-02T15:32:32.035Z"
+    }
+  },
   "history": [
     {
       "at": "2026-11-30T19:15:01.428Z",
@@ -14,9 +82,279 @@
       "at": "2026-11-30T19:20:02.591Z",
       "event": "Claude research run ok ($1.89), claude-opus-5-5",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-01T15:54:26.814Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T15:56:32.705Z",
+      "event": "a Claude run set the lore dossier to approved; Studio set it back to draft (only the owner approves)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T15:56:32.714Z",
+      "event": "Claude research run ok ($1.65), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T16:00:02.144Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:01:58.010Z",
+      "event": "Claude draft run ok ($0.64), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T16:11:44.234Z",
+      "event": "script chosen ending edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:12:09.373Z",
+      "event": "script chosen hook edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:16:02.397Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:24:24.968Z",
+      "event": "Claude storyboard run ok ($0.94), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T16:25:49.712Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:34:20.191Z",
+      "event": "Claude art run ok ($2.59), claude-opus-5-5; 80 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T16:59:37.710Z",
+      "event": "character approved for this video: dasharatha (dasharatha-sheet-v1.png, dasharatha-wardrobe-v1.png)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:59:38.945Z",
+      "event": "character approved for this video: lomapada (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:59:41.285Z",
+      "event": "character approved for this video: rishyasringa (rishyasringa-sheet-v1.png, rishyasringa-wardrobe-v1.png)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:59:42.759Z",
+      "event": "character approved for this video: sumantra (sumantra-sheet-v1.png)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:59:44.761Z",
+      "event": "character approved for this video: kausalya (kausalya-sheet-v1.png)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:59:47.178Z",
+      "event": "character approved for this video: vasishtha (vasishtha-sheet-v1.png)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:59:48.395Z",
+      "event": "character approved for this video: the-being-from-the-fire (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:59:49.428Z",
+      "event": "character approved for this video: sumitra (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T16:59:51.707Z",
+      "event": "character approved for this video: kaikeyi (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T17:13:23.736Z",
+      "event": "Claude art run ok ($4.06), claude-opus-5-5; 326 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T17:39:51.475Z",
+      "event": "paintings approved (approve all): scene-1-hook-anga.png, scene-2-horse-idea.png, scene-3-priests-council.png, scene-4-sumantra-tale.png, scene-5-deer.png, scene-6-lure.png, scene-7-horse-return.png, scene-8-second-rite.png, scene-9-vase.png, scene-10-queens.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T17:54:13.669Z",
+      "event": "Claude art run ok ($1.15), claude-sonnet-5-5; 700 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T17:55:13.751Z",
+      "event": "AI clips approved (approve all): clip-scene-1-hook-anga.mp4, clip-scene-10-queens.mp4, clip-scene-2-horse-idea.mp4, clip-scene-3-priests-council.mp4, clip-scene-4-sumantra-tale.mp4, clip-scene-5-deer.mp4, clip-scene-6-lure.mp4, clip-scene-7-horse-return.mp4, clip-scene-8-second-rite.mp4, clip-scene-9-vase.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T17:55:18.816Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T17:56:18.030Z",
+      "event": "Claude fill run ok ($0.43), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T17:58:15.556Z",
+      "event": "music: music-ramayan-score-s7612-77s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T17:58:15.560Z",
+      "event": "new ramayan tune in use: music-ramayan-score-s7612-77s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T17:58:44.721Z",
+      "event": "music approved: music-ramayan-score-s7612-77s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:19:17.791Z",
+      "event": "storyboard visuals edited (hook); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:19:17.961Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T19:20:02.595Z",
+      "event": "storyboard visuals edited (hook); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:20:02.685Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T19:20:33.095Z",
+      "event": "storyboard visuals edited (hook); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:20:33.191Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T19:20:46.309Z",
+      "event": "storyboard visuals edited (hook); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:20:46.460Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T19:22:43.253Z",
+      "event": "music: music-ramayan-score-s7419-77s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:22:43.258Z",
+      "event": "new ramayan tune in use: music-ramayan-score-s7419-77s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T19:23:16.389Z",
+      "event": "music approved: music-ramayan-score-s7419-77s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:37:44.212Z",
+      "event": "storyboard visuals edited (hook); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:37:44.315Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-01T19:39:27.467Z",
+      "event": "music approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:39:32.978Z",
+      "event": "music approved: music-ramayan-score-s7419-77s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:39:53.983Z",
+      "event": "music: music-ramayan-score-s7612-77s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:44:50.651Z",
+      "event": "music: music-ramayan-score-s7419-77s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T19:55:16.168Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-01T21:17:33.748Z",
+      "event": "Claude publish run ok ($0.45), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-02T15:32:32.035Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-02T15:45:24.292Z",
+      "event": "marked uploaded 2026-12-02",
+      "by": "owner"
     }
   ],
   "claude": {
-    "research": "8f006e71-2dc8-47c3-b249-991925764c48"
+    "research": "8fc31d4b-7182-4dd7-8422-ba969e35b000",
+    "draft": "f2974f67-fe09-4b84-872d-0e852832e222",
+    "storyboard": "7a5ab411-9ca0-41b2-bc5d-f08f76731c12",
+    "art": "975167f1-24f8-4504-8e79-d85d9ef42844",
+    "fill": "2387de3f-8f40-477c-a079-32be361f2da2",
+    "publish": "26b8ca69-8013-4a39-8449-090beee53ac2"
+  },
+  "credits": {
+    "spent": 1106
+  },
+  "music": {
+    "style": "ramayan",
+    "approved": {
+      "file": "music-ramayan-score-s7419-77s.wav",
+      "approvedAt": "2026-12-01T19:39:32.978Z"
+    }
+  },
+  "uploaded": {
+    "date": "2026-12-02",
+    "youtube": "https://youtube.com/shorts/KYkwwZ72L5M",
+    "instagram": "https://www.instagram.com/p/Dgc5CX5u4AQ/"
   }
 }

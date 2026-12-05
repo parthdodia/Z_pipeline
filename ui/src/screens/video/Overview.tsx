@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { fmtTime } from "../../api";
-import { useJobsFor } from "../../live";
+import { useJobsFor, useLive } from "../../live";
 import { StateBadge, FileEditor, JobState } from "../../components/ui";
 import { ClaudeRun, RequestChanges } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 import { Link } from "react-router-dom";
-// The plan and the fill go by their card names (Scene Planning, Storyboard); Final, Kit and Uploaded stay separate rows here.
-const STAGE_ROW: Record<string, string> = { storyboard: "Scene Planning", fill: "Storyboard" };
 
 export function OverviewTab({ v, reload, niche, slug }: TabProps) {
   const { call, busy } = useGate(niche, slug, reload);
   const jobs = useJobsFor(slug).slice(0, 8);
+  const { jobsReady } = useLive();
   const st = v.status;
   return (
     <div className="grid2">
@@ -20,14 +19,14 @@ export function OverviewTab({ v, reload, niche, slug }: TabProps) {
           <table className="t">
             <tbody>
               {v.stages.map((s: any) => (
-                <tr key={s.key}><td style={{ width: 110 }}><strong>{STAGE_ROW[s.key] ?? s.label}</strong></td><td style={{ width: 110 }}><StateBadge s={s} /></td><td className="muted">{s.detail}</td></tr>
+                <tr key={s.key}><td style={{ width: 110 }}><strong>{s.label}</strong></td><td style={{ width: 110 }}><StateBadge s={s} /></td><td className="muted">{s.detail}</td></tr>
               ))}
             </tbody>
           </table>
         </div>
         <div className="panel">
           <div className="panel-head"><h3>Recent jobs</h3><Link to="/jobs" className="right small">All jobs</Link></div>
-          {!jobs.length && <div className="empty">No jobs run for this video from Studio yet.</div>}
+          {!jobs.length && <div className="empty">{jobsReady ? "No jobs run for this video from Studio yet." : "Loading jobs…"}</div>}
           {jobs.map((j) => (
             <Link key={j.id} to={`/jobs/${j.id}`} className="row small" style={{ color: "var(--text)", padding: "3px 0" }}>
               <JobState j={j} /> {j.label} <span className="faint">{fmtTime(j.createdAt)}</span>

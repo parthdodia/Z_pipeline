@@ -32,12 +32,54 @@ s.hooks.forEach((h, i) => {
   }
 });
 
+// Ending options (owner, 2026-12-01): niches whose config lists format.endingShapes (ramayan) offer three
+// endings, each a different shape ("1. [Mirror] ..."); the owner picks one, as with the hooks. Scripts
+// approved before the rule keep their single ending (a warning).
+const shapes = F.endingShapes ?? null;
+const endingsOn = !!shapes && !(s.status === "approved" && !s.has("endings"));
+if (shapes && !endingsOn) warnings.push("no '## Endings' options: this script was approved before the ending choice; a redraft adds three");
+if (endingsOn) {
+  for (const k of ["endings", "chosen ending"])
+    if (!s.has(k)) errors.push(`missing '## ${k[0].toUpperCase() + k.slice(1)}' section (this niche offers one ending in each shape to choose from)`);
+  // one ending in every shape, so the owner can choose from all of them (owner, 2026-12-01)
+  const known = shapes.map((x) => x.toLowerCase());
+  const missing = shapes.filter((x) => !s.endings.some((e) => e.shape.toLowerCase() === x.toLowerCase()));
+  if (s.endings.length !== shapes.length || missing.length)
+    errors.push(`need one ending in each of the ${shapes.length} shapes, in the menu's order (found ${s.endings.length}${missing.length ? `; missing: ${missing.join(", ")}` : ""})`);
+  if (!(s.chosenEnding >= 1 && s.chosenEnding <= s.endings.length)) errors.push(`'Chosen ending' must be a number from 1 to ${s.endings.length || shapes.length}`);
+  s.endings.forEach((e, i) => {
+    if (!e.shape) errors.push(`ending ${i + 1} must start with its shape in brackets, e.g. "[${shapes[0]}] ..."`);
+    else if (!known.includes(e.shape.toLowerCase())) errors.push(`ending ${i + 1}: "${e.shape}" is not one of this niche's ending shapes (${shapes.join(", ")})`);
+    if (!e.text) errors.push(`ending ${i + 1} has no words`);
+    if (F.maxEndingWords && wordCount(e.text) > F.maxEndingWords)
+      (i + 1 === s.chosenEnding ? errors : warnings).push(`ending ${i + 1} is ${wordCount(e.text)} words (max ${F.maxEndingWords})`);
+  });
+  const used = s.endings.map((e) => e.shape.toLowerCase()).filter(Boolean);
+  if (new Set(used).size !== used.length) errors.push("each shape appears once: two endings use the same shape");
+}
+if (shapes && /\bthey will say\b/i.test(s.narration))
+  warnings.push(`the narration still uses the old "They will say... The truth is..." verdict; the ending is now one of the shapes (${shapes.join(", ")})`);
+
 if (!s.narration) errors.push("narration is empty");
 else {
   const hook = s.hooks[s.chosen - 1];
   if (hook) {
     const hw = words(hook), nw = words(s.narration).slice(0, hw.length);
     if (hw.join(" ") !== nw.join(" ")) errors.push(`narration must start with the chosen hook word for word: "${hook}"`);
+  }
+  const ending = endingsOn ? s.endings[s.chosenEnding - 1] : null;
+  if (ending?.text) {
+    const ew = words(ending.text), nw = words(s.narration);
+    if (nw.slice(nw.length - ew.length).join(" ") !== ew.join(" ")) errors.push(`narration must end with the chosen ending word for word: "${ending.text}"`);
+    else {
+      // the other endings must fit the length limit too, so any of them can be picked
+      const body = nw.length - ew.length;
+      s.endings.forEach((e, i) => {
+        if (i + 1 === s.chosenEnding || !e.text) return;
+        const sec = estimateSeconds(Array(body + wordCount(e.text)).fill("w").join(" "), F.wordsPerSecond) + bookendSeconds(cfg);
+        if (sec < F.minSec || sec > F.maxSec) warnings.push(`with ending ${i + 1} the video would be ~${sec.toFixed(0)}s, outside ${F.minSec}-${F.maxSec}s`);
+      });
+    }
   }
   // The niche's intro/outro clips are added by the voice step; their words must not be in the script.
   const nw = words(s.narration).join(" ");
@@ -57,7 +99,7 @@ else {
   });
 }
 
-const allText = [s.title, ...s.hooks, s.narration].join(" ");
+const allText = [s.title, ...s.hooks, ...s.endings.map((e) => e.text), s.narration].join(" ");
 for (const p of findPhrases(allText, cfg.language.bannedPhrases)) errors.push(`banned phrase: "${p}"`);
 for (const t of findPhrases(allText, cfg.language.blockedTopics)) errors.push(`blocked topic word: "${t}"`);
 

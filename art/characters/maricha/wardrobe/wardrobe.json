@@ -1,0 +1,22 @@
+{
+  "character": "maricha",
+  "sheet": "maricha-wardrobe-v1.png",
+  "made": "2026-12-03, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / maricha-deer, history XYB4ESEt6yB7Y6FB4MtK, resource OmLHXe4LaufvbkNovks8",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (9 pieces), named copies in items/",
+  "sets": {
+    "hermit": "the sea-shore hermit of Book III, after his two defeats: deerskin-hermit-wrap, girdle-grass-rope, pot-clay-water (with his matted hair coiled up, which is hair, not an item: the scene prompt must ask for it)",
+    "fiend": "the fiend in his prime, 'a crown I wore, an axe I swayed': crown-iron-spiked, kilt-black-leather, belt-iron-studded",
+    "shared": "armlet-gold-1, armlet-gold-2, axe-battle"
+  },
+  "items": {
+    "deerskin-hermit-wrap": { "file": "items/deerskin-hermit-wrap.png", "kind": "garment", "set": "hermit", "description": "One whole tawny-brown spotted deerskin with pale cream spots and a ragged edge, worn over one shoulder and wrapped to the knees; a twist of grass rope is painted tied round its waist", "basis": "'He saw the fiend Maricha there With deerskin garb, and matted hair Coiled up in hermit guise' [S1 3.35.9]; the hide's colours and cut are a design choice" },
+    "girdle-grass-rope": { "file": "items/girdle-grass-rope.png", "kind": "garment", "set": "hermit", "description": "Loop of twisted dry straw-coloured grass rope with a knot and two short frayed ends", "basis": "design choice (a hermit's plain girdle); not in the text" },
+    "pot-clay-water": { "file": "items/pot-clay-water.png", "kind": "prop", "set": "hermit", "description": "Round earth-brown clay water pot with a narrow neck, chipped rim and short spout", "basis": "he 'gave him water for his feet' when Ravana came [S1 3.35.9]; the pot itself is a design choice" },
+    "crown-iron-spiked": { "file": "items/crown-iron-spiked.png", "kind": "jewellery", "set": "fiend", "description": "Tall jagged crown of blackened iron with uneven spikes, thin gold bands and three dull smoky green-grey stones (no rubies, no crescents, so it never echoes Ravana's crown)", "basis": "'A crown I wore' [S1 3.38.1]; its look is a design choice" },
+    "kilt-black-leather": { "file": "items/kilt-black-leather.png", "kind": "garment", "set": "fiend", "description": "Knee-length war kilt of overlapping jagged black leather strips over a storm-grey cloth underskirt, pointed ragged hem", "basis": "design choice, after 'Like some vast sable cloud I showed' [S1 3.38.1]; his clothes are not in the text" },
+    "belt-iron-studded": { "file": "items/belt-iron-studded.png", "kind": "garment", "set": "fiend", "description": "Broad black leather war belt with two rows of iron rivets and a plain square iron buckle", "basis": "design choice; not in the text" },
+    "armlet-gold-1": { "file": "items/armlet-gold-1.png", "kind": "jewellery", "set": "shared", "description": "Broad plain polished gold armlet, a thick smooth band (one of a pair)", "basis": "'My golden armlets flashed and glowed' [S1 3.38.1]; 'My arms adorned with golden rings' [S1 3.38.6]" },
+    "armlet-gold-2": { "file": "items/armlet-gold-2.png", "kind": "jewellery", "set": "shared", "description": "The second plain gold armlet of the pair, identical to armlet-gold-1", "basis": "as armlet-gold-1 [S1 3.38.1, 3.38.6]" },
+    "axe-battle": { "file": "items/axe-battle.png", "kind": "weapon", "set": "shared", "description": "Huge long-handled battle axe: dark hammered-iron broad blade with a hooked back spike, long black wooden haft bound with gold wire. CUT FLAW: the piece carries the lower halves of both gold armlets along its top edge (they sat inside its box on the sheet); cover them before using it on a kit card", "basis": "'A crown I wore, an axe I swayed' [S1 3.38.1]; 'Raising my murderous axe on high' [S1 3.38.7]; the axe's look is a design choice" }
+  }
+}

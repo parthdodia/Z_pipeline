@@ -1,6 +1,6 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { post, fmtSec } from "../api";
+import { post, fmtSec, lsGet, lsSet, setWriteLock } from "../api";
 import { useData, useLive } from "../live";
 import { CardBadges, stateLabel } from "../components/ui";
 import { OverviewTab, IdeaTab } from "./video/Overview";
@@ -11,8 +11,8 @@ import { StoryboardTab } from "./video/Storyboard";
 import { VoiceTab, PreviewTab } from "./video/VoicePreview";
 import { FinalTab } from "./video/Final";
 
-/** What the stage cards are called on a video page (the stage keys stay the same everywhere else). */
-export const CARD_LABEL: Record<string, string> = { storyboard: "Scene Planning", fill: "Storyboard", final: "Final Kit", kit: "Final Kit", uploaded: "Final Kit" };
+/** Final, Kit and Uploaded share one card on a video page (the other cards use the stage labels from the server). */
+export const CARD_LABEL: Record<string, string> = { final: "Final Kit", kit: "Final Kit", uploaded: "Final Kit" };
 /** Kit and Uploaded live under the Final Kit card. */
 const MERGED_INTO_FINAL = ["kit", "uploaded"];
 /** Names live on the Script card (owner, 2026-11-26). */
@@ -62,7 +62,19 @@ export function useGate(niche: string, slug: string, reload: () => void) {
 export default function VideoPage() {
   const { niche = "", slug = "", tab = "overview" } = useParams();
   const nav = useNavigate();
-  const { data: v, error, reload } = useData<any>(`/video/${niche}/${slug}`);
+  // An uploaded video is finished: its page is read-only, and what is still open shows as not needed, until the
+  // owner reopens it here (remembered per video in this browser)
+  const reopenKey = `studio.reopened.${niche}/${slug}`;
+  const [reopened, setReopenedState] = useState(() => lsGet(reopenKey, "0") === "1");
+  useEffect(() => setReopenedState(lsGet(reopenKey, "0") === "1"), [reopenKey]);
+  const setReopened = (b: boolean) => { lsSet(reopenKey, b ? "1" : "0"); setReopenedState(b); };
+  const { data: v, error, reload } = useData<any>(`/video/${niche}/${slug}${reopened ? "?live=1" : ""}`);
+  const uploaded: { date: string } | null = v?.status?.uploaded ?? null;
+  const locked = !!uploaded && !reopened;
+  useEffect(() => {
+    setWriteLock(locked ? "This video is uploaded, so its page is read-only. Click Reopen at the top of the page to change it." : null);
+    return () => setWriteLock(null);
+  }, [locked]);
   if (error) return <div className="col"><div className="callout err">{error}</div><Link to="/">Back to the board</Link></div>;
   if (!v) return <div className="muted">Loading…</div>;
   const go = (t: string) => nav(`/video/${niche}/${slug}/${t}`);
@@ -91,6 +103,15 @@ export default function VideoPage() {
           </button>
         ))}
       </div>
+      {uploaded && (
+        <div className={`callout ${locked ? "" : "gold"} row finished-note`}>
+          {locked
+            ? <span className="small"><strong>Uploaded {uploaded.date}.</strong> This page is read-only, and anything still open here was not needed for this video. Recording results, the upload links and archiving still work.</span>
+            : <span className="small"><strong>Reopened.</strong> Uploaded {uploaded.date}; changes are allowed again and open items count as needing you.</span>}
+          <button className="small right" onClick={() => setReopened(!reopened)}>{locked ? "Reopen to change" : "Close again"}</button>
+        </div>
+      )}
+      <div className={locked ? "finished" : undefined}>
       {view === "overview" && <OverviewTab {...p} />}
       {view === "idea" && <IdeaTab {...p} />}
       {view === "sources" && <LoreTab {...p} />}
@@ -101,6 +122,7 @@ export default function VideoPage() {
       {view === "voice" && <VoiceTab {...p} />}
       {view === "preview" && <PreviewTab {...p} />}
       {view === "final" && <FinalTab {...p} />}
+      </div>
     </div>
   );
 }

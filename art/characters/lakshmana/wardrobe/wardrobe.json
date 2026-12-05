@@ -1,0 +1,23 @@
+{
+  "character": "lakshmana",
+  "sheet": "lakshmana-wardrobe-v1.png",
+  "made": "2026-12-02, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / vishvamitra-asks-rama, history 5XthV7WZe6vml1JEVud7, resource WXt9xk6ez6pdttcwVI2R",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (10 pieces), named copies in items/",
+  "sets": {
+    "court": "palace dress of Ayodhya in indigo, cream and gold with sapphires: dhoti-indigo-silk, upper-cloth-cream-silk, diadem-gold-sapphire, necklace-gold-sapphire",
+    "road": "armed for the road and the six-day watch at the hermitage: dhoti-indigo-short, sash-tan-cotton, guard-lizard-skin",
+    "shared": "quiver-indigo, sword-indigo-scabbard, bow-ash-wood"
+  },
+  "items": {
+    "dhoti-indigo-silk": { "file": "items/dhoti-indigo-silk.png", "kind": "garment", "set": "court", "description": "Ankle-length dhoti of deep indigo-blue silk with front pleats and a gold-and-indigo border at the hem", "basis": "design choice (indigo complements Rama's yellow and green and keeps clear of Dasharatha's crimson and saffron); not in the text" },
+    "upper-cloth-cream-silk": { "file": "items/upper-cloth-cream-silk.png", "kind": "garment", "set": "court", "description": "Long upper cloth of unbleached cream silk with a woven indigo-and-gold zigzag border, in a diagonal drape over one shoulder", "basis": "design choice; not in the text" },
+    "diadem-gold-sapphire": { "file": "items/diadem-gold-sapphire.png", "kind": "jewellery", "set": "court", "description": "Slim open gold diadem band rising to a low point at the front, set with one blue sapphire", "basis": "design choice (a younger prince's diadem, smaller than Rama's and Dasharatha's crowns); not in the text" },
+    "necklace-gold-sapphire": { "file": "items/necklace-gold-sapphire.png", "kind": "jewellery", "set": "court", "description": "Round collar of gold beads with three blue sapphire drops", "basis": "design choice; not in the text" },
+    "dhoti-indigo-short": { "file": "items/dhoti-indigo-short.png", "kind": "garment", "set": "road", "description": "Knee-length dhoti of dark indigo cotton, tucked up between the legs for walking and running, wide waist wrap", "basis": "design choice; the dossier does not give his clothes (for Rama on that day Maricha recalls 'A single robe his only wear' [S1 3.38.6])" },
+    "sash-tan-cotton": { "file": "items/sash-tan-cotton.png", "kind": "garment", "set": "road", "description": "Broad waist sash of undyed tan cotton knotted at the side with two long hanging ends (the cut carries a thin dark sliver of the quiver's top and strap at its lower-left edge)", "basis": "design choice; not in the text" },
+    "guard-lizard-skin": { "file": "items/guard-lizard-skin.png", "kind": "prop", "set": "road", "description": "Archer's forearm guard of mottled grey-green lizard-skin leather, laced with brown cord, with a finger guard hanging from its strap", "basis": "'On arm and hand the guard they wore' [S1 1.24.2]; Sanskrit बद्धगोधाङ्गुलित्राणौ, finger-guards of lizard-skin bound on (dossier, my reading) [S2 1.22.6-1.22.9]; its look is a design choice" },
+    "quiver-indigo": { "file": "items/quiver-indigo.png", "kind": "prop", "set": "shared", "description": "Tall cylindrical quiver of indigo-dyed leather with three copper bands and a shoulder strap, full of arrows with grey-brown fletching", "basis": "'Quiver and bow and sword they bore' [S1 1.24.2]; its look is a design choice" },
+    "sword-indigo-scabbard": { "file": "items/sword-indigo-scabbard.png", "kind": "prop", "set": "shared", "description": "Short straight sword in a dark-indigo leather scabbard with a copper crossguard, copper chape and round copper pommel, upright", "basis": "'Quiver and bow and sword they bore' [S1 1.24.2]; Sanskrit खड्गवन्तौ (dossier, my reading); its look is a design choice" },
+    "bow-ash-wood": { "file": "items/bow-ash-wood.png", "kind": "prop", "set": "shared", "description": "Tall recurved war bow of pale ash-coloured wood, strung, indigo-wrapped grip and copper tips, laid horizontally (thin at this scale; small specks from the items above sit at the top of the cut)", "basis": "'Quiver and bow and sword they bore' [S1 1.24.2]; Lakshmana armed like Rama, closely following [S1 1.24.1]; its look is a design choice" }
+  }
+}

@@ -1,7 +1,9 @@
 # Channel revamp: logo, banner, description (proposal)
 
-Status: **proposal, nothing changed on the channel yet.** Written 2026-11-27. Pick a logo direction and a
-banner option, then come back to this doc. Files: [`channel-revamp/`](channel-revamp/).
+Status: **paused 2026-12-01.** Decisions made 2026-11-30 (see Open decisions). Next step: the owner
+generates the logo and banner from [`channel-revamp/art-prompts.md`](channel-revamp/art-prompts.md), then
+the lettering, device previews and upload files are made here. Nothing changed on the channel yet.
+Written 2026-11-27. Files: [`channel-revamp/`](channel-revamp/).
 
 Channel: The Lore Scroll (YouTube; Instagram uses the same look). Covers the `lore` niche (Norse, Greek,
 Egyptian, Hindu) and its sister series `ramayan` ("Ramayan: the Why").
@@ -51,24 +53,29 @@ For both the logo and the banner, the AI art has **no lettering** (AI garbles te
 locally in Cinzel, as `scripts/publish/make_thumbnail.py` does. Then check everything at real size: the
 profile circle and the TV, desktop and phone crops.
 
-## Description (773 characters; YouTube's limit is 1,000)
+## Description (695 characters; YouTube's limit is 1,000)
+
+Revised 2026-12-01: removed "longer videos for the full story" (every video so far is a Short) and changed
+"named in every description" to "New videos name their sources" (only videos 11 onward have upload kits
+with sources). Then made general on the owner's request: no story names, only what the channel does. Then the owner asked for the best-known world mythologies (only Norse, Greek,
+Egyptian and Hindu have videos so far; each new one needs its sources in `niches/lore/config.json` first).
 
 Ready to paste; also in [`channel-description.txt`](channel-revamp/channel-description.txt).
 
 ```
 Every myth hides a reason, and every reason tells a story.
 
-The Lore Scroll tells the stories behind the most famous moments in world mythology. Why was Fenrir chained before he did anything wrong? Why did Odin give up an eye? Why does Sleipnir have eight legs, and why was Pandora's "box" never a box?
+The Lore Scroll tells the stories behind the most famous moments in world mythology: why the gods did what they did, and what the oldest texts really say.
 
-Each video starts with what most people believe, then goes back to the oldest sources (the Eddas, Hesiod, Ovid, Valmiki's Ramayana and more, read in published translations) to find the reason the story itself gives. The sources are named in every description.
+Each video starts with what most people believe, then goes back to the original sources (the Eddas, Hesiod, Ovid, Valmiki's Ramayana and more, read in published translations) to find the reason the story itself gives. New videos name their sources in the description.
 
-⚡ Norse · 🏛️ Greek · ☥ Egyptian · 🕉️ Hindu, plus "Ramayan: the Why"
-🎬 Short retellings, and longer videos for the full story
+🏛️ Greek · ⚡ Norse · ☥ Egyptian · 🕉️ Hindu · 🦅 Roman · ⛩️ Japanese · 🐉 Chinese · 🍀 Celtic
+📜 Plus our series "Ramayan: the Why"
 
 Gods, heroes and monsters, told with respect. Subscribe and unroll the next story.
 ```
 
-The example questions are all from videos already on the channel. No upload schedule is given; if
+No upload schedule is given; if
 there is one, add a line such as "New stories every week".
 
 Previous description, for reference:
@@ -95,7 +102,11 @@ Subscribe and unroll the secrets of the ancient world!
 
 ## Open decisions
 
-- [ ] Logo direction: 1, 2 or 3
-- [ ] Banner: option A or B
-- [ ] Upload schedule line in the description (yes / no)
-- [ ] Remake the outro with the new logo (after the logo is approved)
+Decided by the owner 2026-11-30:
+
+- [x] Logo direction: **1, scroll and eye**
+- [x] Banner: **option B, one painting made for the banner**
+- [x] Upload schedule line in the description: **no** (the description above stays as written)
+- [x] Remake the outro with the new logo: **not now** (revisit later)
+- [x] Art: the owner generates the logo and banner in another tool (no OpenArt credits spent here) from the
+  prompts in [`channel-revamp/art-prompts.md`](channel-revamp/art-prompts.md).

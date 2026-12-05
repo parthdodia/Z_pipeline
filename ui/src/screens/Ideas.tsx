@@ -177,7 +177,7 @@ export default function Ideas() {
                   <div className="row" style={{ marginTop: 4 }}>
                     {c.started
                       ? <Link to={`/video/${niche}/${c.started}`} className="small">Started as {c.started} →</Link>
-                      : <button className="small primary" onClick={() => setForm({ card: c })}>Start this video</button>}
+                      : <button className="small" onClick={() => setForm({ card: c })}>Start this video</button>}
                   </div>
                 </div>
               ))}

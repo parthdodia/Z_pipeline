@@ -50,7 +50,7 @@ automatically by the voice step; the script never contains their words.
 | 2.1-7.7 s | **Hook** | script | 8-16 |
 | 7.7-8.9 s | Pause (about 1.2 s; a storyboard scene with empty narration, title on screen) | storyboard | 0 |
 | 8.9-49.0 s | **Story beats**: origin → choice → escalation → climax → reframe | script | 60-75 |
-| 49.0-54.1 s… | **Verdict + moral** | script | 15-20 |
+| 49.0-54.1 s… | **Ending** (owner picks 1 of 7; before 2026-12-01 the verdict + moral) | script | 8-25 |
 | last 5.1 s | **Outro**: 1.0 s pause, logo, "Every myth hides a reason, and every reason tells a story." | automatic | 0 |
 
 **Word budget: 90-135 words of narration** in total, hook included. The voice is af_nicole at speed
@@ -64,8 +64,9 @@ above that; ~100 words gives a video of about 50 s.
 
 ## 3. The beats
 
-Eight beats. Short topics can merge two (Kumbhakarna folds the moral into the verdict), but the
-order never changes and the hook and verdict are never cut.
+Seven beats. Short topics can merge two, but the order never changes and the hook and the ending
+are never cut. **The owner picks the opening and the ending** (owner, 2026-12-01): three hooks and
+seven endings (one per shape) on the Script card.
 
 ### Beat 1: Hook (1 sentence, 16 words or fewer)
 - **Job:** set the common belief against a contradiction, as a question or a two-part contrast.
@@ -113,19 +114,50 @@ order never changes and the hook and verdict are never cut.
 - This beat is interpretation. It's allowed, but it must sound like the narrator's reading, not a
   quoted fact (section 5).
 
-### Beat 7: Verdict (2 sentences: "They will say X. The truth is Y.")
-- **Job:** the world's version against the truth. The signature line of the channel.
-- Kumbhakarna: *"They will say he was the brother who slept. The truth is, he was the only one awake."*
-- Fenrir: *"They will say Fenrir fulfilled his fate. But the truth is simpler. He became what fear
-  forced him to be."*
-- Y should echo or flip a word from X (slept → awake). Picture: return to earlier paintings that
-  prove each half.
+### Beat 7: The ending (one option in each of the seven shapes; the owner picks one; owner, 2026-12-01)
+- **Job:** the world's version against the truth, landed in one or two lines (8-25 words, at most
+  `maxEndingWords` 25) that work as a caption on their own. Then the outro follows.
+- **Why options:** the old fixed close ("They will say X. The truth is Y." plus a moral) made Pandora,
+  Arachne, Sleipnir and Kumbhakarna end the same way. Now `/draft` writes **seven endings, one in
+  each shape** of the menu below (in its order), recommends one (`## Chosen ending`) and ends the narration with
+  it. The owner switches with **Use this** on the Script card; Studio rewrites the close to match.
+- **Recommend fresh:** prefer a shape the last two approved lore videos did not use, and the shape the
+  story is built for (a prophecy suits *Words come true*, a punished boast suits *Irony*).
+- **True to the sources:** every ending is the narrator's reading of facts in the dossier (or the
+  script's Sources). Quoted words only from the source; no new fact, image or motive.
+- Reconsider, never mock. Never end on a call to action. A question only in *Question answered*, and
+  only when the next words answer it.
+- **Retired:** "They will say X. The truth is Y." (check-script warns) and the separate moral (an ending
+  that works as a caption does that job). The old verdict still works as a *Short flip*, cut to its bones.
 
-### Beat 8: Moral (1 line, optional)
-- **Job:** one sentence that works as a caption on its own, about people, not just the myth.
-- Fenrir: *"What we call monsters are often victims of fear."*
-- Skip it if the verdict already does this job (Kumbhakarna). Never end on a question or a
-  call to action; the outro follows.
+**The menu** (examples are illustrations from the channel's stories, to check against each video's sources):
+
+| Shape | How it works | Example |
+|---|---|---|
+| **Mirror** | The first moment and the last side by side, built the same way; no comment. | Arachne: *"She wove the gods at their worst. Now she weaves forever."* |
+| **Irony** | One line that turns the choice back on the one who made it. | Pandora: *"Zeus sent her as a gift. She was the price."* |
+| **Words come true** | Repeat the prophecy, curse, oath or warning from earlier (in your words, from the source), now fulfilled. | Achilles: *"Two fates, his mother told him. He chose the short one."* |
+| **Short flip** | The remembered version and the reason as two short fragments. No "they will say". | Pandora: *"Not curiosity. Zeus's price."* |
+| **What it set in motion** | End on what this moment caused next in the myth. | Sleipnir: *"And the eight-legged foal became Odin's own horse."* |
+| **Last image** | One concrete picture from the story, unexplained; the painting carries it. | Arachne: *"A thread, a web, and a weaver who never stopped."* |
+| **Question answered** | Ask the hook again in two or three words, answer it in one line. Use it sparingly. | Minotaur: *"Why a monster? Because a king kept what he had promised to a god."* |
+
+Script format (`check-script` enforces it: one ending per shape in config `endingShapes`, in its order):
+```
+## Endings
+1. [Mirror] ...
+2. [Irony] Zeus sent her as a gift. She was the price.
+3. [Words come true] ...
+4. [Short flip] Not curiosity. Zeus's price.
+5. [What it set in motion] ...
+6. [Last image] A jar, a lid, and hope still inside.
+7. [Question answered] ...
+
+## Chosen ending
+4
+```
+The narration ends with the chosen ending word for word. All seven must fit the length limit, so any
+of them can be picked (`check-script` warns when one would not).
 
 ---
 
@@ -154,7 +186,7 @@ Every line in the script is one of three kinds, and it must **sound** like its k
 |---|---|---|---|
 | **Source** | What the primary text says | Stated plainly; name the text when it helps | *"When Brahma offered him a boon, Saraswati entered his mouth."* |
 | **Later tradition** | A retelling, a later poet, a popular version | Labelled every time | *"A later telling says…"*, *"A Roman poet added…"*, *"Another passage calls it…"* |
-| **Interpretation** | The narrator's reading (reframe, verdict, moral) | Clearly a judgement, not a report | *"The truth is, he was the only one awake."*, *"Perhaps…"*, *"Read another way…"* |
+| **Interpretation** | The narrator's reading (reframe, ending) | Clearly a judgement, not a report | *"The truth is, he was the only one awake."*, *"Perhaps…"*, *"Read another way…"* |
 
 Rules:
 - **Never invent** a fact, number, date, quote, name or source. If the source you opened doesn't
@@ -190,13 +222,13 @@ The script is heard once, at speed, often without sound-on attention. Write for 
 - **Devices** (use at least the first two):
   - A *not X, but Y* reversal (Fenrir: *"not in rage, but because…"*).
   - A mirrored pair (beat 6).
-  - A callback: the verdict reuses a word from the hook or origin.
+  - A callback: the ending reuses a word or image from the hook or origin.
   - The rule of three for escalation (chains, tighter chains, Gleipnir).
 - **Banned phrases** (config): "in today's video", "let's dive in", "game-changer", "delve",
   "you won't believe", "smash that like button". Also avoid: "little did they know", "but here's
   the thing", "crazy", "insane", "literally", addressing the viewer ("you"), and asking for likes.
-- **Tense:** past tense for the story; present tense only for the verdict's "they will say" and
-  the moral.
+- **Tense:** past tense for the story; the ending may step into the present for its reading
+  ("Not curiosity. Zeus's price.").
 
 ### Tell it as a story, true to the source (owner, 2026-11-30)
 The dossier gives the facts, not the sentences. A script that copies its lines (or the
@@ -235,7 +267,7 @@ Writing with the pictures in mind makes the art stage cheaper and the video tigh
   (Kumbhakarna's wrong-word line: 8.2 s); a 6-word line about 3 s.
 - **The key word cues the motion.** Put the word that matters (hunger, mouth, curse, awake) where
   the camera can push in, the light can sweep, or the fire can flicker on it.
-- **Open on the strongest image; the verdict returns to earlier images, now seen differently.**
+- **Open on the strongest image; the ending may return to earlier images, now seen differently.**
   Kumbhakarna's verdict puts "slept" over the sleep painting and "awake" over the council
   painting where he told Ravana the truth.
 - **One main character per video**, with a character sheet. Supporting characters never resemble
@@ -271,6 +303,8 @@ What makes it work:
 - No reframe pair: the verdict does that job in one mirrored sentence (slept / awake).
 - The verdict flips the word everyone associates with him, and each half lands on the painting
   that proves it.
+- (2026-12-01) Today this would be one of three ending options; its verdict as a *Short flip*:
+  "Not the brother who slept. The only one awake."
 
 ---
 
@@ -282,10 +316,11 @@ What makes it work:
 | Hook doesn't name the figure | Put the name in the first five words |
 | Hook over 16 words | Cut the setup; keep belief and contradiction |
 | A later version told as scripture | Label it: "a later telling says" |
-| Interpretation told as fact | Move it to the reframe or verdict and make it sound like a reading |
+| Interpretation told as fact | Move it to the reframe or ending and make it sound like a reading |
 | Too many names | Replace minor names with roles ("his brother", "the king") |
-| Ending on a question or "follow for more" | End on the verdict or moral; the outro follows |
-| Over 105 words | Cut escalation first, never the hook or verdict |
+| Ending on an open question or "follow for more" | End on the chosen ending; the outro follows |
+| Every video ends the same way ("They will say... The truth is...") | Seven endings, one per shape; recommend one the last two videos didn't use |
+| Over 105 words | Cut escalation first, never the hook or the ending |
 | A line nobody can paint | Replace it with a concrete moment from the source |
 | The dossier's lines copied and chained with "then", "so" | Retell the moment in fresh words: scene, stakes, feeling, payoff (section 6) |
 | A fact bent for the story (a swapped term, an added title or number, a moved time or place) | Match each sentence to its dossier line; change the words, never the fact |
@@ -313,9 +348,12 @@ Beats:
   Escalation (2-3 paintable events):
   Climax:
   Reframe (mirrored pair, optional):
-  Verdict: They will say ______. The truth is ______.
-  Moral (optional):
-Paintings (up to 10) and which ones the verdict returns to:
+Ending ideas (one per shape: Mirror, Irony, Words come true, Short flip,
+  What it set in motion, Last image, Question answered; I pick one at the script):
+  1. [shape]
+  2. [shape]
+  3. [shape]
+Paintings (up to 10) and which ones the ending returns to:
 (Lines marked "to verify" are leads for /research: the lore dossier checks them against the primary text
 before the script is written.)
 Character sheets needed (new / existing):
@@ -335,12 +373,12 @@ remember (see `kumbhakarna-loyalty.md`). The worksheet can sit below those lines
 - [ ] Reads as a story told in fresh words, not the dossier's lines in a row; it keeps the source's vivid details and the emotions it states.
 - [ ] Fact pass done: every sentence matches its dossier line (who, what, when, where); no swapped term, added title or number, moved time or place, or invented feeling.
 - [ ] Every later version is labelled; interpretations sound like interpretations.
-- [ ] Has a verdict: "They will say X. The truth is Y."
-- [ ] At least one reversal or mirrored pair; the verdict calls back to the hook or origin.
+- [ ] Seven endings, one in each shape; the chosen one is the narration's last words; each is true to the sources; not the retired "They will say X. The truth is Y."
+- [ ] At least one reversal or mirrored pair; the ending calls back to the hook or origin.
 - [ ] No sentence over 22 words; no banned phrases; no "you"; no call to action.
 - [ ] Respectful of every god and tradition; violence told in one plain verb.
 - [ ] At most four named figures; every non-English name sent to `/pronounce`.
-- [ ] You can picture up to 10 paintings, and the verdict can return to earlier ones.
+- [ ] You can picture up to 10 paintings, and the ending can return to earlier ones.
 
 ---
 

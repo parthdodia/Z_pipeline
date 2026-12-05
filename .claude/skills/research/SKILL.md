@@ -65,8 +65,8 @@ written from it, so it holds only what the sources say, and the owner approves i
    - Quotes are exact and short (25 words or fewer each), only from pages opened in this session.
      Paraphrase the rest; never copy long passages of a modern translation.
    - Anything you could not verify goes under "Not in the sources" or is left out.
-   - The "believed vs sources" list is where the video's hook and its "They will say X. The truth is
-     Y" come from: keep each pair precise.
+   - The "believed vs sources" list is where the video's hook and its ending (the remembered version
+     against the reason) come from: keep each pair precise.
    - Characters: only what the text states; everything else is listed as not stated.
    - **The verse** (only when `niches/$0/niche.md` asks for it, as the ramayan niche does): add this
      section after "The story". It is the original verse that opens the upload kit's descriptions:

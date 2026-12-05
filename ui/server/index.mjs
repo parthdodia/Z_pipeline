@@ -16,7 +16,7 @@ import { afterClaude } from "./claude.mjs";
 import { recordJob } from "./credits.mjs";
 import { requestCreditCheck } from "./openart.mjs";
 import { afterTune, archiveSuperseded, autoApproveNames, startPlanWhenNamesDone } from "./edits.mjs";
-import { ctx } from "./router.mjs";
+import { ctx, setNeedsCache } from "./router.mjs";
 import { listNiches } from "./files.mjs";
 import { slugsIn, evaluate } from "./board.mjs";
 
@@ -97,6 +97,7 @@ const server = http.createServer(async (req, res) => {
 
 // ---------- alerts ----------
 let lastNeeds = null;
+setNeedsCache(() => lastNeeds); // /meta and /board reuse this copy instead of evaluating every video again
 function computeNeeds() {
   try { return needsYouTotal(jobsFor, failedCount()); } catch (e) { console.error("needs-you:", e.message); return null; }
 }

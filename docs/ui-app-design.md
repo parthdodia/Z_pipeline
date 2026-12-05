@@ -172,6 +172,20 @@ maxPaintings), removes scenes for cut lines, and keeps pictures, camera notes, k
 that still fit; it validates until no "narration differs" error. The owner then approves the plan as usual.
 **Rebuild storyboard plan** (a full re-plan) stays for when the whole plan should start over.
 
+### The owner picks the opening and the ending (2026-12-01)
+Scripts in niches whose config lists `format.endingShapes` (ramayan and lore) carry `## Endings` (one option per shape,
+`1. [Shape] text`, in the config's order; seven) and `## Chosen ending`, like the hooks (`parseScript` returns
+`endings: [{shape, text}]`, `chosenEnding`). The Script card shows a Hooks panel (the opening) and an
+Endings panel under the narration (the close), each option with **Use this** and the video's estimated
+length with it (`hookSec`, `endingSec`). **Use this** is `PUT /api/file {path, choose: {kind, index}}`
+(`saveScriptSection`): it sets the chosen number and rewrites the narration's opening (`hookFix`) or close
+(`endingFix`, files.mjs: swaps a listed ending, else replaces as many closing sentences as the new one has)
+in one save; an approved script goes back to draft. **Put ending N at the close** mirrors the hook fix.
+`scriptHash` covers the endings only when the script has them, so older approvals still match.
+check-script: one ending in each configured shape, the chosen one within `maxEndingWords` and the
+narration's last words; warns when another option would break the length limit, and when the narration
+still uses "They will say". Scripts approved before the rule (no `## Endings`) get a warning only.
+
 ### Discard a video from the board (2026-11-30)
 Every board card has **Discard** (asks Yes/No). `POST /api/discard/<niche>/<slug>` (`discardVideo`, edits.mjs) moves
 everything that belongs to the video, never deleting: `ideas/<niche>/<slug>.*`, `storyboards/<slug>.*`,
@@ -212,6 +226,29 @@ what is in the image; when the request needs something newly painted, it stops a
 - **Library > Pronunciations**: each word has **Edit** (type a respelling, Test in the niche's voice with
   `pron-test`, then Approve this / Keep as written) and **Delete** (two clicks, `pron-remove` →
   `pronounce.py <niche> remove <word>`). The test clips (`out/pronunciation/<n>/<word>/`) are listed under the row.
+
+### Finished videos, one name per step, gold buttons (2026-11-30, owner: "proceed" on the usability review)
+- **Uploaded = finished.** An uploaded video's page is read-only until the owner clicks *Reopen to change* (remembered per
+  video in that browser). While locked, the client refuses every write except recording results, the upload links and
+  archiving (`setWriteLock` in `ui/src/api.ts`). On the board, in Needs you and on its page, a stage still open after
+  upload shows as **Not needed** and no longer counts (`frozenAfterUpload` in `board.mjs`); a reopened page asks for the
+  live state (`/api/video/...?live=1`). Gates and checks always use `evaluate()` itself.
+- **One name per step, everywhere in Studio:** Scene Planning (the plan, key `storyboard`), Storyboard (the fill, key
+  `fill`), Final Kit (final, kit and uploaded on one card and one board column). Names sit in the Script column, as on the
+  video page. Board columns: Idea, Lore, Script, Scene Planning, Art, Sound & Preview, Final Kit (Uploaded has its own page).
+  The keys, URLs and the skills' own wording (`/storyboard`, "storyboard plan") are unchanged.
+- **Gold means "the next thing to do".** A Claude run, Run voice and Regenerate score are gold only while their step is
+  open; a disabled button is never gold; Ideas' "Start this video" is a plain button (New idea stays gold).
+- **Gold, refined:** a Claude run button is gold only while its stage is *To do* (waiting for that run), not while it
+  waits for the owner's review.
+- **Speed:** the niche config (schema-checked) and the bookend clip lengths are cached until their files change
+  (`files.mjs`); `/meta` and `/board` reuse index.mjs's Needs-you copy instead of evaluating every video again.
+- **Needs you, said plainly:** a board card shows the first stage waiting for the owner and what it needs; the Needs-you
+  menu names stages as Studio does (Lore, Names) and shows the niche.
+- **Names on the Script card:** one panel, one compact row per name; "Add a name the scanner missed" is folded away once
+  every name is checked; a settled name no longer shows its finished job.
+- **Voice report:** a number in digits on one side and in words on the other ("3"/"three", "7th"/"seventh") is no
+  longer a note (`scripts/voice/align.py`, owner asked 2026-11-30); real differences still are.
 
 ### Kept picks survive Fill (2026-11-27)
 Fill rebuilds each scene's picture from its plan id, so it used to undo the owner's own picks (Valmiki:

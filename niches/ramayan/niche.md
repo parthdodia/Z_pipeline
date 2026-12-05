@@ -42,13 +42,14 @@ Ramayan logo video (owner, 2026-11-28). Set up 2026-11-26. Full writing guide: `
    the person.
 4. **Beat 3, "The choice", is the heart of the script.** It says whose choice it was and gives the
    reason in their own (paraphrased) words.
-5. **End on a callback (owner, 2026-11-28).** The script's last line ties the ending back to the
-   opening image, in one short line, e.g. *"And that's how the Ramayana began, with a cry."* The
-   order at the end is: verdict ("They will say X. The truth is Y.") → callback → the fixed tag (added
-   by the voice step, never written in the script). The callback replaces the separate moral. Like
-   every line it comes from the dossier: the image it names must be in the story. "And that's how…" is
-   the usual shape, not a template: vary it ("It all began with a cry.") so the series doesn't sound
-   the same every time.
+5. **The owner picks the opening and the ending (owner, 2026-12-01).** Every script offers three hooks
+   and **seven endings, one in each of the seven shapes**: Mirror, Irony, Words come true, Short flip, What it
+   set in motion, Last image, Question answered (script-guide beat 7, config `endingShapes`). `/draft`
+   recommends one (preferring a shape the last two videos didn't use); the owner switches on the Script
+   card. Then the fixed tag follows (added by the voice step, never written in the script). The old
+   fixed close (verdict "They will say X. The truth is Y." → "And that's how… began" callback) is
+   retired, so the series doesn't end the same way every time. Like every line, an ending comes from the
+   dossier: no new fact, image or motive.
 
 ## Accuracy rules
 - Sources required: yes (`config.json` → `accuracy.acceptableSources`). Research starts in the local
@@ -62,7 +63,7 @@ Ramayan logo video (owner, 2026-11-28). Set up 2026-11-26. Full writing guide: `
 
 ## Format defaults
 - Length (owner, 2026-11-26): a little past a minute, so the story has room for one more beat; `check-script`
-  allows 45-75 s in total. The ending adds about 6 s, so the script is about 130-155 words, callback
+  allows 45-75 s in total. The ending adds about 6 s, so the script is about 130-155 words, ending
   included (its estimate with Lewis, ending included: 130 words ≈ 62 s, 140 ≈ 67 s, 150 ≈ 71 s, 160 ≈ 76 s).
 - Hook: always one compelling Why question ("Why did...?"; owner, 2026-11-30: the series is "Ramayan:
   The Why"), naming the character, 16 words or fewer, so interesting the viewer stays for the answer
@@ -77,7 +78,7 @@ Ramayan logo video (owner, 2026-11-28). Set up 2026-11-26. Full writing guide: `
   1080x1920, 5 s, a keyframe on every frame; the download is kept in `video/originals/`, the earlier code-made
   sun logo in `video/old/`) with the tag `voice/outro.wav`: "This is Ramayan: The Why." (bm_lewis 0.94;
   Ramayan = raa-MAA-yun, approved). Scripts never include these words; storyboards end with an `outro`
-  scene. The video's own callback line comes just before it, as the script's last line (series rule 5).
+  scene. The video's chosen ending comes just before it, as the script's last line(s) (series rule 5).
 
 ## Off-limits topics
 - Current religious and political disputes (the temple dispute, parties, elections). The words are

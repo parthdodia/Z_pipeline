@@ -45,6 +45,11 @@
       "at": "2026-11-23T18:33:49.546Z",
       "event": "marked uploaded 2026-11-23",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-03T18:52:01.411Z",
+      "event": "Claude draft run ok ($1.61), claude-opus-5-5",
+      "by": "studio"
     }
   ],
   "final": {
@@ -55,5 +60,8 @@
     "date": "2026-11-23",
     "youtube": "https://www.youtube.com/shorts/0Zle0zAU9Rg",
     "instagram": "https://www.instagram.com/p/DgEk4bdOilu/"
+  },
+  "claude": {
+    "draft": "99f74fde-c836-484b-aa7a-b7baec552ac9"
   }
 }

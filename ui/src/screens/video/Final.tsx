@@ -237,7 +237,7 @@ function Results({ v, niche, slug, reload }: { v: any; niche: string; slug: stri
         {num("views", "Views", 100)}{num("avgViewPct", "Avg viewed %")}{num("likes", "Likes")}{num("comments", "Comments")}{num("subsGained", "Subs gained")}
         <label className="field" style={{ flex: 1, minWidth: 180 }}>Notes<input value={r.notes} onChange={(e) => setR({ ...r, notes: e.target.value })} placeholder="e.g. most viewers left at 0:08" /></label>
       </div>
-      <div style={{ marginTop: 8 }}><button className="primary" disabled={r.views === ""} onClick={async () => {
+      <div style={{ marginTop: 8 }}><button className="primary keep" disabled={r.views === ""} onClick={async () => {
         try { await post(`/results/${niche}/${slug}`, r); toast("Results recorded", "ok"); setR(blank); reload(); }
         catch (e: any) { toast(e.message, "err"); }
       }}>Record results</button></div>

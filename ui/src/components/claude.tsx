@@ -6,6 +6,8 @@ import { useJobsFor, useLive } from "../live";
 import { CopyButton, JobLog, JobState, Modal, Progress } from "./ui";
 
 export type ClaudeStage = "research" | "draft" | "names" | "art" | "storyboard" | "sbsync" | "fill" | "briefs" | "publish";
+/** The board stage each Claude run belongs to. */
+const BOARD_STAGE: Record<ClaudeStage, string> = { research: "sources", draft: "script", names: "names", art: "art", storyboard: "storyboard", sbsync: "storyboard", fill: "fill", briefs: "art", publish: "kit" };
 const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Research the lore", draft: "Draft script", names: "Check names on the web", art: "Run art", storyboard: "Build storyboard plan", sbsync: "Update scene plan from script", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit" };
 
 /** Latest Claude job for this video and stage. */
@@ -108,10 +110,13 @@ export function ClaudeRun({ v, niche, slug, stage, label, chat, disabledReason }
   const hasSession = !!v.claude?.sessions?.[stage];
   const start = (extra: any = {}) => run("claude", { stage, niche, slug, mode: "start", ...extra });
   const text = label ?? STAGE_LABEL[stage];
+  // gold only when its stage is waiting for this run ("To do"); when it waits for the owner's review, or is done,
+  // running Claude again is a choice, not the next step
+  const stageDone = v.stages?.find((s: any) => s.key === BOARD_STAGE[stage])?.state !== "todo";
   return (
     <div className="col" style={{ gap: 8 }}>
       <div className="row">
-        <button className="primary" disabled={!enabled || !!disabledReason || job?.state === "running" || job?.state === "queued"}
+        <button className={stageDone ? "" : "primary"} disabled={!enabled || !!disabledReason || job?.state === "running" || job?.state === "queued"}
           title={disabledReason ?? (anyClaude ? "Another Claude run is going; this one will wait its turn" : "")}
           onClick={() => (stage === "art" ? setConfirm(true) : start())}>
           {text} (Claude)

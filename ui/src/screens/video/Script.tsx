@@ -10,6 +10,8 @@ const SECTIONS: { key: string; label: string; raw: (s: any) => string }[] = [
   { key: "title", label: "Title", raw: (s) => s.title },
   { key: "hooks", label: "Hooks", raw: (s) => s.raw.hooks },
   { key: "chosen hook", label: "Chosen hook", raw: (s) => s.raw.chosen },
+  { key: "endings", label: "Endings", raw: (s) => s.raw.endings },
+  { key: "chosen ending", label: "Chosen ending", raw: (s) => s.raw.chosenEnding },
   { key: "narration", label: "Narration", raw: (s) => s.raw.narration },
   { key: "sources", label: "Sources", raw: (s) => s.raw.sources },
   { key: "notes", label: "Notes", raw: (s) => s.raw.notes },
@@ -21,7 +23,7 @@ function SectionEditor({ path, section, initial, onDone }: { path: string; secti
   const [busy, setBusy] = useState(false);
   return (
     <div className="col">
-      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={section === "title" || section === "chosen hook" ? 2 : 10} />
+      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={section === "title" || section.startsWith("chosen") ? 2 : 10} />
       <div className="row">
         <button className="primary" disabled={busy || text === initial} onClick={async () => {
           setBusy(true);
@@ -64,6 +66,49 @@ function HookFix({ s, reload }: { s: any; reload: () => void }) {
   );
 }
 
+/** The narration must end with the chosen ending (check-script). The mirror of HookFix. */
+function EndingFix({ s, reload }: { s: any; reload: () => void }) {
+  const { toast } = useLive();
+  const [busy, setBusy] = useState(false);
+  const fix = s.endingFix;
+  if (!fix) return null;
+  const lastLine = (t: string) => [...t.split("\n")].reverse().find((l) => l.trim()) ?? "";
+  const tail = (t: string) => { const l = lastLine(t); return l.length > 160 ? "…" + l.slice(-160) : l; };
+  return (
+    <div className="callout stale" style={{ marginTop: 10 }}>
+      <div className="small"><strong>The narration doesn't end with ending {s.chosenEnding}.</strong> check-script will refuse it. Studio can put the ending at the close (replacing the {fix.replaced}; the rest stays):</div>
+      <div className="small muted" style={{ margin: "6px 0" }}>Now: <em>{tail(s.raw.narration)}</em><br />After: <em>{tail(fix.narration)}</em></div>
+      <div className="row">
+        <button className="primary small" disabled={busy} onClick={async () => {
+          setBusy(true);
+          try {
+            const r = await put("/file", { path: s.path, section: "narration", body: fix.narration });
+            toast(r.backToDraft ? "Narration now ends with the ending. The script went back to draft." : "Narration now ends with the ending", r.backToDraft ? "info" : "ok");
+            reload();
+          } catch (e: any) { toast(e.message, "err"); } finally { setBusy(false); }
+        }}>Put ending {s.chosenEnding} at the close</button>
+        <span className="small faint">Or edit the narration yourself.</span>
+      </div>
+    </div>
+  );
+}
+
+/** "Use this" on a hook or an ending: sets the pick and rewrites the narration's opening or close in one save. */
+function UseOption({ s, kind, index, reload }: { s: any; kind: "hook" | "ending"; index: number; reload: () => void }) {
+  const { toast } = useLive();
+  const [busy, setBusy] = useState(false);
+  return (
+    <button className="small right" disabled={busy} title={`Make this the ${kind}: the narration ${kind === "hook" ? "opens" : "ends"} with it`} onClick={async () => {
+      setBusy(true);
+      try {
+        const r = await put("/file", { path: s.path, choose: { kind, index } });
+        toast(r.backToDraft ? `${kind === "hook" ? "Hook" : "Ending"} ${index} chosen. The script went back to draft; approve it again.` : `${kind === "hook" ? "Hook" : "Ending"} ${index} chosen`, r.backToDraft ? "info" : "ok");
+        reload();
+      } catch (e: any) { toast(e.message, "err"); } finally { setBusy(false); }
+    }}>{busy ? "…" : "Use this"}</button>
+  );
+}
+
 export function ScriptTab({ v, reload, niche, slug }: TabProps) {
   const { run } = useLive();
   const { call, busy } = useGate(niche, slug, reload);
@@ -88,9 +133,13 @@ export function ScriptTab({ v, reload, niche, slug }: TabProps) {
           {ed("title") || <div style={{ fontSize: 17 }}>{s.title}</div>}
         </div>
         <div className="panel">
-          <div className="panel-head"><h3>Hooks</h3><span className="small muted">chosen: {s.chosen || "–"}</span>{editBtn("hooks")}{editing !== "chosen hook" && <button className="small" onClick={() => setEditing("chosen hook")}>Change chosen</button>}</div>
+          <div className="panel-head"><h3>Hooks</h3><span className="small muted">the opening · chosen: {s.chosen || "–"}</span>{editBtn("hooks")}</div>
           {ed("hooks") || ed("chosen hook") || s.hooks.map((h: string, i: number) => (
-            <div key={i} className={`hook ${i + 1 === s.chosen ? "chosen" : ""}`}><strong>{i + 1}.</strong><span>{h}</span>{i + 1 === s.chosen && <span className="badge needs right">chosen</span>}</div>
+            <div key={i} className={`hook ${i + 1 === s.chosen ? "chosen" : ""}`}>
+              <strong>{i + 1}.</strong><span>{h}</span>
+              {s.hookSec?.[i] != null && i + 1 !== s.chosen && <span className="small faint" title="Estimated video length with this hook">~{fmtSec(s.hookSec[i])}</span>}
+              {i + 1 === s.chosen ? <span className="badge needs right">chosen</span> : !editing && <UseOption s={s} kind="hook" index={i + 1} reload={reload} />}
+            </div>
           ))}
           {!editing && <HookFix s={s} reload={reload} />}
         </div>
@@ -103,6 +152,22 @@ export function ScriptTab({ v, reload, niche, slug }: TabProps) {
           </div>
           {ed("narration") || <div className="narration">{s.raw.narration.split(/\n+/).map((l: string, i: number) => <p key={i}>{l}</p>)}</div>}
         </div>
+        {(s.endingShapes || s.endings?.length > 0) && (
+          <div className="panel">
+            <div className="panel-head"><h3>Endings</h3><span className="small muted">the close, before the series tag · chosen: {s.chosenEnding || "–"}</span>{editBtn("endings")}</div>
+            {ed("endings") || ed("chosen ending") || (s.endings?.length
+              ? s.endings.map((e: { shape: string; text: string }, i: number) => (
+                <div key={i} className={`hook ${i + 1 === s.chosenEnding ? "chosen" : ""}`}>
+                  <strong>{i + 1}.</strong>{e.shape && <span className="badge plain" style={{ whiteSpace: "nowrap" }}>{e.shape}</span>}<span>{e.text}</span>
+                  {s.endingSec?.[i] != null && i + 1 !== s.chosenEnding && <span className="small faint" title="Estimated video length with this ending">~{fmtSec(s.endingSec[i])}</span>}
+                  {i + 1 === s.chosenEnding ? <span className="badge needs right">chosen</span> : !editing && <UseOption s={s} kind="ending" index={i + 1} reload={reload} />}
+                </div>
+              ))
+              : <div className="empty">No ending options: this script was written before the ending choice. Redraft it (or Request changes: "give me an ending in every shape") to get three to pick from.</div>)}
+            {!editing && <EndingFix s={s} reload={reload} />}
+            {s.endingShapes && !editing && <p className="small faint" style={{ marginTop: 6 }}>Shapes: {s.endingShapes.join(" · ")} (menu in niches/{niche}/script-guide.md). After the ending, the voice step adds the series tag.</p>}
+          </div>
+        )}
         <div className="panel">
           <div className="panel-head"><h3>Sources</h3>{editBtn("sources")}</div>
           {ed("sources") || (s.sources.length ? <ul className="md">{s.sources.map((x: string, i: number) => <li key={i} className="small">{x}</li>)}</ul> : <div className="empty">none</div>)}

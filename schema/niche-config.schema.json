@@ -63,6 +63,18 @@
           "minLength": 1,
           "description": "Every hook must be one question starting with this word (check-script errors otherwise), e.g. \"Why\" for a series named after the question (ramayan, owner 2026-11-30)."
         },
+        "endingShapes": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "The ending shapes this niche writes (the menu is in its script-guide). /draft offers one ending in each shape (\"1. [Mirror] ...\" under ## Endings); the owner picks one (## Chosen ending) and the narration ends with it (ramayan, owner 2026-12-01)."
+        },
+        "maxEndingWords": {
+          "type": "integer",
+          "minimum": 4,
+          "description": "Longest ending option in words (check-script: an error for the chosen one, a warning for the others)."
+        },
         "maxOnScreenWords": {
           "type": "integer",
           "minimum": 2

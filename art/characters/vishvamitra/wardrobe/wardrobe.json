@@ -1,0 +1,24 @@
+{
+  "character": "vishvamitra",
+  "sheet": "vishvamitra-wardrobe-v1.png",
+  "made": "2026-12-02, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / vishvamitra-asks-rama, history eBVyFdzOUBISuXuK8ejG, resource iPWf2lrsWOhyMLmN1TQq",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (11 pieces), named copies in items/",
+  "sets": {
+    "rite": "the dress he wears at his sacrificial fire, ember rust-red and black: dhoti-rust-red, blackbuck-skin, girdle-kusha-grass",
+    "travel": "his dress for the road (Ayodhya and the walk to the hermitage), ash-grey and dark-brown wool: dhoti-ash-grey-short, shawl-brown-wool, sandal-wooden-left, sandal-wooden-right",
+    "shared": "rudraksha-beads, sacred-thread, water-pot-copper, ladle-sacrificial"
+  },
+  "items": {
+    "dhoti-rust-red": { "file": "items/dhoti-rust-red.png", "kind": "garment", "set": "rite", "description": "Ankle-length wrapped dhoti of deep rust-red homespun cotton (dark terracotta, the colour of embers), side pleats, a narrow darker brown border at the hem", "basis": "design choice (ember colour for the sage 'resplendent like the burning fire' [S1 1.20.1-1.20.4], kept apart from Dasharatha's crimson and saffron); his clothes are not stated in the dossier" },
+    "blackbuck-skin": { "file": "items/blackbuck-skin.png", "kind": "garment", "set": "rite", "description": "Whole blackbuck antelope skin, dark brown-black back and cream belly, with the head and two long spiral horns still on it, laid flat; worn as an upper wrap over one shoulder", "basis": "design choice (the antelope skin of a Vedic sacrificer); not in the dossier. The head and horns came with it: say in a scene prompt whether they show" },
+    "girdle-kusha-grass": { "file": "items/girdle-kusha-grass.png", "kind": "garment", "set": "rite", "description": "Girdle of twisted pale-green kusha grass rope tied in a front knot with two short tasselled ends", "basis": "design choice (grass of the rite; the grove's altar has grass [S1 1.31.1-1.32.2]); not stated as his dress" },
+    "dhoti-ash-grey-short": { "file": "items/dhoti-ash-grey-short.png", "kind": "garment", "set": "travel", "description": "Knee-length dhoti of coarse undyed ash-grey cotton, tucked up between the legs for walking, a flat front panel", "basis": "design choice; not in the text" },
+    "shawl-brown-wool": { "file": "items/shawl-brown-wool.png", "kind": "garment", "set": "travel", "description": "Heavy dark-brown wool travelling shawl draped around both shoulders, open at the front, long fringe at the hem", "basis": "design choice; not in the text" },
+    "sandal-wooden-left": { "file": "items/sandal-wooden-left.png", "kind": "garment", "set": "travel", "description": "Plain wooden sandal (paduka), one of a pair, with a single round wooden toe-knob, seen from above", "basis": "design choice; not in the text" },
+    "sandal-wooden-right": { "file": "items/sandal-wooden-right.png", "kind": "garment", "set": "travel", "description": "The matching second wooden sandal (paduka), seen from above", "basis": "design choice; not in the text" },
+    "rudraksha-beads": { "file": "items/rudraksha-beads.png", "kind": "jewellery", "set": "shared", "description": "String of large dark-brown rudraksha beads laid in a loop", "basis": "design choice (an ascetic's beads); not in the text" },
+    "sacred-thread": { "file": "items/sacred-thread.png", "kind": "jewellery", "set": "shared", "description": "Plain white cotton sacred thread, several strands, laid in a loop with a small binding", "basis": "design choice: he won Brahman rank by penance (dossier Characters, [S1 1.20.1-1.20.4]); the thread itself is not mentioned" },
+    "water-pot-copper": { "file": "items/water-pot-copper.png", "kind": "prop", "set": "shared", "description": "Polished copper water pot with a round body, a high loop handle and a curved spout (it reads close to a kettle; a kamandalu was asked for)", "basis": "design choice; not in the text" },
+    "ladle-sacrificial": { "file": "items/ladle-sacrificial.png", "kind": "prop", "set": "shared", "description": "Long-handled wooden sacrificial ladle with a carved spoon-shaped bowl, laid horizontally (thin at this scale; a tiny speck at the top-right of the cut)", "basis": "the hermitage altar with its ladles [S1 1.31.1-1.32.2] (dossier setting); plan 3-rite-demons has his hands on the ladle; its look is a design choice" }
+  }
+}

@@ -90,6 +90,12 @@ button:hover:not(:disabled) { background: var(--panel-3); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 button.primary { background: var(--gold); color: #1a1408; border-color: var(--gold); font-weight: 600; }
 button.primary:hover:not(:disabled) { background: #e5b86c; }
+/* gold means "this is the next thing to do": a button that cannot be pressed yet is not that */
+button.primary:disabled { background: var(--panel-2); color: var(--muted); border-color: var(--border); font-weight: 500; }
+/* an uploaded video's page (read-only until reopened): nothing on it is the next thing to do, except .keep (Record results) */
+.finished button.primary:not(.keep) { background: var(--panel-2); color: var(--text); border-color: var(--border); font-weight: 500; }
+.finished button.primary:not(.keep):hover:not(:disabled) { background: var(--panel-3); }
+.finished-note { margin: 0 0 12px; }
 button.ghost { background: transparent; }
 button.danger { color: var(--err); }
 button.small, .btn.small { padding: 3px 8px; font-size: 12px; }
@@ -130,6 +136,13 @@ label.field > input, label.field > select, label.field > textarea { color: var(-
 .card .slug { font-family: var(--mono); font-size: 11px; color: var(--faint); }
 .card .badges { display: flex; flex-wrap: wrap; gap: 4px; }
 .card.archived { opacity: 0.6; }
+/* names on the Script card: one panel, one compact row per name */
+.names-list { padding: 4px 12px; }
+.name-row { padding: 7px 0; border-bottom: 1px solid var(--border); }
+.name-row:last-child { border-bottom: 0; }
+/* the one thing the video needs from the owner, at most three lines */
+.card .ask { color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card .ask strong { color: var(--gold); font-weight: 600; }
 .backlog-group summary { cursor: pointer; font-size: 12px; color: var(--muted); padding: 4px 2px; }
 .mini-card { background: var(--panel-2); border-radius: 6px; padding: 6px 8px; font-size: 12px; margin-top: 6px; }
 
@@ -172,6 +185,13 @@ label.field > input, label.field > select, label.field > textarea { color: var(-
 .painting.approved { border-color: rgba(98, 179, 127, 0.6); }
 .painting img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #0d0e10; cursor: zoom-in; }
 .painting .meta { padding: 8px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+/* Review cards (scenes painted / generated): same layout whatever the file name's length */
+.painting.card { display: flex; flex-direction: column; }
+.painting.card .meta { flex: 1; }
+.painting .media { position: relative; }
+.painting .media .badge { position: absolute; top: 6px; right: 6px; pointer-events: none; background: var(--panel); border-color: rgba(98, 179, 127, 0.6); }
+.painting .file-name { line-height: 1.4; min-height: 2.8em; overflow-wrap: anywhere; }
+.painting .actions { margin-top: auto; gap: 6px; }
 .lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); display: flex; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; }
 .lightbox img { max-width: 92vw; max-height: 92vh; }
 
@@ -200,7 +220,9 @@ audio { height: 32px; max-width: 100%; }
 .toast.err { border-left-color: var(--err); }
 .toast.ok { border-left-color: var(--ok); }
 
-.md { font-size: 13.5px; line-height: 1.6; }
+.md { font-size: 13.5px; line-height: 1.6; min-width: 0; }
+/* long links and unbroken strings (encoded Wikisource URLs) wrap instead of widening the page */
+.md a, .md code, .md td { overflow-wrap: anywhere; }
 .md h1 { font-size: 18px; } .md h2 { font-size: 16px; margin-top: 14px; } .md h3 { font-size: 14px; margin-top: 12px; }
 .md table { border-collapse: collapse; margin: 8px 0; font-size: 12.5px; }
 .md th, .md td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; vertical-align: top; }

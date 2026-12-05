@@ -64,9 +64,9 @@ function NameRow({ n, niche, slug, reload }: { n: any; niche: string; slug: stri
     catch (e: any) { toast(e.message, "err"); }
   };
   return (
-    <div className="panel" style={{ padding: "8px 12px" }}>
+    <div className="name-row">
       <div className="row" style={{ flexWrap: "wrap", gap: 8 }}>
-        <strong style={{ fontSize: 16 }}>{n.word}</strong>
+        <strong style={{ fontSize: 15 }}>{n.word}</strong>
         {shown ? <span>says {shown}</span> : <span className="muted small">no respelling yet</span>}
         <span className={`badge ${done ? "ok" : "needs"}`}>{status}</span>
         {n.added && <span className="badge plain" title="You added this name by hand (the scanner missed it)">added by you</span>}
@@ -79,7 +79,8 @@ function NameRow({ n, niche, slug, reload }: { n: any; niche: string; slug: stri
         {!done && !pick && <button onClick={() => setOpen(true)}>Type a respelling</button>}
         <button className="ghost" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Close" : "Change"}</button>
       </div>
-      {jobs[0] && <div style={{ marginTop: 6 }}><JobInline id={jobs[0].id} /></div>}
+      {/* a settled name keeps its finished job out of the way (it is in Jobs and the video's history) */}
+      {jobs[0] && (!done || jobs[0].state !== "ok") && <div style={{ marginTop: 6 }}><JobInline id={jobs[0].id} /></div>}
       {open && (
         <div className="col" style={{ marginTop: 8 }}>
           {n.web && <WebFinding w={n.web} />}
@@ -136,7 +137,6 @@ function AddName({ niche, slug, reload }: { niche: string; slug: string; reload:
   };
   return (
     <div className="col" style={{ gap: 4 }}>
-      <h4>Add a missing name</h4>
       <div className="row" style={{ flexWrap: "wrap" }}>
         <input value={word} onChange={(e) => setWord(e.target.value)} placeholder="Name as in the script, e.g. Valmiki" style={{ flex: "1 1 180px" }} aria-label="Name to add" />
         <input value={say} onChange={(e) => setSay(e.target.value)} placeholder="Respelling (optional), e.g. vaal-MEE-kee" style={{ flex: "1 1 220px" }} aria-label="Respelling for the added name"
@@ -210,12 +210,19 @@ export function NamesSection({ v, niche, slug, reload }: { v: any; niche: string
           If one reads wrong, use Change to type your own respelling (or test it).</p>
         {open.length > 0 && v.ok?.scriptOk && <div className="callout gold small">Names gate: {open.length} name{open.length === 1 ? "" : "s"} still to approve ({open.map((n: any) => n.word).join(", ")}). The storyboard plan waits for them.</div>}
         {jobs[0] && <JobInline id={jobs[0].id} />}
-        <AddName niche={niche} slug={slug} reload={reload} />
+        <details open={open.length > 0}>
+          <summary className="small">Add a name the scanner missed</summary>
+          <AddName niche={niche} slug={slug} reload={reload} />
+        </details>
         <hr />
         <ClaudeRun v={v} niche={niche} slug={slug} stage="names" chat={`/pronounce ${niche}`} disabledReason={webBlocked} />
       </div>
       {!v.names.length && <div className="panel"><div className="empty">No names found in the narration.</div></div>}
-      {[...open, ...v.names.filter((n: any) => !open.includes(n))].map((n: any) => <NameRow key={n.word} n={n} niche={niche} slug={slug} reload={reload} />)}
+      {v.names.length > 0 && (
+        <div className="panel names-list">
+          {[...open, ...v.names.filter((n: any) => !open.includes(n))].map((n: any) => <NameRow key={n.word} n={n} niche={niche} slug={slug} reload={reload} />)}
+        </div>
+      )}
     </div>
   );
 }

@@ -10,6 +10,16 @@
     "maxHookWords": 16,
     "hookStartsWith": "Why",
     "verseOnScreen": true,
+    "endingShapes": [
+      "Mirror",
+      "Irony",
+      "Words come true",
+      "Short flip",
+      "What it set in motion",
+      "Last image",
+      "Question answered"
+    ],
+    "maxEndingWords": 28,
     "maxOnScreenWords": 8,
     "maxSentenceWords": 22,
     "maxPaintings": 10,

@@ -78,7 +78,18 @@ Order for a painted niche: script approved → **storyboard plan** (this skill, 
      short label in gold capitals that tells a viewer with the sound off where they are in the story:
      the moment ("THE CONFESSION", "THE CURSE"), the time ("YEARS EARLIER", "SIXTH NIGHT OF RAMA'S
      EXILE"), the place ("THE SARJU, IN THE RAINS") or who ("A HERMIT'S SON", "THE BLIND FATHER");
-     verdict and callback scenes may echo their key words ("A BROKEN HEART?", "A SOUND IN THE DARK").
+     ending scenes may echo their key words ("A BROKEN HEART?", "A SOUND IN THE DARK").
+     **Names first (owner, 2026-12-01):** a one-minute short can't fit every name, so the narration often
+     says "a hermit's son", "his counsellor", "a saint", "that kingdom". The screen gives the name the viewer
+     may remember: on the scene where that role or place is first said (or first seen), the label names it
+     from the dossier: `title` = the name, `caption` = who or where it is ("RISHYASRINGA" / "THE HERMIT'S
+     SON"; "ANGA" / "KING LOMAPADA'S LAND"; "SUMANTRA" / "THE KING'S COUNSELLOR"; "SANATKUMARA" / "THE
+     SAINT WHO FORETOLD IT"). Do a names pass before the other labels: list every person or place the
+     narration names only by role or leaves out, find its name in the dossier (its Characters and story
+     lines), and label its first scene. Spell it as the script and pronunciations do (no diacritics);
+     for a disputed identity, the version's name with its label ("IN THE SANSKRIT: ROMAPADA"). A name
+     the narration already says needs a label only when the viewer needs its role. These name labels
+     come before moment/time labels when a scene could take either.
      `title` is the label (1-5 words); `caption` is optional, a second short line of context. Within
      `maxOnScreenWords` for both together; never a full narration sentence. Every label is true to the
      dossier (a time, place or name it gives; a later tradition labelled as such: "LATER TRADITION:

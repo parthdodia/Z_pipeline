@@ -13,22 +13,23 @@ export const STAGES = [
   // the lore dossier: the facts from the primary sources, approved before the script is written
   { key: "sources", label: "Lore", column: "sources" },
   { key: "script", label: "Script", column: "script" },
-  { key: "names", label: "Names", column: "names" },
+  { key: "names", label: "Names", column: "script" }, // names live on the Script card
   // The storyboard plan (scenes + planned paintings) is approved before art; art paints exactly the
   // plan; "fill" then puts the approved paintings into the storyboard (docs/pipeline-flow.md).
-  { key: "storyboard", label: "Storyboard", column: "storyboard" },
+  // Labels are the video page card names, used the same everywhere in Studio (the keys stay as they are).
+  { key: "storyboard", label: "Scene Planning", column: "storyboard" },
   { key: "art", label: "Art", column: "art" },
-  { key: "fill", label: "Fill storyboard", column: "art" },
+  { key: "fill", label: "Storyboard", column: "art" },
   { key: "voice", label: "Sound", column: "voice" },
   { key: "preview", label: "Preview", column: "voice" },
   { key: "final", label: "Final", column: "final" },
-  { key: "kit", label: "Kit", column: "kit" },
+  { key: "kit", label: "Kit", column: "final" }, // final, kit and uploaded share the Final Kit card
   { key: "uploaded", label: "Uploaded", column: "uploaded" },
 ];
 export const COLUMNS = [
-  { key: "idea", label: "Idea" }, { key: "sources", label: "Lore" }, { key: "script", label: "Script" }, { key: "names", label: "Names" },
-  { key: "storyboard", label: "Storyboard" }, { key: "art", label: "Art" }, { key: "voice", label: "Sound & Preview" },
-  { key: "final", label: "Final" }, { key: "kit", label: "Kit" }, { key: "uploaded", label: "Uploaded" },
+  { key: "idea", label: "Idea" }, { key: "sources", label: "Lore" }, { key: "script", label: "Script" },
+  { key: "storyboard", label: "Scene Planning" }, { key: "art", label: "Art" }, { key: "voice", label: "Sound & Preview" },
+  { key: "final", label: "Final Kit" }, { key: "uploaded", label: "Uploaded" },
 ];
 
 /** Every video slug in a niche: idea files, scripts, status files, and storyboards whose meta.niche is this niche. */
@@ -236,7 +237,7 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
   const list = STAGES.map((s) => ({ ...s, ...stages[s.key] }));
   const first = list.find((s) => s.state !== "done" && s.state !== "skipped");
   let column = first ? first.column : "uploaded";
-  if (first?.key === "uploaded") column = "kit";
+  if (first?.key === "uploaded") column = "final"; // ready to upload: still on the Final Kit card
 
   const jobs = jobsFor(slug);
   const needs = list.filter((s) => s.state === "needs-you" || s.state === "stale");
@@ -288,9 +289,22 @@ export function uploadedVideos() {
   return out.sort((a, b) => (b.number ?? 0) - (a.number ?? 0) || b.date.localeCompare(a.date));
 }
 
+/**
+ * An uploaded video is finished: a stage still open is not needed any more and does not count as needing the
+ * owner (on the board, in Needs you). Its page shows them as "Not needed" until the owner reopens it there
+ * (the page then asks for the live state with ?live=1). Gates and checks use evaluate() itself, never this.
+ */
+export function frozenAfterUpload(v) {
+  const up = v.status?.uploaded;
+  if (!up) return v;
+  const stages = v.stages.map((s) => (s.state === "done" || s.state === "skipped" ? { ...s, stale: false }
+    : { ...s, state: "skipped", stale: false, notNeeded: true, detail: `Not needed: uploaded ${up.date}. (Was: ${s.detail})` }));
+  return { ...v, stages, column: "uploaded", next: `Uploaded ${up.date}`, needsYou: 0, outOfDate: 0, frozen: true };
+}
+
 export function board(n, jobsFor) {
   return slugsIn(n).map((slug) => {
-    const v = evaluate(n, slug, jobsFor);
+    const v = frozenAfterUpload(evaluate(n, slug, jobsFor));
     const { status, ...card } = v;
     return card;
   });

@@ -1,0 +1,442 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Dasharatha's Sacrifice",
+    "slug": "dasharatha-sacrifice",
+    "niche": "ramayan",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/dasharatha-sacrifice/music-ramayan-score-s7419-77s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "bm_lewis",
+      "speed": 0.94,
+      "lang": "en-gb",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Why did King Dasharatha travel to another kingdom to ask for a forest hermit's son?",
+      "durationSec": 6.2,
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-1-hook-anga.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-anga",
+          "brief": "In the hall of King Lomapada's house in the city of the Angas, Dasharatha has come to ask. In the foreground the king of Ayodhya, tall and splendid in saffron silk, crimson upper cloth and a ruby collar, leans toward his host with both hands held out open in request, his face earnest. King Lomapada, his old friend, a heavier, older man in cool white and dark-green silk with silver ornaments (never crimson, saffron or gold), has risen from his seat and grips the visitor's forearm, smiling, honouring his guest. Behind them, framed between two carved pillars, the young hermit Rishyasringa stands radiant, 'radiant as the kindled flame', in plain bark cloth, a thin figure lit as if from within. Dasharatha's lords and servants wait at the hall door, dusty from the road. Medium-wide shot, camera slightly low, the two kings' joined arms at the centre. Warm golden light on the kings' faces and the young hermit, violet-indigo shadows. All faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.10.3-1.10.4 (he came to the Angas' city, saw the hermit's son in the king's house, was honoured, stayed seven or eight days, then asked: 'Thy Santa with her husband send my sacrifice to aid'). Looks and clothes of all three are not in the source (design choice). Opens the short as the strongest image of the question; scene 'anga' returns to it.",
+          "figures": [
+            "Dasharatha",
+            "Lomapada",
+            "Rishyasringa"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby"
+            ]
+          },
+          "animate": "Dasharatha leans in and opens his hands wider as he pleads; Lomapada nods, tightens his grip on the visitor's arm and breaks into a warm smile; the young hermit behind them turns his head and looks on, calm. Lamp flames lean in a draught, incense smoke curls between the pillars, silk cloaks and banners stir, dust motes drift in a shaft of light, and the camera pushes in slowly."
+        }
+      }
+    },
+    {
+      "id": "childless",
+      "narration": "He had no son to carry on his line.",
+      "durationSec": 3.9,
+      "source": "The king is great and just, childless, with no son to carry on his name and royal line — [S1] Valmiki, Ramayana Bala Kanda 1.8.1 (story 1)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-2-horse-idea.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "2-horse-idea",
+          "brief": "Dusk on the palace roof of Ayodhya. King Dasharatha, splendid in saffron silk, crimson upper cloth, ruby collar and tall gold-and-ruby crown, stands at the carved balustrade with one fist clenched on the stone and the other hand flung up, palm open, as the thought strikes him; his eyes are fixed on the courtyard below. Down in the stable court grooms in plain white lead the finest stallion round in a circle, the horse tossing its head and stamping, torches being lit around it. Behind the king the city's roofs and temple spires go gold and violet in the dusk, a few homing birds crossing the sky. Camera low behind his shoulder, looking past him and down to the horse, his face in three-quarter profile in the upper half. Warm golden light on his face and the horse, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.8.1 ('Long had his anxious bosom wrought, and as he pondered rose the thought: A votive steed 'twere good to slay'); Sanskrit 1.8.2-1.8.3. The text gives no place, time or event for the thought (design choice: the roof, the dusk and the horse in the courtyard stand for it; the horse's colour is not stated). No queens or priests are in this moment.",
+          "figures": [
+            "Dasharatha"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby",
+              "crown-gold-ruby"
+            ]
+          },
+          "animate": "The king's raised hand closes into a fist and he draws a long breath, turning his head from the horse to the sky; below, the stallion rears and is steadied by two grooms who step back. Torch flames flicker, dusk clouds drift across the spires, birds wheel overhead, his cloth ends stir in the wind, and the camera pushes in slowly toward his face."
+        },
+        "title": "A CHILDLESS KING"
+      }
+    },
+    {
+      "id": "horse-idea",
+      "narration": "On his own, after long worry, he thought of a horse sacrifice.",
+      "durationSec": 5.1,
+      "source": "After long worry the thought comes to him on his own: a horse sacrifice for a son — [S1] 1.8.1 (story 2), [S2] 1.8.2-1.8.3",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-2-horse-idea.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "2-horse-idea",
+          "brief": "Dusk on the palace roof of Ayodhya. King Dasharatha, splendid in saffron silk, crimson upper cloth, ruby collar and tall gold-and-ruby crown, stands at the carved balustrade with one fist clenched on the stone and the other hand flung up, palm open, as the thought strikes him; his eyes are fixed on the courtyard below. Down in the stable court grooms in plain white lead the finest stallion round in a circle, the horse tossing its head and stamping, torches being lit around it. Behind the king the city's roofs and temple spires go gold and violet in the dusk, a few homing birds crossing the sky. Camera low behind his shoulder, looking past him and down to the horse, his face in three-quarter profile in the upper half. Warm golden light on his face and the horse, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.8.1 ('Long had his anxious bosom wrought, and as he pondered rose the thought: A votive steed 'twere good to slay'); Sanskrit 1.8.2-1.8.3. The text gives no place, time or event for the thought (design choice: the roof, the dusk and the horse in the courtyard stand for it; the horse's colour is not stated). No queens or priests are in this moment.",
+          "figures": [
+            "Dasharatha"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby",
+              "crown-gold-ruby"
+            ]
+          },
+          "animate": "The king's raised hand closes into a fist and he draws a long breath, turning his head from the horse to the sky; below, the stallion rears and is steadied by two grooms who step back. Torch flames flicker, dusk clouds drift across the spires, birds wheel overhead, his cloth ends stir in the wind, and the camera pushes in slowly toward his face."
+        },
+        "title": "HIS OWN IDEA"
+      }
+    },
+    {
+      "id": "verse",
+      "narration": "He told his priests plainly. No son, no happiness, so he would offer the horse.",
+      "durationSec": 6.2,
+      "source": "VERSE ON SCREEN: the king tells his priests his reason in his own words — [S2] 1.8.8; Griffith [S1] 1.11.2 (story 12; the dossier's \"The verse\")",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-3-priests-council.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "3-priests-council",
+          "brief": "The council hall of Ayodhya in daylight. King Dasharatha stands at the centre of a half-circle of seated priests, splendid in saffron silk, crimson upper cloth, ruby collar and gold-and-ruby crown, one hand pressed to his chest and the other held out toward them as he speaks his grief and his resolve, his face open and earnest. The priests, summoned by Sumantra, answer him: old Vasishtha at their head, tall, with a long white beard, white robe and a sacred thread, raises both hands in approval; beside him Vamadeva, Suyajna and Javali (lean, grey and ochre-robed, all with white sacred threads and forehead marks, none dressed like the king) lift their hands and lean forward, calling out their praise. Sumantra, the counsellor in plain dark-blue with a short white beard, stands at the doorway, bowing. Pillars, a high ceiling hung with lamps, a low fire bowl on the floor. Medium-wide shot, level, the king's raised hand at the centre. Warm golden light on the king's face and the priests' raised hands, violet-indigo shadows. Faces in the middle band of the frame, the Devanagari verse sits clear at the top and the bottom fifth stays calm for captions. Source: Valmiki 1.11.1-1.11.2 (Griffith: Sumantra fetches Vasishtha, Suyajna, Vamadeva, Javali and Kashyapa's son; the king speaks; 'With loud applause each holy man received his speech, approved the plan') and Sanskrit 1.8.4-1.8.19, verse 1.8.8. Where the script and the text differ: Griffith puts this speech after Rishyasringa arrives; the Sanskrit puts it before (see the dossier's 'Versions that disagree'); the script follows the Sanskrit order. Looks and clothes are not in the source (design choice).",
+          "figures": [
+            "Dasharatha",
+            "Vasishtha",
+            "Sumantra"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby",
+              "crown-gold-ruby"
+            ]
+          },
+          "animate": "The king speaks, pressing his chest and then opening his hand to the priests; Vasishtha raises both hands and the others lean forward and call out their approval, Sumantra bowing at the door. Lamp flames sway, smoke curls up from the fire bowl, banners and cloth ends stir in a breeze, a shaft of dusty light sweeps across the floor, and the camera pushes in slowly on the king."
+        },
+        "title": "मम लालप्यमानस्य सुतार्थं नास्ति वै सुखम् ।",
+        "caption": "तदर्थं हयमेधेन यक्ष्यामीति मतिर्मम॥"
+      }
+    },
+    {
+      "id": "counsel",
+      "narration": "His counsellor remembered a saint's old foretelling. A hermit's son would lead the rite.",
+      "durationSec": 5.5,
+      "source": "His counsellor (Sumantra) recalls a saint's (Sanatkumara's) old foretelling: a son from the king's line, and a hermit's son as the priest — [S1] 1.8.1-1.8.2, 1.10.2 (story 4, 5, 9)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-4-sumantra-tale.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "4-sumantra-tale",
+          "brief": "A private chamber of the palace at Ayodhya at evening, one bronze lamp on a stand. The counsellor Sumantra, grey-bearded, in plain dark-blue wool with a white shoulder cloth, sits forward on a low seat telling a story, one finger raised as he counts the points of an old prophecy; his face is lit and certain. King Dasharatha, saffron silk and crimson upper cloth, no crown, leans toward him from his couch, hands gripping his knees, eyes wide, his whole body drawn in as the hope dawns on him. Between them on the floor lies a rolled palm-leaf bundle; behind them, through an arched window, the first stars over the roofs. Medium shot, level with their faces, the raised finger at the centre. Warm lamplight on both faces and the finger, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.8.1 (Sumantra: 'Hear, Sire, a tale of days gone by. To many a sage in time of old, Sanatkumar, the saint, foretold how from thine ancient line, O King, a son, when years came round, should spring') and 1.8.2 (the hermit's son as the priest); Sanskrit 1.9.1-1.9.2 has Sumantra tell it 'in private' (the dossier's 'Versions that disagree'; Griffith has it before the lords). Painted as the telling itself, the event behind the memory; Sanatkumara does not appear in person in the text. Room, looks and clothes are not in the source (design choice).",
+          "figures": [
+            "Sumantra",
+            "Dasharatha"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth"
+            ]
+          },
+          "animate": "Sumantra speaks and raises a second finger, his expression kindling; the king leans closer, his face changing from weariness to dawning hope. The lamp flame trembles, shadows shift over the walls, a curtain stirs at the window, a night moth circles the lamp, and the camera drifts slowly in."
+        },
+        "title": "SUMANTRA",
+        "caption": "RECALLS SANATKUMARA'S WORDS"
+      }
+    },
+    {
+      "id": "deer",
+      "narration": "Raised among deer, he had never seen a woman.",
+      "durationSec": 3.9,
+      "source": "The hermit's son (Rishyasringa) is raised in the forest among deer, knowing no mortal but his father; he had never seen a woman — [S1] 1.8.2 (story 5), 1.9 (story 7)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-5-deer.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "5-deer",
+          "brief": "Dawn in a deep, wild forest, outside a small leaf hut. The young hermit Rishyasringa, a slender youth of about sixteen with fair wheat-coloured skin, dark hair in a high topknot, plain undyed bark cloth and a deerskin over one shoulder, kneels at his sacred fire and feeds it a stick, his face calm and absorbed. A dozen deer of the wood crowd around him without fear: a doe pushes her nose into his hand, a fawn lies at his knee, a stag stands behind him. Thick trees with shafts of light, a clay water pot, a stack of firewood, smoke rising. He never looks up; no other human is anywhere in the frame. Medium shot, low camera among the deer, his face in the upper half. Warm golden light on his face and the fire, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.8.2 ('Bred with the deer that round him roam, the wood shall be that hermit's home. To him no mortal shall be known except his holy sire alone'; his care to nurse the holy fire and do his sire's bidding); 1.9.5 (from his natal hour he had never seen woman or the sons of men). His age, looks and clothes are not in the source (design choice; no horn, which the passages read do not give). He must look nothing like the hermit's son of dasharatha-curse (deep brown skin, coiled jata).",
+          "figures": [
+            "Rishyasringa"
+          ],
+          "clip": false,
+          "animate": "Rishyasringa feeds a stick to the fire and the flames leap; the doe nudges his hand and he strokes her head, smiling, while the fawn shifts and the stag lifts its head to a sound in the trees. Smoke curls up through shafts of golden light, leaves sway, mist drifts between the trunks, a bird calls, and the camera glides slowly in."
+        },
+        "title": "RISHYASRINGA",
+        "caption": "THE HERMIT'S SON"
+      }
+    },
+    {
+      "id": "lure",
+      "narration": "Women in hermit's dress lured him from the forest, and rain fell on a land long dry.",
+      "durationSec": 7,
+      "source": "Women dressed as hermits lure him out of the forest; as he follows, rain pours on a land long in drought — [S1] 1.8.2-1.8.4, 1.9.2-1.9.11 (story 6, 7)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-6-lure.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "6-lure",
+          "brief": "At the edge of the forest, where the trees open on a river bank. Five young women in hermits' dress (ochre bark-cloth wraps, matted-hair wigs, rudraksha beads) walk ahead of the young hermit Rishyasringa, one beckoning him on with a lifted hand, two carrying a flowering branch and a bowl of sweets, all of them glancing back at him with bright, teasing smiles. He follows them eagerly, slender, fair, bark cloth and deerskin, his topknot loose, his face wide-eyed with wonder and delight, one hand half-raised toward them, his leaf hut and the forest behind him. Moored at the bank, two river boats decked with artificial fruit trees, flowers and hanging cloth and painted birds. And from a sky of black cloud a flood of rain is pouring: it lashes the cracked, dry ground at his feet, dark streams run through the dust, the women's wraps are soaked and the ground steams. Wide shot from the front, camera low, the diagonal of the beckoning arm and his raised hand across the frame. Warm golden light on his face against the storm, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Dignified: no embrace, no seduction imagery. Source: Valmiki 1.9.2-1.9.3 (ships decked with artificial trees, flowers and birds; girls 'attired in hermits' dress'), 1.9.10-1.9.11 ('Pleased with the gracious words they said he followed where the damsels led ... a flood of rain from heaven was sent that gladdened all the earth'), 1.8.2 (drought in Anga). Where the script and the text differ: Griffith calls them 'young and lovely girls'; the Sanskrit calls them courtesans (the dossier's 'Versions that disagree'); the script says 'women in hermit's dress', which both fit. The rain in the text falls as he goes with them; here it also falls on the drought-struck forest edge (design choice: the drought's land is Anga, the forest's place is not stated).",
+          "figures": [
+            "Rishyasringa"
+          ],
+          "clip": true,
+          "animate": "The women turn and beckon, one skipping ahead with the flowering branch, and Rishyasringa breaks into a delighted half-run after them, his hair and bark cloth streaming. Heavy rain sheets across the frame, the parched ground drinks it and dark streams spread, wet leaves thrash in a rising wind, mist lifts off the river, the boat's cloth banners whip, and the camera tracks slowly alongside."
+        },
+        "title": "ANGA",
+        "caption": "KING LOMAPADA'S LAND"
+      }
+    },
+    {
+      "id": "anga",
+      "narration": "Dasharatha went there himself to ask for him.",
+      "durationSec": 3.5,
+      "source": "Dasharatha travels to the king of that land (Lomapada), his old friend, and asks him to send Shanta and her husband — [S1] 1.10.3-1.10.4 (story 10)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-1-hook-anga.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "1-hook-anga",
+          "brief": "In the hall of King Lomapada's house in the city of the Angas, Dasharatha has come to ask. In the foreground the king of Ayodhya, tall and splendid in saffron silk, crimson upper cloth and a ruby collar, leans toward his host with both hands held out open in request, his face earnest. King Lomapada, his old friend, a heavier, older man in cool white and dark-green silk with silver ornaments (never crimson, saffron or gold), has risen from his seat and grips the visitor's forearm, smiling, honouring his guest. Behind them, framed between two carved pillars, the young hermit Rishyasringa stands radiant, 'radiant as the kindled flame', in plain bark cloth, a thin figure lit as if from within. Dasharatha's lords and servants wait at the hall door, dusty from the road. Medium-wide shot, camera slightly low, the two kings' joined arms at the centre. Warm golden light on the kings' faces and the young hermit, violet-indigo shadows. All faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.10.3-1.10.4 (he came to the Angas' city, saw the hermit's son in the king's house, was honoured, stayed seven or eight days, then asked: 'Thy Santa with her husband send my sacrifice to aid'). Looks and clothes of all three are not in the source (design choice). Opens the short as the strongest image of the question; scene 'anga' returns to it.",
+          "figures": [
+            "Dasharatha",
+            "Lomapada",
+            "Rishyasringa"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby"
+            ]
+          },
+          "animate": "Dasharatha leans in and opens his hands wider as he pleads; Lomapada nods, tightens his grip on the visitor's arm and breaks into a warm smile; the young hermit behind them turns his head and looks on, calm. Lamp flames lean in a draught, incense smoke curls between the pillars, silk cloaks and banners stir, dust motes drift in a shaft of light, and the camera pushes in slowly."
+        },
+        "title": "LOMAPADA",
+        "caption": "DASHARATHA'S OLD FRIEND"
+      }
+    },
+    {
+      "id": "year",
+      "narration": "A horse roamed free a year.",
+      "durationSec": 2.8,
+      "source": "The horse is set free; after a year it is brought back and the rite begins — [S1] 1.11.3, 1.12.4-1.13.3 (story 13, 15)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-7-horse-return.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "7-horse-return",
+          "brief": "The sacrificial ground on the northern bank of the river Sarju, a year after the horse was set free. In the centre the great horse, home from its year of wandering, stands garlanded with flowers and sprinkled with water, calm and proud, lead-ropes loose. Queen Kausalya in her teal-blue sari and silver border, veiled, walks slowly round it with reverent steps and a garland in her hands, one sword raised in the other hand at the moment of the first stroke, her face solemn and steady (the consecrated act; no wound, no blood, the horse unharmed in the picture). Around them rise rows of gilded eight-sided posts hung with ribbons, and an altar built in the shape of an eagle with golden wings; priests in white chant at the altar fire and sprinkle water; King Dasharatha in saffron and crimson stands at the edge with palms joined; the returned guard of riders waits at the far edge, dust-covered. Wide shot, camera low across the river, the horse and the queen at the centre. Warm golden light on Kausalya's face and the garland, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.12.4 ('The circling year had filled its course, and back was brought the wandering horse'); 1.13.6-1.13.7 (twenty-one gilded eight-sided posts, ribbons, altar like a golden-winged eagle; 'Then the queen Kausalya paced round him with reverent steps and graced the victim with sweet wreaths; then with three swords in order due she smote the steed with joy, and slew'). The horse's colour is not stated (design choice). Dignified: the moment, not the wound.",
+          "figures": [
+            "Kausalya",
+            "Dasharatha"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby"
+            ]
+          },
+          "animate": "Kausalya walks the last turn around the horse, then lifts the sword in both hands with her eyes steady while the priests' chant swells and the king's joined palms tighten; the horse stands calm, ears forward. Smoke from the eagle-altar fire rises in the wind, ribbons on the gilded posts flutter, river mist drifts, embers rise, and the camera pushes in slowly."
+        },
+        "title": "A YEAR LATER"
+      }
+    },
+    {
+      "id": "slain",
+      "narration": "Then Kausalya slew it with three swords.",
+      "durationSec": 3.1,
+      "source": "Kausalya slays the horse with three swords — [S1] 1.13.6-1.13.8 (story 16)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-7-horse-return.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "7-horse-return",
+          "brief": "The sacrificial ground on the northern bank of the river Sarju, a year after the horse was set free. In the centre the great horse, home from its year of wandering, stands garlanded with flowers and sprinkled with water, calm and proud, lead-ropes loose. Queen Kausalya in her teal-blue sari and silver border, veiled, walks slowly round it with reverent steps and a garland in her hands, one sword raised in the other hand at the moment of the first stroke, her face solemn and steady (the consecrated act; no wound, no blood, the horse unharmed in the picture). Around them rise rows of gilded eight-sided posts hung with ribbons, and an altar built in the shape of an eagle with golden wings; priests in white chant at the altar fire and sprinkle water; King Dasharatha in saffron and crimson stands at the edge with palms joined; the returned guard of riders waits at the far edge, dust-covered. Wide shot, camera low across the river, the horse and the queen at the centre. Warm golden light on Kausalya's face and the garland, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.12.4 ('The circling year had filled its course, and back was brought the wandering horse'); 1.13.6-1.13.7 (twenty-one gilded eight-sided posts, ribbons, altar like a golden-winged eagle; 'Then the queen Kausalya paced round him with reverent steps and graced the victim with sweet wreaths; then with three swords in order due she smote the steed with joy, and slew'). The horse's colour is not stated (design choice). Dignified: the moment, not the wound.",
+          "figures": [
+            "Kausalya",
+            "Dasharatha"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby"
+            ]
+          },
+          "animate": "Kausalya walks the last turn around the horse, then lifts the sword in both hands with her eyes steady while the priests' chant swells and the king's joined palms tighten; the horse stands calm, ears forward. Smoke from the eagle-altar fire rises in the wind, ribbons on the gilded posts flutter, river mist drifts, embers rise, and the camera pushes in slowly."
+        },
+        "title": "THE SARJU'S NORTH BANK"
+      }
+    },
+    {
+      "id": "second-rite",
+      "narration": "The hermit promised four sons, and began another rite.",
+      "durationSec": 3.9,
+      "source": "The king asks for sons; the hermit promises four; Rishyasringa begins another rite, a son-rite — [S1] 1.13.9-1.13.11, 1.14.1, [S2] 1.15.2-1.15.3 (story 18, 19, 20)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-8-second-rite.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "8-second-rite",
+          "brief": "The sacrificial ground at the end of the three days of the horse rite. In the foreground the young hermit Rishyasringa, radiant and sure, stands with his right hand raised in promise toward the king and his left holding a ladle of ghee, his face lit by the altar fire, answering the king's prayer: 'Four sons, O Monarch, shall be thine'. King Dasharatha, saffron silk, crimson upper cloth and gold-and-ruby crown, bows low before him with joined palms, his face breaking from strain into hope. Behind them a priest in white feeds the sacred fire with a ladle so the flames leap high, and Vasishtha, white-bearded, watches with joined hands. Gilded posts with ribbons at the back, smoke rising into a dusk sky. Medium shot from the king's side, the raised hand and the fire at the centre. Warm golden firelight on both faces, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.13.11 ('O holy Hermit, of thy grace, vouchsafe the increase of my race ... Four sons, O Monarch, shall be thine, upholders of thy royal line'), 1.14.1 ('Another rite will I begin which shall the sons thou cravest win, where all things shall be duly sped and first Atharva texts be read'); Sanskrit 1.15.2-1.15.3 (a son-rite, mantras of the Atharvashiras). The text gives no reason for the second rite (dossier, 'Not in the sources'). Looks and clothes are not in the source (design choice). The gods who gather at this rite (1.14.2) are left out.",
+          "figures": [
+            "Rishyasringa",
+            "Dasharatha",
+            "Vasishtha"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby",
+              "crown-gold-ruby"
+            ]
+          },
+          "animate": "Rishyasringa raises his hand higher and pours a stream of ghee into the fire, which flares; the king bows lower, then lifts his face in wonder; the priest feeds the flames and Vasishtha nods. Sparks and embers rise, smoke spirals into the dusk, ribbons on the posts flutter in the heat, and the camera pushes in slowly toward the fire."
+        },
+        "title": "A SECOND RITE"
+      }
+    },
+    {
+      "id": "vase",
+      "narration": "From its fire rose a vast being holding a golden vase.",
+      "durationSec": 4.7,
+      "source": "A vast being, sent by the Lord of life, rises from the fire holding a golden vase — [S1] 1.15.2 (story 22; characters)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-9-vase.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "9-vase",
+          "brief": "The sacrificial fire at the climax of the son-rite. A vast, awe-inspiring being steps out of the towering flames: dark-skinned and robed in red, with a rosy glow in his face, a long mane of hair and beard like a lion's, many lucky signs and divine ornaments, a mountain in height and a tiger in his stride, his arms folding to his chest a great vase of gold with a silver lining, brimming (a draught of heavenly nectar). He looks down at the king. Dasharatha, small before him, in saffron silk, crimson upper cloth and gold-and-ruby crown, stands with raised joined hands and upturned face, his lords beside him doing the same; Rishyasringa at the fire, hands raised, calm and sure. Priests shield their eyes. Flames, sparks and a blaze of golden light pour off the being; the sacrificial ground and a dusk sky around. Low camera looking up at the being, the vase glowing at the centre of the frame, his face above it. Gold light on the vase and the being's face, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.15.2 ('a vast form of awful might ... from forth the sacrificial flame, dark, robed in red, the being came. His voice was drumlike, loud and low, his face suffused with rosy glow. Like a huge lion's mane appeared the long locks of his hair and beard ... his arms embraced in loving hold, like a dear wife, a vase of gold whose silver lining held a draught of nectar'), 1.15.3 (the lord's envoy; the king and nobles raise reverent hands). His name is not stated. Dignified: a divine envoy, not a monster; his red robe must not echo the king's crimson (the being is dark-skinned, in deep red-orange flame-light).",
+          "figures": [
+            "The being from the fire",
+            "Dasharatha",
+            "Rishyasringa"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby",
+              "crown-gold-ruby"
+            ]
+          },
+          "animate": "The vast being steps out of the flames, hair and beard streaming, and lowers the glowing vase toward the king; Dasharatha lifts his joined hands and bows, the nobles bowing beside him, Rishyasringa raising his hands. The fire roars, sparks stream upward, heat-shimmer ripples, robes whip in the updraught, and the camera pushes in slowly toward the vase."
+        }
+      }
+    },
+    {
+      "id": "queens",
+      "narration": "The king shared its gift among three queens, and Kausalya bore Rama.",
+      "durationSec": 5.1,
+      "source": "The king shares what is in it among Kausalya, Sumitra and Kaikeyi (three queens); each conceives; Kausalya bore Rama — [S1] 1.15.2-1.15.5, 1.19.1 (story 22, 23)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-10-queens.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "10-queens",
+          "brief": "The women's apartments in the palace of Ayodhya, the king arriving in joy, rays of light 'illuminating bower and hall'. King Dasharatha, in saffron silk, crimson upper cloth and ruby collar, holds the golden vase in both hands and is pouring the nectar into a cup he offers first to Queen Kausalya, who stands before him with both hands cupped, veiled, in her teal-blue sari with silver border and pearls. Beside her, with hands cupped and eyes shining, wait the two other queens: Sumitra in muted plum silk with pale-gold borders and a slender gold circlet, and Kaikeyi, quick and proud, in forest-green silk with bronze ornaments, each distinct in dress and bearing from Kausalya and from each other and from the king. Their faces brighten 'like lilies when winter's past'. Lamps, flower garlands and lattice windows with warm light streaming in. Medium-wide shot, level with their faces, the vase at the centre. Warm golden light on the vase and the three faces, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.15.4 ('Quick to the ladies' bower he sped, and thus to Queen Kausalya said: This genial nectar take and quaff, he spoke, and gave the lady half'), 1.15.5 (Sumitra, then Kaikeyi, 'a portion yet remaining'), 1.11.4 (their lily faces). Sumitra's and Kaikeyi's looks and clothes are not in the source (design choice; Kausalya follows her sheet). The birth of Rama (1.19.1) is told in the narration, not shown.",
+          "figures": [
+            "Dasharatha",
+            "Kausalya",
+            "Sumitra",
+            "Kaikeyi"
+          ],
+          "clip": false,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby"
+            ]
+          },
+          "animate": "Dasharatha tips the golden vase and hands the cup to Kausalya, who drinks and lowers her eyes in wonder; Sumitra and Kaikeyi step forward with cupped hands, their faces brightening into smiles. Lamp flames glow brighter, flower petals drift in a warm breeze, curtains stir at the lattice, motes of golden light float in the rays, and the camera drifts slowly in."
+        },
+        "title": "KAUSALYA, SUMITRA, KAIKEYI"
+      }
+    },
+    {
+      "id": "golden-vase",
+      "narration": "From that golden vase came the prince whose story is the Ramayana.",
+      "durationSec": 5.1,
+      "source": "What it set in motion (ending): the vase's gift and Rama's birth — [S1] 1.15.2-1.15.5, 1.19.1",
+      "visual": {
+        "type": "clip",
+        "src": "assets/dasharatha-sacrifice/clip-scene-9-vase.mp4",
+        "clipSec": 5,
+        "plan": {
+          "id": "9-vase",
+          "brief": "The sacrificial fire at the climax of the son-rite. A vast, awe-inspiring being steps out of the towering flames: dark-skinned and robed in red, with a rosy glow in his face, a long mane of hair and beard like a lion's, many lucky signs and divine ornaments, a mountain in height and a tiger in his stride, his arms folding to his chest a great vase of gold with a silver lining, brimming (a draught of heavenly nectar). He looks down at the king. Dasharatha, small before him, in saffron silk, crimson upper cloth and gold-and-ruby crown, stands with raised joined hands and upturned face, his lords beside him doing the same; Rishyasringa at the fire, hands raised, calm and sure. Priests shield their eyes. Flames, sparks and a blaze of golden light pour off the being; the sacrificial ground and a dusk sky around. Low camera looking up at the being, the vase glowing at the centre of the frame, his face above it. Gold light on the vase and the being's face, violet-indigo shadows. Faces in the upper two thirds, bottom fifth calm for captions. Source: Valmiki 1.15.2 ('a vast form of awful might ... from forth the sacrificial flame, dark, robed in red, the being came. His voice was drumlike, loud and low, his face suffused with rosy glow. Like a huge lion's mane appeared the long locks of his hair and beard ... his arms embraced in loving hold, like a dear wife, a vase of gold whose silver lining held a draught of nectar'), 1.15.3 (the lord's envoy; the king and nobles raise reverent hands). His name is not stated. Dignified: a divine envoy, not a monster; his red robe must not echo the king's crimson (the being is dark-skinned, in deep red-orange flame-light).",
+          "figures": [
+            "The being from the fire",
+            "Dasharatha",
+            "Rishyasringa"
+          ],
+          "clip": true,
+          "wear": {
+            "Dasharatha": [
+              "royal-dhoti",
+              "royal-upper-cloth",
+              "necklace-gold-ruby",
+              "crown-gold-ruby"
+            ]
+          },
+          "animate": "The vast being steps out of the flames, hair and beard streaming, and lowers the glowing vase toward the king; Dasharatha lifts his joined hands and bows, the nobles bowing beside him, Rishyasringa raising his hands. The fire roars, sparks stream upward, heat-shimmer ripples, robes whip in the updraught, and the camera pushes in slowly toward the vase."
+        }
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "This is Ramayan: The Why.",
+      "durationSec": 5.3
+    }
+  ]
+}
