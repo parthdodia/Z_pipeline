@@ -4,6 +4,9 @@
     "minSec": 35,
     "maxSec": 70,
     "wordsPerSecond": 2.4,
+    "beats": 10,
+    "wordsMin": 130,
+    "wordsMax": 160,
     "maxHookWords": 16,
     "endingShapes": [
       "Mirror",
@@ -18,6 +21,8 @@
     "maxOnScreenWords": 8,
     "maxSentenceWords": 22,
     "maxPaintings": 10,
+    "maxClips": 10,
+    "budgetCredits": 1200,
     "visualTypes": [
       "text",
       "stat",

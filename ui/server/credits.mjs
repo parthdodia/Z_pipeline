@@ -98,3 +98,16 @@ export function usage() {
   }
   return { about: l.about, plans: l.plans ?? [], entries: l.entries, videos: Object.values(titles), balance, reconcile, ledger: LEDGER };
 }
+
+/**
+ * v3.0 budget (2026-12-08): OpenArt credits spent on one video so far (the ledger's openart entries for it),
+ * against the niche's hard cap format.budgetCredits (1,200). Studio refuses an art run whose estimate would
+ * take the video past the cap; the estimate trims first (cheaper paintings, then 9 clips; docs/pipeline-flow.md §3).
+ */
+export function spentOn(slug) {
+  return load().entries.filter((e) => e.kind === "openart" && e.video === slug).reduce((s, e) => s + (Number(e.amount) || 0), 0);
+}
+export function budgetFor(n, slug, cap) {
+  const spent = spentOn(slug);
+  return { spent, cap: cap ?? null, left: cap != null ? cap - spent : null };
+}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type MouseEvent as RMouseEvent } from "react";
 import { marked } from "marked";
 import { api, put, type Card, type Job, type Stage } from "../api";
 import { useLive } from "../live";
@@ -119,7 +119,7 @@ export function CheckLines({ results }: { results?: Job["results"] | null }) {
 }
 
 // ---------- modal / lightbox ----------
-export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Modal({ title, onClose, children, nav }: { title: string; onClose: () => void; children: ReactNode; nav?: ReactNode }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", k);
@@ -128,19 +128,48 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
   return (
     <div className="modal-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal" role="dialog" aria-label={title}>
-        <div className="panel-head"><h2 style={{ margin: 0 }}>{title}</h2><button className="ghost right" onClick={onClose} aria-label="Close">✕</button></div>
+        <div className="panel-head"><h2 style={{ margin: 0 }}>{title}</h2><div className="right modal-nav">{nav}<button className="ghost" onClick={onClose} aria-label="Close">✕</button></div></div>
         {children}
       </div>
     </div>
   );
 }
-export function Lightbox({ src, onClose }: { src: string; onClose: () => void }) {
+/** What a lightbox opens: one picture or clip, and the group it steps through (owner, 2026-12-07). */
+export type Zoom = { src: string; list?: string[] } | null;
+const isVideo = (u: string) => /\.(mp4|webm|mov)(\?|$)/i.test(u);
+const nameOf = (u: string) => decodeURIComponent(u.split("?")[0].split("/").pop() ?? "");
+/** Full-screen picture or clip. With a list, ‹ › (or the arrow keys) step to the previous and next one without closing. */
+export function Lightbox({ src, list, onClose }: { src: string; list?: string[]; onClose: () => void }) {
+  const items = list?.length ? list : [src];
+  const [i, setI] = useState(() => Math.max(0, items.indexOf(src)));
+  const n = items.length;
+  const go = (d: number) => setI((x) => (x + d + n) % n);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      else if (n > 1 && e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      else if (n > 1 && e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [onClose]);
-  return <div className="lightbox" onClick={onClose}><img src={src} alt="" /></div>;
+  }, [onClose, n]);
+  const cur = items[i] ?? src;
+  const stop = (e: RMouseEvent) => e.stopPropagation();
+  return (
+    <div className="lightbox" onClick={onClose}>
+      {isVideo(cur)
+        ? <video key={cur} src={cur} controls autoPlay loop muted onClick={stop} />
+        : <img src={cur} alt="" />}
+      {n > 1 && <>
+        <button className="lb-nav lb-prev" aria-label="Previous" title="Previous (←)" onClick={(e) => { stop(e); go(-1); }}>‹</button>
+        <button className="lb-nav lb-next" aria-label="Next" title="Next (→)" onClick={(e) => { stop(e); go(1); }}>›</button>
+      </>}
+      <div className="lb-bar" onClick={stop}>
+        <span className="mono">{nameOf(cur)}</span>{n > 1 && <span className="faint"> · {i + 1} of {n}</span>}
+        <button className="ghost" aria-label="Close" title="Close (Esc)" onClick={onClose}>✕</button>
+      </div>
+    </div>
+  );
 }
 
 // ---------- editors ----------

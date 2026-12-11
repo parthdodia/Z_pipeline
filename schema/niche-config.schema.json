@@ -20,7 +20,7 @@
     "names": {
       "type": "object",
       "additionalProperties": false,
-      "description": "How Studio handles the names in an approved script (the web check runs either way).",
+      "description": "Pre-v3.0 videos only: how Studio handles the names in an approved hooks-format script. v3.0 videos: the high-confidence respellings are always applied and the owner reviews them on the Script card.",
       "properties": {
         "autoApprove": {
           "type": "boolean",
@@ -52,28 +52,12 @@
         },
         "maxHookWords": {
           "type": "integer",
-          "minimum": 3
+          "minimum": 3,
+          "description": "Pre-v3.0 scripts only (hook and ending options; videos made before 2026-12-08 keep these rules, new videos use the 10-beat format). Longest hook in words."
         },
         "verseOnScreen": {
           "type": "boolean",
-          "description": "The approved dossier's verse (## The verse) must appear on screen once, in the scene of its beat (title = first half-verse, caption = second); validate-storyboard errors when it is missing (ramayan, owner 2026-11-27 / 2026-11-30)."
-        },
-        "hookStartsWith": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Every hook must be one question starting with this word (check-script errors otherwise), e.g. \"Why\" for a series named after the question (ramayan, owner 2026-11-30)."
-        },
-        "endingShapes": {
-          "type": "array",
-          "minItems": 3,
-          "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 },
-          "description": "The ending shapes this niche writes (the menu is in its script-guide). /draft offers one ending in each shape (\"1. [Mirror] ...\" under ## Endings); the owner picks one (## Chosen ending) and the narration ends with it (ramayan, owner 2026-12-01)."
-        },
-        "maxEndingWords": {
-          "type": "integer",
-          "minimum": 4,
-          "description": "Longest ending option in words (check-script: an error for the chosen one, a warning for the others)."
+          "description": "The fact sheet's verse (ramayan: the quote, a Sanskrit shloka; older videos: the dossier's ## The verse) must appear on screen once, in the scene of its beat (title = first half-verse, caption = second); validate-storyboard errors when it is missing (ramayan, owner 2026-11-27 / 2026-11-30)."
         },
         "maxOnScreenWords": {
           "type": "integer",
@@ -104,6 +88,57 @@
           "minimum": 1,
           "maximum": 40,
           "description": "Most distinct paintings a storyboard plan may ask for (painted niches). Left out: no limit."
+        },
+        "style": {
+          "enum": ["beats", "story"],
+          "description": "How scripts are written (owner, 2026-12-10). beats (the default): exactly format.beats beats with fixed roles. story: no fixed beats; the true story from the fact sheet told straight, one paragraph per scene, at most maxPaintings (or beats) paragraphs; no spoken comment question or \"you\" beat."
+        },
+        "beats": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 20,
+          "description": "v3.0 (2026-12-08): the script has exactly this many beats (one paragraph each under ## Narration); one beat = one painting = one clip. check-script enforces it."
+        },
+        "wordsMin": {
+          "type": "integer",
+          "minimum": 10,
+          "description": "v3.0: fewest narration words (130 for the 10-beat format)."
+        },
+        "wordsMax": {
+          "type": "integer",
+          "minimum": 10,
+          "description": "v3.0: most narration words (160 for the 10-beat format)."
+        },
+        "budgetCredits": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "v3.0: hard cap of OpenArt credits per video (sheets + wardrobes + paintings + clips). Estimated before any spend; a run that would go over is refused."
+        },
+        "maxClips": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "v3.0: most AI clips per video (one per beat)."
+        },
+        "hookStartsWith": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pre-v3.0 scripts only (hook and ending options; videos made before 2026-12-08 keep these rules, new videos use the 10-beat format). Every hook must be one question starting with this word (check-script errors otherwise), e.g. \"Why\" for a series named after the question (ramayan, owner 2026-11-30)."
+        },
+        "endingShapes": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Pre-v3.0 scripts only (hook and ending options; videos made before 2026-12-08 keep these rules, new videos use the 10-beat format). The ending shapes this niche writes (the menu is in its script-guide). /draft offers one ending in each shape (\"1. [Mirror] ...\" under ## Endings); the owner picks one (## Chosen ending) and the narration ends with it (ramayan, owner 2026-12-01)."
+        },
+        "maxEndingWords": {
+          "type": "integer",
+          "minimum": 4,
+          "description": "Pre-v3.0 scripts only (hook and ending options; videos made before 2026-12-08 keep these rules, new videos use the 10-beat format). Longest ending option in words (check-script: an error for the chosen one, a warning for the others)."
         }
       }
     },

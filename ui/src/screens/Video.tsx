@@ -11,35 +11,45 @@ import { StoryboardTab } from "./video/Storyboard";
 import { VoiceTab, PreviewTab } from "./video/VoicePreview";
 import { FinalTab } from "./video/Final";
 
-/** Final, Kit and Uploaded share one card on a video page (the other cards use the stage labels from the server). */
-export const CARD_LABEL: Record<string, string> = { final: "Final Kit", kit: "Final Kit", uploaded: "Final Kit" };
-/** Kit and Uploaded live under the Final Kit card. */
-const MERGED_INTO_FINAL = ["kit", "uploaded"];
-/** Names live on the Script card (owner, 2026-11-26). */
-const MERGED_INTO_SCRIPT = ["names"];
-
 /**
- * The cards across the top of a video page are the only way to switch views: Overview first, then
- * one per stage, with Final, Kit and Uploaded shown as one Final Kit card (its state is the first of
- * the three that is not done yet).
+ * v3.0 video page timeline (2026-12-08): Overview, Idea, Fact sheet, Script, Art, Sound & Preview, Final Kit.
+ * Each card groups stages; its state is the first of its stages that is not done yet. Art and Sound & Preview
+ * have sub-views (the plan, the scenes and clips grid, the filled storyboard; the sound, the preview).
  */
+const GROUPS: { key: string; label?: string; stages: string[]; subs?: { key: string; label: string; stages: string[] }[] }[] = [
+  { key: "idea", stages: ["idea"] },
+  { key: "sources", label: "Fact sheet", stages: ["sources"] },
+  { key: "script", stages: ["script", "names"] },
+  { key: "art", label: "Art", stages: ["storyboard", "art", "clips", "fill"], subs: [
+    { key: "storyboard", label: "Scene plan", stages: ["storyboard"] },
+    { key: "art", label: "Scenes & clips (gates 2 and 3)", stages: ["art", "clips"] },
+    { key: "fill", label: "Storyboard (filled)", stages: ["fill"] },
+  ] },
+  { key: "voice", label: "Sound & Preview", stages: ["voice", "preview"], subs: [
+    { key: "voice", label: "Sound", stages: ["voice"] },
+    { key: "preview", label: "Preview (gate 4)", stages: ["preview"] },
+  ] },
+  { key: "final", label: "Final Kit", stages: ["final", "kit", "uploaded"] },
+];
+/** The card a stage (or an old link's tab) belongs to. */
+export const groupOf = (tab: string) => GROUPS.find((g) => g.key === tab || g.stages.includes(tab))?.key ?? tab;
+/** The sub-view a stage opens inside its card. */
+const subOf = (tab: string) => { for (const g of GROUPS) for (const s of g.subs ?? []) if (s.key === tab || s.stages.includes(tab)) return s.key; return null; };
+const openIn = (stages: any[]) => stages.find((s) => s.state !== "done" && s.state !== "skipped");
+
 function cardsFor(v: any) {
   const stages: any[] = v.stages;
-  const finalGroup = stages.filter((s) => s.key === "final" || MERGED_INTO_FINAL.includes(s.key));
-  const open = finalGroup.find((s) => s.state !== "done" && s.state !== "skipped");
-  const finalCard = open ?? finalGroup[finalGroup.length - 1];
-  // the Script card shows the script's state until it is approved, then the names' state
-  const scriptGroup = stages.filter((s) => s.key === "script" || MERGED_INTO_SCRIPT.includes(s.key));
-  const scriptCard = scriptGroup.find((s) => s.state !== "done" && s.state !== "skipped") ?? scriptGroup[0];
   const needs = v.needsYou ?? 0;
   return [
     { key: "overview", label: "Overview", cls: "overview", st: needs ? `${needs} need${needs === 1 ? "s" : ""} you` : "Summary", title: v.next },
-    ...stages.filter((s) => !MERGED_INTO_FINAL.includes(s.key) && !MERGED_INTO_SCRIPT.includes(s.key)).map((s) => {
-      const shown = s.key === "final" && finalCard ? finalCard : s.key === "script" && scriptCard ? scriptCard : s;
-      const part = shown.key !== s.key ? shown.label : null; // e.g. "Kit" when the final is done but the kit is not
-      return { key: s.key, label: CARD_LABEL[s.key] ?? s.label, cls: shown.state,
-        st: part ? `${part} · ${stateLabel(shown)}` : stateLabel(shown), title: part ? `${part}: ${shown.detail}` : shown.detail };
-    }),
+    ...GROUPS.map((g) => {
+      const mine = stages.filter((s) => g.stages.includes(s.key));
+      if (!mine.length) return null;
+      const shown = openIn(mine) ?? mine[mine.length - 1];
+      const label = g.label ?? mine[0].label;
+      const part = mine.length > 1 && shown.label !== label ? shown.label : null;
+      return { key: g.key, label, cls: shown.state, st: part ? `${part} · ${stateLabel(shown)}` : stateLabel(shown), title: part ? `${part}: ${shown.detail}` : shown.detail };
+    }).filter(Boolean) as { key: string; label: string; cls: string; st: string; title: string }[],
   ];
 }
 
@@ -75,17 +85,19 @@ export default function VideoPage() {
     setWriteLock(locked ? "This video is uploaded, so its page is read-only. Click Reopen at the top of the page to change it." : null);
     return () => setWriteLock(null);
   }, [locked]);
-  if (error) return <div className="col"><div className="callout err">{error}</div><Link to="/">Back to the board</Link></div>;
+  if (error) return <div className="col"><div className="callout err">{error}</div><Link to="/board">Back to the board</Link></div>;
   if (!v) return <div className="muted">Loading…</div>;
   const go = (t: string) => nav(`/video/${niche}/${slug}/${t}`);
-  // old links (…/kit, …/uploaded) open the Final Kit card, …/names the Script card
-  const view = MERGED_INTO_FINAL.includes(tab) ? "final" : MERGED_INTO_SCRIPT.includes(tab) ? "script" : tab;
+  // a stage key in the link (…/clips, …/names, …/kit) opens its card, and its sub-view inside that card
+  const view = tab === "overview" ? "overview" : groupOf(tab);
+  const group = GROUPS.find((g) => g.key === view);
+  const sub = group?.subs ? (subOf(tab) ?? group.subs[0].key) : null;
   const p = { v, reload, niche, slug };
   return (
     <div>
       <div className="video-head">
         <div className="col" style={{ gap: 4 }}>
-          <div className="small muted"><Link to="/">Board</Link> / {niche}</div>
+          <div className="small muted"><Link to="/board">Board</Link> / {niche}</div>
           <h1>{v.title}</h1>
           <div className="row small muted">
             <code>{slug}</code>
@@ -112,15 +124,23 @@ export default function VideoPage() {
         </div>
       )}
       <div className={locked ? "finished" : undefined}>
+      {group?.subs && (
+        <div className="row" role="tablist" aria-label={`${group.label} views`} style={{ gap: 6, margin: "0 0 10px" }}>
+          {group.subs.map((x) => {
+            const st = openIn(v.stages.filter((s: any) => x.stages.includes(s.key))) ?? v.stages.find((s: any) => x.stages.includes(s.key));
+            return <button key={x.key} role="tab" aria-selected={x.key === sub} className={`small ${x.key === sub ? "primary" : ""}`} onClick={() => go(x.key)} title={st?.detail}>{x.label}{st ? ` · ${stateLabel(st)}` : ""}</button>;
+          })}
+        </div>
+      )}
       {view === "overview" && <OverviewTab {...p} />}
       {view === "idea" && <IdeaTab {...p} />}
       {view === "sources" && <LoreTab {...p} />}
       {view === "script" && <ScriptTab {...p} />}
-      {view === "art" && <ArtTab {...p} />}
-      {view === "storyboard" && <StoryboardTab {...p} mode="plan" />}
-      {view === "fill" && <StoryboardTab {...p} mode="fill" />}
-      {view === "voice" && <VoiceTab {...p} />}
-      {view === "preview" && <PreviewTab {...p} />}
+      {view === "art" && sub === "art" && <ArtTab {...p} />}
+      {view === "art" && sub === "storyboard" && <StoryboardTab {...p} mode="plan" />}
+      {view === "art" && sub === "fill" && <StoryboardTab {...p} mode="fill" />}
+      {view === "voice" && sub === "voice" && <VoiceTab {...p} />}
+      {view === "voice" && sub === "preview" && <PreviewTab {...p} />}
       {view === "final" && <FinalTab {...p} />}
       </div>
     </div>

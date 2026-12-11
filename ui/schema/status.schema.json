@@ -79,7 +79,7 @@
             },
             "basis": {
               "$ref": "#/definitions/hash",
-              "description": "Hash of the lore dossier the script was approved against (when the video has one)."
+              "description": "Hash of the fact sheet (older videos: the lore dossier) the script was approved against."
             }
           }
         },
@@ -134,7 +134,11 @@
             "waived": {
               "type": "object",
               "description": "Characters the owner approved for this video without a character sheet or without wardrobe items the plan names (Art card, Approve column): character folder name -> \"approved\".",
-              "additionalProperties": { "enum": ["approved"] }
+              "additionalProperties": {
+                "enum": [
+                  "approved"
+                ]
+              }
             },
             "wardrobes": {
               "type": "object",
@@ -163,7 +167,8 @@
             "basis": {
               "$ref": "#/definitions/hash"
             }
-          }
+          },
+          "description": "v2.x approval kept as history; v3.0 has no gate for it."
         },
         "preview": {
           "type": "object",
@@ -208,7 +213,7 @@
             "approvedAt",
             "hash"
           ],
-          "description": "The owner's approval of the lore dossier (ideas/<niche>/<slug>.sources.md), with its hash.",
+          "description": "v2.x approval kept as history; v3.0 has no gate for it. The owner's approval of the lore dossier (ideas/<niche>/<slug>.sources.md), with its hash.",
           "properties": {
             "approvedAt": {
               "$ref": "#/definitions/stamp"
@@ -218,6 +223,44 @@
             },
             "by": {
               "type": "string"
+            }
+          }
+        },
+        "scenes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "approvedAt"
+          ],
+          "description": "v3.0 gate 2: the scene paintings approved together in one grid (also written to art.paintings, sheets and wardrobes for older code).",
+          "properties": {
+            "approvedAt": {
+              "$ref": "#/definitions/stamp"
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "clips": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "approvedAt"
+          ],
+          "description": "v3.0 gate 3: the clips approved together in one grid (also written to art.clips and art.approvedAt).",
+          "properties": {
+            "approvedAt": {
+              "$ref": "#/definitions/stamp"
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         }
@@ -258,7 +301,7 @@
     },
     "results": {
       "type": "array",
-      "description": "How the video did, typed by the owner from YouTube Studio / Instagram Insights (about 7 days after upload). Feeds hook and topic choices.",
+      "description": "How the video did, typed by the owner on the Uploaded page (the day-7 log, v3.0). Feeds hook and topic choices; the weakest beat feeds /draft.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -304,6 +347,23 @@
           },
           "at": {
             "$ref": "#/definitions/stamp"
+          },
+          "day": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Days after upload when the numbers were read (v3.0: the day-7 log)."
+          },
+          "viewedVsSwipedPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "YouTube Shorts 'viewed vs swiped away' (% viewed)."
+          },
+          "weakestBeat": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "The beat where viewers drop off most (from the retention graph); read by /draft."
           }
         }
       }
@@ -358,11 +418,32 @@
           "type": "object",
           "additionalProperties": false,
           "description": "The tune the owner approved for this video (Music card), by file name in renderer/public/assets/<slug>/; a new tune in use needs approving again.",
-          "required": ["file", "approvedAt"],
+          "required": [
+            "file",
+            "approvedAt"
+          ],
           "properties": {
-            "file": { "type": "string", "pattern": "^music-[\\w.-]+\\.(wav|mp3|ogg)$" },
-            "approvedAt": { "$ref": "#/definitions/stamp" }
+            "file": {
+              "type": "string",
+              "pattern": "^music-[\\w.-]+\\.(wav|mp3|ogg)$"
+            },
+            "approvedAt": {
+              "$ref": "#/definitions/stamp"
+            }
           }
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "v3.0 per-video voice settings (Sound card).",
+      "properties": {
+        "speed": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2,
+          "description": "Voice speed for this video only; passed to make_voice.py --speed. The niche's config speed is used when absent."
         }
       }
     }

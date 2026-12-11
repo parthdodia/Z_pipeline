@@ -1,0 +1,25 @@
+{
+  "title": "File:Rain against the window.ogg",
+  "query": "rain",
+  "rank": 11,
+  "seconds": 81.7,
+  "mb": 1.2,
+  "page": "https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Rain_against_the_window.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "mime": "application/ogg",
+  "licence": "pd",
+  "licenceName": "Public domain",
+  "licenceUrl": null,
+  "pdTemplates": [
+    "PD-Layout",
+    "PD-author",
+    "PD-pdsounds.org"
+  ],
+  "author": "cori",
+  "credit": "http://www.pdsounds.org/audio/download/600/july-rain08.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_against_the_window Transferred by Fæ",
+  "description": "Title Rain against the Window Artist cori Original mp3 data Length:1:21 minutes (1.25 MB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags England, Rain, Weather, Wind, Window Type Single Subject, Natural PDSounds record number 600 Comment A typical English summer day ... the sound of rain lashing agai",
+  "target": "rain",
+  "file": "Rain_against_the_window.ogg",
+  "downloadedAt": "2026-12-11T03:42:32.532Z",
+  "sha256": "85be295e9936fbf003ae5dbc0e106b77e60854ea4b19bfb7b232420f291a737e"
+}

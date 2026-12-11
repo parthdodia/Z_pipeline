@@ -1,9 +1,11 @@
 ---
 name: publish
-description: Build the upload kit for a finished video - the lore description (the whole story), the YouTube title, brief description, tags and settings, the Instagram caption, and two thumbnails - in its FinalCut folder, then wait for approval.
+description: Build the upload kit for a finished video - the lore description (the whole story), the YouTube title, brief description, tags and settings, the Instagram caption, and two thumbnails - in its FinalCut folder, then wait at gate 5 (the kit). Adds empty day-7 results fields for the Uploaded page.
 argument-hint: <storyboards/slug.voiced.storyboard.json>
 disable-model-invocation: true
 ---
+
+**Old videos keep their old rules (owner, 2026-12-08).** v3.0 is for new videos only. For a video made before it (its script has `## Hooks` hook options, or, before it has a script, its `ideas/<niche>/<slug>.sources.md` is the long lore dossier rather than a 1-page fact sheet), follow [legacy-v2.md](legacy-v2.md) in this folder, the skill as it was before v3.0, instead of these steps. Never rewrite an old video in the v3.0 format.
 
 Voiced storyboard: `$0`. Run after `/produce` has rendered the final.
 
@@ -16,8 +18,8 @@ The kit has three boxes (owner, 2026-11-26): the **lore description** (the whole
 video's record and reused for the long-form video), and the **YouTube** and **Instagram** text,
 which stay brief and are based on the script (the long-form videos carry the details).
 
-**The verse block** (only when the approved dossier has a `## The verse` section with a verse; the
-ramayan niche, owner 2026-11-26). Copy it from the dossier exactly, never from memory and never
+**The verse block** (only when the fact sheet, or an older video's dossier, has a `## The verse` section with a verse; the
+ramayan niche, owner 2026-11-26). Copy it from the fact sheet exactly, never from memory and never
 retyped from another site:
 ```
 <the verse in Devanagari, its two lines as two lines, ending ॥>
@@ -25,11 +27,18 @@ retyped from another site:
 — Valmiki Ramayana, <Kanda name> Kanda <sarga>.<shloka>
 
 "<Griffith's lines>" (tr. Ralph T. H. Griffith, 1870-74)
-What it means: <the dossier's Meaning, in one or two plain sentences>
+What it means: <the fact sheet's Meaning, in one or two plain sentences>
 ```
-The `📜 Sources:` line then also names `Sanskrit text: Wikisource`. If the dossier says "none", or has
+The `📜 Sources:` line then also names `Sanskrit text: Wikisource`. If the fact sheet says "none", or has
 no verse section, there is no verse block. (In the YouTube description the block comes after the title
 line and is spaced out with blank lines: see step 4.)
+
+**The opening emoji (owner, 2026-12-07).** The title line of the lore description, the YouTube description
+and the Instagram caption starts with one emoji. 📜 belongs to the ramayan niche (and stays the default where a
+niche's `niche.md` says nothing). A niche whose `niche.md` has an "Opening emoji" rule (slavic) uses one emoji
+for that tale instead: its key image, true to the fact sheet (Baba Yaga 🔥 for the fire she gives). The same emoji
+opens all three title lines of one video; the `📜 Sources:` line keeps its scroll. Name the emoji in your
+summary so the owner can change it.
 
 3. **Lore description** (the whole story, its title, its hashtags; under 5,000 characters):
    - First line: the title (step 2). Blank line. Then the verse block, if there is one, and a blank
@@ -40,20 +49,21 @@ line and is spaced out with blank lines: see step 4.)
      fine), roughly 2,000-3,500 characters. It is NOT the narration reworded: do not reuse the
      script's sentences or phrasing, and include the scenes the 60-second video had to skip
      (who they were, where, the warning or setup, what each side did, what exactly happened at
-     the end). Every detail must come from the primary source. When the video has a lore dossier
-     (`ideas/<niche>/<slug>.sources.md`, approved before the script), retell its story in fresh words
-     and use only what it has, opening its linked pages only to check a detail. Without one, read
+     the end). Every detail must come from the primary source. When the video has a fact sheet
+     (`ideas/<niche>/<slug>.sources.md`; older videos: the lore dossier), retell its story in fresh words
+     and use only what it and its cited sources have (the fact sheet is one page: open its linked primary
+     passages, `scripts/sources/show.mjs`, for the scenes it compresses). Without one, read
      the full passage named in the script's Sources (e.g. the Perseus pages it links). Keep only what
      the text says; nothing from memory. Label later retellings as retellings, exactly as the video does.
    - The video's closing line, quoted as its message (not a new claim).
-   - `📜 Sources:` one line naming the texts and chapters (the dossier's Sources when there is one, else the script's).
+   - `📜 Sources:` one line naming the texts and chapters (the fact sheet's Sources when there is one, else the script's).
    - About 20-25 hashtags, the three most important first, `#TheLoreScroll` among them.
 4. **YouTube description** (owner's rule, 2026-11-26: brief, based on the script), about 800-1,400
    characters plus the verse block. **Always this exact layout** (owner's final, 2026-11-30; the
    reference is the DESCRIPTION in `FinalCut/17-vishnu/upload-details.txt`), one blank line between
    blocks:
    ```
-   📜 <Name> — <Video title in the channel's words> | The Lore Scroll
+   <emoji> <Name> — <Video title in the channel's words> | The Lore Scroll      (📜 in ramayan; see "The opening emoji")
 
    <verse, Devanagari, each half-verse on its own line, as in the dossier>      (verse block: only when
                                                                                   the dossier has one)
@@ -124,5 +134,7 @@ line and is spaced out with blank lines: see step 4.)
    link the channel's long-form video on this lore when there is one), INSTAGRAM (cover, caption).
    When the owner asks to rewrite one box only, change that section and nothing else.
 9. Add or update the video's row in `FinalCut/README.md`.
-10. Show me the title, both thumbnails and the file path. **Stop and wait** for my OK or changes.
-   Uploading is mine to do; never post anything.
+9b. **No results block in the kit** (owner, 2026-12-10): the Instagram caption ends with its hashtags, and the file ends
+   there. Day-7 results are recorded only on Studio's Uploaded page (the status file's `results`).
+10. Show me the title, both thumbnails and the file path. This is **gate 5 (upload kit)**. **Stop and wait**
+   for my OK or changes. Uploading is mine to do; never post anything.

@@ -3,18 +3,26 @@
 //
 // Brings a finished AI clip (image-to-video from an approved painting) into the pipeline:
 // 1. downloads it to art/videos/<slug>/clips/<name>.mp4 (the kept source),
-// 2. re-encodes it with a keyframe on every frame (scripts/video/make_seekable.mjs; the
+//    streamed to disk with a 120 s timeout and a 200 MB cap,
+// 2. validates it (real MP4, video track, 1-10 s, no audio track) before anything is copied,
+// 3. re-encodes it with a keyframe on every frame (scripts/video/make_seekable.mjs; the
 //    download is kept in clips/originals/), which the renderer needs,
-// 3. copies it to renderer/public/assets/<slug>/<name>.mp4 for the storyboard,
-// 4. writes clips/<name>-frames.jpg (5 frames side by side) to review the clip by eye,
-// 5. prints the "clip" visual to paste into the storyboard (src + clipSec).
+// 4. copies it to renderer/public/assets/<slug>/<name>.mp4 for the storyboard,
+// 5. writes clips/<name>-frames.jpg (5 frames side by side) to review the clip by eye,
+// 6. appends one provenance line to art/videos/<slug>/art-notes.md,
+// 7. prints the "clip" visual to paste into the storyboard (src + clipSec).
 // Never overwrites: stops if either file already exists (name a new version -v2, -v3, ...).
 //   node scripts/art/fetch_clip.mjs --frames <slug> <name>   makes only the frame sheet for a clip fetched earlier.
-import { copyFileSync, existsSync, mkdirSync, writeFileSync, statSync, readdirSync, mkdtempSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, writeFileSync, appendFileSync, unlinkSync, statSync, readdirSync, mkdtempSync, rmSync, createWriteStream, openSync, readSync, closeSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
+import { pipeline } from "node:stream/promises";
+import { Readable, Transform } from "node:stream";
 import { ROOT, mp4Seconds, mp4Keyframes } from "../lib.mjs";
+
+const MAX_BYTES = 200 * 1024 * 1024; // 200 MB download cap
+const DOWNLOAD_TIMEOUT_MS = 120_000; // 120 s download timeout
 
 /** 5 frames of a clip in one labelled JPG (Remotion's ffmpeg grabs them, the project's Python tiles them). */
 function frameSheet(clip, sec, out) {
@@ -51,6 +59,113 @@ function frameSheet(clip, sec, out) {
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 }
 
+/** Stream a download to disk with a timeout and a size cap; on failure the partial file is deleted. */
+async function downloadToFile(url, dest) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) { console.error(`ERROR download failed: HTTP ${res.status}`); process.exit(1); }
+    const len = res.headers.get("content-length");
+    if (len && Number(len) > MAX_BYTES) {
+      console.error(`ERROR download too large: ${(Number(len) / 1024 / 1024).toFixed(1)} MB exceeds the 200 MB limit`);
+      process.exit(1);
+    }
+    if (!res.body) { console.error("ERROR download failed: no response body"); process.exit(1); }
+    let received = 0;
+    const counter = new Transform({
+      transform(chunk, _enc, cb) {
+        received += chunk.length;
+        if (received > MAX_BYTES) cb(new Error(`download exceeds the 200 MB limit (${(received / 1024 / 1024).toFixed(1)} MB received)`));
+        else cb(null, chunk);
+      },
+    });
+    await pipeline(Readable.fromWeb(res.body), counter, createWriteStream(dest));
+  } catch (e) {
+    try { if (existsSync(dest)) unlinkSync(dest); } catch { /* partial file already gone */ }
+    if (e?.name === "AbortError") console.error("ERROR download timed out after 120 seconds");
+    else console.error(`ERROR download failed: ${e?.message ?? e}`);
+    process.exit(1);
+  } finally { clearTimeout(timer); }
+}
+
+/** ffprobe: Remotion's bundled one if present, else the system ffprobe. Returns null if none is available. */
+function findFfprobe() {
+  const rem = join(ROOT, "renderer", "node_modules", "@remotion");
+  const comp = existsSync(rem) ? readdirSync(rem).find((d) => d.startsWith("compositor-")) : null;
+  const bundled = comp && [join(rem, comp, "ffprobe.exe"), join(rem, comp, "ffprobe")].find(existsSync);
+  return bundled || "ffprobe";
+}
+
+/** Probe a clip with ffprobe. Returns { duration, width, height, frames, hasVideo, hasAudio } or null if ffprobe is unavailable. */
+function probeClip(file) {
+  const r = spawnSync(findFfprobe(), ["-v", "error", "-show_entries", "stream=index,codec_type,codec_name,width,height,nb_frames", "-show_entries", "format=duration", "-of", "json", file], { encoding: "utf8" });
+  if (r.error) {
+    if (r.error.code === "ENOENT") console.log("WARN  ffprobe not available; skipping ffprobe validation");
+    else console.log(`WARN  ffprobe could not run (${r.error.message}); skipping ffprobe validation`);
+    return null;
+  }
+  if (r.status !== 0) { console.error(`ERROR ffprobe could not read ${file.slice(ROOT.length + 1)}`); process.exit(1); }
+  let data;
+  try { data = JSON.parse(r.stdout); } catch { console.error("ERROR ffprobe returned output that could not be parsed"); process.exit(1); }
+  const streams = data.streams ?? [];
+  const video = streams.find((s) => s.codec_type === "video");
+  const duration = data.format?.duration ? parseFloat(data.format.duration) : null;
+  const frames = video?.nb_frames && video.nb_frames !== "N/A" ? Number(video.nb_frames) : null;
+  return {
+    duration: Number.isFinite(duration) ? duration : null,
+    width: video?.width ?? null,
+    height: video?.height ?? null,
+    frames: Number.isFinite(frames) ? frames : null,
+    hasVideo: !!video,
+    hasAudio: streams.some((s) => s.codec_type === "audio"),
+  };
+}
+
+/** Validate a downloaded clip before it is copied anywhere. Returns the ffprobe result (or null). */
+function validateClip(file) {
+  const fd = openSync(file, "r");
+  try {
+    const head = Buffer.alloc(12);
+    readSync(fd, head, 0, 12, 0);
+    if (head.indexOf("ftyp") !== 4) { console.error("ERROR the download is not an MP4 file"); process.exit(1); }
+  } finally { closeSync(fd); }
+  const probe = probeClip(file);
+  if (!probe) return null;
+  if (!probe.hasVideo) { console.error("ERROR the clip has no video track"); process.exit(1); }
+  if (probe.hasAudio) { console.error("ERROR the clip has an audio track; PixVerse clips must have no audio"); process.exit(1); }
+  if (probe.duration != null && (probe.duration < 1 || probe.duration > 10)) {
+    console.error(`ERROR the clip is ${probe.duration.toFixed(2)}s; expected 1-10 seconds`);
+    process.exit(1);
+  }
+  if (probe.width && probe.height && !((probe.width === 720 && probe.height === 1280) || (probe.width === 1280 && probe.height === 720))) {
+    console.log(`WARN  clip resolution is ${probe.width}x${probe.height}; expected 720x1280 or 1280x720`);
+  }
+  return probe;
+}
+
+/** Duration (seconds) and frame count, from the manual MP4 parser with an ffprobe fallback. Never throws. */
+function clipInfo(file, probe) {
+  let sec = null;
+  let frames = null;
+  try { sec = Math.round(mp4Seconds(file) * 1000) / 1000; } catch { console.log("WARN  manual MP4 duration parser failed; using ffprobe duration"); }
+  try { frames = mp4Keyframes(file).frames; } catch { console.log("WARN  manual MP4 keyframe parser failed; frame count from ffprobe if available"); }
+  if (sec == null && probe?.duration != null) sec = Math.round(probe.duration * 1000) / 1000;
+  if (frames == null && probe?.frames != null) frames = probe.frames;
+  if (sec == null) { console.error("ERROR could not read the clip duration (MP4 parser and ffprobe both failed)"); process.exit(1); }
+  return { sec, frames };
+}
+
+/** Append one provenance line to art-notes.md (created with a short header only if it does not exist). */
+function appendProvenance(artDir, name, url, sec, frames, mb) {
+  const notes = join(artDir, "art-notes.md");
+  try {
+    if (!existsSync(notes)) writeFileSync(notes, "# Art notes\n\n");
+    const date = new Date().toISOString().slice(0, 10);
+    appendFileSync(notes, `- ${date} clip ${name}: ${url} — ${sec}s, ${frames ?? "unknown"} frames, ${mb} MB\n`);
+  } catch (e) { console.log(`WARN  could not append provenance to art-notes.md (${e?.message ?? e})`); }
+}
+
 // --frames <slug> <name>: only make the frame sheet for a clip fetched earlier (never overwrites it)
 if (process.argv[2] === "--frames") {
   const [, fslug, fname] = process.argv.slice(2);
@@ -60,7 +175,8 @@ if (process.argv[2] === "--frames") {
   const out = join(ROOT, "art", "videos", fslug, "clips", `${fname}-frames.jpg`);
   if (!existsSync(clip)) { console.error(`ERROR no clip art/videos/${fslug}/clips/${fname}.mp4`); process.exit(1); }
   if (existsSync(out)) { console.log(`OK    art/videos/${fslug}/clips/${fname}-frames.jpg already exists`); process.exit(0); }
-  if (!frameSheet(clip, mp4Seconds(clip), out)) process.exit(1);
+  const { sec } = clipInfo(clip, probeClip(clip));
+  if (!frameSheet(clip, sec, out)) process.exit(1);
   console.log(`Frames  art/videos/${fslug}/clips/${fname}-frames.jpg`);
   process.exit(0);
 }
@@ -82,12 +198,11 @@ for (const p of [keep, asset]) {
   if (existsSync(p)) { console.error(`ERROR ${p.slice(ROOT.length + 1)} already exists; use a new name (e.g. ${name}-v2)`); process.exit(1); }
 }
 
-const res = await fetch(url);
-if (!res.ok) { console.error(`ERROR download failed: HTTP ${res.status}`); process.exit(1); }
-const buf = Buffer.from(await res.arrayBuffer());
-if (buf.indexOf("ftyp") !== 4) { console.error("ERROR the download is not an MP4 file"); process.exit(1); }
 mkdirSync(clipDir, { recursive: true });
-writeFileSync(keep, buf);
+await downloadToFile(url, keep);
+
+// Validate before anything is copied: a bad clip stops here, the download is kept for inspection.
+const probe = validateClip(keep);
 
 const fix = spawnSync(process.execPath, [join(ROOT, "scripts", "video", "make_seekable.mjs"), keep], { stdio: "inherit" });
 if (fix.status !== 0) { console.error("ERROR make_seekable failed; the download is kept, nothing was copied to the assets"); process.exit(1); }
@@ -95,14 +210,15 @@ if (fix.status !== 0) { console.error("ERROR make_seekable failed; the download 
 mkdirSync(assetDir, { recursive: true });
 copyFileSync(keep, asset);
 
-const sec = Math.round(mp4Seconds(asset) * 1000) / 1000;
-const k = mp4Keyframes(asset);
+const { sec, frames: frameCount } = clipInfo(asset, probe);
 const mb = (statSync(asset).size / 1024 / 1024).toFixed(1);
 
 // Frame sheet for review (a clip can't be watched by Claude): 5 frames side by side, timed labels.
 const frames = join(clipDir, `${name}-frames.jpg`);
 const sheet = frameSheet(keep, sec, frames);
+appendProvenance(artDir, name, url, sec, frameCount, mb);
 console.log(`\nKept    art/videos/${slug}/clips/${name}.mp4`);
 console.log(sheet ? `Frames  art/videos/${slug}/clips/${name}-frames.jpg` : "Frames  (not made; see the warning above)");
-console.log(`Asset   renderer/public/assets/${slug}/${name}.mp4  (${sec}s, ${k.frames} frames, ${mb} MB)`);
+console.log(`Asset   renderer/public/assets/${slug}/${name}.mp4  (${sec}s, ${frameCount ?? "unknown"} frames, ${mb} MB)`);
 console.log(`Visual  ${JSON.stringify({ type: "clip", src: `assets/${slug}/${name}.mp4`, clipSec: sec })}`);
+console.log("Reminder log the 70-credit PixVerse cost for this clip in docs/credits-ledger.json (and art-notes.md).");

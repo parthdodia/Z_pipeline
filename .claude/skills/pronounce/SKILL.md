@@ -1,16 +1,24 @@
 ---
 name: pronounce
-description: Check and fix how the voice says names. Tests respellings, plays a numbered comparison to the owner, and saves the owner's pick so every later voice run uses it. Use when the owner runs /pronounce, asks to fix, change or test how a word is pronounced, and ALWAYS before a voice step when a script has Hindu or Sanskrit (or any other non-English) names that are not checked yet.
+description: Check and fix how the voice says names. Tests respellings, plays a numbered comparison to the owner, and saves the owner's pick so every later voice run uses it. Use when the owner runs /pronounce or asks to fix, change or test how a word is pronounced ("check this name for me"). On demand only: since v3.0 nothing waits on names.
 argument-hint: '[niche] [<Word> ["respelling" ...]]   no word = check every name in the current script'
 allowed-tools: Read Bash(.venv/Scripts/python.exe scripts/voice/pronounce.py *) Bash(.venv/Scripts/python.exe scripts/voice/make_voice.py *)
 ---
+
+**Old videos keep their old rules (owner, 2026-12-08).** v3.0 is for new videos only. For a video made before it (its script has `## Hooks` hook options, or, before it has a script, its `ideas/<niche>/<slug>.sources.md` is the long lore dossier rather than a 1-page fact sheet), follow [legacy-v2.md](legacy-v2.md) in this folder, the skill as it was before v3.0, instead of these steps. Never rewrite an old video in the v3.0 format.
 
 Arguments: $ARGUMENTS
 
 The script and captions always keep the real spelling. Only the voice hears the respelling,
 and only after the owner picks it. Dictionary: `niches/<niche>/pronunciations.json`.
-Every name ends up either `approved` (a respelling) or `as-written` (checked, fine unchanged).
-`check-script`, `validate-storyboard` and the voice report warn about names that are neither.
+Statuses: `approved` (a respelling) or `as-written` (checked, fine unchanged).
+
+**v3.0 (2026-12-08): names never gate anything.** After the script gate, Studio's web check runs by itself
+(Claude "names" run: respelling, IPA, sources -> `ideas/<niche>/<slug>.names.json`), applies the high-confidence
+suggestions and records them in the video's history. The owner reviews every name on the Script card's
+non-blocking review line and can change any respelling by hand; the storyboard plan and the voice step never wait
+for names. A wrong name is heard at the preview gate and fixed here with a free re-voice. This skill is for those
+on-demand checks.
 
 Run commands as `.venv/Scripts/python.exe scripts/voice/pronounce.py <niche> ...`.
 
@@ -36,7 +44,7 @@ Run commands as `.venv/Scripts/python.exe scripts/voice/pronounce.py <niche> ...
    Show the owner a table: name | Version 0 (as written) | Version 1 | Version 2 ..., and the
    file path. Mention names whose Version 0 is already good, so the owner can say "keep".
 4. **Ask** which version is right for each name. **Stop and wait.**
-5. **Save only the owner's picks.** Never pick on your own judgement.
+5. **Save only the owner's picks.** Never pick or approve on your own judgement.
    - A respelling: `approve <Word> "<picked respelling>"`
    - Version 0 / "fine as it is": `keep <Word> [<Word> ...]`
    - "None of them": test new versions (step 3).

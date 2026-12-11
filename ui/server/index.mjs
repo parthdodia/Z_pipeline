@@ -15,7 +15,7 @@ import { getSettings } from "./settings.mjs";
 import { afterClaude } from "./claude.mjs";
 import { recordJob } from "./credits.mjs";
 import { requestCreditCheck } from "./openart.mjs";
-import { afterTune, archiveSuperseded, autoApproveNames, startPlanWhenNamesDone } from "./edits.mjs";
+import { afterTune, archiveSuperseded, autoApproveNames, afterPlan, startPlanWhenNamesDone } from "./edits.mjs";
 import { ctx, setNeedsCache } from "./router.mjs";
 import { listNiches } from "./files.mjs";
 import { slugsIn, evaluate } from "./board.mjs";
@@ -156,7 +156,9 @@ setOnFinish((job) => {
   if (job.command === "ideas") { try { recordJob(job); } catch (e) { console.error("credit ledger:", e.message); } }
   // a web check of the names: high-confidence suggestions are approved by default (the owner's choice)
   if (job.command === "claude" && job.args?.stage === "names") { try { autoApproveNames(job); } catch (e) { console.error("auto-approve names:", e.message); } }
-  // the last name approved for a video: on to the storyboard plan (the names gate)
+  // v3.0: the storyboard plan has no gate; when its run ends the default score is made (no names gate either)
+  if (job.command === "claude" && job.args?.stage === "storyboard") { try { afterPlan(job); } catch (e) { console.error("after plan:", e.message); } }
+  // videos made before v3.0 keep their names gate: the plan starts when the last name is approved
   if (job.command === "pron-approve" || job.command === "pron-keep") { try { startPlanWhenNamesDone(job, ctx); } catch (e) { console.error("names gate:", e.message); } }
   // an art edit replaces images with new versions: the earlier versions go to old/ so only the newest shows
   if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "edit" && job.startedAt) {

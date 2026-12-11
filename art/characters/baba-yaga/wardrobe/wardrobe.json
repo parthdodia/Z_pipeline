@@ -1,0 +1,22 @@
+{
+  "character": "baba-yaga",
+  "sheet": "baba-yaga-wardrobe-v1.png",
+  "made": "2026-12-06, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / baba-yaga, history Cm481kSXgTqnLGvR2wPs, resource xbBocBwOIXt7R5JTNCNA",
+  "cut": "ui/tools/cut_wardrobe.py --gap 4 -> cut-v2/ (9 pieces), named copies in items/ (cut-v1 with the default gap joined the cloak, the mortar and a sliver of the pestle into one piece; not used)",
+  "sets": {
+    "hut": "at home in the hut: dress-ash-homespun, apron-sacking, headscarf-moss",
+    "ride": "riding out through the forest: cloak-hooded-moss, overrobe-ash-felt, girdle-rope-bones",
+    "shared": "iron-mortar, pestle, broom"
+  },
+  "items": {
+    "dress-ash-homespun": { "file": "items/dress-ash-homespun.png", "kind": "garment", "set": "hut", "description": "Very long narrow homespun shirt-dress of faded ash-brown coarse linen, long sleeves, darker patches, moss-green zigzag embroidery at the hem and cuffs", "basis": "design choice; S1 gives none of her clothes [S1 the witch arrives; dossier Characters]" },
+    "apron-sacking": { "file": "items/apron-sacking.png", "kind": "garment", "set": "hut", "description": "Stained, ragged work apron of dark charcoal-grey sacking with a neck strap, ties and a torn hem", "basis": "design choice (she sets Vasilissa housework: yard, floors, supper [S1 the tasks]); not in the text" },
+    "headscarf-moss": { "file": "items/headscarf-moss.png", "kind": "garment", "set": "hut", "description": "Old dark moss-green wool headscarf with a faded charcoal border, knotted under the chin", "basis": "design choice; her 'dishevelled hair' [S2 p. 147] stays wild when the scarf is off" },
+    "cloak-hooded-moss": { "file": "items/cloak-hooded-moss.png", "kind": "garment", "set": "ride", "description": "Long hooded cloak of very dark moss-green-black wool, the hem torn into ragged strips. The crop carries a small corner of the mortar's rim at its lower left", "basis": "design choice (the plan's earlier 'dark cloak' idea was also a design choice [dossier Characters])" },
+    "overrobe-ash-felt": { "file": "items/overrobe-ash-felt.png", "kind": "garment", "set": "ride", "description": "Long sleeveless open over-robe of dark ash-grey felted wool, rough and patched, frayed hem", "basis": "design choice; not in the text" },
+    "girdle-rope-bones": { "file": "items/girdle-rope-bones.png", "kind": "accessory", "set": "ride", "description": "Girdle of knotted grey rope hung with three small yellowed animal bones and a bundle of dried herbs", "basis": "design choice, echoing her fence of bones [S1 the hut]; she wears no bones in the text" },
+    "iron-mortar": { "file": "items/iron-mortar.png", "kind": "prop", "set": "shared", "description": "Great tall mortar of dark rust-streaked iron, slightly flared, two riveted iron bands, open at the top. The crop carries a tiny sliver of the cloak hem at its top right. Reads a little like a banded bucket: paint prompts should say 'a great iron mortar she stands in, waist-deep'", "basis": "'riding in a great iron mortar and driving it with the pestle' [S1 the witch arrives]" },
+    "pestle": { "file": "items/pestle.png", "kind": "prop", "set": "shared", "description": "Long heavy wooden pestle of dark oak with a rounded club-like grinding end worn grey with use", "basis": "she drives the mortar with the pestle [S1 the witch arrives]; wood is a design choice (the text does not say what it is made of)" },
+    "broom": { "file": "items/broom.png", "kind": "prop", "set": "shared", "description": "Rough kitchen broom: a long crooked bare birch pole with a bundle of dry birch twigs bound with twine", "basis": "she sweeps away her trail with a broom [S1 the witch arrives]; birch is a design choice" }
+  }
+}

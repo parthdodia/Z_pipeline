@@ -3,7 +3,7 @@
 Painted art for the lore videos, in the Rama style (angular planar shading like carved wood,
 2-3 tones, dry-brush texture, warm golden key light, violet-indigo shadows). Model: GPT Image 2.5
 Flare on OpenArt. Exact prompt wording for sheets, scenes and plates: `prompt-templates.md`.
-The stage is run with the `/art` skill, after the storyboard plan is approved: the plan decides the
+The stage is run with the `/art` skill, after the storyboard plan is built (automatic, no gate since v3.0): the plan decides the
 paintings (one per `visual.plan` id, with its brief and figures), and the art run paints exactly those.
 
 ## Folders
@@ -49,7 +49,7 @@ figures in that moment present and reacting.
   Brahma's words" is the battle where Rama's arrows beat him (Griffith 6.59.17-19), not Ravana alone on a throne.
   (vishnu-born-human 8-remember, 2026-11-29: the plan painted him brooding on his throne; the owner had it
   repainted as the battle.) A quiet or reflective painting only when the owner asks for one.
-- **Fact-check every brief and prompt in the primary text, not only the dossier line.** Read the cited verse
+- **Fact-check every brief and prompt in the primary text, not only the fact-sheet line.** Read the cited verse
   and the verses around it (`node scripts/sources/show.mjs <work> <ref>-<ref>`, a few before and after): where
   it happens, who is there, what each one does and holds, what is destroyed or won. Use those details in the
   scene (6.59: Rama rides on Hanuman's back; his arrows kill Ravana's driver and horses and shatter car, flag and
@@ -65,8 +65,8 @@ or composition), the same run updates that plan so the brief, the clip brief (`a
 describe the painting that exists: `art/videos/<slug>/edits/plan-<id>.json` (a `reason` plus only the fields that
 change: `brief`, `figures`, `wear`, `setting`, `animate`) applied with
 `node ui/tools/studio-tool.mjs plan-update <slug> <id> <file>`. It changes nothing else (never narration, titles or
-captions), keeps a backup and undoes itself if validate-storyboard fails. The storyboard approval covers the plan,
-so the owner approves it again in Studio. First used on 8-remember (vishnu-born-human): throne hall to the battle.
+captions), keeps a backup and undoes itself if validate-storyboard fails. The owner sees the change at the scenes gate
+(gate 2). First used on 8-remember (vishnu-born-human): throne hall to the battle.
 
 ## Edits in code (owner, 2026-11-29)
 Fixes that only remove, cover, move or recolour what is already in an image (extra heads or limbs, a stray
@@ -80,15 +80,15 @@ a clip or an OpenArt edit of it uploads the file itself (`studio-tool.mjs file-i
 `edits/` (each names its `out`) and tells the run.
 
 ## AI clips (owner, 2026-11-24)
-Image-to-video clips bring 2-3 key action beats per video to life; the other beats stay paintings
-with camera moves. Default model: PixVerse V6, 720p, 5 s, no audio (70 credits). The start frame is
+Image-to-video clips bring every beat to life (v3.0, 2026-12-08: one clip per beat, at most `format.maxClips` 10,
+within the 1,200-credit cap; a beat whose clip the budget trim drops stays a painting with a camera move). Default model: PixVerse V6, 720p, 5 s, no audio (70 credits). The start frame is
 the approved painting; the motion prompt keeps its style, faces and clothes and shows only what the
 source text supports. Expect some style softening and small layout changes; review the faces at
 full size. First test: `experiments/painting-test/image2video-test.md`.
 
 **Every clip prompt opens with the lore (owner, 2026-11-27).** The image-to-video model only sees
 the painting, so the prompt first tells it the story at that moment, in two or three plain sentences
-taken from the approved lore dossier and the scene's script line: where we are in the story, what has
+taken from the fact sheet (older videos: the lore dossier) and the scene's script line: where we are in the story, what has
 just happened, who each figure is, and the emotion of the moment (grief, fear, awe, anger, tenderness).
 Then the motion. This keeps the scene true and gives the faces the right feeling.
 - **The dead, the sleeping and the unconscious stay completely still**, and the prompt says so by name
@@ -98,6 +98,25 @@ Then the motion. This keeps the scene true and gives the faces the right feeling
   model raised the dead bird to his feet.)
 - Who acts and who reacts follows the lore: a figure the story has already left (the fowler who has
   fled) exits or stays small; nothing happens that the text has not reached yet.
+- **Objects behave as objects (owner, 2026-12-07).** Every prop in the painting that matters to the beat
+  (a mortar, a cart, a throne, a cauldron, a weapon, a bowl, a boat) gets its behaviour written into the brief
+  and the prompt: where it rests, whether it stays put, and who moves it and how. A set-down object stays
+  exactly where it is ("the cauldron stands on the fire and does not move, slide or lift");
+  a held tool moves only with the hand that holds it ("he stirs it with the ladle in his hand"); an object something rides or pulls moves with it, the rider stays in or on it. Nothing
+  floats, glides, slides or drifts on its own unless the lore says it does.
+  This is the second exception to "no long list of things that stay still": the objects that must stay
+  are named, with their place.
+- **The lore always wins (owner, 2026-12-07).** When the source says an object moves by itself or
+  carries someone (a flying chariot, a self-moving hut, a mortar a witch rides), the brief and the prompt
+  follow the source over this rule and over any Studio default: they cite the line and say exactly how it
+  moves and who is in or on it ("she rides standing inside the iron mortar, which carries her forward as
+  she pushes it along with the pestle"). Check the fact sheet for every moving object before writing the
+  brief, and flag it in the brief and the run's summary ("lore: she rides the mortar [S1]"), so the owner
+  sees what the source says. Retellings do not count: if only modern versions make it fly, it does not fly.
+  (Baba Yaga 1-hook-mortar, 2026-12-07: the prompt said the mortar "rocks and glides toward the gate" without
+  saying she was in it; the model walked the witch forward on foot and floated the empty mortar beside her.
+  The tale has her "riding in a great iron mortar and driving it with the pestle" (Wheeler); it never says
+  it flies.)
 - Context first, motion second, the shared STYLE ending last. The full prompt goes into `art-notes.md`.
 
 **Every clip is a living scene (owner, 2026-11-25).** A clip that only moves a hand is a waste of
@@ -114,7 +133,8 @@ each clip prompt:
 - picks one camera move that suits the beat;
 - names only what must not change (faces, costumes, the figures' number and the architecture), not a
   long list of things that "stay still", which makes the model freeze the scene (except the dead,
-  sleeping or unconscious, who are always named as still: see above);
+  sleeping or unconscious, who are always named as still, and the key objects, which are always given
+  their place and who moves them: see above);
 - still keeps the painting's style, no morphing, no new figures, no text, nothing the source does not
   have at that moment.
 
@@ -170,7 +190,19 @@ each clip prompt:
 | Lakshmana (adult, series) | `characters/lakshmana/lakshmana-sheet-v2.png` (neutral, grey wrap, fair golden skin, wavy shoulder-length black hair, clean-shaven, a grown warrior; aged up from the boy's sheet) + `wardrobe/` (same 10 pieces as the boy's: court: indigo silk dhoti, cream silk upper cloth, gold-sapphire diadem and necklace; road: short indigo dhoti, tan sash, lizard-skin guard; shared: indigo quiver, indigo-scabbard sword, ash-wood bow) | Waiting for the owner's approval (maricha-deer, 2026-12-03) |
 | Lakshmana (boy) `lakshmana-boy` | `characters/lakshmana-boy/lakshmana-boy-sheet-v1.png` (neutral, grey wrap, fair golden skin, short wavy black hair, about 14; moved from `lakshmana/` 2026-12-03) + `wardrobe/` (a copy of the 10 pieces above) | Waiting for the owner's approval (vishvamitra-asks-rama) |
 | Rama (adult, series) | `characters/rama/rama-sheet-v1.png` (neutral, off-white wrap, deep-blue skin, high bun) + `wardrobe/` (11 pieces: court: yellow silk dhoti, green silk shawl, emerald sun-disc crown, emerald necklace; exile: bark wrap, bark upper cloth, fibre belt; shared: quiver, bracer, sword, great bow) | Waiting for the owner's approval (vishnu-born-human, 2026-11-29) |
+| Baba Yaga | `characters/baba-yaga/baba-yaga-sheet-v1.png` (neutral, grey-brown sacking shift; tall, gaunt, bony, ashen grey-green skin, long hooked iron nose, wild grey matted hair) + `wardrobe/` (9 pieces: hut: ash homespun dress, sacking apron, moss headscarf; ride: hooded moss cloak, ash felt over-robe, rope girdle with bones; shared: iron mortar, pestle, broom) | Waiting for the owner's approval (baba-yaga, 2026-12-06) |
+| Vasilissa | `characters/vasilissa/vasilissa-sheet-v1.png` (neutral, oatmeal-cream shift; slight girl of about 14, fair rosy skin, grey-blue eyes, one long honey-brown braid) + `wardrobe/` (10 pieces: home: white embroidered blouse, cornflower sarafan, ribbon headband; journey: russet hooded cloak, cream flowered shawl, felt boots x2; shared: wooden doll, birch bowl, skull on a stick) | Waiting for the owner's approval (baba-yaga) |
+| The stepsisters | `characters/the-stepsisters/the-stepsisters-sheet-v1.png` (both on one sheet: elder tall, black braid, wine-red sarafan; younger short, plump, copper-red braids, mustard sarafan) | Waiting for the owner's approval (baba-yaga) |
+| The stepmother | `characters/the-stepmother/the-stepmother-sheet-v1.png` (about 45, black sarafan with plum-gold brocade, plum headdress and black kerchief, garnet beads, iron keys) | Waiting for the owner's approval (baba-yaga) |
+| The gentry (trooping fairy host) | `characters/the-gentry/the-gentry-sheet-v1.png` (neutral, charcoal tunic; very tall, gaunt, moon-pale ivory skin, dark green eyes, long straight black hair, human ears) + `wardrobe/` (11 pieces: host: green-black hooded cloak, green jacket, grey-green breeches, tall boots; revel: red pointed cap, grey-green silver robe, green buckled shoes; shared: fairy darts, dart pouch, silver thorn brooch, blackthorn staff) | Waiting for the owner's approval (aos-si, 2026-12-07) |
+| Mrs. Sullivan | `characters/mrs-sullivan/mrs-sullivan-sheet-v1.png` (neutral, oatmeal shift; about 25, ruddy freckled skin, hazel eyes, chestnut-auburn bun) + `wardrobe/` (9 pieces: home: brown skirt, cream blouse, rust plaid shawl, blue checked apron; out: indigo hooded cloak, madder-red petticoat, white linen cap; shared: egg-shells, red-hot poker) | Waiting for the owner's approval (aos-si); sheet softer than the house style |
+| The changeling | `characters/the-changeling/the-changeling-sheet-v1.png` (seated; old man's wizened face, sallow skin, bald with white wisps, frayed linen smock) | Waiting for the owner's approval (aos-si); body reads as a tiny old man, not an infant |
 | Rama (boy) `rama-boy` | `characters/rama-boy/rama-boy-sheet-v1.png` (neutral, off-white wrap, deep-blue skin, about 15, beardless, long wavy hair with curls at the temples; made younger from the adult sheet) + `wardrobe/` (a copy of Rama's 11 pieces) | Waiting for the owner's approval (maricha-deer, 2026-12-03) |
+| Helmold (priest of Bosau, chronicler) | `characters/helmold/helmold-sheet-v1.png` (tonsured, lean, about 45-50, plain dark brown wool cassock with hood and leather belt, empty hands; no wardrobe, the plan gives him no `wear`) | Waiting for the owner's approval (chernobog, 2026-12-08); softer shading than the house style |
+| The Leshy | `characters/the-leshy/the-leshy-sheet-v1.png` (neutral, bark-brown hip wrap; huge, whole body in matted grey-brown hair with a moss tinge, heavy nose, pale grey-green eyes, long beard, no horns) + `wardrobe/` (11 pieces: sheepskin: ungirdled sheepskin coat, sheepskin cap, bast shoes x2; forest-lord: moss cloak, birch-rowan wreath, birch-bark leg wraps x2; shared: plaited whip, birch-bark pouch, pine-root staff) | Waiting for the owner's review (leshy, 2026-12-10) |
+| The traveller | `characters/the-traveller/the-traveller-sheet-v1.png` (neutral, oatmeal shirt; lean young man of about 24, wheat-blond bowl cut, blue eyes, clean-shaven) + `wardrobe/` (13 pieces: travel: brown coat, the same coat inside out, felt cap, boots x2; village: embroidered shirt, red sash, striped trousers, bast shoes x2; shared: lantern, canvas bag, hazel stick) | Waiting for the owner's review (leshy) |
+| Mokosh (carved idol) | `characters/mokosh/mokosh-sheet-v1.png` (neutral: slender pale lime-wood idol, smooth blank face, long carved braid, plain carved robe, no ornament) + `wardrobe/` (9 pieces, all design choices: feast: embroidered towel, rye-cornflower wreath, red-white sash; flax: linen veil, flax-hank garland, flax girdle cord; shared: spindle, distaff, grain bowl) | Waiting for the owner's review (mokosh, 2026-12-10); the plan dresses her in nothing |
+| The friend | `characters/the-friend/the-friend-sheet-v1.png` (about 30, olive-tan, curly dark hair, short beard, grey linen shirt, charcoal-brown vest, slate trousers, black boots) | Waiting for the owner's review (leshy); close-up profile faces right |
 
 Cost note (2026-11-23): GPT Image 2.5 Flare image2image, 9:16, 2k, medium now costs 24 credits
 with one reference and **38 with two** (was 30).

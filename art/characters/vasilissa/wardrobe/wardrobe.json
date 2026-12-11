@@ -1,0 +1,23 @@
+{
+  "character": "vasilissa",
+  "sheet": "vasilissa-wardrobe-v1.png",
+  "made": "2026-12-06, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / baba-yaga, history IpLwRnElO9hPTxcSyjOY, resource Dzpyg3QrgDfpVHDm6n3j",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (10 pieces), named copies in items/",
+  "sets": {
+    "home": "everyday at the merchant's house: blouse-white-embroidered, sarafan-cornflower, headband-cornflower",
+    "journey": "the night journey through the forest: cloak-russet-hooded, shawl-cream-flowers, boot-felt-left, boot-felt-right",
+    "shared": "doll, bowl-birch, skull-on-stick"
+  },
+  "items": {
+    "blouse-white-embroidered": { "file": "items/blouse-white-embroidered.png", "kind": "garment", "set": "home", "description": "Girl's long-sleeved white linen blouse, gathered neck, cornflower-blue embroidered bands at the shoulders and cuffs", "basis": "design choice; S1 gives no dress, hair or colours for her [dossier Characters]" },
+    "sarafan-cornflower": { "file": "items/sarafan-cornflower.png", "kind": "garment", "set": "home", "description": "Long cornflower-blue linen sarafan (sleeveless pinafore dress) with a white-and-blue woven border down the front and at the hem", "basis": "design choice (a merchant's daughter [S1 opening]); blue keeps her apart from Baba Yaga's moss and ash, the stepsisters' wine and mustard, and the stepmother's black and plum" },
+    "headband-cornflower": { "file": "items/headband-cornflower.png", "kind": "accessory", "set": "home", "description": "Plain cornflower-blue ribbon headband with two long ribbon ends", "basis": "design choice" },
+    "cloak-russet-hooded": { "file": "items/cloak-russet-hooded.png", "kind": "garment", "set": "journey", "description": "Long hooded travelling cloak of warm russet-brown wool, fastened with a wooden toggle", "basis": "design choice for the night she is pushed out to fetch fire [S1 the fire goes out]" },
+    "shawl-cream-flowers": { "file": "items/shawl-cream-flowers.png", "kind": "garment", "set": "journey", "description": "Large cream wool shawl folded in a triangle, a border of small blue flowers, fringed edges. A tiny blue fleck sits at the crop's lower left", "basis": "design choice" },
+    "boot-felt-left": { "file": "items/boot-felt-left.png", "kind": "garment", "set": "journey", "description": "Tall felt winter boot (valenok) of undyed grey-cream felt, one of a pair", "basis": "design choice" },
+    "boot-felt-right": { "file": "items/boot-felt-right.png", "kind": "garment", "set": "journey", "description": "Tall felt winter boot (valenok) of undyed grey-cream felt, the second of the pair", "basis": "design choice" },
+    "doll": { "file": "items/doll.png", "kind": "prop", "set": "shared", "description": "Tiny hand-carved peg doll of pale limewood, painted face (dot eyes, rosy cheeks, small smile), cream smock and faded blue kerchief; no bigger than a hand", "basis": "her dying mother's tiny wooden doll, kept hidden in her pocket [S1 opening]; its clothes and face are not stated: design choice, plain and simple as the plan asks" },
+    "bowl-birch": { "file": "items/bowl-birch.png", "kind": "prop", "set": "shared", "description": "Plain round turned birch-wood bowl, empty", "basis": "design choice for the sorting task (the plan's 5-price-grains has her holding a bowl); the text does not name a bowl" },
+    "skull-on-stick": { "file": "items/skull-on-stick.png", "kind": "prop", "set": "shared", "description": "Long rough peeled wooden stick with a human skull on its top end, the eye sockets blazing gold-red. The crop carries small slivers of the doll's base and the bowl's rim along its top edge", "basis": "the skull with burning eyes from the fence, which Vasilissa puts on a stick and carries home [S1 the skull; S2 p. 165]" }
+  }
+}

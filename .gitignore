@@ -1,6 +1,6 @@
-# What git tracks: code, text, configs, niche brand assets (bookends, ambience) and painted
-# art (PNG/JPG/WebP). Renders, AI clips, audio and scratch output stay out (Sleipnir's are in a
-# release zip; see the block at the end).
+# What git tracks: code, text and configs. All media (images, audio, video, PDFs) stays out
+# (owner, 2026-12-06). Media committed before then stays tracked until removed with
+# `git rm --cached`. Sleipnir's media is in a release zip; see the block at the end.
 
 # ---- dependencies, caches, environments ----
 node_modules/
@@ -23,7 +23,27 @@ _incoming/
 .DS_Store
 Thumbs.db
 
-# ---- media that is rendered or re-creatable ----
+# ---- media: never committed ----
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.avif
+*.ico
+*.psd
+*.pdf
+*.ogg
+*.flac
+*.m4a
+*.aac
+*.mid
+*.midi
+*.mkv
+*.avi
 *.mp4
 *.webm
 *.mov
@@ -40,11 +60,6 @@ experiments/channel-review/videos/
 archive/renderer-assets/**/*.png
 archive/renderer-assets/**/*.webp
 niches/*/video/originals/
-
-# ---- niche bookends and music: needed for every video, so tracked ----
-!niches/*/video/*.mp4
-!niches/*/voice/*.wav
-!niches/*/music/*.wav
 
 # ---- Sleipnir: reference project ----
 # Its media (final videos, clips, audio, renderer assets) is in sleipnir-reference.zip on the

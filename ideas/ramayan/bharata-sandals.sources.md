@@ -82,4 +82,4 @@
 - Whether the Sanskrit for Bharata's words to Kaikeyi (Griffith 2.73-2.74) matches Griffith: not opened in the Sanskrit.
 
 ## Status
-draft
+approved

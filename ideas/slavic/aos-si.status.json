@@ -1,0 +1,317 @@
+{
+  "slug": "aos-si",
+  "niche": "slavic",
+  "title": "The Good People: The Irish Fairies Who Took Children",
+  "archived": false,
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-12-07T15:01:17.716Z",
+      "hash": "sha1:445d0d9fba198f0fdc822c69cae3773f419bdf6f"
+    },
+    "script": {
+      "approvedAt": "2026-12-07T16:56:57.904Z",
+      "hash": "sha1:aba2aceb96089f3c70a21229225f4a6564cdbbcc",
+      "basis": "sha1:445d0d9fba198f0fdc822c69cae3773f419bdf6f"
+    },
+    "storyboard": {
+      "approvedAt": "2026-12-07T17:29:19.652Z",
+      "hash": "sha1:ca2cf923e05343a79d243767a0288db657672120",
+      "basis": "sha1:aba2aceb96089f3c70a21229225f4a6564cdbbcc"
+    },
+    "art": {
+      "sheets": {
+        "mrs-sullivan": "mrs-sullivan-sheet-v1.png",
+        "the-changeling": "the-changeling-sheet-v1.png",
+        "the-gentry": "the-gentry-sheet-v1.png"
+      },
+      "wardrobes": {
+        "mrs-sullivan": "mrs-sullivan-wardrobe-v1.png",
+        "the-gentry": "the-gentry-wardrobe-v1.png"
+      },
+      "waived": {
+        "ellen-leah": "approved",
+        "mrs-sullivan-s-boy": "approved"
+      },
+      "paintings": {
+        "scene-1-hook-carried.png": "approved",
+        "scene-2-darts.png": "approved",
+        "scene-3-milk-sill.png": "approved",
+        "scene-4-hush-road.png": "approved",
+        "scene-5-fort.png": "approved",
+        "scene-6-november-dance.png": "approved",
+        "scene-7-cradle-shrivelled.png": "approved",
+        "scene-8-wise-woman.png": "approved",
+        "scene-9-egg-shell-reveal.png": "approved",
+        "scene-10-poker.png": "approved"
+      },
+      "clips": {
+        "clip-scene-1-hook-carried.mp4": "approved",
+        "clip-scene-10-poker.mp4": "approved",
+        "clip-scene-2-darts.mp4": "approved",
+        "clip-scene-3-milk-sill.mp4": "approved",
+        "clip-scene-4-hush-road.mp4": "approved",
+        "clip-scene-5-fort.mp4": "approved",
+        "clip-scene-6-november-dance.mp4": "approved",
+        "clip-scene-7-cradle-shrivelled.mp4": "approved",
+        "clip-scene-8-wise-woman.mp4": "approved",
+        "clip-scene-9-egg-shell-reveal.mp4": "approved"
+      },
+      "approvedAt": "2026-12-07T18:15:14.695Z"
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-08T16:02:58.313Z",
+      "hash": "sha1:2184a657f9194ff4aeeb5f9f1c99d964c9965e46",
+      "musicVolume": 0.14
+    },
+    "kit": {
+      "approvedAt": "2026-12-08T16:55:36.808Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-07T14:48:52.499Z",
+      "event": "started from backlog: Aos Si",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T14:58:39.708Z",
+      "event": "Claude research run ok ($1.38), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:01:17.721Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T16:44:54.751Z",
+      "event": "Claude draft run ok ($0.62), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T16:56:26.181Z",
+      "event": "script chosen ending edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T16:56:57.917Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T16:56:58.182Z",
+      "event": "checking Irish, Yeats, They, November, Eve, Croker on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T16:57:54.592Z",
+      "event": "Claude names run ok ($0.30), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T16:57:54.611Z",
+      "event": "names checked on the web; waiting for the owner's approval (this niche approves no name by itself): Irish, Yeats, They, November, Eve, Croker",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T17:16:16.354Z",
+      "event": "every name approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T17:21:54.720Z",
+      "event": "Claude storyboard run ok ($1.03), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T17:29:19.653Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T17:29:31.400Z",
+      "event": "music: music-celtic-score-s7423-110s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T17:29:31.408Z",
+      "event": "default celtic tune in use: music-celtic-score-s7423-110s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T17:35:02.262Z",
+      "event": "Claude art run ok ($2.68), claude-opus-5-5; 100 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T17:45:38.052Z",
+      "event": "character assets approved (approve all): mrs-sullivan-sheet-v1.png + mrs-sullivan-wardrobe-v1.png, the-changeling-sheet-v1.png, the-gentry-sheet-v1.png + the-gentry-wardrobe-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T17:45:41.092Z",
+      "event": "character approved for this video: ellen-leah (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T17:45:44.485Z",
+      "event": "character approved for this video: mrs-sullivan-s-boy (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T17:57:38.013Z",
+      "event": "Claude art run ok ($3.33), claude-opus-5-5; 272 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T17:57:57.738Z",
+      "event": "paintings approved (approve all): scene-1-hook-carried.png, scene-2-darts.png, scene-3-milk-sill.png, scene-4-hush-road.png, scene-5-fort.png, scene-6-november-dance.png, scene-7-cradle-shrivelled.png, scene-8-wise-woman.png, scene-9-egg-shell-reveal.png, scene-10-poker.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T18:04:52.963Z",
+      "event": "Claude art run ok ($1.36), claude-sonnet-5-5; 700 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T18:15:07.554Z",
+      "event": "AI clips approved (approve all): clip-scene-1-hook-carried.mp4, clip-scene-10-poker.mp4, clip-scene-2-darts.mp4, clip-scene-3-milk-sill.mp4, clip-scene-4-hush-road.mp4, clip-scene-5-fort.mp4, clip-scene-6-november-dance.mp4, clip-scene-7-cradle-shrivelled.mp4, clip-scene-8-wise-woman.mp4, clip-scene-9-egg-shell-reveal.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T18:15:14.695Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T18:17:20.979Z",
+      "event": "Claude fill run ok ($0.61), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T18:37:31.316Z",
+      "event": "music: music-celtic-score-s4050-110s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T18:37:31.323Z",
+      "event": "new celtic tune in use: music-celtic-score-s4050-110s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T18:39:32.230Z",
+      "event": "music: music-celtic-score-s4050-110s.wav, volume 0.14; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T18:39:35.251Z",
+      "event": "music approved: music-celtic-score-s4050-110s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-08T15:49:47.834Z",
+      "event": "storyboard visuals edited (names); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-08T15:49:47.922Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T15:50:17.483Z",
+      "event": "storyboard visuals edited (shrivel); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-08T15:50:17.565Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T15:50:37.270Z",
+      "event": "storyboard visuals edited (wise); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-08T15:50:37.350Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T15:51:34.740Z",
+      "event": "storyboard visuals edited (november); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-08T15:51:34.823Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T15:51:44.664Z",
+      "event": "storyboard visuals edited (offence); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-08T15:51:44.738Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T15:51:55.800Z",
+      "event": "storyboard visuals edited (names); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-08T15:51:55.874Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T16:02:58.317Z",
+      "event": "preview approved (music at 0.14)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-08T16:22:08.047Z",
+      "event": "Claude publish run ok ($0.63), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T16:55:36.808Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-08T16:56:18.035Z",
+      "event": "marked uploaded 2026-12-08",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "2c1cb523-4d2c-4bb6-82f5-82ee51360b80",
+    "draft": "b25a3018-1643-4e93-b57b-5bbc19959efa",
+    "names": "1157b23e-5f0f-464b-b37c-725ac133fbe4",
+    "storyboard": "329ce32c-381c-43d3-80b3-f1b7496e2cc5",
+    "art": "9bf20e5a-3398-4fc8-ae6b-abdd5f6e87fe",
+    "fill": "a145b184-eb27-489e-aa58-34fa6f9d959a",
+    "publish": "e51c559e-f463-4acb-b00a-005546ff35a7"
+  },
+  "music": {
+    "style": "celtic",
+    "approved": {
+      "file": "music-celtic-score-s4050-110s.wav",
+      "approvedAt": "2026-12-07T18:39:35.250Z"
+    }
+  },
+  "credits": {
+    "spent": 1072
+  },
+  "uploaded": {
+    "date": "2026-12-08",
+    "youtube": "https://youtube.com/shorts/6_sfrS7HDQU",
+    "instagram": "https://www.instagram.com/p/Dgsc5Ahuz8t/"
+  }
+}

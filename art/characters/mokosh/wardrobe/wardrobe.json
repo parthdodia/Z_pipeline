@@ -1,0 +1,23 @@
+{
+  "character": "mokosh",
+  "sheet": "mokosh-wardrobe-v1.png",
+  "made": "2026-12-10, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / mokosh, history 1mrSZcQXIkwoUD9rolL0, resource S8n5ubRl4GeoCISiGJqH",
+  "cut": "ui/tools/cut_wardrobe.py (default) -> cut-v1/ (9 pieces, all separate), named copies in items/",
+  "note": "Mokosh appears in this video only as a carved wooden idol, so these are dressings and offerings for the idol, not a person's clothes. The fact sheet gives her no look, attributes or regalia [S1 6488], [S3]; every item is a design choice. The plan gives her no wear ({}) and its briefs say 'no crown, no jewellery, nothing in her hands', so none of these are used unless the owner changes the plan.",
+  "sets": {
+    "feast": "design choice: a feast-day dressing for the idol: towel-embroidered, wreath-rye-cornflower, sash-red-white",
+    "flax": "design choice resting on a scholar's reading (Gimbutas links her name to spinning and plaiting [S3], story 11; a reconstruction, not a source): veil-linen, garland-flax-hanks, girdle-flax-cord",
+    "shared": "spindle, distaff, bowl-grain"
+  },
+  "items": {
+    "towel-embroidered": { "file": "items/towel-embroidered.png", "kind": "garment", "set": "feast", "description": "Long narrow white linen ritual towel with red geometric cross-stitch bands at both ends and a short white fringe, hung in a deep U as if over narrow shoulders", "basis": "design choice (not in the text)" },
+    "wreath-rye-cornflower": { "file": "items/wreath-rye-cornflower.png", "kind": "accessory", "set": "feast", "description": "Round wreath of golden rye ears with blue cornflowers and red poppies", "basis": "design choice (not in the text)" },
+    "sash-red-white": { "file": "items/sash-red-white.png", "kind": "garment", "set": "feast", "description": "Woven sash belt in a red and white diamond pattern, tied in a loop, with two red-and-white tassels", "basis": "design choice (not in the text)" },
+    "veil-linen": { "file": "items/veil-linen.png", "kind": "garment", "set": "flax", "description": "Long plain undyed grey-beige linen head veil, hanging full length, hollow inside", "basis": "design choice; undyed linen echoes the flax and spinning reading of [S3] (story 11), a scholar's reconstruction" },
+    "garland-flax-hanks": { "file": "items/garland-flax-hanks.png", "kind": "accessory", "set": "flax", "description": "Collar garland of twisted hanks of pale gold raw flax tied with thin brown cords, a ring", "basis": "design choice; flax and spinning after [S3] (story 11), a scholar's reconstruction" },
+    "girdle-flax-cord": { "file": "items/girdle-flax-cord.png", "kind": "garment", "set": "flax", "description": "Thin plaited cord girdle of undyed flax in a loop, a knotted tassel at each end", "basis": "design choice; plaiting after [S3] (story 11), a scholar's reconstruction" },
+    "spindle": { "file": "items/spindle.png", "kind": "prop", "set": "shared", "description": "Small carved wooden drop spindle with a red-brown clay whorl and wound pale flax thread, shown diagonally. The crop carries a small speck of a neighbouring item at its top right", "basis": "design choice; spinning after [S3] (story 11) and the Friday spinning rule [S2 p. 284] (story 9); no source puts a spindle in Mokosh's hands" },
+    "bowl-grain": { "file": "items/bowl-grain.png", "kind": "prop", "set": "shared", "description": "Low round brown clay offering bowl heaped with golden grain", "basis": "design choice; the Chronicle says only that people sacrificed to the idols, with no detail [S1 6488] (story 6)" },
+    "distaff": { "file": "items/distaff.png", "kind": "prop", "set": "shared", "description": "Long thin carved wooden distaff, laid horizontally, a small bundle of combed pale flax at one end. Its carved handle has a chevron pattern; the crop carries small specks along its top edge", "basis": "design choice; spinning after [S3] (story 11), a scholar's reconstruction" }
+  }
+}

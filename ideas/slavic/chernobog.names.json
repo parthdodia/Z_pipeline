@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-08",
+  "names": {
+    "Slavs": {
+      "say": "SLAHVZ",
+      "ipa": "/slɑːv/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Plural of Slav; Wiktionary gives /slɑːv/ (long ah, not the short a of 'slab'); Merriam-Webster, Collins and Cambridge pages were blocked, and the Slavic entries (Dictionary.com, Wiktionary) agree on the same first vowel.",
+      "sources": [
+        { "title": "Wiktionary: Slav", "url": "https://en.wiktionary.org/wiki/Slav" },
+        { "title": "Wiktionary: Slavic", "url": "https://en.wiktionary.org/wiki/Slavic" }
+      ]
+    },
+    "Slavic": {
+      "say": "SLAH-vik",
+      "ipa": "/ˈslɑːvɪk/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "English word; Dictionary.com gives [slah-vik, slav-ik] and Wiktionary /ˈslɑːvɪk/, /ˈslævɪk/ (stress on the first syllable, 'ah' listed first; 'SLAV-ik' is an accepted variant).",
+      "sources": [
+        { "title": "Dictionary.com: Slavic", "url": "https://www.dictionary.com/browse/slavic" },
+        { "title": "Wiktionary: Slavic", "url": "https://en.wiktionary.org/wiki/Slavic" }
+      ]
+    },
+    "Helmold": {
+      "say": "HEL-molt",
+      "ipa": "[hɛˈlmɔlt]",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "German name (Helmold of Bosau, 12th-century chronicler); only the Swedish encyclopedia Nationalencyklopedin prints an IPA, and the usual German reading is HEL-molt with a final t; no English dictionary entry found, and the Wikipedia pages give none.",
+      "sources": [
+        { "title": "Nationalencyklopedin (ne.se): Helmold", "url": "https://ne.se/uppslagsverk/encyklopedi/lång/helmold" },
+        { "title": "Wikipedia: Helmold", "url": "https://en.wikipedia.org/wiki/Helmold" }
+      ]
+    },
+    "Zcerneboch": {
+      "say": "CHAIR-neh-bock",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Helmold's Latin spelling of Slavic *Černobog ('black god'; 'Zc' and final 'ch' are his way of writing Slavic sounds, roughly 'ch' and a hard 'k/kh'); no source I could open gives a pronunciation of this spelling, so this respelling is an inference from the Slavic form and needs the owner's ear.",
+      "sources": [
+        { "title": "Wikipedia: Chernobog and Belobog (records the spellings Zcerneboch and zcerneboth, no pronunciation)", "url": "https://en.wikipedia.org/wiki/Chernobog_and_Belobog" },
+        { "title": "German Wikipedia: Czorneboh (Gottheit) (variants Tschernebog, Czarnobóg, Czorneboh, no pronunciation)", "url": "https://de.wikipedia.org/wiki/Czorneboh_(Gottheit)" }
+      ]
+    },
+    "Pomerania": {
+      "say": "pom-uh-RAY-nee-uh",
+      "ipa": "/ˌpɒməˈreɪniə/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Baltic region; Dictionary.com gives [pom-uh-ray-nee-uh, -rayn-yuh] and Wiktionary /ˌpɒməˈɹeɪniə/, both with main stress on 'ray' and a short o in the first syllable (Merriam-Webster's snippet in search results agrees, but its page was blocked).",
+      "sources": [
+        { "title": "Dictionary.com: Pomerania", "url": "https://www.dictionary.com/browse/pomerania" },
+        { "title": "Wiktionary: Pomerania", "url": "https://en.wiktionary.org/wiki/Pomerania" }
+      ]
+    },
+    "Chernobog": {
+      "say": "CHAIR-noh-bog",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "From Slavic Černobog ('black god', Proto-Slavic *Čьrnobogъ); no English dictionary or reference page I could open prints a pronunciation, and Wikipedia gives none, so this follows the Slavic 'Cher-' and stressed first syllable and is not source-confirmed.",
+      "sources": [
+        { "title": "Wikipedia: Chernobog and Belobog (no pronunciation given)", "url": "https://en.wikipedia.org/wiki/Chernobog_and_Belobog" },
+        { "title": "German Wikipedia: Czorneboh (Gottheit) (no pronunciation given)", "url": "https://de.wikipedia.org/wiki/Czorneboh_(Gottheit)" }
+      ]
+    }
+  }
+}

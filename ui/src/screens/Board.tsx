@@ -4,6 +4,7 @@ import { media, fmtSec, post, type BacklogCard, type Card, type NeedsYou } from 
 import { useData, useLive } from "../live";
 import { CardBadges } from "../components/ui";
 import { DiscardIdea } from "./Ideas";
+import { BudgetBar } from "../components/budget";
 
 interface BoardData { niche: string; cards: Card[]; backlog: BacklogCard[]; needsYou: NeedsYou }
 
@@ -66,6 +67,7 @@ function VideoCard({ c, onDone }: { c: Card; onDone: () => void }) {
         <div className="slug">{c.slug}</div>
         <div className="small muted">{c.lengthSec ? `${c.lengthIsEstimate ? "~" : ""}${fmtSec(c.lengthSec)}` : ""}</div>
         <CardBadges c={c} />
+        {c.budget && c.budget.cap != null && c.budget.spent > 0 && <BudgetBar spent={c.budget.spent} cap={c.budget.cap} compact />}
         {need && <div className="ask small"><strong>{need.label}:</strong> {need.detail}</div>}
         <DiscardVideo c={c} onDone={onDone} />
       </div>

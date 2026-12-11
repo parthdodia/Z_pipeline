@@ -75,7 +75,7 @@ function DetailSection({ path, sec, onSaved }: { path: string; sec: any; onSaved
 // thumbnails and the rest of the file stay as they are).
 const GROUPS: { key: string; title: string; hint: string; rewrite: string }[] = [
   { key: "lore", title: "Lore description", hint: "the whole story with its title and hashtags, for the long-form video's description or a pinned comment",
-    rewrite: "Rewrite only the LORE DESCRIPTION section of upload-details.txt (skill step 3), from the approved lore dossier. Change nothing else in the file and make no thumbnails." },
+    rewrite: "Rewrite only the LORE DESCRIPTION section of upload-details.txt (skill step 3), from the fact sheet (older videos: the lore dossier). Change nothing else in the file and make no thumbnails." },
   { key: "youtube", title: "YouTube", hint: "the Short's title, a brief description from the script in fresh words, hashtags and tags",
     rewrite: "Rewrite only the YouTube DESCRIPTION section of upload-details.txt (skill step 4): a brief description based on the approved script, in fresh words (never the script's sentences or phrasing), in the format of FinalCut/12-pandora. Keep the title, tags and everything else; make no thumbnails." },
   { key: "instagram", title: "Instagram", hint: "a brief caption from the script with hashtags, under 2,200 characters",

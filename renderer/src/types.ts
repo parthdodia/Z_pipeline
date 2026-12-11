@@ -1,3 +1,5 @@
+/** A sound effect from renderer/public/sfx/catalog.json: a bed under the scene or a one-shot at `at` seconds (after `word`, when given). */
+export type SfxCue = { sound: string; at?: number; word?: string; volume?: number };
 /** A planned picture (storyboard plan, approved before art); see schema/storyboard.schema.json. */
 export type Plan = { id: string; brief: string; figures?: string[]; setting?: string; clip?: boolean };
 
@@ -42,6 +44,8 @@ export type Visual =
       textPosition?: "top" | "middle";
       /** The owner picked this picture in Studio; Fill leaves it (not used by the renderer). */
       keep?: boolean;
+      /** Sound effects for this picture (renderer/src/sfx.tsx). */
+      sfx?: SfxCue[];
     }
   | {
       type: "clip";
@@ -54,12 +58,18 @@ export type Visual =
       /** Clip shorter than its scenes: "slow" (default) plays it slower, down to 0.6x, then holds the
        * last frame; "hold" plays at normal speed, then holds the last frame. */
       fit?: "slow" | "hold";
+      /** The clip's last frame as a still (scripts/art/clip_tail.mjs), animated like a painting (depth parallax,
+       * camera) once the clip has played, so a scene longer than its clip keeps moving instead of freezing
+       * (owner, 2026-12-10). Without it the last frame holds. */
+      tail?: { src: string; depth?: string; motion?: "push-in" | "pull-out" | "pan-left" | "pan-right" | "rise" | "fall" };
       title?: string;
       caption?: string;
       /** Where the title and caption sit: top (default) or middle of the frame. */
       textPosition?: "top" | "middle";
       /** The owner picked this picture in Studio; Fill leaves it (not used by the renderer). */
       keep?: boolean;
+      /** Sound effects for this picture (renderer/src/sfx.tsx). */
+      sfx?: SfxCue[];
     };
 
 export type Scene = {
@@ -97,6 +107,8 @@ export type Storyboard = {
     musicVolume?: number;
     /** Music level in pauses of 0.9 s or more (default musicVolume x 1.6, about +4 dB; set it to musicVolume to keep the music flat). */
     musicGapVolume?: number;
+    /** Overall sound-effects level (default 1). */
+    sfxVolume?: number;
     tts?: { engine?: string; voice?: string; speed?: number; lang?: string; align?: "whisper" | "estimate"; whisperModel?: string };
   };
   captions?: CaptionWord[];

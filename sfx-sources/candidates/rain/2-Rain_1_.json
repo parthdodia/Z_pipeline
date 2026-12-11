@@ -1,0 +1,32 @@
+{
+  "target": "rain",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/rain/2-Rain_1_.wav",
+  "seconds": 12.0,
+  "cut": "loop of 12.0 s from 22.6 s",
+  "source": {
+    "title": "File:Rain (1).ogg",
+    "query": "rain",
+    "rank": 4,
+    "seconds": 45,
+    "mb": 0.6,
+    "page": "https://commons.wikimedia.org/wiki/File:Rain_(1).ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Rain_%281%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-author",
+      "PD-pdsounds.org"
+    ],
+    "author": "ezwa",
+    "credit": "http://www.pdsounds.org/audio/download/682/rain.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain Transferred by F\u00e6",
+    "description": "Title Rain Artist ezwa Original mp3 data Length:0:45 minutes (706.57 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Rain, Rainshower, Rainwater, Water Type Single Subject, Natural, Characteristic PDSounds record number 682 Comment Raining cats and dogs.",
+    "target": "rain",
+    "file": "Rain_1_.ogg",
+    "downloadedAt": "2026-12-11T03:42:31.961Z",
+    "sha256": "31efcbe952a3989a9276774e2d7be61a2dc98fdd785a94d1435fc19cda9a84d1"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "title": "File:Door handle creaking.ogg",
+  "query": "door creak",
+  "rank": 1,
+  "seconds": 5.1,
+  "mb": 0.1,
+  "page": "https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Door_handle_creaking.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "mime": "application/ogg",
+  "licence": "pd",
+  "licenceName": "Public domain",
+  "licenceUrl": null,
+  "pdTemplates": [
+    "PD-Layout",
+    "PD-author",
+    "PD-pdsounds.org"
+  ],
+  "author": "stephan",
+  "credit": "http://www.pdsounds.org/audio/download/171/tuerklinke.mp3 PDSounds description: http://www.pdsounds.org/sounds/door_handle_creaking Transferred by Fæ",
+  "description": "Title door handle creaking Artist stephan Original mp3 data Length:0:05 minutes (104.13 KB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags creaking, Door, Handle, jarring, opening Type Single Subject, Natural PDSounds record number 171 Comment Opening a wooden door that has a metal handle. The meta",
+  "target": "door-creak",
+  "file": "Door_handle_creaking.ogg",
+  "downloadedAt": "2026-12-11T04:04:45.157Z",
+  "sha256": "3f60aef66fd4df65e3d8a8859285f42e8a1ddaf80a89b0e4a20964321811b153"
+}

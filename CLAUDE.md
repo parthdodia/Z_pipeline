@@ -21,37 +21,64 @@ niche-specific lives in `niches/<name>/`; the code never changes per niche.
   CovenantHouseInternational GitHub org or any CHI remote.
 - Project notes and status live in `docs/`.
 
-## Workflow (one skill per stage, each ends by waiting for my approval)
+## Workflow (pipeline v3.0, 2026-12-08: five gates, everything else runs without asking)
 Full step-by-step flow, settings and commands: `docs/pipeline-flow.md`.
-1. `/new-niche <name>`   interview me, write `niches/<name>/` (niche.md, style-sheet.md, config.json)
-2. `/research <niche> <idea>`  the lore dossier: the whole story from the primary sources (in published
-   translation), each line with its [S#] source, versions, believed-vs-sources, what the text says about the
-   characters -> `ideas/<niche>/<slug>.sources.md`. I approve it before the script (Studio: Lore card).
-3. `/draft <niche> <idea>`  3 hooks + script, written only from the approved dossier (no new research; Sources cite
-   its [S#] ids) -> `ideas/<niche>/<slug>.script.md` (status draft -> approved). In niches with
-   `format.endingShapes` (ramayan and lore, 2026-12-01) it also offers one ending in each of the 7 shapes; I pick the
-   opening and the ending on the Script card ("Use this"; Studio rewrites the narration's opening or close). When I approve the
-   script, Studio looks up each unchecked name on the web (Claude "names" run: respelling, IPA, sources ->
-   `ideas/<niche>/<slug>.names.json`; no test clips, 2026-11-27: I test by hand only when a name reads
-   wrong). Studio then approves the high-confidence ones by
-   default (two opened sources agree, or fine as written), except in niches whose config sets
-   `names.autoApprove: false` (ramayan): there every name waits for me. I approve the rest on the Script
-   card (one line per name: "Valmiki says “vaal-MEE-kee” [Approve]", or Approve all). Names the scanner
-   missed I add by hand there (`ideas/<niche>/<slug>.names-added.json`, written only by Studio); they join
-   the names gate like the others. **Names gate** (2026-11-26): the storyboard plan is locked until every
-   name is approved or kept as written; when I approve the last one, Studio starts the storyboard plan run.
-   Videos made before dossiers keep their old scripts.
-4. `/storyboard <script>`   the storyboard plan: scenes + visuals; for painted niches each painting is a
-   planned placeholder (`visual.plan`: id, brief, figures, clip candidate; at most `format.maxPaintings`)
-   -> `storyboards/<slug>.storyboard.json`. I approve the plan before any art is made.
-5. `/art <script>`          character sheets, then exactly the planned paintings (`art/videos/<slug>/scene-<id>.png`),
-   then optional AI clips for the plan's 2-3 clip candidates -> `art/` (painted niches; paid OpenArt credits);
-   then `/storyboard fill <script>` (Studio: Art tab, box 6) puts the approved paintings in (depth maps, camera; no new gate).
-6. `/produce <storyboard>`  voice, captions, intro/outro, music, preview, then final -> `FinalCut/<NN>-<name>/<slug>-vN.mp4`
-7. `/publish <voiced>`      upload kit in the same folder: `upload-details.txt` (lore description = the whole
+
+**v3.0 is for new videos only (owner, 2026-12-08).** A video made before it (its script has `## Hooks` hook options,
+or, before it has a script, its `.sources.md` is the long lore dossier) keeps the rules it was made under: the old
+script checks (`scripts/check-script-v2.mjs`, picked by `check-script.mjs`), the config's hook and ending fields,
+the dossier, names, plan and per-item art approvals in Studio, no credit cap, and the skills' `legacy-v2.md` (with
+`niches/<niche>/legacy-v2/` for lore and ramayan). Never rewrite an old video in the v3.0 format.
+
+Stages: idea -> fact sheet -> script [GATE 1] -> storyboard plan (automatic) -> character sheets -> scenes [GATE 2]
+-> clips [GATE 3] -> fill (automatic) -> voice -> captions/music -> preview [GATE 4] -> final -> kit [GATE 5]
+-> I upload -> day-7 results logged.
+
+**The five gates (the only steps that wait for me):**
+1. **Script**: the 10-beat script, or in story-format niches the story told straight. "This story, in this order, is right."
+2. **Scenes**: all the paintings in one grid (any can be set aside, repaint-noted or edited first; character
+   sheets are a pre-step inside this gate). "Make clips from these."
+3. **Clips**: all the clips in one grid; a bad clip is regenerated on its own without re-approving the others.
+4. **Final preview**: the rendered preview at full resolution. "This is the video."
+5. **Upload kit**: title, description, tags, captions, thumbnails. I upload; never post anything for me.
+
+Gates are approved in batches by type across the week's videos (all scripts in one sitting, all scene sets in
+one, and so on); target 4-5 videos a week.
+
+1. `/new-niche <name>`   interview me, write `niches/<name>/` (niche.md, style-sheet.md, config.json) on v3.0
+   defaults (10 beats, fact sheet, five gates, 1,200-credit cap, max 10 paintings and 10 clips).
+2. `/research <niche> <idea>`  the **1-page fact sheet** (no gate) -> `ideas/<niche>/<slug>.sources.md`: (1) the
+   story in 8-12 short fact lines, each with its [S#] source; (2) the sources list (primary texts first, with
+   translator/year/licence); (3) what survives vs what is a reconstruction; (4) the quotable line with its exact
+   citation, or "No quotable line survives in any source"; (5) a candidate hook line; (6) what the text says about
+   each character, two lines each. Checked by `check-dossier`. Videos made before v3.0 keep their long dossiers.
+3. `/draft <niche> <idea>`  the **10-beat script** (`docs/pipeline-flow.md` §1), or in niches with config `format.style`
+   `"story"` (slavic, owner 2026-12-10) **the story format**: no fixed beats, the true story told straight, one paragraph
+   per scene, no sources or questions in the voice (`/draft` step 4). Written only from the fact sheet (no
+   new research; Sources cite its [S#] ids) -> `ideas/<niche>/<slug>.script.md` (status draft -> approved). The
+   hook is beat 1, the first spoken line; the last line closes the loop. **Gate 1.** After I approve the script,
+   Studio looks up each unchecked name on the web (Claude "names" run: respelling, IPA, sources ->
+   `ideas/<niche>/<slug>.names.json`) and applies the high-confidence suggestions, recording them in the video's
+   history. Names show on a non-blocking review line on the Script card, where I can change any respelling by
+   hand or add names the scanner missed (`ideas/<niche>/<slug>.names-added.json`, written only by Studio).
+   Nothing waits on names.
+4. `/storyboard <script>`   the storyboard plan, built automatically after gate 1: scenes + visuals; one planned
+   painting per beat (`visual.plan`: id, brief, figures, wear, clip brief; at most `format.maxPaintings`)
+   -> `storyboards/<slug>.storyboard.json`. No plan approval: I can read it and ask for changes.
+5. `/art <script>`          character sheets, then exactly the planned paintings (`art/videos/<slug>/scene-<id>.png`,
+   max 10) **[gate 2]**, then AI clips for all the beats (max 10) **[gate 3]** -> `art/` (paid OpenArt credits).
+   **Budget:** hard cap `format.budgetCredits` (1,200) per video. Before any art spend the whole video is estimated
+   (sheets + wardrobes + paintings + clips); over the cap it trims, without asking, (1) cheaper paintings (fewer
+   references, 38 -> 24), (2) then 9 clips, (3) only then stops and asks me. A run that would push the video over
+   the cap is refused. Spend is recorded per video in `docs/credits-ledger.json`. After gate 3, fill
+   (`/storyboard fill`) runs automatically: it puts the approved pictures in (depth maps, camera).
+6. `/produce <storyboard>`  voice (at the video's own speed when one is set), captions, intro/outro, music,
+   preview **[gate 4]**; the final renders only after it -> `FinalCut/<NN>-<name>/<slug>-vN.mp4`
+7. `/publish <voiced>`      upload kit in the same folder **[gate 5]**: `upload-details.txt` (lore description = the whole
    story with title and hashtags; YouTube title, a brief description based on the script in fresh words, tags,
    settings; a brief Instagram caption with hashtags) + two thumbnails
-   (`scripts/publish/make_thumbnail.py`). I upload; never post anything for me.
+   (`scripts/publish/make_thumbnail.py`), plus empty day-7 results fields filled later on the Uploaded page.
+   I upload; never post anything for me.
 
 ## Files
 - `niches/<name>/config.json`: rules code enforces (length, colours, voice, sources, banned phrases).
@@ -66,15 +93,22 @@ Full step-by-step flow, settings and commands: `docs/pipeline-flow.md`.
 `scripts/art/make_mask.py` is white; the mask's shapes live in `art/videos/<slug>/<name>.mask.json`),
 `title`, `caption`), `clip` (an approved AI image-to-video clip made from a painting, fetched with
 `scripts/art/fetch_clip.mjs` into `art/videos/<slug>/clips/` and the assets; `src`, `clipSec`,
-optional `fit`, `title`, `caption`; used for 2-3 key action beats per video). `painting` and `clip`
-also take `textPosition` (`top`, the default, or `middle`: where the title and caption sit; owner
+optional `fit`, `tail`, `title`, `caption`; v3.0: one per beat, at most `format.maxClips` (10) per video; a clip shorter than
+its scene gets a `tail` (owner, 2026-12-10: no frozen pause, no extra scenes): its last frame, from `scripts/art/clip_tail.mjs`, keeps
+moving like a painting until the scene ends). `painting` and `clip`
+also take `sfx` (**trial, owner 2026-12-09**: up to 4 sound-effect cues per scene from the library in
+`renderer/public/sfx/` (`catalog.json`), all made in code by `scripts/sfx/make_sfx.py` (ours, no recordings):
+beds such as rain, river, fire that run on across scenes with the same bed, and one-shots such as
+`arrow-release` cued on a narration `word`; mixed under the voice by `renderer/src/sfx.tsx`, overall level
+`audio.sfxVolume`; sounds only for what is in the picture or its source; added by `/storyboard fill` only when
+I ask, until my verdict on the Dasharatha's Curse trial in `out/trials/dasharatha-curse-sfx/`) and `textPosition` (`top`, the default, or `middle`: where the title and caption sit; owner
 2026-11-27; a Devanagari title or caption is set in Nirmala UI) and `keep: true` (the owner picked that
 scene's picture in Studio: `/storyboard fill` leaves the whole visual alone, and Studio restores kept
 scenes after a Fill run). `painting` and `clip`
 carry a `plan` (id, brief, figures, clip) from the storyboard plan; without `src` they are placeholders
-(`validate-storyboard.mjs --plan` allows them, everything after art refuses them). The storyboard
-approval covers the plan, not the on-screen text (title, caption, text position; edited freely, owner
-2026-11-30) or the filled-in picture settings. Do not invent new types,
+(`validate-storyboard.mjs --plan` allows them, everything after art refuses them). The plan has no gate
+(v3.0); on-screen text (title, caption, text position; owner 2026-11-30) and the filled-in picture settings
+are edited freely. Do not invent new types,
   figures or scenes; propose a change first.
 - `theme.look` (`flat` or `bronze`) sets the rendering style for figures and backgrounds. It comes
   from the niche config like the colours.
@@ -100,12 +134,12 @@ approval covers the plan, not the on-screen text (title, caption, text position;
   be licensed for the channel and its licence noted in `license`.
 - `scripts/` also has `art/make_depth.py` (depth maps for paintings), `music/make_ambience.py` (the lore
   niche's default track) and `music/make_score.py` (a video's score in the style of its mythology:
-  hindu, greek, norse, egyptian, japanese, celtic). It composes in code (theme, chords, sections that
+  hindu, greek, norse, egyptian, japanese, celtic, slavic: dark folk, owner 2026-12-10). It composes in code (theme, chords, sections that
   follow the story, climax on the plan's key action beat) and plays it with the GeneralUser GS
   soundfont (`models/soundfonts/`, licensed for commercial music) through FluidSynth
   (`tools/fluidsynth/v2.6.2/`), so the music is ours; a sidecar `.json` records its settings and licence.
-  Studio makes one by default when the storyboard plan is approved; the owner approves it or
-  regenerates on the Music card (approval in the status file's `music.approved`). A niche can instead
+  Studio makes one by default when the storyboard plan is built (no gate, v3.0); the owner can
+  regenerate it on the Music card, and hears it at the preview gate. A niche can instead
   have **one series tune** (owner, 2026-11-28; ramayan): config `music.style` (`ramayan`: sitar, bansuri,
   santoor, strings, choir; ragas Yaman, Bhupali, Desh, Shivaranjani, Hamsadhwani, never Bhairav;
   `make_score.py --mode <raga>`) and `music.perVideo: false` (no automatic tune per video); its tunes
@@ -135,7 +169,8 @@ approval covers the plan, not the on-screen text (title, caption, text position;
   only for what it lacks; quotes from it are checked word for word by `check-dossier`. Add works only from
   official sources (Perseus TEI, Project Gutenberg via its mirror, the Wikisource API), after confirming
   translator, year and licence; OCR scans only with a check that asks for the page image.
-- `ideas/<niche>/<slug>.sources.md`: the lore dossier (checked by `node scripts/check-dossier.mjs`). Every later step
+- `ideas/<niche>/<slug>.sources.md`: the fact sheet (v3.0; older videos keep their long lore dossier; both checked by
+  `node scripts/check-dossier.mjs`). Every later step
   (script, storyboard briefs, art research, clip briefs, kit description) takes its facts from it; changing it after
   the script was approved marks the script out of date.
 - `ideas/<niche>/<slug>.status.json`: the owner's approvals for one video (gates with hashes of what
@@ -143,12 +178,14 @@ approval covers the plan, not the on-screen text (title, caption, text position;
   never record an approval in it for the owner. Keep it and the script's `## Status` in step.
 
 ## Rules
-- Never skip an approval gate. Wait for my explicit OK after the script, the storyboard and the preview.
+- Never skip a gate. There are five, each my explicit OK: (1) script, (2) scenes, (3) clips, (4) final preview,
+  (5) upload kit. No other step waits for the owner. Claude (in chat or a Studio run) stops at a gate and
+  never approves anything for the owner.
 - Never invent facts, statistics, studies, quotes, links or image paths. Unverifiable means cut it or ask.
 - Scripts tell the lore as a captivating story (owner, 2026-11-30): fresh words, the scene, the stakes and
-  the feelings the text states, the source's own vivid details; never the dossier's lines copied in a row.
+  the feelings the text states, the source's own vivid details; never the fact sheet's lines copied in a row.
   The words may change, the facts never: no swapped terms, added titles or numbers, moved times or places,
-  or invented feelings or speeches. Every sentence is matched to its dossier line before the script is
+  or invented feelings or speeches. Every sentence is matched to its fact-sheet line before the script is
   shown. Details: `.claude/skills/draft/SKILL.md` step 5 and each niche's `script-guide.md`.
 - A storyboard's narration must match the approved script word for word. To change wording,
   change the script, get my approval, then update the storyboard.
@@ -158,15 +195,14 @@ approval covers the plan, not the on-screen text (title, caption, text position;
   changes (pictures, camera, on-screen text) need no new voice run (owner, 2026-11-30): Studio copies them
   into the voiced storyboard itself, keeping the voice run's durations, captions, overlays and audio
   (`syncVoiced`, ui/server/files.mjs). Only narration, scene or music-choice changes need make_voice.py again.
-- Fix a mispronounced name in pronunciations.json, never by respelling the script. I approve each
-  pronunciation after listening; never approve one for me. The one exception (my choice, 2026-11-26):
-  after Studio's web check, Studio itself approves the high-confidence suggestions and records it in the
-  video's history, except in niches with `names.autoApprove: false` (ramayan), where I approve every name.
-  Claude (in chat or a Studio run) still never approves or keeps a pronunciation.
-- Whenever a script has Hindu or Sanskrit names (or any non-English names), always check their
-  pronunciation with `/pronounce` right after the script is approved; every name must end up `approved`
-  or `as-written` before the storyboard plan (the names gate) and any voice step. The checks warn about
-  names that are not.
+- Fix a mispronounced name in pronunciations.json, never by respelling the script. After the script gate,
+  Studio's web check (`/pronounce` logic) looks up every Hindu, Sanskrit or other non-English name; Studio
+  applies the high-confidence suggestions and records them in the video's history. I review names on the
+  Script card's non-blocking line and can change any respelling by hand. Nothing blocks on names. Claude (in
+  chat or a Studio run) never marks a pronunciation `approved` or `as-written` itself. **A name is looked up
+  only once (owner, 2026-12-10):** a name the video's own web check, or another video's check in the same niche,
+  already has is never sent to the web again, even when the script changes; Studio reuses that result
+  (`namesToLookUp`, `reuseNicheNameResearch` in ui/server/files.mjs). Only names no check has seen are looked up.
 - Copy `theme` and `audio.tts` from the niche's config.json; never improvise them.
 - Never copy another creator's footage, wording or branding. Only assets that are mine, licensed
   or royalty-free.
@@ -184,17 +220,22 @@ approval covers the plan, not the on-screen text (title, caption, text position;
   disagree. Details in `art/README.md`.
 - On-screen text gives context (owner, 2026-11-30): about two thirds of the scenes carry a short label in gold
   capitals (the moment, time, place or who: "THE CONFESSION", "YEARS EARLIER", "THE SARJU, IN THE RAINS"), true to
-  the dossier; the hook, the climax line and the verse scene stay clean. Storyboard skill (title/caption) and each
+  the fact sheet; the hook, the climax line and the verse scene stay clean. Storyboard skill (title/caption) and each
   style sheet; validate-storyboard warns when under half of the picture scenes have any. **Names first (owner,
   2026-12-01):** a person or place the narration gives only by role ("a hermit's son", "that kingdom") gets its
-  dossier name on screen where it first appears (title = the name, caption = who or where: "RISHYASRINGA" / "THE
+  fact-sheet name on screen where it first appears (title = the name, caption = who or where: "RISHYASRINGA" / "THE
   HERMIT'S SON", "ANGA" / "KING LOMAPADA'S LAND"), so viewers get the context the short has no time to say.
 - Plans follow the paintings (owner, 2026-11-29): when a repaint or edit shows a different scene from its
   plan's brief, update that plan (brief, figures, wear, animate) in the same step with
   `node ui/tools/studio-tool.mjs plan-update <slug> <plan id> <art/videos/<slug>/edits/plan-<id>.json>`; it never
-  touches narration, titles or captions. The storyboard approval then needs the owner again.
+  touches narration, titles or captions. The owner sees the change at the scenes gate.
 - Every image-to-video (clip) prompt opens with the lore at that moment (owner, 2026-11-27): two or
-  three sentences from the approved dossier and the scene's script line (what just happened, who is
+  three sentences from the fact sheet (or an older video's dossier) and the scene's script line (what just happened, who is
   who, the emotion), then the motion. Anyone dead, asleep or unconscious is named and stays completely
-  still. Details in `art/README.md`.
+  still. Objects behave as objects (owner, 2026-12-07): every clip brief and prompt says where each key
+  prop rests, whether it stays put, and who moves it and how ("the cauldron stands on the fire; only
+  the ladle moves, in his hand"); nothing floats, glides or slides on its own unless the lore says
+  so. **The lore always wins** (owner, 2026-12-07): when the source says an object moves by itself or carries
+  someone (Baba Yaga rides her mortar), the prompt follows the source over these rules, cites it, says how it
+  moves and who is in it, and flags it for me. Details in `art/README.md`.
 - Do not change `renderer/src/`, `scripts/` or `schema/` unless I ask for a pipeline change.

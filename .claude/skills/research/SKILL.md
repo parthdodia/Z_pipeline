@@ -1,15 +1,18 @@
 ---
 name: research
-description: Research one video's lore from its primary sources into a dossier (the story in the source's order, versions, what people believe vs what the sources say, what the text says about the characters), before any script is written; then wait for approval.
+description: Research one video's lore from its primary sources into a 1-page fact sheet (the story in 8-12 cited fact lines, the sources, what survives vs what is a reconstruction, the quotable line or the line that none survives, a hook candidate, what the text says about each character), before any script is written. No gate: the script follows.
 argument-hint: <niche> <ideas/niche/slug.md>
 disable-model-invocation: true
 allowed-tools: Read WebSearch WebFetch Bash(node scripts/sources/search.mjs *) Bash(node scripts/sources/show.mjs *) Bash(node scripts/check-dossier.mjs *) Bash(node scripts/check-niche.mjs *)
 ---
 
-Niche: `$0`. Idea file: `$1`. The dossier is `ideas/$0/<slug>.sources.md` (same slug as the idea).
+**Old videos keep their old rules (owner, 2026-12-08).** v3.0 is for new videos only. For a video made before it (its script has `## Hooks` hook options, or, before it has a script, its `ideas/<niche>/<slug>.sources.md` is the long lore dossier rather than a 1-page fact sheet), follow [legacy-v2.md](legacy-v2.md) in this folder, the skill as it was before v3.0, instead of these steps. Never rewrite an old video in the v3.0 format.
 
-The dossier is the video's facts. The script, the storyboard plan, the art and the upload kit are all
-written from it, so it holds only what the sources say, and the owner approves it before anything else.
+Niche: `$0`. Idea file: `$1`. The fact sheet is `ideas/$0/<slug>.sources.md` (same slug as the idea).
+
+The fact sheet is the video's facts (v3.0, 2026-12-08: it replaces the long lore dossier; shorter, not looser:
+it still carries the sources). The script, the storyboard plan, the art and the upload kit are all written from
+it, so it holds only what the sources say. It has **no gate**: the owner may read it, nothing waits for him.
 
 1. Run `node scripts/check-niche.mjs $0`. Read `niches/$0/config.json` (`accuracy.acceptableSources`),
    `niches/$0/niche.md` and the idea file. Its worksheet's lines (especially those marked "to verify")
@@ -33,50 +36,54 @@ written from it, so it holds only what the sources say, and the owner approves i
    this session; never cite from memory. Note such a source as "(web, not in the library)".
    Encyclopedias or museum pages may help find the passage, but the story is taken from the primary
    text. Blogs, fan wikis and AI summaries never count.
-3. Write `ideas/$0/<slug>.sources.md` in exactly this format:
+3. Write `ideas/$0/<slug>.sources.md` in exactly this format (one page, about 600-900 words):
 
    ```
-   # Lore: <topic>
-
-   ## Sources
-   - [S1] <author, work, book/chapter and lines>, tr. <translator> (<year>, public domain or not), <site> — <URL> (library: <id>)   or   (opened <date>; web, not in the library)
+   # <topic>
 
    ## The story
-   1. <what happens, in the source's own order> — [S1 <book.lines>] "<short exact quote, 25 words or fewer>"
+   1. <one short fact line, in the source's own order> — [S1 <book.lines>]
+   (8-12 lines in all)
 
-   ## Versions that disagree
-   - <other version> — [S#]; <which is older; later retellings labelled as such> (or "- none found in the texts opened")
+   ## Sources
+   - [S1] <author, work, book/chapter and lines>, tr. <translator> (<year>, <licence: public domain / in copyright, quoted briefly>), <site> — <URL> (library: <id>)   or   (opened <date>; web, not in the library)
+   (primary texts first)
 
-   ## What people believe vs what the sources say
-   - Believed: <common belief> / The sources: <what the text actually says> — [S#]
+   ## What survives vs reconstruction
+   - Attested: <what the sources actually record> — [S#]
+   - Later source: <what a later writer adds, named and dated> — [S#]
+   - Reconstruction: <what scholars rebuilt, who and when> — [S#]
+   (or "- None: the story is attested as told" when nothing is rebuilt)
+
+   ## The quote
+   - "<the quotable line, word for word>" — [S# <exact ref>]
+   (or exactly: "- No quotable line survives in any source")
+
+   ## Hook candidate
+   <the best first spoken line, usually from the idea's leads; a candidate, not a decision>
 
    ## Characters
-   - <Name>: <what the text says about looks, clothes, props, age> — [S#]; not stated: <...> (these become design choices)
-
-   ## Not in the sources
-   - <popular details the texts don't have; open questions>
-
-   ## Status
-   draft
+   - <Name>: <what the text says, two lines at most> — [S#]; not stated: <...> (design choices)
    ```
 
-   - The story covers the whole myth, beginning to end, not only what a 60-second video can hold,
-     usually 8-15 lines. Every line cites `[S#]` with book and lines (or chapter and verse).
-   - Quotes are exact and short (25 words or fewer each), only from pages opened in this session.
-     Paraphrase the rest; never copy long passages of a modern translation.
-   - Anything you could not verify goes under "Not in the sources" or is left out.
-   - The "believed vs sources" list is where the video's hook and its ending (the remembered version
-     against the reason) come from: keep each pair precise.
+   - The story is 8-12 short lines, each citing `[S#]` with book and lines (or chapter and verse).
+   - **The quote** is the one line the script may quote: a verse, an oath, a recorded name, exact and short,
+     only from a page opened in this session (from the library when possible, so `check-dossier` checks it word
+     for word). If no quotable line survives in any source (Mokosh: no oath, no verse), say so in exactly those
+     words; the script then has no quote beat.
+   - **What survives vs reconstruction** is where the Slavic notes live (Veles 1974, Mokosh / Paraskeva,
+     Chernobog / Belobog): every line labelled Attested, Later source or Reconstruction, and cited.
+   - Anything you could not verify is left out. Never copy long passages of a modern translation.
    - Characters: only what the text states; everything else is listed as not stated.
    - **The verse** (only when `niches/$0/niche.md` asks for it, as the ramayan niche does): add this
-     section after "The story". It is the original verse that opens the upload kit's descriptions:
+     section after "The quote" (the verse is usually also the quote):
      ```
      ## The verse
      - Verse: "<Devanagari, exactly as show.mjs printed it: one shloka, at most two>" — [S# <kanda.sarga.shloka>]
      - Transliteration: <the same verse in IAST>
      - Translation: "<the matching lines of Griffith, exact>" — [S# <book.canto.block>] (tr. Griffith)
      - Meaning: <one or two plain sentences: what the verse says and how it answers the video's why>
-     - Beat: <the script beat it supports, usually The choice>
+     - Beat: <the script beat it supports>
      - Checked against: <a second edition you opened, e.g. valmiki.iitk.ac.in, its URL and verse number>: same / <differences>
      ```
      Pick the verse where the reason is spoken: the character's own words when possible. Find it in
@@ -84,11 +91,10 @@ written from it, so it holds only what the sources say, and the owner approves i
      numbers don't match his passage numbers, so match by content) and read it with `show.mjs`. Cite
      both sources as library sources; `check-dossier` checks the verse letter for letter and Griffith's
      lines word for word. Write the transliteration yourself from the Devanagari, letter by letter. If
-     the second edition differs, say so under "Checked against" and let the owner decide. If no verse
-     clearly carries the reason, write "- none: <why>" instead of forcing one.
-4. Run `node scripts/check-dossier.mjs ideas/$0/<slug>.sources.md` and fix until it passes.
-5. Show the owner the dossier: sources (with links), the story, the believed-vs-sources pairs, the
-   verse (if any), and anything uncertain. Ask them to approve it or request changes. **Stop and wait.** Never set the
-   Status to approved yourself.
-6. After approval (the owner does it in Studio, or tells you in chat), the next step is
-   `/draft $0 $1`: the script is written only from this dossier.
+     the second edition differs, say so under "Checked against". If no verse clearly carries the reason,
+     write "- none: <why>" instead of forcing one.
+4. Run `node scripts/check-dossier.mjs ideas/$0/<slug>.sources.md` and fix until it passes (six sections,
+   every fact line cited, the quote word for word, the reconstruction labelled, nothing uncited).
+5. Tell the owner in one short message that the fact sheet is written (the quote, or that none survives, and
+   anything uncertain). There is no approval: the next step is `/draft $0 $1`, written only from this fact
+   sheet. Never record an approval for the owner.

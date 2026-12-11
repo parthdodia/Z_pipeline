@@ -7,9 +7,11 @@
     "minSec": 45,
     "maxSec": 75,
     "wordsPerSecond": 2.6,
+    "beats": 10,
+    "wordsMin": 130,
+    "wordsMax": 160,
     "maxHookWords": 16,
     "hookStartsWith": "Why",
-    "verseOnScreen": true,
     "endingShapes": [
       "Mirror",
       "Irony",
@@ -20,9 +22,12 @@
       "Question answered"
     ],
     "maxEndingWords": 28,
+    "verseOnScreen": true,
     "maxOnScreenWords": 8,
     "maxSentenceWords": 22,
     "maxPaintings": 10,
+    "maxClips": 10,
+    "budgetCredits": 1200,
     "visualTypes": [
       "text",
       "stat",

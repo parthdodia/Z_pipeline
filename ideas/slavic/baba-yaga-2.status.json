@@ -1,0 +1,143 @@
+{
+  "slug": "baba-yaga-2",
+  "niche": "slavic",
+  "title": "She Came Home Carrying a Skull",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-11T03:35:53.151Z",
+      "hash": "sha1:cd09d22a8d8779c5352748e4069a0a440ce3fb02",
+      "basis": "sha1:b5480a3af65ce98ed8d40859bfe24661f0cbdc1d"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-mortar.png": "approved",
+        "scene-2-hut-bones.png": "approved",
+        "scene-3-meet-witch.png": "approved",
+        "scene-4-fires-out.png": "approved",
+        "scene-5-price-grains.png": "approved",
+        "scene-6-doll-works.png": "approved",
+        "scene-7-riders-hands.png": "approved",
+        "scene-8-hands-blessing.png": "approved",
+        "scene-9-skull-given.png": "approved",
+        "scene-10-ashes.png": "approved"
+      },
+      "sheets": {
+        "baba-yaga": "baba-yaga-sheet-v1.png",
+        "vasilissa": "vasilissa-sheet-v1.png",
+        "the-stepsisters": "the-stepsisters-sheet-v1.png",
+        "the-stepmother": "the-stepmother-sheet-v1.png"
+      },
+      "wardrobes": {
+        "baba-yaga": "baba-yaga-wardrobe-v1.png",
+        "vasilissa": "vasilissa-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-mortar.mp4": "approved",
+        "clip-scene-10-ashes.mp4": "approved",
+        "clip-scene-2-hut-bones.mp4": "approved",
+        "clip-scene-3-meet-witch.mp4": "approved",
+        "clip-scene-4-fires-out.mp4": "approved",
+        "clip-scene-5-price-grains.mp4": "approved",
+        "clip-scene-6-doll-works.mp4": "approved",
+        "clip-scene-7-riders-hands.mp4": "approved",
+        "clip-scene-8-hands-blessing.mp4": "approved",
+        "clip-scene-9-skull-given.mp4": "approved"
+      },
+      "approvedAt": "2026-12-11T03:37:08.713Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-11T03:37:03.342Z",
+      "files": [
+        "scene-1-hook-mortar.png",
+        "scene-2-hut-bones.png",
+        "scene-3-meet-witch.png",
+        "scene-4-fires-out.png",
+        "scene-5-price-grains.png",
+        "scene-6-doll-works.png",
+        "scene-7-riders-hands.png",
+        "scene-8-hands-blessing.png",
+        "scene-9-skull-given.png",
+        "scene-10-ashes.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-11T03:37:08.713Z",
+      "files": [
+        "clip-scene-1-hook-mortar.mp4",
+        "clip-scene-10-ashes.mp4",
+        "clip-scene-2-hut-bones.mp4",
+        "clip-scene-3-meet-witch.mp4",
+        "clip-scene-4-fires-out.mp4",
+        "clip-scene-5-price-grains.mp4",
+        "clip-scene-6-doll-works.mp4",
+        "clip-scene-7-riders-hands.mp4",
+        "clip-scene-8-hands-blessing.mp4",
+        "clip-scene-9-skull-given.mp4"
+      ]
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-11T03:25:22.222Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T03:35:53.159Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T03:37:03.343Z",
+      "event": "gate 2: scenes approved (10 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T03:37:08.713Z",
+      "event": "gate 3: clips approved (10)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T03:37:36.315Z",
+      "event": "music approved: music-slavic-score-s5113-84s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T04:06:42.784Z",
+      "event": "storyboard visuals edited (grains); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T04:06:42.982Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T04:06:58.887Z",
+      "event": "storyboard visuals edited (doll); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T04:06:59.037Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T04:07:32.316Z",
+      "event": "storyboard visuals edited (riders); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T04:07:32.497Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    }
+  ],
+  "music": {
+    "approved": {
+      "file": "music-slavic-score-s5113-84s.wav",
+      "approvedAt": "2026-12-11T03:37:36.315Z"
+    }
+  }
+}

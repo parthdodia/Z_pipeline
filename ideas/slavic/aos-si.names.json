@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-07",
+  "names": {
+    "Irish": {
+      "say": "EYE-rish",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (the adjective for Ireland); the voice reads it as written, no web search needed.",
+      "sources": []
+    },
+    "Yeats": {
+      "say": "yates",
+      "ipa": "/jeɪts/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Irish poet W. B. Yeats; the surname rhymes with 'gates' (/jeɪts/), not 'streets'. Wiktionary and Store norske leksikon (respelled 'jeits') agree; Merriam-Webster and Britannica returned 403 and could not be opened.",
+      "sources": [
+        { "title": "Wiktionary: Yeats", "url": "https://en.wiktionary.org/wiki/Yeats" },
+        { "title": "Store norske leksikon: William Butler Yeats (Uttale: jeits)", "url": "https://snl.no/William_Butler_Yeats" }
+      ]
+    },
+    "They": {
+      "say": "they",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (capitalised only because it starts a sentence or title); read as written, no web search needed.",
+      "sources": []
+    },
+    "November": {
+      "say": "no-VEM-ber",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English month name; read as written, no web search needed.",
+      "sources": []
+    },
+    "Eve": {
+      "say": "eev",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word ('November Eve' = the night before); read as written, no web search needed.",
+      "sources": []
+    },
+    "Croker": {
+      "say": "KROH-ker",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Surname of the Irish folklorist T. Crofton Croker; the only page opened that gives it is Store norske leksikon (Uttale 'kr_o_ukə', i.e. KROH-ker with a non-rhotic ending). A search summary credited Merriam-Webster with ˈkrō-kər for the surname, but that page returned 403 and was not opened, and no English dictionary page for him could be read, so one source only.",
+      "sources": [
+        { "title": "Store norske leksikon: Thomas Crofton Croker (Uttale)", "url": "https://snl.no/Thomas_Crofton_Croker" }
+      ]
+    }
+  }
+}

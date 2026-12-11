@@ -1,0 +1,26 @@
+{
+  "character": "the-traveller",
+  "sheet": "the-traveller-wardrobe-v1.png",
+  "made": "2026-12-10, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / leshy, history h23DNBHcRydWkSFBD96X, resource s1IlH837sascClpcjpjd",
+  "cut": "ui/tools/cut_wardrobe.py (default) -> cut-v1/ (13 pieces, all separate), named copies in items/",
+  "sets": {
+    "travel": "lost in the forest (plan paintings 1, 4, 6, 9, 10): coat-travel (or coat-inside-out after the cure), cap-felt-brown, boot-right, boot-left",
+    "village": "holiday dress at home: shirt-embroidered, sash-red-ochre, trousers-striped, bast-shoe-a, bast-shoe-b",
+    "shared": "lantern, bag-canvas, stick-hazel"
+  },
+  "items": {
+    "coat-travel": { "file": "items/coat-travel.png", "kind": "garment", "set": "travel", "description": "Plain knee-length brown wool travel coat, single-breasted with four wooden toggle fastenings, small stand collar, long sleeves, no fur or embroidery", "basis": "design choice, as the plan's briefs give it ('plain brown wool travel coat'); the sources give the traveller no dress [fact sheet Characters]" },
+    "coat-inside-out": { "file": "items/coat-inside-out.png", "kind": "garment", "set": "travel", "description": "The same brown coat turned inside out: pale cream linen lining outside, raw stitched seams and loose threads down the sides and sleeves, toggles hidden, hanging open", "basis": "'To break his spell, a person turns their garments inside out' [S2 p. 262], [S1 p. 158] (story 9); the coat's look is a design choice" },
+    "cap-felt-brown": { "file": "items/cap-felt-brown.png", "kind": "garment", "set": "travel", "description": "Soft round brown felt cap with a turned-up brim", "basis": "design choice (not in the text)" },
+    "boot-right": { "file": "items/boot-right.png", "kind": "garment", "set": "travel", "description": "One tall brown leather boot, square toe, low heel (drawn as the right boot; the leftmost of the pair on the sheet)", "basis": "Máchal: 'put the right shoe on the left foot' [S2 p. 262] (story 10, painting 6-inside-out); tall leather boots are a design choice" },
+    "boot-left": { "file": "items/boot-left.png", "kind": "garment", "set": "travel", "description": "The matching tall brown leather boot (drawn as the left boot)", "basis": "as boot-right [S2 p. 262]; design choice" },
+    "shirt-embroidered": { "file": "items/shirt-embroidered.png", "kind": "garment", "set": "village", "description": "Long-sleeved white linen shirt-tunic with a side-fastened stand collar, red cross-stitch embroidery at collar, cuffs and hem", "basis": "design choice (not in the text), a Slavic peasant holiday shirt" },
+    "sash-red-ochre": { "file": "items/sash-red-ochre.png", "kind": "accessory", "set": "village", "description": "Long woven red-and-ochre sash belt with tasselled ends. The crop carries a small sliver of the bag's strap at its lower right corner", "basis": "design choice (not in the text)" },
+    "trousers-striped": { "file": "items/trousers-striped.png", "kind": "garment", "set": "village", "description": "Loose blue-grey striped linen trousers with a drawstring", "basis": "design choice (not in the text)" },
+    "bast-shoe-a": { "file": "items/bast-shoe-a.png", "kind": "garment", "set": "village", "description": "Woven birch-bark bast shoe (lapti) with a white linen leg wrap and cords, one of a pair", "basis": "design choice (not in the text)" },
+    "bast-shoe-b": { "file": "items/bast-shoe-b.png", "kind": "garment", "set": "village", "description": "The second bast shoe with its leg wrap and cords", "basis": "design choice (not in the text)" },
+    "lantern": { "file": "items/lantern.png", "kind": "prop", "set": "shared", "description": "Small square hand lantern, black iron frame with a carrying ring, translucent horn panes, a lit candle stub inside", "basis": "design choice, as the plan gives it for 4-lost (not in the text)" },
+    "bag-canvas": { "file": "items/bag-canvas.png", "kind": "prop", "set": "shared", "description": "Grey-brown canvas shoulder bag with a long strap and a buckled flap. The crop carries a tiny red speck of the sash at its top left", "basis": "design choice (not in the text)" },
+    "stick-hazel": { "file": "items/stick-hazel.png", "kind": "prop", "set": "shared", "description": "Plain straight walking stick of peeled hazel wood. The crop carries a small sliver of the bag's bottom above it", "basis": "design choice (not in the text)" }
+  }
+}

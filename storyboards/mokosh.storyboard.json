@@ -1,0 +1,230 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "No Story of the Goddess Mokosh Survives",
+    "slug": "mokosh",
+    "niche": "slavic",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": null,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.2,
+      "lang": "en-us",
+      "align": "whisper"
+    }
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "No story of the goddess Mokosh survives. Scholars say a habit did.",
+      "durationSec": 5.5,
+      "source": "the Chronicle gives her no story; the Friday habit is tied to her only by scholars — [S1 6488], [S2 p. 284], [S3] (fact sheet story 5, 9-10)",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "1-hook-hill",
+          "brief": "Dusk on a bare hilltop outside an early-medieval Slavic timber town, deep indigo and gold, a huge violet-gold sky, wind combing the long grass. Wide, low camera at the foot of the slope looking up: six carved wooden idols stand in a straight row along the crest, in silhouette, the tallest first at the left with a silver head catching the last light, the row stepping down in size to the last at the right, a slender one, narrower in the shoulders than the rest, a long carved braid down her back and a smooth blank face turned into shadow, a thin gold rim light along her edge, no crown, no jewellery, nothing in her hands. In the middle ground the carpenters who set them are finishing: one kneels at the slender idol's base driving wedges round the post with a mallet, two more coil ropes and walk away down the slope with a hand cart, a torch-bearer lights the path. A flock of crows lifts off the crest. No faces visible on any idol or man. The idols and the slender one's rim light sit in the upper two thirds, above the bottom fifth, which holds only grass and shadow. Fact: Vladimir set up idols on the hill outside the palace courtyard, six names, Mokosh last (story 2-4 [S1 6488]). Design choices, flagged: the dusk, the wind, the carpenters and their cart, the rope and mallet; that Mokosh is a carved idol with a braid (the Chronicle gives no look: 'she has no look' [S1 6488]), so she stays a faceless silhouette, narrower than the five others. Five of the six are simple dark wood posts with plain blank heads; only the first has the silver head. New character sheet (optional, recommended): Mokosh, the idol.",
+          "figures": [
+            "Mokosh"
+          ],
+          "wear": {},
+          "clip": true,
+          "animate": "Wind combs the grass and tugs the carpenters' cloaks. The kneeling carpenter strikes the last wedge home, stands, tests the slender idol's post with a push, then follows the others down the slope; the torch-bearer lifts his torch to light the path. Crows burst off the crest. The six idols stand still in their row. Slow push-in up the hill."
+        }
+      }
+    },
+    {
+      "id": "hill",
+      "narration": "Kiev, 980. Vladimir sets up idols on the hill outside the palace courtyard.",
+      "durationSec": 5.9,
+      "source": "year 6488 (980), Vladimir in Kiev; he sets up idols on the hill outside the palace courtyard — [S1 6488] (story 1-2)",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "2-kiev",
+          "brief": "Early morning at Kiev, year 980, deep indigo and gold, an early-medieval East Slavic timber hall and a log palisade (the palace courtyard), its heavy gate open, thatch and shingle roofs, a river mist below. Camera at the courtyard gate looking out and up the road to a bare green hill. In the left foreground Vladimir stands in the open gateway in profile, his arm stretched out, pointing up the hill: a broad man of about 35, fair beard, hair tied back, a deep red tunic with a dark blue wool cloak pinned at one shoulder by a plain gold clasp, plain leather boots, no crown. Up the road two ox-carts climb in a line, each carrying a long wrapped carved wooden post laid flat, men leaning on the wheels and goading the oxen; at the crest, small men dig post-holes in a row. Courtiers and guards watch from the gateway. Vladimir's face and the pointing arm in the upper two thirds, above the bottom fifth. Fact: in 980 Vladimir begins to reign alone in Kiev and sets up idols on the hill outside the palace courtyard (story 1-2 [S1 6488]). Design choices, flagged: his face, age and dress, the carts, oxen and diggers; the Chronicle gives no look and no motive for him or the idols. New character sheet not needed (one painting): described in full here. Not painted: any scene of his reasons.",
+          "figures": [
+            "Vladimir"
+          ],
+          "wear": {},
+          "clip": true,
+          "animate": "Vladimir sweeps his arm up toward the hill, turns to speak to a guard at his shoulder, who nods and strides out through the gate. Up the road the ox-carts creak forward, oxen heads swinging, men shoving at the wheels, diggers' spades rising. The wrapped posts stay lashed flat on the carts. Mist drifts off the river, smoke from the roofs, cloaks stir in the wind. Slow pull-out from the gate."
+        },
+        "title": "VLADIMIR",
+        "caption": "REIGNS ALONE IN KIEV"
+      }
+    },
+    {
+      "id": "idols",
+      "narration": "First Perun, of wood, with a silver head and a gold moustache. Four more follow. Last, Mokosh.",
+      "durationSec": 7.5,
+      "source": "first Perun, wood, a silver head, a gold moustache; then Khors, Dazhbog, Stribog, Simargl, and last Mokosh — [S1 6488] (story 3-4)",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "3-idols",
+          "brief": "The crest of the Kiev hill at midday, deep indigo and gold, a long row of post-holes, raw earth and cut turf. Camera low and close at the foot of the first idol, looking along the row. Foreground: a team of eight men in homespun tunics straining on four ropes, hauling the great carved wooden idol of Perun upright into its hole, the idol at a steep slant against the sky, its head covered in silver that flashes in the sun and a long gold moustache across a stern carved face; one man at the base heaves a pry-pole under the post. Behind him, laid in a line on the grass on log rollers, in the order they will stand, the four more idols (plain dark wood, blank heads, smaller one after another) wait for their turn, and at the very end, last, the slenderest one lies with her long carved braid trailing in the grass, her smooth blank face turned from the camera; she is smaller and narrower than all the rest. Perun's silver head and gold moustache in the upper two thirds, above the bottom fifth. Fact: first Perun, made of wood, a silver head, a gold moustache; then Khors, Dazhbog, Stribog, Simargl, and Mokosh last in the list (story 3-4 [S1 6488]). Design choices, flagged: the hauling, the rollers, the rope; the carved faces and builds (Perun's face stern), the four other idols' plain look (the Chronicle describes only Perun: story 5 [S1 6488]); Mokosh as a slender carved idol with a braid. Object rule: only Perun is moving, raised by the ropes; the other five lie still on their rollers. New character sheet: Perun (idol) is described in full; Mokosh's sheet reused.",
+          "figures": [
+            "Perun",
+            "Mokosh"
+          ],
+          "wear": {},
+          "clip": true,
+          "animate": "The men heave on the ropes, leaning back with their whole weight, and Perun's idol rises from its slant toward upright, silver head flashing; the pry-man shoves, a rope man stumbles and recovers. The other five idols stay where they lie on their rollers. Dust puffs from the pit, grass bends, cloud shadow slides over the hill. Slow push-in on Perun's head."
+        },
+        "title": "THE FOUR MORE",
+        "caption": "KHORS, DAZHBOG, STRIBOG, SIMARGL"
+      }
+    },
+    {
+      "id": "goddess",
+      "narration": "She is the only goddess in that list. The chronicle gives her no look, no domain, no story.",
+      "durationSec": 8,
+      "source": "Mokosh is the only female deity named in the 980 pantheon [S3]; the Chronicle gives her no look, domain or story — [S1 6488] (story 5, 8)",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "4-goddess",
+          "brief": "The Kiev hill at the end of the day, deep indigo and gold, long shadows, a low gold sun behind the row. Close, low camera at the slender idol's feet, looking up at her against a sky of indigo and gold: the six idols now stand in their row, the five great male idols towering over her on the left, their faces in shadow, and she, the last one, slender and plain, smooth blank face turned slightly away, a long carved braid down her back, gold light running along her edge, nothing in her hands, no crown, no jewellery. In the middle ground the last crew packs up: a man stamps the earth round her post with the butt of a pole, another coils a rope, a third, hand on his hip, tips his head back to look up at the row, searching its faces, and walks on. No one looks at her face, because there is none to read. The slender idol's head, shoulders and braid in the upper two thirds, above the bottom fifth, which holds only trampled earth. Fact: Mokosh is the only female deity named in the 980 pantheon [S3]; the Chronicle gives her no look, no domain and no story [S1 6488] (story 5, 8). Design choices, flagged: her carved form (narrower, braided, blank-faced) and everything about the light; she has no face, regalia or attribute because no source gives any. Same idol as painting 1 and 3: Mokosh sheet reused.",
+          "figures": [
+            "Mokosh"
+          ],
+          "wear": {},
+          "clip": true,
+          "animate": "The man stamps the earth round her post firm, straightens, looks up along the row, shrugs and walks off with his rope; a second man glances up at her and follows. The idols stay where they stand. The low sun slides along her edge, dust drifts in the gold light, grass bends. Slow push-up from her feet to her head."
+        },
+        "title": "MOKOSH",
+        "caption": "THE ONLY GODDESS IN THE LIST"
+      }
+    },
+    {
+      "id": "sacrifice",
+      "narration": "People sacrifice to them, calling them gods. The chronicler says: to demons.",
+      "durationSec": 5.5,
+      "source": "the people sacrificed to them, calling them gods; the chronicler says to demons — [S1 6488] (story 6; 'brought their sons', 'defiled the land' left out for length)",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "5-sacrifice",
+          "brief": "The Kiev hill on a feast day, deep indigo and gold, a late sky with smoke. Camera at the foot of the row of six idols looking up, a crowd of townspeople in homespun and wool, men, women with kerchiefs and a few old people, bowing in a half-circle before the idols, arms raised, offering sheaves of grain, round loaves and a bound lamb, while a small fire burns on a flat stone at the base of the tall first idol with the silver head. Their faces are lit gold and tilted up, devout. At the right edge, apart from the crowd on a mound, a tall monk in a plain dark robe and hood stands looking on with a grim, closed face, a rolled parchment in one hand and the other hand held up flat, palm out, as if refusing the scene; he stands in the cold shadow, the crowd in warm light, a visible line between them. No children are shown. The faces of the crowd and the monk's face in the upper two thirds, above the bottom fifth. Fact: the people sacrificed to them, calling them gods; the chronicler says they sacrificed to demons (story 6 [S1 6488]). Design choices, flagged: the offerings (grain, bread, a lamb; the entry gives no detail beyond 'sacrificed'), the fire, the faces, and the monk: the chronicler stands for the Chronicle's voice, he is not an eyewitness in the Chronicle and no source says he stood on the hill. Not shown: the line about the sons (left out of the script).",
+          "figures": [],
+          "wear": {},
+          "clip": true,
+          "animate": "The crowd bows, arms rising; a woman steps forward and sets her sheaf at the first idol's foot while a man leads the bound lamb up beside the fire. On the mound the monk lowers his raised hand, shakes his head and turns away. The idols stand still. Fire flickers, smoke and sparks climb, kerchiefs stir. Slow push-in on the crowd."
+        },
+        "title": "PRIMARY CHRONICLE, YEAR 6488",
+        "caption": "SACRIFICE, THE CHRONICLER'S WORDS"
+      }
+    },
+    {
+      "id": "spinning",
+      "narration": "Centuries later, in some places, women do not spin on Fridays. Dust would cover the Virgin walking through the huts.",
+      "durationSec": 8.8,
+      "source": "Afanasyev records that in some places Friday's rules are given to the Virgin, so women do not spin on Fridays, so as not to cover her in dust as she walks through the huts — [S2 p. 284] (story 9)",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "6-spinning",
+          "brief": "Inside a poor Russian timber hut on a Friday afternoon, the 19th century, deep indigo and gold, a low log ceiling, a whitewashed clay stove, an icon corner with a small lamp, a bench along one wall. Camera at floor level at the door, looking in. A woman of about 40 in a plain cream blouse, a madder-red skirt and a kerchief sits on the bench with a distaff bound to it, a spindle in her hand and a skein of flax in her lap; she has just stopped, hand halted mid-turn, and lifts the spindle clear and sets it down across the bench, deliberately not spinning. An older woman by the stove makes a small hushing gesture, a finger to her lips. Through the open doorway a long shaft of gold light falls across the earthen floor and swirls with dust motes in a path that crosses the room toward the icon corner; the women hold clear of it, heads bowed as if someone were passing. No other figure is painted: the Virgin is not drawn, only the path of light the women make way for. Faces and the spindle in the upper two thirds, above the bottom fifth. Fact: in some places Friday's rules are given to the Virgin, so women do not spin on Fridays, so as not to cover her in dust as she walks through the huts (story 9 [S2 p. 284]). Design choices, flagged: the hut, the women's ages and dress, the shaft of light standing for the unseen walk (the record has her walking through the huts; it gives no sign of her presence), the hushing gesture. The source page was not re-read in this run beyond the fact sheet line. Folk belief told with respect: no figure of the Virgin is painted.",
+          "figures": [],
+          "wear": {},
+          "clip": true,
+          "animate": "The woman's hand stops; she lifts the spindle off its thread, lays it on the bench, folds her hands and bows her head; the older woman by the stove lowers her finger and bows too. The spindle stays where it is laid. Dust motes drift through the shaft of light, the icon lamp flickers, stove smoke curls. Slow push-in on the stilled spindle."
+        },
+        "title": "AFANASYEV, RUSSIAN LEGENDS",
+        "caption": "A FRIDAY SPINNING RULE"
+      }
+    },
+    {
+      "id": "rule",
+      "narration": "The rule names the Virgin, not Mokosh. Scholars connect it to her: Friday, one writes, was sacred to her.",
+      "durationSec": 8.4,
+      "source": "the folk rule is explained by the Virgin or Pyatnitsa, not Mokosh [S2 p. 284]; Gimbutas (1987) writes that Friday was a day sacred to Mokosh [S3] (story 9-10, 'What survives')",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "7-rule",
+          "brief": "Night in a scholar's study, deep indigo and gold, one brass lamp, a plain wooden desk, a wall of shelved books in shadow. Close shot over the reader's shoulder, no face shown, a plain dark sleeve: two thick open volumes lie side by side, the left a worn old collection of folk legends, the right a modern reference book, both dense with dark print and no legible letters or pictures. The reader's right hand runs a finger slowly down the left page line by line, then stops, and the left hand draws a thin red cord from the left volume across the gutter to the right volume, laying it across the second page as a marker joining the two. On the desk beside the books a small wooden spindle with a little flax rests on its side, and a closed inkwell. No idol, no goddess, no saint is drawn: the connection is the cord between two books. The hands, the cord and the open pages in the upper two thirds, above the bottom fifth. Fact: the folk rule is explained by the Virgin or by Pyatnitsa, not by Mokosh [S2 p. 284]; Gimbutas (1987) writes that Friday was a day sacred to Mokosh, with taboos on women's work [S3] (story 9-10). The painting shows only the reading: it is a scholar's connection, a reconstruction, not a surviving text. Design choices, flagged: the desk, the lamp, the spindle and the red cord as the picture of 'connect' (a visual metaphor, not in any source). The hands stand for 'one writes', no portrait of the real scholar.",
+          "figures": [],
+          "wear": {},
+          "clip": true,
+          "animate": "The index finger slides down the left page and stops; the other hand draws the red cord slowly across from one open book to the other and lays it on the second page. The books, the spindle and the inkwell stay exactly where they are on the desk. The lamp flame flickers, dust drifts in its light, page edges lift in a draught. Slow push-in on the two open pages."
+        },
+        "title": "GIMBUTAS, 1987",
+        "caption": "A SCHOLAR'S CONNECTION"
+      }
+    },
+    {
+      "id": "saint",
+      "narration": "The same scholar holds that in Christian times, Paraskeva, the saint whose name means Friday, replaced her.",
+      "durationSec": 7.5,
+      "source": "she holds that in Christian times Mokosh was superseded by Paraskeva-Piatnitsa, the saint whose name means Friday; said as one scholar's claim — [S3] (story 12)",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "8-saint",
+          "brief": "Inside a small timber village chapel at dawn on a Friday, deep indigo and gold, low log walls, a plain iconostasis of dark wood, a single window with the grey hill and its empty crest far in the distance through it. Camera at the chapel door, looking in and up. At the centre of the picture an icon of Saint Paraskeva (Piatnitsa) hangs on the wall in a gold-leaf frame: a young woman saint, an oval face with downcast eyes, a deep red head veil and a dark cloak, a gold halo, a small cross in one hand, painted in flat gold and ochre planes like carved wood. Before it a woman of about 50 in a dark kerchief and a grey wool shawl kneels on the plank floor and lights a thin beeswax candle from a lamp, her other hand crossing herself; two more women wait behind her with candles in hand. Candle light warms the icon, the floor-boards and their faces; the window light behind them is cold blue. The icon's face and the kneeling woman in the upper two thirds, above the bottom fifth. Fact: Gimbutas holds that in Christian times Mokosh was superseded by Paraskeva-Piatnitsa, the saint whose name means Friday [S3] (story 12). The picture shows only the saint and her devotees: it never shows Mokosh turning into her, the claim is one scholar's, a reconstruction. Design choices, flagged: the chapel, the icon's look (traditional Paraskeva icons show her with a cross; the fact sheet gives no look), the candle lighting, the women's age and dress. The hill in the window is the painting-1 hill, empty of idols: a visual echo, not a source statement. New figure: Paraskeva, described in full, no sheet.",
+          "figures": [
+            "Paraskeva"
+          ],
+          "wear": {},
+          "clip": true,
+          "animate": "The kneeling woman touches her wick to the lamp, her candle catches, and she sets it upright in the stand before the icon, crosses herself and bows her head; the two women behind step forward with their own candles. The icon stays on the wall. Candle flames sway and light the icon's gold halo, a draught stirs the veils, dust drifts in the window light, the dawn brightens. Slow push-in on the icon."
+        },
+        "title": "A SCHOLAR'S READING",
+        "caption": "NOT A SURVIVING TEXT"
+      }
+    },
+    {
+      "id": "you",
+      "narration": "What habit does your family keep, and what story do you tell to explain it?",
+      "durationSec": 6.7,
+      "source": "the narrator's question, no factual claim; it echoes the Friday habit [S2 p. 284], [S3] (story 9)",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "9-kitchen",
+          "brief": "An evening kitchen in an Eastern European family home, deep indigo and gold, a tiled stove glowing, an oilcloth-covered table, jars on a shelf, a window with the last blue light. A grandmother of about 70 in a floral headscarf and a knitted cardigan has just set her knitting down on the table and holds both hands up, palms open, half laughing, telling the story of why it is not done today; a girl of about 8 in a green jumper sits across from her with her chin on her fists, eyes wide, leaning forward; a father of about 40 in shirt-sleeves, bearded, stirs a pot at the stove and grins over his shoulder, and a mother of about 35 with her hair tied up lays out bowls and tilts her head to hear. The knitting rests on the table where it was set down. Faces and the grandmother's hands in the upper two thirds, above the bottom fifth. Fact: none, the narrator's question about the viewer's own family; it echoes the Friday habit of story 9 [S2 p. 284]. Design choices, flagged: everything (the family, the room, the era, the gesture); nothing here says what habit it is, nor that it is Slavic, so the viewer fills it in. Four figures, told apart by age, hair and dress.",
+          "figures": [],
+          "wear": {},
+          "clip": true,
+          "animate": "The grandmother tells her story with her whole body, hands sweeping, eyebrows rising, then pausing for effect while the girl gasps and leans closer; the father laughs, stirs the pot and glances over; the mother sets down a bowl and smiles. The knitting stays on the table. Steam rises from the pot, stove light flickers, the window light fades to blue. Slow push-in on the grandmother and the girl."
+        }
+      }
+    },
+    {
+      "id": "name",
+      "narration": "A name, a hill, a Friday habit. No surviving text ties it to her. Scholars do.",
+      "durationSec": 7.1,
+      "source": "the narrator's reading: the name and hill [S1 6488] (story 4), the Friday habit [S2 p. 284] (story 9), no surviving text ties it to her, scholars do [S3] ('What survives vs reconstruction'); answers the hook's 'Scholars say'",
+      "visual": {
+        "type": "painting",
+        "plan": {
+          "id": "10-hill-habit",
+          "brief": "Ending shape 'Last image', the hook's picture returned to, changed. One tall vertical composition split by a curving line of fog, deep indigo and gold, dawn light. Upper two thirds: the painting-1 hill at first light seen from the same low camera, the six carved idols in their row on the crest, now plainly the only thing on the bare skyline, the slender last one touched by the first gold light along her edge, no face, a long carved braid; the grass lies flat and still, no carpenters. Lower third, below the fog line: the village below the hill, one hut's open door and a woman of about 40 in a cream blouse, a madder-red skirt and a kerchief standing at the doorway with a spindle in one hand, laying it down on a stone doorstep as she steps back inside and looks up at the hill. The same woman as painting 6 (her dress and kerchief). Two times in one picture, 980 above and the 19th century below, drawn as one frame by a visual device. The slender idol and the woman's face and the spindle in the upper two thirds: the spindle at about the lower third line, above the bottom fifth. Fact: the name and hill (story 4 [S1 6488]), the Friday habit (story 9 [S2 p. 284]); no surviving text ties it to her ('What survives vs reconstruction' [S3]). Design choices, flagged: the split composition, the dawn, the doorstep, the woman's gaze toward the hill; no source says anyone looked up at the hill. Object rule: the spindle is laid on the doorstep and stays there.",
+          "figures": [
+            "Mokosh"
+          ],
+          "wear": {},
+          "clip": true,
+          "animate": "Below: the woman lays the spindle on the doorstep, straightens, looks up at the hill with a quiet expression and steps back into the doorway; the spindle stays where it is laid. Above: first sun slides along the slender idol's edge, grass lies still, a single crow crosses the crest. Fog drifts along the dividing line, a thread of chimney smoke rises. Slow pull-out from the doorstep."
+        }
+      }
+    }
+  ]
+}

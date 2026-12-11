@@ -4,11 +4,12 @@ import { type Job } from "../api";
 import { checkCredits, checkedWhen } from "./credits";
 import { useJobsFor, useLive } from "../live";
 import { CopyButton, JobLog, JobState, Modal, Progress } from "./ui";
+import { BudgetBar } from "./budget";
 
 export type ClaudeStage = "research" | "draft" | "names" | "art" | "storyboard" | "sbsync" | "fill" | "briefs" | "publish";
 /** The board stage each Claude run belongs to. */
 const BOARD_STAGE: Record<ClaudeStage, string> = { research: "sources", draft: "script", names: "names", art: "art", storyboard: "storyboard", sbsync: "storyboard", fill: "fill", briefs: "art", publish: "kit" };
-const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Research the lore", draft: "Draft script", names: "Check names on the web", art: "Run art", storyboard: "Build storyboard plan", sbsync: "Update scene plan from script", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit" };
+const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Write the fact sheet", draft: "Draft script", names: "Check names on the web", art: "Run art", storyboard: "Build storyboard plan", sbsync: "Update scene plan from script", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit" };
 
 /** Latest Claude job for this video and stage. */
 export function useClaudeJob(slug: string, stage: ClaudeStage) {
@@ -32,7 +33,25 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
   const guess: Counts = plan
     ? { sheets: plan.sheetsNeeded.length, scene1: todo.length - two, scene2: two, clips: 0, edits: 0, wardrobes: plan.wardrobeSheets?.length ?? 0 }
     : { sheets: v.art?.characters?.length ? 0 : 1, scene1: paintings ? 0 : 10, scene2: 0, clips: 0, edits: 0, wardrobes: 0 };
-  const [n, setN] = useState<Required<Counts>>({ wardrobes: 0, ...guess, ...initial } as Required<Counts>);
+  // v3.0 budget (2026-12-08): the whole video is estimated before any art spend (sheets + wardrobes + paintings +
+  // clips, one per beat). Over the cap it trims without asking: (1) cheaper paintings (fewer references, 38 -> 24),
+  // (2) then 9 clips; (3) only then it stops and asks the owner. A run that would pass the cap is refused.
+  const cap: number | null = v.budget?.cap ?? null;
+  const spent: number = v.budget?.spent ?? 0;
+  const clipsLeft = plan ? plan.items.filter((i: any) => i.clip && !(i.clips ?? []).length).length : 0;
+  const start0: Required<Counts> = { wardrobes: 0, ...guess, ...initial } as Required<Counts>;
+  const trims: string[] = [];
+  const wholeOf = (x: Required<Counts>, clipsN: number) => spent + x.sheets * COST.sheet + x.wardrobes * COST.wardrobe + x.scene1 * COST.scene1 + x.scene2 * COST.scene2 + x.edits * COST.edit
+    + Math.max(x.clips, clipsN) * COST.clip;
+  let clipsPlanned = initial?.clips != null ? 0 : clipsLeft;
+  if (cap != null && plan) {
+    if (wholeOf(start0, clipsPlanned) > cap && start0.scene2 > 0) { trims.push(`${start0.scene2} painting${start0.scene2 === 1 ? "" : "s"} with fewer references (38 -> 24 credits)`); start0.scene1 += start0.scene2; start0.scene2 = 0; }
+    if (wholeOf(start0, clipsPlanned) > cap) {
+      if (start0.clips >= 10) { start0.clips = 9; trims.push("9 clips instead of 10"); }
+      else if (clipsPlanned >= 10) { clipsPlanned = 9; trims.push("9 clips instead of 10 (when the clips are made)"); }
+    }
+  }
+  const [n, setN] = useState<Required<Counts>>(start0);
   const estimate = n.sheets * COST.sheet + n.scene1 * COST.scene1 + n.scene2 * COST.scene2 + n.clips * COST.clip + n.edits * COST.edit + n.wardrobes * COST.wardrobe;
   const c = meta?.credits;
   // Read a fresh balance while the owner fills in the counts (the dialog updates when it lands).
@@ -65,9 +84,18 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
             : c?.checking ? " · reading the balance from OpenArt…" : " · balance unknown (the run reads it from OpenArt)"}
         </div>
         {c?.balance != null && estimate > c.balance && <div className="callout err">The estimate is more than the last known balance.</div>}
+        {cap != null && (
+          <div className="col" style={{ gap: 4 }}>
+            <BudgetBar spent={spent} cap={cap} adding={estimate} />
+            {plan && <span className="small muted">Whole video: about {Math.round(wholeOf(n, clipsPlanned))} of {cap} credits (spent so far, this run{clipsPlanned ? `, ${clipsPlanned} clips still to make` : ""}).</span>}
+            {trims.length > 0 && <div className="callout stale small">Over the cap, so trimmed: {trims.join("; ")}.</div>}
+            {plan && wholeOf(n, clipsPlanned) > cap && spent + estimate <= cap && <div className="callout stale small">The whole video would still pass the cap after the trims; this run fits, but the owner decides what to drop before the rest.</div>}
+            {spent + estimate > cap && <div className="callout err small">Over the {cap}-credit cap for this video: Studio refuses this run. Trim the counts, or ask the owner what to drop.</div>}
+          </div>
+        )}
         {over && <label className="row small"><input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} /> This is above your {threshold}-credit warning level; start anyway.</label>}
         <div className="row">
-          <button className="primary" disabled={estimate <= 0 || (over && !ack)} onClick={() => { onConfirm(estimate); onClose(); }}>Confirm and start</button>
+          <button className="primary" disabled={estimate <= 0 || (over && !ack) || (cap != null && spent + estimate > cap)} onClick={() => { onConfirm(estimate); onClose(); }}>Confirm and start</button>
           <button onClick={onClose}>Cancel</button>
         </div>
       </div>

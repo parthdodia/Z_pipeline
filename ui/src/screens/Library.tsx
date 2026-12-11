@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { media, fmtTime, post } from "../api";
 import { useData, useLive } from "../live";
-import { FileEditor, JobInline, Lightbox, Markdown } from "../components/ui";
+import { FileEditor, JobInline, Lightbox, Markdown, type Zoom } from "../components/ui";
 
 /** The newest job of a command family for one niche (and word), e.g. a pronunciation test or a series tune. */
 function useNicheJob(match: (j: any) => boolean) {
@@ -14,6 +14,37 @@ function useNicheJob(match: (j: any) => boolean) {
  * One pronunciation in Library > Pronunciations (owner, 2026-11-28): Edit tests a respelling in the niche's
  * voice and approves it (or keeps the word as written); Delete removes the word (two clicks).
  */
+/** Library > Pronunciations: approve every word still "testing" as its saved respelling, after a look at the list (owner, 2026-12-07). */
+function PronApproveAll({ niche, entries }: { niche: string; entries: Record<string, any> }) {
+  const { run, toast } = useLive();
+  const [ask, setAsk] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const picks = Object.entries(entries).filter(([, e]) => e.status === "testing" && e.say).sort(([a], [b]) => a.localeCompare(b));
+  const go = async () => {
+    setBusy(true);
+    let n = 0;
+    for (const [word, e] of picks) if (await run("pron-approve", { niche, word, say: e.say }, { quiet: true })) n++;
+    toast(`Approving ${n} pronunciation${n === 1 ? "" : "s"}`, "ok");
+    setBusy(false); setAsk(false);
+  };
+  return (
+    <div className="row" style={{ flexWrap: "wrap", marginBottom: 8 }}>
+      <button className="primary" disabled={!picks.length || busy} onClick={() => setAsk(true)}
+        title={picks.length ? "" : "Nothing waiting: every word is approved or kept as written"}>Approve all{picks.length ? ` (${picks.length})` : ""}</button>
+      {ask && (
+        <div className="callout gold small" style={{ flexBasis: "100%" }}>
+          <strong>Approve these pronunciations?</strong> The voice uses them from the next voice run.
+          <ul className="md" style={{ margin: "6px 0" }}>{picks.map(([w, e]) => <li key={w}>{w}: “{e.say}”</li>)}</ul>
+          <div className="row">
+            <button className="primary" disabled={busy} onClick={go}>{busy ? "Approving…" : `Approve ${picks.length}`}</button>
+            <button onClick={() => setAsk(false)}>Cancel</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function PronRow({ niche, word, entry, clips }: { niche: string; word: string; entry: any; clips: any[] }) {
   const { run } = useLive();
   const [open, setOpen] = useState(false);
@@ -118,7 +149,7 @@ export default function Library() {
   const nav = useNavigate();
   const { niche, archive, run } = useLive();
   const { data, error } = useData<any>(`/library/${niche}`);
-  const [zoom, setZoom] = useState<string | null>(null);
+  const [zoom, setZoom] = useState<Zoom>(null);
   if (error) return <div className="callout err">{error}</div>;
   if (!data) return <div className="muted">Loading…</div>;
   return (
@@ -131,7 +162,7 @@ export default function Library() {
         <div className="paintings" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>
           {data.characters.map((c: any) => (
             <div key={c.name} className="painting">
-              {c.preview && <img src={media(c.preview)} alt={c.name} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom(media(c.sheet ?? c.preview))} />}
+              {c.preview && <img src={media(c.preview)} alt={c.name} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom({ src: media(c.sheet ?? c.preview), list: data.characters.filter((x: any) => x.preview).map((x: any) => media(x.sheet ?? x.preview)) })} />}
               <div className="meta"><strong>{c.name}</strong><span className="muted">{c.status}</span><span className="mono faint">{c.sheet}</span>
                 {c.wardrobe?.items?.length > 0 && (
                   <div className="col" style={{ gap: 4 }}>
@@ -139,7 +170,7 @@ export default function Library() {
                     <div className="row" style={{ flexWrap: "wrap", gap: 4 }}>
                       {c.wardrobe.items.map((it: any) => (
                         <img key={it.id} src={media(it.path, it.mtime)} alt={it.id} title={`${it.id}${it.description ? `: ${it.description}` : ""}`}
-                          style={{ width: 44, height: 44, objectFit: "contain", background: "#d8d0c4", borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom(media(it.path, it.mtime))} />
+                          style={{ width: 44, height: 44, objectFit: "contain", background: "#d8d0c4", borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(it.path, it.mtime), list: c.wardrobe.items.map((x: any) => media(x.path, x.mtime)) })} />
                       ))}
                     </div>
                   </div>
@@ -199,6 +230,7 @@ export default function Library() {
       )}
       {tab === "pronunciations" && (
         <div className="panel">
+          <PronApproveAll niche={niche} entries={data.pronunciations} />
           <p className="small muted">niches/{niche}/pronunciations.json: how the voice says each name. Edit tests a new respelling and approves it; Delete takes the word off the list (the voice then reads it the English way, and the names check asks about it again).</p>
           <table className="t">
             <thead><tr><th>Word</th><th>Says</th><th>Status</th><th></th></tr></thead>
@@ -242,7 +274,7 @@ export default function Library() {
           ))}
         </div>
       )}
-      {zoom && <Lightbox src={zoom} onClose={() => setZoom(null)} />}
+      {zoom && <Lightbox key={zoom.src} src={zoom.src} list={zoom.list} onClose={() => setZoom(null)} />}
     </div>
   );
 }

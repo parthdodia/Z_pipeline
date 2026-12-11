@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { media, post, put } from "../../api";
 import { useLive } from "../../live";
-import { Confirm, Lightbox, Markdown, Modal } from "../../components/ui";
+import { Confirm, Lightbox, Markdown, Modal, type Zoom } from "../../components/ui";
 import { COST, ClaudeJobView, ClaudeRun, EditImage, GenerateArt, MakeClips, useClaudeJob } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 import { PlanPanel } from "./Storyboard";
+import { BudgetBar } from "../../components/budget";
 
-// The Art card: the Art box (run status, the art-set checklist and its approval) above a ribbon of four
+// v3.0 (2026-12-08): no per-item approvals and no art-set approval. Gate 2 approves every painting in one grid
+// (sheets are a pre-step inside it), gate 3 every clip; a regenerated clip is approved on its own. Set aside,
+// Repaint note and Edit stay. Every Generate shows the credits against the video's cap (1,200) first.
+// The Art card: the Art box (run status, the two gates, the budget) above a ribbon of four
 // tabs: Characters (character sheet table, character assets), Scenes (planned paintings, scenes
 // painted), Clips (planned clips, scenes generated) and Resources (contact sheets, set aside, notes).
 // Each box has its own Generate button (credit dialog, then a focused art run that does only that part
@@ -15,7 +19,7 @@ type ArtRibbon = "characters" | "scenes" | "clips" | "resources";
 export function ArtTab({ v, reload, niche, slug }: TabProps) {
   const { toast } = useLive();
   const { call, busy } = useGate(niche, slug, reload);
-  const [zoom, setZoom] = useState<string | null>(null);
+  const [zoom, setZoom] = useState<Zoom>(null);
   const [aside, setAside] = useState<string | null>(null);
   const [note, setNote] = useState<{ file: string; text: string } | null>(null);
   const [brief, setBrief] = useState<{ id: string; scene: string; text: string } | null>(null);
@@ -33,6 +37,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
   const pending = a.paintings.filter((p: any) => !p.approved).length;
   const clips: any[] = a.clips ?? [];
   const clipsPending = clips.filter((c) => !c.approved).length;
+  const sheetList: string[] = a.characters.flatMap((c: any) => [c.preview ? media(c.sheet ?? c.preview) : null, c.wardrobe?.preview ? media(c.wardrobe.sheet) : null]).filter(Boolean);
   const base = (f: string) => f.replace(/\.(png|jpe?g|webp)$/i, "");
   const toggle = (f: string) => setPick((s) => (s.includes(f) ? s.filter((x) => x !== f) : [...s, f]));
   const stage = v.stages.find((s: any) => s.key === "art");
@@ -40,7 +45,15 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
   const scriptPath = v.script?.path ?? `ideas/${niche}/${slug}.script.md`;
   const plan = v.storyboard?.plan;
   const r = a.ready; // null for older videos without a storyboard plan
-  const planNotApproved = !v.ok.scriptOk ? "Approve the script first" : !v.storyboard ? "Build the storyboard plan first (Scene Planning)" : plan && !v.ok.sbOk ? "Approve the storyboard plan first (Scene Planning)" : null;
+  // videos made before v3.0 keep their old approvals here (owner, 2026-12-08): the plan approval, each character,
+  // painting and clip approved, then the art set. New videos: the two gates.
+  const legacy = !!v.legacy;
+  // v3.0: no plan approval; the plan only has to exist and match the approved script
+  const planNotApproved = legacy
+    ? (!v.ok.scriptOk ? "Approve the script first" : !v.storyboard ? "Build the storyboard plan first (Scene Planning)" : plan && !v.ok.sbOk ? "Approve the storyboard plan first (Scene Planning)" : null)
+    : !v.ok.scriptOk ? "Approve the script first (gate 1)" : !v.storyboard ? "The storyboard plan is not built yet (Scene plan)" : plan && !v.ok.sbOk ? "The plan does not match the approved script yet (Scene plan)" : null;
+  const clipsStage = v.stages.find((s: any) => s.key === "clips");
+  const gate3Done = !!(v.status?.gates?.clips?.approvedAt);
 
   // ---- what each Generate button would do
   const sheetCount = r ? r.sheetsToMake.length : 0;
@@ -60,11 +73,12 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
   const twoRefSel = toPaint.filter((i: any) => paintSel.includes(i.id) && (i.figures?.length ?? 0) >= 2).length;
   const togglePaint = (id: string) => setPaintPick((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   const paintReason = planNotApproved ?? (!r ? "No storyboard plan" : !toPaint.length ? "Every planned painting is painted"
-    : !r.sheetsReady ? `Approve the character sheets first${r.sheetsUnapproved.length ? ` (${r.sheetsUnapproved.join(", ")})` : ""}${r.wardrobesUnapproved.length ? `; wardrobes: ${r.wardrobesUnapproved.join(", ")}` : ""}${sheetCount + wardrobeCount ? "; some are not made yet" : ""}` : null);
+    : legacy ? (!r.sheetsReady ? `Approve the character sheets first${r.sheetsUnapproved.length ? ` (${r.sheetsUnapproved.join(", ")})` : ""}${r.wardrobesUnapproved.length ? `; wardrobes: ${r.wardrobesUnapproved.join(", ")}` : ""}${sheetCount + wardrobeCount ? "; some are not made yet" : ""}` : null)
+    : sheetCount + wardrobeCount > 0 ? "Make the character sheets first (Characters tab); they are a pre-step of gate 2, not a gate" : null);
   // AI clips: one row per planned painting that has an approved painting
   const clipRows = plan ? plan.items.filter((i: any) => i.approved).map((i: any) => ({ ...i, painting: i.approved, made: clips.filter((c) => c.file.startsWith(`clip-${base(i.approved)}`) || c.file.startsWith(`clip-scene-${i.id}`)) })) : [];
   const clipPick = pick.filter((f) => clipRows.some((row: any) => row.painting === f));
-  const clipReason = planNotApproved ?? (!clipRows.length ? "Approve paintings first" : null);
+  const clipReason = legacy ? planNotApproved ?? (!clipRows.length ? "Approve paintings first" : null) : planNotApproved ?? (!v.ok.scenesOk ? "Approve the scenes first (gate 2)" : !clipRows.length ? "No approved paintings" : null);
   const missingBriefs = plan ? plan.items.filter((i: any) => !i.animate).length : 0;
   const saveBrief = async () => {
     if (!brief) return;
@@ -84,7 +98,9 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
       <div className="panel">
         <div className="panel-head"><h3>Art</h3><span className="small muted">{stage.detail}</span></div>
         {artJob ? <ClaudeJobView j={artJob} /> : <p className="small faint">Each box in the tabs below has its own Generate button: it shows the credits first, then makes only that part and stops for your review.</p>}
-        {/* the art-set checklist and its approval (filling the storyboard is on the Storyboard card) */}
+        {v.budget && <div style={{ margin: "8px 0" }}><BudgetBar spent={v.budget.spent} cap={v.budget.cap} /></div>}
+        {legacy ? <>
+        {/* made before v3.0: the art-set checklist and its approval (filling the storyboard is on the Storyboard card) */}
         <div className="col" style={{ gap: 4, margin: "10px 0 8px" }}>
           {r && check(r.sheetsReady, "Characters made and approved")}
           {check(!!a.paintings.length && pending === 0 && (!r || r.paintingsReady), "Scene paintings painted and approved")}
@@ -97,6 +113,30 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
             : <button className="primary" disabled={!!busy || pending > 0 || clipsPending > 0 || !a.paintings.length} onClick={() => call("art", { action: "approve" }, "Art approved")}>Approve art set</button>}
           {fillStage?.state !== "skipped" && <span className="small muted">Next: the <strong>Storyboard</strong> card puts the approved paintings and clips into the storyboard. <span className="faint">({fillStage?.detail})</span></span>}
         </div>
+        </> :
+        <div className="col" style={{ gap: 8, margin: "10px 0 8px" }}>
+          <div className="row">
+            <strong className="small">Gate 2: Scenes</strong>
+            <span className="small muted">{stage.detail}</span>
+            <span className="right" />
+            {stage.state === "done"
+              ? <button disabled={!!busy} onClick={() => call("scenes", { action: "clear" }, "Gate 2 approval cleared")}>Clear</button>
+              : <button className="primary" disabled={!!busy || stage.state !== "needs-you"} title={stage.state !== "needs-you" ? stage.detail : "Approve every painting on screen (set aside, repaint-note or edit any first)"}
+                  onClick={() => call("scenes", { action: "approve" }, "Gate 2: scenes approved")}>Make clips from these</button>}
+          </div>
+          {clipsStage && clipsStage.state !== "skipped" && (
+            <div className="row">
+              <strong className="small">Gate 3: Clips</strong>
+              <span className="small muted">{clipsStage.detail}</span>
+              <span className="right" />
+              {clipsStage.state === "done"
+                ? <button disabled={!!busy} onClick={() => call("clips", { action: "clear" }, "Gate 3 approval cleared")}>Clear</button>
+                : <button className="primary" disabled={!!busy || clipsStage.state !== "needs-you"} title={clipsStage.state !== "needs-you" ? clipsStage.detail : "Approve every clip on screen; fill then runs automatically"}
+                    onClick={() => call("clips", { action: "approve" }, "Gate 3: clips approved; filling the storyboard")}>Approve the clips</button>}
+            </div>
+          )}
+          {fillStage?.state !== "skipped" && <span className="small faint">After gate 3 the storyboard is filled automatically ({fillStage?.detail}).</span>}
+        </div>}
       </div>
 
       <div className="tabs" role="tablist" style={{ marginBottom: 0 }}>
@@ -122,13 +162,13 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         </div>
         {r?.figures?.length > 0 && (
           <table className="t" style={{ marginBottom: 10 }}>
-            <thead><tr><th>Character</th><th>Paintings</th><th>Sheet</th><th>Wardrobe</th><th>Approve</th></tr></thead>
+            <thead><tr><th>Character</th><th>Paintings</th><th>Sheet</th><th>Wardrobe</th><th>{legacy ? "Approve" : "Status"}</th></tr></thead>
             <tbody>
               {r.figures.map((f: any) => (
                 <tr key={f.folder}>
                   <td>
                     <div className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
-                      {f.preview && <img src={media(f.preview)} alt="" style={{ width: 64, height: 36, objectFit: "cover", borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom(media(f.sheet ?? f.preview))} />}
+                      {f.preview && <img src={media(f.preview)} alt="" style={{ width: 64, height: 36, objectFit: "cover", borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(f.sheet ?? f.preview), list: r.figures.filter((x: any) => x.preview).map((x: any) => media(x.sheet ?? x.preview)) })} />}
                       <span><strong>{f.figure}</strong>{f.main && <span className="small muted"> · main</span>}</span>
                     </div>
                   </td>
@@ -149,10 +189,10 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                             : f.hasWardrobe ? <>add-on: has {f.wardrobeSets.length || 1} attire set, needs 2+</>
                             : <span className="faint">make a wardrobe (2+ attire sets)</span>} <span className="faint">({COST.wardrobe} credits)</span></span>
                         </label>
-                      : <span className={`badge ${f.wardrobeOk ? "ok" : "plain"}`}>{f.wardrobeOk ? "exists: reuse" : "exists: approve below"}</span>}
+                      : <span className={`badge ${f.wardrobeOk ? "ok" : "plain"}`}>{f.wardrobeOk ? "exists: reuse" : legacy ? "exists: approve below" : "exists"}</span>}
                   </td>
                   <td className="small">
-                    {f.approved
+                    {legacy ? (f.approved
                       ? <div className="row" style={{ gap: 6, flexWrap: "nowrap" }}>
                           <span className="badge ok" title={f.waived ? "Approved as it is: the paintings describe what is missing" : undefined}>{f.waived ? (f.hasSheet ? "approved, without missing items" : "approved without sheet") : "approved"}</span>
                           <button className="small" disabled={!!busy} onClick={() => call("art", { action: "character", name: f.folder, value: null }, `${f.figure} approval removed`)}>Unapprove</button>
@@ -161,7 +201,8 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                           title={!f.hasSheet ? "No sheet: the paintings will describe this character in the prompt instead" : "Approves the sheet and wardrobe for this video"}
                           onClick={() => call("art", { action: "character", name: f.folder }, `${f.figure} approved for this video`)}>
                           {f.hasSheet ? "Approve" : "Approve without sheet"}
-                        </button>}
+                        </button>) :
+                    <span className={`badge ${f.hasSheet ? "ok" : "plain"}`} title="v3.0: sheets are a pre-step of gate 2, not approved on their own">{f.hasSheet ? "sheet made" : "no sheet (described in the prompt)"}</span>}
                   </td>
                 </tr>
               ))}
@@ -177,7 +218,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         <div className="panel-head">
           <h3>Character assets</h3>
           <span className="small muted">the generated sheets and wardrobes for this video</span>
-          {a.characters.length > 0 && <div className="right row">
+          {legacy && a.characters.length > 0 && <div className="right row">
             <button className="primary" disabled={!!busy || !assetNames.length} title={!assetNames.length ? "Every character asset is approved" : undefined}
               onClick={() => call("art", { action: "characters-all", names: assetNames }, `Character assets approved: ${assetNames.join(", ")}`)}>Approve all{assetNames.length ? ` (${assetNames.length})` : ""}</button>
           </div>}
@@ -186,34 +227,34 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         <div className="row" style={{ alignItems: "flex-start", flexWrap: "wrap" }}>
           {a.characters.map((c: any) => (
             <div key={c.name} className="painting" style={{ width: 260 }}>
-              {c.preview && <img src={media(c.preview)} alt={c.name} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom(media(c.sheet ?? c.preview))} />}
+              {c.preview && <img src={media(c.preview)} alt={c.name} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom({ src: media(c.sheet ?? c.preview), list: sheetList })} />}
               <div className="meta">
                 <strong>{c.name}</strong>
                 <span className="mono small faint">{c.file}{c.older?.length ? ` · ${c.older.length} earlier in old/` : ""}</span>
                 <div className="row">
-                  {c.approvedHere
+                  {legacy && (c.approvedHere
                     ? <><span className="badge ok">approved for this video</span><button className="small" onClick={() => call("art", { action: "sheet", name: c.name, value: null }, `${c.name} sheet approval removed`)}>Unapprove</button></>
-                    : <button className="small primary" onClick={() => call("art", { action: "sheet", name: c.name }, `${c.name} sheet approved for this video`)}>Approve for this video</button>}
+                    : <button className="small primary" onClick={() => call("art", { action: "sheet", name: c.name }, `${c.name} sheet approved for this video`)}>Approve for this video</button>)}
                   <EditImage v={v} niche={niche} slug={slug} target={`sheet:${c.name}`} label={`${c.name}'s character sheet`} />
                 </div>
                 {c.older?.length > 0 && (
-                  <div className="row small faint">earlier: {c.older.map((p: string) => <a key={p} href="#" onClick={(e) => { e.preventDefault(); setZoom(media(p)); }}>{p.split("/").pop()?.replace(/^.*-sheet-/, "").replace(/\.png$/, "")}</a>)}</div>
+                  <div className="row small faint">earlier: {c.older.map((p: string) => <a key={p} href="#" onClick={(e) => { e.preventDefault(); setZoom({ src: media(p), list: c.older.map((x: string) => media(x)) }); }}>{p.split("/").pop()?.replace(/^.*-sheet-/, "").replace(/\.png$/, "")}</a>)}</div>
                 )}
                 {c.wardrobe?.file && (
                   <div className="col" style={{ gap: 4, marginTop: 6, borderTop: "1px solid var(--line, #333)", paddingTop: 6 }}>
                     <strong className="small">Wardrobe</strong>
-                    {c.wardrobe.preview && <img src={media(c.wardrobe.preview)} alt={`${c.name} wardrobe`} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom(media(c.wardrobe.sheet))} />}
+                    {c.wardrobe.preview && <img src={media(c.wardrobe.preview)} alt={`${c.name} wardrobe`} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom({ src: media(c.wardrobe.sheet), list: sheetList })} />}
                     <span className="mono small faint">{c.wardrobe.file} · {c.wardrobe.items.length} items</span>
                     <div className="row" style={{ flexWrap: "wrap", gap: 4 }}>
                       {c.wardrobe.items.map((it: any) => (
                         <img key={it.id} src={media(it.path, it.mtime)} alt={it.id} title={`${it.id}${it.description ? `: ${it.description}` : ""}${it.basis ? ` (${it.basis})` : ""}`}
-                          style={{ width: 40, height: 40, objectFit: "contain", background: "#d8d0c4", borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom(media(it.path, it.mtime))} />
+                          style={{ width: 40, height: 40, objectFit: "contain", background: "#d8d0c4", borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(it.path, it.mtime), list: c.wardrobe.items.map((x: any) => media(x.path, x.mtime)) })} />
                       ))}
                     </div>
                     <div className="row">
-                      {c.wardrobeApprovedHere
+                      {legacy && (c.wardrobeApprovedHere
                         ? <><span className="badge ok">wardrobe approved</span><button className="small" onClick={() => call("art", { action: "wardrobe", name: c.name, value: null }, `${c.name} wardrobe approval removed`)}>Unapprove</button></>
-                        : <button className="small primary" onClick={() => call("art", { action: "wardrobe", name: c.name }, `${c.name} wardrobe approved for this video`)}>Approve wardrobe</button>}
+                        : <button className="small primary" onClick={() => call("art", { action: "wardrobe", name: c.name }, `${c.name} wardrobe approved for this video`)}>Approve wardrobe</button>)}
                       <EditImage v={v} niche={niche} slug={slug} target={`wardrobe:${c.name}`} label={`${c.name}'s wardrobe sheet`} />
                     </div>
                   </div>
@@ -253,27 +294,29 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
 
       {/* Scenes: the paintings made */}
       <div className="panel">
-        <div className="panel-head"><h3>Scenes painted</h3><span className="small muted">{a.paintings.length - pending} of {a.paintings.length} approved</span>
-          {a.paintings.length > 0 && <div className="right row">
-            <button className="primary" disabled={!!busy || pending === 0} title={pending === 0 ? "Every scene painting is approved" : undefined}
-              onClick={() => call("art", { action: "paintings-all" }, `${pending} painting${pending === 1 ? "" : "s"} approved`)}>Approve all{pending ? ` (${pending})` : ""}</button>
-          </div>}
-        </div>
+        {legacy
+          ? <div className="panel-head"><h3>Scenes painted</h3><span className="small muted">{a.paintings.length - pending} of {a.paintings.length} approved</span>
+              {a.paintings.length > 0 && <div className="right row">
+                <button className="primary" disabled={!!busy || pending === 0} title={pending === 0 ? "Every scene painting is approved" : undefined}
+                  onClick={() => call("art", { action: "paintings-all" }, `${pending} painting${pending === 1 ? "" : "s"} approved`)}>Approve all{pending ? ` (${pending})` : ""}</button>
+              </div>}
+            </div>
+          : <div className="panel-head"><h3>Scenes painted</h3><span className="small muted">{a.paintings.length - pending} of {a.paintings.length} approved · gate 2 approves them all together (top of this card)</span></div>}
         {!a.paintings.length && <div className="empty">No scene paintings in art/videos/{slug}/ yet.</div>}
         <div className="paintings">
           {a.paintings.map((p: any) => (
             <div key={p.file} className={`painting card ${p.approved ? "approved" : ""}`}>
               <div className="media">
-                <img src={media(p.path, p.mtime)} alt={p.file} loading="lazy" onClick={() => setZoom(media(p.path, p.mtime))} />
+                <img src={media(p.path, p.mtime)} alt={p.file} loading="lazy" onClick={() => setZoom({ src: media(p.path, p.mtime), list: a.paintings.map((x: any) => media(x.path, x.mtime)) })} />
                 {p.approved && <span className="badge ok">approved</span>}
               </div>
               <div className="meta">
                 <div className="mono file-name">{p.file}</div>
                 {p.repaint && <div className="callout stale small">Repaint: {p.repaint}</div>}
                 <div className="row actions">
-                  {p.approved
+                  {legacy && (p.approved
                     ? <button className="small" onClick={() => call("art", { action: "painting", file: p.file, value: null })}>Unapprove</button>
-                    : <button className="small primary" onClick={() => call("art", { action: "painting", file: p.file, value: "approved" })}>Approve</button>}
+                    : <button className="small primary" onClick={() => call("art", { action: "painting", file: p.file, value: "approved" })}>Approve</button>)}
                   <EditImage v={v} niche={niche} slug={slug} target={`painting:${p.file}`} label={p.file} />
                   <button className="small" onClick={() => setNote({ file: p.file, text: p.repaint ?? "" })}>Repaint note</button>
                   <button className="small" onClick={() => setAside(p.file)}>Set aside</button>
@@ -291,7 +334,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
       <div className="panel" style={{ overflowX: "auto" }}>
         <div className="panel-head">
           <h3>Planned clips</h3>
-          <span className="small muted">optional · image-to-video from an approved painting, {COST.clip} credits each (720p, 5 s)</span>
+          <span className="small muted">{legacy ? "optional" : "one per beat (v3.0)"} · image-to-video from an approved painting, {COST.clip} credits each (720p, 5 s){legacy ? "" : "; after gate 2"}</span>
           {plan && <div className="right row">
             <GenerateArt v={v} niche={niche} slug={slug} mode="clips" label={`Generate selected (${clipPick.length})`} title="AI clips: confirm credits" primary={false}
               initial={{ clips: clipPick.length }} targets={clipPick} disabledReason={clipReason ?? (!clipPick.length ? "Tick the scenes to animate" : null)} />
@@ -301,7 +344,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         </div>
         {plan && (missingBriefs > 0 || briefsJob) && (
           <div className="col" style={{ gap: 6, marginBottom: 8 }}>
-            {missingBriefs > 0 && !writingBriefs && <p className="small muted">{missingBriefs} painting{missingBriefs === 1 ? " has" : "s have"} no clip brief yet. Briefs are written on their own when the plan or a painting is approved; or write them now (a short Claude run, a few cents, no credits).</p>}
+            {missingBriefs > 0 && !writingBriefs && <p className="small muted">{missingBriefs} painting{missingBriefs === 1 ? " has" : "s have"} no clip brief yet. Briefs are written on their own when the plan is built and at gate 2; or write them now (a short Claude run, a few cents, no credits).</p>}
             {(missingBriefs > 0 || writingBriefs) && <ClaudeRun v={v} niche={niche} slug={slug} stage="briefs" label="Write briefs" chat="(Studio only)" />}
           </div>
         )}
@@ -312,8 +355,8 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
               <tbody>{clipRows.map((row: any) => (
                 <tr key={row.id}>
                   <td><input type="checkbox" checked={pick.includes(row.painting)} onChange={() => toggle(row.painting)} aria-label={`Animate ${row.id}`} /></td>
-                  <td><img className="sb-thumb" src={media(`art/videos/${slug}/${row.painting}`)} alt="" loading="lazy" onClick={() => setZoom(media(`art/videos/${slug}/${row.painting}`))} /></td>
-                  <td><code>{row.id}</code>{row.clip && <div><span className="badge plain">clip candidate</span></div>}</td>
+                  <td><img className="sb-thumb" src={media(`art/videos/${slug}/${row.painting}`)} alt="" loading="lazy" onClick={() => setZoom({ src: media(`art/videos/${slug}/${row.painting}`), list: clipRows.map((x: any) => media(`art/videos/${slug}/${x.painting}`)) })} /></td>
+                  <td><code>{row.id}</code></td>
                   <td className="small" style={{ maxWidth: 420 }}>
                     {row.animate ?? <em className="faint">{writingBriefs ? "Writing the brief…" : "No brief yet: use Write briefs above, or Edit brief."}</em>}
                     <div><button className="small" onClick={() => setBrief({ id: row.id, scene: row.scenes[0], text: row.animate ?? "" })}>Edit brief</button></div>
@@ -334,19 +377,21 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                 </label>
               ))}
             </div>
-            <div><MakeClips v={v} niche={niche} slug={slug} files={pick} disabledReason={pending > 0 ? "Approve all the paintings first" : null} /></div>
+            <div><MakeClips v={v} niche={niche} slug={slug} files={pick} disabledReason={legacy ? (pending > 0 ? "Approve all the paintings first" : null) : !v.ok.scenesOk ? "Approve the scenes first (gate 2)" : null} /></div>
           </div>
         )}
       </div>
 
       {/* Clips: the clips made */}
       <div className="panel">
-        <div className="panel-head"><h3>Scenes generated</h3><span className="small muted">{clips.length ? `${clips.length - clipsPending} of ${clips.length} approved` : "none yet"}</span>
-          {clips.length > 0 && <div className="right row">
-            <button className="primary" disabled={!!busy || clipsPending === 0} title={clipsPending === 0 ? "Every scene video is approved" : undefined}
-              onClick={() => call("art", { action: "clips-all" }, `${clipsPending} scene video${clipsPending === 1 ? "" : "s"} approved`)}>Approve all{clipsPending ? ` (${clipsPending})` : ""}</button>
-          </div>}
-        </div>
+        {legacy
+          ? <div className="panel-head"><h3>Scenes generated</h3><span className="small muted">{clips.length ? `${clips.length - clipsPending} of ${clips.length} approved` : "none yet"}</span>
+              {clips.length > 0 && <div className="right row">
+                <button className="primary" disabled={!!busy || clipsPending === 0} title={clipsPending === 0 ? "Every scene video is approved" : undefined}
+                  onClick={() => call("art", { action: "clips-all" }, `${clipsPending} scene video${clipsPending === 1 ? "" : "s"} approved`)}>Approve all{clipsPending ? ` (${clipsPending})` : ""}</button>
+              </div>}
+            </div>
+          : <div className="panel-head"><h3>Scenes generated</h3><span className="small muted">{clips.length ? `${clips.length - clipsPending} of ${clips.length} approved` : "none yet"} · gate 3 approves them all together (top of this card)</span></div>}
         {!clips.length && <div className="empty">The AI clips appear here for review.</div>}
         <div className="paintings">
           {clips.map((c: any) => (
@@ -356,13 +401,16 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                 {c.approved && <span className="badge ok">approved</span>}
               </div>
               <div className="meta">
-                <div className="mono file-name">{c.file}</div>
-                {c.frames && <img src={media(c.frames, c.mtime)} alt={`${c.file} frames`} loading="lazy" style={{ aspectRatio: "auto", cursor: "zoom-in" }} onClick={() => setZoom(media(c.frames, c.mtime))} />}
+                <div className="row"><span className="mono file-name">{c.file}</span>
+                  <button className="small right" title="Open full screen; ‹ › step through the clips" onClick={() => setZoom({ src: media(c.path, c.mtime), list: clips.map((x) => media(x.path, x.mtime)) })}>⤢ Open</button></div>
+                {c.frames && <img src={media(c.frames, c.mtime)} alt={`${c.file} frames`} loading="lazy" style={{ aspectRatio: "auto", cursor: "zoom-in" }} onClick={() => setZoom({ src: media(c.frames, c.mtime), list: clips.filter((x) => x.frames).map((x) => media(x.frames, x.mtime)) })} />}
                 {!c.inAssets && <div className="callout stale small">Not in renderer/public/assets/{slug}/; fetch it with scripts/art/fetch_clip.mjs.</div>}
                 <div className="row actions">
-                  {c.approved
+                  {/* a clip regenerated after gate 3 is approved on its own; the others keep their approval */}
+                  {legacy && (c.approved
                     ? <button className="small" onClick={() => call("art", { action: "clip", file: c.file, value: null })}>Unapprove</button>
-                    : <button className="small primary" onClick={() => call("art", { action: "clip", file: c.file, value: "approved" }, `${c.file} approved`)}>Approve</button>}
+                    : <button className="small primary" onClick={() => call("art", { action: "clip", file: c.file, value: "approved" }, `${c.file} approved`)}>Approve</button>)}
+                  {!legacy && !c.approved && gate3Done && <button className="small primary" onClick={() => call("clips", { action: "clip", file: c.file }, `${c.file} approved`)}>Approve this clip</button>}
                   <EditImage v={v} niche={niche} slug={slug} target={`clip:${c.file}`} label={c.file} initial={{ clips: 1 }} />
                   <button className="small" onClick={() => setAside(c.file)}>Set aside</button>
                 </div>
@@ -382,7 +430,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
             <summary><strong>Backgrounds and contact sheets</strong> <span className="small muted">({a.backgrounds.length + a.contacts.length})</span></summary>
             <div className="paintings" style={{ marginTop: 10 }}>
               {[...a.contacts, ...a.backgrounds].map((p: string) => (
-                <div key={p} className="painting"><img src={media(p)} alt={p} loading="lazy" style={{ aspectRatio: "auto" }} onClick={() => setZoom(media(p))} /><div className="meta mono">{p.split("/").pop()}</div></div>
+                <div key={p} className="painting"><img src={media(p)} alt={p} loading="lazy" style={{ aspectRatio: "auto" }} onClick={() => setZoom({ src: media(p), list: [...a.contacts, ...a.backgrounds].map((x: string) => media(x)) })} /><div className="meta mono">{p.split("/").pop()}</div></div>
               ))}
             </div>
           </details>
@@ -392,7 +440,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         <details>
           <summary><strong>Set aside (old/)</strong> <span className="small muted">({a.old.length}) never deleted</span></summary>
           <div className="paintings" style={{ marginTop: 10 }}>
-            {a.old.map((p: string) => <div key={p} className="painting"><img src={media(p)} alt={p} loading="lazy" onClick={() => setZoom(media(p))} /><div className="meta mono">{p.split("/").pop()}</div></div>)}
+            {a.old.map((p: string) => <div key={p} className="painting"><img src={media(p)} alt={p} loading="lazy" onClick={() => setZoom({ src: media(p), list: a.old.map((x: string) => media(x)) })} /><div className="meta mono">{p.split("/").pop()}</div></div>)}
           </div>
         </details>
       </div>
@@ -407,7 +455,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
 
       </>}
 
-      {zoom && <Lightbox src={zoom} onClose={() => setZoom(null)} />}
+      {zoom && <Lightbox key={zoom.src} src={zoom.src} list={zoom.list} onClose={() => setZoom(null)} />}
       {aside && (
         <Confirm text={<>Move <code>{aside}</code> to <code>art/videos/{slug}/{/\.mp4$/i.test(aside) ? "clips/old" : "old"}/</code>? It is not deleted and can be moved back by hand.</>} yes="Set aside"
           onClose={() => setAside(null)}
@@ -430,7 +478,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
           <div className="col">
             <textarea rows={4} autoFocus value={brief.text} onChange={(e) => setBrief({ ...brief, text: e.target.value })}
               placeholder="e.g. Athena rips the tapestry apart, threads whipping through the air; Arachne flinches back. Slow push in." />
-            <p className="small faint">One or two sentences, only what the story has at that moment. Saved in the storyboard plan; editing it does not undo the plan approval.</p>
+            <p className="small faint">One or two sentences, only what the story has at that moment. Saved in the storyboard plan{legacy ? "; editing it does not undo the plan approval" : ""}.</p>
             <div className="row">
               <button className="primary" onClick={saveBrief}>Save brief</button>
               <button onClick={() => setBrief(null)}>Cancel</button>

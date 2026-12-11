@@ -1,0 +1,380 @@
+{
+  "slug": "baba-yaga",
+  "niche": "slavic",
+  "title": "Baba Yaga: The Witch Who Gave One Girl Fire",
+  "archived": false,
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-12-06T01:47:17.971Z",
+      "hash": "sha1:e7cd2a73d35adc0313ab2185cc2c69e44a2008fa"
+    },
+    "script": {
+      "approvedAt": "2026-12-06T19:14:20.227Z",
+      "hash": "sha1:636e77f6787dc0070839b110fb7c9a9f03a12c5e",
+      "basis": "sha1:e7cd2a73d35adc0313ab2185cc2c69e44a2008fa"
+    },
+    "storyboard": {
+      "approvedAt": "2026-12-06T19:24:53.457Z",
+      "hash": "sha1:a78e9e338f49f90f00fcfd9bc00bba4eddbf4c67",
+      "basis": "sha1:636e77f6787dc0070839b110fb7c9a9f03a12c5e"
+    },
+    "art": {
+      "sheets": {
+        "baba-yaga": "baba-yaga-sheet-v1.png",
+        "the-stepmother": "the-stepmother-sheet-v1.png",
+        "the-stepsisters": "the-stepsisters-sheet-v1.png",
+        "vasilissa": "vasilissa-sheet-v1.png"
+      },
+      "wardrobes": {
+        "baba-yaga": "baba-yaga-wardrobe-v1.png",
+        "vasilissa": "vasilissa-wardrobe-v1.png"
+      },
+      "waived": {
+        "the-doll": "approved",
+        "the-white-rider": "approved",
+        "the-red-rider": "approved",
+        "the-black-rider": "approved"
+      },
+      "paintings": {
+        "scene-1-hook-mortar.png": "approved",
+        "scene-2-hut-bones.png": "approved",
+        "scene-3-meet-witch.png": "approved",
+        "scene-4-fires-out.png": "approved",
+        "scene-5-price-grains.png": "approved",
+        "scene-6-doll-works.png": "approved",
+        "scene-7-riders-hands.png": "approved",
+        "scene-8-hands-blessing.png": "approved",
+        "scene-9-skull-given.png": "approved",
+        "scene-10-ashes.png": "approved"
+      },
+      "clips": {
+        "clip-scene-1-hook-mortar.mp4": "approved",
+        "clip-scene-10-ashes.mp4": "approved",
+        "clip-scene-2-hut-bones.mp4": "approved",
+        "clip-scene-3-meet-witch.mp4": "approved",
+        "clip-scene-4-fires-out.mp4": "approved",
+        "clip-scene-5-price-grains.mp4": "approved",
+        "clip-scene-6-doll-works.mp4": "approved",
+        "clip-scene-7-riders-hands.mp4": "approved",
+        "clip-scene-8-hands-blessing.mp4": "approved",
+        "clip-scene-9-skull-given.mp4": "approved"
+      },
+      "approvedAt": "2026-12-07T14:46:46.073Z"
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-07T15:39:16.227Z",
+      "hash": "sha1:9505b7a70966683217897042ce871fee59327bd0",
+      "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-07T16:41:27.099Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-06T01:40:06.341Z",
+      "event": "started from backlog: Baba Yaga",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T01:45:33.781Z",
+      "event": "Claude research run ok ($1.29), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-06T01:47:17.977Z",
+      "event": "lore dossier approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T01:50:28.369Z",
+      "event": "Claude draft run ok ($0.73), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-06T01:56:09.490Z",
+      "event": "script chosen ending edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T01:58:17.405Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T01:58:36.700Z",
+      "event": "script endings edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T01:58:55.528Z",
+      "event": "script chosen ending edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T01:58:57.264Z",
+      "event": "script chosen ending edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T19:14:20.231Z",
+      "event": "script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T19:14:20.365Z",
+      "event": "checking Baba, Yaga, Vasilissa, Beautiful on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-06T19:15:30.937Z",
+      "event": "Claude names run ok ($0.30), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-06T19:15:30.948Z",
+      "event": "names checked on the web; waiting for the owner's approval (this niche approves no name by itself): Baba, Yaga, Vasilissa, Beautiful",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-06T19:15:55.889Z",
+      "event": "every name approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-06T19:18:52.394Z",
+      "event": "Claude storyboard run ok ($0.71), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-06T19:24:53.459Z",
+      "event": "storyboard approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T19:33:42.696Z",
+      "event": "character assets approved (approve all): baba-yaga-sheet-v1.png + baba-yaga-wardrobe-v1.png, the-stepmother-sheet-v1.png, the-stepsisters-sheet-v1.png, vasilissa-sheet-v1.png + vasilissa-wardrobe-v1.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T19:33:47.297Z",
+      "event": "character approved for this video: the-doll (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T19:33:49.227Z",
+      "event": "character approved for this video: the-white-rider (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T19:33:50.955Z",
+      "event": "character approved for this video: the-red-rider (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T19:33:51.734Z",
+      "event": "character approved for this video: the-black-rider (no sheet)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T19:34:49.430Z",
+      "event": "Claude art run ok ($3.01), claude-opus-5-5; 120 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-06T19:46:28.294Z",
+      "event": "Claude art run ok ($3.72), claude-opus-5-5; 346 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-06T20:50:51.349Z",
+      "event": "paintings approved (approve all): scene-1-hook-mortar.png, scene-2-hut-bones.png, scene-3-meet-witch.png, scene-4-fires-out.png, scene-5-price-grains.png, scene-6-doll-works.png, scene-7-riders-hands.png, scene-8-hands-blessing.png, scene-9-skull-given.png, scene-10-ashes.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T14:45:56.321Z",
+      "event": "Claude art run ok ($1.31), claude-sonnet-5-5; 700 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T14:46:41.416Z",
+      "event": "AI clips approved (approve all): clip-scene-1-hook-mortar.mp4, clip-scene-10-ashes.mp4, clip-scene-2-hut-bones.mp4, clip-scene-3-meet-witch.mp4, clip-scene-4-fires-out.mp4, clip-scene-5-price-grains.mp4, clip-scene-6-doll-works.mp4, clip-scene-7-riders-hands.mp4, clip-scene-8-hands-blessing.mp4, clip-scene-9-skull-given.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T14:46:46.073Z",
+      "event": "art approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T14:50:11.308Z",
+      "event": "Claude fill run ok ($0.55), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T14:54:27.334Z",
+      "event": "music: music-celtic-score-s120-94s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T14:54:27.341Z",
+      "event": "new celtic tune in use: music-celtic-score-s120-94s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T14:57:17.033Z",
+      "event": "music approved: music-celtic-score-s120-94s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T15:01:07.808Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:01:13.938Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:04:07.708Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:10:18.132Z",
+      "event": "storyboard visuals edited (fires); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T15:10:18.243Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:10:58.128Z",
+      "event": "storyboard visuals edited (push); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T15:10:58.222Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:11:46.082Z",
+      "event": "storyboard visuals edited (grains); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T15:11:46.173Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:12:12.219Z",
+      "event": "storyboard visuals edited (doll); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T15:12:12.301Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:12:17.328Z",
+      "event": "storyboard visuals edited (riders); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T15:12:17.446Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:12:46.363Z",
+      "event": "storyboard visuals edited (silence); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T15:12:46.453Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:12:52.405Z",
+      "event": "storyboard visuals edited (blessing); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T15:12:52.496Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:13:07.092Z",
+      "event": "storyboard visuals edited (skull); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T15:13:07.186Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:13:18.742Z",
+      "event": "storyboard visuals edited (why-1); approval kept (the plan is unchanged; pictures and on-screen text need no new approval)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T15:13:18.829Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T15:39:16.231Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T16:29:03.863Z",
+      "event": "Claude publish run ok ($0.62), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-07T16:41:27.099Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-07T16:41:29.792Z",
+      "event": "marked uploaded 2026-12-07",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "15cff8a9-d712-4442-9fe1-0fd310b875b4",
+    "draft": "1ece57d4-ffa0-4844-b3bf-91e74e9d6c9a",
+    "names": "309b06cd-92c8-4db3-9f9a-b0f02bb489c4",
+    "storyboard": "64e5d882-b408-487e-b984-36c6c3b82fc8",
+    "art": "f6e9735b-580f-4515-8d49-1181edde1138",
+    "fill": "2a5b2ed0-1206-4ab4-aa48-8db662ca70e8",
+    "publish": "2f2d1f3b-33d3-4cb0-9bb1-c8375706f6c7"
+  },
+  "credits": {
+    "spent": 1166
+  },
+  "music": {
+    "style": "celtic",
+    "approved": {
+      "file": "music-celtic-score-s120-94s.wav",
+      "approvedAt": "2026-12-07T14:57:17.033Z"
+    }
+  },
+  "uploaded": {
+    "date": "2026-12-07",
+    "youtube": "https://youtube.com/shorts/KOTUlAf2E0I",
+    "instagram": "https://www.instagram.com/p/Dgp4VTDOk7v/"
+  }
+}

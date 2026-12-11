@@ -25,6 +25,10 @@ Styles (instruments and modes that suggest each tradition; an evocation, not a r
               or Phrygian
     japanese  shakuhachi theme, koto arpeggios, soft strings, taiko and wood block; In or Hirajoshi
     celtic    whistle and fiddle theme, harp, strings, bodhran; Dorian or Mixolydian
+    slavic    dark folk (owner, 2026-12-10: the forest beings are mysterious, not cheerful): harp (gusli)
+              intro, breathy pan-flute theme, slow strings, low wordless choir, contrabass drone,
+              creeping pizzicato, a low taiko heartbeat and timpani at the climax, no horn; Aeolian,
+              Phrygian or harmonic minor, 56-64 bpm
 
 --seed picks the mode, key, theme, rhythms and chords, so every seed is a different piece.
 The score is written as MIDI and played by tools/fluidsynth (v2.6.2, LGPL) through
@@ -61,6 +65,8 @@ MODES = {
     "bhupali": [0, 2, 4, 7, 9], "desh": [0, 2, 4, 5, 7, 9, 10], "shivaranjani": [0, 2, 3, 7, 9],
     "hamsadhwani": [0, 2, 4, 7, 11], "charukeshi": [0, 2, 4, 5, 7, 8, 10],
     "in": [0, 1, 5, 7, 8], "hirajoshi": [0, 2, 3, 7, 8],
+    # harmonic minor: the raised seventh gives the eerie, old-world pull of East European folk minor
+    "harmonic": [0, 2, 3, 5, 7, 8, 11],
 }
 MAJORISH = {"mixolydian", "yaman", "bhairav", "bhupali", "desh", "hamsadhwani", "charukeshi"}
 KEYS = {"C": 48, "C#": 49, "D": 50, "D#": 51, "E": 52, "F": 53, "F#": 54, "G": 55, "G#": 56, "A": 45, "A#": 46, "B": 47}
@@ -138,6 +144,16 @@ STYLES = {
                       [(0, 120), (3, 84), (4, 90), (8, 116), (10, 80), (12, 96), (14, 100), (15, 90)], [(0, 60)]],
             "timp": [[], [], [], [], []],
             "ch9": [[], [(4, 76, 46), (12, 76, 42)], [(4, 76, 56), (10, 77, 48), (12, 76, 56)], [(2, 76, 64), (6, 77, 60), (10, 76, 64)], []],
+        },
+    },
+    # dark Slavic folk (owner, 2026-12-10): mysterious, never bright; no brass call, so nothing heroic
+    "slavic": {
+        "modes": ["aeolian", "phrygian", "harmonic"], "keys": ["D", "C", "E"], "bpm": (56, 64),
+        "lead": 75, "intro_lead": 46, "pad": 49, "pad2": 53, "drone": 43, "ost": 45, "brass": None,
+        "perc": {
+            "taiko": [[], [(0, 58)], [(0, 72), (8, 58)], [(0, 96), (3, 66), (8, 88), (11, 62)], []],
+            "timp": [[], [], [], [(0, 92), (8, 80)], []],
+            "ch9": [[], [], [], [], []],
         },
     },
     "celtic": {

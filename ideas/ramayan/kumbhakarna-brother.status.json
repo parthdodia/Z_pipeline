@@ -64,6 +64,9 @@
       "approvedAt": "2026-12-05T16:48:19.849Z",
       "hash": "sha1:55984253c3e92af9ef9f360990c611234c35f3a0",
       "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-05T17:03:55.484Z"
     }
   },
   "history": [
@@ -286,6 +289,21 @@
       "at": "2026-12-05T16:48:19.857Z",
       "event": "preview approved (music at 0.1)",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-05T17:02:25.266Z",
+      "event": "Claude publish run ok ($0.44), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-05T17:03:55.484Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-06T01:37:48.370Z",
+      "event": "marked uploaded 2026-12-05",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -294,7 +312,8 @@
     "names": "08ac679d-fc75-4137-942e-0b3e08896d96",
     "storyboard": "492c8cde-9a71-4f95-a28e-b989c185b727",
     "art": "461c4056-78fc-4361-9a4e-0da074e622ce",
-    "fill": "5bb14d38-a0c9-4ddd-9370-adf70aa54982"
+    "fill": "5bb14d38-a0c9-4ddd-9370-adf70aa54982",
+    "publish": "e0e4bdfa-f7d6-4838-9e00-048069cc844c"
   },
   "credits": {
     "spent": 826
@@ -305,5 +324,10 @@
       "file": "music-ramayan-score-s6639-74s.wav",
       "approvedAt": "2026-12-04T19:34:50.427Z"
     }
+  },
+  "uploaded": {
+    "date": "2026-12-05",
+    "youtube": "https://youtube.com/shorts/U78GF9PoUUc",
+    "instagram": "https://www.instagram.com/reel/Dgkxi7gu9sx/"
   }
 }

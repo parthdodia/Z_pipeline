@@ -10,6 +10,7 @@ import { Captions } from "./Captions";
 import { Painting, type PaintingVisual } from "./paintings/Painting";
 import { Clip, type ClipVisual } from "./clips/Clip";
 import { musicLevelAt, musicLevels, speechSpans } from "./music";
+import { SoundEffects } from "./sfx";
 import { Fragment, useMemo } from "react";
 
 // Fill the vertical frame whatever the source shape: a 9:16 clip is scaled up, a landscape
@@ -193,6 +194,8 @@ export const Video = (sb: Storyboard) => {
       {sb.captions && sb.captions.length > 0 ? <Captions words={sb.captions} theme={sb.theme} /> : null}
 
       {sb.audio?.voice ? <Audio src={staticFile(sb.audio.voice)} /> : null}
+      {/* sound effects: the scenes' sfx cues, under the voice (sfx.tsx) */}
+      <SoundEffects sb={sb} fps={fps} total={durationInFrames} spans={spans} />
       {sb.audio?.music ? (
         <Audio
           src={staticFile(sb.audio.music)}

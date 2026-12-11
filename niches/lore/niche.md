@@ -35,6 +35,8 @@ Bite-sized shorts on gods, heroes and monsters from world mythology, told with w
 - From 2026-11-26, Ramayana topics go to the `ramayan` niche ("Ramayan: the Why", same channel):
   `niches/ramayan/`, backlog `ideas/ramayan/backlog.md`. Lore's own Ramayana videos (Kumbhakarna #11)
   stay here.
+- From 2026-12-05, Slavic folklore (and the plan's one Celtic bridge, Aos Si) goes to the `slavic` niche
+  ("Forgotten Beings" test): `niches/slavic/`, backlog `ideas/slavic/backlog.md`.
 
 ## Script blueprint: "Every myth hides a reason" (approved 2026-11-21)
 Full writing guide (beats, hook patterns, sources, checklist, worksheet): `script-guide.md`.
@@ -46,25 +48,10 @@ Taken from the channel's best shorts (Fenrir, Medusa, Jörmungandr, Odin); worke
 Theme: each short answers one "why" about a famous figure and overturns the common belief. The
 figure is reconsidered, never mocked. The ending gives one line people can quote.
 
-Beats (35-70 s in total, config `minSec`/`maxSec`, raised from 59 s on 2026-11-24; the intro and
-outro take about 7.4 s, so the script itself is about 90-135 words: ~100 words is about 50 s, and the
-`check-script` estimate reaches 70 s at about 135-140 words. Voice af_nicole at speed 1.2 (from
-2026-11-24); config `wordsPerSecond` 2.4, measured 2.37-2.53 at the old speed 1.15, so 1.2 should run
-about 4% faster, not yet measured):
+**The 10-beat format (v3.0, 2026-12-08; details and the Maricha example in `script-guide.md` section 2):** 10 beats of about 14 words, 130-160 words, about 48-56 s (config `beats`, `wordsMin`, `wordsMax`). Beat 1 is the hook, the first spoken line; present tense; one timeline; one direct quote (or `no-quote-survives`); a second reversal at the midpoint (beats 5-7); a "you" beat (9-10); the comment question spoken; the last line closes the loop. One beat = one painting = one clip.
 0. **Intro** (automatic): question-mark video starts; "Have you ever wondered why?", 0.4 s pause.
-1. **Hook**: one question or contrast, 16 words or fewer, belief vs contradiction. It follows the
-   intro, so it can start "Why ...".
-2. **Origin**: who they are, one defining fact.
-3. **The choice**: someone decides; the motive is the point.
-4. **Escalation**: two or three concrete events from the source.
-5. **Climax**: the famous moment, told plainly.
-6. **Reframe**: what it really meant, as a mirrored pair of lines.
-7. **Ending** (owner, 2026-12-01): seven options, one in each of the seven shapes (Mirror, Irony, Words come
-   true, Short flip, What it set in motion, Last image, Question answered; script-guide beat 7, config
-   `endingShapes`); `/draft` recommends one, the owner picks on the Script card, as with the hooks. One
-   quotable line or two. The old verdict "They will say X. But the truth is Y." + moral is retired, so
-   the videos don't all end the same way.
-8. **Outro** (automatic): 1.0 s pause, then the logo video with "Every myth hides a reason, and every reason tells a story."
+1-10. **The 10 beats** (script).
+11. **Outro** (automatic)8. **Outro** (automatic): 1.0 s pause, then the logo video with "Every myth hides a reason, and every reason tells a story."
 
 Writing rules: short declarative sentences; at least one "not X, but Y" reversal; interpretations
 sound like interpretations; later traditions are named as such; tragic moments told with restraint.

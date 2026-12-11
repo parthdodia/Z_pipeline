@@ -66,12 +66,15 @@ export function lsSet(k: string, v: string) { try { localStorage.setItem(k, v); 
 
 // ---------- types (the parts the client uses) ----------
 export type StageState = "done" | "needs-you" | "todo" | "stale" | "waiting" | "skipped";
-export interface Stage { key: string; label: string; column: string; state: StageState; detail: string; stale?: boolean; names?: string[]; notNeeded?: boolean }
+export interface Stage { key: string; label: string; column: string; gate?: string; state: StageState; detail: string; stale?: boolean; names?: string[]; notNeeded?: boolean; info?: boolean }
 export interface Card {
   slug: string; niche: string; title: string; archived: boolean; color: string; column: string; stages: Stage[];
   next: string; needsYou: number; outOfDate: number; running: boolean; failed: { id: string; label: string; summary: string } | null;
   thumb: string | null; lengthSec: number | null; lengthIsEstimate: boolean;
   ok: Record<string, boolean>;
+  budget?: { spent: number; cap: number | null };
+  /** made before v3.0: keeps the rules it was made under (owner, 2026-12-08) */
+  legacy?: boolean;
 }
 export interface BacklogCard { line: number; group: string; topic: string; everyoneKnows: string; reason: string; source: string; hook: string; myth: string; watch: string; started: string | null }
 export interface Job {
@@ -81,7 +84,9 @@ export interface Job {
   results: { ok: string[]; warn: string[]; error: string[] }; outputs: string[]; dismissed: boolean; cmdline: string;
   claude?: { sessionId: string | null; costUsd: number | null; turns: number | null; denials: string[]; lastText: string; balances: number[]; creditsSpent?: number | null };
 }
-export interface NeedsYou { total: number; items: { niche: string; slug: string; stage: string; title: string; detail: string }[] }
+export interface NeedsItem { niche: string; slug: string; stage: string; gate?: string | null; title: string; detail: string }
+/** v3.0: grouped by the five gates (script, scenes, clips, preview, kit), then "other" (out of date). */
+export interface NeedsYou { total: number; items: NeedsItem[]; groups?: { key: string; label: string; items: NeedsItem[] }[] }
 export type ClaudeStage = "research" | "draft" | "art" | "storyboard" | "fill" | "briefs" | "publish";
 export interface Settings { port: number; sound: boolean; notifications: boolean; claudeRuns: boolean; creditConfirmAbove: number; creditChecks: boolean; models: Record<string, string> }
 /** The OpenArt balance: checkedAt is when it was read; checking/error describe the latest check. */
@@ -92,7 +97,8 @@ export interface Credits {
 export interface Meta {
   niches: { name: string; color: string; painted: boolean }[];
   columns: { key: string; label: string }[];
-  stages: { key: string; label: string; column: string }[];
+  stages: { key: string; label: string; column: string; gate?: string }[];
+  gates?: { key: string; label: string; stages: string[] }[];
   settings: Settings; credits: Credits;
   needsYou: NeedsYou; running: number;
 }

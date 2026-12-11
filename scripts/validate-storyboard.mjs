@@ -8,7 +8,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import {
-  ROOT, schemaErrors, loadNiche, parseScript, words, wordCount, findPhrases, hasClaim, uncheckedNames, report, seekProblem, mp4Seconds,
+  ROOT, schemaErrors, loadNiche, parseScript, isLegacyScript, words, wordCount, findPhrases, hasClaim, uncheckedNames, report, seekProblem, mp4Seconds,
   planOf, itemsToMake, parseDossier,
 } from "./lib.mjs";
 
@@ -39,6 +39,28 @@ const assets = [
   ...sb.scenes.filter((s) => s.visual?.type === "painting").map((s) => s.visual.ripple?.mask),
 ];
 for (const a of assets.filter(Boolean)) if (!existsSync(join(pub, a))) errors.push(`missing asset: renderer/public/${a}`);
+// Sound effects (owner, 2026-12-09): every cue names a sound in the library (renderer/public/sfx/catalog.json,
+// made by scripts/sfx/make_sfx.py) whose file exists, and starts inside its scene.
+const sfxScenes = sb.scenes.filter((s) => (s.visual?.sfx ?? []).length);
+if (sfxScenes.length) {
+  const catPath = join(pub, "sfx/catalog.json");
+  const lib = existsSync(catPath) ? JSON.parse(readFileSync(catPath, "utf8")).sounds ?? {} : null;
+  if (!lib) errors.push("sfx cues, but no sound library: run .venv/Scripts/python.exe scripts/sfx/make_sfx.py");
+  else for (const s of sfxScenes) {
+    for (const cue of s.visual.sfx) {
+      const e = lib[cue.sound];
+      if (!e) { errors.push(`scene ${s.id}: sfx "${cue.sound}" is not in the library (make_sfx.py --list)`); continue; }
+      if (!existsSync(join(pub, e.file))) errors.push(`scene ${s.id}: sfx "${cue.sound}": missing renderer/public/${e.file}`);
+      if (!cue.word && (cue.at ?? 0) >= s.durationSec) errors.push(`scene ${s.id}: sfx "${cue.sound}" at ${cue.at}s starts after the scene ends (${s.durationSec}s)`);
+      const nw = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
+      if (cue.word && !(s.narration ?? "").split(/\s+/).some((w) => nw(w) === nw(cue.word)))
+        errors.push(`scene ${s.id}: sfx "${cue.sound}" is cued on "${cue.word}", which is not a word of this scene's narration`);
+    }
+    const ids = s.visual.sfx.map((c) => c.sound).filter((id) => lib[id]?.loop);
+    const twice = ids.filter((id, i) => ids.indexOf(id) !== i);
+    if (twice.length) errors.push(`scene ${s.id}: bed ${[...new Set(twice)].join(", ")} listed twice`);
+  }
+}
 // Clip scenes (AI video made from a painting): the file must exist, be seekable at every frame,
 // and match its clipSec. One clip spread over too many seconds ends in a long frozen hold.
 const clipRuns = new Map();
@@ -48,7 +70,7 @@ sb.scenes.forEach((s, i) => {
   const v = s.visual;
   if (!(v.clipSec > 0)) { errors.push(`scene ${s.id}: clip ${v.src} has no clipSec (fetch_clip.mjs prints it)`); return; }
   const prev = sb.scenes[i - 1]?.clip ? null : sb.scenes[i - 1]?.visual;
-  const key = prev?.type === "clip" && prev.src === v.src && clipRuns.has(i - 1) ? clipRuns.get(i - 1) : { src: v.src, clipSec: v.clipSec, fit: v.fit, sec: 0, scenes: [] };
+  const key = prev?.type === "clip" && prev.src === v.src && clipRuns.has(i - 1) ? clipRuns.get(i - 1) : { src: v.src, clipSec: v.clipSec, fit: v.fit, tail: v.tail, sec: 0, scenes: [] };
   key.sec += s.durationSec;
   key.scenes.push(s.id);
   clipRuns.set(i, key);
@@ -66,7 +88,9 @@ for (const run of new Set(clipRuns.values())) {
   }
   const rate = run.fit === "hold" ? 1 : Math.min(1, Math.max(0.6, run.clipSec / run.sec));
   const hold = run.sec - run.clipSec / rate;
-  if (hold > 1.5) warnings.push(`clip ${run.src} (scenes ${run.scenes.join(", ")}): ${run.sec.toFixed(1)}s of scenes for a ${run.clipSec.toFixed(1)}s clip; its last frame holds for ${hold.toFixed(1)}s. Use a longer clip or a painting for part of it`);
+  if (run.tail) {
+    for (const t of [run.tail.src, run.tail.depth].filter(Boolean)) if (!existsSync(join(pub, t))) errors.push(`clip ${run.src}: its tail ${t} is missing (node scripts/art/clip_tail.mjs)`);
+  } else if (hold > 1.5) warnings.push(`clip ${run.src} (scenes ${run.scenes.join(", ")}): ${run.sec.toFixed(1)}s of scenes for a ${run.clipSec.toFixed(1)}s clip; its last frame holds for ${hold.toFixed(1)}s. Give it a tail (node scripts/art/clip_tail.mjs: the last frame keeps moving), a longer clip, or a painting for part of it`);
 }
 // Overlay videos (intro/outro clips) are read frame by frame by the renderer; they need keyframes throughout.
 for (const o of sb.overlays ?? []) {
@@ -113,8 +137,17 @@ if (planMode) {
     if (p.seconds < 2) warnings.push(`painting ${p.id}: on screen for only ${p.seconds.toFixed(1)}s in total; consider sharing a painting with the next scene`);
   }
   if (F.maxPaintings && plan.length > F.maxPaintings) errors.push(`${plan.length} paintings planned; niche ${sb.meta.niche} allows at most ${F.maxPaintings} (format.maxPaintings)`);
+  // story-format niches (owner, 2026-12-10): at most 10 scenes besides intro/outro; a clip shorter than its
+  // scene gets a tail (it keeps moving), never an extra scene
+  if (F.style === "story") {
+    const limit = F.maxPaintings ?? F.beats ?? 10;
+    const n = sb.scenes.filter((s) => !s.clip).length;
+    if (n > limit) errors.push(`${n} scenes; the story format allows at most ${limit} (one per paragraph). Join scenes; a clip shorter than its scene gets a tail (scripts/art/clip_tail.mjs), not another scene`);
+  }
   const clipsPlanned = plan.filter((p) => p.clip).length;
-  if (clipsPlanned > 3) warnings.push(`${clipsPlanned} clip candidates planned; keep AI clips to 2-3 key action beats per video`);
+  // v3.0 (2026-12-08): every beat gets a clip, at most format.maxClips; older niches keep the 2-3 key beats
+  const maxClips = F.maxClips ?? 3;
+  if (clipsPlanned > maxClips) warnings.push(`${clipsPlanned} clips planned; niche ${sb.meta.niche} allows at most ${maxClips}${F.maxClips ? " (format.maxClips)" : " key action beats per video"}`);
 }
 
 if (total < F.minSec || total > F.maxSec) warnings.push(`total length ${total.toFixed(1)}s is outside ${F.minSec}-${F.maxSec}s`);
@@ -173,7 +206,10 @@ sb.scenes.forEach((s) => {
 
 if (sb.meta.niche) {
   const todo = uncheckedNames(sb.scenes.filter((s) => !s.clip).map((s) => s.narration).join(" "), sb.meta.niche, sb.meta.slug);
-  if (todo.length) warnings.push(`names not checked for pronunciation yet: ${todo.join(", ")} (run /pronounce)`);
+  // pre-v3.0 videos (hooks-format script) keep their old advice; v3.0 videos: nothing waits on names
+  const scf = join(ROOT, "ideas", sb.meta.niche, `${sb.meta.slug}.script.md`);
+  const legacy = existsSync(scf) && isLegacyScript(parseScript(scf));
+  if (todo.length) warnings.push(`names not checked for pronunciation yet: ${todo.join(", ")} (${legacy ? "run /pronounce" : "Studio's web check sets them; review them on the Script card; nothing waits on names"})`);
 }
 
 // ---------- the verse on screen (ramayan; owner 2026-11-27, checked since 2026-11-30) ----------
@@ -227,5 +263,5 @@ else if (sb.meta.niche && sb.meta.niche !== "demo") warnings.push(`no script fou
 
 const toMake = planMode ? itemsToMake(plan) : [];
 const makeNote = toMake.length ? `, ${toMake.length} wardrobe items to make (${toMake.map((t) => `${t.folder}/${t.item}`).join(", ")})` : "";
-const planNote = plan.length ? `, ${plan.length} planned paintings${planMode ? ` (${plan.filter((p) => p.placeholders).length} not made yet, ${plan.filter((p) => p.clip).length} clip candidates${makeNote})` : ""}` : "";
+const planNote = plan.length ? `, ${plan.length} planned paintings${planMode ? ` (${plan.filter((p) => p.placeholders).length} not made yet${makeNote})` : ""}` : "";
 report("storyboard", errors, warnings, `${sb.meta.slug}: ${sb.scenes.length} scenes, ${total.toFixed(1)}s${planNote}`);

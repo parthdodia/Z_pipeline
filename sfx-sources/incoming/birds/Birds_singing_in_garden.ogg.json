@@ -1,0 +1,25 @@
+{
+  "title": "File:Birds singing in garden.ogg",
+  "query": "birds singing",
+  "rank": 1,
+  "seconds": 49.5,
+  "mb": 0.7,
+  "page": "https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Birds_singing_in_garden.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "mime": "application/ogg",
+  "licence": "pd",
+  "licenceName": "Public domain",
+  "licenceUrl": null,
+  "pdTemplates": [
+    "PD-Layout",
+    "PD-author",
+    "PD-pdsounds.org"
+  ],
+  "author": "ezwa",
+  "credit": "http://www.pdsounds.org/audio/download/128/bird_sings_in_the_afternoon.mp3 PDSounds description: http://www.pdsounds.org/sounds/birds_singing_in_garden Transferred by Fæ",
+  "description": "Title birds singing in garden Artist ezwa Original mp3 data Length:0:49 minutes (777.19 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Afternoon, Bird, Birdsong, Countryside, singing, Spring, sunny, twittering Type Single Subject, Natural PDSounds record number 128 Comment Bird singing on a sunny",
+  "target": "birds",
+  "file": "Birds_singing_in_garden.ogg",
+  "downloadedAt": "2026-12-11T03:53:32.411Z",
+  "sha256": "c3a9cbbecb313810e6ca9a0c38743a7548749a0c18fda5659f9d5dc7060bddd8"
+}

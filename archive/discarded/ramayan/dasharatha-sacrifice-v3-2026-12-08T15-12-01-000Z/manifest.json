@@ -1,0 +1,12 @@
+{
+  "discardedAt": "2026-12-08T15:12:01Z",
+  "niche": "ramayan",
+  "slug": "dasharatha-sacrifice-v3",
+  "by": "Claude (owner asked that old videos stay unchanged and v3.0 apply to new videos only): the v3.0 10-beat rewrite of the uploaded Ramayan #4 (dasharatha-sacrifice), never approved or produced",
+  "restore": "Move each file back to the same path in the project (moved).",
+  "moved": [
+    "ideas/ramayan/dasharatha-sacrifice-v3.script.md",
+    "ideas/ramayan/dasharatha-sacrifice-v3.sources.md",
+    "ideas/ramayan/dasharatha-sacrifice-v3.status.json"
+  ]
+}

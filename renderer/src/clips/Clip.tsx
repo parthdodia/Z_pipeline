@@ -4,9 +4,12 @@
 // A clip shorter than its run is slowed (fit "slow", down to 0.6x) and/or holds its last frame,
 // while a very slow push-in keeps the hold alive. Each output frame shows an exact clip time
 // (Freeze), so renders are repeatable.
+// With a tail (owner, 2026-12-10: no frozen pause while the narration goes on) the clip's exact last
+// frame, saved as a still with its depth map (scripts/art/clip_tail.mjs), cross-fades in as the clip
+// ends and is animated like a painting (depth parallax and camera) for the rest of the run.
 import { AbsoluteFill, Freeze, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Theme, Visual } from "../types";
-import { SceneTitle } from "../paintings/Painting";
+import { Painting, SceneTitle, type PaintingVisual } from "../paintings/Painting";
 
 export type ClipVisual = Extract<Visual, { type: "clip" }> & { src: string; clipSec: number };
 
@@ -28,6 +31,15 @@ export const Clip = ({ visual, theme, frames, runOffset, runFrames, fadeIn, fade
   const lastSec = Math.max(0, visual.clipSec - 0.06);
   const clipSec = Math.min(lastSec, (runF / fps) * rate);
   const k = runFrames > 1 ? runF / (runFrames - 1) : 0;
+  // the tail: from the run frame where the clip reaches its last frame, the still takes over
+  const endRunF = Math.floor((lastSec / rate) * fps);
+  const xf = Math.round(0.6 * fps);
+  const tailFrom = Math.max(0, endRunF - xf);
+  const useTail = !!visual.tail && runFrames - endRunF > Math.round(0.3 * fps);
+  const tailOpacity = useTail ? interpolate(runF, [tailFrom, Math.max(tailFrom + 1, endRunF)], [0, 1], clamp) : 0;
+  const tailVisual: PaintingVisual | null = useTail
+    ? { type: "painting", src: visual.tail!.src, depth: visual.tail!.depth, motion: visual.tail!.motion ?? "push-in" }
+    : null;
 
   const opacity = Math.min(
     fadeIn > 0 ? interpolate(f, [0, fadeIn], [0, 1], clamp) : 1,
@@ -36,11 +48,19 @@ export const Clip = ({ visual, theme, frames, runOffset, runFrames, fadeIn, fade
 
   return (
     <AbsoluteFill style={{ opacity, backgroundColor: theme.background, overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `scale(${1 + 0.035 * k})` }}>
+      {/* with a tail the clip's push-in reaches the painting camera's opening scale (1.05) exactly at the
+          hand-over, so the still lines up with the clip's last frame and the cross-fade does not ghost */}
+      <AbsoluteFill style={{ transform: `scale(${useTail ? 1 + 0.05 * Math.min(1, runF / Math.max(1, tailFrom)) : 1 + 0.035 * k})` }}>
         <Freeze frame={Math.floor(clipSec * fps)}>
           <OffthreadVideo src={staticFile(visual.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </Freeze>
       </AbsoluteFill>
+      {tailVisual && runF >= tailFrom && (
+        <AbsoluteFill style={{ opacity: tailOpacity }}>
+          <Painting visual={tailVisual} theme={theme} frames={frames} runOffset={runOffset - tailFrom}
+            runFrames={Math.max(2, runFrames - tailFrom)} fadeIn={0} fadeOut={0} />
+        </AbsoluteFill>
+      )}
       {/* same gentle vignette as the painting shader */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 60% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.22) 100%)" }} />
       <SceneTitle title={visual.title} caption={visual.caption} theme={theme} position={visual.textPosition} />

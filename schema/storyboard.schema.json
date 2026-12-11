@@ -109,6 +109,12 @@
           "maximum": 1,
           "description": "Music level in pauses of 0.9 s or more; under speech it stays at musicVolume. Default musicVolume x 1.6 (about +4 dB). Set it equal to musicVolume for flat music."
         },
+        "sfxVolume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Overall level of the sound effects (the scenes' sfx cues), 1 = as the cues say (default). Set at the preview."
+        },
         "tts": {
           "type": "object",
           "additionalProperties": false,
@@ -568,6 +574,9 @@
                       "type": "boolean",
                       "description": "The owner picked this scene's picture settings in Studio: Fill leaves the whole visual as it is (owner, 2026-11-27)."
                     },
+                    "sfx": {
+                      "$ref": "#/definitions/sfx"
+                    },
                     "plan": {
                       "$ref": "#/definitions/plan"
                     }
@@ -615,6 +624,17 @@
                       ],
                       "description": "When the clip is shorter than its scenes: slow (default) plays it slower, down to 0.6x, then holds the last frame; hold plays at normal speed, then holds the last frame. Consecutive scenes with the same src continue one clip."
                     },
+                    "tail": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["src"],
+                      "description": "Owner, 2026-12-10: the clip's last frame as a still (scripts/art/clip_tail.mjs), which takes over when the clip has played and is animated like a painting (depth parallax and camera), so a scene longer than its clip keeps moving instead of freezing.",
+                      "properties": {
+                        "src": { "type": "string", "pattern": "\\.png$", "description": "The last frame (assets/<slug>/<clip>-last.png)." },
+                        "depth": { "type": "string", "pattern": "\\.depth\\.png$", "description": "Its depth map (make_depth.py)." },
+                        "motion": { "enum": ["push-in", "pull-out", "pan-left", "pan-right", "rise", "fall"], "description": "Camera move over the tail (default push-in)." }
+                      }
+                    },
                     "title": {
                       "type": "string",
                       "description": "Large on-screen text at the top."
@@ -633,6 +653,9 @@
                     "keep": {
                       "type": "boolean",
                       "description": "The owner picked this scene's picture settings in Studio: Fill leaves the whole visual as it is (owner, 2026-11-27)."
+                    },
+                    "sfx": {
+                      "$ref": "#/definitions/sfx"
                     },
                     "plan": {
                       "$ref": "#/definitions/plan"
@@ -660,6 +683,39 @@
     }
   },
   "definitions": {
+    "sfx": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "Sound effects for what moves or sounds in this picture (owner, 2026-12-09): sounds from the library in renderer/public/sfx/catalog.json (scripts/sfx/make_sfx.py). A bed (a loop: rain, fire, a river) plays under the scene, and continues without a break into the next scenes that have the same bed; a one-shot (an arrow released, thunder) plays once at its moment. Only sounds of things in the picture or its source; mixed under the voice (renderer/src/sfx.tsx).",
+      "items": {
+        "type": "object",
+        "required": ["sound"],
+        "additionalProperties": false,
+        "properties": {
+          "sound": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "The sound's id in renderer/public/sfx/catalog.json."
+          },
+          "at": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Seconds after the scene starts (default 0). For a one-shot, its moment; for a bed, when it fades in. With word, seconds after that word starts."
+          },
+          "word": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Start on this word of the scene's narration (its first occurrence, case and punctuation ignored), wherever the voice run puts it: e.g. \"shot\" for an arrow loosed as the narrator says it. Preferred to at for one-shots: it stays in sync when the voice is made again."
+          },
+          "volume": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1.5,
+            "description": "Level (default: 0.35 for a bed, 0.6 for a one-shot). Beds are levelled alike in the library, so 0.35 means the same for rain as for fire."
+          }
+        }
+      }
+    },
     "plan": {
       "type": "object",
       "required": [

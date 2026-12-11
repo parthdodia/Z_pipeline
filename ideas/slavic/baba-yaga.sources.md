@@ -1,0 +1,55 @@
+# Lore: Baba Yaga in Vasilissa the Beautiful (the witch who eats people, and gives one girl fire)
+
+## Sources
+- [S1] "Vasilissa the Beautiful", in Post Wheeler, Russian Wonder Tales (New York: The Century Co., 1912; foreword signed St. Petersburg, 1911), tr. Post Wheeler (1912, public domain), SurLaLune Fairy Tales transcription (no page numbers) — https://surlalunefairytales.com/books/russian/russianwondertales/vasilissa.html (opened 2026-12-05; web, not in the library). Wheeler's foreword does not say which collection this tale comes from.
+- [S2] W. R. S. Ralston, Russian Fairy Tales: A Choice Collection of Muscovite Folk-lore (1873; the Gutenberg reprint is the undated New York edition, Hurst & Co.), ch. II "Mythological": tale XX "The Baba Yaga" (pp. 148-151, Ralston's note: "Afanasief, i. No. 3 b. From the Voroneje Government"), his comments on the Baba Yaga (pp. 146-147, 155-158) and tale XXI "Vasilissa the Fair" (pp. 158-167, note: "Afanasief, iv. No. 44"), tr. Ralston (public domain), Project Gutenberg #22373 — https://www.gutenberg.org/files/22373/22373-h/22373-h.htm (opened 2026-12-05; web, not in the library). The 1873 date comes from the niche's source list; the reprint shows no date.
+
+## The story
+1. A merchant's wife, dying, gives her little daughter Vasilissa a tiny wooden doll: feed it and tell it your troubles, and it will advise you. — [S1 opening] "Carry it always about with thee in thy pocket and never show it to anyone."
+2. The father remarries a widow with two daughters; all three resent Vasilissa's beauty and load her with work, and the doll does the work for her. — [S1 the stepmother] "and because of this all three envied and hated her."
+3. The stepmother keeps sending her into the forest in the hope that the witch, Baba Yaga, will kill her. — [S1 the stepmother] "hoping she might meet the old witch and be devoured"
+4. One night the fires are put out and the candle goes out, "as if by accident"; the stepsisters push Vasilissa out to fetch fire from Baba Yaga. — [S1 the fire goes out] "Thou shalt not come in till thou hast fetched the fire."
+5. On the way three riders pass her: one all in white on a white horse, one all in red, and at the witch's gate one all in black. — [S1 the riders] "He was dressed all in white, the horse under him was milk-white"
+6. Baba Yaga's home: a hut on hens' legs, walled with human bones, skulls on top, gate hinges of human foot bones; at nightfall the skulls' eyes light up. — [S1 the hut] "The wall around the hut was made of human bones and on its top were skulls."
+7. Baba Yaga arrives riding an iron mortar, driving it with the pestle and sweeping away her trail with a broom; the hut turns to face her. — [S1 the witch arrives] "riding in a great iron mortar and driving it with the pestle"
+8. She agrees to give fire only if Vasilissa works for it, and threatens to eat her if the work is not done. — [S1 the tasks] "If not, thou shalt be eaten for my supper."
+9. The tasks: clean the yard, sweep the floors, cook her supper, pick the black grains and wild peas out of the wheat; on the second night, clean poppy seeds one by one. The doll does the cleaning and sorting; Vasilissa cooks. — [S1 the tasks] "pick out of it all the black grains and the wild peas."
+10. Each time, Baba Yaga calls her servants, and three pairs of hands appear and carry off the grain to grind it and the poppy seeds to press out the oil. — [S1 the hands] "Haste and grind my wheat!"
+11. Baba Yaga lets her ask questions, warning that not every question leads to good. Vasilissa asks about the riders: they are Baba Yaga's servants, the day, the sun and the night. — [S1 the questions] "That was my servant, the black, dark night."
+12. Vasilissa chooses not to ask about the hands. Baba Yaga says that asking would have been dangerous: the hands would have seized her too. — [S1 the questions] "the three pairs of hands would have seized thee also"
+13. Baba Yaga asks how she finished the work so quickly. Vasilissa answers that her dead mother's blessing helps her, and the witch throws her out. — [S1 the blessing] "I want no one who bears a blessing to cross my threshold!"
+14. Then she takes a skull with burning eyes off the wall and gives it to her as the fire; Vasilissa puts it on a stick and runs home through the forest. — [S1 the skull] "is the fire for thy stepmother's daughters."
+15. At home the skull's eyes follow the stepmother and her daughters everywhere, and by morning they are burned to ashes; Vasilissa is untouched, and she buries the skull. — [S1 the return] "took fire and were burned to ashes."
+16. Ending: she lives with an old woman, spins and weaves linen so fine it reaches the Tsar, sews his shirts and marries him; her father comes home, and she keeps the doll in her pocket all her life. — [S1 the ending] "never will I part from thee and thou shalt be my wife."
+
+## Versions that disagree
+- Ralston's "Vasilissa the Fair" (Afanasief iv. No. 44) is the same tale, with small differences: Baba Yaga takes the skull "with blazing eyes from the fence" and puts it on a stick herself; the skull speaks on the way ("Throw me not away. Carry me to your stepmother!"); the family are "utterly burnt to cinders". After the skull is buried, Ralston gives the rest only as a summary in brackets. — [S2 pp. 165-167]
+- Ralston's tale XX "The Baba Yaga" (Afanasief i. No. 3 b): another stepdaughter is sent to "aunt" the Baba Yaga, who plans to eat her ("I want to breakfast off her"). The girl gets away because she was kind to the witch's cat, dogs, doors and birch tree; the towel and comb they gave her become a river and a forest behind her. Here Baba Yaga is only a villain, and the help comes from her household, not from her. — [S2 pp. 148-151]
+- The plan's source line calls the tale "Afanasyev No. 104". Ralston numbers it "iv. No. 44" (the volume numbering of the first edition). No. 104 is probably the numbering of later editions, but I did not open an edition that confirms it. The on-screen source line should say "Afanasyev, Vasilisa the Beautiful" without a number until this is checked.
+
+## What people believe vs what the sources say
+- Believed: Baba Yaga is a child-eating witch in a hut on chicken legs. / The sources: the hut on hens' legs and the bone fence are in the tale, and she does threaten to eat Vasilissa for supper. Ralston says she "generally kills people in order to eat them" (p. 155), and in tale XX she means to eat a girl. "Children" in particular: her victims in these texts are a girl sent to her and "men whose flesh she has devoured" (p. 155); neither source says she eats children in general. — [S1, S2]
+- Believed (the plan's draft): Vasilisa passes because she does the work herself. / The sources: the doll her dead mother gave her does the cleaning and sorting; Vasilissa cooks. — [S1 the tasks]
+- Believed (the plan's draft): Baba Yaga gives the fire as a reward for passing the test. / The sources: she gives it as she throws Vasilissa out, the moment she hears of the mother's blessing, and calls it the fire "for thy stepmother's daughters". The tale never says why she sends a skull that burns them. — [S1 the blessing; the skull]
+- Believed (the plan's draft): Vasilisa never asks about the one thing she was told not to. / The sources: she is not forbidden. Baba Yaga only warns that not every question leads to good; Vasilissa chooses to keep quiet about the hands, and only afterwards learns the hands would have seized her. — [S1 the questions]
+- Believed (the plan's draft): she sorts "grain from ash" and the skull "burns the stepmother's house down". / The sources: black grains and wild peas out of the wheat, then poppy seeds cleaned one by one (Wheeler; the "poppy seed from earth" in the idea's note is not in Wheeler's text). The skull burns the stepmother and her two daughters to ashes; no burning house is mentioned (in Ralston, Vasilissa locks up the house and leaves). — [S1, S2 p. 166]
+- Believed (the plan's draft): "a house that serves itself". / The sources: three pairs of disembodied hands appear when called and carry off the grain and seed. The hut itself only turns on its hens' legs. — [S1 the hands; the hut]
+
+## Characters
+- Baba Yaga: arrives in a great iron mortar, driving it with the pestle, sweeping her trail with a kitchen broom; "bony legs"; she grinds her teeth. Ralston: "a tall, gaunt hag, with dishevelled hair", a long iron nose, called "the Bony-shanks" in tale XX. Servants: the white, red and black riders (day, sun, night) and three pairs of hands. — [S1 the witch arrives; S2 pp. 147-148]; not stated in S1: her clothes, hair, nose, face, age in years (the plan's "dark embroidered cloak" is a design choice).
+- Vasilissa: a merchant's daughter, "the Beautiful", a child when her mother dies and older when she is sent to the witch; carries the doll in her pocket. — [S1]; not stated: her age, dress, hair or colours.
+- The doll: tiny and wooden; it eats, advises and does the work, and is kept hidden in her pocket. — [S1 opening]; not stated: its clothes or face.
+- The stepmother and her two daughters: a widow with two daughters, jealous of Vasilissa's beauty; burned to ashes by the skull. — [S1]; not stated: their looks.
+- The three riders: white rider on a milk-white horse, red rider on a blood-red horse, black rider at the gate. — [S1 the riders]; not stated: faces, weapons.
+- The skull: one of the fence skulls, its eyes burning; carried home on a stick. — [S1, S2 p. 165]
+
+## Not in the sources
+- Johns as "donor, trickster and villain at once" (the idea's lead and the plan's twist): not verified. Johns's book (2004, Peter Lang) is in copyright and I could not open it or any publisher or journal page about it; the only pages that quote him were encyclopedia mirrors (Wikipedia), which the niche does not accept. They quote him calling her "enigmatic", with "striking ambiguity", but nothing about a donor, trickster or villain. If the owner wants this line, it needs the book (or a review the owner can open) first; otherwise the script can rest on the tale itself: she threatens to eat Vasilissa, and she gives her the fire.
+- Lomonosov's Russian Grammar (1755) as the first written mention ("Iaga baba"): only seen on Wikipedia, citing Johns p. 12. Not verified in an accepted source.
+- "Sent by her stepmother to die" on the fire night: on that night the stepsisters push her out; the stepmother's wish that the witch would devour her is told of her earlier walks in the forest (story line 3).
+- Why the skull burns the family (Baba Yaga's intent, "justice", "a test"): the tale does not say. "She is a test" and "the forest decides what you are" (the plan's draft) are the narrator's reading and must sound like one.
+- Chicken legs vs hens' legs: Wheeler has "hens' legs", Ralston "fowl's legs"; "chicken legs" is the popular wording, which means the same thing.
+- Baba Yaga's flying (the mortar flies in many retellings): Wheeler only says she rides and drives the mortar.
+
+## Status
+approved

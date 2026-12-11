@@ -1,0 +1,13 @@
+{
+  "discardedAt": "2026-12-06T01:38:44.623Z",
+  "niche": "lore",
+  "slug": "achilles-heel",
+  "by": "owner (Studio board)",
+  "restore": "Move each file or folder under this folder back to the same path in the project (manifest.moved).",
+  "moved": [
+    "ideas/lore/achilles-heel.md",
+    "ideas/lore/achilles-heel.script.md",
+    "ideas/lore/achilles-heel.sources.md",
+    "ideas/lore/achilles-heel.status.json"
+  ]
+}

@@ -1,0 +1,529 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "The Good People: The Irish Fairies Who Took Children",
+    "slug": "aos-si",
+    "niche": "slavic",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/aos-si/music-celtic-score-s4050-110s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.2,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "musicVolume": 0.14
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "intro",
+      "clip": "intro",
+      "narration": "Have you ever wondered why?",
+      "durationSec": 2.7
+    },
+    {
+      "id": "hook",
+      "narration": "Why did the Irish call the fairies who stole children \"the good people\"?",
+      "durationSec": 5.9,
+      "source": "they take mortals, most often children (story 13); 'the good people' (story 4) — [S1 p. 47, Changelings; S1 pp. 1-2, The Trooping Fairies]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-1-hook-carried.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "1-hook-carried",
+          "brief": "Night on a bog hillside under a cold full moon, deep indigo and gold. A troop of the gentry (the 'fairy host', slooa-shee) files across the slope in a long line: tall, grave figures in dark hooded cloaks of green-black over green jackets, pale faces in deep shadow, never small, no wings, no sparkle, nothing sweet. The leader strides in the foreground carrying a sleeping child wrapped in a shawl in his arms, one small arm hanging down; the line behind him streams away past a hawthorn. Far below, a thatched Irish cottage with its door standing open and a pale square of lamplight. The leader's face and the child above the bottom fifth. The strongest image: the hook's 'fairies who stole children' (story lines 13, 15, 3 [S1 pp. 1, 47]: they take mortals, most often children). Design choices, flagged: how they carry a child, the dark cloaks (S1 p. 321 gives only green jackets for the trooping fairies) and the tall build (Yeats: 'Do not think the fairies are always little', p. 2, but his tales show them small).",
+          "figures": [
+            "The gentry"
+          ],
+          "clip": true,
+          "wear": {},
+          "animate": "The leader strides on across the moonlit slope carrying the sleeping child, who stays completely asleep and motionless in his arms; the line of tall cloaked figures follows, cloaks and hoods streaming in the wind. Mist rolls over the bog, a cloud slides across the moon, long grass bends in the wind; slow push-in on the leader."
+        }
+      }
+    },
+    {
+      "id": "picture",
+      "narration": "You picture them tiny and sweet.",
+      "durationSec": 3,
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-2-darts.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "2-darts",
+          "brief": "Dusk in a lane beside a hawthorn-crowned fairy fort (a rath), Ireland, a thatched cottage far off. A tall gentry figure on the mound, hooded, dark cloak over a green jacket, hurls a small dart in anger; it strikes a farmer in mid-stride: his body stiffens, one arm rigid, mouth open, caught paralysed, his cap tumbling; his cow beside him is struck too, legs locked. Two more tall hooded gentry stand grave and silent among the thorns. The farmer is an ordinary man in a frieze coat and flat cap (design choice) and must not resemble the gentry. Faces of the thrower and the farmer above the bottom fifth. Story line 10 [S1 p. 3]: 'When they are angry they paralyse men and cattle with their fairy darts.' What a dart looks like is a design choice (S1 says only 'fairy darts'). Set against the narration's 'you picture them tiny and sweet': these are tall and dark, no wings, no sparkle.",
+          "figures": [
+            "The gentry"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The thrower flings a dart; it flashes across the lane and the farmer freezes mid-step, his arm locking rigid and his cap tumbling, while the cow's legs stiffen and it stops chewing. The other gentry watch without moving, cloaks lifting in the wind. Thorn branches sway, dusk mist creeps along the lane, a crow lifts from the hawthorn; slow push-in."
+        },
+        "title": "TINY AND SWEET?"
+      }
+    },
+    {
+      "id": "darts",
+      "narration": "Anger them, and they strike you with darts.",
+      "durationSec": 3.8,
+      "source": "story 10: 'When they are angry they paralyse men and cattle with their fairy darts.' — [S1 p. 3, The Trooping Fairies]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-2-darts.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "2-darts",
+          "brief": "Dusk in a lane beside a hawthorn-crowned fairy fort (a rath), Ireland, a thatched cottage far off. A tall gentry figure on the mound, hooded, dark cloak over a green jacket, hurls a small dart in anger; it strikes a farmer in mid-stride: his body stiffens, one arm rigid, mouth open, caught paralysed, his cap tumbling; his cow beside him is struck too, legs locked. Two more tall hooded gentry stand grave and silent among the thorns. The farmer is an ordinary man in a frieze coat and flat cap (design choice) and must not resemble the gentry. Faces of the thrower and the farmer above the bottom fifth. Story line 10 [S1 p. 3]: 'When they are angry they paralyse men and cattle with their fairy darts.' What a dart looks like is a design choice (S1 says only 'fairy darts'). Set against the narration's 'you picture them tiny and sweet': these are tall and dark, no wings, no sparkle.",
+          "figures": [
+            "The gentry"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The thrower flings a dart; it flashes across the lane and the farmer freezes mid-step, his arm locking rigid and his cap tumbling, while the cow's legs stiffen and it stops chewing. The other gentry watch without moving, cloaks lifting in the wind. Thorn branches sway, dusk mist creeps along the lane, a crow lifts from the hawthorn; slow push-in."
+        },
+        "title": "FAIRY DARTS",
+        "caption": "MEN AND CATTLE PARALYSED"
+      }
+    },
+    {
+      "id": "milk",
+      "narration": "Leave out milk, and you stay on their good side.",
+      "durationSec": 4.6,
+      "source": "story 6: a little milk for them on the window-sill over night; 'stay on their good side' is the narrator's frame (the dossier's 'keep on their good side') — [S1 pp. 1-2]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-3-milk-sill.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "3-milk-sill",
+          "brief": "Night in a whitewashed, thatched Irish cottage kitchen, the turf fire low and red. A woman in a shawl sets a small jug of milk on the window-sill, gently, her eyes on the dark glass; her husband stands close behind her, one finger to his lips, a hand on her shoulder. Beyond the window, at the edge of the lamplight, two tall hooded gentry shapes in dark cloaks stand in the lane, faces hidden in shadow, not looking in. The two mortals are ordinary country people in shawl and frieze coat (design choice) and must not resemble the gentry. Both faces in the upper two thirds. Story line 6 [S1 pp. 1-2]: 'a little milk for them on the window-sill over night'; the husband's hush echoes the next lines (story 4, 5: never name them plainly). Nothing in S1 says the fairies come to the window: that is a design choice.",
+          "figures": [
+            "The gentry"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The woman lowers the milk jug onto the sill and draws her hand back; the jug stays where she sets it. Her husband glances at the window, finger to his lips. Outside, the tall cloaked shapes stand still, then one slowly turns its hooded head toward the lamp. Embers flicker, smoke curls up the chimney, a draught stirs the shawl; slow push-in on the window."
+        },
+        "title": "MILK ON THE WINDOW-SILL"
+      }
+    },
+    {
+      "id": "book",
+      "narration": "In Yeats's book of Irish country tales, you never name them plainly.",
+      "durationSec": 5.5,
+      "source": "story 4: 'never call them anything but the \"gentry,\" or else daoine maithe, which in English means good people' — [S1 pp. 1-2, The Trooping Fairies]",
+      "visual": {
+        "type": "painting",
+        "src": "assets/aos-si/scene-3-milk-sill.png",
+        "depth": "assets/aos-si/scene-3-milk-sill.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.55,
+          "y": 0.3
+        },
+        "flicker": true,
+        "plan": {
+          "id": "3-milk-sill",
+          "brief": "Night in a whitewashed, thatched Irish cottage kitchen, the turf fire low and red. A woman in a shawl sets a small jug of milk on the window-sill, gently, her eyes on the dark glass; her husband stands close behind her, one finger to his lips, a hand on her shoulder. Beyond the window, at the edge of the lamplight, two tall hooded gentry shapes in dark cloaks stand in the lane, faces hidden in shadow, not looking in. The two mortals are ordinary country people in shawl and frieze coat (design choice) and must not resemble the gentry. Both faces in the upper two thirds. Story line 6 [S1 pp. 1-2]: 'a little milk for them on the window-sill over night'; the husband's hush echoes the next lines (story 4, 5: never name them plainly). Nothing in S1 says the fairies come to the window: that is a design choice.",
+          "figures": [
+            "The gentry"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The woman lowers the milk jug onto the sill and draws her hand back; the jug stays where she sets it. Her husband glances at the window, finger to his lips. Outside, the tall cloaked shapes stand still, then one slowly turns its hooded head toward the lamp. Embers flicker, smoke curls up the chimney, a draught stirs the shawl; slow push-in on the window."
+        },
+        "title": "YEATS'S BOOK",
+        "caption": "THE TROOPING FAIRIES"
+      }
+    },
+    {
+      "id": "names",
+      "narration": "Only \"the gentry,\" or \"the good people.\"",
+      "durationSec": 3.4,
+      "source": "story 4: the \"gentry\" or daoine maithe, good people — [S1 pp. 1-2, The Trooping Fairies]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-4-hush-road.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "4-hush-road",
+          "brief": "A moonlit country road at night, a thatched cottage beside it. The tall gentry troop, dark hooded cloaks over green jackets, passes along the road (the fairies' road, story 12), and a family stands pressed against the hedge: the father bows with his cap crushed in his hands and his eyes lowered, the mother's hand clamped over her young child's mouth so that no word is said. The lead hooded figure turns its pale shadowed face slightly toward them as it passes. The family are ordinary country people in frieze and shawl (design choice) and must not resemble the gentry. Faces of the father, the mother and the lead figure above the bottom fifth. Story lines 4-5 [S1 pp. 1-2]: 'never call them anything but the gentry, or else daoine maithe, good people'; 'Beings so quickly offended that you must not speak much about them at all'; the road is from story 12 [S1 p. 147]. This is an illustration of the custom, not a moment from a tale (design choice, flagged).",
+          "figures": [
+            "The gentry"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The tall hooded troop files past along the road, cloaks swaying; the father bows lower and holds his breath, the mother tightens her hand over the child's mouth and the child's eyes go wide. The lead figure's head turns toward the family, then moves on. Wind stirs the hedge and the cloaks, mist drifts across the road, moonlight shifts on the thatch; slow pull-out."
+        },
+        "title": "THE GENTRY",
+        "caption": "THE GOOD PEOPLE",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "offence",
+      "narration": "They take offence so fast, you must hardly speak of them at all.",
+      "durationSec": 5.9,
+      "source": "story 5: 'Beings so quickly offended that you must not speak much about them at all' — [S1 pp. 1-2]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-4-hush-road.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "4-hush-road",
+          "brief": "A moonlit country road at night, a thatched cottage beside it. The tall gentry troop, dark hooded cloaks over green jackets, passes along the road (the fairies' road, story 12), and a family stands pressed against the hedge: the father bows with his cap crushed in his hands and his eyes lowered, the mother's hand clamped over her young child's mouth so that no word is said. The lead hooded figure turns its pale shadowed face slightly toward them as it passes. The family are ordinary country people in frieze and shawl (design choice) and must not resemble the gentry. Faces of the father, the mother and the lead figure above the bottom fifth. Story lines 4-5 [S1 pp. 1-2]: 'never call them anything but the gentry, or else daoine maithe, good people'; 'Beings so quickly offended that you must not speak much about them at all'; the road is from story 12 [S1 p. 147]. This is an illustration of the custom, not a moment from a tale (design choice, flagged).",
+          "figures": [
+            "The gentry"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The tall hooded troop files past along the road, cloaks swaying; the father bows lower and holds his breath, the mother tightens her hand over the child's mouth and the child's eyes go wide. The lead figure's head turns toward the family, then moves on. Wind stirs the hedge and the cloaks, mist drifts across the road, moonlight shifts on the thatch; slow pull-out."
+        }
+      }
+    },
+    {
+      "id": "fort",
+      "narration": "Root up their fort, and your cattle fall sick, or your family, or you.",
+      "durationSec": 6.3,
+      "source": "story 11: 'Whoever roots them up soon finds his cattle falling sick, or his family or himself.' (forts, raths) — [S1 p. 320, Notes, \"Cusheen Loo\"]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-5-fort.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "5-fort",
+          "brief": "Dusk, a grassy ring-fort (a rath) crowned with white-thorn trees on an Irish hillside. A farmer in a frieze coat swings a spade into the mound, tearing up turf and roots, clods flying. In the field beside him two of his cattle sink down sick, one already on its knees, the other swaying with its head hung; his wife runs out of the thatched cottage below, a hand to her mouth. Among the thorns at the top of the mound, tall hooded gentry in dark cloaks stand watching, grave and silent. The farmer and his wife are ordinary country people (design choice) and must not resemble the gentry. The farmer's face and the watching gentry above the bottom fifth. Story line 11 [S1 p. 320, Notes, 'Cusheen Loo']: 'Whoever roots them up soon finds his cattle falling sick, or his family or himself.' The text says 'soon'; the picture shows the sickness arriving at once, one image for the whole warning (design choice).",
+          "figures": [
+            "The gentry"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The farmer drives the spade in again and heaves up a clod; behind him one cow on its knees sags onto its side as the other staggers, and his wife stops at the gate with her hands to her face. The tall gentry among the thorns do not move, only their cloaks lift in a rising wind. Torn turf and dust fly, dusk light fades, thorn branches sway; slow pull-out."
+        },
+        "title": "A FAIRY FORT",
+        "caption": "A RATH"
+      }
+    },
+    {
+      "id": "november",
+      "narration": "On November Eve, the first night of winter, they dance with the ghosts.",
+      "durationSec": 5.9,
+      "source": "story 9: November Eve is the first night of winter in the old Gaelic reckoning; the fairies 'at their gloomiest' dance with the ghosts — [S1 p. 3, The Trooping Fairies]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-6-november-dance.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "6-november-dance",
+          "brief": "November Eve, the first night of winter, on a bare Irish hilltop under a hard white moon, first frost on the grass. A ring of tall gentry in dark hooded cloaks over green jackets dances hand in hand in a wide circle, cloaks flung out, and between them dance the ghosts: pale grey, shroud-wrapped human shapes with gaunt faces, half-transparent, each ghost hand in hand with a fairy. Black bare trees, drifting mist, cold indigo shadows, a little gold in the moonlight. Faces of the nearest dancers above the bottom fifth. Story line 9 [S1 p. 3]: 'On November Eve they are at their gloomiest, for, according to the old Gaelic reckoning, this is the first night of winter'; they dance with the ghosts. The look of the ghosts is a design choice; no 'Samhain' and no 'boundary thins' (not in the text).",
+          "figures": [
+            "The gentry"
+          ],
+          "clip": true,
+          "wear": {},
+          "animate": "The ring of tall cloaked gentry and pale ghosts wheels around the hilltop hand in hand, cloaks and shrouds streaming outward; the ghosts' edges flicker and thin into mist as they turn. Frost glitters on the grass, mist rolls between the dancers, bare branches thrash in the wind, a cloud slides over the moon; slow rising camera."
+        },
+        "title": "FIRST NIGHT OF WINTER"
+      }
+    },
+    {
+      "id": "shrivel",
+      "narration": "In Croker's tale, a healthy boy shrivels in his cradle, crying without stopping.",
+      "durationSec": 5.9,
+      "source": "story 16: Mrs. Sullivan's healthy boy has shrivelled and cries without stopping; \"The Brewery of Egg-shells\", T. Crofton Croker, in Yeats's book — [S1 pp. 48-50]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-7-cradle-shrivelled.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "7-cradle-shrivelled",
+          "brief": "Inside Mrs. Sullivan's whitewashed, thatched cottage, turf fire glowing, grey early light from a small window. Mrs. Sullivan, a young mother in a shawl and dark skirt, bends over a wooden cradle, her hands raised in dismay; in it a shrivelled, wizened infant screams without stopping, red face, mouth wide, tiny clenched fists, nothing like the healthy boy he was. Two neighbours stand at the door, an older woman and a younger one, whispering together, shaking their heads and pointing at the cradle: he has been swapped. The cradle stands on the floor and stays put. Mrs. Sullivan's and the neighbours' faces above the bottom fifth; the three women look different from each other and from the gentry. Story line 16 [S1 pp. 48-49]: the healthy boy has shrivelled and cries without stopping; the neighbours say he has been swapped for a fairy. Mrs. Sullivan's age, dress and looks are a design choice (S1 gives none).",
+          "figures": [
+            "Mrs. Sullivan",
+            "The changeling"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The shrivelled infant thrashes and screams in the cradle; Mrs. Sullivan wrings her hands and leans in, then recoils as it shrieks. The two neighbours whisper by the door, shake their heads, and one points at the cradle. The cradle stays where it stands. The turf fire flickers, smoke drifts to the thatch, grey window light shifts; slow push-in."
+        },
+        "caption": "CROKER, IN YEATS'S BOOK"
+      }
+    },
+    {
+      "id": "swapped",
+      "narration": "His neighbours say he has been swapped.",
+      "durationSec": 3.4,
+      "source": "story 16: the neighbours say he has been swapped for a fairy — [S1 p. 49]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-7-cradle-shrivelled.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "7-cradle-shrivelled",
+          "brief": "Inside Mrs. Sullivan's whitewashed, thatched cottage, turf fire glowing, grey early light from a small window. Mrs. Sullivan, a young mother in a shawl and dark skirt, bends over a wooden cradle, her hands raised in dismay; in it a shrivelled, wizened infant screams without stopping, red face, mouth wide, tiny clenched fists, nothing like the healthy boy he was. Two neighbours stand at the door, an older woman and a younger one, whispering together, shaking their heads and pointing at the cradle: he has been swapped. The cradle stands on the floor and stays put. Mrs. Sullivan's and the neighbours' faces above the bottom fifth; the three women look different from each other and from the gentry. Story line 16 [S1 pp. 48-49]: the healthy boy has shrivelled and cries without stopping; the neighbours say he has been swapped for a fairy. Mrs. Sullivan's age, dress and looks are a design choice (S1 gives none).",
+          "figures": [
+            "Mrs. Sullivan",
+            "The changeling"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The shrivelled infant thrashes and screams in the cradle; Mrs. Sullivan wrings her hands and leans in, then recoils as it shrieks. The two neighbours whisper by the door, shake their heads, and one points at the cradle. The cradle stays where it stands. The turf fire flickers, smoke drifts to the thatch, grey window light shifts; slow push-in."
+        },
+        "title": "MRS. SULLIVAN'S BOY"
+      }
+    },
+    {
+      "id": "wise",
+      "narration": "A wise woman tells his mother to boil egg-shells in a pot.",
+      "durationSec": 5.5,
+      "source": "story 16: the wise woman Ellen Leah (Grey Ellen): 'put the shells in the pot of boiling water, and you will soon know whether it is your own boy or a fairy' — [S1 p. 49]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-8-wise-woman.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "8-wise-woman",
+          "brief": "Mrs. Sullivan's cottage in the evening, the turf fire hot, a black iron pot of water hanging from the pothook over the flames. Ellen Leah (Grey Ellen), the wise woman, old and thin, grey hair under a grey shawl, leaning on a thorn stick, points toward the pot with one hand and with the other holds out a handful of egg-shells to Mrs. Sullivan: 'put the shells in the pot of boiling water, and you will soon know whether it is your own boy or a fairy'. Mrs. Sullivan, wide-eyed, takes the shells in both hands and leans toward the pot. In the cradle behind them the shrivelled changeling has sat bolt upright, a small old face turned to them, mouth open, asking what she is doing. The pot hangs on its hook and stays there. All three faces above the bottom fifth; Ellen, Mrs. Sullivan and the changeling look quite different from each other and from the gentry. Story lines 16-17 [S1 pp. 49-50]. Ellen's looks beyond the name 'Grey' and her clothes are a design choice (S1 gives none).",
+          "figures": [
+            "Ellen Leah",
+            "Mrs. Sullivan",
+            "The changeling"
+          ],
+          "clip": false,
+          "wear": {
+            "Mrs. Sullivan": [
+              "egg-shells"
+            ]
+          },
+          "animate": "Ellen Leah jabs a bony finger toward the pot and nods; Mrs. Sullivan tips the egg-shells from her hands into the pot and steps back, while in the cradle the changeling hauls itself upright and stares, speaking. Steam rises, the fire flickers and spits, light and shadows shift across the whitewashed wall; slow push-in. The pot hangs on its hook over the fire and does not move."
+        },
+        "title": "ELLEN LEAH"
+      }
+    },
+    {
+      "id": "sits-up",
+      "narration": "The thing in the cradle sits up and asks what she is doing.",
+      "durationSec": 5.9,
+      "source": "story 17: it sits up and speaks: 'What are you doing, mammy?' — [S1 pp. 49-50]",
+      "visual": {
+        "type": "painting",
+        "src": "assets/aos-si/scene-8-wise-woman.png",
+        "depth": "assets/aos-si/scene-8-wise-woman.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.8,
+          "y": 0.33
+        },
+        "flicker": true,
+        "plan": {
+          "id": "8-wise-woman",
+          "brief": "Mrs. Sullivan's cottage in the evening, the turf fire hot, a black iron pot of water hanging from the pothook over the flames. Ellen Leah (Grey Ellen), the wise woman, old and thin, grey hair under a grey shawl, leaning on a thorn stick, points toward the pot with one hand and with the other holds out a handful of egg-shells to Mrs. Sullivan: 'put the shells in the pot of boiling water, and you will soon know whether it is your own boy or a fairy'. Mrs. Sullivan, wide-eyed, takes the shells in both hands and leans toward the pot. In the cradle behind them the shrivelled changeling has sat bolt upright, a small old face turned to them, mouth open, asking what she is doing. The pot hangs on its hook and stays there. All three faces above the bottom fifth; Ellen, Mrs. Sullivan and the changeling look quite different from each other and from the gentry. Story lines 16-17 [S1 pp. 49-50]. Ellen's looks beyond the name 'Grey' and her clothes are a design choice (S1 gives none).",
+          "figures": [
+            "Ellen Leah",
+            "Mrs. Sullivan",
+            "The changeling"
+          ],
+          "clip": false,
+          "wear": {
+            "Mrs. Sullivan": [
+              "egg-shells"
+            ]
+          },
+          "animate": "Ellen Leah jabs a bony finger toward the pot and nods; Mrs. Sullivan tips the egg-shells from her hands into the pot and steps back, while in the cradle the changeling hauls itself upright and stares, speaking. Steam rises, the fire flickers and spits, light and shadows shift across the whitewashed wall; slow push-in. The pot hangs on its hook over the fire and does not move."
+        },
+        "title": "THE CHANGELING"
+      }
+    },
+    {
+      "id": "brewery",
+      "narration": "A brewery of egg-shells, she says.",
+      "durationSec": 3,
+      "source": "story 18: told it is a brewery of egg-shells, it gives itself away — [S1 p. 50]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-9-egg-shell-reveal.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "9-egg-shell-reveal",
+          "brief": "Close on the hearth in Mrs. Sullivan's cottage: a black iron pot of boiling egg-shells hangs from the pothook over the turf fire, steam rolling off it. Mrs. Sullivan stands beside it, hands clenched at her chest, staring at the cradle. In the cradle the changeling has pulled itself up to the rim and leans out, a wizened old face on a baby's body, eyes wide, mouth open in astonishment as it gives itself away: 'I'm fifteen hundred years in the world, and I never saw a brewery of egg-shells before!' Both faces above the bottom fifth; the steam must not hide the changeling's face. The pot hangs on its hook and stays there. Story lines 17-18 [S1 p. 50]. How the changeling looks (an old face on a baby's body) is a design choice built on the text ('shrivelled'; it speaks of being fifteen hundred years in the world).",
+          "figures": [
+            "Mrs. Sullivan",
+            "The changeling"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The changeling leans over the cradle rim, its old face twisting from slyness to astonishment as it speaks; Mrs. Sullivan clutches her hands to her chest and takes half a step back. Steam rolls from the pot, which hangs from its hook and stays put; the fire spits and flickers, shadows leap on the whitewashed wall, a thin plume of smoke rises; slow push-in on the cradle."
+        }
+      }
+    },
+    {
+      "id": "years",
+      "narration": "It has lived fifteen hundred years, it says, and never seen one.",
+      "durationSec": 5,
+      "source": "story 18: 'I'm fifteen hundred years in the world, and I never saw a brewery of egg-shells before!' — [S1 p. 50]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-9-egg-shell-reveal.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "9-egg-shell-reveal",
+          "brief": "Close on the hearth in Mrs. Sullivan's cottage: a black iron pot of boiling egg-shells hangs from the pothook over the turf fire, steam rolling off it. Mrs. Sullivan stands beside it, hands clenched at her chest, staring at the cradle. In the cradle the changeling has pulled itself up to the rim and leans out, a wizened old face on a baby's body, eyes wide, mouth open in astonishment as it gives itself away: 'I'm fifteen hundred years in the world, and I never saw a brewery of egg-shells before!' Both faces above the bottom fifth; the steam must not hide the changeling's face. The pot hangs on its hook and stays there. Story lines 17-18 [S1 p. 50]. How the changeling looks (an old face on a baby's body) is a design choice built on the text ('shrivelled'; it speaks of being fifteen hundred years in the world).",
+          "figures": [
+            "Mrs. Sullivan",
+            "The changeling"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The changeling leans over the cradle rim, its old face twisting from slyness to astonishment as it speaks; Mrs. Sullivan clutches her hands to her chest and takes half a step back. Steam rolls from the pot, which hangs from its hook and stays put; the fire spits and flickers, shadows leap on the whitewashed wall, a thin plume of smoke rises; slow push-in on the cradle."
+        }
+      }
+    },
+    {
+      "id": "poker",
+      "narration": "She runs for the red-hot poker, slips, and drops it.",
+      "durationSec": 4.6,
+      "source": "story 19: she runs for the red-hot poker (Ellen's advice), slips and drops it — [S1 p. 50]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-10-poker.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "10-poker",
+          "brief": "The cottage at the moment the swap is undone. Mrs. Sullivan has run to the fire for the red-hot poker (Ellen Leah's advice) and, in her haste, slipped on the hearthstone: she is half-fallen on one knee, one hand on the floor, the glowing red-hot poker flying out of her other hand, sparks scattering across the flagstones, her face turned toward the cradle in the middle ground. In the cradle her own healthy boy lies in a sweet sleep, rosy, one soft round arm resting on the pillow; the changeling is gone. The poker falls and lands on the flagstones, its tip glowing, and stays where it lands. The mother's face and the sleeping boy above the bottom fifth. Story line 19 [S1 p. 50]: 'there she saw her own child in a sweet sleep, one of his soft round arms rested upon the pillow'. The text gives the slip and the cradle in order; one picture shows both (design choice). The dossier does not say how the swap is undone, so the picture does not either.",
+          "figures": [
+            "Mrs. Sullivan",
+            "Mrs. Sullivan's boy"
+          ],
+          "clip": true,
+          "wear": {
+            "Mrs. Sullivan": [
+              "red-hot-poker"
+            ]
+          },
+          "animate": "Mrs. Sullivan stumbles on the hearthstone and drops the poker; it clatters onto the flagstones in a burst of sparks and lies where it falls. She catches herself with one hand and twists to look at the cradle. Her own boy sleeps on completely still, arm on the pillow, and does not wake or move. Firelight flickers, smoke drifts; slow push-in toward the cradle."
+        },
+        "title": "THE RED-HOT POKER"
+      }
+    },
+    {
+      "id": "asleep",
+      "narration": "At the cradle, her own child lies asleep.",
+      "durationSec": 3.8,
+      "source": "story 19: at the cradle she finds her own child 'in a sweet sleep' — [S1 p. 50]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-10-poker.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "10-poker",
+          "brief": "The cottage at the moment the swap is undone. Mrs. Sullivan has run to the fire for the red-hot poker (Ellen Leah's advice) and, in her haste, slipped on the hearthstone: she is half-fallen on one knee, one hand on the floor, the glowing red-hot poker flying out of her other hand, sparks scattering across the flagstones, her face turned toward the cradle in the middle ground. In the cradle her own healthy boy lies in a sweet sleep, rosy, one soft round arm resting on the pillow; the changeling is gone. The poker falls and lands on the flagstones, its tip glowing, and stays where it lands. The mother's face and the sleeping boy above the bottom fifth. Story line 19 [S1 p. 50]: 'there she saw her own child in a sweet sleep, one of his soft round arms rested upon the pillow'. The text gives the slip and the cradle in order; one picture shows both (design choice). The dossier does not say how the swap is undone, so the picture does not either.",
+          "figures": [
+            "Mrs. Sullivan",
+            "Mrs. Sullivan's boy"
+          ],
+          "clip": true,
+          "wear": {
+            "Mrs. Sullivan": [
+              "red-hot-poker"
+            ]
+          },
+          "animate": "Mrs. Sullivan stumbles on the hearthstone and drops the poker; it clatters onto the flagstones in a burst of sparks and lies where it falls. She catches herself with one hand and twists to look at the cradle. Her own boy sleeps on completely still, arm on the pillow, and does not wake or move. Firelight flickers, smoke drifts; slow push-in toward the cradle."
+        }
+      }
+    },
+    {
+      "id": "happy",
+      "narration": "Some accounts say the stolen are happy there.",
+      "durationSec": 3.8,
+      "source": "story 15: 'Those who are carried away are happy, according to some accounts, having plenty of good living and music and mirth.' — [S1 p. 47, Changelings]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-1-hook-carried.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "1-hook-carried",
+          "brief": "Night on a bog hillside under a cold full moon, deep indigo and gold. A troop of the gentry (the 'fairy host', slooa-shee) files across the slope in a long line: tall, grave figures in dark hooded cloaks of green-black over green jackets, pale faces in deep shadow, never small, no wings, no sparkle, nothing sweet. The leader strides in the foreground carrying a sleeping child wrapped in a shawl in his arms, one small arm hanging down; the line behind him streams away past a hawthorn. Far below, a thatched Irish cottage with its door standing open and a pale square of lamplight. The leader's face and the child above the bottom fifth. The strongest image: the hook's 'fairies who stole children' (story lines 13, 15, 3 [S1 pp. 1, 47]: they take mortals, most often children). Design choices, flagged: how they carry a child, the dark cloaks (S1 p. 321 gives only green jackets for the trooping fairies) and the tall build (Yeats: 'Do not think the fairies are always little', p. 2, but his tales show them small).",
+          "figures": [
+            "The gentry"
+          ],
+          "clip": true,
+          "wear": {},
+          "animate": "The leader strides on across the moonlit slope carrying the sleeping child, who stays completely asleep and motionless in his arms; the line of tall cloaked figures follows, cloaks and hoods streaming in the wind. Mist rolls over the bog, a cloud slides across the moon, long grass bends in the wind; slow push-in on the leader."
+        },
+        "title": "SOME ACCOUNTS SAY"
+      }
+    },
+    {
+      "id": "horror",
+      "narration": "In this tale, the swap is a horror to undo.",
+      "durationSec": 4.6,
+      "source": "the narrator's reading of the Croker tale (dossier, versions that disagree: the stolen; Ellen's cure is the red-hot poker) — [S1 pp. 47-50]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/aos-si/clip-scene-9-egg-shell-reveal.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "9-egg-shell-reveal",
+          "brief": "Close on the hearth in Mrs. Sullivan's cottage: a black iron pot of boiling egg-shells hangs from the pothook over the turf fire, steam rolling off it. Mrs. Sullivan stands beside it, hands clenched at her chest, staring at the cradle. In the cradle the changeling has pulled itself up to the rim and leans out, a wizened old face on a baby's body, eyes wide, mouth open in astonishment as it gives itself away: 'I'm fifteen hundred years in the world, and I never saw a brewery of egg-shells before!' Both faces above the bottom fifth; the steam must not hide the changeling's face. The pot hangs on its hook and stays there. Story lines 17-18 [S1 p. 50]. How the changeling looks (an old face on a baby's body) is a design choice built on the text ('shrivelled'; it speaks of being fifteen hundred years in the world).",
+          "figures": [
+            "Mrs. Sullivan",
+            "The changeling"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The changeling leans over the cradle rim, its old face twisting from slyness to astonishment as it speaks; Mrs. Sullivan clutches her hands to her chest and takes half a step back. Steam rolls from the pot, which hangs from its hook and stays put; the fire spits and flickers, shadows leap on the whitewashed wall, a thin plume of smoke rises; slow push-in on the cradle."
+        }
+      }
+    },
+    {
+      "id": "last",
+      "narration": "Fifteen hundred years in the world, and it gave itself away over a pot of egg-shells.",
+      "durationSec": 7.1,
+      "source": "story 18: 'fifteen hundred years in the world' and 'I never saw a brewery of egg-shells before' (the chosen ending, Irony) — [S1 p. 50]",
+      "visual": {
+        "type": "painting",
+        "src": "assets/aos-si/scene-9-egg-shell-reveal.png",
+        "depth": "assets/aos-si/scene-9-egg-shell-reveal.depth.png",
+        "motion": "push-in",
+        "focus": {
+          "x": 0.65,
+          "y": 0.35
+        },
+        "flicker": true,
+        "plan": {
+          "id": "9-egg-shell-reveal",
+          "brief": "Close on the hearth in Mrs. Sullivan's cottage: a black iron pot of boiling egg-shells hangs from the pothook over the turf fire, steam rolling off it. Mrs. Sullivan stands beside it, hands clenched at her chest, staring at the cradle. In the cradle the changeling has pulled itself up to the rim and leans out, a wizened old face on a baby's body, eyes wide, mouth open in astonishment as it gives itself away: 'I'm fifteen hundred years in the world, and I never saw a brewery of egg-shells before!' Both faces above the bottom fifth; the steam must not hide the changeling's face. The pot hangs on its hook and stays there. Story lines 17-18 [S1 p. 50]. How the changeling looks (an old face on a baby's body) is a design choice built on the text ('shrivelled'; it speaks of being fifteen hundred years in the world).",
+          "figures": [
+            "Mrs. Sullivan",
+            "The changeling"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The changeling leans over the cradle rim, its old face twisting from slyness to astonishment as it speaks; Mrs. Sullivan clutches her hands to her chest and takes half a step back. Steam rolls from the pot, which hangs from its hook and stays put; the fire spits and flickers, shadows leap on the whitewashed wall, a thin plume of smoke rises; slow push-in on the cradle."
+        }
+      }
+    },
+    {
+      "id": "outro",
+      "clip": "outro",
+      "narration": "Every myth hides a reason, and every reason tells a story.",
+      "durationSec": 4.8
+    }
+  ]
+}

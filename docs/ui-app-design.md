@@ -1,4 +1,4 @@
-# LoreScroll Studios: design document (draft v0.1, 2026-11-23)
+# LoreScroll Studios: design document (v0.2, 2026-12-08: pipeline v3.0, five gates)
 
 ## Context
 The pipeline works, but it runs through chat commands and a dozen folders: it's hard to see
@@ -8,7 +8,48 @@ with every approval gate as a click. The owner answered a design interview (deci
 This session only writes the document; building starts in a new session.
 
 Status: **design approved by the owner 2026-11-23. Session 1 (phases 1 + 2) and session 2 (phase 3,
-Claude stages) built 2026-11-23** (see `docs/project-status.md` 7o and 7p).
+Claude stages) built 2026-11-23** (see `docs/project-status.md` 7o and 7p). **v0.2 (2026-12-08):** pipeline
+v3.0, from `lorescroll-studio-revamp-v3.md`; the changes are summarised in "v0.2" below and folded into
+sections 4, 5, 7, 8 and 11. Where an older dated note below disagrees with v0.2, v0.2 wins.
+
+## v0.2: five gates (2026-12-08)
+
+**For new videos only (owner, 2026-12-08).** Each video's evaluation carries `legacy: true` when it was made before
+v3.0 (a hooks-format script; before a script, a long lore dossier; or a storyboard with neither). For those, the
+board, the gates and the cards keep the v0.1 behaviour: the dossier gate (`sources`), the names gate and the plan
+start after the last name (`startPlanWhenNamesDone`), the storyboard approval, the per-item art actions and the
+art-set approval, the Fill button, the old Script card (`ScriptLegacy.tsx`), no credit cap and no per-video voice
+speed. Their Needs-you items are grouped as "Older videos"; the Week view's gate batches hold v3.0 videos only.
+- **Five gates, nothing else waits for the owner:** (1) script, (2) scenes, (3) clips, (4) final preview,
+  (5) upload kit. The fact sheet (no dossier gate), the names (a review line), the storyboard plan (built
+  automatically after gate 1), per-item sheet/painting/clip approvals, the art-set approval and Fill (automatic
+  after gate 3) no longer have a click. Old approvals of them stay in status files as history.
+- **Gates object** in `status.json`: `script`, `scenes` (new), `clips` (new), `preview`, `kit`. The scenes and
+  clips gates also write the legacy `art.paintings`, `art.sheets`/`wardrobes`, `art.clips` and `art.approvedAt`
+  fields, so plan status, fill and the voice keep working; `sources` and `storyboard` are kept, never written.
+- **Automatic steps** (server, `edits.mjs` / `index.mjs`): after gate 1 the names web check and the storyboard
+  plan run (serial Claude lane); when the first plan run ends, the default score (`afterPlan`); gate 2 queues the
+  clip briefs; gate 3 (or a single regenerated clip approved after it) queues Fill when planned pictures remain
+  or newer approved art is due (`startFill`).
+- **Budget:** hard cap `format.budgetCredits` (1,200) per video. The credit dialog estimates the whole video
+  (sheets + wardrobes + paintings + one clip per beat) and trims without asking: 2-reference paintings to
+  1 reference (38 -> 24), then 9 clips; then the owner decides. A run whose estimate would pass the cap is
+  refused by the server (`claude.mjs` art check, `credits.mjs spentOn`). Budget bars on the Week view, board
+  cards, the Art card and Overview. Prices: sheet 20, wardrobe 20, painting 24 (1 ref) / **38** (2 refs; was
+  30 in v0.1), clip 70, edit 30.
+- **Week view** is the home screen (`/`, `GET /api/week`): gates to approve batched by type, the videos in
+  progress with their credits against the cap; target 4-5 videos a week. The board moved to `/board`.
+- **Board columns:** Idea · Script · Scenes · Clips · Sound & Preview · Final Kit (Uploaded leaves the board).
+- **Needs you** grouped by gate (`groups` in the needs-you payload), then "out of date / other".
+- **Video page timeline:** Overview · Idea · Fact sheet · Script · Art (sub-views: Scene plan, Scenes & clips,
+  Storyboard) · Sound & Preview (Sound, Preview) · Final Kit.
+- **Script card:** titles, the 10 beats with their roles and word counts, the quote, sources; the Hooks and
+  Endings panels and their fix callouts are gone (older scripts show their hooks folded, read-only).
+- **Voice speed per video** (Sound card): `status.voice.speed` -> `make_voice.py --speed`; the voice shows out
+  of date until it is run again at that speed. The niche config speed is unchanged (Ramayan 0.94; test at 1.0).
+- **Day-7 results** on the Uploaded page (Log day 7): views, viewed vs swiped %, average viewed %, likes,
+  comments, weakest beat (1-10), notes; stored in `status.results` with `day` (days after upload).
+- **Locked style and voice** shown on Overview (from the niche config; never per video).
 
 ---
 
@@ -103,14 +144,17 @@ browser (React) ◄── SSE pushes; board refreshes live
 | Stage | Evidence | Gate (who) |
 |---|---|---|
 | Idea | `ideas/<n>/<slug>.md`, or a backlog row | Start (owner) |
-| Script | `<slug>.script.md`, `## Status` draft / approved | **Approve script** (owner) |
-| Names | every name from `namesIn(narration)` is `approved`/`as-written` in `pronunciations.json`; shown on the Script card | High-confidence web suggestions: Studio by default; the rest: **Approve each name** or **Approve all** (owner) |
-| Art | `art/videos/<slug>/scene-*.png` (painting niches; skipped otherwise) | **Approve sheets, then paintings** |
-| Storyboard | `storyboards/<slug>.storyboard.json` valid | **Approve storyboard** |
-| Voice | `.voiced.storyboard.json` + `.voice-report.md` | (report reviewed) |
-| Preview | `out/<slug>-preview.mp4` matching the voiced storyboard (its hash without the music level, from `out/<slug>-preview.json`; older previews: newer than it) | **Approve preview** (records the music level) |
+| Fact sheet | `<slug>.sources.md` (v3.0 fact sheet; older videos: the long dossier); `check-dossier` | none (read at gate 1) |
+| Script | `<slug>.script.md`, `## Status` draft / approved | **Gate 1: Approve script** (owner) |
+| Names | `namesIn(narration)` against `pronunciations.json`; a review line on the Script card | none: Studio applies high-confidence web respellings; the owner can change any |
+| Scene plan | `storyboards/<slug>.storyboard.json` exists and matches the approved script | none (built automatically after gate 1) |
+| Scenes | character sheets (pre-step) + every planned `art/videos/<slug>/scene-*.png` | **Gate 2: Make clips from these** |
+| Clips | `art/videos/<slug>/clips/*.mp4`, one per beat | **Gate 3: Approve the clips** (a regenerated one alone) |
+| Fill | no planned pictures left in the storyboard | none (automatic after gate 3) |
+| Voice | `.voiced.storyboard.json` + `.voice-report.md`, at the video's speed | (report reviewed) |
+| Preview | `out/<slug>-preview.mp4` matching the voiced storyboard (its hash without the music level, from `out/<slug>-preview.json`; older previews: newer than it) | **Gate 4: Approve preview** (records the music level) |
 | Final | `FinalCut/*/video.json` with this slug + `<slug>-vN.mp4` | (automatic after approval) |
-| Kit | `upload-details.txt` + both thumbnails | **Approve kit** |
+| Kit | `upload-details.txt` + both thumbnails | **Gate 5: Approve kit** |
 | Uploaded | `status.json → uploaded` | **Mark uploaded** (owner) |
 
 **Out of date:** each approval stores a hash of what was approved (narration text, storyboard
@@ -120,22 +164,24 @@ its gate is cleared. File mtimes are a fallback (e.g. preview older than the voi
 ### 4.2 `ideas/<niche>/<slug>.status.json`
 ```json
 {
-  "slug": "kumbhakarna-loyalty", "niche": "lore", "title": "The Brother Who Was Awake",
+  "slug": "chernobog", "niche": "slavic", "title": "The Black God",
   "archived": false,
   "gates": {
-    "script":     { "approvedAt": "2026-11-22T..", "hash": "sha1:narration" },
-    "art":        { "sheets": { "ravana": "approved" },
-                    "paintings": { "scene-1-hook-throne-v2.png": "approved" },
-                    "approvedAt": "..." },
-    "storyboard": { "approvedAt": "...", "hash": "sha1:file" },
-    "preview":    { "approvedAt": "...", "hash": "sha1:voiced", "notes": [ { "t": 12.4, "text": "..." } ] },
-    "kit":        { "approvedAt": "..." }
+    "script":  { "approvedAt": "2026-12-08T..", "hash": "sha1:beats+quote+sources", "basis": "sha1:fact-sheet" },
+    "scenes":  { "approvedAt": "...", "files": ["scene-b1.png", "scene-b2.png"] },
+    "clips":   { "approvedAt": "...", "files": ["clip-scene-b1.mp4"] },
+    "art":     { "sheets": { "chernobog": "chernobog-sheet-v1.png" },
+                 "paintings": { "scene-b1.png": "approved" }, "clips": { "clip-scene-b1.mp4": "approved" },
+                 "approvedAt": "..." },
+    "preview": { "approvedAt": "...", "hash": "sha1:voiced", "musicVolume": 0.08, "notes": [ { "t": 12.4, "text": "..." } ] },
+    "kit":     { "approvedAt": "..." }
   },
-  "final":    { "folder": "FinalCut/11-kumbhakarna", "file": "kumbhakarna-loyalty-v1.mp4" },
-  "uploaded": { "date": "2026-11-24", "youtube": "https://...", "instagram": "https://..." },
+  "voice":    { "speed": 1.0 },
+  "final":    { "folder": "FinalCut/30-chernobog", "file": "chernobog-v1.mp4" },
+  "uploaded": { "date": "2026-12-12", "youtube": "https://...", "instagram": "https://..." },
+  "results":  [ { "date": "2026-12-19", "day": 7, "platform": "youtube", "views": 412, "viewedVsSwipedPct": 71, "weakestBeat": 6 } ],
   "claude":   { "draft": "<session-id>", "art": "<session-id>" },
-  "credits":  { "spent": 326 },
-  "history":  [ { "at": "...", "event": "script approved", "by": "owner" } ]
+  "history":  [ { "at": "...", "event": "gate 1: script approved", "by": "owner" } ]
 }
 ```
 - Validated against `ui/schema/status.schema.json`. Written atomically (temp file + rename).
@@ -261,7 +307,7 @@ The Fill check (`planStatus` → `stale`) holds kept scenes only to "shows appro
 clip or picture)", not to "shows this plan's newest art"; otherwise a kept pick would read as "fill
 again" forever. Fill has no approval of its own: the storyboard approval covers the plan and on-screen text.
 
-### Names gate (2026-11-26)
+### Names gate (2026-11-26; superseded by v0.2: no names gate, the web check's high-confidence respellings apply in every niche and nothing waits)
 After the script approval the web check runs (Claude "names" run). A niche whose config sets
 `names.autoApprove: false` (ramayan) gets no automatic approvals; others keep the high-confidence ones.
 The storyboard plan is locked until `namesOk` (every name approved or kept as written): the Claude
@@ -277,23 +323,24 @@ starts the storyboard plan run (only if the video has no storyboard yet).
 Niche switcher · **Needs you (n)** badge · running jobs indicator · OpenArt credits (last known,
 with date) · Archive toggle · Settings.
 
-### 5.2 Board (home)
-Columns: Idea · Script · Names · Art · Storyboard · Sound & Preview · Final · Kit · Uploaded.
+### 5.2 Week (home, v0.2) and Board (`/board`)
+Week: the five gates with the videos waiting at each (approve in batches by type), then every video in
+progress with its column, the gate waiting and a budget bar. Board columns (v0.2): Idea · Script · Scenes ·
+Clips · Sound & Preview · Final Kit (uploaded videos are on the Uploaded page).
 Each card: title, slug, niche colour, length, thumbnail (first painting), badges
 (**Needs you**, **Out of date**, **Running**, **Failed**). Click opens the video page.
 Backlog cards sit at the top of the Idea column (collapsed group).
 
-### 5.3 Video page (one tab per stage, a stage timeline across the top)
-| Tab | Shows | Actions |
+### 5.3 Video page (v0.2: seven cards across the top)
+| Card | Shows | Actions |
 |---|---|---|
-| Overview | Stage timeline, history, next step, credits spent | Archive/restore |
-| Idea | The idea file + worksheet | Edit, Draft script (Claude) |
-| Script | Title, 3 hooks (chosen marked), narration with word count and estimated length, sources, notes, `check-script` results inline; below it the **Names** section (no separate card since 2026-11-26; `…/names` links open the Script card, whose state shows the names once the script is approved): every name's status, respelling, the web check's suggestion (respelling, IPA, confidence, note, source links), play as-written / each test / compare | Edit (§6), Run checks, **Approve**, Request changes (Claude); names: Test respellings (`pronounce.py test`), **Approve this one**, Keep as written, **Approve all** (shows the list first: each open name's web suggestion, or keep as written where the check found it fine, else a `testing` respelling; names without a suggestion stay open), Check names on the web (Claude) |
-| Art | Character sheets used; scene paintings grid; old/ set-aside; art-notes | Run art (Claude, with credit confirm), **Approve** / Set aside / Repaint note per painting |
-| Storyboard | Scene list: painting thumb, narration (read-only), visual type, motion, focus, title/caption, duration; validator results | Edit visual fields, Validate, Build storyboard (Claude), **Approve**, Open in Remotion Studio |
-| Sound (was Voice) | Voice report (rendered), per-scene audio players, flagged words; Music: track in use, this video's tracks | Run voice (`make_voice.py`); make a track (`make_ambience.py`), use it, set its volume |
-| Preview | Video player; timestamped notes list | Render preview, Note at current time, Request changes, **Approve preview** → Render final |
-| Final & Kit | Final versions list + player; upload-details text sections with **Copy** buttons (title, description, tags, IG caption); both thumbnails | Make kit (Claude `/publish`), Remake thumbnails, Edit text, **Approve kit**, **Mark uploaded** (date + links) |
+| Overview | Stage table, history, next step, budget bar, locked style and voice | Archive/restore |
+| Idea | The idea file + worksheet | Edit, Write the fact sheet / Draft script (Claude) |
+| Fact sheet | The fact sheet; the quote and survives-vs-reconstruction lines first; `check-dossier` results | Edit, Run checks, Request changes / Redo (Claude). No approval |
+| Script | Titles, the 10 beats (role, word count, long sentences flagged), quote, sources, notes, `check-script` results; the Names review line below | Edit (§6), Run checks, **Gate 1: Approve script**, Request changes (Claude); names: Change (test and set a respelling), add a missed name, check names on the web |
+| Art | Sub-views: **Scene plan** (plan table, drift sync, rebuild; no approval) · **Scenes & clips** (characters, paintings grid, clips grid, resources; gates 2 and 3 and the budget bar at the top) · **Storyboard** (the filled storyboard; Fill runs by itself) | Generate (credit dialog with the whole-video estimate and the cap), Set aside, Repaint note, Edit; **Make clips from these** (gate 2), **Approve the clips** (gate 3), Approve this clip (a regenerated one after gate 3) |
+| Sound & Preview | Sub-views: **Sound** (voice speed for this video, voice report, per-scene audio, music) · **Preview** (player, notes, music level) | Run voice; **Gate 4: Approve preview** → Render final |
+| Final Kit | Final versions + player; upload-details sections with Copy; both thumbnails; results | Make kit (Claude `/publish`), Remake thumbnails, Edit text, **Gate 5: Approve kit**, **Mark uploaded**, Record results |
 
 ### 5.4 Ideas
 Backlog cards per niche, idea files, **New idea** form (worksheet fields from
@@ -342,7 +389,7 @@ Every save keeps a backup in `ui/state/backups/<path>/<timestamp>` (last 20 per 
 | `pron-scan` | `.venv\Scripts\python.exe scripts/voice/pronounce.py <n> scan <script>` |
 | `pron-test` | `… pronounce.py <n> test <Word> "<say>"…` (no `--play`; audio plays in the browser) |
 | `pron-approve` / `pron-keep` | `… pronounce.py <n> approve <Word> "<say>"` / `keep <Word>` (owner click only) |
-| `voice` | `.venv\Scripts\python.exe scripts/voice/make_voice.py storyboards/<slug>.storyboard.json` |
+| `voice` | `.venv\Scripts\python.exe scripts/voice/make_voice.py storyboards/<slug>.storyboard.json [--speed <status voice.speed>]` (v0.2: names never block it) |
 | `preview` | `node scripts/render.mjs storyboards/<slug>.voiced.storyboard.json --preview` |
 | `final` | `node scripts/render.mjs storyboards/<slug>.voiced.storyboard.json` (only when the preview gate is approved and current) |
 | `depth` | `.venv\Scripts\python.exe scripts/art/make_depth.py <images…>` |
@@ -380,8 +427,9 @@ Every save keeps a backup in `ui/state/backups/<path>/<timestamp>` (last 20 per 
 | storyboard | Read, Write in `storyboards/` and `renderer/public/assets/<slug>/`, `make_depth.py`, `validate-storyboard.mjs` |
 | publish | Read, Write in `FinalCut/<NN>-<name>/`, `make_thumbnail.py` |
 
-- **Credits:** before an art run the dialog shows an estimate (sheet 20; scene painting 24 with
-  one reference, 30 with two; × planned count) and the last known balance; Confirm to start.
+- **Credits:** before an art run the dialog shows an estimate (sheet 20; wardrobe 20; scene painting 24 with
+  one reference, 38 with two; clip 70; × planned count), the whole video against its 1,200-credit cap with the
+  automatic trims (v0.2), and the last known balance; Confirm to start. Over the cap: refused.
   The art prompt asks Claude to end with a JSON line `{"credits": <balance>, "spent": <n>}`;
   the server saves it to `ui/state/credits.json` and the video's `credits.spent`.
 - To verify first (build session spike): `/skill` invocation inside `claude -p` for skills with
@@ -444,9 +492,12 @@ Every save keeps a backup in `ui/state/backups/<path>/<timestamp>` (last 20 per 
 | GET | `/api/backlog/:niche` · `/api/library/:niche` · `/api/jobs` | lists |
 | POST | `/api/ideas/:niche` | new idea / start from backlog row |
 | PUT | `/api/file` | save an editable file (§6 rules applied server-side) |
-| POST | `/api/gate/:niche/:slug/:gate` | approve / clear a gate |
+| POST | `/api/gate/:niche/:slug/:gate` | approve / clear a gate: v0.2 `script`, `scenes`, `clips`, `preview`, `kit` (+ `music`, `archive`, `art` repaint note); `sources` and `storyboard` answer "no gate" |
 | POST | `/api/art/:slug/aside` | move a painting to `old/` |
 | POST | `/api/uploaded/:niche/:slug` | date + links; updates FinalCut index row |
+| GET | `/api/week` | v0.2 home: gates batched by type, videos in progress, credits vs cap |
+| POST | `/api/voice-speed/:niche/:slug` | v0.2: `{speed}` (0.5-2, or null for the niche's) |
+| POST | `/api/results/:niche/:slug` | results (v0.2 day-7 fields: `viewedVsSwipedPct`, `weakestBeat`; `day` computed) |
 | POST | `/api/jobs` | `{command, args}` from the whitelist |
 | POST | `/api/jobs/:id/cancel` | stop |
 | GET | `/api/events` | SSE: `files`, `job`, `alert` |

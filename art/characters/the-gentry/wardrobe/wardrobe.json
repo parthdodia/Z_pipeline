@@ -1,0 +1,24 @@
+{
+  "character": "the-gentry",
+  "sheet": "the-gentry-wardrobe-v1.png",
+  "made": "2026-12-07, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / aos-si, history 0ijFBTRHWPXcFjZTIyIc, resource Up9PofIWEI37MdDFJdEj",
+  "cut": "ui/tools/cut_wardrobe.py (default) -> cut-v1/ (11 pieces, all separate), named copies in items/",
+  "sets": {
+    "host": "the night host riding out (the plan's 'dark hooded cloaks over green jackets'): cloak-hooded-green-black, jacket-green, breeches-grey-green, boots-tall-grey",
+    "revel": "dancing on the hill (November Eve, the dance): cap-red-pointed, robe-grey-green-silver, shoes-green-buckled",
+    "shared": "fairy-darts, dart-pouch, brooch-silver-thorns, staff-blackthorn"
+  },
+  "items": {
+    "cloak-hooded-green-black": { "file": "items/cloak-hooded-green-black.png", "kind": "garment", "set": "host", "description": "Long full ankle-length hooded cloak of very dark green-black wool, deep empty hood, plain hem, tied at the throat", "basis": "design choice, as in the approved plan's briefs ('dark hooded cloaks of green-black'; S1 gives only green jackets) [dossier Characters]" },
+    "jacket-green": { "file": "items/jacket-green.png", "kind": "garment", "set": "host", "description": "Close-fitting long-sleeved moss-green wool jacket, stand collar, a row of small pewter buttons, short flared skirt to mid-thigh", "basis": "'The trooping fairies wear green jackets' [S1 p. 321, Notes]; 'green coats' [S1 p. 6, Frank Martin]; the cut and buttons are a design choice" },
+    "breeches-grey-green": { "file": "items/breeches-grey-green.png", "kind": "garment", "set": "host", "description": "Dark grey-green cloth knee breeches, buttoned at the knee", "basis": "design choice (not in the text)" },
+    "boots-tall-grey": { "file": "items/boots-tall-grey.png", "kind": "garment", "set": "host", "description": "Pair of tall soft dark grey-brown leather boots, cut as one piece (the two boots touch)", "basis": "design choice (not in the text)" },
+    "cap-red-pointed": { "file": "items/cap-red-pointed.png", "kind": "garment", "set": "revel", "description": "Tall pointed soft cap of scarlet-red wool with a turned-up brim", "basis": "'red caps wagging' as they dance [S1 p. 10, The Priest's Supper]; the shape is a design choice" },
+    "robe-grey-green-silver": { "file": "items/robe-grey-green-silver.png", "kind": "garment", "set": "revel", "description": "Long open robe-coat of pale grey-green silk, long trailing sleeves, silver embroidery of thorny vines at hem and cuffs", "basis": "design choice (not in the text); green kept from the trooping fairies' colour [S1 p. 321]" },
+    "shoes-green-buckled": { "file": "items/shoes-green-buckled.png", "kind": "garment", "set": "revel", "description": "Pair of small fine pointed green leather dancing shoes with square silver buckles, cut as one piece", "basis": "'the purtiest little shoes' [S1, dossier Characters]; colour and buckles are a design choice" },
+    "fairy-darts": { "file": "items/fairy-darts.png", "kind": "weapon", "set": "shared", "description": "Bundle of three small slender darts: pale hawthorn shafts, small white flint heads, grey feather fletching, bound with green thread", "basis": "'When they are angry they paralyse men and cattle with their fairy darts' [S1 p. 3]; what a dart looks like is a design choice (S1 says only 'fairy darts')" },
+    "dart-pouch": { "file": "items/dart-pouch.png", "kind": "accessory", "set": "shared", "description": "Narrow hanging pouch-quiver of dark grey-green leather on a thin strap", "basis": "design choice (a place to carry the darts; not in the text)" },
+    "brooch-silver-thorns": { "file": "items/brooch-silver-thorns.png", "kind": "jewellery", "set": "shared", "description": "Round silver penannular cloak brooch shaped as a ring of thorns, long pin", "basis": "design choice; thorns echo the white-thorns on their forts [S1 p. 8, Frank Martin]" },
+    "staff-blackthorn": { "file": "items/staff-blackthorn.png", "kind": "prop", "set": "shared", "description": "Long crooked walking staff of black thorn wood, small thorns along it, curled knotted head. The crop carries a few tiny specks of background above it", "basis": "design choice (not in the text)" }
+  }
+}

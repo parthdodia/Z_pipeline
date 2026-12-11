@@ -42,14 +42,9 @@ Ramayan logo video (owner, 2026-11-28). Set up 2026-11-26. Full writing guide: `
    the person.
 4. **Beat 3, "The choice", is the heart of the script.** It says whose choice it was and gives the
    reason in their own (paraphrased) words.
-5. **The owner picks the opening and the ending (owner, 2026-12-01).** Every script offers three hooks
-   and **seven endings, one in each of the seven shapes**: Mirror, Irony, Words come true, Short flip, What it
-   set in motion, Last image, Question answered (script-guide beat 7, config `endingShapes`). `/draft`
-   recommends one (preferring a shape the last two videos didn't use); the owner switches on the Script
-   card. Then the fixed tag follows (added by the voice step, never written in the script). The old
-   fixed close (verdict "They will say X. The truth is Y." → "And that's how… began" callback) is
-   retired, so the series doesn't end the same way every time. Like every line, an ending comes from the
-   dossier: no new fact, image or motive.
+5. **The 10-beat format (v3.0, 2026-12-08).** **The 10-beat format (v3.0, 2026-12-08; details and the Maricha example in `script-guide.md` section 2):** 10 beats of about 14 words, 130-160 words, about 48-56 s (config `beats`, `wordsMin`, `wordsMax`). Beat 1 is the hook, the first spoken line; present tense; one timeline; one direct quote (or `no-quote-survives`); a second reversal at the midpoint (beats 5-7); a "you" beat (9-10); the comment question spoken; the last line closes the loop. One beat = one painting = one clip.
+   Then the fixed tag follows (added by the voice step, never written in the script). The three
+   Why hooks and the seven ending shapes of 2026-12-01 are retired.
 
 ## Accuracy rules
 - Sources required: yes (`config.json` → `accuracy.acceptableSources`). Research starts in the local
@@ -62,12 +57,9 @@ Ramayan logo video (owner, 2026-11-28). Set up 2026-11-26. Full writing guide: `
 - Never claim a date, number or quote without a source.
 
 ## Format defaults
-- Length (owner, 2026-11-26): a little past a minute, so the story has room for one more beat; `check-script`
-  allows 45-75 s in total. The ending adds about 6 s, so the script is about 130-155 words, ending
-  included (its estimate with Lewis, ending included: 130 words ≈ 62 s, 140 ≈ 67 s, 150 ≈ 71 s, 160 ≈ 76 s).
-- Hook: always one compelling Why question ("Why did...?"; owner, 2026-11-30: the series is "Ramayan:
-  The Why"), naming the character, 16 words or fewer, so interesting the viewer stays for the answer
-  (script-guide.md, beat 1). check-script enforces the "Why" (`format.hookStartsWith`).
+- Length: 10 beats, 130-160 words; `check-script` allows 45-75 s in total (the tag included).
+- Hook: beat 1, the strangest true line, spoken; a Why question is allowed but no longer required (v3.0).
+- Voice: bm_lewis at 0.94 (config); the next script tests 1.0 as a per-video setting on the Sound card.
 - Visual mix: full-screen paintings in the channel's painted style, one per beat (up to 10). For
   Hanuman topics, the built-in `hanuman` figure and the `leap`, `mountain` and `shore` scenes are
   free extra visuals.
@@ -78,7 +70,7 @@ Ramayan logo video (owner, 2026-11-28). Set up 2026-11-26. Full writing guide: `
   1080x1920, 5 s, a keyframe on every frame; the download is kept in `video/originals/`, the earlier code-made
   sun logo in `video/old/`) with the tag `voice/outro.wav`: "This is Ramayan: The Why." (bm_lewis 0.94;
   Ramayan = raa-MAA-yun, approved). Scripts never include these words; storyboards end with an `outro`
-  scene. The video's chosen ending comes just before it, as the script's last line(s) (series rule 5).
+  scene. The script's last beat (the line that closes the loop) comes just before it (series rule 5).
 
 ## Off-limits topics
 - Current religious and political disputes (the temple dispute, parties, elections). The words are
@@ -89,21 +81,21 @@ Ramayan logo video (owner, 2026-11-28). Set up 2026-11-26. Full writing guide: `
 - Calling any version of the Ramayana right or wrong; comparing religions.
 
 ## The verse (every video, owner 2026-11-26)
-- **The dossier has a `## The verse` section** (`/research` adds it for this niche): the one Sanskrit
+- **The fact sheet has a `## The verse` section** (`/research` adds it for this niche): the one Sanskrit
   shloka where the reason is spoken, from the library's `ramayana-sanskrit` (Sanskrit Wikisource), with
   its ref, a transliteration, Griffith's matching lines, a plain meaning, and a check against a second
-  edition. `check-dossier` compares the verse letter for letter with the library. The owner approves it
-  with the lore.
+  edition. `check-dossier` compares the verse letter for letter with the library. It is usually the
+  script's one quote.
 - **It goes in the upload kit:** the YouTube and lore descriptions open with it (Devanagari,
   transliteration, ref, Griffith's lines, what it means); the Instagram caption has it after its first
   line.
 - **And on screen (owner, 2026-11-27):** the scene where the verse is spoken or named shows it as its
   title (first half) and caption (second half); see `style-sheet.md`. The narration is unchanged.
-- No verse that clearly carries the reason: the dossier says "none" and the kit has no verse block.
+- No verse that clearly carries the reason: the fact sheet says "none" and the kit has no verse block.
   Never a verse from memory.
 
 ## Publishing
-- Titles: a "Why did...?" question under 60 characters. Playlist: "Ramayan: the Why".
+- Titles: the script's three options (claim, character, question), under 60 characters. Playlist: "Ramayan: the Why".
 - Sources line: also "Sanskrit text: Wikisource" when the kit has a verse.
 - Hashtags: `#Ramayana #Ramayan` plus the characters' names (with the channel's own tags from `/publish`).
 
@@ -116,10 +108,10 @@ Ramayan logo video (owner, 2026-11-28). Set up 2026-11-26. Full writing guide: `
   Music card (in the ramayan style).
 
 ## Pronunciations
-**The names gate (owner, 2026-11-26):** after the script is approved, Studio's web check finds each
-unchecked name's pronunciation (respelling, IPA, sources, test clips). In this niche nothing is approved
-by itself (`config.json` → `names.autoApprove: false`): the owner listens and approves every name. Only
-then is the storyboard plan built (Studio starts it when the last name is approved).
+**Names (v3.0, 2026-12-08; no gate):** after the script is approved, Studio's web check finds each unchecked
+name's pronunciation (respelling, IPA, sources) and applies the high-confidence ones, recording them in the
+video's history. The owner reviews them on the Script card's non-blocking line and changes any by hand.
+Nothing waits on names.
 
 Names are spelled correctly in scripts. How the voice says them lives in `pronunciations.json` (this
 niche's own copy). It was seeded on 2026-11-26 with the owner-approved Hindu names from the lore

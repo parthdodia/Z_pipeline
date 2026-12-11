@@ -1,0 +1,320 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "She Came Home Carrying a Skull",
+    "slug": "baba-yaga-2",
+    "niche": "slavic",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/baba-yaga-2/music-slavic-score-s5113-84s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.2,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "A girl was sent to ask a witch who eats people for fire. She came home carrying a skull.",
+      "durationSec": 8.3,
+      "visual": {
+        "type": "clip",
+        "src": "assets/baba-yaga-2/clip-scene-1-hook-mortar.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "1-hook-mortar",
+          "brief": "Dusk in a dark forest, the gate of Baba Yaga's bone fence (skulls on top, their eyes just beginning to glow). Baba Yaga arrives in a great iron mortar, driving it with the pestle and sweeping her trail with a kitchen broom behind her; a tall, gaunt hag with bony legs, dishevelled hair and a long iron nose, grinding her teeth. The hut on hens' legs is turning on its legs to face her. Vasilissa, a young girl alone, stands small in the foreground at the gate, shrinking back. The witch's face and Vasilissa's face above the bottom fifth. Deep indigo night, gold light from the skulls' eyes. Story line 7 [S1 the witch arrives]; the witch's clothes are a design choice (S1 gives none); the mortar does not fly, she rides and drives it (S1).",
+          "figures": [
+            "Baba Yaga",
+            "Vasilissa"
+          ],
+          "clip": true,
+          "wear": {
+            "Baba Yaga": [
+              "iron-mortar",
+              "pestle",
+              "broom"
+            ]
+          },
+          "animate": "Dusk at the bone gate: sent for fire, Vasilissa meets Baba Yaga. Lore [S1]: the witch rides standing inside the iron mortar, legs hidden in it; it carries her toward the gate as she pushes it along with the pestle, broom sweeping her trail. It does not fly. Vasilissa recoils a step, clutching her skirt, still facing her; the hut turns on its legs; skull eyes flare; slow push-in."
+        },
+        "tail": {
+          "src": "assets/baba-yaga-2/clip-scene-1-hook-mortar-last.png",
+          "depth": "assets/baba-yaga-2/clip-scene-1-hook-mortar-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    },
+    {
+      "id": "fires",
+      "narration": "One night the fires went out, and her stepsisters pushed Vasilissa into the forest to fetch more.",
+      "durationSec": 7.5,
+      "visual": {
+        "type": "clip",
+        "src": "assets/baba-yaga-2/clip-scene-4-fires-out.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "4-fires-out",
+          "brief": "A merchant's house at night, the stove and the last candle just gone dark, only cold blue moonlight through the window. The two stepsisters shove Vasilissa, a young girl, out through the open door into the black forest while their mother, the stepmother (a widow), stands behind them at the dark stove, arms folded, glaring. Vasilissa stumbles on the threshold looking back, her hand on the doorframe; the stepfamily's faces cold and hard, never resembling Vasilissa. The three stepfamily figures are fully described in the art run (design choice; S1 gives no looks). Story line 4 [S1 the fire goes out]: 'Thou shalt not come in till thou hast fetched the fire.' It is the stepsisters, not the stepmother, who push her out on this night.",
+          "figures": [
+            "Vasilissa",
+            "The stepsisters",
+            "The stepmother"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The stepsisters shove Vasilissa hard over the threshold and she stumbles forward, catching the doorframe; the stepmother steps up behind them and points into the dark. A last candle smoke trail curls up, cold wind blows through the door, the cloaks and hair stream back, snow or leaves blow in, and the camera pulls back slowly."
+        },
+        "title": "VASILISSA",
+        "caption": "THE STEPSISTERS",
+        "tail": {
+          "src": "assets/baba-yaga-2/clip-scene-4-fires-out-last.png",
+          "depth": "assets/baba-yaga-2/clip-scene-4-fires-out-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    },
+    {
+      "id": "hut",
+      "narration": "A hut on hens' legs. A fence of human bones, skulls on top, their eyes alight.",
+      "durationSec": 7.1,
+      "visual": {
+        "type": "clip",
+        "src": "assets/baba-yaga-2/clip-scene-2-hut-bones.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "2-hut-bones",
+          "brief": "Nightfall at Baba Yaga's home: the hut stands on tall hens' legs, shifting and turning on its feet, behind a fence made of human bones with skulls along the top, the gate hinges made of foot bones; as night falls the skulls' eyes light up gold in a row. No person in the frame. Low camera looking up at the hut from outside the fence, dark pines and indigo mist around, a faint glow in the hut's window. Story line 6 [S1 the hut]; 'hens' legs' is Wheeler's wording (Ralston: 'fowl's legs'), the same thing as the popular 'chicken legs'.",
+          "figures": [],
+          "clip": false,
+          "wear": {},
+          "animate": "The hut shifts its weight from one hen's leg to the other and turns slowly; the row of skull eyes flares gold one after another along the fence. Mist drifts between the pines, a crow lifts off a skull, smoke curls from the chimney, and the camera rises slowly up the hut."
+        },
+        "title": "BABA YAGA'S HUT",
+        "tail": {
+          "src": "assets/baba-yaga-2/clip-scene-2-hut-bones-last.png",
+          "depth": "assets/baba-yaga-2/clip-scene-2-hut-bones-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    },
+    {
+      "id": "price",
+      "narration": "Baba Yaga named the price: work, or be eaten for supper.",
+      "durationSec": 5,
+      "visual": {
+        "type": "clip",
+        "src": "assets/baba-yaga-2/clip-scene-3-meet-witch.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "3-meet-witch",
+          "brief": "Inside the lantern-lit hut at night, Baba Yaga looms over Vasilissa, bent low with her long iron nose near the girl's face, grinding her teeth, one bony hand gripping the table edge, the other pointing at her; Vasilissa stands rigid and frightened, looking up at her. Heaped wheat sacks and a supper table behind. Both faces in the upper two thirds. The moment of the threat: 'If not, thou shalt be eaten for my supper' (story line 8 [S1 the tasks]). The narrator's 'meet her wrong' is a frame, not the tale's words; the interior of the hut is a design choice (S1 gives only what she asks of Vasilissa).",
+          "figures": [
+            "Baba Yaga",
+            "Vasilissa"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "Baba Yaga leans in close and jabs a bony finger at Vasilissa, grinding her teeth; Vasilissa steps back with her hands clasped and her eyes wide. Lantern light swings and flickers, dust drifts through the beams, smoke from the stove curls, and the camera pushes in slowly."
+        },
+        "title": "THE PRICE",
+        "tail": {
+          "src": "assets/baba-yaga-2/clip-scene-3-meet-witch-last.png",
+          "depth": "assets/baba-yaga-2/clip-scene-3-meet-witch-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    },
+    {
+      "id": "grains",
+      "narration": "Pick the black grains out of the wheat. Clean the poppy seeds, one by one.",
+      "durationSec": 6.7,
+      "visual": {
+        "type": "clip",
+        "src": "assets/baba-yaga-2/clip-scene-5-price-grains.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "5-price-grains",
+          "brief": "Baba Yaga's hut yard at night under the glowing skull fence. Baba Yaga, seated at a rough table with her iron mortar and pestle beside her, throws down a heavy sack of wheat before Vasilissa and stabs a bony finger at it, demanding the work; Vasilissa stands before her with a bowl in her hands. A great heap of wheat mixed with black grains and wild peas spills across the table. Tasks: pick the black grains and wild peas out of the wheat; on the second night clean poppy seeds one by one (story line 9 [S1 the tasks]). Both faces in the upper two thirds; the table and yard setting are a design choice. Poppy seeds are cleaned 'one by one' on the second night, not the first.",
+          "figures": [
+            "Baba Yaga",
+            "Vasilissa"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "Baba Yaga slams the wheat sack down so grain spills, then stabs her finger at Vasilissa and the heap; Vasilissa flinches and takes the bowl in both hands. Lantern light flickers, dust and chaff float up, skull eyes pulse gold at the window, and the camera pushes in slowly."
+        },
+        "tail": {
+          "src": "assets/baba-yaga-2/clip-scene-5-price-grains-last.png",
+          "depth": "assets/baba-yaga-2/clip-scene-5-price-grains-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    },
+    {
+      "id": "doll",
+      "narration": "But in her pocket was a tiny wooden doll, her dead mother's gift. And the doll did the work.",
+      "durationSec": 8.3,
+      "visual": {
+        "type": "clip",
+        "src": "assets/baba-yaga-2/clip-scene-6-doll-works.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "6-doll-works",
+          "brief": "Deep night in a corner of Baba Yaga's hut, lit by one candle. On the table a tiny wooden doll, no bigger than Vasilissa's hand, works fast, sorting black grains and wild peas out of a great heap of wheat into a bowl; Vasilissa stands at the hearth in the background, stirring the supper pot, glancing back at it with wonder and a finger to her lips. No other person in the frame; the witch is away. Story lines 1, 9 [S1 opening; the tasks]: the doll is tiny and wooden, kept hidden, and does the cleaning and sorting; Vasilissa cooks. The doll's clothes and face are not stated (S1): a design choice, plain and simple. Faces in the upper two thirds.",
+          "figures": [
+            "Vasilissa",
+            "The doll"
+          ],
+          "clip": false,
+          "wear": {
+            "Vasilissa": [
+              "doll"
+            ]
+          },
+          "animate": "The tiny doll darts across the heap, flicking black grains into the bowl with both arms while Vasilissa stirs a pot at the hearth and glances back, smiling, a finger to her lips. Candle and hearth flames flicker, steam rises from the pot, grain dust drifts in the light, and the camera pushes in slowly toward the doll."
+        },
+        "tail": {
+          "src": "assets/baba-yaga-2/clip-scene-6-doll-works-last.png",
+          "depth": "assets/baba-yaga-2/clip-scene-6-doll-works-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    },
+    {
+      "id": "riders",
+      "narration": "She asked about the riders she had passed: the day, the sun and the night.",
+      "durationSec": 6.7,
+      "visual": {
+        "type": "clip",
+        "src": "assets/baba-yaga-2/clip-scene-7-riders-hands.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "7-riders-hands",
+          "brief": "The edge of Baba Yaga's forest at the break of day, seen from the hut's open door. Three riders gallop past one after another across the dark trees: one all in white on a milk-white horse, one all in red on a blood-red horse, one all in black on a black horse (the day, the sun and the night, Baba Yaga's servants). In the foreground, inside the door, Baba Yaga stands with her hand raised to the riders while Vasilissa, small beside her, looks out at them with her hand over her mouth. Faces and riders in the upper two thirds. Story lines 5, 11 [S1 the riders; the questions]; the riders' faces and weapons are not stated (S1): keep them as hooded, featureless shapes.",
+          "figures": [
+            "Baba Yaga",
+            "Vasilissa",
+            "The white rider",
+            "The red rider",
+            "The black rider"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "The three riders gallop past in turn, white, then red, then black, manes and cloaks streaming, while Baba Yaga points after each and Vasilissa follows them with her eyes. Mist rolls between the trunks, leaves and dust blow up behind each horse, the sky shifts from white to red to black, and the camera pans slowly to follow the riders."
+        },
+        "caption": "THE THREE RIDERS",
+        "tail": {
+          "src": "assets/baba-yaga-2/clip-scene-7-riders-hands-last.png",
+          "depth": "assets/baba-yaga-2/clip-scene-7-riders-hands-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    },
+    {
+      "id": "hands",
+      "narration": "Never about the three pairs of hands that served the witch. Had she asked, they would have seized her too.",
+      "durationSec": 8.7,
+      "visual": {
+        "type": "clip",
+        "src": "assets/baba-yaga-2/clip-scene-8-hands-blessing.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "8-hands-blessing",
+          "brief": "Inside Baba Yaga's hut at night: three pairs of disembodied hands (no bodies, no faces) rise out of the dark behind the witch, reaching to carry off sacks of wheat and poppy seed. Baba Yaga stands at the table calling to them, one arm raised; Vasilissa stands apart with her lips pressed together and her hands clasped, not asking. Both faces in the upper two thirds. Story lines 10, 12, 13 [S1 the hands; the questions; the blessing]: three pairs of hands appear when called, grind the wheat and press the poppy seed to oil; 'the three pairs of hands would have seized thee also'. She is warned, not forbidden. The hut's interior is a design choice.",
+          "figures": [
+            "Baba Yaga",
+            "Vasilissa"
+          ],
+          "clip": false,
+          "wear": {},
+          "animate": "Baba Yaga calls out and sweeps her arm; three pairs of hands slide out of the shadows, snatch the sacks and carry them off while Vasilissa stands still, lips pressed together, her eyes following them. Lantern flames gutter, dust and chaff swirl, smoke drifts across the beams, and the camera pushes in slowly."
+        },
+        "title": "THE HANDS",
+        "tail": {
+          "src": "assets/baba-yaga-2/clip-scene-8-hands-blessing-last.png",
+          "depth": "assets/baba-yaga-2/clip-scene-8-hands-blessing-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    },
+    {
+      "id": "skull",
+      "narration": "Her mother's blessing had helped her, she said. The witch threw her out, with a skull whose eyes burned: fire for the stepsisters.",
+      "durationSec": 10,
+      "visual": {
+        "type": "clip",
+        "src": "assets/baba-yaga-2/clip-scene-9-skull-given.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "9-skull-given",
+          "brief": "At the bone fence of Baba Yaga's hut at night, Baba Yaga drives Vasilissa out through the gate, one bony arm thrust at the dark forest, the other holding out a skull with burning eyes that she has taken from the fence, its eyes blazing gold-red. Vasilissa, a stick in one hand, flinches back from the glare and reaches for the skull. The empty skull-gap in the fence behind them, the hut on its hens' legs beyond. Both faces in the upper two thirds. Story line 14 [S1 the skull]: she takes the skull off the fence and gives it as the fire; Vasilissa puts it on a stick. In Ralston the witch puts it on a stick herself and the skull speaks on the way (S2 pp. 165-167): Wheeler's version is followed.",
+          "figures": [
+            "Baba Yaga",
+            "Vasilissa"
+          ],
+          "clip": true,
+          "wear": {
+            "Vasilissa": [
+              "skull-on-stick"
+            ]
+          },
+          "animate": "Baba Yaga thrusts the burning-eyed skull into Vasilissa's hands and sweeps her other arm at the forest; Vasilissa takes it, flinches from the glare and turns to run. The skull's eyes flare gold-red, light flickers across their faces, sparks and ash drift, the hut shifts on its hens' legs, and the camera pushes in slowly."
+        },
+        "tail": {
+          "src": "assets/baba-yaga-2/clip-scene-9-skull-given-last.png",
+          "depth": "assets/baba-yaga-2/clip-scene-9-skull-given-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    },
+    {
+      "id": "ashes",
+      "narration": "Her stepmother had hoped the witch would eat her. By morning, the stepmother and her daughters were ashes. All because, one night,",
+      "durationSec": 9.6,
+      "visual": {
+        "type": "clip",
+        "src": "assets/baba-yaga-2/clip-scene-10-ashes.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "10-ashes",
+          "brief": "The merchant's house at the grey break of dawn. The skull on its stick stands in the window, its eyes blazing gold-red, shining over the room; the stepmother and her two daughters, caught in its glare, crumble into glowing ash and embers on the floor, their forms collapsing into grey dust (gentle, no gore). Vasilissa stands untouched in the doorway holding the stick, small against the first light. The house is not on fire. Story line 15 [S1 the return]: the family burned to ashes by morning; Vasilissa untouched, and she buries the skull; no burning house (in Ralston, Vasilissa locks up the house and leaves).",
+          "figures": [
+            "Vasilissa",
+            "The stepsisters",
+            "The stepmother"
+          ],
+          "clip": true,
+          "wear": {
+            "Vasilissa": [
+              "skull-on-stick"
+            ]
+          },
+          "animate": "The skull's eyes flare and the three figures crumble into glowing ash that spills down onto the floor and lifts in the draught; Vasilissa stands still in the doorway holding the stick. Dust and embers drift in the dawn light, smoke rises, the curtains stir, and the camera pushes in slowly on the skull."
+        },
+        "tail": {
+          "src": "assets/baba-yaga-2/clip-scene-10-ashes-last.png",
+          "depth": "assets/baba-yaga-2/clip-scene-10-ashes-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    }
+  ]
+}

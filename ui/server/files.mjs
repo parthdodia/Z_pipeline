@@ -7,7 +7,7 @@ import {
 import { join, dirname, basename } from "node:path";
 import { createHash } from "node:crypto";
 import {
-  ROOT, parseScript, loadNiche, allNames, addedNames, textHasWord, wordCount, estimateSeconds, bookendSeconds, words, planOf, itemsToMake, characterFolder, parseDossier,
+  ROOT, parseScript, loadNiche, allNames, addedNames, textHasWord, wordCount, estimateSeconds, bookendSeconds, words, planOf, itemsToMake, characterFolder, parseDossier, isLegacyScript,
 } from "../../scripts/lib.mjs";
 import { toRel } from "./security.mjs";
 
@@ -141,8 +141,15 @@ export function setTitle(md, title) {
 // ---------- scripts ----------
 export const scriptRel = (n, slug) => `ideas/${n}/${slug}.script.md`;
 export const ideaRel = (n, slug) => `ideas/${n}/${slug}.md`;
-/** The lore dossier: the video's facts from the primary sources, approved before the script (/research). */
+/** The fact sheet (v3.0; older videos: the long lore dossier): the video's facts with their sources (/research). No gate. */
 export const dossierRel = (n, slug) => `ideas/${n}/${slug}.sources.md`;
+/**
+ * A video made before v3.0 (owner, 2026-12-08: v3.0 is for new videos only; old videos keep the rules they were
+ * made under): its script has hook options, or, before it has a script, its facts are an older long lore
+ * dossier rather than a 1-page fact sheet. Pass the readScript / readDossier results (or null).
+ */
+export const isLegacyVideo = (sc, ds) => (sc ? !!sc.legacy : ds ? !ds.factSheet : false);
+
 export function readDossier(n, slug) {
   const rel = dossierRel(n, slug);
   const d = parseDossier(abs(rel));
@@ -157,6 +164,8 @@ export function readDossier(n, slug) {
 export const scriptHash = (p) => sha1(JSON.stringify({
   hooks: p.hooks, chosen: p.chosen, narration: p.narration, sources: p.sources,
   ...(p.endings?.length ? { endings: p.endings, chosenEnding: p.chosenEnding } : {}),
+  // v3.0 10-beat scripts (no hooks section): the beats as split and the quote are covered too
+  ...(!p.hooks?.length && p.beats?.length ? { beats: p.beats, quote: p.quote ?? "" } : {}),
 }));
 
 export function readScript(n, slug) {
@@ -171,6 +180,12 @@ export function readScript(n, slug) {
   return {
     path: rel, md, title: p.title, hooks: p.hooks, chosen: p.chosen, narration: p.narration,
     sources: p.sources, status: p.status,
+    // made before v3.0 (hook options): keeps its old rules and its old Script card (owner, 2026-12-08)
+    legacy: isLegacyScript(p),
+    // v3.0: the 10 beats (blank-line paragraphs of ## Narration), the three title options and the quote line
+    beats: (p.beats ?? []).map((t, i) => ({ n: i + 1, text: t, words: wordCount(t) })),
+    titles: p.titles ?? [], quote: p.quote ?? "",
+    format: cfg ? { style: cfg.format.style ?? "beats", maxPaintings: cfg.format.maxPaintings ?? null, beats: cfg.format.beats ?? null, wordsMin: cfg.format.wordsMin ?? null, wordsMax: cfg.format.wordsMax ?? null, maxSentenceWords: cfg.format.maxSentenceWords ?? null } : null,
     // ending options (niches with format.endingShapes; owner 2026-12-01): shapes offered, the pick, the length with each
     endingShapes: cfg?.format?.endingShapes ?? null,
     endings: p.endings, chosenEnding: p.chosenEnding,
@@ -181,6 +196,7 @@ export function readScript(n, slug) {
       endings: sectionBody(s, "endings") ?? "", chosenEnding: sectionBody(s, "chosen ending") ?? "",
       narration: sectionBody(s, "narration") ?? "", sources: sectionBody(s, "sources") ?? "",
       notes: sectionBody(s, "notes") ?? "",
+      titles: sectionBody(s, "titles") ?? "", quote: sectionBody(s, "quote") ?? "",
     },
     words: wordCount(p.narration),
     estimateSec: p.narration ? estimateSeconds(p.narration, wps) + be : 0,
@@ -319,6 +335,46 @@ export function nameResearch(n, slug) {
   return words && typeof words === "object" ? words : {};
 }
 export const researchFor = (research, w) => entryOf(research, w);
+/**
+ * Names already checked are never looked up again (owner, 2026-12-10: editing an approved script re-ran the web
+ * check on names it had already checked). A name counts as checked when this video's web check has an entry
+ * for it, or another video in the same niche does (that entry is reused: reuseNicheNameResearch).
+ * Returns the open names (not yet approved or kept) that no web check in the niche has looked up.
+ */
+export function namesToLookUp(n, slug) {
+  const mine = nameResearch(n, slug);
+  const others = nicheNameResearch(n, slug);
+  return openNames(n, slug).filter((w) => !entryOf(mine, w) && !others.some((o) => entryOf(o.names, w)));
+}
+/** The other videos' web checks in a niche: [{ slug, checkedAt, names }]. */
+export function nicheNameResearch(n, exceptSlug) {
+  const dir = `ideas/${n}`;
+  return listDir(dir, isFile).filter((f) => f.endsWith(".names.json") && f !== `${exceptSlug}.names.json`).map((f) => {
+    const j = readJsonSafe(`${dir}/${f}`);
+    return { slug: f.replace(/.names.json$/, ""), checkedAt: j?.checkedAt ?? null, names: j?.names && typeof j.names === "object" ? j.names : {} };
+  });
+}
+/**
+ * Copies into this video's names.json the entries another video's web check already has for its open names,
+ * so the Script card shows them without a new web run. Never overwrites an entry; returns the words copied.
+ */
+export function reuseNicheNameResearch(n, slug) {
+  const rel = namesRel(n, slug);
+  const data = readJsonSafe(rel) ?? {};
+  const names = data.names && typeof data.names === "object" ? { ...data.names } : {};
+  const others = nicheNameResearch(n, slug);
+  const copied = [];
+  for (const w of openNames(n, slug)) {
+    if (entryOf(names, w)) continue;
+    const src = others.find((o) => entryOf(o.names, w));
+    if (!src) continue;
+    const e = entryOf(src.names, w);
+    names[w] = { ...e, note: `(reused from the ${src.slug} check${src.checkedAt ? `, ${src.checkedAt}` : ""}) ${e.note ?? ""}`.trim() };
+    copied.push(w);
+  }
+  if (copied.length) atomicWrite(rel, JSON.stringify({ checkedAt: data.checkedAt ?? new Date().toISOString().slice(0, 10), names }, null, 2) + "\n");
+  return copied;
+}
 export function pronunciationClips(n, word) {
   const dir = `out/pronunciation/${n}/${wordSlug(word)}`;
   return listDir(dir, isFile).filter((f) => f.endsWith(".wav")).map((f) => ({
@@ -370,7 +426,8 @@ export function characters() {
     const preview = (sheet && previews.find((f) => f.startsWith(sheet.replace(/\.png$/, "")))) ?? previews.sort((a, b) => ver(a) - ver(b)).pop() ?? null;
     const row = table?.rows.find((r) => (r[0] ?? "").toLowerCase().includes(name.toLowerCase()));
     return {
-      name, dir, sheet: sheet && `${dir}/${sheet}`, preview: preview && `${dir}/${preview}`, file: sheet,
+      // no preview copy (a sheet saved without one): show the full sheet instead of only its file name
+      name, dir, sheet: sheet && `${dir}/${sheet}`, preview: preview ? `${dir}/${preview}` : sheet && `${dir}/${sheet}`, file: sheet,
       versions: files.filter((f) => /-sheet-v\d+\.png$/.test(f)).sort((a, b) => ver(a) - ver(b)).map((f) => `${dir}/${f}`),
       older: listDir(`${dir}/old`, isFile).filter((f) => /-sheet-v\d+.*\.png$/.test(f)).map((f) => `${dir}/old/${f}`),
       notes: files.includes(`${name}-sheet.md`) ? `${dir}/${name}-sheet.md` : null,
@@ -391,7 +448,7 @@ export function wardrobeFor(name) {
   const ver = (f) => Number(f.match(/-v(\d+)/)?.[1] ?? 0);
   const sheets = files.filter((f) => /-wardrobe-v\d+\.png$/.test(f)).sort((a, b) => ver(a) - ver(b));
   const sheet = sheets.at(-1) ?? null;
-  const preview = sheet && files.includes(sheet.replace(/\.png$/, "-preview.jpg")) ? `${dir}/${sheet.replace(/\.png$/, "-preview.jpg")}` : null;
+  const preview = !sheet ? null : files.includes(sheet.replace(/\.png$/, "-preview.jpg")) ? `${dir}/${sheet.replace(/\.png$/, "-preview.jpg")}` : `${dir}/${sheet}`;
   const meta = readJsonSafe(`${dir}/wardrobe.json`) ?? {};
   const onDisk = listDir(`${dir}/items`, isFile).filter((f) => /\.png$/i.test(f));
   const items = onDisk.map((f) => {
@@ -672,6 +729,7 @@ export const MUSIC_STYLES = {
   egyptian: { label: "Egyptian", instruments: "shanai (mizmar) theme, nylon guitar (oud) ostinato, strings, doum-tek drums, horn at the climax" },
   japanese: { label: "Japanese", instruments: "shakuhachi theme, koto, soft strings, taiko and wood block" },
   celtic: { label: "Celtic", instruments: "whistle theme, harp, strings, bodhran, horn at the climax" },
+  slavic: { label: "Slavic (dark folk)", instruments: "harp (gusli) intro, breathy pan-flute theme, slow strings, low wordless choir, contrabass drone, creeping pizzicato, low taiko heartbeat, timpani at the climax; minor modes, slow" },
 };
 export const MUSIC_SCRIPT = "scripts/music/make_score.py";
 /**
@@ -700,6 +758,7 @@ const MYTH_WORDS = {
   egyptian: ["Osiris", "Isis", "Horus", "Anubis", "Sekhmet", "Hathor", "Thoth", "Ptah", "Amun", "Egypt", "Egyptian", "Pharaoh", "Nile", "Duat", "Heavenly Cow", "Ra", "Set"],
   hindu: ["Ramayana", "Mahabharata", "Valmiki", "Vishnu", "Shiva", "Brahma", "Rama", "Ravana", "Hanuman", "Krishna", "Arjuna", "Karna", "Ganesha", "Parvati", "Lakshmi", "Saraswati", "Indra", "Purana", "Veda", "Lanka", "Kumbhakarna", "Vibhishana", "Garuda", "Duryodhana", "Chalisa", "Ramcharitmanas", "Sita", "Hindu"],
   japanese: ["Amaterasu", "Susanoo", "Izanagi", "Izanami", "Kojiki", "Nihon Shoki", "Shinto", "Tsukuyomi", "Orochi", "Kitsune", "Raijin", "Fujin", "Japan", "Japanese"],
+  slavic: ["Slavic", "Slavs", "Russian", "Leshy", "Lyeshy", "Baba Yaga", "Vasilissa", "Koschei", "Veles", "Volos", "Perun", "Mokosh", "Domovoy", "Chernobog", "Belobog", "Rusalka", "Kikimora", "Afanasyev", "Helmold", "Paraskeva"],
   celtic: ["Cú Chulainn", "Cu Chulainn", "Morrígan", "Morrigan", "Mabinogion", "Dagda", "Brigid", "Tuatha", "Lugh", "Fionn", "Selkie", "Banshee", "Celtic", "Irish", "Welsh"],
 };
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

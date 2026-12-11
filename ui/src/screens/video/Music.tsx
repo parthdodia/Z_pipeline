@@ -135,7 +135,7 @@ export function MusicPanel({ v, niche, slug, reload }: { v: any; niche: string; 
           <div className="small faint">
             {m.styles.find((s: any) => s.key === style)?.instruments}.
             {m.detected ? <> Detected <strong>{label(m, m.detected.style)}</strong> from: {m.detected.because.join(", ")}.</> : " No mythology detected from the idea or script; pick one."}
-            {" "}Auto climax: the plan's first key action beat (a clip candidate) after the opening.
+            {" "}Auto climax: the plan's first key action beat after the opening.
           </div>
           <div className="row">
             <button className={usingOwn ? "" : "primary"} disabled={!sbPath || pending} onClick={() => tune(true)}>{usingOwn ? "Regenerate (new score, use it)" : "Generate score (use it)"}</button>

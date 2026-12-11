@@ -1,0 +1,129 @@
+{
+  "slug": "aos-si-2",
+  "niche": "slavic",
+  "title": "Fifteen Hundred Years in a Baby's Cradle",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-11T04:09:40.959Z",
+      "hash": "sha1:7a1d74ca6ad47a208989a170b0e9c48de74bdffa",
+      "basis": "sha1:77276bf9229d868b3cb21119c75bfe7ecc408e96"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-carried.png": "approved",
+        "scene-2-darts.png": "approved",
+        "scene-4-hush-road.png": "approved",
+        "scene-7-cradle-shrivelled.png": "approved",
+        "scene-8-wise-woman.png": "approved",
+        "scene-9-egg-shell-reveal.png": "approved",
+        "scene-10-poker.png": "approved"
+      },
+      "sheets": {
+        "mrs-sullivan": "mrs-sullivan-sheet-v1.png",
+        "the-changeling": "the-changeling-sheet-v1.png",
+        "the-gentry": "the-gentry-sheet-v1.png"
+      },
+      "wardrobes": {
+        "mrs-sullivan": "mrs-sullivan-wardrobe-v1.png",
+        "the-gentry": "the-gentry-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-carried.mp4": "approved",
+        "clip-scene-10-poker.mp4": "approved",
+        "clip-scene-2-darts.mp4": "approved",
+        "clip-scene-4-hush-road.mp4": "approved",
+        "clip-scene-7-cradle-shrivelled.mp4": "approved",
+        "clip-scene-8-wise-woman.mp4": "approved",
+        "clip-scene-9-egg-shell-reveal.mp4": "approved"
+      },
+      "approvedAt": "2026-12-11T04:09:56.849Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-11T04:09:52.639Z",
+      "files": [
+        "scene-1-hook-carried.png",
+        "scene-2-darts.png",
+        "scene-4-hush-road.png",
+        "scene-7-cradle-shrivelled.png",
+        "scene-8-wise-woman.png",
+        "scene-9-egg-shell-reveal.png",
+        "scene-10-poker.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-11T04:09:56.849Z",
+      "files": [
+        "clip-scene-1-hook-carried.mp4",
+        "clip-scene-10-poker.mp4",
+        "clip-scene-2-darts.mp4",
+        "clip-scene-4-hush-road.mp4",
+        "clip-scene-7-cradle-shrivelled.mp4",
+        "clip-scene-8-wise-woman.mp4",
+        "clip-scene-9-egg-shell-reveal.mp4"
+      ]
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-11T03:25:21.987Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T04:09:40.967Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T04:09:41.283Z",
+      "event": "checking Mrs, Ellen, Leah, A, She on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T04:09:52.639Z",
+      "event": "gate 2: scenes approved (7 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T04:09:56.849Z",
+      "event": "gate 3: clips approved (7)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T04:10:30.268Z",
+      "event": "Claude names run ok ($0.31), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T04:10:30.591Z",
+      "event": "pronunciations approved by default (web check, high confidence): Ellen (as written), A (as written), She (as written)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T04:10:54.139Z",
+      "event": "music: music-celtic-score-s2294-83s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T04:10:54.147Z",
+      "event": "new celtic tune in use: music-celtic-score-s2294-83s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T04:11:19.605Z",
+      "event": "music approved: music-celtic-score-s2294-83s.wav",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "names": "782f6369-2ac7-4221-8ebc-21172b6bc060"
+  },
+  "music": {
+    "style": "celtic",
+    "approved": {
+      "file": "music-celtic-score-s2294-83s.wav",
+      "approvedAt": "2026-12-11T04:11:19.605Z"
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "The Leshy Can Wear Your Friend's Shape",
+    "slug": "leshy",
+    "niche": "slavic",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/leshy/music-slavic-score-s3366-75s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.2,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "musicVolume": 0.21
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "A lost traveller sees his friend among the trees, and follows him. It is not his friend.",
+      "durationSec": 7.2,
+      "source": "he can take the shape of a traveller's friend to lure him into thickets and morasses; he misleads those who have lost their way; the traveller is the belief told as a scene, not a recorded person — [S2 p. 262], [S1 p. 158] (fact sheet story 8, 7)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/leshy/clip-scene-1-hook-friend.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "1-hook-friend",
+          "brief": "Dusk at the edge of a dark Slavic pine-and-birch forest, deep indigo and gold, mist lifting from a boggy thicket behind. Camera behind and beside the traveller (a lean figure in a plain brown wool travel coat, seen from behind in three-quarter view, one foot lifted to follow), looking along a narrow path to the friend: an ordinary-looking figure in a plain grey linen shirt and dark vest, standing a few paces ahead at the mouth of the thicket, turned back toward the traveller, smiling warmly and beckoning with a raised arm to follow them in. The friend's long shadow on the moss is not an ordinary shadow: it is tall, thick with hair, with sheepskin skirts, the Leshy's own outline, a tell only the viewer can see. Dark water glints between the roots beyond. The friend is the Leshy wearing the friend's shape, so the friend's body has no hair or sheepskin, only the shadow does. The friend's face and beckoning hand sit in the upper two thirds, above the bottom fifth. Fact: he can take the shape of a traveller's friend to lure them into thickets and morasses (story 8 [S2 p. 262]). Design choices, flagged: the dress, age and faces of both figures, the dusk setting, and the Leshy-shaped shadow (the sources give no tell). New character sheets needed: the traveller and the friend.",
+          "figures": [
+            "The traveller",
+            "The friend"
+          ],
+          "clip": true,
+          "wear": {
+            "The traveller": [
+              "coat-travel"
+            ]
+          },
+          "animate": "The friend turns back with a warm smile and beckons again with a wide sweep of the arm; the traveller takes two hesitant steps after them, reaching out. The friend's shaggy shadow stretches and sways on the moss. Mist rolls out of the thicket, birch leaves tremble, water glints between roots. Slow push-in from behind the traveller."
+        }
+      }
+    },
+    {
+      "id": "spirit",
+      "narration": "Slavic villagers knew the thing wearing that face. The Leshy, the wood-demon.",
+      "durationSec": 5.5,
+      "source": "Slavic folk belief tells of a forest spirit, the Lyeshy or wood-demon; \"villagers\": the records are of village belief; \"wearing that face\" is the narrator's wording for the friend's shape (story 8) — [S1 p. 153], [S2 p. 261-262] (story 1, 8)",
+      "visual": {
+        "type": "clip",
+        "src": "assets/leshy/clip-scene-2-spirit.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "2-spirit",
+          "brief": "Deep night forest of tall pines, deep indigo and gold, shafts of moonlight between the trunks. The Leshy strides between the trees toward the camera, parting low branches with both arms: huge and shaggy, his whole body covered in a thick coat of long matted grey-brown hair hanging over his arms and chest, a plain sheepskin worn ungirdled and hanging open with its left skirt crossed over the right (story 4 [S1 p. 153-154]). Exactly one head and exactly two arms. His head is level with the lower branches, about twice a man's height (the size change is painting 8); his face is half hidden in hair, only a heavy nose and two pale eyes showing. Mist at his feet, ferns bending as he passes, a startled owl lifting off a branch. Camera low, looking up; his face and shoulders in the upper two thirds, above the bottom fifth. Fact: a forest spirit, the Lyeshy or wood-demon (story 1 [S1 p. 153], [S2 p. 261]); a thick coat of hair (story 3 [S2 p. 261]); a sheepskin, ungirdled, left skirt over right (story 4 [S1 p. 153-154]). Design choices, flagged: his face, eye and hair colour, the moderate height here, the striding pose; the sources give none of these. New character sheet needed: The Leshy (hair-covered, in his sheepskin).",
+          "figures": [
+            "The Leshy"
+          ],
+          "clip": true,
+          "wear": {},
+          "animate": "The Leshy strides forward through the pines, pushing branches aside with both arms, his head turning slowly as if listening; his long hair and the loose sheepskin sway with each step. Mist swirls round his legs, ferns bend, an owl lifts off a branch and flaps away, moonlight shifts through the trunks. Slow push-in from below."
+        },
+        "title": "THE LESHY",
+        "caption": "SLAVIC FOREST SPIRIT",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "quote",
+      "narration": "Among the trees he stands as tall as the trees. In the fields, no taller than the grass. Thick hair covers his body.",
+      "durationSec": 10.1,
+      "source": "in the forests he may attain the size of high trees, in the fields no taller than grass (story 2 and the quote); his body is covered by a thick coat of hair (story 3) — [S2 p. 261], [S1 p. 153]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/leshy/clip-scene-8-size.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "8-size",
+          "brief": "One tall vertical composition split by the forest's edge, deep indigo and gold, a night sky with a pale moon. Upper half: the Leshy as tall as the great pines, his head level with the crowns, one vast hand laid against a trunk, looking down through the branches. Lower half: a moonlit field of tall wild grass; the same Leshy, now no taller than the grass, a tiny hair-covered figure crouched in a gap among the stalks with only his head and shoulders showing, looking up toward the forest. The same being in both: the same hair, the same sheepskin, exactly one head and two arms each. A curving treeline divides forest from field across the middle. The giant's face and the small figure both above the bottom fifth. Fact: in the forests he may attain the size of high trees; in the fields he is no taller than grass (story 2 and the quote [S2 p. 261]). Design choices, flagged: the split composition and the poses; two figures stand for one being in two places.",
+          "figures": [
+            "The Leshy"
+          ],
+          "clip": true,
+          "wear": {},
+          "animate": "Upper: the giant Leshy slowly turns his head and lowers his gaze through the pine crowns, his hand on the trunk. Lower: the tiny Leshy ducks lower in the grass, then peeks up above the stalks. Wind sweeps the tall grass in waves, the pine crowns sway, mist drifts along the treeline, moonlight pulses. Slow pull-out down the tree-line."
+        },
+        "tail": {
+          "src": "assets/leshy/clip-scene-8-size-last.png",
+          "depth": "assets/leshy/clip-scene-8-size-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    },
+    {
+      "id": "sounds",
+      "narration": "The laughter in the woods is his. He whistles, claps, cracks his whip. He neighs, lows, barks and mews.",
+      "durationSec": 8.4,
+      "source": "laughter heard in the woods is his (story 6); he whistles, laughs, claps his hands and cracks his whip; he neighs, lows, barks and mews (story 5) — [S1 p. 157], [S2 p. 262]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/leshy/clip-scene-3-sounds.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "3-sounds",
+          "brief": "A moonlit forest clearing ringed by black pines, deep indigo and gold. The Leshy, the same shaggy, hair-covered figure in his ungirdled sheepskin, stands in the middle with his head thrown back, mouth wide open in a roaring laugh, both hands coming together in a loud clap in front of his chest; the handle of a long plaited whip is gripped in his right hand and its lash trails behind him, ready to crack. Exactly one head and exactly two arms. All around, the forest answers his noise: roosting birds burst out of the pine crowns, branches shake, a hare and a deer bolt through the ferns at the edge of the light. No other figure. Camera slightly low and wide, his face and hands in the upper two thirds, above the bottom fifth. Fact: he whistles, laughs, claps his hands and cracks his whip; he neighs, lows, barks and mews (story 5 [S2 p. 262]). Design choices, flagged: the whip's make (plaited cord), the pose, the clearing and the fleeing animals (the source gives sounds, not animals); the neighing, lowing, barking and mewing cannot be painted and are left to the narration. Object: the whip is held in his right hand and moves only with that hand; the lash follows it.",
+          "figures": [
+            "The Leshy"
+          ],
+          "clip": true,
+          "wear": {},
+          "animate": "The Leshy purses his lips and whistles, laughs with his head thrown back, claps his hands, then swings his right arm so the whip lash cracks in a loop over his head. Birds burst from the pine crowns, branches shake, a hare and a deer bolt through the ferns. His hair and sheepskin whip about, mist swirls. Fast push-in on his face."
+        }
+      }
+    },
+    {
+      "id": "laughter",
+      "narration": "And he is fond of leading the lost astray.",
+      "durationSec": 4.3,
+      "source": "he is fond of misleading those who have lost their way, and leads travellers astray (story 7) — [S2 p. 262], [S1 p. 158]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/leshy/clip-scene-4-lost.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "4-lost",
+          "brief": "Night in the deep forest, deep indigo and gold. The traveller (the same figure as painting 1, now in the plain brown wool travel coat with a small hand lantern) stands stopped in the middle of a faint path, lantern raised high in one hand, head turned sharply toward the trees, startled and frightened, the other hand clutching the coat shut. The path behind and ahead looks the same, dividing into two faint tracks that fade into mist between identical trunks. At the edge of the lantern's glow, half hidden behind a pine, the Leshy (shaggy, hair-covered, ungirdled sheepskin, one head, two arms) leans out with his head thrown back, mouth open in laughter and one hand over his mouth, unseen by the traveller. The traveller's face and the lantern in the upper two thirds, above the bottom fifth. Fact: laughter heard in the woods is his (story 6 [S1 p. 157]); he is fond of misleading those who have lost their way (story 7 [S2 p. 262], [S1 p. 158]). Design choices, flagged: the lantern, the fork in the path and the Leshy peeking out; the sources do not say he is ever seen at the moment, and give no direction for the laughter (the plan's 'from the wrong direction' is cut). The Leshy is told apart from the traveller by his hair, bulk and sheepskin.",
+          "figures": [
+            "The traveller",
+            "The Leshy"
+          ],
+          "clip": true,
+          "wear": {
+            "The traveller": [
+              "coat-travel",
+              "lantern"
+            ]
+          },
+          "animate": "The traveller spins toward the sound, lantern swinging, then turns the other way, breathing hard and holding the coat shut; the lantern held in their hand throws moving light. Behind the pine the Leshy shakes with laughter and ducks out of the light. Mist drifts across the path, branches sway, leaves fall. Slow push-in on the traveller."
+        },
+        "title": "LOST IN THE WOODS"
+      }
+    },
+    {
+      "id": "you",
+      "narration": "So the traveller follows, off the path, into the thickets, until he has lost his way.",
+      "durationSec": 7.2,
+      "source": "lured into thickets (and morasses) (story 8); he makes travellers lose their way (story 7) — [S2 p. 262], [S1 p. 158]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/leshy/clip-scene-9-path.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "9-path",
+          "brief": "Dusk on a well-worn dirt track at the edge of a birch wood, deep indigo and gold, a few small timber roofs and one thread of chimney smoke far behind through the trees. The traveller (the same figure, in the plain brown wool travel coat the right way out) has stopped mid-stride on a path they plainly know, ruts and a leaning fence post at their feet, and is turning on the spot, looking left and then right, brow furrowed, one hand pushed up into their hair. Ahead the track splits into two equal faint tracks that vanish into mist between identical white trunks. Camera low and in front, the traveller's face and raised hand in the upper two thirds, above the bottom fifth. No Leshy shown. Fact: the narrator's question, no factual claim; it echoes story 7, he is fond of misleading those who have lost their way [S2 p. 262]. Design choices, flagged: the village, the track and the fork; nothing here says the Leshy caused it.",
+          "figures": [
+            "The traveller"
+          ],
+          "clip": true,
+          "wear": {
+            "The traveller": [
+              "coat-travel"
+            ]
+          },
+          "animate": "The traveller stops short, turns slowly one way then the other, lowers the hand from their hair and looks back toward the distant village roofs, then forward into the mist. Chimney smoke curls up far behind, birch leaves tremble, mist thickens along the fork, the last light fades. Slow push-in on the traveller's face."
+        }
+      }
+    },
+    {
+      "id": "cure",
+      "narration": "One thing breaks the spell. He turns his clothes inside out. Right shoe onto the left foot.",
+      "durationSec": 7.6,
+      "source": "to break his spell, a person turns their garments inside out (story 9); Machal adds the right shoe on the left foot (story 10); \"one thing\" is the cure told as one act — [S2 p. 262], [S1 p. 158]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/leshy/clip-scene-6-inside-out.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "6-inside-out",
+          "brief": "A small clearing at last light, deep indigo and gold, tall grass and a fallen log. The traveller (the same figure as before) sits on the log in the middle of undoing the day's spell: the brown wool coat has been turned inside out and is worn that way, the pale lining and raw stitched seams now on the outside, the sleeves bunched; the traveller is hopping and tugging the right boot onto the left foot, the left boot lying in the grass beside the log. The face is set and determined, eyes on the boot. Exactly one pair of boots, two arms. Beyond the clearing the dark forest and mist, no Leshy shown. The face, coat and boot in the upper two thirds, above the bottom fifth. Fact: to break his spell, a person turns their garments inside out (story 9 [S2 p. 262], [S1 p. 158]); Machal adds: put the right shoe on the left foot (story 10 [S2 p. 262]). The painting takes Machal's shoe version. Design choices, flagged: the clearing, the log and the traveller's resolve; the source does not say what the spell breaking looks like, so nothing is shown happening to the forest.",
+          "figures": [
+            "The traveller"
+          ],
+          "clip": true,
+          "wear": {
+            "The traveller": [
+              "coat-inside-out"
+            ]
+          },
+          "animate": "The traveller drags the coat's sleeves right way out and back, settles the inside-out coat on their shoulders, then pushes the right boot onto the left foot and stamps it firm, looking up at the trees. The left boot stays on the grass beside the log. Wind bends the tall grass, mist drifts at the treeline, light fades. Slow push-in."
+        },
+        "title": "THE CURE",
+        "textPosition": "middle"
+      }
+    },
+    {
+      "id": "bog",
+      "narration": "The spell breaks.",
+      "durationSec": 1.8,
+      "source": "the inside-out cure breaks his spell (story 9); nothing more is claimed about what the breaking looks like — [S2 p. 262], [S1 p. 158]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/leshy/clip-scene-10-bog.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "10-bog",
+          "brief": "Night at the edge of a black bog, deep indigo and gold, the mirror of painting 1: same camera, behind and beside the traveller, now planted firm on the last dry ground with feet apart, the plain brown wool coat worn inside out (pale lining and raw stitched seams outside), one arm held out in a stop gesture. A few paces ahead at the water's edge the friend (the same figure as painting 1, grey linen shirt and dark vest) turns back with a smile and beckons, one foot on a tussock above the peat water, reeds and mist around. The friend's long shadow across the bog is tall, shaggy, sheepskin-skirted, the Leshy's outline as in painting 1. The friend's face and the inside-out coat in the upper two thirds, above the bottom fifth. Ending shape 'Mirror': painting 1 returned to, changed [S2 p. 262]. Fact: the narrator's reading of story 8 (the friend's shape, the bog) and story 9 (the inside-out cure). Design choices, flagged: the stance, the bog's look and the shadow; the sources do not say what the broken spell looks like, so nothing is shown happening to the friend.",
+          "figures": [
+            "The traveller",
+            "The friend"
+          ],
+          "clip": true,
+          "wear": {
+            "The traveller": [
+              "coat-inside-out"
+            ]
+          },
+          "animate": "The friend beckons again and leans out over the water; the traveller holds up a flat palm, shakes their head and plants their feet, standing firm, the inside-out coat flapping. The friend's shaggy shadow sways across the bog. Mist coils off the black water, reeds bend, a bubble rises and breaks, wind pulls at the coat. Slow pull-out from behind the traveller."
+        }
+      }
+    },
+    {
+      "id": "offerings",
+      "narration": "Shepherds left the Leshy an offering to guard their flocks. Hunters left salted bread on a stump, and the first game they took. Better to feed him than to follow him. Because deep in the forest, now and then,",
+      "durationSec": 16.8,
+      "source": "shepherds make him an offering to protect their flocks; hunters leave salted bread on a stump and the first game they take (story 11); \"Better to feed him than to follow him\" is the narrator's reading, resting on story 11 and story 8; \"Because deep in the forest, now and then,\" is left open on purpose to loop into the hook (rests on story 8, he can take a friend's shape, and the forest of story 2) — [S2 p. 261-262]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/leshy/clip-scene-5-offerings.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "5-offerings",
+          "brief": "The edge of a forest at first light, deep indigo and gold, a dark wall of pines on one side and a grey meadow on the other. In the foreground right, a hunter kneels beside a mossy cut stump, setting a round loaf of dark bread on its flat top with one hand and pinching salt over it with the other; the hunter wears a hooded dark-green wool cloak and leather leggings, with a bow and quiver on the back, and is middle-aged with a short grey beard. At the left, a shepherd stands at the meadow's edge in a long undyed felt cloak and a wide straw hat, head bowed, setting a small cloth-wrapped bundle on a flat stone; a crook leans against the shepherd's arm. Behind, a flock of eight to ten sheep grazes in the mist with a rough-coated dog watching the trees. The two humans are told apart from each other and from the Leshy and the traveller by dress, age and build. No Leshy shown. The stump, bread and the two faces in the upper two thirds, above the bottom fifth. Fact: shepherds make him an offering to protect their flocks; hunters leave salted bread on a stump (story 11 [S2 p. 262]). Design choices, flagged: the offering itself (the source does not say what the shepherds give; a wrapped bundle is the painter's), all faces, dress and the dog, the dawn. The hunter and shepherd are not on character sheets: each is described in full in the prompt.",
+          "figures": [],
+          "clip": true,
+          "wear": {},
+          "animate": "The hunter sets the loaf on the stump and pinches salt over it, then bows their head; the shepherd bows too and lays the bundle on the stone. The loaf and the bundle stay exactly where they are set. Sheep shift and graze, the dog lifts its head toward the dark trees. Mist drifts across the meadow, pine tops sway, first light spreads. Slow pull-out from the stump."
+        },
+        "title": "AN OFFERING",
+        "caption": "SHEPHERDS AND HUNTERS",
+        "tail": {
+          "src": "assets/leshy/clip-scene-5-offerings-last.png",
+          "depth": "assets/leshy/clip-scene-5-offerings-last.depth.png",
+          "motion": "push-in"
+        }
+      }
+    }
+  ]
+}

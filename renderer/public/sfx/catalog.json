@@ -1,0 +1,339 @@
+{
+  "note": "Sound-effects library for storyboard sfx cues (owner, 2026-12-09). Written by scripts/sfx/make_sfx.py; do not edit by hand. loop: true = a bed that loops under a scene; false = a one-shot at a moment.",
+  "sounds": {
+    "rain": {
+      "file": "sfx/rain.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "what": "Steady rain: hiss, ticks on leaves and ground, drops",
+      "use": "rain falling in the picture",
+      "tags": [
+        "weather",
+        "night"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "rain-light": {
+      "file": "sfx/rain-light.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "what": "Light rain and dripping",
+      "use": "rain easing, dripping reeds or eaves",
+      "tags": [
+        "weather"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "wind": {
+      "file": "sfx/wind.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "what": "Wind in gusts, rising and falling",
+      "use": "outdoors, cloth or grass moving, open land",
+      "tags": [
+        "weather"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "wind-howl": {
+      "file": "sfx/wind-howl.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "what": "Howling, whistling wind",
+      "use": "storms, mountains, a cold or eerie night",
+      "tags": [
+        "weather",
+        "eerie"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "fire": {
+      "file": "sfx/fire.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "what": "A fire burning: low roar, crackles, pops",
+      "use": "a hearth, a campfire, a burning hut, torches",
+      "tags": [
+        "fire"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "fire-small": {
+      "file": "sfx/fire-small.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "what": "A small flame: soft hiss and rare crackles",
+      "use": "an oil lamp, a candle, embers",
+      "tags": [
+        "fire",
+        "interior"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "river": {
+      "file": "sfx/river.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "what": "Flowing river with gurgles",
+      "use": "a river or stream in the picture",
+      "tags": [
+        "water"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "waves": {
+      "file": "sfx/waves.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "what": "Sea waves breaking and retreating",
+      "use": "a sea shore",
+      "tags": [
+        "water"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "night": {
+      "file": "sfx/night.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "what": "Night insects (crickets) and still air",
+      "use": "outdoors at night, no rain",
+      "tags": [
+        "night"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "birds": {
+      "file": "sfx/birds.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "what": "Birdsong, near and far",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "room-night": {
+      "file": "sfx/room-night.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "what": "A quiet room at night, faint insects outside",
+      "use": "interiors at night (a bedchamber, a hut)",
+      "tags": [
+        "interior",
+        "night"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "rumble": {
+      "file": "sfx/rumble.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "what": "Low earth rumble, a drone of dread",
+      "use": "an earthquake, a looming god, dread",
+      "tags": [
+        "eerie"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "heartbeat": {
+      "file": "sfx/heartbeat.wav",
+      "loop": true,
+      "seconds": 6.0,
+      "what": "A slow heartbeat, 60 a minute",
+      "use": "fear, a death bed, a held breath (end it to show a death)",
+      "tags": [
+        "body"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "gallop": {
+      "file": "sfx/gallop.wav",
+      "loop": true,
+      "seconds": 9.0,
+      "what": "A horse galloping on soft wet ground",
+      "use": "a rider or horses at speed",
+      "tags": [
+        "movement"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "chariot": {
+      "file": "sfx/chariot.wav",
+      "loop": true,
+      "seconds": 9.0,
+      "what": "A chariot at speed: hooves, wheel rumble, wooden rattle",
+      "use": "a chariot driven fast",
+      "tags": [
+        "movement"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "loop": true,
+      "seconds": 6.6,
+      "what": "Footsteps walking on earth",
+      "use": "a figure walking",
+      "tags": [
+        "movement"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "bow-draw": {
+      "file": "sfx/bow-draw.wav",
+      "loop": false,
+      "seconds": 1.4,
+      "what": "A bow drawn back: the wood creaks",
+      "use": "a bow being drawn (put it before the release)",
+      "tags": [
+        "weapon"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "arrow-release": {
+      "file": "sfx/arrow-release.wav",
+      "loop": false,
+      "seconds": 1.2,
+      "what": "Bowstring twang and the arrow's whoosh",
+      "use": "an arrow loosed",
+      "tags": [
+        "weapon"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "arrow-whoosh": {
+      "file": "sfx/arrow-whoosh.wav",
+      "loop": false,
+      "seconds": 0.6,
+      "what": "An arrow flying past",
+      "use": "an arrow in flight",
+      "tags": [
+        "weapon"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "arrow-hit": {
+      "file": "sfx/arrow-hit.wav",
+      "loop": false,
+      "seconds": 0.7,
+      "what": "An arrow striking home: thud and quivering shaft",
+      "use": "an arrow hitting (only where the story has it)",
+      "tags": [
+        "weapon"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "sword-clash": {
+      "file": "sfx/sword-clash.wav",
+      "loop": false,
+      "seconds": 2.2,
+      "what": "Blades clashing",
+      "use": "a sword or metal weapon striking metal",
+      "tags": [
+        "weapon"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "sword-draw": {
+      "file": "sfx/sword-draw.wav",
+      "loop": false,
+      "seconds": 1.1,
+      "what": "A blade drawn from its sheath",
+      "use": "a sword drawn",
+      "tags": [
+        "weapon"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "thunder": {
+      "file": "sfx/thunder.wav",
+      "loop": false,
+      "seconds": 6.5,
+      "what": "A thunder crack and rolling rumble",
+      "use": "lightning in the picture, a god's anger",
+      "tags": [
+        "weather"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "boom": {
+      "file": "sfx/boom.wav",
+      "loop": false,
+      "seconds": 3.0,
+      "what": "A deep impact boom",
+      "use": "a huge fall, a blow that shakes the earth, a reveal",
+      "tags": [
+        "impact"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "pitcher-fill": {
+      "file": "sfx/pitcher-fill.wav",
+      "loop": false,
+      "seconds": 3.6,
+      "what": "A clay pitcher filling under water: rising glugs",
+      "use": "a jar, pitcher or pot being filled at water",
+      "tags": [
+        "water"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "splash": {
+      "file": "sfx/splash.wav",
+      "loop": false,
+      "seconds": 1.6,
+      "what": "A splash into water",
+      "use": "something or someone entering water",
+      "tags": [
+        "water"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "loop": false,
+      "seconds": 7.0,
+      "what": "A temple bell struck once",
+      "use": "a temple, a ritual, a solemn moment",
+      "tags": [
+        "ritual"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "door-creak": {
+      "file": "sfx/door-creak.wav",
+      "loop": false,
+      "seconds": 2.0,
+      "what": "A wooden door creaking open",
+      "use": "a door or gate opening",
+      "tags": [
+        "interior"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "whoosh": {
+      "file": "sfx/whoosh.wav",
+      "loop": false,
+      "seconds": 1.0,
+      "what": "A soft passing whoosh",
+      "use": "a fast movement past the camera, a leap",
+      "tags": [
+        "movement"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "shimmer": {
+      "file": "sfx/shimmer.wav",
+      "loop": false,
+      "seconds": 3.0,
+      "what": "A magical shimmer of high bells",
+      "use": "magic, a divine appearance, an enchantment",
+      "tags": [
+        "magic"
+      ],
+      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    }
+  }
+}

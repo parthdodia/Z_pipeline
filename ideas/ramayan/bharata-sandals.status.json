@@ -3,7 +3,12 @@
   "niche": "ramayan",
   "title": "Bharata sandals: He refused the throne his mother had won for him",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "sources": {
+      "approvedAt": "2026-12-10T16:11:32.676Z",
+      "hash": "sha1:9fda5fb1b9ce3307357a47cb45159540a113e528"
+    }
+  },
   "history": [
     {
       "at": "2026-12-04T18:53:04.732Z",
@@ -14,6 +19,11 @@
       "at": "2026-12-04T19:00:01.401Z",
       "event": "Claude research run ok ($2.49), claude-opus-5-5",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:11:32.678Z",
+      "event": "lore dossier approved",
+      "by": "owner"
     }
   ],
   "claude": {

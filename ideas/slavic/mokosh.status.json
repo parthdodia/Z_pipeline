@@ -1,0 +1,75 @@
+{
+  "slug": "mokosh",
+  "niche": "slavic",
+  "title": "No Story of the Goddess Mokosh Survives",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-10T20:17:41.808Z",
+      "hash": "sha1:fdc6422f9688398a4e4456b17a467ba316ebb9d4",
+      "basis": "sha1:ecca5fa8d32f4abc6c4a943208a4ded6f60111e5"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-10T19:50:46.670Z",
+      "event": "started from backlog: Mokosh",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T19:59:38.660Z",
+      "event": "Claude research run ok ($1.91), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T20:16:13.669Z",
+      "event": "Claude draft run ok ($0.72), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T20:17:41.820Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T20:17:42.078Z",
+      "event": "checking Mokosh, Perun, Fridays, Virgin, Friday, Christian, Paraskeva on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T20:17:42.223Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T20:18:38.023Z",
+      "event": "Claude names run ok ($0.32), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T20:18:38.193Z",
+      "event": "pronunciations approved by default (web check, high confidence): Mokosh → MOK-osh, Fridays (as written), Virgin (as written), Friday (as written), Christian (as written)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T20:23:37.673Z",
+      "event": "Claude storyboard run ok ($0.83), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T21:14:45.472Z",
+      "event": "Claude art run ok ($2.01), claude-opus-5-5; 40 credits spent",
+      "by": "studio"
+    }
+  ],
+  "claude": {
+    "research": "48e01f0c-915c-4f47-adad-ad659955f06c",
+    "draft": "2a9caa9a-373c-4226-a594-9e20b4164664",
+    "names": "64e119c5-c0ad-443b-b430-75c7a2a53ef1",
+    "storyboard": "1c1afa73-15d1-4482-aebb-4608b176b456",
+    "art": "00f586b6-276e-47d5-9106-d1727f65316c"
+  },
+  "credits": {
+    "spent": 40
+  }
+}

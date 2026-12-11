@@ -9,7 +9,7 @@ import { HttpError, assertSlug, assertWord, assertSay, safePath, toRel } from ".
 import {
   abs, exists, readText, readJsonSafe, saveWithBackup, backup, atomicWrite, setSection, setTitle, scriptHash, readScript, hookFix, endingFix,
   scriptRel, ideaRel, sbRel, voicedRel, previewRel, previewMix, previewCurrent, voicedMixHash, fileHash, mtime, listNiches, listDir, paintings, clips, artDir,
-  setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax, openNames, nameResearch, researchFor, handAdded, addedRel,
+  setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax, openNames, namesToLookUp, reuseNicheNameResearch, nameResearch, researchFor, handAdded, addedRel, artReadiness, isLegacyVideo,
   DISCARDED_HEADING,
 } from "./files.mjs";
 import { loadStatus, saveStatus, updateStatus, blank, event, now, statusRel } from "./status.mjs";
@@ -17,7 +17,7 @@ import { evaluate } from "./board.mjs";
 import * as boardMod from "./board.mjs";
 import { enqueue, runAndWait, musicPending } from "./jobs.mjs";
 
-const SCRIPT_SECTIONS = { title: "Title", hooks: "Hooks", "chosen hook": "Chosen hook", endings: "Endings", "chosen ending": "Chosen ending", narration: "Narration", sources: "Sources", notes: "Notes" };
+const SCRIPT_SECTIONS = { title: "Title", titles: "Titles", hooks: "Hooks", "chosen hook": "Chosen hook", endings: "Endings", "chosen ending": "Chosen ending", narration: "Narration", quote: "Quote", sources: "Sources", notes: "Notes" };
 const VISUAL_FIELDS = new Set(["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "clipSec", "brief", "animate", "keep"]);
 // the picture settings: an owner edit to any of them marks the scene "keep", so Fill leaves it (owner, 2026-11-27)
 const PICTURE_FIELDS = ["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "fit"];
@@ -383,13 +383,20 @@ async function saveConfig(n, body) {
  * "names" run; owner, 2026-11-26). It only suggests respellings (no test clips: owner, 2026-11-27,
  * the owner tests a name by hand only when it looks wrong); when it ends, Studio approves the
  * high-confidence ones (autoApproveNames) and the owner decides the rest on the Script card.
- * Skipped when Claude runs are off or every name is already checked.
+ * Skipped when Claude runs are off or every name is already checked. Names already checked are never looked up
+ * again (owner, 2026-12-10): a name this video's web check has, or another video's in the niche (its entry is
+ * copied over), keeps that result; only names no check has seen go to the web.
  */
 function checkNamesOnWeb(n, slug, ctx) {
-  if (!getSettings().claudeRuns || !openNames(n, slug).length) return;
+  try {
+    const reused = reuseNicheNameResearch(n, slug);
+    if (reused.length) updateStatus(n, slug, (st) => event(st, `names already checked in this niche, reused: ${reused.join(", ")}`, "studio"));
+  } catch (e) { console.error(`names reuse for ${slug}:`, e.message); }
+  const todo = namesToLookUp(n, slug);
+  if (!getSettings().claudeRuns || !todo.length) return;
   try {
     enqueue("claude", { stage: "names", niche: n, slug, mode: "start" }, ctx);
-    updateStatus(n, slug, (st) => event(st, `checking ${openNames(n, slug).join(", ")} on the web`, "studio"));
+    updateStatus(n, slug, (st) => event(st, `checking ${todo.join(", ")} on the web`, "studio"));
   } catch (e) { console.error(`names check for ${slug}:`, e.message); }
 }
 
@@ -397,7 +404,7 @@ function checkNamesOnWeb(n, slug, ctx) {
  * Names the owner adds by hand on the Names card (owner, 2026-11-27: the scanner missed some, so the
  * voice said them wrong). Stored in ideas/<niche>/<slug>.names-added.json as { added: [{ word, say? }] }
  * (only Studio writes it; the Claude web check writes names.json). An optional respelling is the owner's
- * own suggestion, shown with an Approve button. Adding is not approving: the name joins the names gate
+ * own suggestion, shown with an Approve button. Adding is not approving: the name joins the names review line (v3.0: nothing waits on it)
  * until it is approved or kept as written.
  * body: { action: "add" | "remove", word, say? }
  */
@@ -445,8 +452,9 @@ export function editNames(n, slug, body) {
 export function autoApproveNames(job) {
   const a = job.args ?? {};
   if (job.command !== "claude" || a.stage !== "names" || job.state !== "ok" || !a.niche || !a.slug) return;
-  // a niche can turn this off (config names.autoApprove: false; ramayan, owner 2026-11-26): every name waits for the owner
-  if (readJsonSafe(`niches/${a.niche}/config.json`)?.names?.autoApprove === false) {
+  // videos made before v3.0 keep their niche's old choice (config names.autoApprove: false; ramayan, owner
+  // 2026-11-26): every name waits for the owner. v3.0 videos always get the high-confidence respellings.
+  if (readScript(a.niche, a.slug)?.legacy && readJsonSafe(`niches/${a.niche}/config.json`)?.names?.autoApprove === false) {
     const open = openNames(a.niche, a.slug);
     if (open.length) updateStatus(a.niche, a.slug, (st) => event(st, `names checked on the web; waiting for the owner's approval (this niche approves no name by itself): ${open.join(", ")}`, "studio"));
     return;
@@ -463,21 +471,60 @@ export function autoApproveNames(job) {
 }
 
 /**
- * The names gate (owner, 2026-11-26): approved script → every name approved → storyboard plan. When a
- * pronunciation approval for a video finishes and that was its last open name, Studio starts the
- * storyboard plan run, as it starts the names check after the script. Only when the video has no
- * storyboard yet and Claude runs are on; a rebuild stays the owner's click.
+ * The names gate of videos made before v3.0 (owner, 2026-11-26; kept for them, owner 2026-12-08): approved
+ * script → every name approved → storyboard plan. When a pronunciation approval for such a video finishes and
+ * that was its last open name, Studio starts the storyboard plan run. Only when the video has no storyboard yet
+ * and Claude runs are on; a rebuild stays the owner's click. v3.0 videos start their plan at gate 1 instead.
  */
 export function startPlanWhenNamesDone(job, ctx) {
   const a = job.args ?? {};
   if (!["pron-approve", "pron-keep"].includes(job.command) || job.state !== "ok" || !a.niche || !a.slug) return;
   if (!getSettings().claudeRuns || exists(sbRel(a.slug))) return;
   const v = ctx.evaluate(a.niche, a.slug);
-  if (!v?.ok?.scriptOk || !v.ok.namesOk) return;
+  if (!v?.legacy || !v?.ok?.scriptOk || !v.ok.namesOk) return;
   try {
     enqueue("claude", { stage: "storyboard", niche: a.niche, slug: a.slug, mode: "start" }, ctx);
     updateStatus(a.niche, a.slug, (st) => event(st, "every name approved; building the storyboard plan", "studio"));
   } catch (e) { if (!/^Already/.test(e.message)) console.error(`storyboard plan for ${a.slug}:`, e.message); }
+}
+
+/**
+ * v3.0: after gate 1 the storyboard plan is built automatically (no plan gate). Only when the video has no
+ * storyboard yet and Claude runs are on; a rebuild stays the owner's click.
+ */
+function startPlan(n, slug, ctx) {
+  if (!getSettings().claudeRuns || exists(sbRel(slug))) return;
+  try {
+    enqueue("claude", { stage: "storyboard", niche: n, slug, mode: "start" }, ctx);
+    updateStatus(n, slug, (st) => event(st, "script approved; building the storyboard plan", "studio"));
+  } catch (e) { if (!/^Already/.test(e.message)) console.error(`storyboard plan for ${slug}:`, e.message); }
+}
+
+/** v3.0: fill runs automatically after gate 3 when planned pictures remain or newer approved art is due. */
+export function startFill(n, slug, ctx) {
+  if (!getSettings().claudeRuns) return;
+  const plan = planStatus(slug, loadStatus(n, slug)?.gates?.art ?? {});
+  if (!plan || (!plan.placeholders && !plan.stale.length)) return;
+  try {
+    enqueue("claude", { stage: "fill", niche: n, slug, mode: "start" }, ctx);
+    updateStatus(n, slug, (st) => event(st, "clips approved; filling the storyboard", "studio"));
+  } catch (e) { if (!/^Already/.test(e.message)) console.error(`fill for ${slug}:`, e.message); }
+}
+
+/**
+ * When the storyboard plan run ends (v3.0: no plan gate): the default score (unless the video already uses
+ * one of its own, or the niche has one series tune) is made now, as it was at the plan approval.
+ */
+export function afterPlan(job) {
+  const a = job.args ?? {};
+  if (job.command !== "claude" || a.stage !== "storyboard" || a.mode !== "start" || job.state !== "ok" || !a.niche || !a.slug) return;
+  if (!exists(sbRel(a.slug))) return;
+  // a video made before v3.0 gets its default score when its plan is approved, as before (gate "storyboard")
+  if (readScript(a.niche, a.slug)?.legacy) return;
+  const inUse = readJsonSafe(sbRel(a.slug))?.audio?.music ?? "";
+  if (!inUse.startsWith(`assets/${a.slug}/music-`)) {
+    try { makeTune(a.niche, a.slug, { auto: true, apply: true }); } catch (e) { console.error("default score:", e.message); }
+  }
 }
 
 /** Which open names qualify: high confidence, and either fine as written or a respelling with 2+ source URLs. */
@@ -513,9 +560,12 @@ export async function gate(n, slug, which, body, ctx) {
     return saveStatus(st);
   }
 
-  if (which === "sources") {
+  // v3.0 (2026-12-08): five gates only: script, scenes, clips, preview, kit. The fact sheet, the names and the
+  // storyboard plan have no gate; older approvals of them stay in the status file as history.
+  // Videos made before v3.0 keep their own steps (owner, 2026-12-08): an older long lore dossier is still
+  // approved here before its script, exactly as before the revamp.
+  if (which === "sources" && v.legacy && exists(dossierRel(n, slug)) && !readDossier(n, slug).factSheet) {
     const rel = dossierRel(n, slug);
-    if (!exists(rel)) fail("no lore dossier");
     if (action === "clear") {
       atomicWrite(rel, setSection(readText(rel), "status", "draft", "Status"));
       delete st.gates.sources;
@@ -530,32 +580,9 @@ export async function gate(n, slug, which, body, ctx) {
     event(st, "lore dossier approved");
     return saveStatus(st);
   }
-
-  if (which === "script") {
-    const rel = scriptRel(n, slug);
-    if (!exists(rel)) fail("no script");
-    if (action === "clear") {
-      atomicWrite(rel, setSection(readText(rel), "status", "draft", "Status"));
-      delete st.gates.script;
-      event(st, "script approval cleared (back to draft)");
-      return saveStatus(st);
-    }
-    // a script written from a lore dossier is approved against the approved dossier (its hash is the basis)
-    const ds = exists(dossierRel(n, slug)) ? readDossier(n, slug) : null;
-    if (ds && !(ds.status === "approved" && st.gates.sources?.hash === ds.hash)) fail("Approve the lore dossier first (Lore tab).");
-    const job = await runAndWait("check-script", { niche: n, slug });
-    if (job.state !== "ok") fail(`check-script failed: ${job.results.error.join("; ") || job.summary}`);
-    const sc = readScript(n, slug);
-    backup(rel);
-    atomicWrite(rel, setSection(sc.md, "status", "approved", "Status"));
-    st.gates.script = { approvedAt: now(), hash: readScript(n, slug).hash, ...(ds ? { basis: ds.hash } : {}) };
-    event(st, "script approved");
-    const saved = saveStatus(st);
-    checkNamesOnWeb(n, slug, ctx);
-    return saved;
-  }
-
-  if (which === "art") {
+  // Videos made before v3.0 keep their old approvals (owner, 2026-12-08): the storyboard plan, each character,
+  // painting and clip, then the art set; the owner clicks Fill. These two blocks are the pre-v3.0 code, unchanged.
+  if (which === "art" && v.legacy) {
     st.gates.art ??= {};
     const a = st.gates.art;
     const file = body.file ? String(body.file) : null;
@@ -679,7 +706,7 @@ export async function gate(n, slug, which, body, ctx) {
     return saveStatus(st);
   }
 
-  if (which === "storyboard") {
+  if (which === "storyboard" && v.legacy) {
     if (action === "clear") { delete st.gates.storyboard; event(st, "storyboard approval cleared"); return saveStatus(st); }
     if (!exists(sbRel(slug))) fail("no storyboard");
     if (exists(scriptRel(n, slug)) && !v.ok.scriptOk) fail("Approve the script first.");
@@ -702,6 +729,125 @@ export async function gate(n, slug, which, body, ctx) {
       try { makeTune(n, slug, { auto: true, apply: true }); } catch (e) { console.error("default score:", e.message); }
     }
     return saved;
+  }
+
+  if ((which === "scenes" || which === "clips") && v.legacy) fail("This video was made before v3.0: approve its paintings and clips on the Art card one by one, then the art set.");
+
+  if (which === "sources") fail("v3.0: the fact sheet has no gate. Edit it if a fact is wrong; the script gate is where it is read.");
+  if (which === "storyboard") fail("v3.0: the storyboard plan has no approval. Read it and ask for changes; the scenes gate comes next.");
+
+  if (which === "script") {
+    const rel = scriptRel(n, slug);
+    if (!exists(rel)) fail("no script");
+    if (action === "clear") {
+      atomicWrite(rel, setSection(readText(rel), "status", "draft", "Status"));
+      delete st.gates.script;
+      event(st, "script approval cleared (back to draft)");
+      return saveStatus(st);
+    }
+    // GATE 1. The fact sheet is the basis: a later change to it marks the script out of date.
+    const ds = exists(dossierRel(n, slug)) ? readDossier(n, slug) : null;
+    // pre-v3.0 videos: a script written from a long lore dossier is approved against the approved dossier
+    if (v.legacy && ds && !ds.factSheet && !(ds.status === "approved" && st.gates.sources?.hash === ds.hash)) fail("Approve the lore dossier first (Lore tab).");
+    const job = await runAndWait("check-script", { niche: n, slug });
+    if (job.state !== "ok") fail(`check-script failed: ${job.results.error.join("; ") || job.summary}`);
+    const sc = readScript(n, slug);
+    backup(rel);
+    atomicWrite(rel, setSection(sc.md, "status", "approved", "Status"));
+    st.gates.script = { approvedAt: now(), hash: readScript(n, slug).hash, ...(ds ? { basis: ds.hash } : {}) };
+    event(st, v.legacy ? "script approved" : "gate 1: script approved");
+    const saved = saveStatus(st);
+    // no gate until the scenes: the names web check and the storyboard plan start now (serial Claude lane).
+    // A video made before v3.0 keeps its names gate: its plan starts when every name is approved (startPlanWhenNamesDone).
+    checkNamesOnWeb(n, slug, ctx);
+    if (!readScript(n, slug)?.legacy) startPlan(n, slug, ctx);
+    return saved;
+  }
+
+  // newest version of a character's sheet / wardrobe (for recording what the scenes were painted from)
+  const latestOf = (dir, re) => listDir(dir).filter((f) => re.test(f))
+    .sort((x, y) => Number(x.match(/-v(\d+)\.png$/)[1]) - Number(y.match(/-v(\d+)\.png$/)[1])).pop();
+
+  if (which === "scenes") {
+    // GATE 2: every painting in one grid. Anything set aside has already moved to old/; what is on screen
+    // is approved together. The legacy art fields are written too, so fill and voice keep working.
+    st.gates.art ??= {};
+    const a = st.gates.art;
+    if (action === "clear") {
+      delete st.gates.scenes; a.paintings = {}; delete a.approvedAt; delete st.gates.clips;
+      event(st, "gate 2 (scenes) approval cleared");
+      return saveStatus(st);
+    }
+    if (!v.ok.sbOk && exists(sbRel(slug))) fail("The storyboard plan does not match the approved script yet (Scene Planning).");
+    const pics = paintings(slug);
+    if (!pics.length) fail("No paintings yet.");
+    const plan = planStatus(slug, a);
+    const unpainted = (plan?.items ?? []).filter((i) => !i.files.length).map((i) => i.id);
+    if (unpainted.length) fail(`The plan still needs these paintings: ${unpainted.join(", ")}`);
+    a.paintings ??= {};
+    for (const p of pics) a.paintings[p.file] = "approved";
+    // the cast's sheets and wardrobes as they stand (a pre-step inside this gate, not a gate of their own)
+    const cast = (artReadiness(slug, st.gates)?.cast ?? []).map((c) => c.folder);
+    for (const name of cast) {
+      const sheet = latestOf(`art/characters/${name}`, /-sheet-v\d+\.png$/);
+      const wardrobe = latestOf(`art/characters/${name}/wardrobe`, /-wardrobe-v\d+\.png$/);
+      if (sheet) { a.sheets ??= {}; a.sheets[name] = sheet; }
+      if (wardrobe) { a.wardrobes ??= {}; a.wardrobes[name] = wardrobe; }
+    }
+    st.gates.scenes = { approvedAt: now(), files: pics.map((p) => p.file) };
+    event(st, `gate 2: scenes approved (${pics.length} paintings)`);
+    const saved = saveStatus(st);
+    queueBriefs(n, slug, ctx); // clip briefs for every beat, before the clips
+    return saved;
+  }
+
+  if (which === "clips") {
+    // GATE 3: every clip in one grid. A bad clip is regenerated on its own; approving it ("clip") does not
+    // re-approve the others. When the gate leaves the art complete, fill runs automatically.
+    st.gates.art ??= {};
+    const a = st.gates.art;
+    const file = body?.file ? String(body.file) : null;
+    if (action === "clear") {
+      delete st.gates.clips; a.clips = {}; delete a.approvedAt;
+      event(st, "gate 3 (clips) approval cleared");
+      return saveStatus(st);
+    }
+    if (!v.ok.scenesOk) fail("Approve the scenes first (gate 2).");
+    const vids = clips(slug);
+    a.clips ??= {};
+    if (action === "clip") {
+      // one regenerated clip, approved on its own (the others keep their approval)
+      if (!file || !vids.some((c) => c.file === file)) fail(`no clip ${file}`);
+      a.clips[file] = "approved";
+      event(st, `gate 3: clip approved: ${file}`);
+    } else if (action === "approve") {
+      const want = (planStatus(slug, a)?.items ?? []).filter((i) => i.clip && !i.clips.length).map((i) => i.id);
+      if (want.length && vids.length) fail(`These beats have no clip yet: ${want.join(", ")}. Make them, or set the beat's clip aside in the plan.`);
+      for (const c of vids) a.clips[c.file] = "approved";
+      event(st, vids.length ? `gate 3: clips approved (${vids.length})` : "gate 3: approved without clips");
+    } else fail("unknown clips action");
+    if (vids.every((c) => a.clips[c.file] === "approved")) {
+      a.approvedAt = now();
+      st.gates.clips = { approvedAt: a.approvedAt, files: vids.map((c) => c.file) };
+    }
+    const saved = saveStatus(st);
+    if (st.gates.clips) startFill(n, slug, ctx);
+    return saved;
+  }
+
+  if (which === "art") {
+    // v3.0: no per-item approvals and no art-set approval (the scenes and clips gates do it). Kept: the repaint note.
+    st.gates.art ??= {};
+    const a = st.gates.art;
+    const file = body.file ? String(body.file) : null;
+    if (action !== "repaint") fail("v3.0: paintings and clips are approved together at gate 2 (scenes) and gate 3 (clips).");
+    if (!file || !paintings(slug).some((p) => p.file === file)) fail(`no painting ${file}`);
+    const note = text(String(body.note ?? ""), 2000).trim();
+    a.repaint ??= {};
+    if (note) a.repaint[file] = note; else delete a.repaint[file];
+    if (note) appendRepaintNote(slug, file, note);
+    event(st, note ? `repaint note on ${file}` : `repaint note removed from ${file}`);
+    return saveStatus(st);
   }
 
   if (which === "preview") {
@@ -935,6 +1081,25 @@ export function markUploaded(n, slug, body, ctx) {
 }
 
 // ---------- results (owner-typed numbers after upload) ----------
+/**
+ * v3.0: a per-video voice speed (Sound card), e.g. the Ramayan pace test at 1.0 while the config stays 0.94.
+ * body: { speed: number 0.5-2 | null }. null goes back to the niche's config speed. The voice then shows as
+ * out of date until it is run again.
+ */
+export function setVoiceSpeed(n, slug, body) {
+  nicheOk(n); assertSlug(slug);
+  const raw = body?.speed;
+  const speed = raw === null || raw === "" || raw === undefined ? null : Number(raw);
+  if (speed !== null && !(Number.isFinite(speed) && speed >= 0.5 && speed <= 2)) throw new HttpError(400, "speed must be 0.5-2 (or empty for the niche's speed)");
+  if (speed !== null && readScript(n, slug)?.legacy) throw new HttpError(409, "This video was made before v3.0 and keeps its niche's voice speed.");
+  const r = Math.round((speed ?? 0) * 100) / 100;
+  const st = updateStatus(n, slug, (st) => {
+    if (speed === null) { delete st.voice?.speed; if (st.voice && !Object.keys(st.voice).length) delete st.voice; event(st, "voice speed back to the niche's config speed"); }
+    else { (st.voice ??= {}).speed = r; event(st, `voice speed for this video set to ${r} (run voice again)`); }
+  });
+  return { voice: st.voice ?? null };
+}
+
 export function addResult(n, slug, body, ctx) {
   nicheOk(n); assertSlug(slug);
   const v = evaluate(n, slug, ctx.jobsFor);
@@ -963,6 +1128,15 @@ export function addResult(n, slug, body, ctx) {
     r.avgViewPct = x;
   }
   int("likes"); int("comments"); int("subsGained", -1e9);
+  // v3.0 day-7 log: viewed vs swiped (%), the weakest beat (1-10), and how many days after upload
+  if (body?.viewedVsSwipedPct !== undefined && body.viewedVsSwipedPct !== null && body.viewedVsSwipedPct !== "") {
+    const x = Number(body.viewedVsSwipedPct);
+    if (!Number.isFinite(x) || x < 0 || x > 100) throw new HttpError(400, "viewed vs swiped must be 0-100 %");
+    r.viewedVsSwipedPct = x;
+  }
+  int("weakestBeat", 1);
+  if (r.weakestBeat !== undefined && r.weakestBeat > 10) throw new HttpError(400, "the weakest beat is 1-10");
+  r.day = Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${st.uploaded.date}T00:00:00Z`)) / 86400000);
   const notes = String(body?.notes ?? "").trim().slice(0, 1000);
   if (notes) r.notes = notes;
   r.at = new Date().toISOString();

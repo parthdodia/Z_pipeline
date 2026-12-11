@@ -4,12 +4,13 @@ How to write a script for The Lore Scroll: a short that takes a figure everyone 
 the reason almost nobody knows. Built from the channel's best shorts (Medusa, Fenrir,
 Jörmungandr, Odin) and the approved Kumbhakarna script (video #11).
 
-Version 1.0, 2026-11-23. The short brief is in [`niche.md`](niche.md) ("Script blueprint"); the
+Version 3.0, 2026-12-08: the **10-beat format** (section 2) replaces the seven beats, the three hooks and the
+seven ending shapes. Version 1.0, 2026-11-23. The short brief is in [`niche.md`](niche.md) ("Script blueprint"); the
 rules code checks are in [`config.json`](config.json). If this guide and either of those disagree,
 the config wins; fix the guide.
 
 **How to use it:** pick a topic (section 1, ideas in [`ideas/lore/backlog.md`](../../ideas/lore/backlog.md)),
-fill in the worksheet (section 11), then run `/draft lore "<idea>"`. Check the draft against
+fill in the worksheet (section 11), run `/research lore <slug>` (the fact sheet), then `/draft lore <slug>`. Check the draft against
 section 12 before you approve it.
 
 ---
@@ -32,149 +33,114 @@ The figure is **reconsidered, never mocked**. The ending lands as a quiet truth,
 | Gap | Does the popular version leave out or get wrong the reason? | The reason is already common knowledge |
 | Source | Does a primary text (or a named later tradition) actually say it? | It's only on blogs or fan wikis |
 | Turn | Does the reason change how you feel about the figure? | It's just trivia ("fun fact: …") |
-| Paintable | Can it be told in up to 10 pictures with one main character? | It needs a cast of five or a long backstory |
+| Paintable | Can it be told in 10 pictures (one per beat) with one main character? | It needs a cast of five or a long backstory |
 
 A topic needs all five. "Turn" is the one most often missing: *Achilles' heel came from a later
 poet* is a fact; *the gods punished Fenrir before he did anything* is a turn.
 
 ---
 
-## 2. The shape of a video
+## 2. The 10-beat format (the standard from v3.0, 2026-12-08)
 
-Every lore short runs **35-70 seconds** (config `minSec`/`maxSec`; the limit was 59 s until 2026-11-24). The intro and outro are added
-automatically by the voice step; the script never contains their words.
+Every new script is **10 beats, about 14 words each, 130-160 words in total, about 48-56 seconds**
+(config `format.beats`, `wordsMin`, `wordsMax`; `check-script` enforces them). One beat = one painting
+= one clip: the storyboard plan has exactly one planned painting per beat, and every beat gets a clip
+(at most `maxPaintings` 10 and `maxClips` 10; the budget cap of 1,200 credits is the same number on
+purpose). The intro ("Have you ever wondered why?") and the outro are added by the voice
+step; the script never contains their words. Voice: af_nicole at 1.2 (config `tts`).
 
-| Time (Kumbhakarna, made at speed 1.15 with 0.5 s pauses) | Part | Who makes it | Words |
+**In the script file,** each beat is one paragraph under `## Narration`, separated by a blank line.
+A beat may hold two or three short sentences; no beat is over 22 words.
+
+**The rules:**
+- **Beat 1 is the hook, as the first spoken line.** Not the title, not setup: the strangest or most
+  impossible line in the story.
+- **Present tense, spoken lines.** Show, don't report: "he becomes", not "he became". A verse or oath
+  is quoted, not paraphrased.
+- **One timeline.** Backstory is one line at most, and only the line that explains the choice.
+- **One direct quote** from a source (a verse, an oath, a recorded name), word for word from the fact
+  sheet's `## The quote`, with its citation on the on-screen source card, not in the voice. If no
+  quotable line survives in any source (Mokosh: no oath, no verse), there is no quote beat: state the
+  fact, never present it as a quotation, write `no-quote-survives` under `## Quote`, and the fact sheet
+  says "No quotable line survives in any source".
+- **A second reversal at the midpoint** (beats 5-7): the first answer is wrong, the warning is ignored,
+  the protection is conditional; something turns.
+- **One "you" beat** (beats 9-10): the story turns to the viewer. "If your enemy will kill you anyway,
+  you choose who holds the bow." Never a call to action.
+- **The loop closes only in the last beat.** The last line answers the opening line; the viewer only
+  understands beat 1 once the last line lands. When an older script had a strong closing line, keep it
+  word for word.
+- **The comment question is spoken in the voiceover**, not left in the caption, and it asks for a
+  story, not a yes/no ("Two deaths on the table: which one do you take, and why?").
+- **Footnotes leave the voice.** Scholar names, dates (except a date that is itself the evidence: 1974,
+  980, 971) and disputed reconstructions live on the on-screen source card only.
+- **Titles:** three options under `## Titles`: a **claim** title (strongest for cold viewers, usually the
+  first spoken line), a **character** title, and a **question** title closest to the old style.
+
+## 3. The beats, one by one
+
+| # | Beat | Job | ~Words |
 |---|---|---|---|
-| 0.0-2.1 s | **Intro**: question-mark video, "Have you ever wondered why?", 0.4 s pause | automatic | 0 |
-| 2.1-7.7 s | **Hook** | script | 8-16 |
-| 7.7-8.9 s | Pause (about 1.2 s; a storyboard scene with empty narration, title on screen) | storyboard | 0 |
-| 8.9-49.0 s | **Story beats**: origin → choice → escalation → climax → reframe | script | 60-75 |
-| 49.0-54.1 s… | **Ending** (owner picks 1 of 7; before 2026-12-01 the verdict + moral) | script | 8-25 |
-| last 5.1 s | **Outro**: 1.0 s pause, logo, "Every myth hides a reason, and every reason tells a story." | automatic | 0 |
+| 1 | **Hook** | the strangest or most impossible true line; the first words heard | 8-14 |
+| 2 | **Place** | where we are and who is there, inside the scene | ~14 |
+| 3 | **Rule** | the rule, the backstory line or the power that makes the choice matter | ~14 |
+| 4 | **Stakes** | what is asked, threatened or at risk | ~14 |
+| 5 | **First reversal** | the first answer, warning or attempt, and how it fails | ~14 |
+| 6 | **Evidence** | the source's concrete detail that proves it (the sourced fact) | ~14 |
+| 7 | **Quote / second reversal** | the quote (or the fact, where none survives) and the turn | ~14 |
+| 8 | **Consequence** | what the choice sets in motion, in plain verbs | ~14 |
+| 9 | **"You" beat** | the story turns to the viewer; the comment question can live here | ~14-20 |
+| 10 | **Last line** | closes the loop: answers beat 1 | 6-14 |
 
-**Word budget: 90-135 words of narration** in total, hook included. The voice is af_nicole at speed
-1.2 (from 2026-11-24). At the old speed 1.15 it spoke about 2.4-2.5 words a second (config
-`wordsPerSecond` 2.4, which also covers scene padding); 1.2 should be about 4% faster, not yet
-measured. Intro plus outro take about 7.4 s (0.4 s pauses). At 1.15, Kumbhakarna: 97 words, 54.1 s;
-Pandora: 98 words, 51.9 s. The `check-script` estimate reaches 70 s at about 135-140 words and warns
-above that; ~100 words gives a video of about 50 s.
+The midpoint reversal may land in beat 5, 6 or 7, and the quote in whichever beat it belongs to;
+the order of events follows the source. The anatomy is a guide, not a cage: hook first, one
+timeline, one quote, a second reversal, a "you" beat and a closed loop are the fixed parts.
 
----
+**Worked example: Maricha (the approved format, 153 words, ~54 s).** Use it as the reference when
+rewriting or checking a script:
 
-## 3. The beats
+> Maricha had two ways to die. He chose the arrow.
+>
+> Ravana summons him. Become a golden deer, lure Rama away — or die here, today.
+>
+> He has met Rama before. One arrow hurled him into the sea — and let him live.
+>
+> So Maricha warns him. Take Sita, and Lanka burns.
+>
+> Ravana does not listen. Help, or die this very day.
+>
+> "Kill me, and Rama will soon kill you too." Valmiki records the words.
+>
+> So he becomes the deer. Gold with silver spots. Sita asks for it.
+>
+> Lakshmana warns her. That is no deer. But Sita asks anyway.
+>
+> The deer runs. Rama follows, further from the hut. One arrow finds its heart.
+>
+> Dying, Maricha cries out in Rama's voice, exactly as ordered. Sita hears her husband calling for help.
+>
+> He did the maths. If your enemy will kill you anyway, you choose who holds the bow.
+>
+> Not a willing yes. A choice between two deaths.
 
-Seven beats. Short topics can merge two, but the order never changes and the hook and the ending
-are never cut. **The owner picks the opening and the ending** (owner, 2026-12-01): three hooks and
-seven endings (one per shape) on the Script card.
+Source: Valmiki Ramayana, Aranya Kanda, Sarga 43; verse 3.41.17 quoted. Closing line kept verbatim
+from the original script. (As printed in the v3.0 design it runs to 12 paragraphs and has no spoken
+comment question; a script submitted to `check-script` must group them into 10 beats and speak the
+question. See `docs/revamp-v3-review-notes.md`.)
 
-### Beat 1: Hook (1 sentence, 16 words or fewer)
-- **Job:** set the common belief against a contradiction, as a question or a two-part contrast.
-- It follows "Have you ever wondered why?", so it can start with "Why …" and read as the
-  completion of that question. Don't repeat "wondered".
-- Name the figure in the hook. The viewer must know who this is about in the first two seconds.
-- Picture: open on the strongest painting, never a title card.
-- Kumbhakarna: *"Why Kumbhakarna told Ravana he was wrong, then fought for him anyway?"* (12 words)
-- Fenrir (the channel's original): *"…why Fenrir is remembered as a monster destined to destroy the
-  gods, yet he was punished before he ever committed a crime?"* (too long by today's rule, but the
-  shape is right: belief, *yet*, contradiction).
+## 4. Hook patterns (ideas for beat 1)
 
-### Beat 2: Origin (1-2 sentences, 6-15 words)
-- **Job:** who they are, plus the one fact that sets up everything else. Not a biography.
-- Kumbhakarna: *"Kumbhakarna's hunger frightened even the gods."* (6 words; that hunger is why the
-  gods interfere with his boon.)
-- Fenrir: *"Fenrir was born to Loki, and a prophecy followed him from the moment he opened his eyes."*
-
-### Beat 3: The choice (1-2 sentences)
-- **Job:** someone decides something, and the **motive** is the point of the whole video.
-  Usually it's not the main figure deciding: the gods, a king, a brother.
-- Kumbhakarna: *"When Brahma offered him a boon, Saraswati entered his mouth."* (the gods choose
-  his words for him)
-- Fenrir: *"The gods did not wait for Fenrir to become a threat. They feared what he might
-  become. So they chose to bind him."*
-
-### Beat 4: Escalation (2-3 sentences)
-- **Job:** two or three concrete events from the source, each one a step up. Concrete means
-  something you could paint: a chain, a word spoken, a door, a jar.
-- This is where versions are labelled (section 5). Kumbhakarna: *"A later telling says he meant
-  Indrasana, Indra's throne, but said Nidrasana, a bed for sleep. Another passage calls it a
-  curse: six months asleep, one day awake."*
-
-### Beat 5: Climax (1-3 sentences)
-- **Job:** the famous moment, told plainly. No adjectives piled on; the event carries itself.
-- Kumbhakarna: *"When war came, Ravana needed him. He repeated the advice Ravana had ignored.
-  Then he fought for his brother, and fell to Rama."*
-- Deaths and violence: one plain verb ("fell to Rama", "closed his jaws"). No gore in words or
-  pictures.
-
-### Beat 6: Reframe (a mirrored pair of lines)
-- **Job:** say what it really meant, using two lines built the same way.
-- Fenrir: *"From that moment on, Fenrir was no longer a child of prophecy. He was a prisoner."* /
-  *"The gods did not wait for him to destroy the world. They destroyed his trust first."*
-- This beat is interpretation. It's allowed, but it must sound like the narrator's reading, not a
-  quoted fact (section 5).
-
-### Beat 7: The ending (one option in each of the seven shapes; the owner picks one; owner, 2026-12-01)
-- **Job:** the world's version against the truth, landed in one or two lines (8-25 words, at most
-  `maxEndingWords` 25) that work as a caption on their own. Then the outro follows.
-- **Why options:** the old fixed close ("They will say X. The truth is Y." plus a moral) made Pandora,
-  Arachne, Sleipnir and Kumbhakarna end the same way. Now `/draft` writes **seven endings, one in
-  each shape** of the menu below (in its order), recommends one (`## Chosen ending`) and ends the narration with
-  it. The owner switches with **Use this** on the Script card; Studio rewrites the close to match.
-- **Recommend fresh:** prefer a shape the last two approved lore videos did not use, and the shape the
-  story is built for (a prophecy suits *Words come true*, a punished boast suits *Irony*).
-- **True to the sources:** every ending is the narrator's reading of facts in the dossier (or the
-  script's Sources). Quoted words only from the source; no new fact, image or motive.
-- Reconsider, never mock. Never end on a call to action. A question only in *Question answered*, and
-  only when the next words answer it.
-- **Retired:** "They will say X. The truth is Y." (check-script warns) and the separate moral (an ending
-  that works as a caption does that job). The old verdict still works as a *Short flip*, cut to its bones.
-
-**The menu** (examples are illustrations from the channel's stories, to check against each video's sources):
-
-| Shape | How it works | Example |
-|---|---|---|
-| **Mirror** | The first moment and the last side by side, built the same way; no comment. | Arachne: *"She wove the gods at their worst. Now she weaves forever."* |
-| **Irony** | One line that turns the choice back on the one who made it. | Pandora: *"Zeus sent her as a gift. She was the price."* |
-| **Words come true** | Repeat the prophecy, curse, oath or warning from earlier (in your words, from the source), now fulfilled. | Achilles: *"Two fates, his mother told him. He chose the short one."* |
-| **Short flip** | The remembered version and the reason as two short fragments. No "they will say". | Pandora: *"Not curiosity. Zeus's price."* |
-| **What it set in motion** | End on what this moment caused next in the myth. | Sleipnir: *"And the eight-legged foal became Odin's own horse."* |
-| **Last image** | One concrete picture from the story, unexplained; the painting carries it. | Arachne: *"A thread, a web, and a weaver who never stopped."* |
-| **Question answered** | Ask the hook again in two or three words, answer it in one line. Use it sparingly. | Minotaur: *"Why a monster? Because a king kept what he had promised to a god."* |
-
-Script format (`check-script` enforces it: one ending per shape in config `endingShapes`, in its order):
-```
-## Endings
-1. [Mirror] ...
-2. [Irony] Zeus sent her as a gift. She was the price.
-3. [Words come true] ...
-4. [Short flip] Not curiosity. Zeus's price.
-5. [What it set in motion] ...
-6. [Last image] A jar, a lid, and hope still inside.
-7. [Question answered] ...
-
-## Chosen ending
-4
-```
-The narration ends with the chosen ending word for word. All seven must fit the length limit, so any
-of them can be picked (`check-script` warns when one would not).
-
----
-
-## 4. Hook patterns
-
-All within 16 words; all name the figure.
+The hook is a spoken line, not a title. A statement often works better than a question (Maricha's
+"Maricha had two ways to die. He chose the arrow."). Name the figure in it where you can.
 
 | Pattern | Shape | Example |
 |---|---|---|
-| Why + contradiction | Why [figure] [did A], then/yet [B]? | *Why Kumbhakarna told Ravana he was wrong, then fought for him anyway?* |
-| Why + the famous detail | Why does [figure] have/do [famous thing]? | *Why does Odin's horse have eight legs?* |
+| The impossible choice | [Figure] had two ways to [X]. [He] chose [Y]. | *Maricha had two ways to die. He chose the arrow.* |
 | Remembered vs was | [Figure] is remembered for A. [He/She] was B. | *Kumbhakarna is remembered for sleeping. He was the only one awake.* |
-| Before the crime | Why was [figure] punished before [doing anything]? | *Why was Fenrir chained before he ever did harm?* |
-| The wrong object | It was never [the famous thing]. | *Why was Pandora made, and why was it never a box?* |
-| Who really decided | [Famous result]. But who chose it? | *Kumbhakarna asked for sleep. But who chose the word?* |
-
-Write three hooks in different patterns at `/draft`; pick the one with the sharpest contrast.
+| One sentence of evidence | [Figure]'s whole [story] fits in one [sentence/record]. | *His entire mythology fits in one sentence.* |
+| Before the crime | [Figure] is punished before [doing anything]. | *The gods chain Fenrir before he does any harm.* |
+| The wrong object | It was never [the famous thing]. | *It was never a box.* |
+| Why + contradiction | Why does [figure] [A], then [B]? | *Why does Kumbhakarna tell Ravana he is wrong, then fight for him anyway?* |
 
 ---
 
@@ -186,7 +152,7 @@ Every line in the script is one of three kinds, and it must **sound** like its k
 |---|---|---|---|
 | **Source** | What the primary text says | Stated plainly; name the text when it helps | *"When Brahma offered him a boon, Saraswati entered his mouth."* |
 | **Later tradition** | A retelling, a later poet, a popular version | Labelled every time | *"A later telling says…"*, *"A Roman poet added…"*, *"Another passage calls it…"* |
-| **Interpretation** | The narrator's reading (reframe, ending) | Clearly a judgement, not a report | *"The truth is, he was the only one awake."*, *"Perhaps…"*, *"Read another way…"* |
+| **Interpretation** | The narrator's reading (the "you" beat, the last line) | Clearly a judgement, not a report | *"The truth is, he was the only one awake."*, *"Perhaps…"*, *"Read another way…"* |
 
 Rules:
 - **Never invent** a fact, number, date, quote, name or source. If the source you opened doesn't
@@ -221,26 +187,26 @@ The script is heard once, at speed, often without sound-on attention. Write for 
   `as-written` before the voice step.
 - **Devices** (use at least the first two):
   - A *not X, but Y* reversal (Fenrir: *"not in rage, but because…"*).
-  - A mirrored pair (beat 6).
-  - A callback: the ending reuses a word or image from the hook or origin.
+  - A mirrored pair.
+  - A callback: the last line answers the hook (the closed loop).
   - The rule of three for escalation (chains, tighter chains, Gleipnir).
 - **Banned phrases** (config): "in today's video", "let's dive in", "game-changer", "delve",
   "you won't believe", "smash that like button". Also avoid: "little did they know", "but here's
-  the thing", "crazy", "insane", "literally", addressing the viewer ("you"), and asking for likes.
-- **Tense:** past tense for the story; the ending may step into the present for its reading
-  ("Not curiosity. Zeus's price.").
+  the thing", "crazy", "insane", "literally", and asking for likes. "You" only in the "you" beat
+  (beats 9-10), never as a call to action.
+- **Tense:** present tense, spoken lines (v3.0): "he becomes", not "he became".
 
 ### Tell it as a story, true to the source (owner, 2026-11-30)
-The dossier gives the facts, not the sentences. A script that copies its lines (or the
+The fact sheet gives the facts, not the sentences. A script that copies its lines (or the
 translation's wording) and links them with "then" and "so" is a summary; it loses the viewer.
 Retell each moment the way a storyteller would, in fresh words, and keep every fact, the order of
 events and the emotions the text states.
 - **Open inside the moment**, let the stakes rise, give each turn its feeling, land the payoff.
 - **Use the source's own vivid details**: they are the best story material and they are true.
 - **Change the words, never the facts.** No swapped terms, no added titles, numbers or labels the
-  dossier lacks, no moved time, place or order, no invented feelings, motives or speeches. A figure
+  fact sheet lacks, no moved time, place or order, no invented feelings, motives or speeches. A figure
   feels what the text says and says only what the text has them say, in our words.
-- **Fact pass:** before showing the script, match every sentence to its dossier line and check who,
+- **Fact pass:** before showing the script, match every sentence to its fact-sheet line and check who,
   what, when and where; list it under Sources.
 
 ---
@@ -261,10 +227,8 @@ events and the emotions the text states.
 Each line of the script becomes a scene in the storyboard, and each beat becomes a painting.
 Writing with the pictures in mind makes the art stage cheaper and the video tighter.
 
-- **About 7 paintings per video** (Kumbhakarna: 7 scene paintings for 13 scenes). Consecutive
-  lines can share one painting with one continuous camera move.
-- **One line ≈ 3-8 seconds on screen.** A 16-word line holds a painting about 8 s
-  (Kumbhakarna's wrong-word line: 8.2 s); a 6-word line about 3 s.
+- **One painting per beat, 10 per video**, and each beat's painting becomes its AI clip (v3.0).
+- **One beat ≈ 5-6 seconds on screen** (a 14-word beat at about 2.4 words a second).
 - **The key word cues the motion.** Put the word that matters (hunger, mouth, curse, awake) where
   the camera can push in, the light can sweep, or the fire can flicker on it.
 - **Open on the strongest image; the ending may return to earlier images, now seen differently.**
@@ -272,13 +236,16 @@ Writing with the pictures in mind makes the art stage cheaper and the video tigh
   painting where he told Ravana the truth.
 - **One main character per video**, with a character sheet. Supporting characters never resemble
   the main one and complement his or her colours (`art/README.md`). Each new figure costs a
-  sheet (about 20 credits) plus scene paintings (24-30 credits each).
+  sheet (20 credits) plus scene paintings (24 credits with one reference, 38 with two); a clip is 70.
+  The whole video stays within 1,200 credits.
 - Avoid lines nobody can paint: abstract summaries ("this changed everything"), lists of
   places, long genealogies.
 
 ---
 
 ## 9. Annotated example: Kumbhakarna (#11, approved 2026-11-22)
+
+*Written in the old format: kept as a story reference, not a format reference (the format is section 2).*
 
 97 words, 54.1 s final.
 
@@ -303,8 +270,6 @@ What makes it work:
 - No reframe pair: the verdict does that job in one mirrored sentence (slept / awake).
 - The verdict flips the word everyone associates with him, and each half lands on the painting
   that proves it.
-- (2026-12-01) Today this would be one of three ending options; its verdict as a *Short flip*:
-  "Not the brother who slept. The only one awake."
 
 ---
 
@@ -314,47 +279,44 @@ What makes it work:
 |---|---|
 | Retelling the famous story at length | Give it one line in the climax; spend the words on the reason |
 | Hook doesn't name the figure | Put the name in the first five words |
-| Hook over 16 words | Cut the setup; keep belief and contradiction |
+| Writing the hook as a title question instead of a first spoken line | Beat 1 is the strangest true line, spoken: "Maricha had two ways to die. He chose the arrow." |
 | A later version told as scripture | Label it: "a later telling says" |
-| Interpretation told as fact | Move it to the reframe or ending and make it sound like a reading |
+| Interpretation told as fact | Move it to the "you" beat or the last line and make it sound like a reading |
 | Too many names | Replace minor names with roles ("his brother", "the king") |
-| Ending on an open question or "follow for more" | End on the chosen ending; the outro follows |
-| Every video ends the same way ("They will say... The truth is...") | Seven endings, one per shape; recommend one the last two videos didn't use |
-| Over 105 words | Cut escalation first, never the hook or the ending |
+| Ending on an open question or "follow for more" | The last line answers the hook; the comment question is spoken before it |
+| Over 160 words | Cut backstory first, never the hook, the quote or the last line |
 | A line nobody can paint | Replace it with a concrete moment from the source |
-| The dossier's lines copied and chained with "then", "so" | Retell the moment in fresh words: scene, stakes, feeling, payoff (section 6) |
-| A fact bent for the story (a swapped term, an added title or number, a moved time or place) | Match each sentence to its dossier line; change the words, never the fact |
+| The fact sheet's lines copied and chained with "then", "so" | Retell the moment in fresh words: scene, stakes, feeling, payoff (section 6) |
+| A fact bent for the story (a swapped term, an added title or number, a moved time or place) | Match each sentence to its fact-sheet line; change the words, never the fact |
 
 ---
 
-## 11. Worksheet (copy this into the idea file before `/draft`)
+## 11. Worksheet (copy this into the idea file before `/research`)
 
 ```
 Figure:
 Mythology and source text (with section):
 Everyone knows (the famous image):
-The reason nobody knows:
-Why it changes how you see them (the turn):
-Versions that disagree (and which is older):
+The reason nobody knows (the turn):
 Named figures (max 4) and their roles:
-Non-English names to check with /pronounce:
-Hook ideas (3 patterns, ≤16 words each):
-  1.
-  2.
-  3.
-Beats:
-  Origin:
-  Choice (who decides, and why):
-  Escalation (2-3 paintable events):
-  Climax:
-  Reframe (mirrored pair, optional):
-Ending ideas (one per shape: Mirror, Irony, Words come true, Short flip,
-  What it set in motion, Last image, Question answered; I pick one at the script):
-  1. [shape]
-  2. [shape]
-  3. [shape]
-Paintings (up to 10) and which ones the ending returns to:
-(Lines marked "to verify" are leads for /research: the lore dossier checks them against the primary text
+Non-English names (the web check runs after the script):
+Beats (one line each, about 14 words, what happens):
+   1 Hook (the strangest true line, spoken):
+   2 Place:
+   3 Rule:
+   4 Stakes:
+   5 First reversal:
+   6 Evidence:
+   7 Quote / second reversal:
+   8 Consequence:
+   9 "You" beat:
+  10 Last line:
+The quote and its source (or "no quotable line survives"):
+The "you" beat:
+The closing line, and what it answers in beat 1:
+The comment question (spoken; asks for a story, not yes/no):
+Titles: claim / character / question:
+(Lines marked "to verify" are leads for /research: the fact sheet checks them against the primary text
 before the script is written.)
 Character sheets needed (new / existing):
 ```
@@ -366,19 +328,16 @@ remember (see `kumbhakarna-loyalty.md`). The worksheet can sit below those lines
 
 ## 12. Check before you approve the script
 
-- [ ] Names the figure in the hook; hook is 16 words or fewer.
-- [ ] 90-135 words in total; `check-script` estimate is within 35-70 s.
-- [ ] No intro or outro words in the narration.
-- [ ] Every factual line traces to a source listed under `## Sources`, opened in this session.
-- [ ] Reads as a story told in fresh words, not the dossier's lines in a row; it keeps the source's vivid details and the emotions it states.
-- [ ] Fact pass done: every sentence matches its dossier line (who, what, when, where); no swapped term, added title or number, moved time or place, or invented feeling.
-- [ ] Every later version is labelled; interpretations sound like interpretations.
-- [ ] Seven endings, one in each shape; the chosen one is the narration's last words; each is true to the sources; not the retired "They will say X. The truth is Y."
-- [ ] At least one reversal or mirrored pair; the ending calls back to the hook or origin.
-- [ ] No sentence over 22 words; no banned phrases; no "you"; no call to action.
+- [ ] 10 beats (one paragraph each); 130-160 words; no beat over 22 words.
+- [ ] The hook is line 1, a spoken line, not a title.
+- [ ] One real quote, word for word from the fact sheet (or the fact sheet says none survives and the script says `no-quote-survives`).
+- [ ] A second reversal at the midpoint (beats 5-7).
+- [ ] A "you" beat (beats 9-10).
+- [ ] The last line closes the loop: it answers the hook.
+- [ ] The comment question is spoken in the voiceover and is not a yes/no question.
+- [ ] Every sentence matched to a fact-sheet line (who, what, when, where); no swapped term, added title or number, moved time or place, or invented feeling.
+- [ ] Reads as a story told in fresh words, present tense; every later version labelled; no intro or outro words; no banned phrases.
 - [ ] Respectful of every god and tradition; violence told in one plain verb.
-- [ ] At most four named figures; every non-English name sent to `/pronounce`.
-- [ ] You can picture up to 10 paintings, and the ending can return to earlier ones.
 
 ---
 
@@ -386,13 +345,12 @@ remember (see `kumbhakarna-loyalty.md`). The worksheet can sit below those lines
 
 | Step | Command | Gate |
 |---|---|---|
-| Names | `/pronounce` (word-only tests; you pick, you approve) | every name approved or as-written |
-| Approve the script | answer the `/draft` prompt | **your OK** |
-| Art | `/art ideas/lore/<slug>.script.md` | sheets, then paintings, your OK each |
-| Storyboard | `/storyboard ideas/lore/<slug>.script.md` | **your OK** |
-| Produce | `/produce storyboards/<slug>.storyboard.json` | **preview OK**, then final → `FinalCut/<NN>-<name>/` |
-| Publish kit | `/publish storyboards/<slug>.voiced.storyboard.json` | you upload |
+| Approve the script | answer the `/draft` prompt, or Studio's Script card | **gate 1: script** |
+| Names | Studio's web check runs by itself; review line on the Script card | none |
+| Storyboard plan | built automatically after gate 1 | none |
+| Art | `/art ideas/lore/<slug>.script.md` (sheets, 10 paintings, then 10 clips; ≤1,200 credits) | **gate 2: scenes**, **gate 3: clips** |
+| Produce | `/produce storyboards/<slug>.storyboard.json` (fill runs after gate 3) | **gate 4: preview**, then final → `FinalCut/<NN>-<name>/` |
+| Publish kit | `/publish storyboards/<slug>.voiced.storyboard.json` | **gate 5: kit**; you upload |
 
-Titles for upload follow the hook: a "Why …?" question, under 60 characters (#11: *"Why did
-Kumbhakarna fight for Ravana anyway?"*). The description follows the channel format in
+Titles for upload come from the script's `## Titles` (claim, character, question), under 60 characters. The description follows the channel format in
 `FinalCut/11-kumbhakarna/upload-details.txt`.

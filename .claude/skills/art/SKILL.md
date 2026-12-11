@@ -1,28 +1,45 @@
 ---
 name: art
-description: Make the painted art for an approved storyboard plan - character sheets, then exactly the planned scene paintings - in the Rama style on OpenArt, with an approval after each step.
+description: Make the painted art for a storyboard plan - character sheets, exactly the planned scene paintings (gate 2), then a clip for every beat (gate 3) - on OpenArt, within the 1,200-credit cap per video, estimated before any spend.
 argument-hint: <ideas/niche/slug.script.md>
 disable-model-invocation: true
 ---
+
+**Old videos keep their old rules (owner, 2026-12-08).** v3.0 is for new videos only. For a video made before it (its script has `## Hooks` hook options, or, before it has a script, its `ideas/<niche>/<slug>.sources.md` is the long lore dossier rather than a 1-page fact sheet), follow [legacy-v2.md](legacy-v2.md) in this folder, the skill as it was before v3.0, instead of these steps. Never rewrite an old video in the v3.0 format.
 
 Script: `$0`
 
 Read `art/README.md` (folders, character rules) and `art/prompt-templates.md` (exact prompt
 wording) first. Paid credits are spent here, so say the cost before every generation round.
 
-1. **Check.** The script's status must be `approved`, and the storyboard plan
-   `storyboards/<slug>.storyboard.json` must exist and be approved by me (in Studio, or I say so
-   in chat); otherwise stop and say `/storyboard <script>` comes first. Slug = the script's file
-   name. Folder `art/videos/<slug>/` with an `art-notes.md`.
-2. **Plan.** The approved storyboard plan decides the paintings: every distinct `visual.plan`
+**v3.0 (2026-12-08): two gates here, and a hard budget.** Gate 2 (scenes): all the paintings in one grid, one
+OK from me (character sheets are a pre-step inside it). Gate 3 (clips): all the clips in one grid, one OK. Every
+box (sheets / paintings / clips) ends by stopping for my review; a headless Studio run ends at the gate and never
+approves anything.
+
+1. **Check.** The script's status must be `approved` (gate 1), and the storyboard plan
+   `storyboards/<slug>.storyboard.json` must exist (it is built automatically, no approval); otherwise stop and
+   say `/storyboard <script>` comes first. Slug = the script's file name. Folder `art/videos/<slug>/` with an
+   `art-notes.md`.
+1b. **Estimate first (the budget rule).** Before any spend, estimate the whole video against the cap
+   `format.budgetCredits` (1,200) in the niche config, using Studio's prices (`COST` in
+   `ui/src/components/claude.tsx`): character sheet 20, wardrobe sheet 20, scene painting 24 with one
+   reference or 38 with two, AI clip 70, edit ~30. Count the sheets and wardrobes still to make, every planned
+   painting not made yet (two or more figures = 2 references), and a clip for every beat (at most
+   `format.maxClips`), plus what the ledger (`docs/credits-ledger.json`) already records for this video.
+   Over the cap, trim **without asking**, in this order: (1) cheaper paintings first (fewer references, 38 → 24:
+   describe the second figure in full instead of passing its sheet); (2) then 9 clips (drop the weakest
+   action beat's clip; it stays a painting with a camera move); (3) only then stop and ask me. **Refuse** any
+   run that would push the video over the cap. Write the estimate and any trims at the top of `art-notes.md`
+   and show them to me.
+2. **Plan.** The storyboard plan decides the paintings: every distinct `visual.plan`
    (id, brief, figures, clip candidate, the scenes it covers). Paint **exactly** those, one per
    id; do not add, drop or merge paintings. If a brief cannot work (it contradicts the source, or
-   cannot be painted as described), say so and stop: a plan change goes back to `/storyboard` and
-   needs my approval. Copy the plan into `art-notes.md` as the beats table (id | scenes | brief |
+   cannot be painted as described), say so and stop: a plan change goes back to `/storyboard`. Copy the plan into `art-notes.md` as the beats table (id | scenes | brief |
    figures | wears | sheets). List the characters: the main character, the ones who recur, and one-off
    figures.
-3. **Research.** For each character, start from the lore dossier's Characters section
-   (`ideas/<niche>/<slug>.sources.md`, approved before the script): what the text states, with its
+3. **Research.** For each character, start from the fact sheet's Characters section
+   (`ideas/<niche>/<slug>.sources.md`; an older video's dossier): what the text states, with its
    [S#] source. Only when it lacks something the art needs, read the primary text (lore: Valmiki on
    wisdomlib, Shastri translation; Ovid on Perseus) and record quotes and links. Anything not stated
    (skin colour, garment colours, beard) is a design choice, listed for me.
@@ -52,7 +69,8 @@ wording) first. Paid credits are spent here, so say the cost before every genera
      piece; say so and remake or edit the sheet.
    - **Supporting characters must not resemble the main character** in skin, face, hair, crown,
      jewellery or garment colours; their palette (and their wardrobe's) complements his.
-   - Show me the sheets, the wardrobe and the named items, and **wait for my approval.**
+   - Show me the sheets, the wardrobe and the named items, and **stop for my review** (a pre-step of gate 2:
+     a bad sheet is fixed by editing it; there is no separate sheet approval).
 5. **OpenArt place.** Personal Project; a folder named `<slug>` for this video (create it if it
    doesn't exist). Pass the project and folder on every generation.
 6. **Scene paintings.** Template 2, image2image, **one reference per figure**:
@@ -77,7 +95,9 @@ wording) first. Paid credits are spent here, so say the cost before every genera
    costs and verdicts in `art-notes.md`.
 7. **Review.** Look at every painting yourself: likeness to the sheets, characters kept apart,
    the beat's action, architecture, anything cropped. Tell me hits and misses honestly with a
-   recommendation, and **wait.** Repaints are saved as `-v2` (never overwrite).
+   recommendation, and **stop at gate 2 (scenes)**: I approve all the paintings in one grid, after setting
+   aside, repaint-noting or editing any of them. Repaints are saved as `-v2` (never overwrite) and count
+   against the cap.
    **Edits** (I ask to change something in an existing sheet or painting, in chat or with Studio's
    Edit button / Request art changes): change only the images I name. One new version each, made
    with image2image from the current image (its `resource:<id>`), keeping everything else and
@@ -90,14 +110,19 @@ wording) first. Paid credits are spent here, so say the cost before every genera
    same run: `art/videos/<slug>/edits/plan-<id>.json` with a `reason` and the fields that change
    (`brief`, `figures`, `wear`, `animate`, `setting`), then
    `node ui/tools/studio-tool.mjs plan-update <slug> <id> <that file>`. Narration, titles and
-   captions never change this way. Tell me the storyboard plan needs my approval again.
-8. **AI clips (optional, after the paintings are approved).** Each painting's motion brief is its
+   captions never change this way. I see the change at gate 2.
+8. **AI clips, one per beat (after gate 2).** Each painting's motion brief is its
    plan `animate` (write one from the brief when it is missing, and show it). Turn the brief into a
    detailed image-to-video prompt and log it in `art-notes.md`. **The prompt opens with the lore**
-   (`art/README.md`, owner 2026-11-27): two or three sentences from the approved dossier and the
+   (`art/README.md`, owner 2026-11-27): two or three sentences from the fact sheet and the
    scene's script line (where we are in the story, what just happened, who each figure is, the
    emotion), then the motion. Anyone dead, asleep or unconscious is named and stays completely still
-   (no breathing, no head or limb movement). **Every clip is a living scene**
+   (no breathing, no head or limb movement). **Objects behave as objects** (`art/README.md`, owner
+   2026-12-07): each key prop gets its behaviour in words (where it rests, whether it stays put, who moves
+   it and how); a set-down object never moves, a held tool moves only with the hand holding it, nothing
+   floats or glides on its own unless the lore says so. **The lore always wins:** when the fact sheet says an
+   object moves by itself or carries someone, follow it over every Studio rule, cite the line, say how it
+   moves and who rides it, and flag it in your summary ("lore: she rides the mortar [S1]"). **Every clip is a living scene**
    (`art/README.md`, owner 2026-11-25): a start-middle-end sequence of what happens at that moment in
    the lore and its script line; every visible character moves with the whole body (a hand gesture
    alone is never enough) and the others react; at least two setting motions where they fit (wind
@@ -106,8 +131,8 @@ wording) first. Paid credits are spent here, so say the cost before every genera
    architecture), never a long "stays still" list (the dead, sleeping or unconscious excepted); keep
    the painting's style. Submit all
    the clips first, then pause with `node ui/tools/studio-tool.mjs wait 100` between rounds of status
-   checks (each check is a paid step). The candidates are the plan's
-   `"clip": true` paintings; I pick which to make (the rest stay paintings with camera moves).
+   checks (each check is a paid step). Every beat gets a clip (the plan's
+   `"clip": true` on every painting, at most `format.maxClips`), unless the budget trim (step 1b) dropped one.
    Default: PixVerse V6, image2video, 720p, no audio, 5 s (70 credits; covers up to about 8 s of
    scenes, since the renderer slows a clip to 0.6x); check the price with `openart_model_cost`
    at the exact settings and say it first. Start frame = the approved painting's OpenArt
@@ -118,8 +143,9 @@ wording) first. Paid credits are spent here, so say the cost before every genera
    (the painting's name without extension, e.g. `clip-scene-5-jar`; keyframes fixed, copied to
    the assets, prints the `clip` visual). Review frames yourself
    (faces at full size, characters kept apart, style drift, layout changes), log prompts,
-   history IDs and costs in `art-notes.md` and `docs/credits-ledger.json`, and **wait** for my
-   approval of each clip. A retry is a new name (`-v2`).
-9. When I approve the art set, the next step is `/storyboard fill $0`, which puts the approved
-   paintings and clips into the planned scenes (copies them into `renderer/public/assets/<slug>/`,
+   history IDs and costs in `art-notes.md` and `docs/credits-ledger.json`, and **stop at gate 3 (clips)**: I
+   approve all the clips in one grid. A bad clip is regenerated on its own (70 credits, within the cap)
+   without re-approving the others. A retry is a new name (`-v2`).
+9. When I approve the clips (gate 3), fill runs automatically (`/storyboard fill $0`; Studio starts it, no
+   button): it puts the approved paintings and clips into the planned scenes (copies them into `renderer/public/assets/<slug>/`,
    makes depth maps, sets the camera).

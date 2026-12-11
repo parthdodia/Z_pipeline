@@ -3,6 +3,7 @@ import { NavLink, Link, Route, Routes, useNavigate } from "react-router-dom";
 import { useLive } from "./live";
 import { CreditLine } from "./components/credits";
 import Board from "./screens/Board";
+import Week from "./screens/Week";
 import VideoPage from "./screens/Video";
 import Ideas from "./screens/Ideas";
 import Library from "./screens/Library";
@@ -12,7 +13,7 @@ import SettingsScreen from "./screens/Settings";
 
 function NeedsYouMenu() {
   const { needsYou, meta } = useLive();
-  // stage keys (sources, names) shown by the names used everywhere else in Studio (Lore, Names)
+  // stage keys shown by the names used everywhere else in Studio; v3.0: grouped by gate, gates batched by type
   const label = (k: string) => meta?.stages.find((s) => s.key === k)?.label ?? k;
   const many = (meta?.niches.length ?? 0) > 1;
   const [open, setOpen] = useState(false);
@@ -26,12 +27,17 @@ function NeedsYouMenu() {
       {open && (
         <div className="panel" style={{ position: "absolute", right: 0, top: 38, width: 380, zIndex: 30, maxHeight: 420, overflow: "auto" }}>
           {!needsYou?.items.length && n === 0 && <div className="empty">Nothing waiting for you.</div>}
-          {needsYou?.items.map((i) => (
-            <div key={`${i.slug}/${i.stage}`} className="job-row" onClick={() => { setOpen(false); nav(`/video/${i.niche}/${i.slug}/${tabFor(i.stage)}`); }}>
-              <div className="col" style={{ gap: 2 }}>
-                <strong className="small">{i.title} · {label(i.stage)}{many && <span className="faint" style={{ fontWeight: 400 }}> · {i.niche}</span>}</strong>
-                <span className="small muted">{i.detail}</span>
-              </div>
+          {(needsYou?.groups ?? [{ key: "all", label: "", items: needsYou?.items ?? [] }]).map((g) => (
+            <div key={g.key}>
+              {g.label && <div className="small faint" style={{ padding: "6px 8px 2px", textTransform: "uppercase", letterSpacing: ".04em" }}>{g.label} ({g.items.length})</div>}
+              {g.items.map((i) => (
+                <div key={`${i.slug}/${i.stage}`} className="job-row" onClick={() => { setOpen(false); nav(`/video/${i.niche}/${i.slug}/${tabFor(i.stage)}`); }}>
+                  <div className="col" style={{ gap: 2 }}>
+                    <strong className="small">{i.title} · {label(i.stage)}{many && <span className="faint" style={{ fontWeight: 400 }}> · {i.niche}</span>}</strong>
+                    <span className="small muted">{i.detail}</span>
+                  </div>
+                </div>
+              ))}
             </div>
           ))}
           {n > (needsYou?.items.length ?? 0) && (
@@ -44,7 +50,8 @@ function NeedsYouMenu() {
     </div>
   );
 }
-export const tabFor = (stage: string) => (stage === "kit" || stage === "uploaded" || stage === "final" ? "final" : stage === "names" ? "script" : stage);
+// a stage opens its card (and sub-view): kit/uploaded -> Final Kit, names -> Script, clips -> the scenes & clips grid
+export const tabFor = (stage: string) => (stage === "kit" || stage === "uploaded" || stage === "final" ? "final" : stage === "names" ? "script" : stage === "clips" ? "art" : stage);
 
 function TopBar() {
   const { meta, niche, setNiche, archive, setArchive, jobs } = useLive();
@@ -54,7 +61,8 @@ function TopBar() {
     <header className="topbar">
       <Link to="/" className="brand"><img src="/brand/logo-small.svg?v=3" alt="" width={28} height={28} />LoreScroll Studios</Link>
       <nav className="nav">
-        <NavLink to="/" end>Board</NavLink>
+        <NavLink to="/" end>Week</NavLink>
+        <NavLink to="/board">Board</NavLink>
         <NavLink to="/ideas">Ideas</NavLink>
         <NavLink to="/library">Library</NavLink>
         <NavLink to="/jobs">Jobs</NavLink>
@@ -95,7 +103,9 @@ export default function App() {
       <TopBar />
       <main className="main">
         <Routes>
-          <Route path="/" element={<Board />} />
+          {/* v3.0: the week view is the home screen; the board moved to /board */}
+          <Route path="/" element={<Week />} />
+          <Route path="/board" element={<Board />} />
           <Route path="/video/:niche/:slug" element={<VideoPage />} />
           <Route path="/video/:niche/:slug/:tab" element={<VideoPage />} />
           <Route path="/ideas" element={<Ideas />} />
@@ -106,7 +116,7 @@ export default function App() {
           <Route path="/jobs/:id" element={<Jobs />} />
           <Route path="/settings" element={<SettingsScreen />} />
           <Route path="/settings/:tab" element={<SettingsScreen />} />
-          <Route path="*" element={<div className="empty">Not found. <Link to="/">Back to the board</Link></div>} />
+          <Route path="*" element={<div className="empty">Not found. <Link to="/">Back to the week</Link></div>} />
         </Routes>
       </main>
       <Toasts />

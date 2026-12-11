@@ -1,0 +1,236 @@
+{
+  "slug": "chernobog",
+  "niche": "slavic",
+  "title": "Chernobog",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-08T15:32:26.894Z",
+      "hash": "sha1:d7515875d91c1ca63b2758df116b86bfc2612cfa",
+      "basis": "sha1:c743fe0ea266d5c8ea4c27fddfa8129c7cc0ac05"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-shadow.png": "approved",
+        "scene-2-feast-bowl.png": "approved",
+        "scene-3-curse-bowl.png": "approved",
+        "scene-4-fortune-fields.png": "approved",
+        "scene-5-helmold-writes.png": "approved",
+        "scene-6-quote-ink.png": "approved",
+        "scene-7-nothing-clearing.png": "approved",
+        "scene-8-print-shop.png": "approved",
+        "scene-9-horned-page.png": "approved",
+        "scene-10-bowl-last.png": "approved"
+      },
+      "sheets": {
+        "helmold": "helmold-sheet-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-shadow.mp4": "approved",
+        "clip-scene-10-bowl-last.mp4": "approved",
+        "clip-scene-2-feast-bowl.mp4": "approved",
+        "clip-scene-3-curse-bowl.mp4": "approved",
+        "clip-scene-4-fortune-fields.mp4": "approved",
+        "clip-scene-5-helmold-writes.mp4": "approved",
+        "clip-scene-6-quote-ink.mp4": "approved",
+        "clip-scene-7-nothing-clearing.mp4": "approved",
+        "clip-scene-8-print-shop.mp4": "approved",
+        "clip-scene-9-horned-page.mp4": "approved"
+      },
+      "approvedAt": "2026-12-09T20:14:29.237Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-09T18:56:47.656Z",
+      "files": [
+        "scene-1-hook-shadow.png",
+        "scene-2-feast-bowl.png",
+        "scene-3-curse-bowl.png",
+        "scene-4-fortune-fields.png",
+        "scene-5-helmold-writes.png",
+        "scene-6-quote-ink.png",
+        "scene-7-nothing-clearing.png",
+        "scene-8-print-shop.png",
+        "scene-9-horned-page.png",
+        "scene-10-bowl-last.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-09T20:14:29.237Z",
+      "files": [
+        "clip-scene-1-hook-shadow.mp4",
+        "clip-scene-10-bowl-last.mp4",
+        "clip-scene-2-feast-bowl.mp4",
+        "clip-scene-3-curse-bowl.mp4",
+        "clip-scene-4-fortune-fields.mp4",
+        "clip-scene-5-helmold-writes.mp4",
+        "clip-scene-6-quote-ink.mp4",
+        "clip-scene-7-nothing-clearing.mp4",
+        "clip-scene-8-print-shop.mp4",
+        "clip-scene-9-horned-page.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-10T15:31:22.431Z",
+      "hash": "sha1:540e1172bcc7b50c1cb113e5adf0dad42f03aa98",
+      "musicVolume": 0.08
+    },
+    "kit": {
+      "approvedAt": "2026-12-10T15:58:54.940Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-08T15:10:34.001Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T15:32:26.902Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-08T15:32:27.156Z",
+      "event": "checking Slavs, Slavic, Helmold, Zcerneboch, Pomerania, Chernobog on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T15:32:27.320Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T15:33:59.145Z",
+      "event": "Claude names run ok ($0.44), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T15:33:59.582Z",
+      "event": "pronunciations approved by default (web check, high confidence): Slavic → SLAH-vik, Pomerania → pom-uh-RAY-nee-uh",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T15:37:46.084Z",
+      "event": "Claude storyboard run ok ($0.78), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-08T15:41:47.542Z",
+      "event": "Claude art run ok ($1.41), claude-opus-5-5; 20 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-09T18:54:22.391Z",
+      "event": "Claude art run ok ($2.44), claude-opus-5-5; 128 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-09T18:56:47.656Z",
+      "event": "gate 2: scenes approved (10 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-09T19:58:30.001Z",
+      "event": "Claude art run ok ($1.17), claude-sonnet-5-5; 700 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-09T20:14:29.237Z",
+      "event": "gate 3: clips approved (10)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-09T20:14:29.381Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-09T20:15:02.266Z",
+      "event": "Claude fill run ok ($0.32), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-09T22:00:33.805Z",
+      "event": "music: music-hindu-score-s2144-81s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-09T22:00:33.814Z",
+      "event": "new hindu tune in use: music-hindu-score-s2144-81s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T14:47:01.803Z",
+      "event": "music: music-celtic-score-s1664-81s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T14:47:01.808Z",
+      "event": "new celtic tune in use: music-celtic-score-s1664-81s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T15:08:17.160Z",
+      "event": "music approved: music-celtic-score-s1664-81s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T15:08:40.385Z",
+      "event": "storyboard visuals edited (curse); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T15:09:31.802Z",
+      "event": "storyboard visuals edited (nothing); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T15:31:22.340Z",
+      "event": "music level 0.1 → 0.08 (set at the preview; the final uses it)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T15:31:22.434Z",
+      "event": "preview approved (music at 0.08)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T15:49:49.139Z",
+      "event": "Claude publish run ok ($0.59), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T15:58:54.941Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T15:59:50.794Z",
+      "event": "marked uploaded 2026-12-10",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "names": "323d5499-8d65-4fc5-8781-2a6873d24c92",
+    "storyboard": "35cf908f-35e8-436e-94c2-ca9fd6d01371",
+    "art": "5ebc136d-3237-411e-b311-5a2c3b0b2408",
+    "fill": "ca1e3c09-db5f-4f6a-acc6-ab8afb09b779",
+    "publish": "37d53a96-1879-45c4-aed2-9c4981edc235"
+  },
+  "credits": {
+    "spent": 848
+  },
+  "music": {
+    "style": "celtic",
+    "approved": {
+      "file": "music-celtic-score-s1664-81s.wav",
+      "approvedAt": "2026-12-10T15:08:17.160Z"
+    }
+  },
+  "uploaded": {
+    "date": "2026-12-10",
+    "youtube": "https://youtube.com/shorts/9-Vd7mu-vOY",
+    "instagram": "https://www.instagram.com/p/Dgxh52rOyK3/"
+  }
+}

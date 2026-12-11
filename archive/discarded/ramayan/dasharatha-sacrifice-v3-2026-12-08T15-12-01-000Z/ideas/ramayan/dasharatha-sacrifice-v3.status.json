@@ -1,0 +1,17 @@
+{
+  "slug": "dasharatha-sacrifice-v3",
+  "niche": "ramayan",
+  "title": "Dasharatha's Sacrifice",
+  "archived": false,
+  "gates": {},
+  "history": [
+    {
+      "at": "2026-12-08T14:29:18.176Z",
+      "event": "voice speed for this video set to 1.0 (Ramayan pace test, per the v3.0 revamp document; config stays 0.94)",
+      "by": "claude (v3.0 revamp)"
+    }
+  ],
+  "voice": {
+    "speed": 1
+  }
+}

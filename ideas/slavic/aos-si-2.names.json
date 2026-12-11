@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-10",
+  "names": {
+    "Mrs": {
+      "say": "MIS-iz",
+      "ipa": "/ˈmɪs ɪz/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "English abbreviation of 'mistress' (spoken 'missus'); Dictionary.com gives American [mis-iz, miz-iz] /ˈmɪs ɪz/ and Collins British /ˈmɪsɪz/, but Merriam-Webster returned 403 and could not be opened, so only one page was read; the voice may spell out 'M-R-S' if left as written, hence the respelling.",
+      "sources": [
+        { "title": "Dictionary.com: Mrs.", "url": "https://www.dictionary.com/browse/mrs" }
+      ]
+    },
+    "Ellen": {
+      "say": "EL-un",
+      "ipa": "/ˈɛl.ən/",
+      "asWritten": true,
+      "confidence": "high",
+      "note": "English given name (form of Helen); Wiktionary gives /ˈɛl.ən/ (variant /ˈɛl.ɪn/) and Dictionary.com gives [el-uhn] /ˈɛl ən/, both stressed on the first syllable.",
+      "sources": [
+        { "title": "Wiktionary: Ellen", "url": "https://en.wiktionary.org/wiki/Ellen" },
+        { "title": "Dictionary.com: Ellen", "url": "https://www.dictionary.com/browse/Ellen" }
+      ]
+    },
+    "Leah": {
+      "say": "LEE-uh",
+      "ipa": "/ˈliː.ə/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Hebrew-origin name used in English; Dictionary.com gives American [lee-uh] /ˈli ə/ and Wiktionary gives /ˈliː.ə/ first, but Wiktionary also lists a variant /ˈleɪ.ə/ (LAY-uh) and Collins British gives /ˈlɪə/ (biblical sense), so sources differ slightly; LEE-uh is the standard English reading.",
+      "sources": [
+        { "title": "Wiktionary: Leah", "url": "https://en.wiktionary.org/wiki/Leah" },
+        { "title": "Dictionary.com: Leah", "url": "https://www.dictionary.com/browse/Leah" }
+      ]
+    },
+    "A": {
+      "say": "uh",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English indefinite article (capitalised only because it starts a sentence: 'A brewery of egg-shells'); read as written, no web search needed.",
+      "sources": []
+    },
+    "She": {
+      "say": "shee",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English pronoun (capitalised only because it starts a sentence); read as written, no web search needed.",
+      "sources": []
+    }
+  }
+}

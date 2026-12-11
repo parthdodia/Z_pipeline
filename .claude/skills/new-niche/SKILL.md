@@ -22,5 +22,11 @@ Create the niche `$0`.
 5. Fill `niche.md` and `style-sheet.md` in my words. Put everything code can check in
    `config.json`: length range, colours, voice, `sourcesRequired`, banned phrases (keep the
    template's list and add mine), blocked topic words.
+   **v3.0 defaults (2026-12-08)** for every new niche, unless I say otherwise: the 10-beat format
+   (`format.beats` 10, `wordsMin` 130, `wordsMax` 160; lore's `script-guide.md` section 2), a 1-page fact sheet
+   per video (`/research`), the five gates (script, scenes, clips, final preview, upload kit; nothing else waits
+   for me), a hard cap of 1,200 OpenArt credits per video (`format.budgetCredits`), at most 10 paintings and 10
+   clips (`maxPaintings`, `maxClips`), and **cinematic 3D devotional** (deep indigo and gold) as the default look
+   unless I pick another. Ask about the theme and voice as before.
 6. Run `node scripts/check-niche.mjs $0` and fix until it passes.
-7. Show me a short summary of the niche and the config values. Next step: `/draft $0 "<idea>"`.
+7. Show me a short summary of the niche and the config values. Next step: `/research $0 <idea>` (the fact sheet), then `/draft`.

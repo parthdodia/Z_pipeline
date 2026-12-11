@@ -1,0 +1,317 @@
+{
+  "slug": "leshy",
+  "niche": "slavic",
+  "title": "It Is Not His Friend: The Leshy",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-11T02:40:50.783Z",
+      "hash": "sha1:6ad65308d905a9ee906327f8f4f7842f3e2371c2",
+      "basis": "sha1:3bf4a700e32486f63636ad7e6de7753c616d47e7"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-friend.png": "approved",
+        "scene-2-spirit.png": "approved",
+        "scene-3-sounds.png": "approved",
+        "scene-4-lost.png": "approved",
+        "scene-5-offerings.png": "approved",
+        "scene-6-inside-out.png": "approved",
+        "scene-7-books.png": "approved",
+        "scene-8-size.png": "approved",
+        "scene-9-path.png": "approved",
+        "scene-10-bog.png": "approved"
+      },
+      "sheets": {
+        "the-traveller": "the-traveller-sheet-v1.png",
+        "the-friend": "the-friend-sheet-v1.png",
+        "the-leshy": "the-leshy-sheet-v1.png"
+      },
+      "wardrobes": {
+        "the-traveller": "the-traveller-wardrobe-v1.png",
+        "the-leshy": "the-leshy-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-friend.mp4": "approved",
+        "clip-scene-10-bog.mp4": "approved",
+        "clip-scene-2-spirit.mp4": "approved",
+        "clip-scene-3-sounds.mp4": "approved",
+        "clip-scene-4-lost.mp4": "approved",
+        "clip-scene-5-offerings.mp4": "approved",
+        "clip-scene-6-inside-out.mp4": "approved",
+        "clip-scene-7-books.mp4": "approved",
+        "clip-scene-8-size.mp4": "approved",
+        "clip-scene-9-path.mp4": "approved"
+      },
+      "approvedAt": "2026-12-10T16:46:29.218Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-10T16:33:36.529Z",
+      "files": [
+        "scene-1-hook-friend.png",
+        "scene-2-spirit.png",
+        "scene-3-sounds.png",
+        "scene-4-lost.png",
+        "scene-5-offerings.png",
+        "scene-6-inside-out.png",
+        "scene-7-books.png",
+        "scene-8-size.png",
+        "scene-9-path.png",
+        "scene-10-bog.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-10T16:46:29.218Z",
+      "files": [
+        "clip-scene-1-hook-friend.mp4",
+        "clip-scene-10-bog.mp4",
+        "clip-scene-2-spirit.mp4",
+        "clip-scene-3-sounds.mp4",
+        "clip-scene-4-lost.mp4",
+        "clip-scene-5-offerings.mp4",
+        "clip-scene-6-inside-out.mp4",
+        "clip-scene-7-books.mp4",
+        "clip-scene-8-size.mp4",
+        "clip-scene-9-path.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "musicVolume": 0.21,
+      "approvedAt": "2026-12-11T03:35:14.520Z",
+      "hash": "sha1:168629794f77062b491a8c535a9d4227079af970"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-10T15:51:43.329Z",
+      "event": "started from backlog: Leshy",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T15:56:23.263Z",
+      "event": "Claude research run ok ($0.92), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:03:22.544Z",
+      "event": "Claude draft run ok ($0.70), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:09:03.936Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T16:09:04.052Z",
+      "event": "checking Leshy, When on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:09:04.137Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:09:48.760Z",
+      "event": "Claude names run ok ($0.27), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:09:48.856Z",
+      "event": "pronunciations approved by default (web check, high confidence): When (as written)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:13:21.239Z",
+      "event": "Claude storyboard run ok ($0.77), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:20:26.474Z",
+      "event": "Claude art run ok ($2.64), claude-opus-5-5; 100 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:31:49.611Z",
+      "event": "Claude art run ok ($2.99), claude-opus-5-5; 229 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:33:36.529Z",
+      "event": "gate 2: scenes approved (10 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T16:42:04.847Z",
+      "event": "Claude art run ok ($1.09), claude-sonnet-5-5; 700 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:46:29.217Z",
+      "event": "gate 3: clips approved (10)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T16:46:29.401Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:47:29.324Z",
+      "event": "Claude fill run ok ($0.46), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T16:58:23.300Z",
+      "event": "music: music-celtic-score-s8479-86s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T16:58:23.303Z",
+      "event": "new celtic tune in use: music-celtic-score-s8479-86s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T17:15:38.871Z",
+      "event": "storyboard visuals edited (spirit); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T17:15:39.183Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T17:16:33.496Z",
+      "event": "storyboard visuals edited (sounds); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T17:16:33.781Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T17:17:28.897Z",
+      "event": "storyboard visuals edited (cure); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T17:17:29.046Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T17:23:15.093Z",
+      "event": "storyboard visuals edited (quote); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T17:23:15.256Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T17:42:22.444Z",
+      "event": "storyboard visuals edited (quote-pause); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T17:42:22.611Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-10T19:49:50.165Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-10T20:24:50.061Z",
+      "event": "Claude publish run ok ($0.52), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T02:30:49.299Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T02:33:39.154Z",
+      "event": "Claude sbsync run ok ($0.39), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T02:40:50.789Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T02:40:51.116Z",
+      "event": "checking Leshy on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T02:41:32.038Z",
+      "event": "Claude names run ok ($0.24), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T02:41:51.001Z",
+      "event": "Claude sbsync run ok ($0.21), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T03:04:06.733Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T03:15:54.619Z",
+      "event": "music: music-slavic-score-s3366-75s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T03:15:54.628Z",
+      "event": "new slavic tune in use: music-slavic-score-s3366-75s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T03:16:17.072Z",
+      "event": "music approved: music-slavic-score-s3366-75s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T03:34:35.865Z",
+      "event": "music level 0.1 → 0.21 (set at the preview; the final uses it); preview approval cleared (approve again at this level)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T03:35:14.530Z",
+      "event": "preview approved (music at 0.21)",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "b1be07bd-97bd-478e-81e5-3e0611278fc7",
+    "draft": "1eba93ea-e28d-4d3a-8b52-8f796515f120",
+    "names": "10a7fc82-2c29-4f90-850e-19cb5988c108",
+    "storyboard": "ddde0506-d933-473d-a2f0-63c52411b4d1",
+    "art": "9808280b-c17b-4089-bfc5-501d9dbe7f8a",
+    "fill": "f97d2e69-9718-4199-bf51-90407e0780d6",
+    "publish": "82ad6ae1-a23f-4dd3-aa80-4f8b93d4268c",
+    "sbsync": "272f1fc5-ffdf-42f4-b2bc-782c72ccc769"
+  },
+  "credits": {
+    "spent": 1029
+  },
+  "music": {
+    "style": "slavic",
+    "approved": {
+      "file": "music-slavic-score-s3366-75s.wav",
+      "approvedAt": "2026-12-11T03:16:17.072Z"
+    }
+  }
+}

@@ -11,16 +11,16 @@ import {
   storyboardDrift, finalFolders, parseUploadDetails, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
   nameResearch, researchFor, namesRel, handAdded, addedRel,
 } from "./files.mjs";
-import { evaluate, board, needsYouTotal, COLUMNS, STAGES, uploadedVideos, frozenAfterUpload } from "./board.mjs";
+import { evaluate, board, needsYouTotal, COLUMNS, STAGES, GATES, uploadedVideos, frozenAfterUpload, weekView } from "./board.mjs";
 import { slugsIn } from "./board.mjs";
 import {
   enqueue, listJobs, getJob, cancel, retry, dismiss, readLog, jobsFor, failedCount, lastRun, runningCount, musicPending,
 } from "./jobs.mjs";
-import { saveFile, gate, setAside, markUploaded, addResult, newIdea, discardBacklog, discardVideo, makeTune, tuneStyle, editNames, setSeriesTune } from "./edits.mjs";
+import { saveFile, gate, setAside, markUploaded, addResult, newIdea, discardBacklog, discardVideo, makeTune, tuneStyle, editNames, setSeriesTune, setVoiceSpeed } from "./edits.mjs";
 import { subscribe, broadcast } from "./events.mjs";
 import { requestCreditCheck } from "./openart.mjs";
 import { getSettings, saveSettings, getCredits, saveCredits } from "./settings.mjs";
-import { usage } from "./credits.mjs";
+import { usage, spentOn, budgetFor } from "./credits.mjs";
 
 // The Needs-you total across every niche evaluates every video (the slowest thing Studio does). index.mjs keeps it
 // current (refreshed on file changes and job events, pushed to the page as "needs"); requests reuse that copy.
@@ -85,13 +85,23 @@ function videoDetails(n, slug, live = false) {
   return {
     ...v,
     nicheInfo: { name: n, painted: info.painted, color: info.color, visualTypes: info.cfg?.format?.visualTypes ?? [],
-      // false: no name is approved by Studio; every one waits for the owner (config names.autoApprove)
-      namesAutoApprove: info.cfg?.names?.autoApprove !== false,
+      // v3.0: no names gate; Studio applies the web check's high-confidence respellings in every niche
+      // v3.0 videos always get the high-confidence respellings; videos made before v3.0 keep the niche's old choice
+      namesAutoApprove: v.legacy ? info.cfg?.names?.autoApprove !== false : true,
+      // locked per niche (Overview, v3.0): the look and the voice come from config.json, never per video
+      locked: info.cfg ? { look: info.cfg.theme?.look ?? null, font: info.cfg.theme?.fontFamily ?? null, colours: { background: info.cfg.theme?.background, text: info.cfg.theme?.text, accent: info.cfg.theme?.accent },
+        voice: info.cfg.tts?.voice ?? null, engine: info.cfg.tts?.engine ?? null, speed: info.cfg.tts?.speed ?? null, lang: info.cfg.tts?.lang ?? null } : null,
       // the intro/outro videos: shown as the bookend scenes' thumbnails (those scenes have no picture)
       bookendVideos: { intro: info.cfg?.bookends?.intro?.video ?? null, outro: info.cfg?.bookends?.outro?.video ?? null },
-      limits: info.cfg ? { minSec: info.cfg.format.minSec, maxSec: info.cfg.format.maxSec, maxHookWords: info.cfg.format.maxHookWords, maxPaintings: info.cfg.format.maxPaintings ?? null } : null },
+      limits: info.cfg ? { minSec: info.cfg.format.minSec, maxSec: info.cfg.format.maxSec, maxHookWords: info.cfg.format.maxHookWords ?? null, maxPaintings: info.cfg.format.maxPaintings ?? null,
+        beats: info.cfg.format.beats ?? null, wordsMin: info.cfg.format.wordsMin ?? null, wordsMax: info.cfg.format.wordsMax ?? null, maxClips: info.cfg.format.maxClips ?? null, budgetCredits: info.cfg.format.budgetCredits ?? null } : null },
+    // v3.0: OpenArt credits spent on this video against the niche's hard cap
+    // videos made before v3.0 have no credit cap (owner, 2026-12-08); their spend is still shown
+    budget: budgetFor(n, slug, v.legacy ? null : info.cfg?.format?.budgetCredits ?? null),
+    // v3.0: the per-video voice speed (Sound card); null = the niche's config speed
+    voiceSettings: { speed: st.voice?.speed ?? null, configSpeed: info.cfg?.tts?.speed ?? null, voice: info.cfg?.tts?.voice ?? null },
     idea: exists(ideaRel(n, slug)) ? { path: ideaRel(n, slug), text: readText(ideaRel(n, slug)) } : null,
-    // the lore dossier (facts from the primary sources, approved before the script)
+    // the fact sheet (v3.0; older videos: the lore dossier): the facts with their sources, no gate
     dossier: exists(dossierRel(n, slug)) ? (() => { try { return readDossier(n, slug); } catch { return null; } })() : null,
     script: sc ? { ...sc, md: undefined, path: scriptRel(n, slug) } : null,
     // web: the Claude "names" run's suggestion (respelling, IPA, sources); never approved by itself
@@ -254,14 +264,17 @@ export async function handleApi(req, res, url, port) {
     if (a === "events") return subscribe(req, res);
     if (a === "meta") return json(res, 200, {
       niches: listNiches().map((n) => ({ name: n, color: niche(n).color, painted: niche(n).painted })),
-      columns: COLUMNS, stages: STAGES, settings: getSettings(), credits: getCredits(),
+      columns: COLUMNS, stages: STAGES, gates: GATES, settings: getSettings(), credits: getCredits(),
       needsYou: needsNow(), running: runningCount(),
     });
     if (a === "board") {
       const n = q.get("niche") || "lore";
       if (!listNiches().includes(n)) throw new HttpError(404, "no such niche");
       const backlogCards = backlog(n).cards;
-      return json(res, 200, { niche: n, cards: board(n, jobsFor), backlog: backlogCards, needsYou: needsNow(), running: runningCount() });
+      const cap = niche(n).cfg?.format?.budgetCredits ?? null;
+      // v3.0: each card carries its credits spent against the cap (budget bar)
+      const cards = board(n, jobsFor).map((c) => ({ ...c, budget: { spent: spentOn(c.slug), cap: c.legacy ? null : cap } }));
+      return json(res, 200, { niche: n, cards, backlog: backlogCards, needsYou: needsNow(), running: runningCount() });
     }
     if (a === "video" && b && c) return json(res, 200, videoDetails(b, c, q.get("live") === "1"));
     if (a === "backlog" && b) {
@@ -271,6 +284,8 @@ export async function handleApi(req, res, url, port) {
     }
     if (a === "library" && b) return json(res, 200, library(b));
     if (a === "uploaded" && !b) return json(res, 200, { videos: uploadedVideos() });
+    // v3.0 home: the week view (every video in progress, batched by the gate it waits at, credits vs cap)
+    if (a === "week" && !b) return json(res, 200, weekView(jobsFor, spentOn));
     if (a === "jobs" && !b) return json(res, 200, { jobs: listJobs() });
     if (a === "jobs" && b && c === "log") return json(res, 200, { log: readLog(b) });
     if (a === "jobs" && b) { const j = getJob(b); if (!j) throw new HttpError(404, "no such job"); return json(res, 200, j); }
@@ -295,6 +310,7 @@ export async function handleApi(req, res, url, port) {
     }
     if (a === "uploaded" && b && c) return json(res, 200, markUploaded(b, c, body, ctx));
     if (a === "results" && b && c) return json(res, 200, addResult(b, c, body, ctx));
+    if (a === "voice-speed" && b && c) { const r = setVoiceSpeed(b, c, body); broadcast("files", { paths: [] }); return json(res, 200, r); }
     if (a === "jobs" && !b) {
       if (!body?.command) throw new HttpError(400, "command required");
       const j = enqueue(String(body.command), body.args ?? {}, ctx);

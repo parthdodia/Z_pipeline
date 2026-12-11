@@ -1,0 +1,82 @@
+{
+  "name": "slavic",
+  "format": {
+    "minSec": 35,
+    "maxSec": 180,
+    "wordsPerSecond": 2.4,
+    "style": "story",
+    "beats": 10,
+    "wordsMin": 130,
+    "wordsMax": 190,
+    "maxHookWords": 16,
+    "endingShapes": [
+      "Mirror",
+      "Irony",
+      "Words come true",
+      "Short flip",
+      "What it set in motion",
+      "Last image",
+      "Question answered"
+    ],
+    "maxEndingWords": 25,
+    "maxOnScreenWords": 8,
+    "maxSentenceWords": 22,
+    "maxPaintings": 10,
+    "maxClips": 10,
+    "budgetCredits": 1200,
+    "visualTypes": [
+      "text",
+      "stat",
+      "figure",
+      "scene",
+      "painting",
+      "clip"
+    ]
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "tts": {
+    "engine": "kokoro",
+    "voice": "af_nicole",
+    "speed": 1.2,
+    "lang": "en-us",
+    "align": "whisper"
+  },
+  "accuracy": {
+    "sourcesRequired": true,
+    "acceptableSources": "Slavic: the Russian Primary Chronicle (Povest' vremennykh let; the Rus-Byzantine treaties of 907, 945 and 971 and Vladimir's pantheon of 980) and Helmold of Bosau's Chronica Slavorum (c. 1168-1172), in published translation; folk-tale collections in published translation (Afanasyev's Russian Folk Tales, 1855-1863, e.g. Magnus 1916, Wheeler 1912; Ralston's Russian Fairy Tales 1873 and Songs of the Russian People 1872); ethnographic records (Nikiforovsky's Vitebsk records and Nechistiki, 1907; Machal, Slavic Mythology, The Mythology of All Races vol. 3, 1918). Celtic (the one Irish bridge video): Yeats, Fairy and Folk Tales of the Irish Peasantry (1888); Lady Wilde; the National Museum of Ireland. Scholarship for what is reconstruction and who argued it: Ivanov and Toporov (1974), Johns, Baba Yaga (2004), Briggs, An Encyclopedia of Fairies (1976), encyclopedias and university or museum pages. Modern reconstructions (the Perun-Veles battle, Mokosh's later cult, Belobog) are labelled as reconstruction or as later sources every time, never told as a surviving myth. Blogs, fan wikis, neopagan sites and AI summaries never count as a source."
+  },
+  "language": {
+    "bannedPhrases": [
+      "in today's video",
+      "let's dive in",
+      "game-changer",
+      "delve",
+      "you won't believe",
+      "smash that like button",
+      "unlock the secrets",
+      "myth busted",
+      "debunk",
+      "ancient secret"
+    ],
+    "blockedTopics": [
+      "Putin",
+      "Zelensky",
+      "Lukashenko",
+      "Kremlin",
+      "NATO",
+      "invasion"
+    ]
+  },
+  "music": {
+    "file": "niches/lore/music/lore-ambience.wav",
+    "volume": 0.1,
+    "license": "own: synthesized by scripts/music/make_ambience.py (tanpura drone, pad, temple bells), 2026-11-22 (shared with the lore niche; a placeholder until each video's own score is made)"
+  }
+}

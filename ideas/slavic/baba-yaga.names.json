@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-06",
+  "names": {
+    "Baba": {
+      "say": "bah-buh",
+      "ipa": "/ˌbɑːbə/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "From Slavic baba ('old woman'); English Wiktionary gives BAH-buh with secondary stress in the name Baba Yaga and Russian Wiktionary gives [ˈbabə] (first syllable stressed, final a reduced); Merriam-Webster, Collins, Cambridge and Britannica could not be opened, so only one English source.",
+      "sources": [
+        {"title": "Wiktionary: Baba Yaga (English)", "url": "https://en.wiktionary.org/wiki/Baba_Yaga"},
+        {"title": "Russian Wiktionary: баба-яга", "url": "https://ru.wiktionary.org/wiki/баба-яга"}
+      ]
+    },
+    "Yaga": {
+      "say": "YAH-guh",
+      "ipa": "/ˈjɑːɡə/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "English Wiktionary gives /ˌbɑːbə ˈjɑːɡə/ (main stress on Yaga's first syllable); Russian Wiktionary gives [ɪ̯ɪˈɡa], i.e. native stress falls on the second syllable (yih-GAH), so English and Russian differ in stress and no second English dictionary could be opened.",
+      "sources": [
+        {"title": "Wiktionary: Baba Yaga (English)", "url": "https://en.wiktionary.org/wiki/Baba_Yaga"},
+        {"title": "Russian Wiktionary: баба-яга", "url": "https://ru.wiktionary.org/wiki/баба-яга"}
+      ]
+    },
+    "Vasilissa": {
+      "say": "vuh-sih-LEE-suh",
+      "ipa": "[vəsʲɪˈlʲisə]",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Russian name Василиса (Vasilisa, spelled Vasilissa in older English translations); Wikipedia and Behind the Name both give the Russian stress on the third syllable (-LEE-), but neither gives an English dictionary pronunciation and a search snippet suggested some English speakers stress the first syllable.",
+      "sources": [
+        {"title": "Wikipedia: Vasilisa (name)", "url": "https://en.wikipedia.org/wiki/Vasilisa_(name)"},
+        {"title": "Behind the Name: Vasilisa", "url": "https://www.behindthename.com/name/vasilisa"}
+      ]
+    },
+    "Beautiful": {
+      "say": "BYOO-tih-ful",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (part of the tale title 'Vasilissa the Beautiful'); no web check needed.",
+      "sources": []
+    }
+  }
+}

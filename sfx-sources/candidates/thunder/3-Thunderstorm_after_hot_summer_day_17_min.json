@@ -1,0 +1,32 @@
+{
+  "target": "thunder",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/thunder/3-Thunderstorm_after_hot_summer_day_17_min.wav",
+  "seconds": 8.0,
+  "cut": "event at 159.7 s, 8.0 s long",
+  "source": {
+    "title": "File:Thunderstorm after hot summer day 17 minutes 01 of 04.ogg",
+    "query": "thunderstorm",
+    "rank": 11,
+    "seconds": 254.4,
+    "mb": 6.9,
+    "page": "https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_01_of_04.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Thunderstorm_after_hot_summer_day_17_minutes_01_of_04.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-author",
+      "PD-pdsounds.org"
+    ],
+    "author": "stephan",
+    "credit": "http://www.pdsounds.org/audio/download/279/complete_summer_storm_with_30_thunder_01of04.mp3 PDSounds description: http://www.pdsounds.org/sounds/thunderstorm_after_hot_summer_day_17_minutes_01_of_04 Transferred by F\u00e6",
+    "description": "Title Thunderstorm after hot Summer Day, 17 minutes, 01 of 04 Artist stephan Original mp3 data Length:4:14 minutes (4.86 MB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags Dir tun hinter plutonisch nullte wullacken widerzuspiegeln oder werden Toteis ihm derjenigen &lt;a href=http://www.geld-verdien",
+    "target": "thunder",
+    "file": "Thunderstorm_after_hot_summer_day_17_minutes_01_of_04.ogg",
+    "downloadedAt": "2026-12-11T03:42:35.393Z",
+    "sha256": "c188c007cdd26d2465ddae620d948123ecd787b80e48b770a01008ddfdb6591c"
+  }
+}

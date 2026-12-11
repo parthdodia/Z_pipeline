@@ -1,0 +1,3671 @@
+{
+  "note": "Written by scripts/sfx/fetch_commons.mjs: CC0 and public-domain audio on Wikimedia Commons per target. 'picked' are downloaded with --download.",
+  "searchedAt": "2026-12-11T03:40:36.196Z",
+  "targets": {
+    "rain": {
+      "kind": "bed",
+      "picked": [
+        "File:Rain (1).ogg",
+        "File:Rain and thunder.ogg",
+        "File:Rain on a veranda and t.ogg",
+        "File:Rain thunder steps.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Rain (1).ogg",
+          "query": "rain",
+          "rank": 4,
+          "seconds": 45,
+          "mb": 0.6,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_(1).ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Rain_%281%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/682/rain.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain Transferred by Fæ",
+          "description": "Title Rain Artist ezwa Original mp3 data Length:0:45 minutes (706.57 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Rain, Rainshower, Rainwater, Water Type Single Subject, Natural, Characteristic PDSounds record number 682 Comment Raining cats and dogs."
+        },
+        {
+          "title": "File:Rain and thunder.ogg",
+          "query": "rain",
+          "rank": 6,
+          "seconds": 18.9,
+          "mb": 0.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_and_thunder.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Rain_and_thunder.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "User:Caesar",
+          "credit": "Recorded by User:Caesar in Sundbyberg, Stockholm, Sweden.",
+          "description": "Recording of rain and thunder."
+        },
+        {
+          "title": "File:Rain on a veranda and t.ogg",
+          "query": "rain",
+          "rank": 8,
+          "seconds": 30,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_on_a_veranda_and_t.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Rain_on_a_veranda_and_t.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/684/rainonverandaandthunder-1.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_on_a_veranda_and_t Transferred by Fæ",
+          "description": "Title Rain on a veranda and thunder Artist ezwa Original mp3 data Length:0:30 minutes (472.7 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags peals of thunder, Rain, Rainshower, Rainwater, Thunder, Thunderbolts, thundering, Thunderstorm, Water Type Natural, Characteristic PDSounds record number 684"
+        },
+        {
+          "title": "File:Rain thunder steps.ogg",
+          "query": "rain",
+          "rank": 9,
+          "seconds": 90.3,
+          "mb": 1.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_thunder_steps.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Rain_thunder_steps.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/519/rainthundersteps.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_thunder_steps Transferred by Fæ",
+          "description": "Title Rain, thunder, steps Artist ezwa Original mp3 data Length:1:30 minutes (1.38 MB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags footsteps, Noise, Rain, Steps, Thunder, Weather Type Natural, Characteristic PDSounds record number 519 Comment Walking around,... while recording rain and thunder."
+        },
+        {
+          "title": "File:Rain thunder and birds.ogg",
+          "query": "rain",
+          "rank": 10,
+          "seconds": 134.3,
+          "mb": 2,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_thunder_and_birds.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Rain_thunder_and_birds.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/686/rainthunderandbirds.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_thunder_and_birds Transferred by Fæ",
+          "description": "Title Rain, thunder and birds Artist ezwa Original mp3 data Length:2:14 minutes (2.05 MB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Bird, bird singing, Birds, peals of thunder, Rain, Rainshower, Rainwater, Thunder, Thunderbolts, thundering, Thunderstorm, Water Type Natural, Characteristic PDSoun"
+        },
+        {
+          "title": "File:Rain against the window.ogg",
+          "query": "rain",
+          "rank": 11,
+          "seconds": 81.7,
+          "mb": 1.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Rain_against_the_window.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "cori",
+          "credit": "http://www.pdsounds.org/audio/download/600/july-rain08.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_against_the_window Transferred by Fæ",
+          "description": "Title Rain against the Window Artist cori Original mp3 data Length:1:21 minutes (1.25 MB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags England, Rain, Weather, Wind, Window Type Single Subject, Natural PDSounds record number 600 Comment A typical English summer day ... the sound of rain lashing agai"
+        },
+        {
+          "title": "File:Thunder and rain on a v.ogg",
+          "query": "rain",
+          "rank": 12,
+          "seconds": 30.2,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Thunder_and_rain_on_a_v.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Thunder_and_rain_on_a_v.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/685/rainonverandaandthunder-2.mp3 PDSounds description: http://www.pdsounds.org/sounds/thunder_and_rain_on_a_v Transferred by Fæ",
+          "description": "Title Thunder and rain on a veranda Artist ezwa Original mp3 data Length:0:30 minutes (475.55 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags peals of thunder, Rain, Rainshower, Rainwater, Thunder, Thunderbolts, thundering, Thunderstorm, Water Type Natural, Characteristic PDSounds record number 68"
+        },
+        {
+          "title": "File:Rain and thunder (1).ogg",
+          "query": "rain",
+          "rank": 13,
+          "seconds": 60.1,
+          "mb": 0.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_and_thunder_(1).ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Rain_and_thunder_%281%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/683/rainandthunder.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_and_thunder Transferred by Fæ",
+          "description": "Title Rain and thunder Artist ezwa Original mp3 data Length:1:00 minutes (942.9 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags peals of thunder, Rain, Rainshower, Rainwater, Thunder, Thunderbolts, thundering, Thunderstorm, Water Type Natural, Characteristic PDSounds record number 683 Comment Rain"
+        },
+        {
+          "title": "File:Rain thunder and other noises.ogg",
+          "query": "rain",
+          "rank": 15,
+          "seconds": 179.7,
+          "mb": 2.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_thunder_and_other_noises.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Rain_thunder_and_other_noises.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/520/rainthunderandothernoises.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_thunder_and_other_noises Transferred by Fæ",
+          "description": "Title Rain, thunder and other noises Artist ezwa Original mp3 data Length:3:00 minutes (2.75 MB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags footsteps, human voice, Rain, sneezing, Steps, Thunder, Voices, Weather Type Natural, Characteristic, Human PDSounds record number 520 Comment Rain and thund"
+        },
+        {
+          "title": "File:Light Rain Distant Thunder July 5th 2016.wav",
+          "query": "rain",
+          "rank": 22,
+          "seconds": 110.1,
+          "mb": 42.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Light_Rain_Distant_Thunder_July_5th_2016.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Light_Rain_Distant_Thunder_July_5th_2016.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "https://freesound.org/people/kvgarlic/",
+          "credit": "https://freesound.org/people/kvgarlic/sounds/349454/",
+          "description": "A peaceful, and much-needed July rain in the Midwest, USA. Marantz PMD661 and two Sennheiser ME66s were set up in deep woods recording this around 5:00 in the afternoon. Some distant thunder, and a singing bird highlight this slice of summer life in the Illinois forest. Complete with individual drop"
+        },
+        {
+          "title": "File:Cold temperatures, heavy rain, falling rocks, strong winds and glacier movement can damage the equipment.ogg",
+          "query": "heavy rain",
+          "rank": 4,
+          "seconds": 11.3,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Cold_temperatures,_heavy_rain,_falling_rocks,_strong_winds_and_glacier_movement_can_damage_the_equipment.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Cold_temperatures%2C_heavy_rain%2C_falling_rocks%2C_strong_winds_and_glacier_movement_can_damage_the_equipment.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-VOA",
+            "PD-USGov-VOA/en",
+            "PD-USGov-VOA/layout"
+          ],
+          "author": "VOA Learning English",
+          "credit": "https://learningenglish.voanews.com/a/china-s-melting-glacier-brings-visitors-concern-over-climate-change/4627742.html",
+          "description": "The script is : \"Cold temperatures, heavy rain, falling rocks, strong winds and glacier movement can damage the equipment.\""
+        },
+        {
+          "title": "File:Listening to Raindrops (1035382 - heavy loop).mp3",
+          "query": "heavy rain",
+          "rank": 6,
+          "seconds": 30,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Listening_to_Raindrops_(1035382_-_heavy_loop).mp3",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Listening_to_Raindrops_%281035382_-_heavy_loop%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/mpeg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-NASA",
+            "PD-USGov-NASA/en",
+            "PD-USGov-NASA/layout"
+          ],
+          "author": "NASA",
+          "credit": "Listening to Raindrops",
+          "description": "NASA Earth Observatory story by Jeffrey A. Nystuen and Robert Simmon"
+        },
+        {
+          "title": "File:Flea market in the rain.ogg",
+          "query": "rain on roof",
+          "rank": 2,
+          "seconds": 199.6,
+          "mb": 5.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Flea_market_in_the_rain.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Flea_market_in_the_rain.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/489/jumble+rag+market+in+rain+with+guitar+playing+vendor.mp3 PDSounds description: http://www.pdsounds.org/sounds/flea_market_in_the_rain Transferred by Fæ",
+          "description": "Title Flea Market in the Rain Artist stephan Original mp3 data Length:3:20 minutes (3.81 MB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags Crowd, Flea Market, Guitar, Jumble Market, Market, Marketer, People, Rag Fair, shopping, singing Type Natural PDSounds record number 489 Comment Rag Fair, Jumb"
+        }
+      ],
+      "skipped": {
+        "licence": 25,
+        "other": 27
+      }
+    },
+    "thunder": {
+      "kind": "shot",
+      "picked": [
+        "File:Rain thunder steps.ogg",
+        "File:Rain and thunder (1).ogg",
+        "File:Rain thunder and birds.ogg",
+        "File:Thunder and rain on a v.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Rain thunder steps.ogg",
+          "query": "thunder",
+          "rank": 13,
+          "seconds": 90.3,
+          "mb": 1.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_thunder_steps.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Rain_thunder_steps.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/519/rainthundersteps.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_thunder_steps Transferred by Fæ",
+          "description": "Title Rain, thunder, steps Artist ezwa Original mp3 data Length:1:30 minutes (1.38 MB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags footsteps, Noise, Rain, Steps, Thunder, Weather Type Natural, Characteristic PDSounds record number 519 Comment Walking around,... while recording rain and thunder."
+        },
+        {
+          "title": "File:Rain and thunder (1).ogg",
+          "query": "thunder",
+          "rank": 14,
+          "seconds": 60.1,
+          "mb": 0.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_and_thunder_(1).ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Rain_and_thunder_%281%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/683/rainandthunder.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_and_thunder Transferred by Fæ",
+          "description": "Title Rain and thunder Artist ezwa Original mp3 data Length:1:00 minutes (942.9 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags peals of thunder, Rain, Rainshower, Rainwater, Thunder, Thunderbolts, thundering, Thunderstorm, Water Type Natural, Characteristic PDSounds record number 683 Comment Rain"
+        },
+        {
+          "title": "File:Rain thunder and birds.ogg",
+          "query": "thunder",
+          "rank": 15,
+          "seconds": 134.3,
+          "mb": 2,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_thunder_and_birds.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Rain_thunder_and_birds.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/686/rainthunderandbirds.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_thunder_and_birds Transferred by Fæ",
+          "description": "Title Rain, thunder and birds Artist ezwa Original mp3 data Length:2:14 minutes (2.05 MB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Bird, bird singing, Birds, peals of thunder, Rain, Rainshower, Rainwater, Thunder, Thunderbolts, thundering, Thunderstorm, Water Type Natural, Characteristic PDSoun"
+        },
+        {
+          "title": "File:Thunder and rain on a v.ogg",
+          "query": "thunder",
+          "rank": 16,
+          "seconds": 30.2,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Thunder_and_rain_on_a_v.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Thunder_and_rain_on_a_v.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/685/rainonverandaandthunder-2.mp3 PDSounds description: http://www.pdsounds.org/sounds/thunder_and_rain_on_a_v Transferred by Fæ",
+          "description": "Title Thunder and rain on a veranda Artist ezwa Original mp3 data Length:0:30 minutes (475.55 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags peals of thunder, Rain, Rainshower, Rainwater, Thunder, Thunderbolts, thundering, Thunderstorm, Water Type Natural, Characteristic PDSounds record number 68"
+        },
+        {
+          "title": "File:Rain thunder and other noises.ogg",
+          "query": "thunder",
+          "rank": 18,
+          "seconds": 179.7,
+          "mb": 2.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_thunder_and_other_noises.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Rain_thunder_and_other_noises.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/520/rainthunderandothernoises.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_thunder_and_other_noises Transferred by Fæ",
+          "description": "Title Rain, thunder and other noises Artist ezwa Original mp3 data Length:3:00 minutes (2.75 MB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags footsteps, human voice, Rain, sneezing, Steps, Thunder, Voices, Weather Type Natural, Characteristic, Human PDSounds record number 520 Comment Rain and thund"
+        },
+        {
+          "title": "File:Severe thunderstorm warning Minnesota.ogg",
+          "query": "thunderstorm",
+          "rank": 4,
+          "seconds": 87,
+          "mb": 1.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Severe_thunderstorm_warning_Minnesota.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Severe_thunderstorm_warning_Minnesota.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-NOAA",
+            "PD-USGov-NOAA/en",
+            "PD-USGov-NOAA/lang",
+            "PD-USGov-NOAA/layout"
+          ],
+          "author": "Until It Sleeps",
+          "credit": "Author",
+          "description": "A severe thunderstorm warning issued for Minnesota."
+        },
+        {
+          "title": "File:Severe Thunderstorm Warning.ogg",
+          "query": "thunderstorm",
+          "rank": 7,
+          "seconds": 75.1,
+          "mb": 0.9,
+          "page": "https://commons.wikimedia.org/wiki/File:Severe_Thunderstorm_Warning.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Severe_Thunderstorm_Warning.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-NOAA",
+            "PD-USGov-NOAA/en",
+            "PD-USGov-NOAA/lang",
+            "PD-USGov-NOAA/layout"
+          ],
+          "author": "National Weather Service - NOAA Weather Radio",
+          "credit": "Emergency Alert System",
+          "description": "This file represents the activation of the Emergency Alert System for a Severe Thunderstorm Warning issued by the National Weather Service for the following counties: Marathon, WI, and Portage, WI."
+        },
+        {
+          "title": "File:Theres a thunderstorm coming.wav",
+          "query": "thunderstorm",
+          "rank": 8,
+          "seconds": 2.8,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Theres_a_thunderstorm_coming.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Theres_a_thunderstorm_coming.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Czechcamp",
+          "credit": "Own work",
+          "description": "Indonesian Phrases"
+        },
+        {
+          "title": "File:Thunderstorm after hot summer day 17 minutes 01 of 04.ogg",
+          "query": "thunderstorm",
+          "rank": 11,
+          "seconds": 254.4,
+          "mb": 6.9,
+          "page": "https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_01_of_04.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Thunderstorm_after_hot_summer_day_17_minutes_01_of_04.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/279/complete_summer_storm_with_30_thunder_01of04.mp3 PDSounds description: http://www.pdsounds.org/sounds/thunderstorm_after_hot_summer_day_17_minutes_01_of_04 Transferred by Fæ",
+          "description": "Title Thunderstorm after hot Summer Day, 17 minutes, 01 of 04 Artist stephan Original mp3 data Length:4:14 minutes (4.86 MB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags Dir tun hinter plutonisch nullte wullacken widerzuspiegeln oder werden Toteis ihm derjenigen &lt;a href=http://www.geld-verdien"
+        },
+        {
+          "title": "File:Thunderstorm after hot summer day 17 minutes 04 of 04.ogg",
+          "query": "thunderstorm",
+          "rank": 12,
+          "seconds": 253.9,
+          "mb": 6.9,
+          "page": "https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_04_of_04.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Thunderstorm_after_hot_summer_day_17_minutes_04_of_04.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/282/complete_summer_storm_with_30_thunder_04of04.mp3 PDSounds description: http://www.pdsounds.org/sounds/thunderstorm_after_hot_summer_day_17_minutes_04_of_04 Transferred by Fæ",
+          "description": "Title Thunderstorm after hot Summer Day, 17 minutes, 04 of 04 Artist stephan Original mp3 data Length:4:14 minutes (4.85 MB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags peals of thunder, Rain, stormy, Tempest, Thunder, thundering, Thunderstorm, Weather Type Single Subject, Natural PDSounds recor"
+        },
+        {
+          "title": "File:Thunderstorm after hot summer day 17 minutes 02 of 04.ogg",
+          "query": "thunderstorm",
+          "rank": 13,
+          "seconds": 254.4,
+          "mb": 7.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_02_of_04.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Thunderstorm_after_hot_summer_day_17_minutes_02_of_04.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/280/complete_summer_storm_with_30_thunder_02of04.mp3 PDSounds description: http://www.pdsounds.org/sounds/thunderstorm_after_hot_summer_day_17_minutes_02_of_04 Transferred by Fæ",
+          "description": "Title Thunderstorm after hot Summer Day, 17 minutes, 02 of 04 Artist stephan Original mp3 data Length:4:14 minutes (4.86 MB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags peals of thunder, Rain, stormy, Tempest, Thunder, thundering, Thunderstorm, Weather Type Single Subject, Natural PDSounds recor"
+        },
+        {
+          "title": "File:Thunderstorm after hot summer day 17 minutes 03 of 04.ogg",
+          "query": "thunderstorm",
+          "rank": 14,
+          "seconds": 254.4,
+          "mb": 7.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_03_of_04.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Thunderstorm_after_hot_summer_day_17_minutes_03_of_04.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/281/complete_summer_storm_with_30_thunder_03of04.mp3 PDSounds description: http://www.pdsounds.org/sounds/thunderstorm_after_hot_summer_day_17_minutes_03_of_04 Transferred by Fæ",
+          "description": "Title Thunderstorm after hot Summer Day, 17 minutes, 03 of 04 Artist stephan Original mp3 data Length:4:14 minutes (4.86 MB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags peals of thunder, Rain, stormy, Tempest, Thunder, thundering, Thunderstorm, Weather Type Single Subject, Natural PDSounds recor"
+        }
+      ],
+      "skipped": {
+        "licence": 26,
+        "other": 27
+      }
+    },
+    "river": {
+      "kind": "bed",
+      "picked": [
+        "File:433589 jackthemurray stream-river-water-up-close.wav",
+        "File:Shallow small river with stony riverbed.ogg",
+        "File:Swale.ogg",
+        "File:Hemlock stream.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:433589 jackthemurray stream-river-water-up-close.wav",
+          "query": "river water",
+          "rank": 1,
+          "seconds": 68.9,
+          "mb": 19.8,
+          "page": "https://commons.wikimedia.org/wiki/File:433589_jackthemurray_stream-river-water-up-close.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/433589_jackthemurray_stream-river-water-up-close.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "jackthemurray",
+          "credit": "https://freesound.org/people/jackthemurray/sounds/433589/",
+          "description": "Soft stream flowing water"
+        },
+        {
+          "title": "File:Shallow small river with stony riverbed.ogg",
+          "query": "river water",
+          "rank": 2,
+          "seconds": 17.9,
+          "mb": 0.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Shallow_small_river_with_stony_riverbed.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Shallow_small_river_with_stony_riverbed.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/99/river.mp3 PDSounds description: http://www.pdsounds.org/sounds/shallow_small_river_with_stony_riverbed Transferred by Fæ",
+          "description": "Title shallow small river with stony riverbed Artist stephan Original mp3 data Length:0:18 minutes (353.62 KB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags gargling, gurgling, gushing, Noise, River Type Single Subject, Natural PDSounds record number 99 Comment Recording a small sized \"wild\" river"
+        },
+        {
+          "title": "File:Swale.ogg",
+          "query": "river water",
+          "rank": 14,
+          "seconds": 31,
+          "mb": 1.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Swale.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Swale.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Ksd5",
+          "credit": "Own work",
+          "description": "Small swale trickling into a stream."
+        },
+        {
+          "title": "File:Hemlock stream.ogg",
+          "query": "river water",
+          "rank": 15,
+          "seconds": 19.5,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Hemlock_stream.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Hemlock_stream.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Dirtslayer",
+          "credit": "wav file - Minolta G400 mic, ogg file from Audacity",
+          "description": "Sound of a stream trickling by a hemlock, Terrace, BC, CA"
+        },
+        {
+          "title": "File:Water Queen by Homer Denney (1906).ogg",
+          "query": "river water",
+          "rank": 24,
+          "seconds": 136.1,
+          "mb": 2.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Water_Queen_by_Homer_Denney_(1906).ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Water_Queen_by_Homer_Denney_%281906%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-US-expired",
+            "PD-US-expired-text",
+            "PD-US-expired/en",
+            "PD-US-expired/layout",
+            "PD-old-auto-expired",
+            "PD/1923"
+          ],
+          "author": "Homer Denney",
+          "credit": "YouTube: Water Queen by Homer Denney (1906) – View/save archived versions on archive.org",
+          "description": "Original listing and sheet music here: https://musescore.com/user/36482158/scores/30221906?from=youtube_share Homer Denney (1885-1975) was a great ragtime writer from Cincinnati. For years he played the calliope and piano aboard the river steamboat \"Island Queen\", which this rag is probably named fo"
+        },
+        {
+          "title": "File:Rep. Vance McAllister on Increasing the Mississippi River MRT.flac",
+          "query": "river water",
+          "rank": 25,
+          "seconds": 44.5,
+          "mb": 6.7,
+          "page": "https://commons.wikimedia.org/wiki/File:Rep._Vance_McAllister_on_Increasing_the_Mississippi_River_MRT.flac",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Rep._Vance_McAllister_on_Increasing_the_Mississippi_River_MRT.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/flac",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-CSPAN",
+            "PD-CSPAN/en",
+            "PD-CSPAN/layout",
+            "PD-Layout"
+          ],
+          "author": "United States House of Representatives",
+          "credit": "House Session",
+          "description": "The House debated under suspension of the rules H.R. 803, a bill that would reauthorize and overhaul a 1998 federal job training programs law that expired in 2003. Members then began general debate on an energy and water development spending bill, followed by debate on amendments to the bill. (4-sec"
+        },
+        {
+          "title": "File:Vojníkov, 3. jez, středa.ogg",
+          "query": "river water",
+          "rank": 29,
+          "seconds": 307.4,
+          "mb": 7.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Vojn%C3%ADkov,_3._jez,_st%C5%99eda.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Vojn%C3%ADkov%2C_3._jez%2C_st%C5%99eda.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-ineligible",
+            "PD-ineligible/en",
+            "PD-ineligible/layout"
+          ],
+          "author": "Juandev",
+          "credit": "Own work",
+          "description": "Recording of river spec at wier at Otava River."
+        },
+        {
+          "title": "File:Mating call of a male Tokay gecko (Gekko gecko).ogg",
+          "query": "river water",
+          "rank": 30,
+          "seconds": 29.3,
+          "mb": 0.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Mating_call_of_a_male_Tokay_gecko_(Gekko_gecko).ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Mating_call_of_a_male_Tokay_gecko_%28Gekko_gecko%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Richard Ling &lt;wikipedia@rling.com&gt;",
+          "credit": "Bokeo, northern Laos",
+          "description": "The mating call of a male Tokay Gecko (Gekko gecko). Recorded on the bank of the Mekong River, about 2.5km north of Huay Xai, Bokeo province, northern Laos, just after nightfall, using the built-in microphone of a Canon G7 digital camera."
+        },
+        {
+          "title": "File:363120 fractalstudios water-trickle.wav",
+          "query": "stream water",
+          "rank": 2,
+          "seconds": 32.9,
+          "mb": 5.8,
+          "page": "https://commons.wikimedia.org/wiki/File:363120_fractalstudios_water-trickle.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/363120_fractalstudios_water-trickle.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "FractalStudios",
+          "credit": "https://freesound.org/people/FractalStudios/sounds/363120/",
+          "description": "A small burn trickling through a wooded area. Recorded on a Zoom H1."
+        },
+        {
+          "title": "File:Other devices measure water flow in streams fed by melted ice.ogg",
+          "query": "stream water",
+          "rank": 7,
+          "seconds": 6.6,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Other_devices_measure_water_flow_in_streams_fed_by_melted_ice.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Other_devices_measure_water_flow_in_streams_fed_by_melted_ice.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-VOA",
+            "PD-USGov-VOA/en",
+            "PD-USGov-VOA/layout"
+          ],
+          "author": "VOA Learning English",
+          "credit": "https://learningenglish.voanews.com/a/china-s-melting-glacier-brings-visitors-concern-over-climate-change/4627742.html",
+          "description": "The script is : \"Other devices measure water flow in streams fed by melted ice.\""
+        },
+        {
+          "title": "File:Water flowing pouring trickling.ogg",
+          "query": "stream water",
+          "rank": 8,
+          "seconds": 96.3,
+          "mb": 4.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Water_flowing_pouring_trickling.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Water_flowing_pouring_trickling.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/221/water_from_basin_to_bucket.mp3 PDSounds description: http://www.pdsounds.org/sounds/water_flowing_pouring_trickling Transferred by Fæ",
+          "description": "Title Water flowing, pouring, trickling Artist stephan Original mp3 data Length:1:24 minutes (2.58 MB) Format:MP3 Stereo 44kHz 256Kbps (CBR) User tags Bath, Bucket, dripping, flowing, gushing, pouring, rippling, Rivulet, streaming, trickling, Water Type Single Subject, Natural PDSounds record number"
+        },
+        {
+          "title": "File:Down by the Old Mill Stream (1911 recording).mp3",
+          "query": "stream water",
+          "rank": 12,
+          "seconds": 167.7,
+          "mb": 5.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Down_by_the_Old_Mill_Stream_(1911_recording).mp3",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Down_by_the_Old_Mill_Stream_%281911_recording%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/mpeg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-US-expired-text",
+            "PD-US-record-expired",
+            "PD-US-record-expired-text",
+            "PD-US-record-expired/en",
+            "PD-US-record-expired/layout",
+            "PD-old-X-expired",
+            "PD-old-auto-expired",
+            "PD-old-text"
+          ],
+          "author": "Recording: Brunswick Quartette Composition: Tell Taylor",
+          "credit": "Library of Congress",
+          "description": "Recorded in 1911 by the Brunswick Quartette. Recording Catalog Number A1047 Recording Matrix Number 19410 (Matrix ID)"
+        },
+        {
+          "title": "File:China plans to create snow there and block streams to increase the amount of water in the air, which slows melting.ogg",
+          "query": "stream water",
+          "rank": 13,
+          "seconds": 11.9,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:China_plans_to_create_snow_there_and_block_streams_to_increase_the_amount_of_water_in_the_air,_which_slows_melting.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/China_plans_to_create_snow_there_and_block_streams_to_increase_the_amount_of_water_in_the_air%2C_which_slows_melting.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-VOA",
+            "PD-USGov-VOA/en",
+            "PD-USGov-VOA/layout"
+          ],
+          "author": "VOA Learning English",
+          "credit": "https://learningenglish.voanews.com/a/china-s-melting-glacier-brings-visitors-concern-over-climate-change/4627742.html",
+          "description": "The script is : \"Johnson said, “Depending on how it melts, a lot of the freshwater will be leaving the region for the ocean, which will have severe impacts on water and food security.\"\""
+        },
+        {
+          "title": "File:Rep. Mo Brooks on his Prostate Cancer.ogg",
+          "query": "stream water",
+          "rank": 22,
+          "seconds": 291,
+          "mb": 4.9,
+          "page": "https://commons.wikimedia.org/wiki/File:Rep._Mo_Brooks_on_his_Prostate_Cancer.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Rep._Mo_Brooks_on_his_Prostate_Cancer.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-CSPAN",
+            "PD-CSPAN/en",
+            "PD-CSPAN/layout",
+            "PD-Layout"
+          ],
+          "author": "United States House of Representatives",
+          "credit": "Morning Hour",
+          "description": "The House met for Morning Hour, with members permitted to speak on any topic."
+        },
+        {
+          "title": "File:Salt Creek vbr.ogg",
+          "query": "stream water",
+          "rank": 27,
+          "seconds": 291.8,
+          "mb": 13.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Salt_Creek_vbr.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Salt_Creek_vbr.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author"
+          ],
+          "author": "The Rogue Bluegrass Band",
+          "credit": "Archive.org - The Rogue Bluegrass Band - converted from variable bitrate .mp3 to .ogg using Audacity",
+          "description": "The Rogue Bluegrass Band - Live at Mississippi Pizza"
+        },
+        {
+          "title": "File:Rep. Jack Brooks Opens Debate on the Flag Protection Act.ogg",
+          "query": "stream water",
+          "rank": 30,
+          "seconds": 366.8,
+          "mb": 4.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Rep._Jack_Brooks_Opens_Debate_on_the_Flag_Protection_Act.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Rep._Jack_Brooks_Opens_Debate_on_the_Flag_Protection_Act.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-CSPAN",
+            "PD-CSPAN/en",
+            "PD-CSPAN/layout",
+            "PD-Layout"
+          ],
+          "author": "United States House of Representatives",
+          "credit": "Flag Protection Act Debate",
+          "description": "House members debated the U.S. Flag Protection Act."
+        }
+      ],
+      "skipped": {
+        "licence": 27,
+        "other": 56
+      }
+    },
+    "fire": {
+      "kind": "bed",
+      "picked": [
+        "File:Bones breaking wood fire ice crackling.ogg",
+        "File:Illinois Brass Band - 09 - De Falla Ritual Fire Dance.ogg",
+        "File:The Washington Place Fire by Rosey Safran, read by Nullifidian for LibriVox (2011).ogg",
+        "File:Fire Call.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Bones breaking wood fire ice crackling.ogg",
+          "query": "fire crackling",
+          "rank": 1,
+          "seconds": 74.1,
+          "mb": 2.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Bones_breaking_wood_fire_ice_crackling.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Bones_breaking_wood_fire_ice_crackling.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/201/bone_fire_ice_breaking_crackling_crushing_splintering.mp3 PDSounds description: http://www.pdsounds.org/sounds/bones_breaking_wood_fire_ice_crackling Transferred by Fæ",
+          "description": "Title Bones breaking, Wood, Fire, Ice crackling Artist stephan Original mp3 data Length:1:14 minutes (1.98 MB) Format:MP3 Stereo 44kHz 224Kbps (CBR) User tags Bones, breaking, cracking, crackling, eating, Egg, Fire, hatching, Horror, Ice, Skeleton, splintering, Wood Type Single Subject, Characterist"
+        },
+        {
+          "title": "File:Illinois Brass Band - 09 - De Falla Ritual Fire Dance.ogg",
+          "query": "campfire",
+          "rank": 10,
+          "seconds": 209.9,
+          "mb": 4,
+          "page": "https://commons.wikimedia.org/wiki/File:Illinois_Brass_Band_-_09_-_De_Falla_Ritual_Fire_Dance.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Illinois_Brass_Band_-_09_-_De_Falla_Ritual_Fire_Dance.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Illinois Brass Band",
+          "credit": "De Falla, Ritual Fire Dance by Illinois Brass Band",
+          "description": "De Falla, Ritual Fire Dance by Illinois Brass Band"
+        },
+        {
+          "title": "File:The Washington Place Fire by Rosey Safran, read by Nullifidian for LibriVox (2011).ogg",
+          "query": "campfire",
+          "rank": 15,
+          "seconds": 488.8,
+          "mb": 5.1,
+          "page": "https://commons.wikimedia.org/wiki/File:The_Washington_Place_Fire_by_Rosey_Safran,_read_by_Nullifidian_for_LibriVox_(2011).ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/The_Washington_Place_Fire_by_Rosey_Safran%2C_read_by_Nullifidian_for_LibriVox_%282011%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "Iffile",
+            "Ifimage",
+            "Infobox template tag"
+          ],
+          "author": "Rosey Safran (author), Nullifidian (narrator)",
+          "credit": "[1] &amp; [2] originally in The Independent, April 20, 1911, No. 3255, archived in Volume 70, page 840.",
+          "description": "\"The Washington Place Fire\" by Rosey Safran. From LibriVox: Short Nonfiction Collection Vol. 021, read by Nullifidian, 2011. About the Triangle Shirtwaist Factory fire"
+        },
+        {
+          "title": "File:Fire Call.ogg",
+          "query": "campfire",
+          "rank": 18,
+          "seconds": 17.6,
+          "mb": 0.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Fire_Call.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Fire_Call.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-Military-Marines",
+            "PD-USGov-Military-Marines/en",
+            "PD-USGov-Military-Marines/lang",
+            "PD-USGov-Military-Marines/layout"
+          ],
+          "author": "Sgt. Codie Lynn Williams, U.S. Marine Corps",
+          "credit": "Ceremonial Music from the U.S. Marine Band",
+          "description": "The bugle call \"Fire Call\", performed by Sergeant Codie Lynn Williams of Dallas, ceremonial bugler for Marine Barracks Washington, on a Soprano bugle in G and according to the Marine Corps Band Manual."
+        },
+        {
+          "title": "File:Dry grass burning in open fireplace.ogg",
+          "query": "fireplace",
+          "rank": 16,
+          "seconds": 25.5,
+          "mb": 0.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Dry_grass_burning_in_open_fireplace.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/303/dry_grass_burning_in_open_fireplace.mp3 PDSounds description: http://www.pdsounds.org/sounds/dry_grass_burning_in_open_fireplace Transferred by Fæ",
+          "description": "Title Dry grass burning in open fireplace Artist ezwa Original mp3 data Length:0:25 minutes (701.27 KB) Format:MP3 Mono 44kHz 224Kbps (CBR) User tags Chimney, Fire, Fireplace, Grass, Open Fireplace Type Single Subject, Natural, Characteristic PDSounds record number 303 Comment Burning dry grass from"
+        }
+      ],
+      "skipped": {
+        "licence": 12,
+        "other": 62
+      }
+    },
+    "wind": {
+      "kind": "bed",
+      "picked": [
+        "File:Howling wind.ogg",
+        "File:Cold temperatures, heavy rain, falling rocks, strong winds and glacier movement can damage the equipment.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Howling wind.ogg",
+          "query": "wind howling",
+          "rank": 1,
+          "seconds": 128.3,
+          "mb": 1.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Howling_wind.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Tvabutzku1234",
+          "credit": "Own work",
+          "description": "The wind is howling in a building"
+        },
+        {
+          "title": "File:The wind is very strong today.wav",
+          "query": "strong wind",
+          "rank": 2,
+          "seconds": 2.9,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:The_wind_is_very_strong_today.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/The_wind_is_very_strong_today.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Czechcamp",
+          "credit": "Own work",
+          "description": "Indonesian Phrases"
+        },
+        {
+          "title": "File:Cold temperatures, heavy rain, falling rocks, strong winds and glacier movement can damage the equipment.ogg",
+          "query": "strong wind",
+          "rank": 3,
+          "seconds": 11.3,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Cold_temperatures,_heavy_rain,_falling_rocks,_strong_winds_and_glacier_movement_can_damage_the_equipment.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Cold_temperatures%2C_heavy_rain%2C_falling_rocks%2C_strong_winds_and_glacier_movement_can_damage_the_equipment.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-VOA",
+            "PD-USGov-VOA/en",
+            "PD-USGov-VOA/layout"
+          ],
+          "author": "VOA Learning English",
+          "credit": "https://learningenglish.voanews.com/a/china-s-melting-glacier-brings-visitors-concern-over-climate-change/4627742.html",
+          "description": "The script is : \"Cold temperatures, heavy rain, falling rocks, strong winds and glacier movement can damage the equipment.\""
+        }
+      ],
+      "skipped": {
+        "licence": 21,
+        "other": 24
+      }
+    },
+    "night": {
+      "kind": "bed",
+      "picked": [
+        "File:Grasshoppers.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Grasshoppers.ogg",
+          "query": "katydid",
+          "rank": 18,
+          "seconds": 17.1,
+          "mb": 0.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Grasshoppers.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Grasshoppers.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Mysid",
+          "credit": "Own recording.",
+          "description": "Several unidentified grasshoppers stridulating. Jackdaws and Magpies can be heard in the background, as well as a bell. Recorder in Southern Finland in July 2007. These are rather bush-crickets (Tettigoniidae) --GillesSM (talk) 03:40, 6 December 2011 (UTC)"
+        }
+      ],
+      "skipped": {
+        "licence": 29,
+        "other": 31
+      }
+    },
+    "birds": {
+      "kind": "bed",
+      "picked": [
+        "File:20090610 0 ambience.ogg",
+        "File:Pseudacris triseriata chorus.wav",
+        "File:Réveil des oiseaux.ogg",
+        "File:Waidachswald Oberschefflenz Abend 20250616 2005.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:20090610 0 ambience.ogg",
+          "query": "dawn chorus",
+          "rank": 19,
+          "seconds": 123.4,
+          "mb": 3.5,
+          "page": "https://commons.wikimedia.org/wiki/File:20090610_0_ambience.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/20090610_0_ambience.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "nille",
+          "credit": "http://www.pdsounds.org/audio/download/707/20090610_0.mp3 PDSounds description: http://www.pdsounds.org/sounds/20090610_0_ambience Transferred by Fæ",
+          "description": "Title forest ambience Artist nille Original mp3 data Length:2:03 minutes (4.71 MB) Format:MP3 Stereo 44kHz 320Kbps (CBR) User tags Ambience, ambient, ambient noise, Birds, crow, Forest, Insect, jungle in costa rica, Nature, raven, tree, Wind, wind noise, Woods Type Natural PDSounds record number 707"
+        },
+        {
+          "title": "File:Pseudacris triseriata chorus.wav",
+          "query": "dawn chorus",
+          "rank": 22,
+          "seconds": 30.5,
+          "mb": 5.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Pseudacris_triseriata_chorus.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Pseudacris_triseriata_chorus.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Dawn VanDeman",
+          "credit": "https://www.inaturalist.org/observations/9969720",
+          "description": "Western Chorus frogs in full chorus"
+        },
+        {
+          "title": "File:Réveil des oiseaux.ogg",
+          "query": "dawn chorus",
+          "rank": 23,
+          "seconds": 174.9,
+          "mb": 10.6,
+          "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9veil_des_oiseaux.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/R%C3%A9veil_des_oiseaux.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Joseph Sardin",
+          "credit": "Réveil des oiseaux",
+          "description": "A large flock of House Sparrows, various pigeons, and other birds calling in the morning"
+        },
+        {
+          "title": "File:Waidachswald Oberschefflenz Abend 20250616 2005.ogg",
+          "query": "birdsong forest",
+          "rank": 7,
+          "seconds": 191.5,
+          "mb": 3.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Waidachswald_Oberschefflenz_Abend_20250616_2005.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Waidachswald_Oberschefflenz_Abend_20250616_2005.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Evillan",
+          "credit": "Own work",
+          "description": "In the Waidachs Forest near Oberschefflenz, summer evening, birdsong and other sounds; June 2025"
+        },
+        {
+          "title": "File:Birds singing in garden.ogg",
+          "query": "birds singing",
+          "rank": 1,
+          "seconds": 49.5,
+          "mb": 0.7,
+          "page": "https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Birds_singing_in_garden.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/128/bird_sings_in_the_afternoon.mp3 PDSounds description: http://www.pdsounds.org/sounds/birds_singing_in_garden Transferred by Fæ",
+          "description": "Title birds singing in garden Artist ezwa Original mp3 data Length:0:49 minutes (777.19 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Afternoon, Bird, Birdsong, Countryside, singing, Spring, sunny, twittering Type Single Subject, Natural PDSounds record number 128 Comment Bird singing on a sunny"
+        },
+        {
+          "title": "File:Bird singing.ogg",
+          "query": "birds singing",
+          "rank": 4,
+          "seconds": 62.6,
+          "mb": 0.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Bird_singing.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Bird_singing.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "jc",
+          "credit": "http://www.pdsounds.org/audio/download/604/bird_sound.mp3 PDSounds description: http://www.pdsounds.org/sounds/bird_singing Transferred by Fæ",
+          "description": "Title Bird singing Artist jc Original mp3 data Length:1:03 minutes (981.68 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Bird, Birds, Birdsong, singing Type Natural PDSounds record number 604 Comment bird in front of window, singing at 5AM."
+        },
+        {
+          "title": "File:Birds on Vieux Limoilou, Québec ville.wav",
+          "query": "birds singing",
+          "rank": 22,
+          "seconds": 398.5,
+          "mb": 70.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Birds_on_Vieux_Limoilou,_Qu%C3%A9bec_ville.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Birds_on_Vieux_Limoilou%2C_Qu%C3%A9bec_ville.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Wilfredo Rodríguez (Wilfredor)",
+          "credit": "Own work",
+          "description": "Birds singing during rain in Vieux-Limoilou, Quebec City, Canada."
+        },
+        {
+          "title": "File:Propeller plane and birds singing.ogg",
+          "query": "birds singing",
+          "rank": 26,
+          "seconds": 55.8,
+          "mb": 0.7,
+          "page": "https://commons.wikimedia.org/wiki/File:Propeller_plane_and_birds_singing.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Propeller_plane_and_birds_singing.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/127/propeller_plane_and_birds_singing.mp3 PDSounds description: http://www.pdsounds.org/sounds/propeller_plane_and_birds_singing Transferred by Fæ",
+          "description": "Title Propeller plane and birds singing Artist ezwa Original mp3 data Length:0:56 minutes (875.55 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Birds, Birdsong, flying, Plane, Propeller, Sky Type Natural PDSounds record number 127 Comment Sitting in the garden on a sunny Sunday afternoon, in the"
+        },
+        {
+          "title": "File:Gentle breeze and birds singing.ogg",
+          "query": "birds singing",
+          "rank": 27,
+          "seconds": 32.5,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Gentle_breeze_and_birds_singing.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Gentle_breeze_and_birds_singing.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/129/wind_and_birds_singing.mp3 PDSounds description: http://www.pdsounds.org/sounds/gentle_breeze_and_birds_singing Transferred by Fæ",
+          "description": "Title Gentle breeze with a Blackcap Sylvia atricapilla and a Chaffinch Fringilla coelebs singing Artist ezwa Original mp3 data Length:0:33 minutes (512.7 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Ambience, Birds, Birdsong, Breeze, Countryside, Garden, Wind Type Natural PDSounds record number"
+        },
+        {
+          "title": "File:Breeze birds and geese.ogg",
+          "query": "birds singing",
+          "rank": 28,
+          "seconds": 62.7,
+          "mb": 0.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Breeze_birds_and_geese.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Breeze_birds_and_geese.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/302/breeze_birds_and_geese.mp3 PDSounds description: http://www.pdsounds.org/sounds/breeze_birds_and_geese Transferred by Fæ",
+          "description": "Title Breeze, birds and geese Artist ezwa Original mp3 data Length:1:03 minutes (1.68 MB) Format:MP3 Mono 44kHz 224Kbps (CBR) User tags Birds, Birdsong, Breeze, Geese, Wind Type Natural PDSounds record number 302 Comment Belgian countryside garden. Slight breeze on a sunny afternoon with birds singi"
+        }
+      ],
+      "skipped": {
+        "licence": 23,
+        "other": 34
+      }
+    },
+    "waves": {
+      "kind": "bed",
+      "picked": [
+        "File:Life on the Ocean Wave.wav",
+        "File:Sine Wave 60Hz 30s.ogg",
+        "File:Sine Wave 20Hz 30s.ogg",
+        "File:Sine Wave 10Hz 30s.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Life on the Ocean Wave.wav",
+          "query": "ocean waves",
+          "rank": 1,
+          "seconds": 57.9,
+          "mb": 11.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Life_on_the_Ocean_Wave.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Life_on_the_Ocean_Wave.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-DOT",
+            "PD-USGov-DOT/en",
+            "PD-USGov-DOT/lang",
+            "PD-USGov-DOT/layout"
+          ],
+          "author": "U.S. Merchant Marine Academy Band",
+          "credit": "http://www.usmma.edu/band/sounds",
+          "description": "\"Life on the Ocean Wave\" performed by the U.S. Merchant Marine Academy Band"
+        },
+        {
+          "title": "File:Square-wave-220-hz-5-seconds.wav",
+          "query": "ocean waves",
+          "rank": 2,
+          "seconds": 5,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Square-wave-220-hz-5-seconds.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Square-wave-220-hz-5-seconds.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Sisima70",
+          "credit": "Own work",
+          "description": "A square wave in 220 Hz, to be the same frequency as other example waves"
+        },
+        {
+          "title": "File:Sine Wave 60Hz 30s.ogg",
+          "query": "ocean waves",
+          "rank": 3,
+          "seconds": 27.5,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Sine_Wave_60Hz_30s.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Sine_Wave_60Hz_30s.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Inductiveload",
+          "credit": "Own work",
+          "description": "A pure sinusoidal tone of frequency 60Hz and duration 30 seconds. Generated with Mathematica, then converted to Ogg Vorbis with MeowMultiSound. Normalised to −3dB."
+        },
+        {
+          "title": "File:Sine Wave 20Hz 30s.ogg",
+          "query": "ocean waves",
+          "rank": 4,
+          "seconds": 27.7,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Sine_Wave_20Hz_30s.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Sine_Wave_20Hz_30s.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Inductiveload",
+          "credit": "Own work",
+          "description": "A pure sinusoidal tone of frequency 20Hz and duration 30 seconds. Generated with Mathematica, then converted to Ogg Vorbis with MeowMultiSound. Normalised to −3dB."
+        },
+        {
+          "title": "File:Sine Wave 10Hz 30s.ogg",
+          "query": "ocean waves",
+          "rank": 5,
+          "seconds": 27.5,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Sine_Wave_10Hz_30s.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Sine_Wave_10Hz_30s.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Inductiveload",
+          "credit": "Own work",
+          "description": "A pure sinusoidal tone of frequency 10Hz and duration 30 seconds. Generated with Mathematica, then converted to Ogg Vorbis with MeowMultiSound. Normalised to −3dB."
+        },
+        {
+          "title": "File:Sine Wave 80Hz 30s.ogg",
+          "query": "ocean waves",
+          "rank": 6,
+          "seconds": 27.2,
+          "mb": 0,
+          "page": "https://commons.wikimedia.org/wiki/File:Sine_Wave_80Hz_30s.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Sine_Wave_80Hz_30s.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Inductiveload",
+          "credit": "Own work",
+          "description": "A pure sinusoidal tone of frequency 80Hz and duration 30 seconds. Generated with Mathematica, then converted to Ogg Vorbis with MeowMultiSound. Normalised to −3dB."
+        },
+        {
+          "title": "File:Sine Wave 100Hz 30s.ogg",
+          "query": "ocean waves",
+          "rank": 7,
+          "seconds": 27,
+          "mb": 0,
+          "page": "https://commons.wikimedia.org/wiki/File:Sine_Wave_100Hz_30s.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Sine_Wave_100Hz_30s.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Inductiveload",
+          "credit": "Own work",
+          "description": "A pure sinusoidal tone of frequency 100Hz and duration 30 seconds. Generated with Mathematica, then converted to Ogg Vorbis with MeowMultiSound. Normalised to −3dB."
+        },
+        {
+          "title": "File:Sine Wave 70Hz 30s.ogg",
+          "query": "ocean waves",
+          "rank": 8,
+          "seconds": 27.3,
+          "mb": 0,
+          "page": "https://commons.wikimedia.org/wiki/File:Sine_Wave_70Hz_30s.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Sine_Wave_70Hz_30s.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Inductiveload",
+          "credit": "Own work",
+          "description": "A pure sinusoidal tone of frequency 70Hz and duration 30 seconds. Generated with Mathematica, then converted to Ogg Vorbis with MeowMultiSound. Normalised to −3dB."
+        },
+        {
+          "title": "File:Sine Wave 90Hz 30s.ogg",
+          "query": "ocean waves",
+          "rank": 9,
+          "seconds": 27.1,
+          "mb": 0,
+          "page": "https://commons.wikimedia.org/wiki/File:Sine_Wave_90Hz_30s.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Sine_Wave_90Hz_30s.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Inductiveload",
+          "credit": "Own work",
+          "description": "A pure sinusoidal tone of frequency 90Hz and duration 30 seconds. Generated with Mathematica, then converted to Ogg Vorbis with MeowMultiSound. Normalised to −3dB."
+        },
+        {
+          "title": "File:Sine Wave 30Hz 30s.ogg",
+          "query": "ocean waves",
+          "rank": 10,
+          "seconds": 27.8,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Sine_Wave_30Hz_30s.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Sine_Wave_30Hz_30s.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Inductiveload",
+          "credit": "Own work",
+          "description": "A pure sinusoidal tone of frequency 30Hz and duration 30 seconds. Generated with Mathematica, then converted to Ogg Vorbis with MeowMultiSound. Normalised to −3dB."
+        },
+        {
+          "title": "File:Sine Wave 50Hz 30s.ogg",
+          "query": "ocean waves",
+          "rank": 11,
+          "seconds": 27.7,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Sine_Wave_50Hz_30s.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Sine_Wave_50Hz_30s.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Inductiveload",
+          "credit": "Own work",
+          "description": "A pure sinusoidal tone of frequency 50Hz and duration 30 seconds. Generated with Mathematica, then converted to Ogg Vorbis with MeowMultiSound. Normalised to −3dB."
+        },
+        {
+          "title": "File:Sine Wave 40Hz 30s.ogg",
+          "query": "ocean waves",
+          "rank": 12,
+          "seconds": 27.1,
+          "mb": 0,
+          "page": "https://commons.wikimedia.org/wiki/File:Sine_Wave_40Hz_30s.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Sine_Wave_40Hz_30s.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Inductiveload",
+          "credit": "Own work",
+          "description": "A pure sinusoidal tone of frequency 40Hz and duration 30 seconds. Generated with Mathematica, then converted to Ogg Vorbis with MeowMultiSound. Normalised to −3dB."
+        },
+        {
+          "title": "File:Square wave 1000.ogg",
+          "query": "ocean waves",
+          "rank": 14,
+          "seconds": 5,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Square_wave_1000.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Square_wave_1000.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-ineligible",
+            "PD-ineligible/en",
+            "PD-ineligible/layout"
+          ],
+          "author": null,
+          "credit": null,
+          "description": null
+        },
+        {
+          "title": "File:Recording of the Wave Organ, San Francisco, in September 2011.ogg",
+          "query": "ocean waves",
+          "rank": 19,
+          "seconds": 60.9,
+          "mb": 0.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Recording_of_the_Wave_Organ,_San_Francisco,_in_September_2011.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Recording_of_the_Wave_Organ%2C_San_Francisco%2C_in_September_2011.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Srimech",
+          "credit": "I recorded this with my smartphone in September 2011.",
+          "description": "This is an audio recording of the w:Wave Organ made on a HTC Hero smartphone in September 2011."
+        },
+        {
+          "title": "File:Square wave 3500.ogg",
+          "query": "ocean waves",
+          "rank": 26,
+          "seconds": 5,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Square_wave_3500.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Square_wave_3500.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-user-w",
+            "PD-user-w/en",
+            "PD-user-w/layout"
+          ],
+          "author": "User:Forgotpoland",
+          "credit": "http://en.wikipedia.org/wiki/File:Square_wave_3500.ogg",
+          "description": "5 seconds of a 3500 Hz square wave. Generated by Audacity 1.3 Beta. Normalized to -3 dB. No dithering."
+        },
+        {
+          "title": "File:880 Sine wave.ogg",
+          "query": "ocean waves",
+          "rank": 30,
+          "seconds": 10,
+          "mb": 0,
+          "page": "https://commons.wikimedia.org/wiki/File:880_Sine_wave.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/880_Sine_wave.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Ubershmekel",
+          "credit": "Own work",
+          "description": "Sine wave 880 Hertz A note"
+        },
+        {
+          "title": "File:On a pebble beach.ogg",
+          "query": "surf beach",
+          "rank": 1,
+          "seconds": 40.4,
+          "mb": 1.2,
+          "page": "https://commons.wikimedia.org/wiki/File:On_a_pebble_beach.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/On_a_pebble_beach.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "earthcalling",
+          "credit": "http://www.pdsounds.org/audio/download/343/pebblebeach.mp3 PDSounds description: http://www.pdsounds.org/sounds/on_a_pebble_beach Transferred by Fæ",
+          "description": "Title On a pebble beach Artist earthcalling Original mp3 data Length:0:40 minutes (634.74 KB) Format:MP3 Stereo 44kHz 128Kbps (CBR) User tags Beach, breaking waves, Doves, Pebbles, Shore, Surf, Water, Waves Type Natural PDSounds record number 343 Comment Various sounds on a pebble beach. A stone thr"
+        },
+        {
+          "title": "File:1760 Sine wave.ogg",
+          "query": "sea waves",
+          "rank": 29,
+          "seconds": 10,
+          "mb": 0,
+          "page": "https://commons.wikimedia.org/wiki/File:1760_Sine_wave.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/1760_Sine_wave.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Ubershmekel",
+          "credit": "Own work",
+          "description": "Sine wave 1760 Hertz A note"
+        },
+        {
+          "title": "File:55 Sine wave.ogg",
+          "query": "sea waves",
+          "rank": 30,
+          "seconds": 10,
+          "mb": 0,
+          "page": "https://commons.wikimedia.org/wiki/File:55_Sine_wave.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/55_Sine_wave.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Ubershmekel",
+          "credit": "Own work",
+          "description": "Sine wave 55 Hertz A note"
+        }
+      ],
+      "skipped": {
+        "licence": 25,
+        "other": 31
+      }
+    },
+    "gallop": {
+      "kind": "bed",
+      "picked": [
+        "File:Six Horses Galloping By.ogg",
+        "File:Robert Browning recites \"How They Brought The Good News From Ghent To Aix\".ogg",
+        "File:Derpy hooves neutral 1747377367929 variation1.wav",
+        "File:Derpy hooves neutral 1747377367364 variation0.wav"
+      ],
+      "found": [
+        {
+          "title": "File:Six Horses Galloping By.ogg",
+          "query": "horse gallop",
+          "rank": 5,
+          "seconds": 25.2,
+          "mb": 0.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Six_Horses_Galloping_By.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Freesound Community https://pixabay.com/users/freesound_community-46691455/ Bruno Auzet https://pixabay.com/sound-effects/nature-6-horses-gallopwav-14467/",
+          "credit": "https://pixabay.com/sound-effects/search/gallop/ https://pixabay.com/service/terms/",
+          "description": "Audio of six horses galloping towards the listener and then past them"
+        },
+        {
+          "title": "File:Robert Browning recites \"How They Brought The Good News From Ghent To Aix\".ogg",
+          "query": "horse gallop",
+          "rank": 15,
+          "seconds": 48.1,
+          "mb": 0.6,
+          "page": "https://commons.wikimedia.org/wiki/File:Robert_Browning_recites_%22How_They_Brought_The_Good_News_From_Ghent_To_Aix%22.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Robert_Browning_recites_%22How_They_Brought_The_Good_News_From_Ghent_To_Aix%22.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-old-100",
+            "PD-old-text",
+            "PD-old-warning-text"
+          ],
+          "author": "Robert Browning",
+          "credit": "https://poetryarchive.org/poem/how-they-brought-good-news-from-ghent-aix-extract/",
+          "description": "Robert Browning attempts to recite his poem \"How they Brought the Good News From Ghent To Aix\", but forgets the words, and apologizes for doing so. He then expresses his admiration for the phonograph on which his words are being recorded. TRANSCRIPT: ROBERT BROWNING: I sprang to the saddle, and Jori"
+        },
+        {
+          "title": "File:Derpy hooves neutral 1747377367929 variation1.wav",
+          "query": "horse hooves",
+          "rank": 3,
+          "seconds": 12.4,
+          "mb": 1.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Derpy_hooves_neutral_1747377367929_variation1.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Derpy_hooves_neutral_1747377367929_variation1.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-algorithm",
+            "PD-algorithm/en",
+            "PD-algorithm/layout"
+          ],
+          "author": "15.dev; prompted by 15",
+          "credit": "https://alpha.15.dev/examples",
+          "description": "An AI-generated voice line of Derpy Hooves reciting the FitnessGram PACER Test introduction."
+        },
+        {
+          "title": "File:Derpy hooves neutral 1747377367364 variation0.wav",
+          "query": "horse hooves",
+          "rank": 5,
+          "seconds": 13.7,
+          "mb": 1.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Derpy_hooves_neutral_1747377367364_variation0.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Derpy_hooves_neutral_1747377367364_variation0.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-algorithm",
+            "PD-algorithm/en",
+            "PD-algorithm/layout"
+          ],
+          "author": "15.dev; prompted by 15",
+          "credit": "https://alpha.15.dev/examples",
+          "description": "An AI-generated voice line of Derpy Hooves reciting the FitnessGram PACER Test introduction."
+        },
+        {
+          "title": "File:Derpy hooves neutral 1747377368356 variation2.wav",
+          "query": "horse hooves",
+          "rank": 6,
+          "seconds": 14.9,
+          "mb": 1.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Derpy_hooves_neutral_1747377368356_variation2.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Derpy_hooves_neutral_1747377368356_variation2.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-algorithm",
+            "PD-algorithm/en",
+            "PD-algorithm/layout"
+          ],
+          "author": "15.dev; prompted by 15",
+          "credit": "https://alpha.15.dev/examples",
+          "description": "An AI-generated voice line of Derpy Hooves reciting the FitnessGram PACER Test introduction."
+        }
+      ],
+      "skipped": {
+        "licence": 2,
+        "other": 37
+      }
+    },
+    "footsteps": {
+      "kind": "bed",
+      "picked": [
+        "File:Rain thunder steps.ogg",
+        "File:Shampooing hair.ogg",
+        "File:Rain thunder and other noises.ogg",
+        "File:Getting set to record thunder.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Rain thunder steps.ogg",
+          "query": "footsteps",
+          "rank": 17,
+          "seconds": 90.3,
+          "mb": 1.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_thunder_steps.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Rain_thunder_steps.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/519/rainthundersteps.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_thunder_steps Transferred by Fæ",
+          "description": "Title Rain, thunder, steps Artist ezwa Original mp3 data Length:1:30 minutes (1.38 MB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags footsteps, Noise, Rain, Steps, Thunder, Weather Type Natural, Characteristic PDSounds record number 519 Comment Walking around,... while recording rain and thunder."
+        },
+        {
+          "title": "File:Shampooing hair.ogg",
+          "query": "footsteps",
+          "rank": 18,
+          "seconds": 20.1,
+          "mb": 0.6,
+          "page": "https://commons.wikimedia.org/wiki/File:Shampooing_hair.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Shampooing_hair.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "natalie",
+          "credit": "http://www.pdsounds.org/audio/download/219/STE-034.mp3 PDSounds description: http://www.pdsounds.org/sounds/shampooing_hair Transferred by Fæ",
+          "description": "Title shampooing hair Artist natalie Original mp3 data Length:0:20 minutes (396.98 KB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags body care, Bush, Cap, Closing, fissling, footsteps, Hair, opening, rustling, shampooing Type Natural PDSounds record number 219"
+        },
+        {
+          "title": "File:Rain thunder and other noises.ogg",
+          "query": "footsteps",
+          "rank": 19,
+          "seconds": 179.7,
+          "mb": 2.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Rain_thunder_and_other_noises.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Rain_thunder_and_other_noises.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/520/rainthunderandothernoises.mp3 PDSounds description: http://www.pdsounds.org/sounds/rain_thunder_and_other_noises Transferred by Fæ",
+          "description": "Title Rain, thunder and other noises Artist ezwa Original mp3 data Length:3:00 minutes (2.75 MB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags footsteps, human voice, Rain, sneezing, Steps, Thunder, Voices, Weather Type Natural, Characteristic, Human PDSounds record number 520 Comment Rain and thund"
+        },
+        {
+          "title": "File:Getting set to record thunder.ogg",
+          "query": "footsteps",
+          "rank": 20,
+          "seconds": 40.4,
+          "mb": 0.6,
+          "page": "https://commons.wikimedia.org/wiki/File:Getting_set_to_record_thunder.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Getting_set_to_record_thunder.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/518/gettingsettorecordthunder.mp3 PDSounds description: http://www.pdsounds.org/sounds/getting_set_to_record_thunder Transferred by Fæ",
+          "description": "Title Getting set to record thunder Artist ezwa Original mp3 data Length:0:40 minutes (634.74 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags footsteps, microphone, Noise, Rain, stand, stepping, Steps, Thunder, Weather Type Natural, Characteristic PDSounds record number 518 Comment Opening a hoppe"
+        },
+        {
+          "title": "File:Walking-on-gravel-38827.ogg",
+          "query": "walking on gravel",
+          "rank": 1,
+          "seconds": 6.4,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Walking-on-gravel-38827.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Walking-on-gravel-38827.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": null,
+          "credit": "https://pixabay.com/pt/sound-effects/walking-on-gravel-38827/",
+          "description": "ewetere"
+        }
+      ],
+      "skipped": {
+        "licence": 12,
+        "other": 10
+      }
+    },
+    "bell": {
+      "kind": "shot",
+      "picked": [
+        "File:Bell-ring.flac",
+        "File:Synthetic bell sound.ogg",
+        "File:Laughter then bell ring.ogg",
+        "File:Old school bell 5.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Bell-ring.flac",
+          "query": "temple bell",
+          "rank": 4,
+          "seconds": 3,
+          "mb": 0.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Bell-ring.flac",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bell-ring.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/flac",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "qubodup",
+          "credit": "http://freesound.org/people/qubodup/sounds/168709/",
+          "description": "Just my bike's bell. Recorded using a Zoom H2."
+        },
+        {
+          "title": "File:Synthetic bell sound.ogg",
+          "query": "temple bell",
+          "rank": 9,
+          "seconds": 15,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Synthetic_bell_sound.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Synthetic_bell_sound.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Achim55",
+          "credit": "Own work",
+          "description": "completely synthetically generated sound of a bell"
+        },
+        {
+          "title": "File:Laughter then bell ring.ogg",
+          "query": "temple bell",
+          "rank": 11,
+          "seconds": 11.4,
+          "mb": 0.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Laughter_then_bell_ring.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Laughter_then_bell_ring.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/673/laughterandschoolbell.mp3 PDSounds description: http://www.pdsounds.org/sounds/laughter_then_bell_ring Transferred by Fæ",
+          "description": "Title Laughter then bell ringing Artist ezwa Original mp3 data Length:0:11 minutes (181.68 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Bell, laugh, laughing, Laughter, school Type Natural, Characteristic, Human PDSounds record number 673 Comment Short laughter. Old school bell ringing."
+        },
+        {
+          "title": "File:Old school bell 5.ogg",
+          "query": "temple bell",
+          "rank": 18,
+          "seconds": 7.7,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Old_school_bell_5.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Old_school_bell_5.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/692/schoolbell-5.mp3 PDSounds description: http://www.pdsounds.org/sounds/old_school_bell_5 Transferred by Fæ",
+          "description": "Title Old school bell - 5 Artist ezwa Original mp3 data Length:0:08 minutes (124.94 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Bell, school Type Single Subject, Natural, Characteristic PDSounds record number 692 Comment Ringing an old school bell."
+        },
+        {
+          "title": "File:Striking a bell 15cm large.ogg",
+          "query": "temple bell",
+          "rank": 20,
+          "seconds": 60.9,
+          "mb": 1.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Striking_a_bell_15cm_large.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/517/bell.mp3 PDSounds description: http://www.pdsounds.org/sounds/striking_a_bell_15cm_large Transferred by Fæ",
+          "description": "Title striking a Bell (15cm large) Artist stephan Original mp3 data Length:1:01 minutes (1.4 MB) Format:MP3 Stereo 44kHz 192Kbps (CBR) User tags Bell, chiming, ringing, striking, tolling Type Single Subject, Natural PDSounds record number 517 Comment Striking a bell in 4 times different manner. The "
+        },
+        {
+          "title": "File:25822 heigh-hoo peace-bell-hiroshima.wav",
+          "query": "temple bell",
+          "rank": 22,
+          "seconds": 7,
+          "mb": 1.2,
+          "page": "https://commons.wikimedia.org/wiki/File:25822_heigh-hoo_peace-bell-hiroshima.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/25822_heigh-hoo_peace-bell-hiroshima.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Heigh-hoo",
+          "credit": "https://freesound.org/people/Heigh-hoo/sounds/25822/",
+          "description": "I visited Hiroshima Peace Memorial Park in October, 2006, where the first atomic bomb was used against human beings in 1945. A lot of people from many countries were walking there. A man tries ringing the bell. Recorded with AT835 and R-09."
+        },
+        {
+          "title": "File:Old school bell 2.ogg",
+          "query": "temple bell",
+          "rank": 24,
+          "seconds": 29.2,
+          "mb": 0.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Old_school_bell_2.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Old_school_bell_2.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/689/schoolbell-2.mp3 PDSounds description: http://www.pdsounds.org/sounds/old_school_bell_2 Transferred by Fæ",
+          "description": "Title Old school bell - 2 Artist ezwa Original mp3 data Length:0:29 minutes (459.63 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Bell, school Type Single Subject, Natural, Characteristic PDSounds record number 689 Comment Ringing an old school bell."
+        },
+        {
+          "title": "File:Old school bell 4.ogg",
+          "query": "temple bell",
+          "rank": 25,
+          "seconds": 4.6,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Old_school_bell_4.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Old_school_bell_4.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/691/schoolbell-4.mp3 PDSounds description: http://www.pdsounds.org/sounds/old_school_bell_4 Transferred by Fæ",
+          "description": "Title Old school bell - 4 Artist ezwa Original mp3 data Length:0:05 minutes (75.96 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Bell, school Type Single Subject, Natural, Characteristic PDSounds record number 691 Comment Ringing an old school bell."
+        },
+        {
+          "title": "File:Old school bell 1.ogg",
+          "query": "temple bell",
+          "rank": 26,
+          "seconds": 20.4,
+          "mb": 0.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Old_school_bell_1.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Old_school_bell_1.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/688/schoolbell-1.mp3 PDSounds description: http://www.pdsounds.org/sounds/old_school_bell_1 Transferred by Fæ",
+          "description": "Title Old school bell - 1 Artist ezwa Original mp3 data Length:0:20 minutes (322.9 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Bell, school Type Single Subject, Natural, Characteristic PDSounds record number 688 Comment Ringing an old school bell."
+        },
+        {
+          "title": "File:Old school bell 3.ogg",
+          "query": "temple bell",
+          "rank": 27,
+          "seconds": 17,
+          "mb": 0.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Old_school_bell_3.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Old_school_bell_3.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/690/schoolbell-3.mp3 PDSounds description: http://www.pdsounds.org/sounds/old_school_bell_3 Transferred by Fæ",
+          "description": "Title Old school bell - 3 Artist ezwa Original mp3 data Length:0:17 minutes (270.25 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Bell, school Type Single Subject, Natural, Characteristic PDSounds record number 690 Comment Ringing an old school bell."
+        },
+        {
+          "title": "File:SingingBowl1.ogg",
+          "query": "singing bowl",
+          "rank": 9,
+          "seconds": 12.8,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:SingingBowl1.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/SingingBowl1.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "BambooBeast",
+          "credit": "Own work",
+          "description": "Sound of a Singing Bowl"
+        },
+        {
+          "title": "File:SingingBowl2.ogg",
+          "query": "singing bowl",
+          "rank": 10,
+          "seconds": 9.3,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:SingingBowl2.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/SingingBowl2.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "BambooBeast",
+          "credit": "Own work",
+          "description": "Sound of a Singing Bowl"
+        },
+        {
+          "title": "File:Gong or bell vibrant (short).ogg",
+          "query": "gong",
+          "rank": 1,
+          "seconds": 5.6,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Gong_or_bell_vibrant_(short).ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Gong_or_bell_vibrant_%28short%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "PDSounds description: http://www.pdsounds.org/sounds/gong_or_bell_vibrant",
+          "credit": "https://commons.wikimedia.org/wiki/File:Gong_or_bell_vibrant.ogg",
+          "description": "Shorter bell sounds, just one tone."
+        },
+        {
+          "title": "File:Gong or bell vibrant.ogg",
+          "query": "gong",
+          "rank": 2,
+          "seconds": 64,
+          "mb": 1.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Gong_or_bell_vibrant.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Gong_or_bell_vibrant.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/200/gong.mp3 PDSounds description: http://www.pdsounds.org/sounds/gong_or_bell_vibrant Transferred by Fæ",
+          "description": "Title Gong or Bell, vibrant Artist stephan Original mp3 data Length:1:04 minutes (1.96 MB) Format:MP3 Stereo 44kHz 256Kbps (CBR) User tags Bell, brazen, deep, drone, Gong, Meditation, striking, twanging, vibrant Type Single Subject, Characteristic, Tone / Tune PDSounds record number 200 Comment Nice"
+        },
+        {
+          "title": "File:Gong55.ogg",
+          "query": "gong",
+          "rank": 3,
+          "seconds": 10,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Gong55.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Gong55.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "stephan",
+          "credit": "https://commons.wikimedia.org/w/index.php?title=File:Gong_or_bell_vibrant.ogg",
+          "description": "sound loop base for 5s inhale, 5s exhale, from a gong sound edited with Audacity lowered by a third."
+        },
+        {
+          "title": "File:240382 the-very-real-horst chinese-gong-finish-session-2014-06-10-29-143.wav",
+          "query": "gong",
+          "rank": 5,
+          "seconds": 29.1,
+          "mb": 5.1,
+          "page": "https://commons.wikimedia.org/wiki/File:240382_the-very-real-horst_chinese-gong-finish-session-2014-06-10-29-143.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/240382_the-very-real-horst_chinese-gong-finish-session-2014-06-10-29-143.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "the_very_Real_Horst",
+          "credit": "https://freesound.org/people/the_very_Real_Horst/sounds/240382/",
+          "description": "Tao-Chi Gong This is another sound recording of the large Chinese Gong, we use daily in our school, before the exercise hour start and after they end. I share finish of session, I Recorded on June, 10th 2014 at Dojo Tao-Chi Duisburg about history of our Dojo-Gong and for more information, You may pl"
+        },
+        {
+          "title": "File:Gong Xi Gong Xi (恭喜恭喜), written and composed by Chen Gexin (陳歌辛), sung by Yao Lee (姚莉), 1940s recording.opus",
+          "query": "gong",
+          "rank": 6,
+          "seconds": 171.5,
+          "mb": 3.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Gong_Xi_Gong_Xi_(%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C),_written_and_composed_by_Chen_Gexin_(%E9%99%B3%E6%AD%8C%E8%BE%9B),_sung_by_Yao_Lee_(%E5%A7%9A%E8%8E%89),_1940s_recording.opus",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-ROC-registered",
+            "PD-Taiwan-expired/layout",
+            "PD-US-record"
+          ],
+          "author": "陳歌辛",
+          "credit": "https://www.youtube.com/watch?v=bNSQVfcmu-M",
+          "description": "Ch'en Ko-hsin &amp; Yao Lee - Congratulations, Congratulations (Kung-hsi, Kung-hsi / Gong Xi Gong Xi)"
+        },
+        {
+          "title": "File:Gong numbers station.ogg",
+          "query": "gong",
+          "rank": 9,
+          "seconds": 141,
+          "mb": 2.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Gong_numbers_station.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Gong_numbers_station.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-ineligible",
+            "PD-ineligible/en",
+            "PD-ineligible/layout"
+          ],
+          "author": "Unknown authorUnknown author",
+          "credit": "Simon Mason",
+          "description": "Recording of The Gong, a numbers station operated by East German secret services. The transmission began with eight separate chimes from an old clock. Each message was composed of five digits corresponding to the agent's code, followed by a coded message [1]. The female voice was generated by the St"
+        },
+        {
+          "title": "File:Gamelan Gong Lagu Kebiar (1931).ogg",
+          "query": "gong",
+          "rank": 14,
+          "seconds": 176.1,
+          "mb": 2.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Gamelan_Gong_Lagu_Kebiar_(1931).ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Gamelan_Gong_Lagu_Kebiar_%281931%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-traditional"
+          ],
+          "author": "Unknown authorUnknown author",
+          "credit": "[3]",
+          "description": "Traditional Balinese music of princely court. Disc 15 of the set Musik des Orients compiled by E.M. Von Hornbostel and published in Berlin by Lindström A.G. [1] [2]"
+        }
+      ],
+      "skipped": {
+        "licence": 26,
+        "other": 50
+      }
+    },
+    "splash": {
+      "kind": "shot",
+      "picked": [
+        "File:Monplaisir - 16 - Splash of crash of smash of dash.ogg",
+        "File:Bathtub water splashes.ogg",
+        "File:Yellowstone sound library - Sandhill Crane - 001.mp3"
+      ],
+      "found": [
+        {
+          "title": "File:Monplaisir - 16 - Splash of crash of smash of dash.ogg",
+          "query": "splash",
+          "rank": 4,
+          "seconds": 121.3,
+          "mb": 2.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Monplaisir_-_16_-_Splash_of_crash_of_smash_of_dash.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Monplaisir_-_16_-_Splash_of_crash_of_smash_of_dash.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Monplaisir",
+          "credit": "Splash of crash of smash of dash by Monplaisir",
+          "description": "Splash of crash of smash of dash by Monplaisir"
+        },
+        {
+          "title": "File:Bathtub water splashes.ogg",
+          "query": "splash",
+          "rank": 11,
+          "seconds": 48.1,
+          "mb": 0.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Bathtub_water_splashes.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "gradha",
+          "credit": "http://www.pdsounds.org/audio/download/775/water+splashes.mp3 PDSounds description: http://www.pdsounds.org/sounds/bathtub_water_splashes Transferred by Fæ",
+          "description": "Title Bathtub water splashes Artist gradha Original mp3 data Length:0:48 minutes (756.37 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags bathtub water splash Type Natural PDSounds record number 775 Comment Sounds of a splashes in a half full bathtub. The splashes were done inserting vertically a s"
+        },
+        {
+          "title": "File:Yellowstone sound library - Sandhill Crane - 001.mp3",
+          "query": "splash",
+          "rank": 27,
+          "seconds": 24,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Sandhill_Crane_-_001.mp3",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Yellowstone_sound_library_-_Sandhill_Crane_-_001.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/mpeg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov",
+            "PD-USGov/en",
+            "PD-USGov/layout"
+          ],
+          "author": "NPS &amp; MSU Acoustic Atlas / Jennifer Jerrett",
+          "credit": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-sandhillcrane.htm",
+          "description": "About a dozen cranes feed and splash in a marshy area in Lamar Valley. One bird flaps its wings and appears to chase another bird; the powerful wing beats can be heard before two birds begin to call."
+        }
+      ],
+      "skipped": {
+        "licence": 5,
+        "other": 51
+      }
+    },
+    "water-pour": {
+      "kind": "shot",
+      "picked": [
+        "File:Pouring water bottles.ogg",
+        "File:Pouring water in mug in sink.ogg",
+        "File:Water flowing pouring trickling.ogg",
+        "File:Pouring wine.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Pouring water bottles.ogg",
+          "query": "pouring water",
+          "rank": 1,
+          "seconds": 19.3,
+          "mb": 0.7,
+          "page": "https://commons.wikimedia.org/wiki/File:Pouring_water_bottles.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Pouring_water_bottles.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/398/pour_out_water.mp3 PDSounds description: http://www.pdsounds.org/sounds/pouring_water_bottles Transferred by Fæ",
+          "description": "Title pouring water bottles Artist stephan Original mp3 data Length:0:19 minutes (457.8 KB) Format:MP3 Stereo 44kHz 192Kbps (CBR) User tags Bottle, chortling, diarrhea, diarrhoea, emptying, Fart, gurgling, plastic Bottle, pouring, slobber, slopping, sloshing, squits, swashing, Water, wet Type Natura"
+        },
+        {
+          "title": "File:Pouring water in mug in sink.ogg",
+          "query": "pouring water",
+          "rank": 2,
+          "seconds": 22.2,
+          "mb": 0.6,
+          "page": "https://commons.wikimedia.org/wiki/File:Pouring_water_in_mug_in_sink.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Pouring_water_in_mug_in_sink.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "earthcalling",
+          "credit": "http://www.pdsounds.org/audio/download/73/waterinmuginsink.mp3 PDSounds description: http://www.pdsounds.org/sounds/pouring_water_in_mug_in_sink Transferred by Fæ",
+          "description": "Title Pouring Water in Mug in Sink Artist earthcalling Original mp3 data Length:0:22 minutes (525.14 KB) Format:MP3 Mono 44kHz 192Kbps (CBR) User tags Bath, dripping, Household, Liquid, pouring, Water Type Single Subject PDSounds record number 73"
+        },
+        {
+          "title": "File:Water flowing pouring trickling.ogg",
+          "query": "pouring water",
+          "rank": 3,
+          "seconds": 96.3,
+          "mb": 4.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Water_flowing_pouring_trickling.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Water_flowing_pouring_trickling.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/221/water_from_basin_to_bucket.mp3 PDSounds description: http://www.pdsounds.org/sounds/water_flowing_pouring_trickling Transferred by Fæ",
+          "description": "Title Water flowing, pouring, trickling Artist stephan Original mp3 data Length:1:24 minutes (2.58 MB) Format:MP3 Stereo 44kHz 256Kbps (CBR) User tags Bath, Bucket, dripping, flowing, gushing, pouring, rippling, Rivulet, streaming, trickling, Water Type Single Subject, Natural PDSounds record number"
+        },
+        {
+          "title": "File:Pouring wine.ogg",
+          "query": "pouring water",
+          "rank": 4,
+          "seconds": 20.6,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Pouring_wine.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Pouring_wine.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "cori",
+          "credit": "http://www.pdsounds.org/audio/download/534/pouring-wine.mp3 PDSounds description: http://www.pdsounds.org/sounds/pouring_wine Transferred by Fæ",
+          "description": "Title Pouring wine Artist cori Original mp3 data Length:0:21 minutes (487.91 KB) Format:MP3 Mono 44kHz 192Kbps (CBR) User tags Bottle, glugging, gurgling, pouring, Wine Type Single Subject, Natural PDSounds record number 534 Comment Pouring chilled white wine from its bottle into a tumbler (I had no"
+        },
+        {
+          "title": "File:Boiling water being poured into a mug for tea.ogg",
+          "query": "pouring water",
+          "rank": 5,
+          "seconds": 13.2,
+          "mb": 0.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Boiling_water_being_poured_into_a_mug_for_tea.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Boiling_water_being_poured_into_a_mug_for_tea.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "cori",
+          "credit": "http://www.pdsounds.org/audio/download/508/boiling-water-teabag-mug.mp3 PDSounds description: http://www.pdsounds.org/sounds/boiling_water_being_poured_into_a_mug_for_tea Transferred by Fæ",
+          "description": "Title Boiling water being poured into a mug for tea Artist cori Original mp3 data Length:0:13 minutes (211.06 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Aroma, boiling, Cup, delicious, Drink, Ebendieser trennen Bewohnerin kapieren unverzichtbar abzusagen sechse ebendieser und frohe Ostern agn"
+        },
+        {
+          "title": "File:Faucet water into sink.ogg",
+          "query": "pouring water",
+          "rank": 6,
+          "seconds": 52.7,
+          "mb": 1.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Faucet_water_into_sink.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Faucet_water_into_sink.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/88/faucet_water_into_sink.mp3 PDSounds description: http://www.pdsounds.org/sounds/faucet_water_into_sink Transferred by Fæ",
+          "description": "Title faucet water into sink Artist stephan Original mp3 data Length:0:53 minutes (826.98 KB) Format:MP3 Stereo 44kHz 128Kbps (CBR) User tags flowing, gushing, pouring, Sink, Tap Water, Water Type Single Subject PDSounds record number 88 Comment Letting water into sink. Various strenghts of the tap "
+        },
+        {
+          "title": "File:Water vaporizing on hot stones.ogg",
+          "query": "pouring water",
+          "rank": 7,
+          "seconds": 16.5,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Water_vaporizing_on_hot_stones.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Water_vaporizing_on_hot_stones.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "natalie",
+          "credit": "http://www.pdsounds.org/audio/download/217/STE-028.mp3 PDSounds description: http://www.pdsounds.org/sounds/water_vaporizing_on_hot_stones Transferred by Fæ",
+          "description": "Title Water vaporizing on hot Stones Artist natalie Original mp3 data Length:0:17 minutes (327.59 KB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags fizzing, frizzling, Heat, hissing, hot, Sauna, scalding, vaporizing, Water Type Natural PDSounds record number 217 Comment Pouring Water on the sauna "
+        },
+        {
+          "title": "File:Drinking a glass of wat.ogg",
+          "query": "pouring water",
+          "rank": 14,
+          "seconds": 26.9,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Drinking_a_glass_of_wat.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Drinking_a_glass_of_wat.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "ezwa",
+          "credit": "http://www.pdsounds.org/audio/download/680/pouringwateringlassanddrinking.mp3 PDSounds description: http://www.pdsounds.org/sounds/drinking_a_glass_of_wat Transferred by Fæ",
+          "description": "Title Drinking a glass of water Artist ezwa Original mp3 data Length:0:27 minutes (424.53 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags drinking, pouring, Water Type Natural, Characteristic, Human PDSounds record number 680 Comment Pouring water in a glass and drinking."
+        },
+        {
+          "title": "File:Rwanda Cultural Food 1.ogg",
+          "query": "pouring water",
+          "rank": 16,
+          "seconds": 184.3,
+          "mb": 1.9,
+          "page": "https://commons.wikimedia.org/wiki/File:Rwanda_Cultural_Food_1.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Rwanda_Cultural_Food_1.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "MUCYO Ines",
+          "credit": "Own work",
+          "description": "Here is how to prepare it with suitable vegetables that you can serve alongside it: 1. How to Prepare Sorghum Flour Ugali Ingredients: Sorghum flour (finely ground and sifted) Clean water A cooking pot and a wooden stirring stick Preparation steps: 1. Boil the water: Pour water into a cooking pot an"
+        },
+        {
+          "title": "File:Electric kettle and a gastherme.ogg",
+          "query": "pouring water",
+          "rank": 20,
+          "seconds": 193.8,
+          "mb": 4.6,
+          "page": "https://commons.wikimedia.org/wiki/File:Electric_kettle_and_a_gastherme.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Electric_kettle_and_a_gastherme.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "thore",
+          "credit": "http://www.pdsounds.org/audio/download/380/wasserkocher+und+Gasetagenheizung+im+Duett.mp3 PDSounds description: http://www.pdsounds.org/sounds/electric_kettle_and_a_gastherme Transferred by Fæ",
+          "description": "Title electric kettle and a gastherme Artist thore Original mp3 data Length:3:14 minutes (4.44 MB) Format:MP3 Stereo 44kHz 192Kbps (CBR) User tags electric kettle, gastherme, Household, Kitchen, Noise, noisy, pouring, small room, Tea, water noise Type Single Subject, Natural PDSounds record number 3"
+        },
+        {
+          "title": "File:Wine glass.ogg",
+          "query": "filling water",
+          "rank": 1,
+          "seconds": 6.6,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Wine_glass.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Wine_glass.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "hugh",
+          "credit": "http://www.pdsounds.org/audio/download/575/fillingwineglass.mp3 PDSounds description: http://www.pdsounds.org/sounds/wine_glass Transferred by Fæ",
+          "description": "Title wine glass Artist hugh Original mp3 data Length:0:07 minutes (106.98 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags drinking, eating, glass, Kitchen, Liquid, Wine Type Single Subject PDSounds record number 575 Comment filling wine glass"
+        },
+        {
+          "title": "File:Kornrutsche öffnen.ogg",
+          "query": "filling water",
+          "rank": 2,
+          "seconds": 15.8,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Kornrutsche_%C3%B6ffnen.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Kornrutsche_%C3%B6ffnen.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "Hastdutoene",
+          "credit": "Own work",
+          "description": "Audio recording of the grain chute for filling the grist at the Schäferkämper water mill"
+        }
+      ],
+      "skipped": {
+        "licence": 16,
+        "other": 29
+      }
+    },
+    "door-creak": {
+      "kind": "shot",
+      "picked": [
+        "File:Door handle creaking.ogg",
+        "File:Metal cabinet door jarring.ogg",
+        "File:Rusty metal door clasp.ogg",
+        "File:Rusty metal door clasp 02.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Door handle creaking.ogg",
+          "query": "door creak",
+          "rank": 1,
+          "seconds": 5.1,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Door_handle_creaking.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/171/tuerklinke.mp3 PDSounds description: http://www.pdsounds.org/sounds/door_handle_creaking Transferred by Fæ",
+          "description": "Title door handle creaking Artist stephan Original mp3 data Length:0:05 minutes (104.13 KB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags creaking, Door, Handle, jarring, opening Type Single Subject, Natural PDSounds record number 171 Comment Opening a wooden door that has a metal handle. The meta"
+        },
+        {
+          "title": "File:Metal cabinet door jarring.ogg",
+          "query": "door creak",
+          "rank": 2,
+          "seconds": 12.8,
+          "mb": 0.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Metal_cabinet_door_jarring.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Metal_cabinet_door_jarring.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/112/metal_cabinet_door.mp3 PDSounds description: http://www.pdsounds.org/sounds/metal_cabinet_door_jarring Transferred by Fæ",
+          "description": "Title metal cabinet door jarring Artist stephan Original mp3 data Length:0:13 minutes (254.63 KB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags Basement, Container, creaking, Door, jarring, Metal, opening Type Single Subject, Natural PDSounds record number 112 Comment metal cabinet / cupboard for "
+        },
+        {
+          "title": "File:Rusty metal door clasp.ogg",
+          "query": "door creak",
+          "rank": 3,
+          "seconds": 22.3,
+          "mb": 0.6,
+          "page": "https://commons.wikimedia.org/wiki/File:Rusty_metal_door_clasp.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Rusty_metal_door_clasp.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/113/rusty_clasp.mp3 PDSounds description: http://www.pdsounds.org/sounds/rusty_metal_door_clasp Transferred by Fæ",
+          "description": "Title rusty metal door clasp Artist stephan Original mp3 data Length:0:22 minutes (440.35 KB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags abgeleitet derjenigen normal lancieren., Basement, clattering, creaking, Door, Improvisieren einunddrei?ig erholen &lt;a href=http://www.geld-verdienen.net&gt"
+        },
+        {
+          "title": "File:Rusty metal door clasp 02.ogg",
+          "query": "door creak",
+          "rank": 4,
+          "seconds": 24.3,
+          "mb": 0.7,
+          "page": "https://commons.wikimedia.org/wiki/File:Rusty_metal_door_clasp_02.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Rusty_metal_door_clasp_02.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/114/rusty_clasp2.mp3 PDSounds description: http://www.pdsounds.org/sounds/rusty_metal_door_clasp_02 Transferred by Fæ",
+          "description": "Title rusty metal door clasp 02 Artist stephan Original mp3 data Length:0:24 minutes (480.14 KB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags Basement, creaking, Door, jarring, Lock, Metal, opening, rusty, squeaking, turning Type Single Subject, Natural PDSounds record number 114"
+        },
+        {
+          "title": "File:Assorted creaking noises of office chair.ogg",
+          "query": "door creak",
+          "rank": 6,
+          "seconds": 56.7,
+          "mb": 1.6,
+          "page": "https://commons.wikimedia.org/wiki/File:Assorted_creaking_noises_of_office_chair.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Assorted_creaking_noises_of_office_chair.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/382/chair+jarring.mp3 PDSounds description: http://www.pdsounds.org/sounds/assorted_creaking_noises_of_office_chair Transferred by Fæ",
+          "description": "Title assorted creaking noises of office chair Artist stephan Original mp3 data Length:0:57 minutes (1.09 MB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags Boards, Chair, creaking, Door, jarring, Office, Table, Wood Type Single Subject, Natural PDSounds record number 382 Comment 1 minute of assort"
+        },
+        {
+          "title": "File:Dreadful jarring of dis.ogg",
+          "query": "door creak",
+          "rank": 7,
+          "seconds": 23.3,
+          "mb": 0.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Dreadful_jarring_of_dis.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Dreadful_jarring_of_dis.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/379/dishwasher_door.mp3 PDSounds description: http://www.pdsounds.org/sounds/dreadful_jarring_of_dis Transferred by Fæ",
+          "description": "Title dreadful jarring of dishwashers door Artist stephan Original mp3 data Length:0:23 minutes (459.23 KB) Format:MP3 Mono 44kHz 160Kbps (CBR) User tags Closing, creaking, Dishwasher, Door, dreadful, Hinge, jarring, Joint, oil, opening, painful, squeaking, stuck, unpleasant Type Single Subject, Nat"
+        }
+      ],
+      "skipped": {
+        "licence": 4,
+        "other": 2
+      }
+    },
+    "sword-clash": {
+      "kind": "shot",
+      "picked": [
+        "File:Charles L. Johnson - With Fire and Sword (1901).ogg",
+        "File:Swordbladespoppyseed 15 lowell 128kb.ogg",
+        "File:Swordbladespoppyseed 01 lowell 128kb.ogg",
+        "File:Swordbladespoppyseed 18 lowell 128kb.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Charles L. Johnson - With Fire and Sword (1901).ogg",
+          "query": "swords",
+          "rank": 8,
+          "seconds": 233.9,
+          "mb": 5.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Charles_L._Johnson_-_With_Fire_and_Sword_(1901).ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Charles_L._Johnson_-_With_Fire_and_Sword_%281901%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-US-expired",
+            "PD-US-expired-text",
+            "PD-US-expired/en",
+            "PD-US-expired/layout",
+            "PD-old-auto-expired",
+            "PD/1923"
+          ],
+          "author": "Gnissah",
+          "credit": "Own work",
+          "description": "Charles L. Johnson - With Fire and Sword (1901)"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 15 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 15,
+          "seconds": 86.8,
+          "mb": 0.7,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_15_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Swordbladespoppyseed_15_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "A Blockhead by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 01 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 16,
+          "seconds": 496.6,
+          "mb": 4.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_01_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Swordbladespoppyseed_01_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Anusha Iyer.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "Preface to Sword Blades and Poppy Seed by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 18 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 17,
+          "seconds": 91.3,
+          "mb": 0.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_18_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Swordbladespoppyseed_18_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Leonard Wilson.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "Happiness by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 03 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 18,
+          "seconds": 140,
+          "mb": 1.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_03_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Swordbladespoppyseed_03_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "The Captured Goddess by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 22 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 19,
+          "seconds": 64.1,
+          "mb": 0.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_22_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Swordbladespoppyseed_22_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Anusha Iyer.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "Absence by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 10 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 20,
+          "seconds": 83.1,
+          "mb": 0.7,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_10_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Swordbladespoppyseed_10_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "Storm-Racked by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 07 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 21,
+          "seconds": 108.8,
+          "mb": 0.9,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_07_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Swordbladespoppyseed_07_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Ben Adams.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "A London Thoroughfare. 2 A.M. by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 14 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 22,
+          "seconds": 72.6,
+          "mb": 0.6,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_14_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Swordbladespoppyseed_14_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "A Petition by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 04 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 23,
+          "seconds": 248,
+          "mb": 2,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_04_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Swordbladespoppyseed_04_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "The Precinct. Rochester by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 23 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 24,
+          "seconds": 57.1,
+          "mb": 0.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_23_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Swordbladespoppyseed_23_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Shakira Searle.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "A Gift by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 09 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 25,
+          "seconds": 213.2,
+          "mb": 1.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_09_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Swordbladespoppyseed_09_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Ben Adams.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "The Coal Picker by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 20 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 26,
+          "seconds": 479.7,
+          "mb": 4,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_20_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Swordbladespoppyseed_20_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Leonard Wilson.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "A Tale of Starvation by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 19 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 27,
+          "seconds": 168.3,
+          "mb": 1.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_19_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Swordbladespoppyseed_19_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Leonard Wilson.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "The Last Quarter of the Moon by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 16 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 28,
+          "seconds": 88.6,
+          "mb": 0.7,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_16_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Swordbladespoppyseed_16_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "Stupidity by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 17 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 29,
+          "seconds": 85.9,
+          "mb": 0.7,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_17_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Swordbladespoppyseed_17_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "Irony by Amy Lowell"
+        },
+        {
+          "title": "File:Swordbladespoppyseed 06 lowell 128kb.ogg",
+          "query": "swords",
+          "rank": 30,
+          "seconds": 105.7,
+          "mb": 1,
+          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_06_lowell_128kb.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Swordbladespoppyseed_06_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "En",
+            "Iffile",
+            "Ifimage"
+          ],
+          "author": "Work written by Amy Lowell, Audiobook read by Jairus Amar.",
+          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
+          "description": "Sunshine through a Cobwebbed Window by Amy Lowell"
+        }
+      ],
+      "skipped": {
+        "licence": 7,
+        "other": 14
+      }
+    },
+    "crowd": {
+      "kind": "bed",
+      "picked": [
+        "File:Shopping mall less crowded.ogg",
+        "File:1 minute at the alexa mall in berlin.ogg",
+        "File:Restaurant ambience.ogg",
+        "File:Festival concert people crowd.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Shopping mall less crowded.ogg",
+          "query": "crowd murmur",
+          "rank": 1,
+          "seconds": 30.1,
+          "mb": 0.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Shopping_mall_less_crowded.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Shopping_mall_less_crowded.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "natalie",
+          "credit": "http://www.pdsounds.org/audio/download/211/STE-008.mp3 PDSounds description: http://www.pdsounds.org/sounds/shopping_mall_less_crowded Transferred by Fæ",
+          "description": "Title Shopping Mall, less crowded Artist natalie Original mp3 data Length:0:30 minutes (592.9 KB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags Ambience, City, Mall, People, shopping, urban Type Natural PDSounds record number 211 Comment City passage in Leverkusen, Germany. A woman in high heels w"
+        },
+        {
+          "title": "File:1 minute at the alexa mall in berlin.ogg",
+          "query": "crowd murmur",
+          "rank": 2,
+          "seconds": 60.1,
+          "mb": 1.7,
+          "page": "https://commons.wikimedia.org/wiki/File:1_minute_at_the_alexa_mall_in_berlin.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/1_minute_at_the_alexa_mall_in_berlin.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "thore",
+          "credit": "http://www.pdsounds.org/audio/download/407/1+Minute+Alexa+in+Berlin-2-rolltreppe.mp3 PDSounds description: http://www.pdsounds.org/sounds/1_minute_at_the_alexa_mall_in_berlin Transferred by Fæ",
+          "description": "Title 1 minute at the alexa mall in Berlin Artist thore Original mp3 data Length:1:00 minutes (1.61 MB) Format:MP3 Stereo 44kHz 224Kbps (CBR) User tags big, Crowd, escalator, Mall, murmuring, shopping, talking, walking Type Natural, Characteristic PDSounds record number 407 Comment Recorded in the A"
+        },
+        {
+          "title": "File:Restaurant ambience.ogg",
+          "query": "crowd murmur",
+          "rank": 7,
+          "seconds": 76.3,
+          "mb": 2,
+          "page": "https://commons.wikimedia.org/wiki/File:Restaurant_ambience.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Restaurant_ambience.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/274/restaurant_walla.mp3 PDSounds description: http://www.pdsounds.org/sounds/restaurant_ambience Transferred by Fæ",
+          "description": "Title Restaurant Ambience Artist stephan Original mp3 data Length:1:16 minutes (1.17 MB) Format:MP3 Stereo 44kHz 128Kbps (CBR) User tags Ambience, Crowd, Dinner, eating, mutterings, People, Restaurant, Walla Type Single Subject, Characteristic, Human PDSounds record number 274 Comment Recorded in a "
+        },
+        {
+          "title": "File:Festival concert people crowd.ogg",
+          "query": "crowd murmur",
+          "rank": 8,
+          "seconds": 61.2,
+          "mb": 1.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Festival_concert_people_crowd.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Festival_concert_people_crowd.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/300/party_crowd_gatheriing_festival.mp3 PDSounds description: http://www.pdsounds.org/sounds/festival_concert_people_crowd Transferred by Fæ",
+          "description": "Title Festival Concert People Crowd Artist stephan Original mp3 data Length:1:01 minutes (1.4 MB) Format:MP3 Stereo 44kHz 192Kbps (CBR) User tags Concert, Crowd, Festival, Party, People, Walla Type Single Subject, Human PDSounds record number 300 Comment Party Festival Concert People Crowd Walla, Ge"
+        },
+        {
+          "title": "File:Indoor swimming pool hall.ogg",
+          "query": "crowd ambience",
+          "rank": 3,
+          "seconds": 64.1,
+          "mb": 1.6,
+          "page": "https://commons.wikimedia.org/wiki/File:Indoor_swimming_pool_hall.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Indoor_swimming_pool_hall.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "stephan",
+          "credit": "http://www.pdsounds.org/audio/download/417/schwimmbad_towards_bigpool_childrenpool_in_back.mp3 PDSounds description: http://www.pdsounds.org/sounds/indoor_swimming_pool_hall Transferred by Fæ",
+          "description": "Title Indoor swimming pool - hall Artist stephan Original mp3 data Length:1:04 minutes (1.23 MB) Format:MP3 Stereo 44kHz 160Kbps (CBR) User tags Ambience, Bath, Childhood, Children, Crowd, fun, Indoor pool, Joy, playing, Pool, Sports, Summer, swimming, Water Type Single Subject, Natural, Human PDSou"
+        },
+        {
+          "title": "File:360703 eguobyte large-crowd-medium-distance-stereo.wav",
+          "query": "crowd",
+          "rank": 1,
+          "seconds": 57.2,
+          "mb": 11,
+          "page": "https://commons.wikimedia.org/wiki/File:360703_eguobyte_large-crowd-medium-distance-stereo.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/360703_eguobyte_large-crowd-medium-distance-stereo.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "eguobyte",
+          "credit": "https://freesound.org/people/eguobyte/sounds/360703/",
+          "description": "A clean raw stereo recording of a about a thousand people chatting with each other. Almost no distinct dialogue. Recorded in stereo on an H4n. The microphone was positioned on the side of the crowd, close but not in the crowd. Recorded in a big space with huge ceilings--would be suitable for a theat"
+        },
+        {
+          "title": "File:211146 unfa another-crowd.flac",
+          "query": "crowd",
+          "rank": 2,
+          "seconds": 55.4,
+          "mb": 16.1,
+          "page": "https://commons.wikimedia.org/wiki/File:211146_unfa_another-crowd.flac",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/211146_unfa_another-crowd.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/x-flac",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "unfa",
+          "credit": "https://freesound.org/people/unfa/sounds/211146/",
+          "description": "Short recording of a crowded place. Captured with Zoom H2."
+        },
+        {
+          "title": "File:442697-SBssa-Crowd Talking 003.wav",
+          "query": "crowd",
+          "rank": 7,
+          "seconds": 118,
+          "mb": 68,
+          "page": "https://commons.wikimedia.org/wiki/File:442697-SBssa-Crowd_Talking_003.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/442697-SBssa-Crowd_Talking_003.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "SoundSnap",
+          "credit": "https://www.soundsnap.com/search/audio?query=crowd+talking",
+          "description": "crowd talking"
+        }
+      ],
+      "skipped": {
+        "licence": 5,
+        "other": 26
+      }
+    },
+    "crow": {
+      "kind": "shot",
+      "picked": [
+        "File:Yellowstone sound library - Common Raven - 001.mp3",
+        "File:Raven 16 assis lrl.ogg",
+        "File:LibriVox - The Raven - Chris Goringe.ogg",
+        "File:Common Raven Grand Teton National Park.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Yellowstone sound library - Common Raven - 001.mp3",
+          "query": "raven call",
+          "rank": 2,
+          "seconds": 12.6,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Common_Raven_-_001.mp3",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Yellowstone_sound_library_-_Common_Raven_-_001.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/mpeg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov",
+            "PD-USGov/en",
+            "PD-USGov/layout"
+          ],
+          "author": "NPS/David Restivo",
+          "credit": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-raven.htm",
+          "description": "As the thermal features of Black Sand Basin bubble in the background, a raven calls to its mate and takes flight."
+        },
+        {
+          "title": "File:Raven 16 assis lrl.ogg",
+          "query": "raven call",
+          "rank": 9,
+          "seconds": 481.1,
+          "mb": 4,
+          "page": "https://commons.wikimedia.org/wiki/File:Raven_16_assis_lrl.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Raven_16_assis_lrl.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-US",
+            "PD-US/en",
+            "PD-US/layout"
+          ],
+          "author": "Leni",
+          "credit": "https://librivox.org/the-raven-multilingual-by-edgar-allan-poe/",
+          "description": "Versão em áudio e em domínio público da obra O Corvo por Edgar Allan Poe. A versão é a que foi traduzida por Machado de Assis."
+        },
+        {
+          "title": "File:LibriVox - The Raven - Chris Goringe.ogg",
+          "query": "raven call",
+          "rank": 10,
+          "seconds": 570.9,
+          "mb": 9.1,
+          "page": "https://commons.wikimedia.org/wiki/File:LibriVox_-_The_Raven_-_Chris_Goringe.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/LibriVox_-_The_Raven_-_Chris_Goringe.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-old",
+            "PD-old-text",
+            "PD-old-warning-text"
+          ],
+          "author": "Edgar Allan Poe, read aloud by Chris Goringe",
+          "credit": "LibriVox",
+          "description": "\"The Raven\" read aloud"
+        },
+        {
+          "title": "File:Common Raven Grand Teton National Park.ogg",
+          "query": "raven call",
+          "rank": 18,
+          "seconds": 5.7,
+          "mb": 0.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Common_Raven_Grand_Teton_National_Park.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Common_Raven_Grand_Teton_National_Park.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-NPS",
+            "PD-USGov-NPS/i18n/en",
+            "PD-USGov-NPS/layout"
+          ],
+          "author": "National Park Service",
+          "credit": "Explore Natural Sounds: Common Raven",
+          "description": "A recording of a Common Raven calling in Grand Teton National Park, Wyoming"
+        },
+        {
+          "title": "File:Common Raven.ogg",
+          "query": "raven call",
+          "rank": 29,
+          "seconds": 22.7,
+          "mb": 0.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Common_Raven.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Common_Raven.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "G. McGrane",
+          "credit": "Own work",
+          "description": "Common Raven in Acadia National Park, Maine."
+        },
+        {
+          "title": "File:Nl-Ethiopische raven.ogg",
+          "query": "raven call",
+          "rank": 30,
+          "seconds": 2.2,
+          "mb": 0,
+          "page": "https://commons.wikimedia.org/wiki/File:Nl-Ethiopische_raven.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Nl-Ethiopische_raven.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Marcel coenders",
+          "credit": "Own work",
+          "description": "Wikiwoordenboek audio"
+        }
+      ],
+      "skipped": {
+        "licence": 70,
+        "other": 14
+      }
+    },
+    "conch": {
+      "kind": "shot",
+      "picked": [],
+      "found": [],
+      "skipped": {
+        "licence": 12,
+        "other": 47
+      }
+    },
+    "elephant": {
+      "kind": "shot",
+      "picked": [
+        "File:Wikipedia - Elephant communication (Spoken Wikipedia by AI-generated voice).oga",
+        "File:Elephant sound effect.wav",
+        "File:Malvin M. Franklin - Elephant Rag (1913).ogg",
+        "File:John Henry (Norman Clapham) - 'John Henry's Wireless Elephant' - 78rpm gramophone recording - 1923.mp3"
+      ],
+      "found": [
+        {
+          "title": "File:Wikipedia - Elephant communication (Spoken Wikipedia by AI-generated voice).oga",
+          "query": "elephant",
+          "rank": 2,
+          "seconds": 530,
+          "mb": 11,
+          "page": "https://commons.wikimedia.org/wiki/File:Wikipedia_-_Elephant_communication_(Spoken_Wikipedia_by_AI-generated_voice).oga",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Wikipedia_-_Elephant_communication_%28Spoken_Wikipedia_by_AI-generated_voice%29.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-algorithm",
+            "PD-algorithm/en",
+            "PD-algorithm/layout"
+          ],
+          "author": "Elephant communication contents (minus the [1][2]-styled refs and the image captions) narrated by AI-generated voice using SoniTranslate",
+          "credit": "Elephant communication narrated by AI-generated voice using SoniTranslate",
+          "description": "August 2024 version"
+        },
+        {
+          "title": "File:Elephant sound effect.wav",
+          "query": "elephant",
+          "rank": 7,
+          "seconds": 255.1,
+          "mb": 45,
+          "page": "https://commons.wikimedia.org/wiki/File:Elephant_sound_effect.wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Elephant_sound_effect.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Zagzav12",
+          "credit": "Own work",
+          "description": "Elephant sound effect"
+        },
+        {
+          "title": "File:Malvin M. Franklin - Elephant Rag (1913).ogg",
+          "query": "elephant",
+          "rank": 12,
+          "seconds": 146,
+          "mb": 3.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Malvin_M._Franklin_-_Elephant_Rag_(1913).ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Malvin_M._Franklin_-_Elephant_Rag_%281913%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-US-expired",
+            "PD-US-expired-text",
+            "PD-US-expired/en",
+            "PD-US-expired/layout",
+            "PD-old-auto-expired",
+            "PD/1923"
+          ],
+          "author": "Gnissah",
+          "credit": "Own work",
+          "description": "Malvin M. Franklin - Elephant Rag (1913)"
+        },
+        {
+          "title": "File:John Henry (Norman Clapham) - 'John Henry's Wireless Elephant' - 78rpm gramophone recording - 1923.mp3",
+          "query": "elephant",
+          "rank": 19,
+          "seconds": 192.5,
+          "mb": 2.3,
+          "page": "https://commons.wikimedia.org/wiki/File:John_Henry_(Norman_Clapham)_-_%27John_Henry%27s_Wireless_Elephant%27_-_78rpm_gramophone_recording_-_1923.mp3",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/John_Henry_%28Norman_Clapham%29_-_%27John_Henry%27s_Wireless_Elephant%27_-_78rpm_gramophone_recording_-_1923.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/mpeg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-UK-audio",
+            "PD-UK-audio/en",
+            "PD-UK-audio/lang",
+            "PD-UK-audio/layout",
+            "PD-US-expired-text",
+            "PD-US-record-expired",
+            "PD-US-record-expired-text",
+            "PD-US-record-expired/en",
+            "PD-US-record-expired/layout",
+            "PD-old-X-expired",
+            "PD-old-auto-expired",
+            "PD-old-text",
+            "PD-two",
+            "PD-two/i18n/en",
+            "PD-two/layout"
+          ],
+          "author": "Norman Clapham, performing as John Henry",
+          "credit": "gramophone recordings, via https://rfwilmut.net/wireless/henry.html",
+          "description": "John Henry (Norman Clapham) - 'John Henry's Wireless Elephant' - 78rpm gramophone recording - 1923"
+        }
+      ],
+      "skipped": {
+        "licence": 4,
+        "other": 23
+      }
+    }
+  }
+}

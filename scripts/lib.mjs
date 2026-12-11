@@ -43,7 +43,7 @@ export function loadNiche(name) {
 }
 
 // ---------- text helpers ----------
-const fixQuotes = (s) => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+export const fixQuotes = (s) => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
 export const words = (text) =>
   fixQuotes(text).toLowerCase().split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}'%$&+]/gu, "")).filter(Boolean);
 export const wordCount = (text) => words(text).length;
@@ -298,12 +298,24 @@ export function parseScript(path) {
     endings: listItems("endings").map(parseEnding),
     chosenEnding: parseInt(body("chosen ending"), 10),
     narration: body("narration").replace(/\s+/g, " ").trim(),
+    // v3.0 (2026-12-08): the 10-beat format. Each beat is one paragraph of ## Narration (blank-line separated).
+    beats: body("narration").split(/\n\s*\n/).map((p) => p.replace(/^\s*>\s?/gm, "").replace(/\s+/g, " ").trim()).filter(Boolean),
+    // ## Titles: "1. [Claim] ...", "2. [Character] ...", "3. [Question] ..."
+    titles: listItems("titles").map((t) => { const m = t.match(/^\[([^\]]+)\]\s*(.*)$/); return m ? { kind: m[1].trim(), text: m[2].trim() } : { kind: "", text: t }; }),
+    // ## Quote: the quote line(s) with their [S#] citation, or "no-quote-survives" (Mokosh rule)
+    quote: body("quote"),
     sources: listItems("sources").filter((s) => !/^none\b/i.test(s)),
     status: body("status").toLowerCase().split(/\s/)[0] || "",
     niche: nicheDir,
     slug: basename(path).replace(/\.script\.md$/, ""),
   };
 }
+
+/**
+ * A script made before v3.0 (2026-12-08): it has hook options (## Hooks / ## Chosen hook). Those videos keep the
+ * rules they were made under (owner, 2026-12-08: v3.0 is for new videos only); check-script runs the old checks.
+ */
+export const isLegacyScript = (s) => s.has("hooks") || s.has("chosen hook");
 
 // ---------- the source library (sources/: public-domain primary texts, searched locally) ----------
 export const SOURCES = join(ROOT, "sources");
@@ -385,6 +397,13 @@ export function parseDossier(path) {
     story,
     // optional "## The verse" (niches whose niche.md asks for it): the original-language verse for the kit
     verse: items("the verse"),
+    // v3.0 (2026-12-08): the 1-page fact sheet (## The story, ## Sources, ## What survives vs reconstruction,
+    // ## The quote, ## Hook candidate, ## Characters). Older videos keep the long dossier shape.
+    factSheet: "the quote" in sections || "what survives vs reconstruction" in sections,
+    quote: items("the quote"),
+    survives: items("what survives vs reconstruction"),
+    hookCandidate: (sections["hook candidate"] || []).join("\n").trim(),
+    characters: items("characters"),
     storyCites: cited(story),
     status: (sections.status || []).join("\n").trim().toLowerCase().split(/\s/)[0] || "",
     hash: "sha1:" + createHash("sha1").update(kept.join("\n").trim()).digest("hex"),

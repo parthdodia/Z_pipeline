@@ -1,0 +1,77 @@
+{
+  "note": "Hand-picked by Claude from sfx-sources/candidates.json (2026-12-10): real recordings only (no music, readings, spoken words, test tones, AI voices). The owner judges them by ear before any is adopted.",
+  "picks": {
+    "rain": [
+      "File:Rain (1).ogg",
+      "File:Rain against the window.ogg",
+      "File:Light Rain Distant Thunder July 5th 2016.wav"
+    ],
+    "thunder": [
+      "File:Thunderstorm after hot summer day 17 minutes 01 of 04.ogg",
+      "File:Thunder and rain on a v.ogg",
+      "File:Rain and thunder (1).ogg"
+    ],
+    "river": [
+      "File:433589 jackthemurray stream-river-water-up-close.wav",
+      "File:Shallow small river with stony riverbed.ogg",
+      "File:363120 fractalstudios water-trickle.wav",
+      "File:Vojníkov, 3. jez, středa.ogg"
+    ],
+    "fire": [
+      "File:Dry grass burning in open fireplace.ogg",
+      "File:Bones breaking wood fire ice crackling.ogg"
+    ],
+    "wind": [
+      "File:Howling wind.ogg"
+    ],
+    "night": [
+      "File:Grasshoppers.ogg"
+    ],
+    "birds": [
+      "File:Gentle breeze and birds singing.ogg",
+      "File:Birds singing in garden.ogg",
+      "File:20090610 0 ambience.ogg",
+      "File:Waidachswald Oberschefflenz Abend 20250616 2005.ogg"
+    ],
+    "waves": [
+      "File:On a pebble beach.ogg"
+    ],
+    "gallop": [
+      "File:Six Horses Galloping By.ogg"
+    ],
+    "footsteps": [
+      "File:Walking-on-gravel-38827.ogg"
+    ],
+    "bell": [
+      "File:25822 heigh-hoo peace-bell-hiroshima.wav",
+      "File:Striking a bell 15cm large.ogg",
+      "File:Gong or bell vibrant.ogg",
+      "File:SingingBowl1.ogg"
+    ],
+    "splash": [
+      "File:Bathtub water splashes.ogg"
+    ],
+    "water-pour": [
+      "File:Pouring water bottles.ogg",
+      "File:Water flowing pouring trickling.ogg",
+      "File:Pouring water in mug in sink.ogg"
+    ],
+    "door-creak": [
+      "File:Door handle creaking.ogg",
+      "File:Assorted creaking noises of office chair.ogg"
+    ],
+    "crowd": [
+      "File:360703 eguobyte large-crowd-medium-distance-stereo.wav",
+      "File:442697-SBssa-Crowd Talking 003.wav",
+      "File:211146 unfa another-crowd.flac"
+    ],
+    "crow": [
+      "File:Common Raven Grand Teton National Park.ogg",
+      "File:Common Raven.ogg",
+      "File:Yellowstone sound library - Common Raven - 001.mp3"
+    ],
+    "elephant": [
+      "File:Elephant sound effect.wav"
+    ]
+  }
+}

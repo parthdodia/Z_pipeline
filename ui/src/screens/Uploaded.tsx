@@ -1,8 +1,9 @@
+import { Fragment, useState } from "react";
 import { Link } from "react-router-dom";
-import { media, fmtSec } from "../api";
-import { useData } from "../live";
+import { media, fmtSec, post, today } from "../api";
+import { useData, useLive } from "../live";
 
-interface Result { date: string; platform: string; views: number; avgViewPct?: number | null; likes?: number | null; comments?: number | null; subsGained?: number | null }
+interface Result { date: string; platform: string; views: number; avgViewPct?: number | null; likes?: number | null; comments?: number | null; subsGained?: number | null; day?: number; viewedVsSwipedPct?: number | null; weakestBeat?: number | null; notes?: string }
 interface UploadedVideo {
   niche: string; slug: string; title: string; archived: boolean; number: number | null; folder: string | null;
   date: string; daysAgo: number; youtube: string | null; instagram: string | null; durationSec: number | null;
@@ -16,15 +17,50 @@ const n = (x: number | null | undefined) => (x == null ? "–" : x.toLocaleStrin
 function ResultCell({ r, v }: { r?: Result; v: UploadedVideo }) {
   if (r) return (
     <div className="small">
-      <strong>{n(r.views)}</strong> views{r.avgViewPct != null && <> · {r.avgViewPct}% viewed</>}
+      <strong>{n(r.views)}</strong> views{r.day != null && <span className="faint"> (day {r.day})</span>}{r.avgViewPct != null && <> · {r.avgViewPct}% viewed</>}{r.viewedVsSwipedPct != null && <> · {r.viewedVsSwipedPct}% viewed vs swiped</>}{r.weakestBeat != null && <> · weakest beat {r.weakestBeat}</>}
       <div className="faint">{[r.likes != null && `${n(r.likes)} likes`, r.comments != null && `${n(r.comments)} comments`, r.subsGained != null && `+${n(r.subsGained)} subs`].filter(Boolean).join(" · ")}{r.likes != null || r.comments != null || r.subsGained != null ? " · " : ""}{fmtDate(r.date)}</div>
     </div>
   );
   return <span className="small faint">{v.daysAgo >= 7 ? "record now" : `from ${fmtDate(new Date(Date.parse(v.date) + 7 * 86400000).toISOString().slice(0, 10))}`}</span>;
 }
 
+/**
+ * The day-7 log (v3.0, 2026-12-08): about a week after upload, the owner types the numbers in here. The weakest beat
+ * (from the retention graph) is read by /draft for the next scripts.
+ */
+function Day7Form({ v, onDone }: { v: UploadedVideo; onDone: () => void }) {
+  const { toast } = useLive();
+  const blank = { platform: "youtube", date: today(), views: "", viewedVsSwipedPct: "", avgViewPct: "", likes: "", comments: "", weakestBeat: "", notes: "" };
+  const [r, setR] = useState(blank);
+  const [busy, setBusy] = useState(false);
+  const f = (k: keyof typeof blank, label: string, w = 90, type = "number") => (
+    <label className="field small">{label}<input type={type} value={r[k]} onChange={(e) => setR({ ...r, [k]: e.target.value })} style={{ width: w }} /></label>
+  );
+  return (
+    <div className="row" style={{ gap: 8, flexWrap: "wrap", alignItems: "flex-end" }}>
+      <label className="field small">Platform
+        <select value={r.platform} onChange={(e) => setR({ ...r, platform: e.target.value })}><option value="youtube">YouTube</option><option value="instagram">Instagram</option></select>
+      </label>
+      {f("date", "Date", 130, "date")}
+      {f("views", "Views")}
+      {r.platform === "youtube" && f("viewedVsSwipedPct", "Viewed vs swiped %")}
+      {f("avgViewPct", "Avg viewed %")}
+      {f("likes", "Likes")}
+      {f("comments", "Comments")}
+      {f("weakestBeat", "Weakest beat (1-10)")}
+      {f("notes", "Notes", 220, "text")}
+      <button className="primary" disabled={busy || r.views === ""} onClick={async () => {
+        setBusy(true);
+        try { await post(`/results/${v.niche}/${v.slug}`, r); toast("Day-7 results recorded", "ok"); setR(blank); onDone(); }
+        catch (e: any) { toast(e.message, "err"); } finally { setBusy(false); }
+      }}>Record</button>
+    </div>
+  );
+}
+
 export default function Uploaded() {
-  const { data, error } = useData<{ videos: UploadedVideo[] }>("/uploaded");
+  const { data, error, reload } = useData<{ videos: UploadedVideo[] }>("/uploaded");
+  const [logging, setLogging] = useState<string | null>(null);
   if (error) return <div className="callout err">{error}</div>;
   if (!data) return <div className="muted">Loading…</div>;
   const vids = data.videos;
@@ -33,7 +69,7 @@ export default function Uploaded() {
     <div className="col" style={{ gap: 12 }}>
       <div className="row">
         <h2 style={{ margin: 0 }}>Uploaded</h2>
-        <span className="muted small">{vids.length} video{vids.length === 1 ? "" : "s"} · {fmtSec(total)} in total · results from Final Kit › Record results</span>
+        <span className="muted small">{vids.length} video{vids.length === 1 ? "" : "s"} · {fmtSec(total)} in total · day-7 results: Log day 7 on a row (or Final Kit › Record results)</span>
       </div>
       {!vids.length ? <div className="panel"><div className="empty">Nothing uploaded yet. A video appears here once it is marked uploaded on its Final Kit card.</div></div> : (
         <div className="panel" style={{ overflowX: "auto" }}>
@@ -43,7 +79,8 @@ export default function Uploaded() {
             </thead>
             <tbody>
               {vids.map((v) => (
-                <tr key={`${v.niche}/${v.slug}`}>
+                <Fragment key={`${v.niche}/${v.slug}`}>
+                <tr>
                   <td>{v.thumb && <img src={media(v.thumb)} alt="" loading="lazy" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4, display: "block" }} />}</td>
                   <td className="nowrap">{v.number ?? "–"}</td>
                   <td style={{ maxWidth: 300 }}>
@@ -60,8 +97,11 @@ export default function Uploaded() {
                     {v.instagram ? <a href={v.instagram} target="_blank" rel="noreferrer" className="small">Open on Instagram ↗</a> : <span className="small faint">no link</span>}
                     <ResultCell r={v.results.instagram} v={v} />
                   </td>
-                  <td className="small">{v.final ? <a href={media(v.final.path)} target="_blank" rel="noreferrer" className="mono">{v.final.file}</a> : "–"}<div className="faint mono">{v.folder}</div></td>
+                  <td className="small">{v.final ? <a href={media(v.final.path)} target="_blank" rel="noreferrer" className="mono">{v.final.file}</a> : "–"}<div className="faint mono">{v.folder}</div>
+                    <button className="small" style={{ marginTop: 4 }} onClick={() => setLogging(logging === `${v.niche}/${v.slug}` ? null : `${v.niche}/${v.slug}`)}>{logging === `${v.niche}/${v.slug}` ? "Close" : "Log day 7"}</button></td>
                 </tr>
+                {logging === `${v.niche}/${v.slug}` && <tr><td colSpan={8}><Day7Form v={v} onDone={() => { setLogging(null); reload(); }} /></td></tr>}
+                </Fragment>
               ))}
             </tbody>
           </table>

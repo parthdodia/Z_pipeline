@@ -1,8 +1,9 @@
 // Usage: node scripts/check-dossier.mjs ideas/<niche>/<slug>.sources.md
 //
-// Checks a lore dossier (written by /research before the script): its sections, that every source has
-// an [S#] id and a link, that every story line cites a source that is listed, and that quotes stay short.
-// Exit 1 on errors.
+// Checks a fact sheet (v3.0, 2026-12-08; written by /research before the script, no gate) or an older video's
+// lore dossier. Fact sheet: the six sections, 8-12 story lines each citing a listed source, every source with an
+// [S#] id and a link, the quote word for word at its cited lines (library sources) or the line "No quotable line
+// survives in any source", the reconstruction lines labelled, nothing uncited. Exit 1 on errors.
 import { existsSync } from "node:fs";
 import { resolve, basename, dirname } from "node:path";
 import { parseDossier, loadNiche, report, loadCatalog, readPassages, refIndex, normalizeForQuote } from "./lib.mjs";
@@ -19,8 +20,11 @@ const errors = [], warnings = [];
 const { error } = loadNiche(niche);
 if (error) errors.push(`${error} (a dossier lives in ideas/<niche>/ for a niche that exists)`);
 
-if (!d.title) errors.push("missing '# Lore: <topic>' line");
-for (const k of ["sources", "the story", "versions that disagree", "what people believe vs what the sources say", "characters", "not in the sources", "status"])
+if (!d.title) errors.push("missing '# <topic>' title line");
+const SECTIONS = d.factSheet
+  ? ["the story", "sources", "what survives vs reconstruction", "the quote", "hook candidate", "characters"]
+  : ["sources", "the story", "versions that disagree", "what people believe vs what the sources say", "characters", "not in the sources", "status"];
+for (const k of SECTIONS)
   if (!d.has(k)) errors.push(`missing '## ${k[0].toUpperCase() + k.slice(1)}' section`);
 
 if (!d.sources.length) errors.push("no sources listed");
@@ -32,6 +36,8 @@ const dupes = d.ids.filter((id, i) => d.ids.indexOf(id) !== i);
 if (dupes.length) errors.push(`duplicate source ids: ${[...new Set(dupes)].join(", ")}`);
 
 if (!d.story.length) errors.push("'The story' has no numbered lines");
+if (d.factSheet && d.story.length && (d.story.length < 8 || d.story.length > 12))
+  warnings.push(`'The story' has ${d.story.length} fact lines; a fact sheet tells the story in 8-12 short lines`);
 d.story.forEach((line, i) => {
   const ids = [...line.matchAll(/\[(S\d+)[^\]]*\]/g)].map((m) => m[1]);
   if (!ids.length) errors.push(`story line ${i + 1} cites no source ([S1 6.5-23]): "${line.slice(0, 60)}"`);
@@ -82,6 +88,40 @@ function checkLibraryQuotes(lines, label) {
 }
 checkLibraryQuotes(d.story, "story line");
 
+// ---- fact sheet (v3.0) sections ----
+const citesIn = (l) => [...l.matchAll(/\[(S\d+)[^\]]*\]/g)].map((m) => m[1]);
+const checkCited = (lines, label, { allow = () => false } = {}) => lines.forEach((l, n) => {
+  if (allow(l)) return;
+  const ids = citesIn(l);
+  if (!ids.length) errors.push(`${label} ${n + 1} cites no source ([S1 ...]): "${l.slice(0, 60)}"`);
+  for (const id of ids) if (!d.ids.includes(id)) errors.push(`${label} ${n + 1} cites ${id}, which is not under Sources`);
+});
+if (d.factSheet) {
+  // The quote: one quotable line with its exact citation, or the explicit line that none survives (Mokosh rule).
+  const none = d.quote.some((l) => /no quotable line survives/i.test(l));
+  if (!d.quote.length) errors.push("'The quote' is empty: give the quotable line with its citation, or '- No quotable line survives in any source'");
+  else if (!none) {
+    if (!d.quote.some((l) => /"[^"]+"/.test(l))) errors.push("'The quote': put the quotable line in double quotes so it can be checked");
+    checkCited(d.quote, "quote line");
+    checkLibraryQuotes(d.quote, "quote line");
+    const fromLibrary = d.quote.some((l) => citesIn(l).some((id) => libOf[id]));
+    if (!fromLibrary) warnings.push("'The quote' comes from a web source, not the library: check it word for word against the opened page");
+  }
+  // What survives vs reconstruction: every line labelled, and cited.
+  if (!d.survives.length) errors.push("'What survives vs reconstruction' is empty (say '- Attested: ...' for each surviving piece, '- Reconstruction: ...' for what was rebuilt)");
+  d.survives.forEach((l, n) => {
+    if (!/^(?:attested|survives|later source|later|reconstruction|reconstructed|none)\b/i.test(l))
+      errors.push(`'What survives vs reconstruction' line ${n + 1} is not labelled (start it with Attested:, Later source: or Reconstruction:): "${l.slice(0, 60)}"`);
+  });
+  checkCited(d.survives, "survives/reconstruction line", { allow: (l) => /^none\b/i.test(l) });
+  // Characters: what the text says, cited.
+  checkCited(d.characters, "character line");
+  if (!d.hookCandidate) warnings.push("'Hook candidate' is empty: give the best first spoken line as a candidate");
+  // One page: shorter, not looser.
+  const total = Object.values(d.sections).join(" ").split(/\s+/).filter(Boolean).length;
+  if (total > 900) warnings.push(`the fact sheet is ${total} words; it is meant to fit on one page (about 600-900)`);
+}
+
 // "## The verse" (optional): the original verse shown in the upload kit. Its "Verse:" line must quote a
 // library source, so the words are checked letter for letter (Devanagari included) before anyone sees them.
 if (d.has("the verse") && d.verse.some((l) => /^none\b/i.test(l))) warnings.push("'The verse': none chosen for this video (the kit opens without a verse)");
@@ -95,7 +135,10 @@ else if (d.has("the verse")) {
   checkLibraryQuotes(d.verse, "verse line");
 }
 
-if (!["draft", "approved"].includes(d.status)) errors.push(`'Status' must be draft or approved, found "${d.status}"`);
-else if (d.status === "draft") warnings.push("status is draft; it needs your approval before the script is written");
+if (!d.factSheet) {
+  // older dossiers kept their own approval (pre-v3.0); a fact sheet has no gate and no status
+  if (!["draft", "approved"].includes(d.status)) errors.push(`'Status' must be draft or approved, found "${d.status}"`);
+  else if (d.status === "draft") warnings.push("status is draft; it needs your approval before the script is written");
+}
 
-report(`dossier ${slug}`, errors, warnings, `${niche}/${slug}: ${d.sources.length} sources, ${d.story.length} story lines${quotesChecked ? `, ${quotesChecked} quote(s) checked against the library` : ""}, status ${d.status}`);
+report(`${d.factSheet ? "fact sheet" : "dossier"} ${slug}`, errors, warnings, `${niche}/${slug}: ${d.sources.length} sources, ${d.story.length} story lines${quotesChecked ? `, ${quotesChecked} quote(s) checked against the library` : ""}${d.factSheet ? "" : `, status ${d.status}`}`);

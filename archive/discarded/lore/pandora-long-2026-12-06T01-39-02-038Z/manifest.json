@@ -1,0 +1,11 @@
+{
+  "discardedAt": "2026-12-06T01:39:02.046Z",
+  "niche": "lore",
+  "slug": "pandora-long",
+  "by": "owner (Studio board)",
+  "restore": "Move each file or folder under this folder back to the same path in the project (manifest.moved).",
+  "moved": [
+    "ideas/lore/pandora-long.sources.md",
+    "ideas/lore/pandora-long.status.json"
+  ]
+}

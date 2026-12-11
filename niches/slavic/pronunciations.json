@@ -1,0 +1,75 @@
+{
+  "words": {
+    "A": {
+      "status": "as-written"
+    },
+    "Baba": {
+      "say": "bah-buh",
+      "status": "approved"
+    },
+    "Beautiful": {
+      "status": "as-written"
+    },
+    "Christian": {
+      "status": "as-written"
+    },
+    "Croker": {
+      "say": "KROH-ker",
+      "status": "approved"
+    },
+    "Ellen": {
+      "status": "as-written"
+    },
+    "Eve": {
+      "status": "as-written"
+    },
+    "Friday": {
+      "status": "as-written"
+    },
+    "Fridays": {
+      "status": "as-written"
+    },
+    "Irish": {
+      "status": "as-written"
+    },
+    "Mokosh": {
+      "say": "MOK-osh",
+      "status": "approved"
+    },
+    "November": {
+      "status": "as-written"
+    },
+    "Pomerania": {
+      "say": "pom-uh-RAY-nee-uh",
+      "status": "approved"
+    },
+    "She": {
+      "status": "as-written"
+    },
+    "Slavic": {
+      "say": "SLAH-vik",
+      "status": "approved"
+    },
+    "They": {
+      "status": "as-written"
+    },
+    "Vasilissa": {
+      "say": "vuh-sih-LEE-suh",
+      "status": "approved"
+    },
+    "Virgin": {
+      "status": "as-written"
+    },
+    "When": {
+      "status": "as-written"
+    },
+    "Yaga": {
+      "say": "YAH-guh",
+      "status": "approved"
+    },
+    "Yeats": {
+      "say": "yates",
+      "status": "approved"
+    }
+  }
+}

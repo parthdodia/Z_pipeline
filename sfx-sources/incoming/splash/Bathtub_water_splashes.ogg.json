@@ -1,0 +1,25 @@
+{
+  "title": "File:Bathtub water splashes.ogg",
+  "query": "splash",
+  "rank": 11,
+  "seconds": 48.1,
+  "mb": 0.8,
+  "page": "https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Bathtub_water_splashes.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "mime": "application/ogg",
+  "licence": "pd",
+  "licenceName": "Public domain",
+  "licenceUrl": null,
+  "pdTemplates": [
+    "PD-Layout",
+    "PD-author",
+    "PD-pdsounds.org"
+  ],
+  "author": "gradha",
+  "credit": "http://www.pdsounds.org/audio/download/775/water+splashes.mp3 PDSounds description: http://www.pdsounds.org/sounds/bathtub_water_splashes Transferred by Fæ",
+  "description": "Title Bathtub water splashes Artist gradha Original mp3 data Length:0:48 minutes (756.37 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags bathtub water splash Type Natural PDSounds record number 775 Comment Sounds of a splashes in a half full bathtub. The splashes were done inserting vertically a s",
+  "target": "splash",
+  "file": "Bathtub_water_splashes.ogg",
+  "downloadedAt": "2026-12-11T04:04:24.478Z",
+  "sha256": "471b9c2cc35a183d74af61abc1352c93ecc457450cef1c29aa79669113010f38"
+}

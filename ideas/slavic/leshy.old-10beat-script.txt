@@ -1,0 +1,59 @@
+# The Leshy Can Wear Your Friend's Shape
+
+## Titles
+1. [Claim] The Leshy Can Wear Your Friend's Shape
+2. [Character] The Leshy, the Forest Spirit
+3. [Question] How Do You Break the Leshy's Spell?
+
+## Narration
+The Leshy can take the shape of your friend, to lure you into thickets and bogs.
+
+Slavic folk belief knows him as the forest spirit, covered in thick hair.
+
+He whistles, laughs, claps his hands, cracks his whip. He neighs, lows, barks, mews.
+
+Laughter heard in the woods is his. He is fond of misleading the lost.
+
+Shepherds make him an offering to guard their flocks. Hunters leave salted bread on a stump.
+
+To break his spell, turn your clothes inside out. One record adds: right shoe on the left foot.
+
+A popular line says it works because that is how he dresses. Neither old record we read says so.
+
+"in the forests he may attain the size of high trees; in the fields he is no taller than grass"
+
+When did you last lose your way on a path you knew? What happened?
+
+So if a friend leads you toward the bog, the old advice is: clothes inside out.
+
+## Quote
+- "in the forests he may attain the size of high trees; in the fields he is no taller than grass" — [S2 p. 261]
+
+## Sources
+Fact pass: every narration sentence matched to its fact-sheet line (story numbers refer to `leshy.sources.md`).
+- Beat 1 (hook): "The Leshy can take the shape of your friend, to lure you into thickets and bogs." — story 8: he can take the shape of a traveller's friend to lure him into thickets and morasses. "Your friend" puts the viewer in the traveller's place; "bogs" = morasses. — [S2 p. 262]
+- Beat 2: "Slavic folk belief knows him as the forest spirit, covered in thick hair." — story 1: Slavic folk belief tells of a forest spirit, the Lyeshy or wood-demon; story 3: his body is covered by a thick coat of hair. — [S1 p. 153], [S2 p. 261]
+- Beat 3: "He whistles, laughs, claps his hands, cracks his whip. He neighs, lows, barks, mews." — story 5: he whistles, laughs, claps his hands and cracks his whip; he neighs, lows, barks and mews. — [S2 p. 262]
+- Beat 4: "Laughter heard in the woods is his." — story 6: laughter heard in the woods is his. — [S1 p. 157]
+- Beat 4: "He is fond of misleading the lost." — story 7: he is fond of misleading those who have lost their way. — [S2 p. 262], [S1 p. 158]
+- Beat 5: "Shepherds make him an offering to guard their flocks. Hunters leave salted bread on a stump." — story 11: shepherds make him an offering to protect their flocks; hunters leave salted bread on a stump (and the first game; left out for length). — [S2 p. 262]
+- Beat 6: "To break his spell, turn your clothes inside out." — story 9: to break his spell, a person turns their garments inside out. — [S2 p. 262], [S1 p. 158]
+- Beat 6: "One record adds: right shoe on the left foot." — story 10: Máchal adds the right shoe on the left foot (the plan's "left shoe on the right foot" is wrong; Ralston instead has the shoes taken off and their linings reversed, left out). The scholar's name stays on the source card. — [S2 p. 262]
+- Beat 7 (the second reversal, the reconstruction label): "A popular line says it works because that is how he dresses. Neither old record we read says so." — "What survives vs reconstruction", third line: the popular line "the cure works because that is how the Leshy dresses" is a modern reading; neither source links the cure to his clothes. "Neither old record we read" is scoped to the two books opened in the research run (Nikiforovsky was not opened, so no claim is made about him). — [S1 p. 153-158], [S2 p. 262]
+- Beat 8 (the quote): "in the forests he may attain the size of high trees; in the fields he is no taller than grass" — word for word from the fact sheet's `## The quote` (Máchal 1918). — [S2 p. 261]
+- Beat 9 ("you" beat and comment question): "When did you last lose your way on a path you knew? What happened?" — the narrator's question, no factual claim; it echoes story 7 (he misleads the lost) and asks for a story, not a yes or no. — [S2 p. 262], [S1 p. 158]
+- Beat 10 (closes the loop on beat 1): "So if a friend leads you toward the bog, the old advice is: clothes inside out." — the narrator's reading, resting on story 8 (the friend's shape, the bog) and story 9 (the inside-out cure); "the old advice" labels it as the record's, not the narrator's. — [S2 p. 262], [S1 p. 158]
+- Left out on purpose (not in the fact sheet): the plan's "walks you in a circle, past your own footprints", "laughter from the wrong direction", "that is how the Leshy dresses" as a fact, hunting or cutting his trees "turns the forest against you", any Nikiforovsky detail, his face, eyes, home or a name for the traveller. — [S1], [S2] (fact sheet "Plan vs sources" and "Characters")
+
+## Notes
+- v3.0 script (2026-12-10), written only from the fact sheet `leshy.sources.md`; no new research.
+- Source cards: beat 6 "RALSTON 1872; MÁCHAL 1918"; beat 7 "A MODERN READING" / "NOT IN EITHER RECORD"; beat 8 "MÁCHAL, SLAVIC MYTHOLOGY, 1918" / "THE MYTHOLOGY OF ALL RACES" (the title and caption within 8 words each scene; the full citations go in the kit).
+- Beat 7 is the reconstruction label: the narration says "a popular line" and "neither old record we read", never that the cure works because of his clothes.
+- Beat 8 is the quote beat: the quote alone, no lead-in (it is 20 words; a lead-in would push the beat over 22). It is read straight, then a short pause before the "you" beat.
+- Painting plan hints (the storyboard decides): 1 the friend's figure at the forest edge; 2 the Leshy tall among the trees, hair and sheepskin; 3 the Leshy mid-whistle and clap; 4 a lost traveller at dusk; 5 shepherd and hunter with their offerings (bread on a stump); 6 clothes turned inside out; 7 the same cure, plain, no Leshy; 8 the Leshy tree-tall and grass-small, split frame; 9 a familiar path; 10 the bog.
+- The fact sheet gives no face, eyes, skin or hair colour, shoes or home for the Leshy and no name or age for the traveller: these are design choices for the art, not facts for the narration.
+- Names to check (Studio's web check after gate 1): Leshy.
+- Slavic niche bans: no politics; no neopagan sources; folk belief told with respect.
+
+## Status
+approved

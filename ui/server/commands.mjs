@@ -9,6 +9,7 @@ import {
 import { buildClaude, buildIdeasRun } from "./claude.mjs";
 import { MUSIC_KEYS, MUSIC_STYLES, MUSIC_SCRIPT } from "./files.mjs";
 import { listNiches, exists, readJsonSafe, sbRel, voicedRel, scriptRel, finalFor, readScript } from "./files.mjs";
+import { loadStatus } from "./status.mjs";
 
 const NODE = process.execPath;
 const PY = join(ROOT, ".venv", "Scripts", "python.exe");
@@ -107,13 +108,22 @@ export const COMMANDS = {
       assertSlug(a.slug);
       if (!exists(sbRel(a.slug))) throw new HttpError(404, "storyboard not found");
       const planned = (readJsonSafe(sbRel(a.slug))?.scenes ?? []).filter((s) => isPlaceholder(s.visual)).length;
-      if (planned) throw new HttpError(409, `${planned} scenes still show planned pictures. Approve the art, then fill the storyboard (Storyboard card) before the voice.`);
       const n = nicheOfStoryboard(a.slug);
-      if (n && exists(scriptRel(n, a.slug))) {
-        const todo = uncheckedNames(readScript(n, a.slug).narration, n, a.slug);
+      const sc = n && exists(scriptRel(n, a.slug)) ? readScript(n, a.slug) : null;
+      if (planned) throw new HttpError(409, sc?.legacy
+        ? `${planned} scenes still show planned pictures. Approve the art, then fill the storyboard (Storyboard card) before the voice.`
+        : `${planned} scenes still show planned pictures. Approve the clips (gate 3); fill then runs automatically, before the voice.`);
+      // videos made before v3.0 keep their old rule (owner, 2026-12-08): every name is checked before the voice
+      if (sc?.legacy) {
+        const todo = uncheckedNames(sc.narration, n, a.slug);
         if (todo.length) throw new HttpError(409, `Check these names first (Names card): ${todo.join(", ")}`);
       }
-      return { cmd: python(), argv: ["scripts/voice/make_voice.py", sbRel(a.slug)], slug: a.slug, niche: n };
+      // v3.0: names never block the voice (the web check's respellings are used; unchecked names are said as written).
+      // A per-video voice speed (status voice.speed, set on the Sound card) overrides the niche's config speed.
+      const speed = n ? loadStatus(n, a.slug)?.voice?.speed : null;
+      const argv = ["scripts/voice/make_voice.py", sbRel(a.slug)];
+      if (typeof speed === "number" && speed >= 0.5 && speed <= 2) argv.push("--speed", String(speed));
+      return { cmd: python(), argv, slug: a.slug, niche: n };
     },
   },
   preview: {

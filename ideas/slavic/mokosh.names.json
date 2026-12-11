@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-10",
+  "names": {
+    "Mokosh": {
+      "say": "MOK-osh",
+      "ipa": "/ˈmɒkɒʃ/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "East Slavic goddess name; Wikipedia gives English /ˈmɒkɒʃ/ (respelled MOK-osh) and Wiktionary gives the same IPA, both stressed on the first syllable (the native Slavic forms are also first-syllable stressed, with a slightly different final vowel).",
+      "sources": [
+        { "title": "Wikipedia: Mokosh", "url": "https://en.wikipedia.org/wiki/Mokosh" },
+        { "title": "Wiktionary: Mokosh", "url": "https://en.wiktionary.org/wiki/Mokosh" }
+      ]
+    },
+    "Perun": {
+      "say": "PEH-roon",
+      "ipa": "/ˈpɛ.run/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Slavic thunder god; no English dictionary or Wikipedia gives an English pronunciation, only Wiktionary's Polish /ˈpɛ.run/ and Serbo-Croatian /pêrun/ (first-syllable stress), while its Russian and Ukrainian forms are stressed on the second syllable (Perún), so stress differs between sources.",
+      "sources": [
+        { "title": "Wiktionary: Perun", "url": "https://en.wiktionary.org/wiki/Perun" },
+        { "title": "Wikipedia: Perun", "url": "https://en.wikipedia.org/wiki/Perun" }
+      ]
+    },
+    "Paraskeva": {
+      "say": "pah-rah-SKEH-vuh",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Slavic form of Greek Paraskevi (\"Friday\"); no source I opened gives a Russian pronunciation, only Greek /pa.ɾa.sceˈvi/ (final-syllable stress, Wikipedia) and Macedonian [paɾasˈkɛva] (stress on -ske-, Wiktionary), so the Slavic form and its stress are unconfirmed and the respelling follows the Macedonian pattern.",
+      "sources": [
+        { "title": "Wikipedia: Paraskeva Friday", "url": "https://en.wikipedia.org/wiki/Paraskeva_Friday" },
+        { "title": "Wiktionary: Параскева (Macedonian)", "url": "https://en.wiktionary.org/wiki/Параскева" },
+        { "title": "Wikipedia: Paraskevi of Iconium", "url": "https://en.wikipedia.org/wiki/Paraskevi_of_Iconium" }
+      ]
+    },
+    "Fridays": {
+      "say": "FRY-dayz",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (plural of Friday); no web check needed.",
+      "sources": []
+    },
+    "Virgin": {
+      "say": "VUR-jin",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word; no web check needed.",
+      "sources": []
+    },
+    "Friday": {
+      "say": "FRY-day",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word; no web check needed.",
+      "sources": []
+    },
+    "Christian": {
+      "say": "KRIS-chun",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word; no web check needed.",
+      "sources": []
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-10",
+  "names": {
+    "Leshy": {
+      "say": "LEH-shee",
+      "ipa": "[ˈlʲeʂɨj]",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "From Russian леший (léšij, 'forest spirit'); English Wiktionary gives the Russian [ˈlʲeʂɨj] (stress on the first syllable, soft l, final -iy) but gives no English IPA for 'leshy', and Britannica could not be opened and Wikipedia and PBS give no pronunciation, so LEH-shee is an English approximation of the Russian from one source; a second pass found no English dictionary entry (Britannica returned 403, Wikipedia and an iHeart podcast transcript give no pronunciation).",
+      "sources": [
+        {"title": "Wiktionary: леший (Russian)", "url": "https://en.wiktionary.org/wiki/%D0%BB%D0%B5%D1%88%D0%B8%D0%B9"},
+        {"title": "Wiktionary: leshy (English; no IPA given, audio only)", "url": "https://en.wiktionary.org/wiki/leshy"}
+      ]
+    },
+    "When": {
+      "say": "when",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (the scanner lists it because it is capitalised at the start of a sentence); no web check needed.",
+      "sources": []
+    }
+  }
+}

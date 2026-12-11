@@ -1,17 +1,45 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { media, fmtSec } from "../../api";
+import { media, fmtSec, post } from "../../api";
 import { useLive, useJobsFor } from "../../live";
 import { CopyButton, JobInline, Markdown } from "../../components/ui";
 import { RequestChanges } from "../../components/claude";
 import { MusicPanel } from "./Music";
 import { useGate, type TabProps } from "../Video";
 
+/**
+ * v3.0: the voice speed for this video only (e.g. the Ramayan pace test at 1.0 while the niche's config stays at
+ * 0.94). Saved in the status file (voice.speed) and passed to make_voice.py --speed; the voice is then out of date.
+ */
+function VoiceSpeed({ v, niche, slug, reload }: TabProps) {
+  const { toast } = useLive();
+  const cur = v.voiceSettings?.speed ?? null;
+  const cfg = v.voiceSettings?.configSpeed ?? null;
+  const [val, setVal] = useState<string>(cur != null ? String(cur) : "");
+  const [busy, setBusy] = useState(false);
+  const save = async (speed: number | null) => {
+    setBusy(true);
+    try { await post(`/voice-speed/${niche}/${slug}`, { speed }); toast(speed == null ? "Voice speed back to the niche's" : `Voice speed ${speed} for this video; run voice again`, "ok"); reload(); }
+    catch (e: any) { toast(e.message, "err"); } finally { setBusy(false); }
+  };
+  return (
+    <div className="row small" style={{ gap: 6, marginBottom: 8 }}>
+      <label className="row" style={{ gap: 6 }}>Voice speed for this video
+        <input type="number" step={0.01} min={0.5} max={2} value={val} placeholder={cfg != null ? String(cfg) : ""} onChange={(e) => setVal(e.target.value)} style={{ width: 80 }} />
+      </label>
+      <button className="small" disabled={busy || val === "" || Number(val) === cur} onClick={() => save(Number(val))}>Save</button>
+      {cur != null && <button className="small" disabled={busy} onClick={() => { setVal(""); void save(null); }}>Use the niche's ({cfg})</button>}
+      <span className="faint">{cur != null ? `set to ${cur} (the niche's config: ${cfg})` : `the niche's config speed: ${cfg}`}</span>
+    </div>
+  );
+}
+
 export function VoiceTab({ v, niche, slug, reload }: TabProps) {
   const { run } = useLive();
   const jobs = useJobsFor(slug);
   const stage = v.stages.find((s: any) => s.key === "voice");
   const lastVoice = jobs.find((j) => j.command === "voice");
-  const unchecked = v.stages.find((s: any) => s.key === "names")?.names ?? [];
+  // v3.0: names never block the voice; unchecked names are said as written (review them on the Script card)
+  const unchecked: string[] = v.stages.find((s: any) => s.key === "names")?.names ?? [];
   const voice = v.voice;
   return (
     <div className="col" style={{ gap: 14 }}>
@@ -20,12 +48,14 @@ export function VoiceTab({ v, niche, slug, reload }: TabProps) {
         <div className="panel">
           <div className="panel-head"><h3>Voice</h3>{voice && <span className="small muted">{fmtSec(voice.total)} across {voice.scenes.length} scenes</span>}</div>
           <p className="small muted">{stage.detail}</p>
-          {unchecked.length > 0 && <div className="callout gold small" style={{ marginBottom: 8 }}>Check these names first (Script card, Names): {unchecked.join(", ")}</div>}
+          {/* a per-video voice speed is a v3.0 setting; videos made before it keep the niche's speed (owner, 2026-12-08) */}
+          {!v.legacy && <VoiceSpeed v={v} niche={niche} slug={slug} reload={reload} />}
+          {unchecked.length > 0 && <div className="callout small" style={{ marginBottom: 8 }}>Said as written (no respelling set yet; nothing waits): {unchecked.join(", ")}</div>}
           <div className="row">
-            <button className={stage.state === "done" ? "" : "primary"} disabled={!v.storyboard || unchecked.length > 0 || v.music?.pending || v.storyboard?.plan?.placeholders > 0}
-              title={v.storyboard?.plan?.placeholders > 0 ? "Fill the storyboard with the approved paintings first (Storyboard card)" : v.music?.pending ? "A tune is being made for this video" : ""}
+            <button className={stage.state === "done" ? "" : "primary"} disabled={!v.storyboard || v.music?.pending || v.storyboard?.plan?.placeholders > 0}
+              title={v.storyboard?.plan?.placeholders > 0 ? "Approve the clips (gate 3); fill then runs automatically" : v.music?.pending ? "A tune is being made for this video" : ""}
               onClick={() => run("voice", { slug })}>Run voice (make_voice.py)</button>
-            {v.storyboard?.plan?.placeholders > 0 && <span className="small muted">Fill the storyboard first: {v.storyboard.plan.placeholders} scenes still show planned pictures.</span>}
+            {v.storyboard?.plan?.placeholders > 0 && <span className="small muted">{v.storyboard.plan.placeholders} scenes still show planned pictures; fill runs after gate 3.</span>}
             <span className="small faint">Writes the voiced storyboard, scene audio and captions. Never edited by hand.</span>
           </div>
           {lastVoice && <div style={{ marginTop: 10 }}><JobInline id={lastVoice.id} /></div>}

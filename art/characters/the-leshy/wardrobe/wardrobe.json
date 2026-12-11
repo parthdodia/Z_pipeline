@@ -1,0 +1,24 @@
+{
+  "character": "the-leshy",
+  "sheet": "the-leshy-wardrobe-v1.png",
+  "made": "2026-12-10, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / leshy, history bejTs937eLOyPrJpltNU, resource DTBMG5HSSsPsjr7akWGi",
+  "cut": "ui/tools/cut_wardrobe.py (default) -> cut-v1/ (11 pieces, all separate), named copies in items/",
+  "sets": {
+    "sheepskin": "the dress the sources give him (plan paintings 2, 3, 4, 8 brief 'ungirdled sheepskin'): coat-sheepskin, cap-sheepskin, bast-shoe-a, bast-shoe-b",
+    "forest-lord": "design choice, the master of the deep forest: cloak-moss, wreath-birch-rowan, leg-wrap-a, leg-wrap-b",
+    "shared": "whip-plaited, pouch-birch-bark, staff-pine-root"
+  },
+  "items": {
+    "coat-sheepskin": { "file": "items/coat-sheepskin.png", "kind": "garment", "set": "sheepskin", "description": "Long rough sheepskin coat, shaggy cream fleece outside, tanned brown leather edges, no belt, hanging open, one front skirt crossed over the other. The crop carries a small speck of the moss cloak's hood below it. Check: which skirt lies on top is hard to read on the flat sheet; the scene prompt must say 'left skirt over the right'", "basis": "'He wears a sheepskin, ungirdled, with the left skirt crossed over the right' [S1 p. 153-154] (story 4); fleece outside, length and colour are design choices" },
+    "cap-sheepskin": { "file": "items/cap-sheepskin.png", "kind": "garment", "set": "sheepskin", "description": "Tall shaggy sheepskin cap with long fleece earflaps, fleece outside", "basis": "design choice (not in the text); matches his sheepskin [S1 p. 153-154]" },
+    "bast-shoe-a": { "file": "items/bast-shoe-a.png", "kind": "garment", "set": "sheepskin", "description": "Very large woven birch-bark bast shoe (lapti) with a plaited rim, one of a pair", "basis": "design choice: the sources give him no shoes [fact sheet Characters]" },
+    "bast-shoe-b": { "file": "items/bast-shoe-b.png", "kind": "garment", "set": "sheepskin", "description": "The second large bast shoe", "basis": "design choice (not in the text)" },
+    "cloak-moss": { "file": "items/cloak-moss.png", "kind": "garment", "set": "forest-lord", "description": "Long hooded cloak of moss, grey lichen and fir boughs, ragged hem, open at the front. The crop carries small specks of the sheepskin coat's hem above and the staff's roots below", "basis": "design choice (not in the text): the forest spirit [S1 p. 153], [S2 p. 261] dressed in his forest" },
+    "wreath-birch-rowan": { "file": "items/wreath-birch-rowan.png", "kind": "accessory", "set": "forest-lord", "description": "Rough crown-wreath of bare birch twigs, fir sprigs, lichen and rowan-berry clusters", "basis": "design choice (not in the text)" },
+    "leg-wrap-a": { "file": "items/leg-wrap-a.png", "kind": "garment", "set": "forest-lord", "description": "Leg wrap of pale birch bark bound with crossed bast cords, one of a pair", "basis": "design choice (not in the text)" },
+    "leg-wrap-b": { "file": "items/leg-wrap-b.png", "kind": "garment", "set": "forest-lord", "description": "The second birch-bark leg wrap", "basis": "design choice (not in the text)" },
+    "whip-plaited": { "file": "items/whip-plaited.png", "kind": "prop", "set": "shared", "description": "Plaited brown leather whip, short thick wooden handle, long lash in loose coils", "basis": "'He ... cracks his whip' [S2 p. 262] (story 5, painting 3-sounds); the plaited make is a design choice" },
+    "pouch-birch-bark": { "file": "items/pouch-birch-bark.png", "kind": "prop", "set": "shared", "description": "Small pouch of folded birch bark with a flap, on a plaited bast cord", "basis": "design choice (not in the text)" },
+    "staff-pine-root": { "file": "items/staff-pine-root.png", "kind": "prop", "set": "shared", "description": "Long gnarled staff made from a whole young pine trunk, tangled roots at one end, a few needle sprigs at the other. The crop carries specks of the items above it along its top edge", "basis": "design choice (not in the text)" }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "character": "mrs-sullivan",
+  "sheet": "mrs-sullivan-wardrobe-v1.png",
+  "made": "2026-12-07, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / aos-si, history thJR3CT8lBHjlZmrxESS, resource sEgqwCuqTzlmC3it3zZ7",
+  "cut": "ui/tools/cut_wardrobe.py (default) -> cut-v1/ (9 pieces, all separate), named copies in items/",
+  "sets": {
+    "home": "at home in the cottage (the plan's 'shawl and dark skirt'): skirt-brown-homespun, blouse-cream-linen, shawl-rust-plaid, apron-blue-check",
+    "out": "going out, to market or Mass: cloak-hooded-indigo, petticoat-madder-red, cap-white-linen",
+    "shared": "egg-shells, red-hot-poker"
+  },
+  "items": {
+    "skirt-brown-homespun": { "file": "items/skirt-brown-homespun.png", "kind": "garment", "set": "home", "description": "Long full ankle-length skirt of dark brown homespun wool, gathered at the waist", "basis": "design choice, as in the approved plan's brief ('a shawl and dark skirt'); S1 gives none of her dress [dossier Characters]" },
+    "blouse-cream-linen": { "file": "items/blouse-cream-linen.png", "kind": "garment", "set": "home", "description": "Loose cream linen blouse, gathered round neck, sleeves rolled to the elbow", "basis": "design choice (not in the text)" },
+    "shawl-rust-plaid": { "file": "items/shawl-rust-plaid.png", "kind": "garment", "set": "home", "description": "Square rust-red and brown plaid wool shawl folded into a triangle, short fringe", "basis": "design choice (the plan's brief gives her a shawl; S1 does not)" },
+    "apron-blue-check": { "file": "items/apron-blue-check.png", "kind": "garment", "set": "home", "description": "Plain work apron of faded blue-grey checked cotton with long ties", "basis": "design choice (not in the text)" },
+    "cloak-hooded-indigo": { "file": "items/cloak-hooded-indigo.png", "kind": "garment", "set": "out", "description": "Long full hooded cloak of deep indigo-blue wool, tied at the throat. The crop carries a tiny dark corner at its top left", "basis": "design choice (not in the text)" },
+    "petticoat-madder-red": { "file": "items/petticoat-madder-red.png", "kind": "garment", "set": "out", "description": "Ankle-length madder-red flannel petticoat skirt with a dark band near the hem", "basis": "design choice (not in the text)" },
+    "cap-white-linen": { "file": "items/cap-white-linen.png", "kind": "garment", "set": "out", "description": "White frilled linen cap with a blue-grey ribbon band and ties", "basis": "design choice (not in the text)" },
+    "egg-shells": { "file": "items/egg-shells.png", "kind": "prop", "set": "shared", "description": "Small heap of a dozen broken white and pale brown empty egg-shell halves with jagged rims, one piece. The crop carries a small corner of the indigo cloak's hem at its top right", "basis": "Ellen Leah: 'put the shells in the pot of boiling water, and you will soon know whether it is your own boy or a fairy' [S1 p. 49]; she makes 'a brewery of egg-shells' [S1 p. 50]" },
+    "red-hot-poker": { "file": "items/red-hot-poker.png", "kind": "prop", "set": "shared", "description": "Long plain black iron fire poker with a ring handle, the tip glowing red-hot orange", "basis": "she runs for the red-hot poker (Ellen's advice), slips and drops it [S1 p. 50, dossier story line 19]; the ring handle is a design choice" }
+  }
+}

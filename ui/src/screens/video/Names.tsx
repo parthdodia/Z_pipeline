@@ -1,6 +1,6 @@
-// Names in the narration, shown on the Script card (owner, 2026-11-26): one line per name with what the
-// voice will say and its status, approved in one click. High-confidence web suggestions are approved by
-// Studio (except niches with names.autoApprove false), the rest by the owner (one by one or Approve all).
+// Names in the narration, shown on the Script card as a non-blocking review line (v3.0, 2026-12-08: no names
+// gate). After gate 1 Claude looks each name up on the web; Studio applies the high-confidence respellings and
+// records them. The owner can change any respelling by hand here, or add a name the scanner missed. Nothing waits.
 // Owner, 2026-11-27: names the scanner missed can be added by hand, and no sample clips are made; the
 // owner tests a name by hand (Change) only when it looks wrong.
 import { useState } from "react";
@@ -193,24 +193,31 @@ export function NamesSection({ v, niche, slug, reload }: { v: any; niche: string
   const { run } = useLive();
   const jobs = useJobsFor(slug).filter((j) => j.command === "pron-scan");
   const open = v.names.filter((n: any) => !isDone(n));
-  const webBlocked = !v.ok?.scriptOk ? "Approve the script first; the names are checked on the web then." : !open.length ? "Every name is checked." : null;
+  const webBlocked = !v.ok?.scriptOk ? "Approve the script first (gate 1); the names are looked up on the web then." : !open.length ? "Every name is set." : null;
   return (
     <div className="col">
       <div className="panel">
         <div className="panel-head" style={{ flexWrap: "wrap" }}>
-          <h3>Names in the narration</h3>
+          <h3>Names</h3><span className="badge plain">review line · nothing waits</span>
           <span className="small muted">{v.names.length - open.length} of {v.names.length} checked</span>
           <span className="right" />
           <ApproveAll open={open} niche={niche} slug={slug} />
           <button onClick={() => run("pron-scan", { niche, slug })}>Scan with pronounce.py</button>
         </div>
-        <p className="small muted">Every name must end up <strong>approved</strong> or <strong>as-written</strong> before the storyboard plan (the names gate). When you approve the script, Claude looks up each unchecked name on the web and suggests a respelling with its sources. {v.nicheInfo?.namesAutoApprove === false
+        {v.legacy ? <>
+        {/* a video made before v3.0 keeps its names gate (owner, 2026-12-08: old videos keep their old rules) */}
+        <p className="small muted">This video was made before v3.0: every name must end up <strong>approved</strong> or <strong>as-written</strong> before the storyboard plan (the names gate). When you approve the script, Claude looks up each unchecked name on the web and suggests a respelling with its sources. {v.nicheInfo?.namesAutoApprove === false
           ? <>In this niche <strong>every name waits for you</strong>.</>
           : <>Studio approves the <strong>high-confidence</strong> ones; medium and low ones wait for you.</>}{" "}
           If one reads wrong, use Change to type your own respelling (or test it).</p>
         {open.length > 0 && v.ok?.scriptOk && <div className="callout gold small">Names gate: {open.length} name{open.length === 1 ? "" : "s"} still to approve ({open.map((n: any) => n.word).join(", ")}). The storyboard plan waits for them.</div>}
+        </> :
+        <p className="small muted">A review line, not a gate: nothing waits on names. After you approve the script, Claude looks up each name
+          on the web and Studio applies the <strong>high-confidence</strong> respellings (in the video's history). Medium and low ones are
+          said as written until you set them. If one reads wrong, use Change to type your own respelling (or test it).
+          {open.length > 0 && v.ok?.scriptOk && <> Not set yet: {open.map((n: any) => n.word).join(", ")}.</>}</p>}
         {jobs[0] && <JobInline id={jobs[0].id} />}
-        <details open={open.length > 0}>
+        <details>
           <summary className="small">Add a name the scanner missed</summary>
           <AddName niche={niche} slug={slug} reload={reload} />
         </details>
@@ -219,9 +226,10 @@ export function NamesSection({ v, niche, slug, reload }: { v: any; niche: string
       </div>
       {!v.names.length && <div className="panel"><div className="empty">No names found in the narration.</div></div>}
       {v.names.length > 0 && (
-        <div className="panel names-list">
+        <details className="panel names-list" open={!!v.legacy || undefined}>
+          <summary className="small">Review the {v.names.length} name{v.names.length === 1 ? "" : "s"} ({v.names.length - open.length} set{open.length ? `, ${open.length} said as written for now` : ""})</summary>
           {[...open, ...v.names.filter((n: any) => !open.includes(n))].map((n: any) => <NameRow key={n.word} n={n} niche={niche} slug={slug} reload={reload} />)}
-        </div>
+        </details>
       )}
     </div>
   );

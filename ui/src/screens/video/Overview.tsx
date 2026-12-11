@@ -5,6 +5,7 @@ import { StateBadge, FileEditor, JobState } from "../../components/ui";
 import { ClaudeRun, RequestChanges } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 import { Link } from "react-router-dom";
+import { BudgetBar } from "../../components/budget";
 
 export function OverviewTab({ v, reload, niche, slug }: TabProps) {
   const { call, busy } = useGate(niche, slug, reload);
@@ -42,7 +43,7 @@ export function OverviewTab({ v, reload, niche, slug }: TabProps) {
             <div>Slug</div><div><code>{slug}</code></div>
             <div>Final</div><div>{st.final ? `${st.final.folder}/${st.final.file}` : v.final?.versions?.length ? v.final.folder : "–"}</div>
             <div>Uploaded</div><div>{st.uploaded ? <>{st.uploaded.date} {st.uploaded.youtube && <a href={st.uploaded.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>} {st.uploaded.instagram && <a href={st.uploaded.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>}</> : "–"}</div>
-            <div>Credits spent</div><div>{st.credits?.spent ?? "–"}</div>
+            <div>Credits</div><div>{v.budget ? <BudgetBar spent={v.budget.spent} cap={v.budget.cap} /> : st.credits?.spent ?? "–"}</div>
             <div>Status file</div><div><code className="small">ideas/{niche}/{slug}.status.json</code></div>
           </div>
           <hr />
@@ -52,6 +53,20 @@ export function OverviewTab({ v, reload, niche, slug }: TabProps) {
               : <button disabled={!!busy} onClick={() => call("archive", { action: "archive" }, "Archived (tick Archive in the top bar to see it)")}>Archive</button>}
           </div>
         </div>
+        {v.nicheInfo?.locked && (
+          // v3.0: the look and the voice are locked per niche (config.json); only the voice speed can change per video (Sound card)
+          <div className="panel">
+            <div className="panel-head"><h3>Style and voice</h3><span className="badge plain">locked by the niche</span></div>
+            <div className="kv">
+              <div>Look</div><div>{v.nicheInfo.locked.look ?? "–"}</div>
+              <div>Colours</div><div className="row" style={{ gap: 4 }}>{Object.entries(v.nicheInfo.locked.colours ?? {}).filter(([, c]) => c).map(([k, c]) => <span key={k} title={`${k}: ${c}`} style={{ width: 16, height: 16, borderRadius: 3, background: String(c), border: "1px solid var(--border)" }} />)}</div>
+              <div>Font</div><div className="small">{v.nicheInfo.locked.font ?? "–"}</div>
+              <div>Voice</div><div>{v.nicheInfo.locked.voice ?? "–"} <span className="faint">({v.nicheInfo.locked.engine}, {v.nicheInfo.locked.lang}, speed {v.nicheInfo.locked.speed})</span>
+                {v.voiceSettings?.speed != null && <div className="small">This video: speed {v.voiceSettings.speed} (Sound card)</div>}</div>
+            </div>
+            <p className="small faint" style={{ marginTop: 6 }}>Change them in niches/{niche}/config.json (Library), never per video.</p>
+          </div>
+        )}
         <div className="panel">
           <div className="panel-head"><h3>History</h3></div>
           <div className="col" style={{ gap: 4, maxHeight: 420, overflow: "auto" }}>
@@ -79,16 +94,16 @@ export function IdeaTab({ v, reload, niche, slug }: TabProps) {
           : <pre>{v.idea.text}</pre>}
       </div>
       <div className="panel">
-        {/* the lore dossier comes first; the script is written from it once it is approved */}
+        {/* the fact sheet comes first (no gate); the 10-beat script is written from it */}
         {v.ok.sourcesOk ? (
           <>
             <ClaudeRun v={v} niche={niche} slug={slug} stage="draft" label={v.script ? "Redraft script" : "Draft script"} chat={`/draft ${niche} ${v.idea.path}`} />
-            <p className="small faint" style={{ marginTop: 8 }}>Claude writes ideas/{niche}/{slug}.script.md{v.dossier ? " from the approved lore dossier" : ""} as a draft and stops; you review and approve it on the Script card.</p>
+            <p className="small faint" style={{ marginTop: 8 }}>Claude writes ideas/{niche}/{slug}.script.md{v.dossier ? " from the fact sheet" : ""} as a 10-beat draft and stops at gate 1; you review and approve it on the Script card.</p>
           </>
         ) : (
           <>
-            <ClaudeRun v={v} niche={niche} slug={slug} stage="research" label={v.dossier ? "Redo research" : "Research the lore"} chat={`/research ${niche} ${v.idea.path}`} />
-            <p className="small faint" style={{ marginTop: 8 }}>Next: Claude researches the primary sources into ideas/{niche}/{slug}.sources.md and stops; you check and approve it on the Lore card. The script is written from it.</p>
+            <ClaudeRun v={v} niche={niche} slug={slug} stage="research" label={v.dossier ? "Redo the fact sheet" : "Write the fact sheet"} chat={`/research ${niche} ${v.idea.path}`} />
+            <p className="small faint" style={{ marginTop: 8 }}>Next: Claude writes the 1-page fact sheet into ideas/{niche}/{slug}.sources.md (no gate; you read it with the script at gate 1). The script is written from it.</p>
           </>
         )}
       </div>
