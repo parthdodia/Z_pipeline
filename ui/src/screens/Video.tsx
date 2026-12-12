@@ -12,23 +12,20 @@ import { VoiceTab, PreviewTab } from "./video/VoicePreview";
 import { FinalTab } from "./video/Final";
 
 /**
- * v3.0 video page timeline (2026-12-08): Overview, Idea, Fact sheet, Script, Art, Sound & Preview, Final Kit.
- * Each card groups stages; its state is the first of its stages that is not done yet. Art and Sound & Preview
- * have sub-views (the plan, the scenes and clips grid, the filled storyboard; the sound, the preview).
+ * Video page timeline: one card per step again (owner, 2026-12-11; the v3.0 grouped cards felt cramped):
+ * Overview, Idea, Fact sheet, Script, Scene Planning, Art, Storyboard, Sound, Preview, Final Kit. The five gates
+ * are unchanged. Art holds the character sheets, the scenes (gate 2) and the clips (gate 3); a card's state
+ * is the first of its stages that is not done yet.
  */
 const GROUPS: { key: string; label?: string; stages: string[]; subs?: { key: string; label: string; stages: string[] }[] }[] = [
   { key: "idea", stages: ["idea"] },
   { key: "sources", label: "Fact sheet", stages: ["sources"] },
   { key: "script", stages: ["script", "names"] },
-  { key: "art", label: "Art", stages: ["storyboard", "art", "clips", "fill"], subs: [
-    { key: "storyboard", label: "Scene plan", stages: ["storyboard"] },
-    { key: "art", label: "Scenes & clips (gates 2 and 3)", stages: ["art", "clips"] },
-    { key: "fill", label: "Storyboard (filled)", stages: ["fill"] },
-  ] },
-  { key: "voice", label: "Sound & Preview", stages: ["voice", "preview"], subs: [
-    { key: "voice", label: "Sound", stages: ["voice"] },
-    { key: "preview", label: "Preview (gate 4)", stages: ["preview"] },
-  ] },
+  { key: "storyboard", label: "Scene Planning", stages: ["storyboard"] },
+  { key: "art", label: "Art", stages: ["art", "clips"] },
+  { key: "fill", label: "Storyboard", stages: ["fill"] },
+  { key: "voice", label: "Sound", stages: ["voice"] },
+  { key: "preview", label: "Preview", stages: ["preview"] },
   { key: "final", label: "Final Kit", stages: ["final", "kit", "uploaded"] },
 ];
 /** The card a stage (or an old link's tab) belongs to. */
@@ -136,11 +133,11 @@ export default function VideoPage() {
       {view === "idea" && <IdeaTab {...p} />}
       {view === "sources" && <LoreTab {...p} />}
       {view === "script" && <ScriptTab {...p} />}
-      {view === "art" && sub === "art" && <ArtTab {...p} />}
-      {view === "art" && sub === "storyboard" && <StoryboardTab {...p} mode="plan" />}
-      {view === "art" && sub === "fill" && <StoryboardTab {...p} mode="fill" />}
-      {view === "voice" && sub === "voice" && <VoiceTab {...p} />}
-      {view === "voice" && sub === "preview" && <PreviewTab {...p} />}
+      {view === "art" && <ArtTab {...p} />}
+      {view === "storyboard" && <StoryboardTab {...p} mode="plan" />}
+      {view === "fill" && <StoryboardTab {...p} mode="fill" />}
+      {view === "voice" && <VoiceTab {...p} />}
+      {view === "preview" && <PreviewTab {...p} />}
       {view === "final" && <FinalTab {...p} />}
       </div>
     </div>

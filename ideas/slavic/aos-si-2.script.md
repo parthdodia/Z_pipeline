@@ -6,7 +6,7 @@
 3. [Question] What Was in Mrs. Sullivan's Cradle?
 
 ## Narration
-The thing in Mrs. Sullivan's cradle was fifteen hundred years old. It lay where her healthy boy should be, shrivelled, crying without stopping.
+The thing in Mrs Sullivan's cradle was fifteen hundred years old. It lay where her healthy boy should be, shrivelled, crying without stopping.
 
 Irish country people knew who did this. The fairies take mortals, most often children, and leave a sickly fairy child in their place.
 
@@ -14,7 +14,7 @@ You never named them plainly. Only the gentry, or the good people, because they 
 
 Anger them, and they strike men and cattle with fairy darts.
 
-So the wise woman, Ellen Leah, gave Mrs. Sullivan a test. Boil egg-shells in a pot, and you will soon know if it is your own boy.
+So the wise woman, Ellen Leah, gave Mrs Sullivan a test. Boil egg-shells in a pot, and you will soon know if it is your own boy.
 
 The thing in the cradle sat up. "What are you doing, mammy?" A brewery of egg-shells, she said.
 

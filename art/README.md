@@ -9,7 +9,7 @@ paintings (one per `visual.plan` id, with its brief and figures), and the art ru
 ## Folders
 | Path | Contents |
 |---|---|
-| `characters/<name>/` | Reusable character sheets (one combined 4k sheet: four full bodies + two faces) and a `<name>-sheet.md` with the prompt, sources and design choices. Reused across videos. |
+| `characters/<name>/` | Reusable character sheets (one combined 4k sheet: four full bodies (front, 3/4 front, side, back) + two face close-ups (front, 3/4); owner, 2026-12-12; older sheets keep their layout) and a `<name>-sheet.md` with the prompt, sources and design choices. Reused across videos. |
 | `videos/<slug>/` | One folder per video: backgrounds, scene paintings, `art-notes.md`. OpenArt keeps a matching folder per video. Scene paintings are named after their plan id: `scene-<id>.png` (e.g. `scene-5-jar.png`), repaints `scene-<id>-v2.png`; Studio matches them to the plan by that name. |
 | `characters/<name>/wardrobe/` | Wardrobe sheet(s), `cut-vN/` (raw pieces), `items/<id>.png` (named items; replaced ones in `items/old/`), `wardrobe.json`. |
 | `videos/<slug>/kits/` | Kit cards: character sheet + the items one painting needs, one per figure (`scene-<id>-<name>.png`). |
@@ -85,6 +85,14 @@ within the 1,200-credit cap; a beat whose clip the budget trim drops stays a pai
 the approved painting; the motion prompt keeps its style, faces and clothes and shows only what the
 source text supports. Expect some style softening and small layout changes; review the faces at
 full size. First test: `experiments/painting-test/image2video-test.md`.
+
+**Cause before effect, and a calm caption band (owner, 2026-12-12; every niche).** Video models often reverse
+cause and effect, so every clip prompt writes the action in the order it happens: "first the chain snaps, then
+Fenrir lunges"; "first the horn sounds, then the wolves answer". And nothing important happens in the caption
+band (just above the bottom fifth of the frame) at the moment of a key action: faces and the action stay above it.
+**One take** (niche config `format.camera` `"one-take"`, gods-doomsday): each clip is a transition from one
+painting to the next (`startFrame` + `endFrame`), the last back to the first; see the art skill and
+`docs/prd-gods-doomsday-camera-style.md`.
 
 **Every clip prompt opens with the lore (owner, 2026-11-27).** The image-to-video model only sees
 the painting, so the prompt first tells it the story at that moment, in two or three plain sentences
@@ -203,6 +211,9 @@ each clip prompt:
 | The traveller | `characters/the-traveller/the-traveller-sheet-v1.png` (neutral, oatmeal shirt; lean young man of about 24, wheat-blond bowl cut, blue eyes, clean-shaven) + `wardrobe/` (13 pieces: travel: brown coat, the same coat inside out, felt cap, boots x2; village: embroidered shirt, red sash, striped trousers, bast shoes x2; shared: lantern, canvas bag, hazel stick) | Waiting for the owner's review (leshy) |
 | Mokosh (carved idol) | `characters/mokosh/mokosh-sheet-v1.png` (neutral: slender pale lime-wood idol, smooth blank face, long carved braid, plain carved robe, no ornament) + `wardrobe/` (9 pieces, all design choices: feast: embroidered towel, rye-cornflower wreath, red-white sash; flax: linen veil, flax-hank garland, flax girdle cord; shared: spindle, distaff, grain bowl) | Waiting for the owner's review (mokosh, 2026-12-10); the plan dresses her in nothing |
 | The friend | `characters/the-friend/the-friend-sheet-v1.png` (about 30, olive-tan, curly dark hair, short beard, grey linen shirt, charcoal-brown vest, slate trousers, black boots) | Waiting for the owner's review (leshy); close-up profile faces right |
+| The Fenris-wolf `fenris-wolf` | `characters/fenris-wolf/fenris-wolf-sheet-v1.png` (one head, four legs; ash-grey fur, charcoal back and tail, ember eyes with small flames; no collar or chain; snarl close-up) | Waiting for the owner's review (ragnarok, 2026-12-12) |
+| Surt | `characters/surt/surt-sheet-v1.png` (fire giant: charred-rock skin with molten cracks, flame hair and beard, iron-plate kilt, sword brighter than the sun in his right hand) | Waiting for the owner's review (ragnarok) |
+| Odin (armed for Ragnarok) | `characters/odin/odin-sheet-v1.png` (old, grey beard, golden helmet, silver ring-mail byrnie, indigo tunic, midnight-blue cloak, spear Gungner; two eyes, per the plan) | Waiting for the owner's review (ragnarok) |
 
 Cost note (2026-11-23): GPT Image 2.5 Flare image2image, 9:16, 2k, medium now costs 24 credits
 with one reference and **38 with two** (was 30).

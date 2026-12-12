@@ -90,7 +90,7 @@
             "string",
             "null"
           ],
-          "description": "Relative to renderer/public, e.g. assets/demo/voice.mp3"
+          "description": "Relative to renderer/public, e.g. assets/<slug>/voice.wav"
         },
         "music": {
           "type": [
@@ -577,6 +577,29 @@
                     "sfx": {
                       "$ref": "#/definitions/sfx"
                     },
+                    "snap": {
+                      "$ref": "#/definitions/snap"
+                    },
+                    "punch": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["focus"],
+                      "description": "One-take niches (format.camera; owner, 2026-12-12): the painting's second framing, at most one. A hard cut to a closer view of focus, on word (or at the scene's start). Belongs to the scene where the cut happens.",
+                      "properties": {
+                        "focus": {
+                          "type": "object",
+                          "required": ["x", "y"],
+                          "additionalProperties": false,
+                          "description": "What the punch-in shows, 0..1 across and down the painting (an eye, a hand, an object).",
+                          "properties": {
+                            "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                            "y": { "type": "number", "minimum": 0, "maximum": 1 }
+                          }
+                        },
+                        "zoom": { "type": "number", "minimum": 1.2, "maximum": 2.5, "description": "How much closer than the wide framing (default 1.6)." },
+                        "word": { "type": "string", "minLength": 1, "description": "Cut on this word of the scene's narration (first occurrence, case and punctuation ignored); without it, at the scene's start." }
+                      }
+                    },
                     "plan": {
                       "$ref": "#/definitions/plan"
                     }
@@ -620,9 +643,18 @@
                     "fit": {
                       "enum": [
                         "slow",
-                        "hold"
+                        "hold",
+                        "stretch"
                       ],
-                      "description": "When the clip is shorter than its scenes: slow (default) plays it slower, down to 0.6x, then holds the last frame; hold plays at normal speed, then holds the last frame. Consecutive scenes with the same src continue one clip."
+                      "description": "When the clip is shorter than its scenes: slow (default) plays it slower, down to 0.6x, then holds the last frame; hold plays at normal speed, then holds the last frame. stretch (one-take niches, owner 2026-12-12): plays it at whatever speed (0.5x-1.2x) makes its last frame land on the run's last frame, so the next painting arrives as its scene starts. Consecutive scenes with the same src continue one clip."
+                    },
+                    "endSrc": {
+                      "type": "string",
+                      "pattern": "\\.png$",
+                      "description": "One-take niches (owner, 2026-12-12): the painting this clip ends on (its endFrame; public path, assets/<slug>/scene-<id>.png): the next run's painting, or for the last clip the first painting (the loop). Set by /storyboard fill."
+                    },
+                    "snap": {
+                      "$ref": "#/definitions/snap"
                     },
                     "tail": {
                       "type": "object",
@@ -683,6 +715,16 @@
     }
   },
   "definitions": {
+    "snap": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One-take niches (format.camera; owner, 2026-12-12): the camera holds, makes one fast move starting on word, then holds. On a painting it moves the camera; on a clip it is a light push over the clip's own motion.",
+      "properties": {
+        "word": { "type": "string", "minLength": 1, "description": "Start the move on this word of the scene's narration (first occurrence, case and punctuation ignored), an action word (\"snaps\", \"swallows\"). Without it, 1 s into the scene." },
+        "motion": { "enum": ["push-in", "pull-out", "pan-left", "pan-right", "rise", "fall"], "description": "The move (paintings; default: the visual's motion, else push-in). Clips always push in." },
+        "sec": { "type": "number", "minimum": 0.3, "maximum": 1.5, "description": "How long the fast move takes (default 0.6)." }
+      }
+    },
     "sfx": {
       "type": "array",
       "maxItems": 4,
@@ -761,6 +803,10 @@
               "pattern": "^[a-z0-9-]+$"
             }
           }
+        },
+        "transition": {
+          "enum": ["push-eye", "pull-out", "doorway", "match-cut", "cut", "loop"],
+          "description": "One-take niches (format.camera; owner, 2026-12-12): how this painting's clip hands over to the next painting. push-eye: into an eye or a detail that opens onto the next scene; pull-out: back to reveal the scale; doorway: through a threshold (a door, a cave mouth, a crack in the ice); match-cut: the same shape becomes a new thing (snow to ash, a link to a chain); cut: a plain join where nothing else fits; loop: the last painting back to the first (only the last plan item, and it must be it)."
         },
         "animate": {
           "type": "string",

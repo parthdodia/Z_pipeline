@@ -6,15 +6,17 @@
 // Usage: node scripts/check-script.mjs ideas/<niche>/<slug>.script.md (it picks this file for old-format scripts)
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { parseScript, loadNiche, words, wordCount, sentences, estimateSeconds, bookendSeconds, findPhrases, hasClaim, uncheckedNames, report, dossierPathFor, parseDossier, citedIds } from "./lib.mjs";
+import { legacyView, parseScript, loadNiche, words, wordCount, sentences, estimateSeconds, bookendSeconds, findPhrases, hasClaim, uncheckedNames, report, dossierPathFor, parseDossier, citedIds } from "./lib.mjs";
 
 const file = process.argv[2];
 if (!file || !existsSync(resolve(file))) { console.error("Usage: node scripts/check-script.mjs <ideas/<niche>/<slug>.script.md>"); process.exit(1); }
 
 const s = parseScript(resolve(file));
 const errors = [], warnings = [];
-const { cfg, error } = loadNiche(s.niche);
+const { cfg: current, error } = loadNiche(s.niche);
 if (error) { report("script", [error, "script must live in ideas/<niche>/ for a niche that exists"], [], ""); }
+// a pre-v3.0 script keeps the niche's old format and intro/outro (format.legacy, legacyBookends; owner 2026-12-12)
+const cfg = legacyView(current);
 const F = cfg.format;
 
 if (!/^[a-z0-9-]+$/.test(s.slug)) errors.push(`file name slug "${s.slug}" must be lowercase letters, digits and hyphens`);

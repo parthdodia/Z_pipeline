@@ -1,7 +1,12 @@
 /** A sound effect from renderer/public/sfx/catalog.json: a bed under the scene or a one-shot at `at` seconds (after `word`, when given). */
 export type SfxCue = { sound: string; at?: number; word?: string; volume?: number };
 /** A planned picture (storyboard plan, approved before art); see schema/storyboard.schema.json. */
-export type Plan = { id: string; brief: string; figures?: string[]; setting?: string; clip?: boolean };
+export type Plan = { id: string; brief: string; figures?: string[]; setting?: string; clip?: boolean; transition?: string };
+export type Motion = "push-in" | "pull-out" | "pan-left" | "pan-right" | "rise" | "fall";
+/** One-take niches (owner, 2026-12-12): hold, one fast move starting on `word` (else 1 s in), hold. */
+export type Snap = { word?: string; motion?: Motion; sec?: number };
+/** One-take niches: the painting's one punch-in, a hard cut to a closer view of `focus` on `word` (else at the scene's start). */
+export type Punch = { focus: { x: number; y: number }; zoom?: number; word?: string };
 
 export type Visual =
   | { type: "text"; text: string; emphasis?: string }
@@ -46,6 +51,10 @@ export type Visual =
       keep?: boolean;
       /** Sound effects for this picture (renderer/src/sfx.tsx). */
       sfx?: SfxCue[];
+      /** One-take niches: the fast camera move (Video.tsx resolves the word). */
+      snap?: Snap;
+      /** One-take niches: the second framing (one per painting). */
+      punch?: Punch;
     }
   | {
       type: "clip";
@@ -57,7 +66,11 @@ export type Visual =
       plan?: Plan;
       /** Clip shorter than its scenes: "slow" (default) plays it slower, down to 0.6x, then holds the
        * last frame; "hold" plays at normal speed, then holds the last frame. */
-      fit?: "slow" | "hold";
+      fit?: "slow" | "hold" | "stretch";
+      /** One-take niches: the painting this clip ends on (the next run's painting, or the first for the loop). */
+      endSrc?: string;
+      /** One-take niches: a light fast push over the clip's own motion. */
+      snap?: Snap;
       /** The clip's last frame as a still (scripts/art/clip_tail.mjs), animated like a painting (depth parallax,
        * camera) once the clip has played, so a scene longer than its clip keeps moving instead of freezing
        * (owner, 2026-12-10). Without it the last frame holds. */

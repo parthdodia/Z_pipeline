@@ -1,0 +1,254 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "The Wolf Will Swallow the Sun: The Norse Doomsday",
+    "slug": "ragnarok",
+    "niche": "gods-doomsday",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0d0b0a",
+    "text": "#ece4d8",
+    "accent": "#e0662a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f2b544",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/ragnarok/music-norse-score-s3626-95s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.1,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "One wolf will swallow the sun. The other will swallow the moon.",
+      "durationSec": 5.9,
+      "source": "story 1: one wolf swallows the sun, the other the moon — [S1 1.16.5]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "swallow",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-wolves",
+          "brief": "The doom itself, painted at full strength: ash and ember, a near-black ash sky, bone-white light, ember-orange fire, molten-gold highlights. Camera low on a bare black ridge, looking steeply up. Two enormous wolves leap across the sky, each with exactly one head and four legs, ash-grey and black fur with ember-lit eyes, as big as mountains. The left wolf, upper left, has its jaws wide around the sun, a bone-white disc whose rim is going dark as the light is swallowed; the right wolf, higher and smaller on the right, has its jaws closing on a pale grey moon. Stars are hurled from heaven as streaks of hot orange sparks. On the ridge below the earth shakes: trees torn up by the roots, boulders and dust in the air, a far mountain toppling. No gods, no people. The sun, the moon and both wolf heads sit in the upper two thirds, above the bottom fifth, which holds only dark rock and falling dust. The painting is the first picture of the video and the last clip lands on it (the loop): the sun's disc sits in the upper centre, large, clear of the wolves' faces. Fact: one wolf devours the sun, the other the moon, the stars are hurled from heaven, the earth and mountains shake so that trees are torn up by the roots [S1 1.16.5]. Design choices, flagged: wolf colour and size, the ridge, the composition. The two wolves stay unnamed here: the fact sheet names neither, and the Anderson footnote that calls the sun-wolf 'Fenris-wolf' is not followed (the script's next line has the Fenris-wolf break loose as a separate event).",
+          "figures": [],
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "First the left wolf's jaws close on the sun and its light dies; then the right wolf's jaws close on the moon. Stars streak down as sparks, the ridge shakes, uprooted trees and boulders tumble. The camera tips down after the falling stars; their trails turn into white sea-foam on a black sea breaking over a shore (painting 2)."
+        }
+      }
+    },
+    {
+      "id": "fetters",
+      "narration": "Every fetter will snap, and the Fenris-wolf will break loose. The sea will rush over the land as the Midgard-serpent writhes in rage.",
+      "durationSec": 10.9,
+      "source": "story 1-2: every bond and fetter snaps, the Fenris-wolf gets loose; the sea rushes over the land as the Midgard-serpent writhes in giant rage — [S1 1.16.5-1.16.6], [S2 1.50]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "snap",
+          "motion": "push-in"
+        },
+        "title": "FENRIS-WOLF",
+        "caption": "BREAKS HIS FETTERS",
+        "plan": {
+          "id": "2-fetters",
+          "brief": "Ash and ember, black sea and bone-white spray. Camera low, in front of the Fenris-wolf, who stands on a shattered hill in the right half of the frame: a vast ash-grey wolf with exactly one head and four legs, head lowered and turned to face the camera, one ember-orange eye at the upper right third of the frame (the next transition pushes into it), fire flashing from his eyes. At his front paws a thick iron chain hangs from a split boulder, its links snapped, the broken ends glowing dull red. From the left a black wall of sea rushes over the land, white foam pouring across fields and splintered timber, and out of the waves the Midgard-serpent heaves up in giant rage: vast green-black scaled coils glistening, one head reared back with its jaw open, spray streaming off it, described in full (no sheet). Distant mountains topple, trees lie uprooted. No gods or people. The wolf's head and the serpent's head sit in the upper two thirds, above the bottom fifth, which holds surf, mud and the broken chain's lower links. Fact: all bonds and fetters are broken and snapped, the Fenris-wolf gets loose, the sea rushes over the earth for the Midgard-serpent writhes in giant rage and seeks to gain the land [S1 1.16.5]. Design choices, flagged: the wolf's and serpent's colours and sizes, the hill, the chain's look (the text says only 'bonds and fetters'). Left out of the picture: the ship Naglfar (in the fact sheet, not in the script). Object rule: the broken chain lies where it fell and does not move.",
+          "figures": [
+            "Fenris-wolf"
+          ],
+          "clip": true,
+          "transition": "push-eye",
+          "animate": "First the chain's last link snaps and drops; then the Fenris-wolf rises on the hill and turns his head to the camera, fire flaring from his eyes. The black sea pours over the land and the Midgard-serpent heaves and writhes, spray flying. The camera pushes into the wolf's burning eye, which opens onto the wolf's gaping jaws (painting 3). The fallen chain stays where it lies."
+        }
+      }
+    },
+    {
+      "id": "jaws",
+      "narration": "The wolf will come with open jaws, one touching heaven, one the earth, fire flashing from his eyes.",
+      "durationSec": 8.6,
+      "source": "story 3: open jaws, the upper reaching heaven, the lower on the earth, fire flashing from his eyes — [S1 1.16.6]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "jaws",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-jaws",
+          "brief": "Ash and ember. Camera on the cracked ground, looking up at the Fenris-wolf's head seen in three-quarter profile, a single vast head, exactly one head and two eyes, ash-grey fur, filling the tall frame: the mouth open impossibly wide, the lower jaw with its teeth planted on the cracked earth at about three quarters of the way down the frame, the upper jaw rising up and out of the top of the frame into black storm cloud, as the text says (upper jaw to heaven, lower on the earth). Between the jaws a dark red-lit mouth, the dark gap in the centre of the frame (the next transition goes through it). Fire flashes from both ember-orange eyes and from his nostrils, sparks and dribbling embers falling from the teeth, wind whipping the fur along the neck. Ash and dust blow across the ground. No other figures. The eyes, nostrils and the whole gap between the jaws sit above the bottom fifth, which holds only cracked ground and drifting ash. Fact: the Fenris-wolf advances with wide open mouth, the upper jaw reaches to heaven and the lower is on the earth, he would open it still wider had he room, fire flashes from his eyes and nostrils [S1 1.16.6]. Design choices, flagged: colour, fur, the three-quarter view. The Midgard-serpent, who 'places himself by the side of the wolf' in the text, is left out: the script line is about the wolf alone.",
+          "figures": [
+            "Fenris-wolf"
+          ],
+          "clip": true,
+          "transition": "doorway",
+          "animate": "First the Fenris-wolf's jaws spread wider, the upper jaw rising into the cloud and the lower grinding on the earth; then fire flares from his eyes and nostrils and embers drip from his teeth. Ash and dust blow past, the fur streams in the wind. The camera rushes into the dark gap between the jaws and up into a black rent in the sky, where painting 4 begins."
+        }
+      }
+    },
+    {
+      "id": "heaven",
+      "narration": "Heaven will split. Surt will ride through, fire before him and behind, his sword brighter than the sun.",
+      "durationSec": 8.6,
+      "source": "story 4: heaven is split, Surt rides first, fire before and behind him, a sword brighter than the sun — [S1 1.16.6-1.16.7], [S2 1.52]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "split",
+          "motion": "rise"
+        },
+        "title": "SURT",
+        "caption": "LEADER OF MUSPEL'S SONS",
+        "plan": {
+          "id": "4-surt",
+          "brief": "Ash and ember. Camera low, looking steeply up into a vertical rent torn through the black-ash sky of heaven, its edges burning white-gold. Out of the rent rides Surt, first of the sons of Muspel: a gigantic figure wrapped in living flame, face lost in the fire, exactly two arms, flames burning in front of him and streaming behind him, one arm raised high with a long straight sword whose blade is brighter than the sun, bone-white and gold, flaring across the clouds and lighting them from below. He sits a dark horse wrapped in fire (design choice: the text says only that they ride). Behind him, in the column of fire pouring through the gap, four or five smaller riders, the sons of Muspel, in fire and black iron. Cloud banks burn orange. Surt's figure and the sword sit in the upper two thirds, the sword's flare at the upper centre; the bottom fifth holds only burning cloud. Fact: the heavens are rent in twain and the sons of Muspel come riding through the opening; Surt rides first, before and after him flames burning fire, a very good sword which shines brighter than the sun [S1 1.16.6-1.16.7]; the poem: 'Surt fares from the south... the sun of the battle-gods shone from his sword... heaven is cloven' [S2 1.52]. Design choices, flagged: Surt's size, helm and mount, the other riders' number and look (the fact sheet gives no face or size). Left out of the picture: Bifrost breaking under the riders (in the text, not in the script).",
+          "figures": [
+            "Surt"
+          ],
+          "clip": true,
+          "transition": "pull-out",
+          "animate": "First the rent in the sky tears wider; then Surt rides out through it, fire before and behind him, and sweeps his blazing sword down, its white light flaring; the sons of Muspel ride out behind. Burning clouds roll. The camera pulls back and down from the flare, over the clouds, to the plain of Vigrid below (painting 5)."
+        }
+      }
+    },
+    {
+      "id": "vigrid",
+      "narration": "Loki will lead the frost-giants and the people of Hel. Odin will ride first against the wolf, in a golden helmet.",
+      "durationSec": 10,
+      "source": "story 5, 7: Loke leads the frost-giants and the people of Hel; Odin rides first in a golden helmet, with his spear Gungner, against the wolf — [S1 1.16.7], [S1 1.16.9], [S2 1.51]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "ride",
+          "motion": "push-in"
+        },
+        "title": "LOKI",
+        "caption": "LEADS THE FROST-GIANTS",
+        "plan": {
+          "id": "5-vigrid",
+          "brief": "Ash and ember. The plain Vigrid at dusk, flat and endless, lit red-gold from the split sky overhead. Camera at ground level on the left of the host, looking across the plain. In the right foreground, Odin rides out first at a gallop on a grey horse (design choice: the fact sheet does not name his horse), exactly two arms, in a golden helmet and bright mail byrnie, grey-bearded, spear Gungner levelled in his right hand pointing toward the far wolf on the horizon, cloak streaming behind him; the golden helmet and his face in the upper right, above the bottom fifth. A few gods and fallen warriors in bright mail follow him. In the middle ground on the left, Loki leads the host: a lean, dark-haired man in a green-black tunic and a short black cloak, arm flung out pointing across the plain, a sly fierce face (described in full, not a sheet figure), with the frost-giants behind him, huge, pale blue-white, ice-rimed, in iron-grey armour with frost-white beards, and the people of Hel: grey, hollow-eyed, ragged dead in dark rusted mail. Far on the horizon a wolf's vast shape against the fire, its one eye a point of ember. The bottom fifth holds only trampled ash. Fact: Surt and the sons of Muspel go to the plain Vigrid (a hundred miles on each side), Loke and Hrym come with all the frost-giants, and in Loke's company all the friends of Hel [S1 1.16.7]; the poem puts Loki at the helm of the ship of Hel's people [S2 1.51] (the script follows Snorri's version: no ship); Odin rides first with golden helmet, resplendent byrnie and spear Gungner against the Fenris-wolf [S1 1.16.9]. Design choices, flagged: Odin's face and age (the fact sheet gives no face; no eye-patch is painted because the fact sheet does not mention one), the grey horse, Loki's looks, the giants' and dead's look. Loki's spelling: the narration says Loki, the fact sheet Loke; the label follows the narration. Hrym, Heimdal's horn and the gods' arming are left out (not in the script). Object rule: Gungner is held by Odin and moves only with his hand.",
+          "figures": [
+            "Odin"
+          ],
+          "clip": true,
+          "transition": "push-eye",
+          "animate": "First Loki flings out his arm and the frost-giants and the people of Hel surge forward behind him; then Odin spurs his grey horse out in front, spear Gungner levelled, cloak streaming, the gods following. Banners, dust and embers blow. The camera pushes into Odin's eye under the golden helmet, then follows his gaze to the shore where Thor fights (painting 6)."
+        }
+      }
+    },
+    {
+      "id": "thor",
+      "narration": "Thor will kill the serpent, walk nine paces, and fall dead from its venom. Loki and Heimdal will kill each other.",
+      "durationSec": 10,
+      "source": "story 8-9: Thor slays the serpent, walks nine paces, falls dead from its venom; Loke and Heimdal kill each other — [S1 1.16.10], [S2 1.56]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "fall",
+          "motion": "fall"
+        },
+        "plan": {
+          "id": "6-thor",
+          "brief": "Ash and ember, with restraint: the moment just before the death. A black shore at the edge of the flood, low surf, red-gold sky. In the left foreground the Midgard-serpent's vast head has crashed down onto the black sand, jaw hanging open, eye dull, black-green venom running from its mouth, its scaled coils slumped back into the surf: it is dead and lies completely still (described in full: green-black scales, one head). Nine deep footprints in the sand lead from its head, in a line, to Thor in the centre-right, nine paces away, shown from the side and a little behind, a huge broad man in a dark-red tunic with a wide iron-plated belt and iron gauntlets, the war hammer Mjolnir hanging in his lowered right hand, going down on one knee, head bowed, his chest and beard soaked with black venom, face half in shadow, exactly two arms. His head and shoulders sit in the upper two thirds. On a ridge in the upper left, small and in silhouette against the fire, Loki and Heimdal are locked in a sword fight, a lean dark figure and a tall figure in bright armour with a horn at his belt, both falling (described in full). Far on the horizon at the right, very small, a golden-helmeted rider faces a wolf whose single eye is a point of fire (Odin and the Fenris-wolf, the next scene). The bottom fifth holds only sand and the last footprints. Fact: Thor gets great renown by slaying the Midgard-serpent, but retreats only nine paces when he falls to the earth dead, poisoned by the venom the serpent blows on him; Loke fights with Heimdal and they kill each other [S1 1.16.10]; 'nine paces fares the son of Fjorgyn, and, slain by the serpent, fearless he sinks' [S2 1.56]. Design choices, flagged: the shore, Thor's pose and gear (his tunic, belt, gauntlets and Mjolnir come from the existing Thor sheet and wardrobe, not from this passage: the fact sheet does not say how he kills the serpent), the footprints as a count of the nine paces, the serpent's colour, how Loki and Heimdal look. The painting avoids the moment of death itself. Notes: prompts that name Thor with 'god of thunder' have been refused by the image model's safety filter; use 'a huge broad warrior'.",
+          "figures": [
+            "Thor"
+          ],
+          "wear": {
+            "Thor": [
+              "tunic-dark-red",
+              "belt-megingjord",
+              "mjolnir",
+              "gauntlet-iron-1",
+              "gauntlet-iron-2"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "animate": "First Thor's last blow has landed: the Midgard-serpent's head lies still, venom running from its mouth. Then Thor staggers, sinks to one knee and falls forward and lies still. On the ridge Loki and Heimdal strike and fall in silhouette. The serpent and Thor, once down, do not move. The camera rises and pulls back over the plain to the wolf's jaws on the horizon (painting 7)."
+        }
+      }
+    },
+    {
+      "id": "vidar",
+      "narration": "The wolf will swallow Odin. Then Vidar, his son, will set one foot on the wolf's lower jaw and tear the mouth apart.",
+      "durationSec": 10.9,
+      "source": "story 10: the wolf swallows Odin; his son Vidar sets a foot on the wolf's lower jaw, seizes the upper with one hand and tears the mouth apart (Snorri's version) — [S1 1.16.10], [S2 1.54]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "swallow",
+          "motion": "push-in"
+        },
+        "title": "VIDAR",
+        "caption": "ODIN'S SON",
+        "plan": {
+          "id": "7-vidar",
+          "brief": "Ash and ember, no gore beyond the text. Camera slightly low, close to the Fenris-wolf's head at the right and top of the frame (exactly one head), ash-grey fur, its mouth torn wide and lit red-gold from within, ember eyes guttering. Vidar, Odin's son, rushes in from the left: a tall, lean young man of about twenty-five, clean-shaven, ash-blond hair tied back, in a plain grey-blue wool tunic and a dark leather vest, exactly two arms and two legs, face set and fierce, described in full. His right foot is planted on the wolf's lower jaw in a huge thick shoe built from countless pale tan strips of leather layered like shingles; his left hand grips the wolf's upper jaw and hauls it upward, his right arm braced back, so the mouth is being torn apart. Deep in the dark throat a faint golden gleam (the helmet of Odin, whom the wolf has just swallowed): only the gleam, nothing more. On the ground in front of the wolf's paw lies Odin's spear Gungner, its head catching the firelight; it stays where it lies. Vidar's face, the torn jaws and the gleam sit in the upper two thirds, above the bottom fifth, which holds only ash and the spear's shaft. Fact: the wolf swallows Odin; Vidar immediately turns and rushes at the wolf, placing one foot on his nether jaw, on that foot the shoe made of all the leather strips men cut off from shoes; with one hand he seizes the upper jaw and rends asunder the mouth [S1 1.16.10]. Version choice: Snorri's (the poem has his sword thrust to the wolf's heart [S2 1.54]); flag for the owner, already chosen in the script. Design choices, flagged: Vidar's face, age, hair and clothes (the fact sheet gives no looks), the shoe's look, the golden gleam as the only sign of Odin (restraint), the spear lying in the ash. Object rule: Gungner lies where it fell and does not move; only Vidar moves.",
+          "figures": [
+            "Fenris-wolf"
+          ],
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "Vidar heaves, his foot on the lower jaw and his hand hauling the upper jaw up, and the mouth splits wider; the wolf's eye-fire gutters and dies and the great head sags and goes still. Ash and embers blow past; his tunic and hair whip in the wind. The spear in the ash stays put. The camera pushes into the torn mouth's red glow, which swells into painting 8's flung fire."
+        }
+      }
+    },
+    {
+      "id": "fire",
+      "narration": "Surt will fling fire over the earth and burn the world. The wise-woman foretells it: \"The sun turns black, earth sinks in the sea,\"",
+      "durationSec": 11.4,
+      "source": "story 11 and the quote: Surt flings fire over the earth and burns the whole world; 'The sun turns black, earth sinks in the sea' — [S1 1.16.10], [S2 1.57]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "fling",
+          "motion": "pull-out"
+        },
+        "plan": {
+          "id": "8-fire",
+          "brief": "Ash and ember, the end itself. A wide view from a high black ridge: on the left Surt, huge as a mountain, wrapped in fire, seen from behind and a little to the side, exactly two arms, one arm flung wide so that a sheet of fire pours from his hand out over the whole earth in an arc, rolling across hills and forests and a burning village. High in the sky the sun is a black disc with only a thin ember rim, hot stars whirling down on streaks of orange, thick steam and flame leaping up to the clouds. In the lower right the black sea has risen and is closing over the burning hills, the earth sinking into it, steam boiling where fire meets water. No other figures. Surt's head, the black sun and the fire's arc sit in the upper two thirds; the bottom fifth holds only black water and steam. The scene carries the quote, so it has no on-screen text. Fact: Surt flings fire over the earth and burns up all the world [S1 1.16.10]; 'The sun turns black, earth sinks in the sea, the hot stars down from heaven are whirled; fierce grows the steam and the life-feeding flame, till fire leaps high about heaven itself' [S2 1.57]. Design choices, flagged: Surt's size and pose, the village (a human sign of the world that burns; the fact sheet has no village), the composition.",
+          "figures": [
+            "Surt"
+          ],
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "First Surt hurls his arm out; then a sheet of fire rolls out over the whole earth under the black sun, and the black sea rises and closes over the burning land, hot stars whirling down, steam billowing. Surt stands still and huge. The camera pulls back as the last embers sink under the black water, which becomes the sea of painting 9."
+        }
+      }
+    },
+    {
+      "id": "green",
+      "narration": "But the earth will rise from the sea, green. Lif and Lifthraser, hidden through the fire, will fill it with people. The Norse told it like this:",
+      "durationSec": 12.7,
+      "source": "story 12 and Characters: the earth rises again from the sea, green; Lif and Lifthraser, hidden through the fire in Hodmimer's-holt, fill the world with people; the loop line is the narrator's frame — [S1 1.17.7-1.17.11], [S2 1.59-1.62]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "rise",
+          "motion": "rise"
+        },
+        "plan": {
+          "id": "9-green",
+          "brief": "After the fire: soft pale-gold dawn over a green hill that has just risen out of the sea, wet bright grass beaded with dew, thin mist, water still streaming off the hill's edges and a grove of singed trees at the left (Hodmimer's-holt, the 'holt' being a wood). Camera at ground level looking along the hill toward the dawn. In the middle, two people step out of the grove into the light: Lif and Lifthraser, two young adults in plain pale undyed wool, barefoot, one taller and one slighter, close together, not touching, looking about them at the green, faces soft and wondering, exactly two arms each, described in full (no sheet; in the fact sheet they are 'two persons'). Low on the horizon a pale sun disc at the upper centre of the frame, large and clear (the loop: the last clip rises to it and lands on the hook's painting, where the wolf swallows the sun), soft gold rays through the mist. A bird crosses the sky. Both faces and the sun sit above the bottom fifth, which holds only grass and dew. Fact: the earth rises again from the sea, green and fair [S1 1.17.7]; Lif and Lifthraser are hidden in Hodmimer's-holt during Surt's fire and feed on the morning dew; from them the races are descended [S1 1.17.10-1.17.11]; the poem: 'now do I see the earth anew rise all green from the waves again' [S2 1.59]. Design choices, flagged: their sex and looks (the fact sheet says only 'two persons'; Snorri names them as the first of the new race), the pale sun disc (the text does not give a new sun, only the morning dew; it is the shape the loop needs; say if you would rather have a pale glow without a disc), the bird (the poem has an eagle [S2 1.59]), the mist and the grove. Left out of the picture: the gods' golden tables in the grass, Balder and Hoder, Vidar, Vale and Thor's sons (on the fact sheet, not in the script).",
+          "figures": [],
+          "clip": true,
+          "transition": "loop",
+          "animate": "First the sea draws off the hill, water streaming from its edges and green grass showing; then Lif and Lifthraser step out of the grove, look about them and kneel to drink the dew. Mist drifts and a bird flies. The camera rises past them up the dawn sky to the sun, and a wolf's jaws close on it: painting 1 (the loop)."
+        }
+      }
+    }
+  ]
+}

@@ -27,7 +27,8 @@ colours, voice) go in config.json, so keep the two in agreement.
 - Never claim: <e.g. guaranteed returns, medical outcomes>
 
 ## Format defaults
-- Length: 35-55 seconds
+- Length: 35-180 seconds, 130-190 words, in the story format (config `format.style` `"story"`, the slavic niche's
+  rules, owner 2026-12-12: `niches/slavic/script-guide.md` section 0). No intro or outro unless the owner asks.
 - Hook style: <question / surprising number / bold claim / "you're doing X wrong">
 - Visual mix: <mostly text and stats / charts / images>
 

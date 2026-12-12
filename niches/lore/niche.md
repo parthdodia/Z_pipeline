@@ -24,8 +24,9 @@ Bite-sized shorts on gods, heroes and monsters from world mythology, told with w
 - Never claim a date, number or quote without a source.
 
 ## Format defaults
-- Length: 35-55 seconds
-- Hook style: a paradox or a surprising contrast in one line
+- Length: 35-180 seconds, 130-190 words, in the story format (owner, 2026-12-12; see the Script blueprint).
+- Hook: the strangest true moment of the story, with a person and a danger (not a question about the legend).
+- Thumbnails: the griffy-fire lettering, like slavic (config `thumbnail.style`, owner 2026-12-12).
 - Visual mix: figure scenes for the deity, text scenes for the story beats, a stat for any number
 
 ## Off-limits topics
@@ -48,7 +49,9 @@ Taken from the channel's best shorts (Fenrir, Medusa, Jörmungandr, Odin); worke
 Theme: each short answers one "why" about a famous figure and overturns the common belief. The
 figure is reconsidered, never mocked. The ending gives one line people can quote.
 
-**The 10-beat format (v3.0, 2026-12-08; details and the Maricha example in `script-guide.md` section 2):** 10 beats of about 14 words, 130-160 words, about 48-56 s (config `beats`, `wordsMin`, `wordsMax`). Beat 1 is the hook, the first spoken line; present tense; one timeline; one direct quote (or `no-quote-survives`); a second reversal at the midpoint (beats 5-7); a "you" beat (9-10); the comment question spoken; the last line closes the loop. One beat = one painting = one clip.
+**The story format (owner, 2026-12-12; the slavic niche's rules, config `format.style` `"story"`; full rules in `niches/slavic/script-guide.md` section 0 and `/draft` step 4):** no fixed beats. The true story from the fact sheet, told straight: the strangest true moment first, a named person in trouble early, something new every few lines, no sources or questions in the voice, an ending that pays off the hook, and a last line that loops back into the first. One paragraph per scene, at most 10; 130-190 words; 35-180 s. **No intro or outro** on new videos: the hook is the first sound, the loop line the last. Videos made before 2026-12-12 keep their old format and intro/outro (config `format.legacy`, `legacyBookends`).
+
+*Before 2026-12-12:* **The 10-beat format (v3.0, 2026-12-08; details and the Maricha example in `script-guide.md` section 2):** 10 beats of about 14 words, 130-160 words, about 48-56 s (config `beats`, `wordsMin`, `wordsMax`). Beat 1 is the hook, the first spoken line; present tense; one timeline; one direct quote (or `no-quote-survives`); a second reversal at the midpoint (beats 5-7); a "you" beat (9-10); the comment question spoken; the last line closes the loop. One beat = one painting = one clip.
 0. **Intro** (automatic): question-mark video starts; "Have you ever wondered why?", 0.4 s pause.
 1-10. **The 10 beats** (script).
 11. **Outro** (automatic)8. **Outro** (automatic): 1.0 s pause, then the logo video with "Every myth hides a reason, and every reason tells a story."
@@ -61,9 +64,10 @@ move per image, and the beat's key word cues the motion (push in, light or colou
 The hook opens on the strongest image, never a generic card; the ending returns to the opening
 image, changed.
 
-## Intro and outro (bookends, in the pipeline since 2026-11-21)
-Set in `config.json` under `bookends`; the voice step plays them on every lore short, so scripts
-never write these lines.
+## Intro and outro (bookends, 2026-11-21 to 2026-12-12; videos made before 2026-12-12 only)
+New videos have no intro or outro (story format, owner 2026-12-12). For older videos they are kept in
+`config.json` under `legacyBookends`; the voice step plays them on those videos' intro/outro scenes, so their
+scripts never write these lines.
 - `voice/intro.wav`: "Have you ever wondered why?" (1.59 s of speech), then 0.4 s before the hook.
 - `voice/outro.wav`: 1.0 s after the last line, then "Every myth hides a reason, and every reason
   tells a story." (4.41 s). Cut from the Kumbhakarna voice test's scene s11

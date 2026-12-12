@@ -1,0 +1,107 @@
+{
+  "checkedAt": "2026-12-12",
+  "names": {
+    "Fenris-wolf": {
+      "say": "FEN-riss-wolf",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Old Norse Fenrir ('Fenris' is the Prose Edda translators' form); Dictionary.com and Wiktionary both give English Fenrir as FEN-rir (US /ˈfɛn.ɹɪɹ/, UK /ˈfɛn.ɹɪə/), but neither page gives the -is ending or the compound, so the final 's' is inferred; Wiktionary's Fenris page has no pronunciation.",
+      "sources": [
+        {"title": "Dictionary.com: Fenrir", "url": "https://www.dictionary.com/browse/Fenrir"},
+        {"title": "Wiktionary: Fenrir", "url": "https://en.wiktionary.org/wiki/Fenrir"},
+        {"title": "Wiktionary: Fenris", "url": "https://en.wiktionary.org/wiki/Fenris"}
+      ]
+    },
+    "Midgard-serpent": {
+      "say": "MID-gahrd-sur-pent",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Midgard (Old Norse Miðgarðr, 'middle enclosure', the human world): Dictionary.com gives US /ˈmɪd.gɑrd/ 'mid-gahrd' and UK /ˈmɪdɡɑːd/, Wiktionary gives US /ˈmɪd.ɡɑɹd/ and UK /ˈmɪd.ɡɑːd/, all stressed on the first syllable; 'serpent' is an ordinary English word and the compound itself is not in either source.",
+      "sources": [
+        {"title": "Dictionary.com: Midgard", "url": "https://www.dictionary.com/browse/midgard"},
+        {"title": "Wiktionary: Midgard", "url": "https://en.wiktionary.org/wiki/Midgard"}
+      ]
+    },
+    "Hel": {
+      "say": "hel",
+      "ipa": "hɛl",
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Norse goddess and realm of the dead; Dictionary.com gives US and UK (Collins) /hɛl/ and Encyclopedia.com (UXL Encyclopedia of World Mythology) gives HEL, the same as the Old Norse [ˈhel], so it rhymes with 'bell'.",
+      "sources": [
+        {"title": "Dictionary.com: Hel", "url": "https://www.dictionary.com/browse/hel"},
+        {"title": "Encyclopedia.com: Hel", "url": "https://www.encyclopedia.com/philosophy-and-religion/ancient-religions/ancient-religion/hel"}
+      ]
+    },
+    "Heimdal": {
+      "say": "HAYM-dahl",
+      "ipa": "ˈheɪm.dɑl",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Old Norse Heimdallr (spelled Heimdall in most dictionaries); Dictionary.com gives US /ˈheɪmˌdɑl/ 'haym-dahl' and UK /ˈheɪmˌdɑːl/, Wiktionary gives /ˈheɪm.dɑl/ (approximating Norse and Icelandic) plus a less common anglicized /haɪm.dɑl/ ('HIME-dahl'); the first form matches in both sources.",
+      "sources": [
+        {"title": "Dictionary.com: Heimdall", "url": "https://www.dictionary.com/browse/heimdall"},
+        {"title": "Wiktionary: Heimdall", "url": "https://en.wiktionary.org/wiki/Heimdall"}
+      ]
+    },
+    "Odin": {
+      "say": "OH-din",
+      "ipa": "ˈoʊ.dɪn",
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Old Norse Óðinn, the chief Norse god; Dictionary.com gives US /ˈoʊdɪn/ 'oh-din' and UK /ˈəʊdɪn/, Wiktionary gives US /ˈoʊ.dɪn/ and RP /ˈəʊ.dɪn/, all stressed on the first syllable.",
+      "sources": [
+        {"title": "Dictionary.com: Odin", "url": "https://www.dictionary.com/browse/odin"},
+        {"title": "Wiktionary: Odin", "url": "https://en.wiktionary.org/wiki/Odin"}
+      ]
+    },
+    "Vidar": {
+      "say": "VEE-dahr",
+      "ipa": "ˈviːdɑːr",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Old Norse Víðarr (Old Norse [ˈwiːðɑrː], with a 'w' sound and a 'th' sound that English does not use); the anglicized form is /ˈviːdɑːr/ on Wikipedia, /ˈvidɑɹ/ on Wiktionary and 'vee-dahr' on Dictionary.com, all stressed on the first syllable.",
+      "sources": [
+        {"title": "Wikipedia: Víðarr", "url": "https://en.wikipedia.org/wiki/V%C3%AD%C3%B0arr"},
+        {"title": "Wiktionary: Vidar", "url": "https://en.wiktionary.org/wiki/Vidar"},
+        {"title": "Dictionary.com: Vidar", "url": "https://www.dictionary.com/browse/vidar"}
+      ]
+    },
+    "Lifthraser": {
+      "say": "LEEF-thrah-sir",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Old Norse Lífþrasir ('Lif's lover'); no page I opened gives any pronunciation (Wikipedia's Líf and Lífþrasir article has none, Wiktionary has no entry, Dictionary.com has none), so this respelling is my inference from Old Norse sound values (long í = 'ee', þ = 'th', first-syllable stress) and may differ from the 'LIF-' an English reader expects: please listen to it.",
+      "sources": [
+        {"title": "Wikipedia: Líf and Lífþrasir (no pronunciation given)", "url": "https://en.wikipedia.org/wiki/L%C3%ADf_and_L%C3%ADf%C3%BErasir"}
+      ]
+    },
+    "The": {
+      "say": "the",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (a sentence start), not a name; no web check needed.",
+      "sources": []
+    },
+    "But": {
+      "say": "but",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (a sentence start), not a name; no web check needed.",
+      "sources": []
+    },
+    "Norse": {
+      "say": "norss",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English adjective ('of Scandinavia'), rhymes with 'horse'; no web check needed.",
+      "sources": []
+    }
+  }
+}

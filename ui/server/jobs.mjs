@@ -2,6 +2,7 @@
 import { spawn } from "node:child_process";
 import { appendFileSync, mkdirSync, readFileSync, existsSync, statSync, openSync, readSync, closeSync } from "node:fs";
 import { join } from "node:path";
+import { freemem } from "node:os";
 import { randomBytes } from "node:crypto";
 import { ROOT } from "../../scripts/lib.mjs";
 import { buildCommand } from "./commands.mjs";
@@ -72,14 +73,52 @@ export function runAndWait(command, args, ctx) {
 
 const strip = (j) => { const { _spawn, ...x } = j; return x; };
 
+// Parallel work (owner, 2026-12-11): jobs for different videos run side by side; one video's jobs still run
+// one after another (fill, then voice, then preview read each other's files). Previews and finals stay one at a
+// time across all videos (each render already uses every free GB; two at once fail at random with "No frame
+// found"), and so do pronunciation jobs (they share pronunciations.json). At most MAX_PARALLEL of these jobs run
+// at once, and a second voice or depth job waits until MIN_FREE_GB is free. Checks run in parallel as before.
+const MAX_PARALLEL = 3;
+const MIN_FREE_GB = 2;
+const HEAVY = new Set(["preview", "final"]);          // one at a time, globally
+const MEMORY = new Set(["voice", "depth"]);           // need free memory when something heavy already runs
+const owner = (j) => j.slug ?? j.niche ?? j.lane;      // one job per video (or niche, for niche-wide jobs)
+
+/** Why a queued job can't start yet, or null when it can. */
+function waitReason(j, running) {
+  if (!SERIAL_LANES.has(j.lane)) return null;
+  if (j.lane === "pron") return running.some((o) => o.lane === "pron") ? "Waiting: another pronunciation job is running (they share one file)" : null;
+  const serial = running.filter((o) => SERIAL_LANES.has(o.lane));
+  const same = serial.find((o) => owner(o) === owner(j));
+  if (same) return `Waiting: ${same.label} must finish first (same video)`;
+  if (serial.length >= MAX_PARALLEL) return `Waiting: ${MAX_PARALLEL} jobs are already running`;
+  const heavy = serial.find((o) => HEAVY.has(o.command));
+  if (HEAVY.has(j.command) && heavy) return `Waiting: ${heavy.label} is rendering (one render at a time)`;
+  const big = serial.find((o) => HEAVY.has(o.command) || MEMORY.has(o.command));
+  const free = freemem() / 1024 ** 3;
+  if ((HEAVY.has(j.command) || MEMORY.has(j.command)) && big && free < MIN_FREE_GB)
+    return `Waiting for memory: ${free.toFixed(1)} GB free, ${MIN_FREE_GB} GB needed next to ${big.label} (starts by itself; closing other programs helps)`;
+  return null;
+}
+const canStart = (j, running) => !waitReason(j, running);
+
 function pump() {
+  const running = () => jobs.filter((o) => o.state === "running");
   for (const j of jobs) {
     if (j.state !== "queued") continue;
-    if (SERIAL_LANES.has(j.lane) && jobs.some((o) => o.lane === j.lane && o.state === "running")) continue;
     if (j.lane === "studio" && jobs.some((o) => o.lane === "studio" && o.state === "running")) { finish(j, "cancelled", null, "Remotion Studio is already running"); continue; }
+    const why = waitReason(j, running());
+    if (why) {
+      // show the owner why it waits (the queue lists the summary); only broadcast when it changes
+      if (j.summary !== why) { j.summary = why; broadcast("job", { job: strip(j) }); }
+      continue;
+    }
+    if (j.summary?.startsWith("Waiting")) j.summary = null;
     start(j);
   }
 }
+// a job held back for memory starts when memory frees up, not only when another job ends
+setInterval(() => { if (jobs.some((j) => j.state === "queued")) pump(); }, 10_000).unref();
 
 function start(j) {
   const b = j._spawn;

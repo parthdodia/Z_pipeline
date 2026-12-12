@@ -41,7 +41,8 @@ export function updateStatus(n, slug, fn) {
 
 // Old work that goes on the archive shelf when its status file is first made (owner's choice in
 // the design interview): the Hanuman short and the pipeline's own test storyboard.
-const ARCHIVE_ON_BACKFILL = new Set(["hanuman-devotion", "demo"]);
+// (the demo niche's test storyboard was in this list too; that niche was removed on 2026-12-12)
+const ARCHIVE_ON_BACKFILL = new Set(["hanuman-devotion"]);
 
 /**
  * One-time backfill for a video that has no status file yet, built from its files.

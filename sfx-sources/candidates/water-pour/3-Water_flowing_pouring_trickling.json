@@ -1,0 +1,32 @@
+{
+  "target": "water-pour",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/water-pour/3-Water_flowing_pouring_trickling.wav",
+  "seconds": 4.0,
+  "cut": "event at 83.9 s, 4.0 s long",
+  "source": {
+    "title": "File:Water flowing pouring trickling.ogg",
+    "query": "pouring water",
+    "rank": 3,
+    "seconds": 96.3,
+    "mb": 4.8,
+    "page": "https://commons.wikimedia.org/wiki/File:Water_flowing_pouring_trickling.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Water_flowing_pouring_trickling.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-author",
+      "PD-pdsounds.org"
+    ],
+    "author": "stephan",
+    "credit": "http://www.pdsounds.org/audio/download/221/water_from_basin_to_bucket.mp3 PDSounds description: http://www.pdsounds.org/sounds/water_flowing_pouring_trickling Transferred by F\u00e6",
+    "description": "Title Water flowing, pouring, trickling Artist stephan Original mp3 data Length:1:24 minutes (2.58 MB) Format:MP3 Stereo 44kHz 256Kbps (CBR) User tags Bath, Bucket, dripping, flowing, gushing, pouring, rippling, Rivulet, streaming, trickling, Water Type Single Subject, Natural PDSounds record number",
+    "target": "water-pour",
+    "file": "Water_flowing_pouring_trickling.ogg",
+    "downloadedAt": "2026-12-11T04:04:34.915Z",
+    "sha256": "39b32876bab48f0ed3626ffb88eb65c66f0b4d884332f7b5613d44ed62f7f924"
+  }
+}

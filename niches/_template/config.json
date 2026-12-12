@@ -2,11 +2,12 @@
   "name": "CHANGE-ME",
   "format": {
     "minSec": 35,
-    "maxSec": 55,
+    "maxSec": 180,
     "wordsPerSecond": 3.6,
+    "style": "story",
     "beats": 10,
     "wordsMin": 130,
-    "wordsMax": 160,
+    "wordsMax": 190,
     "maxOnScreenWords": 8,
     "maxSentenceWords": 22,
     "visualTypes": [
@@ -46,7 +47,10 @@
       "you won't believe",
       "delve",
       "in this fast-paced world",
-      "smash that like button"
+      "smash that like button",
+      "myth busted",
+      "debunk",
+      "ancient secret"
     ],
     "blockedTopics": []
   }

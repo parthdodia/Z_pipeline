@@ -1,0 +1,32 @@
+{
+  "target": "bell",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/bell/4-Striking_a_bell_15cm_large.wav",
+  "seconds": 5.5,
+  "cut": "event at 0.1 s, 5.5 s long",
+  "source": {
+    "title": "File:Striking a bell 15cm large.ogg",
+    "query": "temple bell",
+    "rank": 20,
+    "seconds": 60.9,
+    "mb": 1.5,
+    "page": "https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Striking_a_bell_15cm_large.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-author",
+      "PD-pdsounds.org"
+    ],
+    "author": "stephan",
+    "credit": "http://www.pdsounds.org/audio/download/517/bell.mp3 PDSounds description: http://www.pdsounds.org/sounds/striking_a_bell_15cm_large Transferred by F\u00e6",
+    "description": "Title striking a Bell (15cm large) Artist stephan Original mp3 data Length:1:01 minutes (1.4 MB) Format:MP3 Stereo 44kHz 192Kbps (CBR) User tags Bell, chiming, ringing, striking, tolling Type Single Subject, Natural PDSounds record number 517 Comment Striking a bell in 4 times different manner. The ",
+    "target": "bell",
+    "file": "Striking_a_bell_15cm_large.ogg",
+    "downloadedAt": "2026-12-11T04:04:08.964Z",
+    "sha256": "0a6dbc25677ed02c36024945386c9006172bb870572ec54f25a3197989056163"
+  }
+}

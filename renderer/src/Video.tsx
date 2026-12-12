@@ -11,6 +11,7 @@ import { Painting, type PaintingVisual } from "./paintings/Painting";
 import { Clip, type ClipVisual } from "./clips/Clip";
 import { musicLevelAt, musicLevels, speechSpans } from "./music";
 import { SoundEffects } from "./sfx";
+import { runCameras } from "./camera";
 import { Fragment, useMemo } from "react";
 
 // Fill the vertical frame whatever the source shape: a 9:16 clip is scaled up, a landscape
@@ -99,8 +100,12 @@ const OverlayVideo = ({ o, fps, total, fadeInFrames = 0 }: { o: Overlay; fps: nu
 // anything else fades from or to the background.
 const XFADE = 12;
 const EDGE_FADE = 8;
+// One take (format.camera "one-take"; owner, 2026-12-12): a clip with an endSrc ends on the painting the next
+// picture starts from, so the join needs only a few frames to hide small differences; and when the last clip
+// lands back on the first painting (the loop), the video neither fades in nor out, so the replay is seamless.
+const JOIN_FADE = 3;
 
-type PaintRun = { runOffset: number; runFrames: number; fadeIn: number; fadeOut: number; extend: number };
+type PaintRun = { runOffset: number; runFrames: number; fadeIn: number; fadeOut: number; extend: number; runStart: number };
 
 const paintingRuns = (scenes: Storyboard["scenes"], fps: number, cover: OutroCover | null, intro: IntroCover | null): (PaintRun | null)[] => {
   const src = (i: number) => {
@@ -111,6 +116,10 @@ const paintingRuns = (scenes: Storyboard["scenes"], fps: number, cover: OutroCov
     return v && (v.type === "painting" || v.type === "clip") && v.src ? `${v.type}:${v.src}` : null;
   };
   const out: (PaintRun | null)[] = [];
+  const endsOn = (k: number) => { const v = scenes[k]?.visual; return v?.type === "clip" && !!v.endSrc; };
+  // the loop: the last picture is a one-take clip, and nothing is drawn after it
+  const lastPic = [...scenes.keys()].reverse().find((k) => src(k));
+  const loop = lastPic !== undefined && lastPic === scenes.length - 1 && endsOn(lastPic);
   let i = 0;
   while (i < scenes.length) {
     const s = src(i);
@@ -120,6 +129,7 @@ const paintingRuns = (scenes: Storyboard["scenes"], fps: number, cover: OutroCov
     const lens = scenes.slice(i, j + 1).map((sc) => sceneFrames(sc, fps));
     const runFrames = lens.reduce((a, b) => a + b, 0);
     const prev = src(i - 1), next = src(j + 1);
+    const inJoin = endsOn(i - 1) ? JOIN_FADE : XFADE, outJoin = endsOn(j) ? JOIN_FADE : XFADE;
     let off = 0;
     for (let n = i; n <= j; n++) {
       const last = n === j;
@@ -128,9 +138,10 @@ const paintingRuns = (scenes: Storyboard["scenes"], fps: number, cover: OutroCov
         runOffset: off,
         runFrames,
         // the first picture after a covered intro is revealed by the intro video's fade-out
-        fadeIn: n === i ? (prev ? XFADE : intro && n === intro.scene + 1 ? 0 : EDGE_FADE) : 0,
-        fadeOut: last && !next && !held ? EDGE_FADE : 0,
-        extend: held ? cover!.holdFrames : last && next ? XFADE : 0,
+        fadeIn: n === i ? (prev ? inJoin : (intro && n === intro.scene + 1) || (loop && i === 0) ? 0 : EDGE_FADE) : 0,
+        fadeOut: last && !next && !held && !loop ? EDGE_FADE : 0,
+        extend: held ? cover!.holdFrames : last && next ? outJoin : 0,
+        runStart: i,
       });
       off += lens[n - i];
     }
@@ -144,6 +155,8 @@ export const Video = (sb: Storyboard) => {
   const cover = outroCover(sb, fps);
   const intro = introCover(sb, fps);
   const runs = paintingRuns(sb.scenes, fps, cover, intro);
+  // one-take snaps and punch-ins per run (camera.ts); empty for other niches, which keep their drift
+  const cams = runCameras(sb, fps, runs.map((r) => r?.runStart ?? -1));
   // depend on the parts used: the props object itself is new on every render
   const spans = useMemo(() => speechSpans({ captions: sb.captions, scenes: sb.scenes } as Storyboard, fps), [sb.captions, sb.scenes, fps]);
   const music = musicLevels(sb);
@@ -167,10 +180,10 @@ export const Video = (sb: Storyboard) => {
         const v = scene.visual;
         const content = run && v?.type === "painting"
           ? <Painting visual={v as PaintingVisual} theme={sb.theme} frames={frames} runOffset={run.runOffset}
-              runFrames={run.runFrames} fadeIn={run.fadeIn} fadeOut={run.fadeOut} />
+              runFrames={run.runFrames} fadeIn={run.fadeIn} fadeOut={run.fadeOut} camera={cams[i]} />
           : run && v?.type === "clip"
           ? <Clip visual={v as ClipVisual} theme={sb.theme} frames={frames} runOffset={run.runOffset}
-              runFrames={run.runFrames} fadeIn={run.fadeIn} fadeOut={run.fadeOut} />
+              runFrames={run.runFrames} fadeIn={run.fadeIn} fadeOut={run.fadeOut} camera={cams[i]} />
           : <SceneView scene={scene} theme={sb.theme} frames={frames} />;
         const extend = run ? run.extend : cover && i === cover.scene - 1 ? cover.holdFrames : 0;
         // the first picture after a covered intro: shown frozen on its first frame under the intro's fade-out

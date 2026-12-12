@@ -1,0 +1,28 @@
+{
+  "target": "wind",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/wind/1-Howling_wind.wav",
+  "seconds": 14.0,
+  "cut": "loop of 14.0 s from 43.4 s",
+  "source": {
+    "title": "File:Howling wind.ogg",
+    "query": "wind howling",
+    "rank": 1,
+    "seconds": 128.3,
+    "mb": 1.1,
+    "page": "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Howling_wind.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "cc0",
+    "licenceName": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pdTemplates": [],
+    "author": "Tvabutzku1234",
+    "credit": "Own work",
+    "description": "The wind is howling in a building",
+    "target": "wind",
+    "file": "Howling_wind.ogg",
+    "downloadedAt": "2026-12-11T03:53:16.951Z",
+    "sha256": "cc585200603027ca808ab68ab4b381d1a828c55d58f010222f5ff687929d084d"
+  }
+}

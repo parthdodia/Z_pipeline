@@ -1,0 +1,30 @@
+{
+  "words": {
+    "But": {
+      "status": "as-written"
+    },
+    "Heimdal": {
+      "say": "HAYM-dahl",
+      "status": "approved"
+    },
+    "Hel": {
+      "status": "as-written"
+    },
+    "Midgard-serpent": {
+      "status": "as-written"
+    },
+    "Norse": {
+      "status": "as-written"
+    },
+    "Odin": {
+      "status": "as-written"
+    },
+    "The": {
+      "status": "as-written"
+    },
+    "Vidar": {
+      "say": "VEE-dahr",
+      "status": "approved"
+    }
+  }
+}

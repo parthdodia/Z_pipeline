@@ -1,0 +1,11 @@
+{
+  "painting": "scene-3-idols.png",
+  "note": "Ripple mask for the free animated test of scene 3 (scripts/art/make_mask.py). The clouds drift and the river shimmers; Perun's idol, the ropes, the men, the idols on the ground and the town stay still.",
+  "size": [1296, 2304],
+  "feather": 18,
+  "regions": [
+    { "name": "sky and clouds", "amount": 0.9, "polygon": [[0, 0], [1296, 0], [1296, 1060], [0, 1060]], "keep": { "far": 0.12 } },
+    { "name": "town on the far bank", "subtract": true, "polygon": [[960, 1020], [1296, 1010], [1296, 1180], [940, 1170]] },
+    { "name": "river", "amount": 0.5, "polygon": [[720, 1090], [990, 1095], [1000, 1150], [1100, 1180], [1080, 1260], [960, 1250], [800, 1200], [720, 1160]] }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "note": "The demo niche and its example video (text-file-editor), removed at the owner's request (2026-12-12). Every file is kept here at its original relative path; move them back to restore. Nothing here is used by the pipeline.",
+  "removedAt": "2026-12-12T17:39:17.892Z",
+  "files": [
+    "niches/demo",
+    "ideas/demo",
+    "storyboards/demo.storyboard.json",
+    "storyboards/demo.voice-report.md",
+    "storyboards/demo.voiced.storyboard.json",
+    "storyboards/text-file-editor.storyboard.json",
+    "out/demo-preview.mp4",
+    "out/experiments/demo-v1.mp4",
+    "out/experiments/demo-v2.mp4",
+    "out/pronunciation/demo",
+    "archive/renderer-assets/demo",
+    "ui/state/backups/ideas/demo"
+  ]
+}

@@ -4,11 +4,6 @@
   "title": "Fifteen Hundred Years in a Baby's Cradle",
   "archived": false,
   "gates": {
-    "script": {
-      "approvedAt": "2026-12-11T04:09:40.959Z",
-      "hash": "sha1:7a1d74ca6ad47a208989a170b0e9c48de74bdffa",
-      "basis": "sha1:77276bf9229d868b3cb21119c75bfe7ecc408e96"
-    },
     "art": {
       "paintings": {
         "scene-1-hook-carried.png": "approved",
@@ -62,6 +57,20 @@
         "clip-scene-8-wise-woman.mp4",
         "clip-scene-9-egg-shell-reveal.mp4"
       ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-11T20:56:57.049Z",
+      "hash": "sha1:f5aa28abd91df26510c97b31373eaad5053b3a06",
+      "musicVolume": 0.1
+    },
+    "script": {
+      "approvedAt": "2026-12-11T20:12:57.021Z",
+      "hash": "sha1:6a21ba64dee64471a7026129f6af5309c61895ea",
+      "basis": "sha1:77276bf9229d868b3cb21119c75bfe7ecc408e96"
+    },
+    "kit": {
+      "approvedAt": "2026-12-12T16:21:56.476Z"
     }
   },
   "history": [
@@ -114,16 +123,107 @@
       "at": "2026-12-11T04:11:19.605Z",
       "event": "music approved: music-celtic-score-s2294-83s.wav",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-11T16:44:41.264Z",
+      "event": "music: music-slavic-score-s1430-83s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T16:44:41.270Z",
+      "event": "new slavic tune in use: music-slavic-score-s1430-83s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T16:45:47.347Z",
+      "event": "music approved: music-slavic-score-s1430-83s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T16:56:41.939Z",
+      "event": "script narration edited after approval: back to draft; storyboard, voice, preview and kit are out of date",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T16:56:50.924Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T17:07:28.871Z",
+      "event": "storyboard words updated from the script (1 scene: hook); run voice again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T17:22:38.269Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T20:01:18.165Z",
+      "event": "storyboard visuals edited (taken); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T20:01:19.324Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T20:03:04.753Z",
+      "event": "storyboard visuals edited (test); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T20:03:04.878Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T20:11:36.587Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T20:12:45.677Z",
+      "event": "script narration edited after approval: back to draft; storyboard, voice, preview and kit are out of date",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T20:12:57.025Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T20:13:01.230Z",
+      "event": "storyboard words updated from the script (1 scene: test); run voice again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T20:56:57.052Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T21:19:39.548Z",
+      "event": "Claude publish run ok ($0.62), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T16:21:56.476Z",
+      "event": "kit approved",
+      "by": "owner"
     }
   ],
   "claude": {
-    "names": "782f6369-2ac7-4221-8ebc-21172b6bc060"
+    "names": "782f6369-2ac7-4221-8ebc-21172b6bc060",
+    "publish": "1116a9cf-cb0f-471d-aa47-4059e8d90a4e"
   },
   "music": {
-    "style": "celtic",
+    "style": "slavic",
     "approved": {
-      "file": "music-celtic-score-s2294-83s.wav",
-      "approvedAt": "2026-12-11T04:11:19.605Z"
+      "file": "music-slavic-score-s1430-83s.wav",
+      "approvedAt": "2026-12-11T16:45:47.347Z"
     }
   }
 }

@@ -6,6 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, cancelRender, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Theme, Visual } from "../types";
+import { snapProgress, type RunCamera } from "../camera";
 
 /** A painting with its file (a planned one without src is drawn as a placeholder card by SceneView). */
 export type PaintingVisual = Extract<Visual, { type: "painting" }> & { src: string };
@@ -102,8 +103,9 @@ const flickerAt = (t: number) =>
 type Camera = { scale: number; center: [number, number]; offset: [number, number]; zoom: number };
 
 /** Camera for progress k (0..1 over the whole run of scenes using this painting). */
-export const cameraAt = (motion: Motion, k: number, focus: { x: number; y: number }, parallax: number): Camera => {
-  const e = ease(k);
+export const cameraAt = (motion: Motion, k: number, focus: { x: number; y: number }, parallax: number, eased = true): Camera => {
+  // one-take snaps (camera.ts) shape their own progress, so they skip the smooth ease
+  const e = eased ? ease(k) : Math.min(1, Math.max(0, k));
   const fx = focus.x, fy = focus.y;
   const P = 0.03 * parallax;
   switch (motion) {
@@ -222,14 +224,22 @@ const Canvas = ({ src, depth, mask, width, height, cam, flicker, sweep, ripple }
  * scenes that share the painting, so the camera keeps moving across them without a jump.
  * `fadeIn`/`fadeOut` are frame counts (0 = cut or continue).
  */
-export const Painting = ({ visual, theme, frames, runOffset, runFrames, fadeIn, fadeOut }: {
+export const Painting = ({ visual, theme, frames, runOffset, runFrames, fadeIn, fadeOut, camera }: {
   visual: PaintingVisual; theme: Theme; frames: number; runOffset: number; runFrames: number; fadeIn: number; fadeOut: number;
+  /** One-take niches: the run's snaps and punch-in (camera.ts); without them the camera drifts in one move. */
+  camera?: RunCamera | null;
 }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const runF = runOffset + f;
   const k = runFrames > 1 ? runF / (runFrames - 1) : 0;
-  const cam = cameraAt(visual.motion ?? "push-in", k, visual.focus ?? { x: 0.5, y: 0.42 }, visual.parallax ?? 1);
+  // hold, snap, hold: the run's first snap sets the move unless the visual names one
+  const snapK = camera ? snapProgress(runF, runFrames, camera.snaps) : null;
+  const motion = visual.motion ?? camera?.snaps[0]?.motion ?? "push-in";
+  const base = cameraAt(motion, snapK ?? k, visual.focus ?? { x: 0.5, y: 0.42 }, visual.parallax ?? 1, snapK === null);
+  // the punch-in: a hard cut to a closer framing of its focus (the second and last framing of this painting)
+  const pu = camera?.punch && runF >= camera.punch.at ? camera.punch : null;
+  const cam = pu ? { ...base, scale: base.scale * pu.zoom, center: [pu.focus.x, pu.focus.y] as [number, number] } : base;
   const t = runF / fps;
   const flicker = visual.flicker ? flickerAt(t) : 1;
   // the sweep crosses once, through the middle of the run
@@ -262,31 +272,51 @@ const devaStyle = (s: string | undefined, theme: Theme, fontSize: number) => (s 
 // a danda (। ॥) never starts a row: the space before it becomes a no-break space
 const keepDanda = (s?: string) => (s && DEVANAGARI.test(s) ? s.replace(/\s+([।॥])/g, " $1") : s);
 
+// A context label shows for this long, then fades out so the picture is clear for the rest of the scene
+// (owner, 2026-12-11).
+const LABEL_HOLD_SEC = 3.2;
+const LABEL_FADE_SEC = 0.6;
+
 /**
  * Title and caption over a full-screen picture (paintings and clips); eases in over the scene's first frames.
  * position: "top" (default, from 150 px down) or "middle" (centred in the frame, above the spoken captions'
  * band; owner, 2026-11-27). The right side stays clear of the Shorts buttons either way.
+ * A context label (owner, 2026-12-11) is a one-row "chapter tag": 60 px gold capitals, a thin gold rule, an
+ * optional 40 px caption, shown for about 3 s and then faded out. A Sanskrit verse (Devanagari) keeps the
+ * larger verse setting and stays for the whole scene, since it is read with the narration.
  */
 export const SceneTitle = ({ title: t, caption: c, theme, position = "top" }: { title?: string; caption?: string; theme: Theme; position?: "top" | "middle" }) => {
   const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const title = keepDanda(t), caption = keepDanda(c);
   if (!title && !caption) return null;
-  const textIn = interpolate(f, [6, 20], [0, 1], clamp);
+  const verse = DEVANAGARI.test(`${title ?? ""}${caption ?? ""}`);
+  const holdF = LABEL_HOLD_SEC * fps;
+  const textIn = interpolate(f, [6, 20], [0, 1], clamp) * (verse ? 1 : interpolate(f, [holdF, holdF + LABEL_FADE_SEC * fps], [1, 0], clamp));
   const shadow = "0 3px 8px rgba(0,0,0,.9), 0 0 30px rgba(0,0,0,.7)";
   const middle = position === "middle";
   return (
     <AbsoluteFill style={{
       padding: middle ? "0 130px 0 86px" : "150px 130px 0 86px", justifyContent: middle ? "center" : "flex-start", alignItems: "center", textAlign: "center",
-      opacity: textIn, transform: `translateY(${lerp(24, 0, textIn)}px)`,
+      opacity: textIn, transform: `translateY(${lerp(24, 0, interpolate(f, [6, 20], [0, 1], clamp))}px)`,
     }}>
-      {title && (
+      {title && (verse ? (
         <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, color: theme.accent, letterSpacing: "0.06em", textTransform: "uppercase", textShadow: shadow, ...devaStyle(title, theme, 46) }}>
           {title}
         </div>
-      )}
-      {caption && (
+      ) : (
+        <>
+          <div style={{ fontSize: 60, fontWeight: 800, lineHeight: 1.05, color: theme.accent, letterSpacing: "0.08em", textTransform: "uppercase", textShadow: shadow }}>
+            {title}
+          </div>
+          <div style={{ width: 140, height: 3, marginTop: 14, background: theme.accent, boxShadow: "0 2px 8px rgba(0,0,0,.8)", opacity: 0.9 }} />
+        </>
+      ))}
+      {caption && (verse ? (
         <div style={{ fontSize: 48, fontWeight: 700, marginTop: 18, color: theme.text, textShadow: shadow, ...devaStyle(caption, theme, 46) }}>{caption}</div>
-      )}
+      ) : (
+        <div style={{ fontSize: 40, fontWeight: 700, marginTop: title ? 12 : 0, color: theme.text, letterSpacing: "0.04em", textShadow: shadow }}>{caption}</div>
+      ))}
     </AbsoluteFill>
   );
 };

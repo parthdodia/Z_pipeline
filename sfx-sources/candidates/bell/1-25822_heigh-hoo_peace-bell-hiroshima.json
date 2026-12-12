@@ -1,0 +1,28 @@
+{
+  "target": "bell",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/bell/1-25822_heigh-hoo_peace-bell-hiroshima.wav",
+  "seconds": 6.2,
+  "cut": "event at 0.8 s, 6.2 s long",
+  "source": {
+    "title": "File:25822 heigh-hoo peace-bell-hiroshima.wav",
+    "query": "temple bell",
+    "rank": 22,
+    "seconds": 7,
+    "mb": 1.2,
+    "page": "https://commons.wikimedia.org/wiki/File:25822_heigh-hoo_peace-bell-hiroshima.wav",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/25822_heigh-hoo_peace-bell-hiroshima.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "audio/wav",
+    "licence": "cc0",
+    "licenceName": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pdTemplates": [],
+    "author": "Heigh-hoo",
+    "credit": "https://freesound.org/people/Heigh-hoo/sounds/25822/",
+    "description": "I visited Hiroshima Peace Memorial Park in October, 2006, where the first atomic bomb was used against human beings in 1945. A lot of people from many countries were walking there. A man tries ringing the bell. Recorded with AT835 and R-09.",
+    "target": "bell",
+    "file": "25822_heigh-hoo_peace-bell-hiroshima.wav",
+    "downloadedAt": "2026-12-11T03:54:03.579Z",
+    "sha256": "5be738be21c717dfb46785ace799ef3e7f52484e3dbd1957e02f93e84c11b0ef"
+  }
+}

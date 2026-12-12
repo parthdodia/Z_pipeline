@@ -4,7 +4,7 @@ How to write a script for The Lore Scroll: a short that takes a figure everyone 
 the reason almost nobody knows. Built from the channel's best shorts (Medusa, Fenrir,
 Jörmungandr, Odin) and the approved Kumbhakarna script (video #11).
 
-Version 3.0, 2026-12-08: the **10-beat format** (section 2) replaces the seven beats, the three hooks and the
+**Version 4.0, 2026-12-12: the story format (section 0) is the standard for new scripts.** Version 3.0, 2026-12-08: the **10-beat format** (section 2) replaces the seven beats, the three hooks and the
 seven ending shapes. Version 1.0, 2026-11-23. The short brief is in [`niche.md`](niche.md) ("Script blueprint"); the
 rules code checks are in [`config.json`](config.json). If this guide and either of those disagree,
 the config wins; fix the guide.
@@ -12,6 +12,19 @@ the config wins; fix the guide.
 **How to use it:** pick a topic (section 1, ideas in [`ideas/lore/backlog.md`](../../ideas/lore/backlog.md)),
 fill in the worksheet (section 11), run `/research lore <slug>` (the fact sheet), then `/draft lore <slug>`. Check the draft against
 section 12 before you approve it.
+
+---
+
+## 0. The story format (owner, 2026-12-12): the standard for new scripts
+**New lore scripts follow the slavic niche's rules** (config `format.style` `"story"`; the rules and the model
+are in `niches/slavic/script-guide.md` section 0; `/draft` step 4; `check-script` checks them). In short: open on the
+strangest true moment, with a person and a danger; tell what happened, in order, past tense; something new every
+two or three lines; no footnotes and no questions to the viewer in the voice (the kit carries the comment question);
+an ending that pays off the hook; a last line that loops straight back into the first. One paragraph per scene,
+6-10 paragraphs, 130-190 words. **No intro or outro:** the hook is the first sound, the loop line the last.
+Sections 1-13 below still give this niche's truth rules, sources, tone and voice details; wherever they ask for
+beats, hook options, a "you" beat, a spoken comment question or the intro/outro, this section wins. They stay
+exactly as written for videos made before 2026-12-12, which keep their old format.
 
 ---
 
@@ -293,36 +306,17 @@ What makes it work:
 
 ## 11. Worksheet (copy this into the idea file before `/research`)
 
+The story format (section 0), the same worksheet as slavic. The facts, names and the story itself come
+from the fact sheet at `/research`; the old 10-beat worksheet is kept for old videos in
+`niches/lore/legacy-v2/script-guide.md` section 11.
 ```
-Figure:
-Mythology and source text (with section):
-Everyone knows (the famous image):
-The reason nobody knows (the turn):
-Named figures (max 4) and their roles:
-Non-English names (the web check runs after the script):
-Beats (one line each, about 14 words, what happens):
-   1 Hook (the strangest true line, spoken):
-   2 Place:
-   3 Rule:
-   4 Stakes:
-   5 First reversal:
-   6 Evidence:
-   7 Quote / second reversal:
-   8 Consequence:
-   9 "You" beat:
-  10 Last line:
-The quote and its source (or "no quotable line survives"):
-The "you" beat:
-The closing line, and what it answers in beat 1:
-The comment question (spoken; asks for a story, not yes/no):
-Titles: claim / character / question:
-(Lines marked "to verify" are leads for /research: the fact sheet checks them against the primary text
-before the script is written.)
-Character sheets needed (new / existing):
+Survives / later source / reconstruction (which is which):
+The sourced fact to name on screen (≤8 words, title + caption):
+The quote (oath, name, line) or "no quotable line survives":
 ```
 
 The idea file `ideas/lore/<slug>.md` needs at least: topic, who it's for, the one point to
-remember (see `kumbhakarna-loyalty.md`). The worksheet can sit below those lines.
+remember. The worksheet can sit below those lines.
 
 ---
 

@@ -1,0 +1,32 @@
+{
+  "target": "bell",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/bell/2-Gong_or_bell_vibrant.wav",
+  "seconds": 8.0,
+  "cut": "event at 0.2 s, 8.0 s long",
+  "source": {
+    "title": "File:Gong or bell vibrant.ogg",
+    "query": "gong",
+    "rank": 2,
+    "seconds": 64,
+    "mb": 1.4,
+    "page": "https://commons.wikimedia.org/wiki/File:Gong_or_bell_vibrant.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Gong_or_bell_vibrant.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-author",
+      "PD-pdsounds.org"
+    ],
+    "author": "stephan",
+    "credit": "http://www.pdsounds.org/audio/download/200/gong.mp3 PDSounds description: http://www.pdsounds.org/sounds/gong_or_bell_vibrant Transferred by F\u00e6",
+    "description": "Title Gong or Bell, vibrant Artist stephan Original mp3 data Length:1:04 minutes (1.96 MB) Format:MP3 Stereo 44kHz 256Kbps (CBR) User tags Bell, brazen, deep, drone, Gong, Meditation, striking, twanging, vibrant Type Single Subject, Characteristic, Tone / Tune PDSounds record number 200 Comment Nice",
+    "target": "bell",
+    "file": "Gong_or_bell_vibrant.ogg",
+    "downloadedAt": "2026-12-11T04:04:14.174Z",
+    "sha256": "64c5c902e3075de78b207b00a2daa8349949c598159abac1bc5c9bafdc35cbd6"
+  }
+}

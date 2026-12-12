@@ -1,7 +1,7 @@
 {
   "target": "fire",
   "kind": "bed",
-  "candidate": "sfx-sources/candidates/fire/1-Dry_grass_burning_in_open_fireplace.wav",
+  "candidate": "sfx-sources/candidates/fire/2-Dry_grass_burning_in_open_fireplace.wav",
   "seconds": 12.0,
   "cut": "loop of 12.0 s from 10.9 s",
   "source": {

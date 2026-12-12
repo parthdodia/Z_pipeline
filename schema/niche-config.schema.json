@@ -89,8 +89,18 @@
           "maximum": 40,
           "description": "Most distinct paintings a storyboard plan may ask for (painted niches). Left out: no limit."
         },
+        "camera": {
+          "enum": [
+            "drift",
+            "one-take"
+          ],
+          "description": "How the pictures move (owner, 2026-12-12; docs/prd-gods-doomsday-camera-style.md). drift (the default): each painting drifts in one slow move, each clip starts on its painting, pictures crossfade. one-take (gods-doomsday): every clip goes from one painting to the next (endSrc) and the last back to the first (a seamless loop); clips stretch to fit their scenes; the camera holds, snaps on a narration word (snap) and holds; a painting may cut once to a punch-in (punch); every plan item names its transition."
+        },
         "style": {
-          "enum": ["beats", "story"],
+          "enum": [
+            "beats",
+            "story"
+          ],
           "description": "How scripts are written (owner, 2026-12-10). beats (the default): exactly format.beats beats with fixed roles. story: no fixed beats; the true story from the fact sheet told straight, one paragraph per scene, at most maxPaintings (or beats) paragraphs; no spoken comment question or \"you\" beat."
         },
         "beats": {
@@ -139,6 +149,31 @@
           "type": "integer",
           "minimum": 4,
           "description": "Pre-v3.0 scripts only (hook and ending options; videos made before 2026-12-08 keep these rules, new videos use the 10-beat format). Longest ending option in words (check-script: an error for the chosen one, a warning for the others)."
+        },
+        "legacy": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The format values of videos made before the niche moved to the slavic story format (owner, 2026-12-12; lore and ramayan). Old videos (hook-options scripts, long dossiers, old test storyboards) are checked with these instead (scripts/lib.mjs legacyView); new videos use the values above.",
+          "properties": {
+            "style": {
+              "enum": [
+                "beats",
+                "story"
+              ]
+            },
+            "minSec": {
+              "type": "number"
+            },
+            "maxSec": {
+              "type": "number"
+            },
+            "wordsMin": {
+              "type": "integer"
+            },
+            "wordsMax": {
+              "type": "integer"
+            }
+          }
         }
       }
     },
@@ -329,6 +364,109 @@
               "description": "Show word captions for this clip's voice (default true)."
             }
           }
+        }
+      }
+    },
+    "legacyBookends": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The intro/outro clips of videos made before the niche dropped them (owner, 2026-12-12: lore and ramayan follow the slavic story format, which has no intro or outro). New videos get none; an older storyboard whose scenes play clip intro/outro still finds them here (make_voice.py, validate-storyboard, check-script-v2, Studio).",
+      "properties": {
+        "intro": {
+          "type": "object",
+          "required": [
+            "file",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "type": "string",
+              "description": "WAV path from the project root, e.g. niches/lore/voice/intro.wav. Silence at its ends is trimmed."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Exactly what the clip says; used for its captions and checked against the storyboard."
+            },
+            "pauseAfterSec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "description": "Silence between the intro and the hook (default 0.5)."
+            },
+            "video": {
+              "type": "string",
+              "description": "Optional MP4 from the project root, e.g. niches/lore/video/intro.mp4. Shown full-screen (cropped to fill), starting with the intro voice. It runs on under the hook unless videoEndsWithScene is true."
+            },
+            "videoVolume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Volume of the video's own sound under the voice (default 1)."
+            },
+            "captions": {
+              "type": "boolean",
+              "description": "Show word captions for this clip's voice (default true)."
+            },
+            "videoEndsWithScene": {
+              "type": "boolean",
+              "description": "Cut the intro video at the end of the intro scene (its line plus pauseAfterSec), fading out over the last 0.3 s, so the hook opens on its own picture (default false: the video plays to its end)."
+            }
+          }
+        },
+        "outro": {
+          "type": "object",
+          "required": [
+            "file",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "type": "string",
+              "description": "WAV path from the project root, e.g. niches/lore/voice/intro.wav. Silence at its ends is trimmed."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Exactly what the clip says; used for its captions and checked against the storyboard."
+            },
+            "pauseBeforeSec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "description": "Silence between the last script line and the outro (default 0.5)."
+            },
+            "video": {
+              "type": "string",
+              "description": "Optional MP4 from the project root, e.g. niches/lore/video/outro.mp4. Shown full-screen (cropped to fill), starting with the outro voice. The scene lasts at least as long as the video."
+            },
+            "videoVolume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Volume of the video's own sound under the voice (default 1)."
+            },
+            "captions": {
+              "type": "boolean",
+              "description": "Show word captions for this clip's voice (default true)."
+            }
+          }
+        }
+      }
+    },
+    "thumbnail": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How scripts/publish/make_thumbnail.py draws this niche's thumbnails (owner, 2026-12-11). Without it: cinzel-gold.",
+      "properties": {
+        "style": {
+          "enum": [
+            "cinzel-gold",
+            "griffy-fire"
+          ],
+          "description": "cinzel-gold: Cinzel, white-to-yellow big word, gold lines. griffy-fire: Griffy, fire-gradient big word with a glow, cream lines, 16:9 text on a dark panel."
         }
       }
     },

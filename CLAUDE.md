@@ -53,7 +53,8 @@ one, and so on); target 4-5 videos a week.
    citation, or "No quotable line survives in any source"; (5) a candidate hook line; (6) what the text says about
    each character, two lines each. Checked by `check-dossier`. Videos made before v3.0 keep their long dossiers.
 3. `/draft <niche> <idea>`  the **10-beat script** (`docs/pipeline-flow.md` §1), or in niches with config `format.style`
-   `"story"` (slavic, owner 2026-12-10) **the story format**: no fixed beats, the true story told straight, one paragraph
+   `"story"` (slavic, owner 2026-12-10; lore and ramayan too from 2026-12-12; new lore videos have no intro or outro, ramayan keeps its outro tag; their
+   old videos keep their old format and intro/outro via config `format.legacy` and lore's `legacyBookends`) **the story format**: no fixed beats, the true story told straight, one paragraph
    per scene, no sources or questions in the voice (`/draft` step 4). Written only from the fact sheet (no
    new research; Sources cite its [S#] ids) -> `ideas/<niche>/<slug>.script.md` (status draft -> approved). The
    hook is beat 1, the first spoken line; the last line closes the loop. **Gate 1.** After I approve the script,
@@ -77,7 +78,7 @@ one, and so on); target 4-5 videos a week.
 7. `/publish <voiced>`      upload kit in the same folder **[gate 5]**: `upload-details.txt` (lore description = the whole
    story with title and hashtags; YouTube title, a brief description based on the script in fresh words, tags,
    settings; a brief Instagram caption with hashtags) + two thumbnails
-   (`scripts/publish/make_thumbnail.py`), plus empty day-7 results fields filled later on the Uploaded page.
+   (`scripts/publish/make_thumbnail.py`; lettering per niche config `thumbnail.style`, slavic and lore: Griffy fire, owner 2026-12-11/12; ramayan keeps Cinzel gold), plus empty day-7 results fields filled later on the Uploaded page.
    I upload; never post anything for me.
 
 ## Files
@@ -110,6 +111,10 @@ carry a `plan` (id, brief, figures, clip) from the storyboard plan; without `src
 (v3.0); on-screen text (title, caption, text position; owner 2026-11-30) and the filled-in picture settings
 are edited freely. Do not invent new types,
   figures or scenes; propose a change first.
+- `format.camera` `"one-take"` (owner, 2026-12-12; gods-doomsday only, `docs/prd-gods-doomsday-camera-style.md`):
+  every clip goes from its painting to the next (`endSrc`), the last back to the first (a seamless loop); clips
+  `fit: "stretch"` to their scenes (0.5x-1.2x); the camera holds, snaps on a narration word (`snap`) and holds; a
+  painting may cut once to a punch-in (`punch`); every plan item names its `transition`. Other niches keep `drift`.
 - `theme.look` (`flat` or `bronze`) sets the rendering style for figures and backgrounds. It comes
   from the niche config like the colours.
 - `scripts/`: `check-niche.mjs`, `check-script.mjs`, `validate-storyboard.mjs`, `voice/`, `render.mjs`.
@@ -188,13 +193,22 @@ are edited freely. Do not invent new types,
   or invented feelings or speeches. Every sentence is matched to its fact-sheet line before the script is
   shown. Details: `.claude/skills/draft/SKILL.md` step 5 and each niche's `script-guide.md`.
 - A storyboard's narration must match the approved script word for word. To change wording,
-  change the script, get my approval, then update the storyboard.
+  change the script, get my approval, then update the storyboard. Studio's Storyboard card offers two ways (owner,
+  2026-12-11): **Update the words** (instant, no Claude run: the new words and punctuation go into the same scenes,
+  nothing else changes; refused when a scene would lose all its words or under half the old words remain) and
+  **Remake the scene plan** (the storyboard moves to `storyboards/old/` and a new plan is built from the script).
+  Punctuation counts too: the voice reads the storyboard's text.
 - Never hand-edit `durationSec` or `captions` in a `.voiced` storyboard; rerun make_voice.py. The one
   exception is the music level (`audio.musicVolume`, `musicGapVolume`), which Studio's Preview card writes
   to both storyboards after the owner sets it live; the final renders with it. Visual-only storyboard
   changes (pictures, camera, on-screen text) need no new voice run (owner, 2026-11-30): Studio copies them
   into the voiced storyboard itself, keeping the voice run's durations, captions, overlays and audio
   (`syncVoiced`, ui/server/files.mjs). Only narration, scene or music-choice changes need make_voice.py again.
+- Years are written in digits and read as years (owner, 2026-12-11): make_voice.py (`lexicon.say_years`) says 1538
+  "fifteen thirty-eight", the 1160s "the eleven sixties", 1500 "fifteen hundred", 1905 "nineteen oh five",
+  1164-1168 "eleven sixty-four to eleven sixty-eight"; the captions keep the digits. A four-digit number followed by
+  a count word ("1500 years", "1200 men") or written with a comma ("1,500") stays a number. Never spell years out
+  in the script to fix the voice.
 - Fix a mispronounced name in pronunciations.json, never by respelling the script. After the script gate,
   Studio's web check (`/pronounce` logic) looks up every Hindu, Sanskrit or other non-English name; Studio
   applies the high-confidence suggestions and records them in the video's history. I review names on the
@@ -218,10 +232,16 @@ are edited freely. Do not invent new types,
   the thought) unless I ask for a quiet scene. Fact-check each brief and prompt in the primary text
   (the cited verse and its neighbours, `scripts/sources/show.mjs`) and flag where the script and the text
   disagree. Details in `art/README.md`.
-- On-screen text gives context (owner, 2026-11-30): about two thirds of the scenes carry a short label in gold
-  capitals (the moment, time, place or who: "THE CONFESSION", "YEARS EARLIER", "THE SARJU, IN THE RAINS"), true to
-  the fact sheet; the hook, the climax line and the verse scene stay clean. Storyboard skill (title/caption) and each
-  style sheet; validate-storyboard warns when under half of the picture scenes have any. **Names first (owner,
+- On-screen text gives context (owner, 2026-11-30; reworked 2026-12-11): a label is a one-row "chapter tag" in
+  gold capitals (title at most 18 characters, caption at most 30; validate-storyboard refuses longer ones on videos
+  not yet uploaded) that shows for about 3 seconds and then fades out. Labels only where they help: names, places,
+  time jumps ("YEARS EARLIER"), sometimes the moment; never source citations (they go in the description); no
+  quota. **Label rules (owner, 2026-12-12):** only a name, place, time or moment; never a source (book, author,
+  chronicle, scholar, verse or page number); one idea per row; at most two names in a row; no full stops. One check
+  (`labelProblems` in `scripts/lib.mjs`) is used by validate-storyboard, the voice step (it refuses to start) and
+  Studio's scene editor (live count; a bad label is refused on save); the Storyboard card lists problems with a
+  **Shorten labels** Claude run that may change only titles and captions. True to the fact sheet; the hook and the climax line stay clean; a Devanagari verse keeps its own larger
+  setting for the whole scene. Storyboard skill (title/caption) and each style sheet. **Names first (owner,
   2026-12-01):** a person or place the narration gives only by role ("a hermit's son", "that kingdom") gets its
   fact-sheet name on screen where it first appears (title = the name, caption = who or where: "RISHYASRINGA" / "THE
   HERMIT'S SON", "ANGA" / "KING LOMAPADA'S LAND"), so viewers get the context the short has no time to say.

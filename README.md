@@ -41,7 +41,7 @@ art/                         painted art (rules: art/README.md, prompts: art/pro
 storyboards/                 <slug>.storyboard.json (+ .voiced and voice reports, generated)
 out/                         work in progress, never overwritten except the preview
   <slug>-preview.mp4           the latest half-resolution preview
-  experiments/                 pilots, test renders, demo videos, superseded previews
+  experiments/                 pilots, test renders, superseded previews
   pronunciation/               name tests from /pronounce
 
 schema/                      storyboard and niche-config contracts
@@ -92,11 +92,11 @@ Needs Node 22+. FFmpeg is not required for this step because Remotion bundles it
 ```bash
 cd renderer
 npm install
-npm run validate -- ../storyboards/demo.storyboard.json
+npm run validate -- ../storyboards/<slug>.storyboard.json
 npm run studio                      # live preview in the browser
-npm run render -- ../storyboards/demo.storyboard.json
+npm run render -- ../storyboards/<slug>.voiced.storyboard.json
 ```
-The final render lands in `FinalCut/demo-vN.mp4` (the next free N; earlier demo renders are in `out/experiments/`). Run it again and you get the next version; nothing is overwritten.
+The final render lands in the video's own folder, `FinalCut/<NN>-<name>/<slug>-vN.mp4` (the next free N). Run it again and you get the next version; nothing is overwritten.
 
 The first render downloads a headless Chrome build (a few hundred MB). That is normal.
 
@@ -104,7 +104,7 @@ The first render downloads a headless Chrome build (a few hundred MB). That is n
 1. Add it to `schema/storyboard.schema.json`.
 2. Add it to `renderer/src/types.ts`.
 3. Draw it in `renderer/src/scenes/SceneView.tsx`.
-4. Add a scene using it to `storyboards/demo.storyboard.json` and render.
+4. Add a scene using it to a test storyboard and render it with `--preview`.
 
 ## Voice and captions (step 3)
 Needs Python 3.10-3.13 (not 3.14+) and about 1 GB free for the voice and Whisper models.
@@ -129,14 +129,14 @@ python scripts/voice/setup_models.py          # add --small for the 88 MB versio
 
 Every video (activate the venv first):
 ```bash
-python scripts/voice/make_voice.py storyboards/demo.storyboard.json
+python scripts/voice/make_voice.py storyboards/<slug>.storyboard.json
 cd renderer
-npm run render -- ../storyboards/demo.voiced.storyboard.json
+npm run render -- ../storyboards/<slug>.voiced.storyboard.json
 ```
 
 `make_voice.py` speaks each scene's narration, stretches or shrinks each scene to fit its
-line, writes word-by-word captions, and saves `demo.voiced.storyboard.json` plus
-`demo.voice-report.md`. The original storyboard is not touched.
+line, writes word-by-word captions, and saves `<slug>.voiced.storyboard.json` plus
+`<slug>.voice-report.md`. The original storyboard is not touched.
 
 - Pick a voice: `python scripts/voice/make_voice.py --list-voices`, then set `tts.voice`
   (and `tts.speed`) in the niche's `config.json`; `/storyboard` copies it into the storyboard.
@@ -211,9 +211,6 @@ Each stage is checked by a script, not just by Claude:
 | `node scripts/check-niche.mjs <niche>` | missing files, bad config values |
 | `node scripts/check-script.mjs <script>` | hook not opening the narration, length outside the niche range, banned phrases, blocked topics, missing sources for claims |
 | `node scripts/validate-storyboard.mjs <storyboard>` | narration drifting from the approved script, colours or voice not matching the niche, disallowed visuals, claims without sources, missing files |
-
-`ideas/demo/text-file-editor.*` and `storyboards/text-file-editor.storyboard.json` are a
-worked example of every file format.
 
 Length estimates use `format.wordsPerSecond` in the niche config. After `/produce`, the
 voice report prints the measured rate; copy it into the config if it differs.

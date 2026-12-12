@@ -1,0 +1,31 @@
+{
+  "target": "night",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/night/1-Grasshoppers.wav",
+  "seconds": 12.0,
+  "cut": "loop of 12.0 s from 1.0 s",
+  "source": {
+    "title": "File:Grasshoppers.ogg",
+    "query": "katydid",
+    "rank": 18,
+    "seconds": 17.1,
+    "mb": 0.3,
+    "page": "https://commons.wikimedia.org/wiki/File:Grasshoppers.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Grasshoppers.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-self"
+    ],
+    "author": "Mysid",
+    "credit": "Own recording.",
+    "description": "Several unidentified grasshoppers stridulating. Jackdaws and Magpies can be heard in the background, as well as a bell. Recorder in Southern Finland in July 2007. These are rather bush-crickets (Tettigoniidae) --GillesSM (talk) 03:40, 6 December 2011 (UTC)",
+    "target": "night",
+    "file": "Grasshoppers.ogg",
+    "downloadedAt": "2026-12-11T03:53:22.128Z",
+    "sha256": "92dc09299ab88bf0eb88aa8e551d832ea7f9a3efa9153a0823210fa84f3a75be"
+  }
+}

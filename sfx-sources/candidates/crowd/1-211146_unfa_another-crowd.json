@@ -1,0 +1,28 @@
+{
+  "target": "crowd",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/crowd/1-211146_unfa_another-crowd.wav",
+  "seconds": 12.0,
+  "cut": "loop of 12.0 s from 5.4 s",
+  "source": {
+    "title": "File:211146 unfa another-crowd.flac",
+    "query": "crowd",
+    "rank": 2,
+    "seconds": 55.4,
+    "mb": 16.1,
+    "page": "https://commons.wikimedia.org/wiki/File:211146_unfa_another-crowd.flac",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/211146_unfa_another-crowd.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "audio/x-flac",
+    "licence": "cc0",
+    "licenceName": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pdTemplates": [],
+    "author": "unfa",
+    "credit": "https://freesound.org/people/unfa/sounds/211146/",
+    "description": "Short recording of a crowded place. Captured with Zoom H2.",
+    "target": "crowd",
+    "file": "211146_unfa_another-crowd.flac",
+    "downloadedAt": "2026-12-11T04:05:09.042Z",
+    "sha256": "dd5545d714e11fa21b7d37d3dbc7d4b57efc03a295ea6ffd6f2d216cfe9aa758"
+  }
+}

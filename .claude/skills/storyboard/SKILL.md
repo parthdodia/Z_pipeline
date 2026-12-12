@@ -77,11 +77,31 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
      wardrobe; name new items in kebab-case (the art run makes them). Props and armour only where
      the story and its source have them at that moment (a weapon only in the scene that uses it).
      A figure left out of `wear` uses their character sheet as it is. Same id = same wear.
-   - `title`/`caption`: **context labels (owner, 2026-11-30).** Most scenes (about two thirds) get a
-     short label in gold capitals that tells a viewer with the sound off where they are in the story:
-     the moment ("THE CONFESSION", "THE CURSE"), the time ("YEARS EARLIER", "SIXTH NIGHT OF RAMA'S
-     EXILE"), the place ("THE SARJU, IN THE RAINS") or who ("A HERMIT'S SON", "THE BLIND FATHER");
-     ending scenes may echo their key words ("A BROKEN HEART?", "A SOUND IN THE DARK").
+   - `title`/`caption`: **context labels (owner, 2026-11-30; reworked 2026-12-11).** A label is a one-row
+     "chapter tag": the renderer shows it in 60 px gold capitals with a thin gold rule (caption 40 px under
+     it) for about 3 seconds, then fades it out so the picture is clear for the rest of the scene.
+     **One row each:** a title of at most 18 characters, a caption of at most 30, or none
+     (validate-storyboard refuses longer ones on any video not yet uploaded). **Only where it helps:**
+     names (below), places ("THE SARJU" / "IN THE RAINS"), time jumps ("YEARS EARLIER", "CENTURIES
+     LATER") and, sometimes, the moment ("THE CURSE").
+     **The label rules (owner, 2026-12-12; checked by `scripts/lib.mjs` labelProblems in validate-storyboard,
+     the voice step and Studio's scene editor):**
+     1. Only four kinds: a **name** ("PERUN"), a **place** ("KIEV"), a **time** ("980", "CENTURIES LATER") or
+        the **moment** ("THE SACRIFICE").
+     2. **Never a source:** no book, author, translator, chronicle, scholar, verse or page number, "the
+        chronicler's words" ("PRIMARY CHRONICLE, YEAR 6488", "AFANASYEV, RUSSIAN LEGENDS", "A SCHOLAR'S
+        READING", "CHRONICA SLAVORUM I.52" are all refused). Sources go in the kit's description. Where the
+        narration is a reconstruction, the label stays honest without naming who made it ("A LATER LINK
+        TO MOKOSH").
+     3. **One idea per row:** the title is the thing, the caption says what it is ("PARASKEVA" / "HER NAME
+        MEANS FRIDAY"); the caption can be left out.
+     4. **No lists:** at most two names in a row. Three or four go over title and caption ("KHORS, DAZHBOG"
+        / "STRIBOG, SIMARGL"), or only the one the picture shows is named.
+     5. **A tag, not a sentence:** no full stops; a hook question ("AN ELEPHANT?") is fine.
+     6. Title at most 18 characters, caption at most 30 (Devanagari verses excepted).
+     Run validate-storyboard before you finish: a plan never leaves with a label error. There is no quota:
+     a story-format video may have only three or four labels; the hook and the climax line stay clean.
+     The verse scene (a Devanagari title and caption) keeps its own larger setting for the whole scene.
      **Names first (owner, 2026-12-01):** a one-minute short can't fit every name, so the narration often
      says "a hermit's son", "his counsellor", "a saint", "that kingdom". The screen gives the name the viewer
      may remember: on the scene where that role or place is first said (or first seen), the label names it
@@ -105,6 +125,33 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
      the second ending `॥`. The renderer sets Devanagari in its own font and size.
    - Do not set `src`, `depth`, `motion` or `focus` now: fill mode sets them once the painting
      exists, because the camera depends on how it came out.
+   - **One take (niche config `format.camera` `"one-take"`; owner, 2026-12-12; gods-doomsday;
+     `docs/prd-gods-doomsday-camera-style.md`).** The video plays as one continuous take: every clip goes from
+     its painting to the next painting, and the last clip back to the first, so the replay is seamless.
+     - **Plan the paintings as a sequence.** Each painting must be reachable from the one before it in one
+       5-10 s camera move: a shared element (the same wolf, the same tree, the same sky), a matching
+       composition, or a threshold to pass through. Design neighbours together, not one at a time.
+     - **`plan.transition`** on every painting, saying how it hands over to the next one: `push-eye` (into an
+       eye or a detail that opens onto the next scene), `pull-out` (back to reveal the scale), `doorway`
+       (through a door, a cave mouth, a crack in the ice), `match-cut` (the same shape becomes a new thing:
+       snow to ash, a chain link to Fenrir's chain), `cut` (only where nothing else fits). The **last**
+       painting is `loop` (its clip lands back on painting 1), and only it. For the loop, painting 1 is
+       designed to be reachable from the last painting too.
+     - **`animate` is the transition**, cause before effect, in the order it happens: what moves in painting
+       k, then how the camera travels, then what painting k+1 shows on arrival ("first the horn sounds, then
+       the wolves answer; the camera rushes through the hall door into the snow where..."). Where key props
+       rest and who moves them (`art/README.md`). Nothing crosses the caption band (just above the bottom
+       fifth) at the moment of a key action.
+     - **`snap`** on scenes (visual-level, not in `plan`): `{"word": "<an action word of this scene's
+       narration>", "motion": "push-in"}`, the fast move that lands on that word ("snaps", "swallows",
+       "sounds"). Most scenes get one; leave it out where the scene should stay still (a death told with
+       restraint). `motion` matters on paintings only (a clip always pushes in lightly).
+     - **`punch`** (paintings only, at most one per painting): `{"focus": {"x": 0.6, "y": 0.4}, "word":
+       "Thor", "zoom": 1.6}`, a hard cut to the painting's second framing (an eye, a hand, an object), only
+       where it helps. Its focus is set at fill time, when the painting exists; at plan time give only the
+       word and say in the brief what the punch-in shows.
+     - Clip lengths: a painting whose scenes run longer than 10 s needs a 10 s clip (it stretches between 0.5x
+       and 1.2x): say so in the paintings table, so the art estimate counts it.
 5. **Other visuals**, only from the niche's `visualTypes`:
    - `text`: the key phrase, within `maxOnScreenWords`. Never the whole narration sentence.
      `emphasis` is one word or phrase that appears in `text`.
@@ -174,6 +221,13 @@ scenes after a fill run anyway.
      "motion": "push-in" }` (another motion when the frame suits it). The clip's exact last frame then
      takes over and keeps moving like a painting (depth parallax, camera) until the scene ends. Never
      invent a clip.
+   - **One take (`format.camera` `"one-take"`, owner 2026-12-12):** every clip gets `"fit": "stretch"` (it
+     plays at whatever speed, 0.5x-1.2x, lands its last frame on the run's last frame) and `"endSrc"`: the
+     painting it ends on, `assets/<slug>/scene-<next id>.png` for the next plan id in order (copy that
+     painting into the assets too), and for the last clip painting 1 (the loop). **No tails** in this mode.
+     Keep the plan's `snap` cues; for a `punch`, set its `focus` from looking at the painting (what the
+     brief says the punch-in shows) and keep its word. A painting whose clip the budget dropped stays a
+     painting with its snap. The validator checks endSrc, the loop, the stretch range and the words.
    - The `intro` and `outro` scenes get no picture. Older storyboards that still have one there keep
      it untouched; the renderer ignores it.
    - **Sound effects (trial, owner 2026-12-09; only when I ask for them for this video until I give my

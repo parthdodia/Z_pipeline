@@ -8,6 +8,73 @@
       "approvedAt": "2026-12-10T20:17:41.808Z",
       "hash": "sha1:fdc6422f9688398a4e4456b17a467ba316ebb9d4",
       "basis": "sha1:ecca5fa8d32f4abc6c4a943208a4ded6f60111e5"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-hill.png": "approved",
+        "scene-2-kiev.png": "approved",
+        "scene-3-idols.png": "approved",
+        "scene-4-goddess.png": "approved",
+        "scene-5-sacrifice.png": "approved",
+        "scene-6-spinning.png": "approved",
+        "scene-7-rule.png": "approved",
+        "scene-8-saint.png": "approved",
+        "scene-9-kitchen.png": "approved",
+        "scene-10-hill-habit.png": "approved"
+      },
+      "sheets": {
+        "mokosh": "mokosh-sheet-v1.png"
+      },
+      "wardrobes": {
+        "mokosh": "mokosh-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-hill.mp4": "approved",
+        "clip-scene-10-hill-habit.mp4": "approved",
+        "clip-scene-2-kiev.mp4": "approved",
+        "clip-scene-4-goddess.mp4": "approved",
+        "clip-scene-5-sacrifice.mp4": "approved",
+        "clip-scene-6-spinning.mp4": "approved",
+        "clip-scene-7-rule.mp4": "approved",
+        "clip-scene-8-saint.mp4": "approved",
+        "clip-scene-9-kitchen.mp4": "approved"
+      },
+      "approvedAt": "2026-12-12T17:31:22.298Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-11T21:18:29.860Z",
+      "files": [
+        "scene-1-hook-hill.png",
+        "scene-2-kiev.png",
+        "scene-3-idols.png",
+        "scene-4-goddess.png",
+        "scene-5-sacrifice.png",
+        "scene-6-spinning.png",
+        "scene-7-rule.png",
+        "scene-8-saint.png",
+        "scene-9-kitchen.png",
+        "scene-10-hill-habit.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-12T17:31:22.298Z",
+      "files": [
+        "clip-scene-1-hook-hill.mp4",
+        "clip-scene-10-hill-habit.mp4",
+        "clip-scene-2-kiev.mp4",
+        "clip-scene-4-goddess.mp4",
+        "clip-scene-5-sacrifice.mp4",
+        "clip-scene-6-spinning.mp4",
+        "clip-scene-7-rule.mp4",
+        "clip-scene-8-saint.mp4",
+        "clip-scene-9-kitchen.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-12T18:18:37.900Z",
+      "hash": "sha1:166c3c8c6f0a3de52143375af09aa2efe1e8bfff",
+      "musicVolume": 0.1
     }
   },
   "history": [
@@ -60,6 +127,76 @@
       "at": "2026-12-10T21:14:45.472Z",
       "event": "Claude art run ok ($2.01), claude-opus-5-5; 40 credits spent",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-11T21:09:23.120Z",
+      "event": "Claude art run ok ($2.34), claude-opus-5-5; 156 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T21:18:29.860Z",
+      "event": "gate 2: scenes approved (10 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T21:26:44.222Z",
+      "event": "Claude art run ok ($1.31), claude-sonnet-5-5; 630 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T16:20:19.869Z",
+      "event": "Claude art run ok ($0.56), claude-sonnet-5-5; 0 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T17:31:22.298Z",
+      "event": "gate 3: clips approved (9)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-12T17:31:22.586Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T17:32:46.066Z",
+      "event": "Claude fill run ok ($0.35), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T17:33:19.911Z",
+      "event": "music: music-slavic-score-s4482-77s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-12T17:33:19.917Z",
+      "event": "new slavic tune in use: music-slavic-score-s4482-77s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T17:33:51.934Z",
+      "event": "music approved: music-slavic-score-s4482-77s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-12T18:05:11.251Z",
+      "event": "storyboard visuals edited (idols); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-12T18:05:11.447Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T18:18:37.904Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-12T20:57:40.513Z",
+      "event": "Claude publish run ok ($0.51), claude-sonnet-5-5",
+      "by": "studio"
     }
   ],
   "claude": {
@@ -67,9 +204,18 @@
     "draft": "2a9caa9a-373c-4226-a594-9e20b4164664",
     "names": "64e119c5-c0ad-443b-b430-75c7a2a53ef1",
     "storyboard": "1c1afa73-15d1-4482-aebb-4608b176b456",
-    "art": "00f586b6-276e-47d5-9106-d1727f65316c"
+    "art": "3b00d0ae-21bc-4c37-af39-ebea7b188421",
+    "fill": "079bae55-8b1e-4bc9-9ce7-eac742d4691e",
+    "publish": "1d01f97f-d89e-4243-b129-4c05904e8367"
   },
   "credits": {
-    "spent": 40
+    "spent": 826
+  },
+  "music": {
+    "style": "slavic",
+    "approved": {
+      "file": "music-slavic-score-s4482-77s.wav",
+      "approvedAt": "2026-12-12T17:33:51.934Z"
+    }
   }
 }

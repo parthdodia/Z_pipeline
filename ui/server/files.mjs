@@ -7,7 +7,7 @@ import {
 import { join, dirname, basename } from "node:path";
 import { createHash } from "node:crypto";
 import {
-  ROOT, parseScript, loadNiche, allNames, addedNames, textHasWord, wordCount, estimateSeconds, bookendSeconds, words, planOf, itemsToMake, characterFolder, parseDossier, isLegacyScript,
+  ROOT, parseScript, loadNiche, allNames, addedNames, textHasWord, wordCount, estimateSeconds, bookendSeconds, words, planOf, itemsToMake, characterFolder, parseDossier, isLegacyScript, legacyView,
 } from "../../scripts/lib.mjs";
 import { toRel } from "./security.mjs";
 
@@ -81,8 +81,9 @@ function bookendSecondsCached(name, cfg) {
   const be = cfg.bookends ?? {};
   const files = [be.intro?.file, be.outro?.file, be.outro?.video].filter(Boolean);
   const key = [mtime(`niches/${name}/config.json`), ...files.map((f) => `${f}@${mtime(f)}`)].join("|");
-  let hit = bookendCache.get(name);
-  if (!hit || hit.key !== key) { hit = { key, value: safe(() => bookendSeconds(cfg), 0) }; bookendCache.set(name, hit); }
+  const id = `${name}|${files.join(",")}`; // the current and the old (legacyView) intro/outro are cached apart
+  let hit = bookendCache.get(id);
+  if (!hit || hit.key !== key) { hit = { key, value: safe(() => bookendSeconds(cfg), 0) }; bookendCache.set(id, hit); }
   return hit.value;
 }
 export function niche(name) {
@@ -174,7 +175,8 @@ export function readScript(n, slug) {
   const md = readText(rel);
   const p = parseScript(abs(rel));
   const s = splitSections(md);
-  const { cfg } = loadNicheCached(n);
+  // a script made before its niche's current rules sees the old format and intro/outro (owner, 2026-12-12)
+  const cfg = isLegacyScript(p) ? legacyView(loadNicheCached(n).cfg) : loadNicheCached(n).cfg;
   const wps = cfg?.format?.wordsPerSecond ?? 3.6;
   const be = cfg ? bookendSecondsCached(n, cfg) : 0;
   return {
@@ -577,13 +579,68 @@ export function previewCurrent(slug) {
 export function storyboardDrift(n, slug) {
   const sb = readJsonSafe(sbRel(slug));
   if (!sb || !exists(scriptRel(n, slug))) return null;
-  const a = words((sb.scenes ?? []).filter((s) => !s.clip).map((s) => s.narration ?? "").join(" "));
-  const b = words(readScript(n, slug)?.narration ?? "");
+  const spoken = (sb.scenes ?? []).filter((s) => !s.clip).map((s) => s.narration ?? "").join(" ");
+  const sc = readScript(n, slug);
+  const said = sc?.narration ?? "";
+  // story format: one paragraph is one scene, so the paragraphs map straight onto the scenes
+  const parsed = parseScript(abs(scriptRel(n, slug)));
+  const fmt = (isLegacyScript(parsed) ? legacyView(loadNicheCached(n)?.cfg) : loadNicheCached(n)?.cfg)?.format;
+  const paras = fmt?.style === "story" ? parsed.beats : null;
+  const a = words(spoken), b = words(said);
   let i = 0;
   while (i < a.length && i < b.length && a[i] === b[i]) i++;
-  if (i >= a.length && i >= b.length) return null;
   const ctx = (arr) => arr.slice(Math.max(0, i - 3), i + 4).join(" ") || "(end)";
-  return { word: i + 1, storyboard: ctx(a), script: ctx(b) };
+  if (i < a.length || i < b.length) return { word: i + 1, storyboard: ctx(a), script: ctx(b), words: wordsSyncPlan(sb, said, paras) };
+  // the same words, but punctuation or capitals changed: the voice reads the storyboard's text, so it matters too
+  // (owner, 2026-12-11)
+  const ra = rawTokens(spoken), rb = rawTokens(said);
+  i = 0;
+  while (i < ra.length && i < rb.length && ra[i] === rb[i]) i++;
+  if (i >= ra.length && i >= rb.length) return null;
+  return { word: i + 1, storyboard: ctx(ra), script: ctx(rb), punctuation: true, words: wordsSyncPlan(sb, said, paras) };
+}
+
+const rawTokens = (t) => fixQuotesText(t).split(/\s+/).filter(Boolean);
+const fixQuotesText = (s) => String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+
+/**
+ * "Update the words" (owner, 2026-12-11): put the changed script's words into the storyboard's existing scenes,
+ * without a Claude run and without touching anything but the narration. Each word keeps the scene it was in;
+ * a new word joins the scene of the word before it (or the next one at the very start). Words are matched on
+ * their letters, so punctuation and capitals come from the script. Returns { ok, scenes: [{ id, narration }],
+ * changed: [ids] } or { ok: false, reason } when the change is too large for this (a scene would lose all its
+ * words, or under half of the old words are still there): then the scene plan should be remade.
+ */
+export function wordsSyncPlan(sb, scriptNarration, paragraphs = null) {
+  const scenes = (sb.scenes ?? []).filter((s) => !s.clip);
+  if (paragraphs && paragraphs.length === scenes.length) {
+    const out = scenes.map((s, k) => ({ id: s.id, narration: rawTokens(paragraphs[k]).join(" ") }));
+    return { ok: true, scenes: out, changed: out.filter((s, k) => s.narration !== (scenes[k].narration ?? "").trim()).map((s) => s.id) };
+  }
+  const old = scenes.flatMap((s, k) => rawTokens(s.narration ?? "").map((t) => ({ t, k })));
+  const neu = rawTokens(scriptNarration);
+  const key = (t) => words(t).join(" ");
+  // longest common subsequence on the words' letters
+  const n = old.length, m = neu.length;
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    L[i][j] = key(old[i].t) === key(neu[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const owner = new Array(m).fill(-1);
+  let i = 0, j = 0, kept = 0;
+  while (i < n && j < m) {
+    if (key(old[i].t) === key(neu[j])) { owner[j] = old[i].k; kept++; i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) i++;
+    else j++;
+  }
+  if (n && kept < n / 2) return { ok: false, reason: `only ${kept} of the ${n} old words are still in the script: remake the scene plan instead` };
+  // new words take the scene of the word before them; at the very start, the scene of the first kept word
+  let last = owner.find((k) => k >= 0) ?? 0;
+  for (let x = 0; x < m; x++) { if (owner[x] >= 0) last = owner[x]; else owner[x] = last; }
+  const out = scenes.map((s, k) => ({ id: s.id, narration: neu.filter((_, x) => owner[x] === k).join(" ") }));
+  const empty = out.filter((s) => !s.narration);
+  if (empty.length) return { ok: false, reason: `scene${empty.length > 1 ? "s" : ""} ${empty.map((s) => `"${s.id}"`).join(", ")} would have no words left: remake the scene plan instead` };
+  const changed = out.filter((s, k) => s.narration !== (scenes[k].narration ?? "").trim()).map((s) => s.id);
+  return { ok: true, scenes: out, changed };
 }
 /**
  * What a storyboard approval covers: everything except its background music choice
@@ -644,7 +701,17 @@ export function planStatus(slug, artGate = {}) {
     return {
       id: p.id, brief: p.brief, figures: p.figures, wear: p.wear, animate: p.animate, setting: p.setting, clip: p.clip, scenes: p.scenes, seconds: Math.round(p.seconds * 10) / 10,
       placeholders: p.placeholders, files, approved: best?.file ?? null, clips: madeClips, used, stale,
+      // a planned clip the owner replaced with an animated painting (owner, 2026-12-12): its preview render, shown with the clips
+      animated: existsSync(join(ROOT, "art/videos", slug, "animated", `scene-${p.id}.mp4`)) ? `art/videos/${slug}/animated/scene-${p.id}.mp4` : null,
+      // one take (owner, 2026-12-12): how this painting hands over to the next, and which painting its clip lands on
+      transition: (sbJson?.scenes ?? []).find((s) => s.visual?.plan?.id === p.id)?.visual.plan.transition ?? null,
+      next: null, nextApproved: null,
     };
+  });
+  items.forEach((it, i) => {
+    if (!it.transition) return;
+    const nx = items[i + 1] ?? (it.transition === "loop" ? items[0] : null);
+    if (nx) { it.next = nx.id; it.nextApproved = nx.approved; }
   });
   // Character sheets the plan needs and art/characters/ lacks: the main character (first figure of the
   // first painting) and anyone in two or more paintings (art skill step 4), for the credit estimate.

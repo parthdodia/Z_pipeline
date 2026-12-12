@@ -1,9 +1,17 @@
 import { useState, type ReactNode } from "react";
-import { media, put, fmtSec } from "../../api";
+import { media, put, post, fmtSec } from "../../api";
 import { useLive, useJobsFor } from "../../live";
 import { CheckLines, JobInline, Modal } from "../../components/ui";
 import { ClaudeJobView, ClaudeRun, RequestChanges, useClaudeJob } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
+
+/** A label's length against its one-row limit (owner, 2026-12-12); a Sanskrit verse has its own setting. */
+function LabelCount({ text, max }: { text?: string; max: number }) {
+  const t = String(text ?? "").trim();
+  if (!t || /[\u0900-\u097F]/.test(t)) return null;
+  const over = t.length > max;
+  return <span className="small" style={{ color: over ? "var(--err)" : undefined, opacity: over ? 1 : 0.6 }}>{t.length}/{max}{over ? " · too long for one row" : ""} · a name, place, time or moment; never a source</span>;
+}
 
 /** Previous / next scene in the editor (owner, 2026-12-07): moves without closing; unsaved changes are saved first. */
 type SceneNav = { prev: (() => void) | null; next: (() => void) | null; pos: string };
@@ -13,6 +21,9 @@ function VisualEditor({ v, scene, onClose, reload, nav }: { v: any; scene: any; 
   const [vis, setVis] = useState<any>({ ...scene.visual });
   const [source, setSource] = useState<string>(scene.source ?? "");
   const [brief, setBrief] = useState<string>(scene.visual.plan?.brief ?? "");
+  // one take (format.camera "one-take"; owner, 2026-12-12): the plan's transition, the snap and the punch-in
+  const oneTake = v.nicheInfo?.camera === "one-take";
+  const [transition, setTransition] = useState<string>(scene.visual.plan?.transition ?? "");
   const [busy, setBusy] = useState(false);
   const set = (k: string, val: any) => setVis((x: any) => ({ ...x, [k]: val }));
   const isPainting = vis.type === "painting";
@@ -21,11 +32,12 @@ function VisualEditor({ v, scene, onClose, reload, nav }: { v: any; scene: any; 
   /** The changes to save, or null when nothing changed. */
   const changes = () => {
     const patch: any = {};
-    for (const k of ["type", "src", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "keep"]) {
+    for (const k of ["type", "src", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "keep", "snap", "punch"]) {
       const a = JSON.stringify(scene.visual[k] ?? null), b = JSON.stringify(vis[k] ?? null);
       if (a !== b) patch[k] = vis[k] === undefined || vis[k] === "" || vis[k] === false && (k === "flicker" || k === "sweep") ? null : vis[k];
     }
     if (scene.visual.plan && brief.trim() !== scene.visual.plan.brief) patch.brief = brief.trim();
+    if (oneTake && scene.visual.plan && transition !== (scene.visual.plan.transition ?? "")) patch.transition = transition || null;
     const body: any = { visual: patch };
     if ((scene.source ?? "") !== source) body.source = source || null;
     return !Object.keys(patch).length && !("source" in body) ? null : body;
@@ -77,6 +89,7 @@ function VisualEditor({ v, scene, onClose, reload, nav }: { v: any; scene: any; 
               <select value={vis.fit ?? "slow"} onChange={(e) => set("fit", e.target.value === "slow" ? null : e.target.value)}>
                 <option value="slow">slow it down (to 0.6x), then hold</option>
                 <option value="hold">normal speed, then hold the last frame</option>
+                {(oneTake || vis.fit === "stretch") && <option value="stretch">stretch to fit (one take: 0.5x-1.2x, lands on the next painting)</option>}
               </select>
             </label>
           )}
@@ -109,8 +122,8 @@ function VisualEditor({ v, scene, onClose, reload, nav }: { v: any; scene: any; 
             </div>
           )}
           {/* the on-screen lines each visual type allows (schema/storyboard.schema.json): clips have both, like paintings */}
-          {["painting", "clip", "scene", "bars"].includes(vis.type) && <label className="field">Title (first line)<input value={vis.title ?? ""} onChange={(e) => set("title", e.target.value)} /></label>}
-          {["painting", "clip", "scene", "image", "figure"].includes(vis.type) && <label className="field">Caption (second line)<input value={vis.caption ?? ""} onChange={(e) => set("caption", e.target.value)} /></label>}
+          {["painting", "clip", "scene", "bars"].includes(vis.type) && <label className="field">Title (first line)<input value={vis.title ?? ""} onChange={(e) => set("title", e.target.value)} /><LabelCount text={vis.title} max={sb.labels?.max?.title ?? 18} /></label>}
+          {["painting", "clip", "scene", "image", "figure"].includes(vis.type) && <label className="field">Caption (second line)<input value={vis.caption ?? ""} onChange={(e) => set("caption", e.target.value)} /><LabelCount text={vis.caption} max={sb.labels?.max?.caption ?? 30} /></label>}
           {(isPainting || isClip) && (
             <label className="row small" title="Saving a new clip, painting or camera here ticks this by itself. Untick it to let Fill put the plan's own picture back.">
               <input type="checkbox" checked={!!vis.keep} onChange={(e) => set("keep", e.target.checked)} /> Keep my picture (Fill storyboard leaves this scene)
@@ -123,6 +136,41 @@ function VisualEditor({ v, scene, onClose, reload, nav }: { v: any; scene: any; 
                 <option value="middle">Middle</option>
               </select>
             </label>
+          )}
+          {oneTake && scene.visual.plan && (
+            <label className="field">Hand-over to the next painting (every scene of painting {scene.visual.plan.id})
+              <select value={transition} onChange={(e) => setTransition(e.target.value)}>
+                <option value="">(none)</option>
+                <option value="push-eye">push into an eye or detail</option>
+                <option value="pull-out">pull out to reveal the scale</option>
+                <option value="doorway">through a doorway or threshold</option>
+                <option value="match-cut">match cut (same shape, new thing)</option>
+                <option value="cut">plain cut</option>
+                <option value="loop">loop back to the first painting (last painting only)</option>
+              </select>
+            </label>
+          )}
+          {oneTake && (isPainting || isClip) && (
+            <div className="row">
+              <label className="field">Snap on word<input value={vis.snap?.word ?? ""} placeholder="(1 s in)" onChange={(e) => set("snap", e.target.value === "" && !vis.snap?.motion ? null : { ...(vis.snap ?? {}), word: e.target.value || undefined })} style={{ width: 130 }} /></label>
+              {isPainting && <label className="field">Snap move
+                <select value={vis.snap?.motion ?? ""} onChange={(e) => set("snap", { ...(vis.snap ?? {}), motion: e.target.value || undefined })}>
+                  <option value="">(camera motion)</option>
+                  {sb.motions.map((m: string) => <option key={m}>{m}</option>)}
+                </select></label>}
+              {vis.snap && <button className="small" onClick={() => set("snap", null)}>No snap</button>}
+            </div>
+          )}
+          {oneTake && isPainting && (
+            <div className="row">
+              <label className="field">Punch-in on word<input value={vis.punch?.word ?? ""} placeholder="(scene start)" onChange={(e) => set("punch", { focus: vis.punch?.focus ?? { x: 0.5, y: 0.4 }, ...(vis.punch ?? {}), word: e.target.value || undefined })} style={{ width: 120 }} /></label>
+              {vis.punch && <>
+                <label className="field">x<input type="number" min={0} max={1} step={0.01} value={vis.punch.focus.x} onChange={(e) => set("punch", { ...vis.punch, focus: { ...vis.punch.focus, x: +e.target.value } })} style={{ width: 70 }} /></label>
+                <label className="field">y<input type="number" min={0} max={1} step={0.01} value={vis.punch.focus.y} onChange={(e) => set("punch", { ...vis.punch, focus: { ...vis.punch.focus, y: +e.target.value } })} style={{ width: 70 }} /></label>
+                <label className="field">zoom<input type="number" min={1.2} max={2.5} step={0.1} value={vis.punch.zoom ?? 1.6} onChange={(e) => set("punch", { ...vis.punch, zoom: +e.target.value })} style={{ width: 70 }} /></label>
+                <button className="small" onClick={() => set("punch", null)}>No punch-in</button>
+              </>}
+            </div>
           )}
           {vis.type === "text" && <label className="field">On-screen text<input value={vis.text ?? ""} onChange={(e) => set("text", e.target.value)} /></label>}
         </div>
@@ -196,6 +244,48 @@ export function PlanPanel({ v, slug, plan, action, pick, children }: {
  * "fill" (Storyboard): the filled-in storyboard; fill runs automatically after gate 3 (no Fill button), then
  * validate, depth maps, camera, Remotion Studio.
  */
+/**
+ * The script changed after this storyboard was built (owner, 2026-12-11): two ways to update it.
+ * 1. Update the words: the new words go into the existing scenes at once (no Claude run); nothing else changes.
+ * 2. Remake the scene plan: the storyboard moves to storyboards/old/ and a new plan is built from the script.
+ */
+function ScriptUpdate({ v, niche, slug, drift, reload }: { v: any; niche: string; slug: string; drift: any; reload: () => void }) {
+  const { toast } = useLive();
+  const [busy, setBusy] = useState<string | null>(null);
+  const scriptOk = !!v.ok?.scriptOk;
+  const w = drift.words ?? { ok: false, reason: "no word plan" };
+  const go = async (mode: "words" | "remake") => {
+    if (mode === "remake" && !window.confirm("Remake the scene plan from the new script?\n\nThe current storyboard moves to storyboards/old/ (kept, not deleted) and Claude builds a new plan. Paintings and clips that no longer fit the new plan will need to be made again (credits) and approved at gates 2 and 3.")) return;
+    setBusy(mode);
+    try {
+      const r = await post(`/storyboard-from-script/${niche}/${slug}`, { mode });
+      toast(mode === "words" ? `Words updated in ${r.changed.length} scene(s): ${r.changed.join(", ")}. Run voice again.` : "Old storyboard moved aside; the new scene plan is being built", "ok");
+      reload();
+    } catch (e: any) { toast(e.message, "err"); } finally { setBusy(null); }
+  };
+  return (
+    <div className="callout gold" style={{ marginBottom: 10 }}>
+      <div className="small"><strong>{drift.punctuation ? "The script's punctuation changed." : "The narration is from an older script."}</strong> First difference at word {drift.word}: storyboard “…{drift.storyboard}…” vs script “…{drift.script}…”.</div>
+      {!scriptOk && <div className="small muted" style={{ marginTop: 4 }}>Approve the script first (gate 1), then pick how to update.</div>}
+      <div className="row" style={{ marginTop: 8, gap: 8, alignItems: "flex-start" }}>
+        <div className="col" style={{ flex: 1, gap: 4 }}>
+          <button className="primary" disabled={!scriptOk || !w.ok || !!busy} title={!w.ok ? w.reason : ""} onClick={() => go("words")}>
+            {busy === "words" ? "Updating…" : "1. Update the words"}
+          </button>
+          <span className="small muted">
+            {w.ok ? `Instant, no Claude run: the new words go into the same scenes (${w.changed.length} scene${w.changed.length === 1 ? "" : "s"}: ${w.changed.join(", ")}). Pictures, clips, labels and sources stay. Then run voice again.`
+              : `Not possible here: ${w.reason}.`}
+          </span>
+        </div>
+        <div className="col" style={{ flex: 1, gap: 4 }}>
+          <button disabled={!scriptOk || !!busy} onClick={() => go("remake")}>{busy === "remake" ? "Starting…" : "2. Remake the scene plan"}</button>
+          <span className="small muted">A Claude run builds a new plan from the script. The old storyboard is kept in storyboards/old/. Pictures that no longer fit need new art and gates 2 and 3.</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProps & { mode?: "plan" | "fill" }) {
   const { run } = useLive();
   const [edit, setEdit] = useState<string | null>(null); // the id of the scene open in the editor
@@ -238,14 +328,7 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
           <span className="small muted">{sb.scenes.length} scenes · {fmtSec(total)} planned</span>
         </div>
         <p className="small muted">{fill ? fillStage?.detail : stage.detail}</p>
-        {!fill && sb.drift && (
-          // the script changed after this storyboard was built (owner, 2026-11-29): update only what changed
-          <div className="callout gold" style={{ marginBottom: 10 }}>
-            <div className="small"><strong>The narration is from an older script.</strong> First difference at word {sb.drift.word}: storyboard “…{sb.drift.storyboard}…” vs script “…{sb.drift.script}…”.</div>
-            <div className="small muted" style={{ margin: "4px 0 8px" }}>The update changes only the scenes whose words changed (and adds or removes scenes for new or cut lines). Pictures, camera notes, kept picks and on-screen text that still fit stay as they are. You see the result at gate 2.</div>
-            <ClaudeRun v={v} niche={niche} slug={slug} stage="sbsync" chat={`/storyboard ${scriptPath}`} disabledReason={!v.ok.scriptOk ? "Approve the script first" : null} />
-          </div>
-        )}
+        {sb.drift && <ScriptUpdate v={v} niche={niche} slug={slug} drift={sb.drift} reload={reload} />}
         <div className="row">
           <button onClick={() => run("validate", { slug })}>Validate</button>
           {legacy && !fill && (stage.state === "done"
@@ -272,6 +355,21 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
           {lastStudio && <JobInline id={lastStudio.id} />}
         </div>
       </div>
+      {(sb.labels?.problems?.length ?? 0) > 0 && (() => {
+        const probs: any[] = sb.labels.problems;
+        const errs = probs.filter((p) => p.level === "error").length;
+        return (
+          <div className="panel">
+            <div className="panel-head"><h3>On-screen labels</h3><span className={`badge ${errs ? "stale" : "plain"}`}>{errs ? `${errs} to fix before the voice` : `${probs.length} to look at`}</span></div>
+            <p className="small muted">A label is a one-row tag: a name, place, time or moment (title up to {sb.labels.max.title} characters, caption up to {sb.labels.max.caption}). Never a source, at most two names in a row, no sentences.</p>
+            <ul className="small" style={{ margin: "4px 0 10px" }}>
+              {probs.map((p, i) => <li key={i}><button className="link" onClick={() => setEdit(p.scene)}>{p.scene}</button> <span className={p.level === "error" ? "" : "muted"}>{p.msg}</span></li>)}
+            </ul>
+            <ClaudeRun v={v} niche={niche} slug={slug} stage="labels" label="Shorten labels" chat={`shorten the on-screen labels of ${slug} (storyboard skill, label rules)`} />
+            <p className="small faint">Claude rewrites only these titles and captions, from the fact sheet; nothing else in the storyboard can change. Or click a scene to edit it yourself.</p>
+          </div>
+        );
+      })()}
       <div className="panel" style={{ overflowX: "auto" }}>
         <table className="t">
           <thead><tr><th></th><th>Scene</th><th>Narration (read-only)</th><th>Visual</th>{filled && <th>Motion / focus</th>}<th>On-screen text</th><th>Length</th><th></th></tr></thead>
@@ -308,7 +406,7 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
                   <td><code>{s.id}</code>{s.clip && <div><span className="badge plain">{s.clip} clip</span></div>}</td>
                   <td style={{ maxWidth: 360 }}>{s.narration || <em className="faint">(silent)</em>}{s.source && <div className="small faint" title={s.source}>source ✓</div>}</td>
                   <td><span className="badge plain">{vis.type}</span>{planned && <span className="badge needs">planned</span>}{vis.keep && <span className="badge ok" title="Your pick: Fill storyboard leaves this scene">kept</span>}{vis.plan && <div className="small"><code>{vis.plan.id}</code></div>}{planned && vis.plan && <div className="small muted" style={{ maxWidth: 260 }}>{vis.plan.brief}</div>}{vis.src && <div className="small mono faint">{String(vis.src).split("/").pop()}</div>}{vis.flicker && <span className="small muted"> flicker</span>}{vis.sweep && <span className="small muted"> sweep</span>}{vis.ripple && <span className="small muted"> ripple</span>}{!clipOk && <div><span className="badge stale">clip not approved</span></div>}</td>
-                  {filled && <td className="small">{vis.type === "clip" ? <>{vis.fit ?? "slow"}{vis.clipSec != null && <div className="faint">{fmtSec(vis.clipSec)} clip</div>}</> : vis.motion ?? (vis.type === "painting" ? "push-in" : "")}{vis.focus && <div className="faint">({vis.focus.x}, {vis.focus.y})</div>}{vis.parallax != null && <div className="faint">parallax {vis.parallax}</div>}</td>}
+                  {filled && <td className="small">{vis.type === "clip" ? <>{vis.fit ?? "slow"}{vis.clipSec != null && <div className="faint">{fmtSec(vis.clipSec)} clip</div>}</> : vis.motion ?? (vis.type === "painting" ? "push-in" : "")}{vis.focus && <div className="faint">({vis.focus.x}, {vis.focus.y})</div>}{vis.parallax != null && <div className="faint">parallax {vis.parallax}</div>}{vis.snap && <div className="faint">snap{vis.snap.word ? ` “${vis.snap.word}”` : ""}</div>}{vis.punch && <div className="faint">punch-in{vis.punch.word ? ` “${vis.punch.word}”` : ""}</div>}{vis.endSrc && <div className="faint">→ {String(vis.endSrc).split("/").pop()}</div>}</td>}
                   <td className="small">{vis.title && <div><strong>{vis.title}</strong></div>}{vis.caption && <div className="muted">{vis.caption}</div>}{vis.text && <div>{vis.text}</div>}{vis.textPosition === "middle" && (vis.title || vis.caption) && <span className="badge plain">middle</span>}</td>
                   <td className="small nowrap">{fmtSec(s.durationSec)}</td>
                   <td><button className="small" onClick={() => setEdit(s.id)}>Edit</button></td>

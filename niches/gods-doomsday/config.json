@@ -1,0 +1,93 @@
+{
+  "name": "gods-doomsday",
+  "format": {
+    "minSec": 35,
+    "maxSec": 180,
+    "wordsPerSecond": 2.2,
+    "style": "story",
+    "beats": 10,
+    "wordsMin": 130,
+    "wordsMax": 190,
+    "maxHookWords": 16,
+    "maxOnScreenWords": 8,
+    "maxSentenceWords": 22,
+    "maxPaintings": 10,
+    "maxClips": 10,
+    "camera": "one-take",
+    "budgetCredits": 1200,
+    "visualTypes": [
+      "text",
+      "stat",
+      "figure",
+      "scene",
+      "painting",
+      "clip"
+    ]
+  },
+  "theme": {
+    "background": "#0d0b0a",
+    "text": "#ece4d8",
+    "accent": "#e0662a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f2b544",
+    "look": "bronze"
+  },
+  "tts": {
+    "engine": "kokoro",
+    "voice": "af_nicole",
+    "speed": 1.1,
+    "lang": "en-us",
+    "align": "whisper"
+  },
+  "accuracy": {
+    "sourcesRequired": true,
+    "acceptableSources": "Primary texts in published translations, first from the local library (sources/): Norse: Poetic Edda (Bellows; Thorpe), Prose Edda (Anderson; Brodeur). Greek: Hesiod (Theogony, Works and Days), Ovid (Metamorphoses), Apollodorus (Library), Homer. Egyptian: Budge, Legends of the Gods (Book of the Heavenly Cow). Indian: Mahabharata (Ganguli), Valmiki Ramayana. Later episodes only after their texts are added to sources/ from official sources (Afanasyev, Gilgamesh, the Legend of the Suns, the Bundahishn). Museum and university sites and encyclopedias may support; blogs, fan wikis, film material and AI summaries never count."
+  },
+  "language": {
+    "bannedPhrases": [
+      "in today's video",
+      "let's dive in",
+      "game-changer",
+      "unlock the secrets",
+      "you won't believe",
+      "delve",
+      "in this fast-paced world",
+      "smash that like button",
+      "myth busted",
+      "debunk",
+      "ancient secret",
+      "avengers",
+      "marvel",
+      "mcu",
+      "doctor doom",
+      "multiverse",
+      "apocalypse is coming",
+      "the end is near",
+      "mind-blowing",
+      "terrifying truth",
+      "predicted",
+      "came true",
+      "2012",
+      "scientists say"
+    ],
+    "blockedTopics": [
+      "book of revelation",
+      "rapture",
+      "antichrist",
+      "qiyamah",
+      "pandemic",
+      "covid",
+      "climate change",
+      "world war",
+      "nuclear"
+    ]
+  },
+  "thumbnail": {
+    "style": "griffy-fire"
+  },
+  "music": {
+    "file": "niches/lore/music/lore-ambience.wav",
+    "volume": 0.1,
+    "license": "own: synthesized by scripts/music/make_ambience.py (tanpura drone, pad, temple bells), 2026-11-22 (shared with the lore niche; a placeholder: every episode gets its own score in its mythology's style)"
+  }
+}

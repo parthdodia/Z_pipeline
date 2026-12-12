@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-12-11",
+  "names": {
+    "Slavs": {
+      "say": "SLAHVZ",
+      "ipa": "/slɑːv/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "(reused from the chernobog check, 2026-12-08) Plural of Slav; Wiktionary gives /slɑːv/ (long ah, not the short a of 'slab'); Merriam-Webster, Collins and Cambridge pages were blocked, and the Slavic entries (Dictionary.com, Wiktionary) agree on the same first vowel.",
+      "sources": [
+        {
+          "title": "Wiktionary: Slav",
+          "url": "https://en.wiktionary.org/wiki/Slav"
+        },
+        {
+          "title": "Wiktionary: Slavic",
+          "url": "https://en.wiktionary.org/wiki/Slavic"
+        }
+      ]
+    },
+    "Helmold": {
+      "say": "HEL-molt",
+      "ipa": "[hɛˈlmɔlt]",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "(reused from the chernobog check, 2026-12-08) German name (Helmold of Bosau, 12th-century chronicler); only the Swedish encyclopedia Nationalencyklopedin prints an IPA, and the usual German reading is HEL-molt with a final t; no English dictionary entry found, and the Wikipedia pages give none.",
+      "sources": [
+        {
+          "title": "Nationalencyklopedin (ne.se): Helmold",
+          "url": "https://ne.se/uppslagsverk/encyklopedi/lång/helmold"
+        },
+        {
+          "title": "Wikipedia: Helmold",
+          "url": "https://en.wikipedia.org/wiki/Helmold"
+        }
+      ]
+    },
+    "Bosau": {
+      "say": "BOH-zow",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "German place name (Bosau on the Great Plön Lake, Schleswig-Holstein, home of the chronicler Helmold); no page I opened prints an IPA or respelling (English and German Wikipedia only link a native-speaker audio file, De-Bosau.ogg, which I could not listen to), so this respelling follows standard German reading (long o, voiced s, 'au' as in 'cow') and is my inference, not source-confirmed.",
+      "sources": [
+        {
+          "title": "Wikipedia: Bosau (links German audio De-Bosau.ogg; no IPA printed)",
+          "url": "https://en.wikipedia.org/wiki/Bosau"
+        },
+        {
+          "title": "German Wikipedia: Bosau (no pronunciation printed)",
+          "url": "https://de.wikipedia.org/wiki/Bosau"
+        },
+        {
+          "title": "Wikimedia Commons: File:De-Bosau.ogg (native speaker recording, no text)",
+          "url": "https://commons.wikimedia.org/wiki/File:De-Bosau.ogg"
+        }
+      ]
+    },
+    "Chernobog": {
+      "say": "CHAIR-noh-bog",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "(reused from the chernobog check, 2026-12-08) From Slavic Černobog ('black god', Proto-Slavic *Čьrnobogъ); no English dictionary or reference page I could open prints a pronunciation, and Wikipedia gives none, so this follows the Slavic 'Cher-' and stressed first syllable and is not source-confirmed.",
+      "sources": [
+        {
+          "title": "Wikipedia: Chernobog and Belobog (no pronunciation given)",
+          "url": "https://en.wikipedia.org/wiki/Chernobog_and_Belobog"
+        },
+        {
+          "title": "German Wikipedia: Czorneboh (Gottheit) (no pronunciation given)",
+          "url": "https://de.wikipedia.org/wiki/Czorneboh_(Gottheit)"
+        }
+      ]
+    }
+  }
+}

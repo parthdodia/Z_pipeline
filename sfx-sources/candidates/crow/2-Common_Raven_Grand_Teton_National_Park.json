@@ -1,0 +1,33 @@
+{
+  "target": "crow",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/crow/2-Common_Raven_Grand_Teton_National_Park.wav",
+  "seconds": 3.0,
+  "cut": "event at 2.1 s, 3.0 s long",
+  "source": {
+    "title": "File:Common Raven Grand Teton National Park.ogg",
+    "query": "raven call",
+    "rank": 18,
+    "seconds": 5.7,
+    "mb": 0.2,
+    "page": "https://commons.wikimedia.org/wiki/File:Common_Raven_Grand_Teton_National_Park.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Common_Raven_Grand_Teton_National_Park.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-USGov-NPS",
+      "PD-USGov-NPS/i18n/en",
+      "PD-USGov-NPS/layout"
+    ],
+    "author": "National Park Service",
+    "credit": "Explore Natural Sounds: Common Raven",
+    "description": "A recording of a Common Raven calling in Grand Teton National Park, Wyoming",
+    "target": "crow",
+    "file": "Common_Raven_Grand_Teton_National_Park.ogg",
+    "downloadedAt": "2026-12-11T04:15:14.361Z",
+    "sha256": "348bba28dad7abf476b441b806e84d0060877327ce0d523b28e5de548c7a4196"
+  }
+}

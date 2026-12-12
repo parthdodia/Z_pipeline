@@ -4,12 +4,13 @@
     "autoApprove": false
   },
   "format": {
-    "minSec": 45,
-    "maxSec": 75,
+    "minSec": 35,
+    "maxSec": 180,
     "wordsPerSecond": 2.6,
+    "style": "story",
     "beats": 10,
     "wordsMin": 130,
-    "wordsMax": 160,
+    "wordsMax": 190,
     "maxHookWords": 16,
     "hookStartsWith": "Why",
     "endingShapes": [
@@ -35,7 +36,14 @@
       "scene",
       "painting",
       "clip"
-    ]
+    ],
+    "legacy": {
+      "style": "beats",
+      "minSec": 45,
+      "maxSec": 75,
+      "wordsMin": 130,
+      "wordsMax": 160
+    }
   },
   "theme": {
     "background": "#0b0805",
@@ -69,7 +77,8 @@
       "myth busted",
       "debunk",
       "the real story",
-      "fake"
+      "fake",
+      "ancient secret"
     ],
     "blockedTopics": [
       "Babri",

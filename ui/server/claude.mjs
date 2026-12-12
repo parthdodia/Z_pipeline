@@ -17,7 +17,7 @@ function approvedDossier(n, slug) {
   if (d.factSheet) return d;
   return d.status === "approved" && loadStatus(n, slug)?.gates?.sources?.hash === d.hash ? d : null;
 }
-import { planOf } from "../../scripts/lib.mjs";
+import { planOf, isPlaceholder, storyboardLabelProblems, LABEL_MAX } from "../../scripts/lib.mjs";
 import { listDir } from "./files.mjs";
 
 /** The newest character sheet file of a character (art/characters/<name>/<name>-sheet-vN.png), or null. */
@@ -212,7 +212,7 @@ const DENY = [
  * as it was before the revamp, kept beside each skill as legacy-v2.md (hook options, the long lore dossier,
  * the names, plan and art approvals). New videos follow SKILL.md (v3.0).
  */
-const LEGACY_SKILL = { research: "research", draft: "draft", names: "pronounce", art: "art", storyboard: "storyboard", sbsync: "storyboard", briefs: "art", fill: "storyboard", publish: "publish" };
+const LEGACY_SKILL = { research: "research", draft: "draft", names: "pronounce", art: "art", storyboard: "storyboard", sbsync: "storyboard", labels: "storyboard", briefs: "art", fill: "storyboard", publish: "publish" };
 function legacyNote(stage, v) {
   const skill = LEGACY_SKILL[stage];
   if (!v?.legacy || !skill) return "";
@@ -409,6 +409,26 @@ export const STAGES = {
     extra: () => "This run only writes the clip briefs; there is no skill gate. Stop when the briefs are written and the file validates.",
     check: ({ slug }) => { if (!planOf(readJsonSafe(sbRel(slug))).length) throw new HttpError(409, "The storyboard plans no paintings."); },
   },
+  // On-screen labels that break the rules (owner, 2026-12-12): Claude rewrites only those titles and captions
+  // from the fact sheet; the owner sees them on the Storyboard card and can change any by hand.
+  labels: {
+    label: "Shorten labels",
+    tools: ({ slug }) => [...BASE, ...files(`storyboards/${slug}.storyboard.json`), ...both("node scripts/validate-storyboard.mjs *")],
+    prompt: ({ n, slug }) => {
+      const sb = readJsonSafe(sbRel(slug));
+      const bad = storyboardLabelProblems(sb);
+      return [
+        `Some on-screen labels in storyboards/${slug}.storyboard.json break the label rules. Rewrite only the title and caption of these scenes:`,
+        ...bad.map((p) => `- scene ${p.scene} (${p.level}): ${p.msg}`),
+        `The rules (owner, 2026-12-12; storyboard skill, "On-screen labels"): a label is a one-row chapter tag in capitals, shown about 3 seconds. Title at most ${LABEL_MAX.title} characters, caption at most ${LABEL_MAX.caption}; the caption may be left out. Only four kinds: a name, a place, a time ("CENTURIES LATER", "980") or the moment ("THE SACRIFICE"). Never a source: no book, author, chronicle, scholar, translator, verse or page number, "the chronicler's words" (sources go in the description). One idea per row: the title is the thing, the caption says what it is ("PARASKEVA" / "HER NAME MEANS FRIDAY"). At most two names in a row: split three or four over title and caption, or name the one the picture shows. No full stops, no sentences.`,
+        `Every label must be true to the fact sheet ideas/${n}/${slug}.sources.md and the scene's narration: no new facts, titles or numbers; where the text is a reconstruction, the label must not state it as fact. Look at the other scenes' labels so the new ones do not repeat them.`,
+        "Change nothing else: no narration, ids, durations, pictures, camera, plans, sources or textPosition, and no other scene's labels.",
+        `Then run node scripts/validate-storyboard.mjs storyboards/${slug}.storyboard.json${(sb?.scenes ?? []).some((x) => isPlaceholder(x.visual)) ? " --plan" : ""} and fix until no label errors remain. The Summary line lists each scene: old label -> new label.`,
+      ].join("\n");
+    },
+    extra: () => "This run only rewrites on-screen labels; there is no gate. Stop when the storyboard validates.",
+    check: ({ slug }) => { if (!storyboardLabelProblems(readJsonSafe(sbRel(slug))).length) throw new HttpError(409, "Every on-screen label already follows the rules."); },
+  },
   fill: {
     label: "Fill storyboard",
     tools: ({ slug }) => [
@@ -526,6 +546,9 @@ export function buildClaude(args, ctx) {
   const onStart = args.stage === "fill" ? () => {
     const kept = Object.fromEntries((readJsonSafe(sbRel(slug))?.scenes ?? []).filter((s) => s.visual?.keep).map((s) => [s.id, s.visual]));
     atomicWrite(`ui/state/fill-keep/${slug}.json`, JSON.stringify({ at: new Date().toISOString(), scenes: kept }, null, 2) + "\n");
+  } : args.stage === "labels" ? () => {
+    // the whole storyboard as it was: after the run only titles and captions may differ (afterClaude)
+    atomicWrite(`ui/state/labels-before/${slug}.json`, JSON.stringify({ at: new Date().toISOString(), sb: readJsonSafe(sbRel(slug)) }) + "\n");
   } : undefined;
   const sessionId = loadStatus(n, slug)?.claude?.[args.stage] ?? null;
   const system = codeEdit
@@ -588,7 +611,7 @@ export function buildClaude(args, ctx) {
   // AI clips and edits are mostly mechanical (submit, wait, fetch, review): their own model setting, Sonnet by default
   // (an edit in code is precise visual work: tracing outlines on zoomed grids, so it gets the art model)
   const modelKey = codeEdit ? "art" : args.stage === "art" && (mode === "clips" || mode === "edit") ? "artQuick"
-    : args.stage === "draft" && approvedDossier(n, slug) ? "draftLore" : args.stage === "sbsync" ? "storyboard" : args.stage;
+    : args.stage === "draft" && approvedDossier(n, slug) ? "draftLore" : args.stage === "sbsync" || args.stage === "labels" ? "storyboard" : args.stage;
   const model = getSettings().models[modelKey] ?? DEFAULT_MODELS[modelKey];
   argv.push(
     "--model", model,
@@ -599,7 +622,7 @@ export function buildClaude(args, ctx) {
     "--disallowedTools", ...DENY,
   );
   // Keep a copy of the files this run may rewrite (Studio backups, last 20 per file).
-  const mayRewrite = { research: [dossierRel(n, slug)], draft: [scriptRel(n, slug), ideaRel(n, slug)], names: [namesRel(n, slug)], storyboard: [sbRel(slug)], sbsync: [sbRel(slug)], fill: [sbRel(slug)], briefs: [sbRel(slug)], art: [`art/videos/${slug}/art-notes.md`, "art/README.md"],
+  const mayRewrite = { research: [dossierRel(n, slug)], draft: [scriptRel(n, slug), ideaRel(n, slug)], names: [namesRel(n, slug)], storyboard: [sbRel(slug)], sbsync: [sbRel(slug)], labels: [sbRel(slug)], fill: [sbRel(slug)], briefs: [sbRel(slug)], art: [`art/videos/${slug}/art-notes.md`, "art/README.md"],
     publish: finalFor(slug) ? [`${finalFor(slug).folder}/upload-details.txt`, "FinalCut/README.md"] : [] }[args.stage] ?? [];
   for (const f of mayRewrite) if (exists(f)) backup(f);
   const what = focused ? `generate ${mode}${targets.length ? ` (${targets.length})` : ""}` : mode === "edit" ? `${codeEdit ? "edit in code" : "edit"}${targets.length ? ` ${targets.map((t) => t.split(":")[1]).join(", ")}` : ""}` : mode === "resume" && sessionId ? "changes" : mode === "fresh" ? "new run" : "start";
@@ -752,7 +775,30 @@ export function afterClaude(job) {
       if (restored.length) { backup(sbRel(a.slug)); atomicWrite(sbRel(a.slug), JSON.stringify(sb, null, 2) + "\n"); }
     }
   }
+  // After a labels run: everything but the titles and captions goes back to how it was (owner, 2026-12-12)
+  let relabelled = [], reverted = false;
+  if (a.stage === "labels") {
+    const saved = readJsonSafe(`ui/state/labels-before/${a.slug}.json`);
+    const ours = job.startedAt && saved?.at && Date.parse(saved.at) >= Date.parse(job.startedAt) - 1000;
+    const now0 = readJsonSafe(sbRel(a.slug));
+    if (ours && saved.sb && now0) {
+      const after = new Map((now0.scenes ?? []).map((x) => [x.id, x]));
+      const out = structuredClone(saved.sb);
+      for (const sc of out.scenes ?? []) {
+        const b = after.get(sc.id);
+        if (!b?.visual || !sc.visual) continue;
+        for (const k of ["title", "caption"]) {
+          if ((b.visual[k] ?? null) === (sc.visual[k] ?? null)) continue;
+          if (b.visual[k] == null || b.visual[k] === "") delete sc.visual[k]; else sc.visual[k] = b.visual[k];
+          relabelled.push(`${sc.id}.${k}`);
+        }
+      }
+      const same = JSON.stringify(out) === JSON.stringify(now0);
+      if (!same) { reverted = true; backup(sbRel(a.slug)); atomicWrite(sbRel(a.slug), JSON.stringify(out, null, 2) + "\n"); }
+    }
+  }
   updateStatus(a.niche, a.slug, (st) => {
+    if (a.stage === "labels") event(st, `on-screen labels rewritten: ${relabelled.join(", ") || "none"}${reverted ? " (other changes the run made were undone: a labels run changes only titles and captions)" : ""}`, "studio");
     if (restored.length) event(st, `Fill changed the owner's own picture picks; Studio put them back: ${restored.join(", ")}`, "studio");
     if (c?.sessionId) { st.claude ??= {}; st.claude[a.stage] = c.sessionId; }
     if (c?.creditsSpent) { st.credits ??= {}; st.credits.spent = (st.credits.spent ?? 0) + c.creditsSpent; }

@@ -1,0 +1,93 @@
+{
+  "slug": "ragnarok",
+  "niche": "gods-doomsday",
+  "title": "The Wolf Will Swallow the Sun: The Norse Doomsday",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-12T21:10:54.499Z",
+      "hash": "sha1:ef45a56d25cf4bd7c8b996b3f7ac9961ae22a224",
+      "basis": "sha1:e7559d344b3a34356eba9d613999e870ae410a36"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-12T19:52:37.093Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T20:02:02.960Z",
+      "event": "Claude research run ok ($0.78), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T20:05:48.411Z",
+      "event": "Claude draft run ok ($0.64), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T20:06:52.851Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-12T21:10:54.502Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-12T21:10:54.649Z",
+      "event": "checking Fenris-wolf, Midgard-serpent, Hel, Heimdal, Odin, Vidar, The, But, Lifthraser, Norse on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T21:10:54.726Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T21:12:50.917Z",
+      "event": "Claude names run ok ($0.57), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T21:12:51.144Z",
+      "event": "pronunciations approved by default (web check, high confidence): Midgard-serpent (as written), Hel (as written), Heimdal → HAYM-dahl, Odin (as written), Vidar → VEE-dahr, The (as written), But (as written), Norse (as written)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T21:18:00.387Z",
+      "event": "Claude storyboard run ok ($1.03), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T21:18:05.102Z",
+      "event": "music: music-norse-score-s3626-95s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-12T21:18:05.106Z",
+      "event": "default norse tune in use: music-norse-score-s3626-95s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T21:26:17.538Z",
+      "event": "Claude art run ok ($1.93), claude-opus-5-5; 60 credits spent",
+      "by": "studio"
+    }
+  ],
+  "claude": {
+    "research": "69f0bf1e-39fa-4762-82e5-f8784463f2e1",
+    "draft": "4afa2384-a230-4bd2-9d53-8a701a961e96",
+    "names": "b0a4aba5-15a5-4adc-b8bf-e57a7a8f0e99",
+    "storyboard": "57a7734b-8e1e-4ff4-b2f8-a2d46cdf54a5",
+    "art": "381dcee8-c44e-4967-b74d-d31a6d3f3605"
+  },
+  "music": {
+    "style": "norse"
+  },
+  "credits": {
+    "spent": 60
+  }
+}

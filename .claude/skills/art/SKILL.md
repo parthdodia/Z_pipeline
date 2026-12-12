@@ -32,6 +32,14 @@ approves anything.
    action beat's clip; it stays a painting with a camera move); (3) only then stop and ask me. **Refuse** any
    run that would push the video over the cap. Write the estimate and any trims at the top of `art-notes.md`
    and show them to me.
+   **One take (niche config `format.camera` `"one-take"`; owner, 2026-12-12; gods-doomsday;
+   `docs/prd-gods-doomsday-camera-style.md`):** the clips are transitions, painting to painting, one per painting
+   (the last one is the loop back to painting 1), at their real lengths: 5 s, or 10 s for a painting whose
+   scenes run longer than 10 s (the plan's paintings table says which). Quote a clip with an end frame with
+   `openart_model_cost` before the first spend, since its price may differ from 70. The trim order changes:
+   (1) cheaper paintings; (2) a 10 s clip down to 5 s where its run allows (0.5x-1.2x); (3) drop the loop clip
+   only (the video then ends on its last painting); (4) stop and ask. Never drop a middle transition: it would
+   break the take.
 2. **Plan.** The storyboard plan decides the paintings: every distinct `visual.plan`
    (id, brief, figures, clip candidate, the scenes it covers). Paint **exactly** those, one per
    id; do not add, drop or merge paintings. If a brief cannot work (it contradicts the source, or
@@ -48,7 +56,9 @@ approves anything.
    - **Character sheet** (who they are; never changes): reuse an approved sheet from
      `art/characters/` when one fits. A character the plan dresses with `wear` needs a **neutral**
      sheet (template 1a: plain base garment, no helmet, armour, weapon or jewellery, empty hands).
-     New: text2image (never pass another character's sheet as a reference). From an existing sheet
+     New: text2image, template 1 (never pass another character's sheet as a reference). Layout (owner,
+     2026-12-12): four full bodies (front, 3/4 front, side profile, back) + two face close-ups (front, 3/4);
+     check all six are there and match. Older sheets keep their layout and are reused as they are. From an existing sheet
      with an outfit: image2image from it, changing only the costume (34 credits). Saved as
      `art/characters/<name>/<name>-sheet-vN.png` + a preview JPG + `<name>-sheet.md` (prompt,
      sources, design choices, result).
@@ -146,6 +156,17 @@ approves anything.
    history IDs and costs in `art-notes.md` and `docs/credits-ledger.json`, and **stop at gate 3 (clips)**: I
    approve all the clips in one grid. A bad clip is regenerated on its own (70 credits, within the cap)
    without re-approving the others. A retry is a new name (`-v2`).
+   **One take (`format.camera` `"one-take"`, owner 2026-12-12):** each clip is a **transition**: PixVerse V6
+   image2video with `startFrame` = painting k's resource and `endFrame` = painting k+1's resource (for the
+   last painting, painting 1: the loop), 720p, no audio, 5 s or 10 s as the plan says. The prompt opens with
+   the lore at that moment (as above), then the plan's `animate` in order, cause before effect ("first the
+   chain snaps, then Fenrir lunges"), how the camera travels (the plan's `transition`: through the doorway,
+   into the eye, pull back, the shape that becomes the next thing), and that it arrives exactly on the
+   second picture. Both paintings carry the character references, so faces stay on model; say which figures
+   are in each. Keep the caption band (just above the bottom fifth) calm at key moments. Name the file
+   `clip-scene-<id>` as usual (Studio finds clips by that name and pairs each with its next painting from
+   the plan); note the end painting in `art-notes.md`. A bad transition is redone alone (same two paintings,
+   `-v2`); the others stay approved. At gate 3, show each clip with its two paintings.
 9. When I approve the clips (gate 3), fill runs automatically (`/storyboard fill $0`; Studio starts it, no
    button): it puts the approved paintings and clips into the planned scenes (copies them into `renderer/public/assets/<slug>/`,
    makes depth maps, sets the camera).

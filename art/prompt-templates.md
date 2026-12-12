@@ -19,19 +19,24 @@ a warm golden key light from the upper left and soft cool violet-indigo shadow p
 
 ## 1. Character sheet (text2image, 16:9, 4k, medium, png: 20 credits)
 
+Layout (owner, 2026-12-12): four full bodies (front, three-quarter front, side profile, back) and two
+face close-ups (front, three-quarter): six figures in all. Sheets made before this keep their old layout (four full bodies
+with both profiles, plus front and profile face close-ups); they stay valid and are not remade.
+
 > A character model sheet from a stylized 2D animated feature film: <NAME, who they are>, in
 > <their look for this sheet>. One sheet, two areas, nothing overlapping.
 >
-> LEFT TWO-THIRDS OF THE SHEET: the same character drawn four times side by side at exactly the
-> same scale and height, evenly spaced, each a complete full-length standing figure from the top of
-> the <crown/hair> to the bare feet: (1) front view facing the viewer, (2) back view, (3) side
-> profile facing LEFT, his nose pointing toward the left edge of the sheet, (4) side profile facing
-> RIGHT, his nose pointing toward the right edge of the sheet. <Neutral pose; what the hands hold>.
-> Same costume, proportions and lighting in all four.
+> LEFT TWO-THIRDS OF THE SHEET: the same character drawn four times side by side at exactly
+> the same scale and height, evenly spaced, each a complete full-length standing figure from the top
+> of the <crown/hair> to the bare feet: (1) front view facing the viewer, (2) three-quarter front
+> view, the body and face turned halfway toward the LEFT edge of the sheet, both eyes visible,
+> (3) side profile facing LEFT, his nose pointing toward the left edge of the sheet, (4) back view.
+> <Neutral pose; what the hands hold>. Same costume, proportions and lighting in all four.
 >
 > RIGHT THIRD OF THE SHEET: two larger head-and-shoulders close-ups of the same face, stacked one
 > above the other with a clear gap: top, the face from the front looking at the viewer; bottom,
-> the face in side profile facing LEFT. They must match the full-body figures exactly.
+> the face in three-quarter view, turned halfway toward the LEFT edge of the sheet, both eyes
+> visible. They must match the full-body figures exactly.
 >
 > CHARACTER: <build; skin; face, eyes, teeth; hair; expression; crown, jewellery; clothes and
 > colours; weapon. Each detail from the text or flagged as a design choice. For a supporting

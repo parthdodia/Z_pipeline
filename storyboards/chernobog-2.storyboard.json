@@ -1,0 +1,286 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "The Black God Has No Story",
+    "slug": "chernobog-2",
+    "niche": "slavic",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/chernobog-2/music-slavic-score-s9241.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.2,
+      "lang": "en-us",
+      "align": "whisper"
+    }
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "The black god of the Slavs has no story. Only one sentence, written by a Christian priest.",
+      "durationSec": 7.5,
+      "visual": {
+        "type": "clip",
+        "src": "assets/chernobog-2/clip-scene-1-hook-shadow.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "1-hook-shadow",
+          "brief": "Night on a wooded lowland ridge under a cold moon, deep indigo and gold. In the foreground, at the edge of the pines, a tall man-shaped silhouette of pure darkness stands leaning slightly forward, facing a timber feasting hall far below whose open door and smoke-hole glow gold with firelight. The silhouette is featureless: no face, no eyes, no horns, no wings, no detail at all, only a faint gold rim light along its head, shoulders and one slowly rising arm. Mist curls round its feet, the pines bend in the wind, thin smoke streams from the hall roof. The strongest image for the hook. The silhouette fills the upper two thirds; the small lit hall sits above the bottom fifth. Design choices, flagged: Helmold gives Zcerneboch no image, temple, horns or story at all (story 8 [S1 I.52]), so the silhouette is a stand-in for an absence, as the style sheet asks (no horns, no face); the ridge, the hall and the lowland setting are not in the sources. Nothing here is a character sheet: a shape, not a person.",
+          "figures": [],
+          "clip": true,
+          "wear": {},
+          "animate": "The silhouette leans forward and its arm rises slowly toward the glowing hall; its gold rim light flickers faintly. Mist crawls round its feet, the pines sway in the wind, smoke streams from the hall roof far below, a cloud slides across the moon. Slow push-in from behind its shoulder."
+        },
+        "tail": {
+          "src": "assets/chernobog-2/clip-scene-1-hook-shadow-last.png",
+          "depth": "assets/chernobog-2/clip-scene-1-hook-shadow-last.depth.png",
+          "motion": "push-in"
+        }
+      },
+      "source": "one sentence in Helmold names the black god; no image, temple, horns or story — [S1 I.52] (fact sheet story 6, 7, 8)"
+    },
+    {
+      "id": "feast",
+      "narration": "A Slavic feast, more than eight hundred years ago. The drinking goes on, and a bowl goes around the table.",
+      "durationSec": 8.7,
+      "visual": {
+        "type": "clip",
+        "src": "assets/chernobog-2/clip-scene-2-feast-bowl.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "2-feast-bowl",
+          "brief": "Inside a long timber feasting hall of a Slavic community, night, a fire pit glowing in the middle of the floor, smoke gathering in the rafters; deep indigo and gold. Twelve to fifteen men and women sit along a long plank table in undyed wool and linen tunics with belts, a few in felt caps, laughing and shouting at a drinking bout, tankards raised. In the foreground a broad shallow wooden bowl is passing from hands to hands: a bearded man holds it out, a woman reaches to take it with both hands, heads turn to follow it down the table. Camera at table height looking along the table; the bowl, the nearest hands and faces in the upper two thirds. No gods, idols, silhouettes or horned figures anywhere in the hall. Fact: at their feasts and drinking bouts the Slavs carry a bowl around ('in conviviis et compotationibus suis pateram circumferunt', story 3 [S1 I.52]). Design choices, flagged: the hall, the dress, the number of people, and the bowl's material and what it holds (the Latin says only a bowl; the drinking comes from 'compotationibus').",
+          "figures": [],
+          "clip": true,
+          "wear": {},
+          "animate": "The bowl travels hand to hand: the bearded man passes it, the woman takes it in both hands and turns to pass it on; neighbours lean in, laugh and thump the table, tankards swing. The bowl is only ever held by hands, never floating. Firelight flickers, sparks rise into the rafters, smoke drifts. Slow dolly along the table."
+        },
+        "title": "12TH CENTURY",
+        "caption": "A SLAVIC FEAST",
+        "tail": {
+          "src": "assets/chernobog-2/clip-scene-2-feast-bowl-last.png",
+          "depth": "assets/chernobog-2/clip-scene-2-feast-bowl-last.depth.png",
+          "motion": "push-in"
+        }
+      },
+      "source": "feasts and drinking bouts, a bowl carried around; Helmold wrote 1164-1168 — [S1 I.52], [S2 p. 177-178] (story 1, 3)"
+    },
+    {
+      "id": "curse",
+      "narration": "Over the bowl they speak words. Not of blessing, the priest says, but of cursing, in the name of two gods: one good, one bad.",
+      "durationSec": 10.8,
+      "visual": {
+        "type": "clip",
+        "src": "assets/chernobog-2/clip-scene-3-curse-bowl.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "3-curse-bowl",
+          "brief": "The same hall, tighter and darker. A broad-shouldered man in a wool tunic stands at the end of the bench holding the shallow wooden bowl high above the table in both hands, head thrown back, mouth open mid-speech, his face hard and fierce in the firelight. Around him the feasters lean in: fists clenched on the table, a woman gripping her neighbour's sleeve, a boy staring up, tankards forgotten, some faces afraid. Low camera angle looking up at him, rafters and smoke above, the fire pit throwing red-gold light on his face. The speaker's face and the bowl in the upper two thirds. Fact: over the bowl they speak words Helmold calls not of blessing but of cursing, in the names of two gods, a good one and a bad one (story 4 [S1 I.52]). Design choices, flagged: who speaks, how he stands and what his hands do (the text says only that words are spoken over the bowl). No god, idol, silhouette or horns in the picture.",
+          "figures": [],
+          "clip": true,
+          "wear": {},
+          "animate": "The speaker holds the bowl high in both hands and never lets go, chest heaving as he shouts the curse and turns his head across the room; feasters flinch, lean in, grip the table and murmur, a woman clutches a sleeve. Firelight flares and sinks on his face, smoke curls in the rafters, sparks lift. Slow push-in from below."
+        },
+        "title": "HELMOLD",
+        "caption": "PRIEST OF BOSAU",
+        "tail": {
+          "src": "assets/chernobog-2/clip-scene-3-curse-bowl-last.png",
+          "depth": "assets/chernobog-2/clip-scene-3-curse-bowl-last.depth.png",
+          "motion": "push-in"
+        }
+      },
+      "source": "words not of blessing but of cursing, in the name of a good god and a bad god — [S1 I.52] (story 4)"
+    },
+    {
+      "id": "fortune",
+      "narration": "All good fortune comes from the good god. All bad fortune, from the bad.",
+      "durationSec": 6.2,
+      "visual": {
+        "type": "clip",
+        "src": "assets/chernobog-2/clip-scene-4-fortune-fields.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "4-fortune-fields",
+          "brief": "Two fortunes in one village landscape, a split sky over open lowland with thatched timber huts. Left half: warm gold dawn light on villagers reaping a thick golden field, a cart piled high with sheaves, a child laughing on top of the load, a woman holding up a full basket. Right half: a black storm wall rolls across the same field with hail slanting down and a lightning fork, reapers dropping their sacks and running, a hut's thatch torn off by the wind, a cow bolting. Camera wide and low, the dividing line of the sky near the centre, faces of the child and the nearest runner in the upper two thirds. Fact: they hold that all good fortune comes from the good god and all bad fortune from the bad one (story 5 [S1 I.52]). Design choices, flagged: the examples of good and bad fortune (the harvest, the storm) are the painter's. Nothing in the sky or the field is a god: Helmold gives neither god an image (story 8, 9), so no figure, silhouette or glow stands for either.",
+          "figures": [],
+          "clip": true,
+          "wear": {},
+          "animate": "Left: reapers swing sickles, the golden grain bows in the wind, the child on the cart laughs and waves. Right: the black storm wall rolls in, hail whips down, lightning forks, reapers drop sacks and run, thatch tears from a hut, a cow bolts. Clouds race, grass flattens, dust blows. Camera slowly pulls back."
+        },
+        "tail": {
+          "src": "assets/chernobog-2/clip-scene-4-fortune-fields-last.png",
+          "depth": "assets/chernobog-2/clip-scene-4-fortune-fields-last.depth.png",
+          "motion": "push-in"
+        }
+      },
+      "source": "all good fortune from the good god, all bad fortune from the bad — [S1 I.52] (story 5)"
+    },
+    {
+      "id": "helmold",
+      "narration": "The priest is Helmold of Bosau. In the 1160s, at his desk, he writes the bad god's name.",
+      "durationSec": 7.9,
+      "visual": {
+        "type": "clip",
+        "src": "assets/chernobog-2/clip-scene-5-helmold-writes.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "5-helmold-writes",
+          "brief": "Night in a small stone chapel scriptorium. Helmold, a middle-aged priest in a dark wool habit with a shaved tonsure, sits at a slanted writing desk by a single candle, the quill in his right hand pressed to a parchment, his mouth set and brows drawn down in plain disapproval as he writes the strange name. An inkhorn at his elbow, a stack of parchment leaves, a small wooden crucifix on the stone wall, a tall narrow window of black night. Camera from the front left at his shoulder height, his face and writing hand in the upper two thirds. The parchment shows ruled lines of dark scribble only, no legible letters. Facts: Helmold is a priest of Bosau who wrote 1164-1168 (story 1 [S1 preface; S2 p. 177-178]); the name occurs once in his whole chronicle (story 7 [S1]); he calls the custom a 'mirabilis error', a strange error (Characters [S1 I.52]). Design choices, flagged: the chapel, the tonsure and habit, his age and face (no portrait survives in the sources), the desk and candle. New character sheet needed: Helmold.",
+          "figures": [
+            "Helmold"
+          ],
+          "clip": true,
+          "wear": {},
+          "animate": "Helmold writes: the quill scratches across the parchment, he pauses, dips it in the inkhorn, frowns and shakes his head slightly, then writes on. The inkhorn and parchment stay on the desk; only the quill moves, in his hand. The candle flame flickers, his shadow wavers on the stone wall, wind rattles the window. Slow push-in on his face."
+        },
+        "tail": {
+          "src": "assets/chernobog-2/clip-scene-5-helmold-writes-last.png",
+          "depth": "assets/chernobog-2/clip-scene-5-helmold-writes-last.depth.png",
+          "motion": "push-in"
+        }
+      },
+      "source": "Helmold, priest of Bosau, wrote 1164-1168 and names the bad god — [S2 p. 177-178], [S1 I.52] (story 1, 6)"
+    },
+    {
+      "id": "name",
+      "narration": "Zcerneboch. That is, the black god. The name appears once in his whole chronicle.",
+      "durationSec": 6.2,
+      "visual": {
+        "type": "clip",
+        "src": "assets/chernobog-2/clip-scene-6-quote-ink.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "6-quote-ink",
+          "brief": "Extreme close-up from above of the same desk. Helmold's right hand (dark wool sleeve, ink-stained fingertips) lifts the quill from the parchment after finishing a line; the last word sits glistening black on the page and one bead of ink hangs at the nib, about to fall. The line is dense dark script with no legible letters. The candle flame at the top edge throws warm gold light on the parchment, the rest of the frame in deep indigo shadow; the inkhorn at the edge of the page. No face is shown. The hand, the nib and the black word in the upper two thirds. Fact: the quote, 'Zcerneboch, id est nigrum deum' (Helmold I.52, Lappenberg's text, story 6 and the quote [S1 I.52]). Design choices, flagged: the hand and ink close-up stands for the written name; no silhouette, no horns, no god shown. Uses Helmold's sheet for the sleeve and hand.",
+          "figures": [
+            "Helmold"
+          ],
+          "clip": true,
+          "wear": {},
+          "animate": "The hand lifts the quill from the parchment; a bead of ink swells at the nib and falls onto the page beside the last word, spreading slightly. The parchment and inkhorn stay where they are. The candle flame flickers, shadows sway across the page, a moth circles the flame. Slow push-in on the wet black word."
+        },
+        "tail": {
+          "src": "assets/chernobog-2/clip-scene-6-quote-ink-last.png",
+          "depth": "assets/chernobog-2/clip-scene-6-quote-ink-last.depth.png",
+          "motion": "push-in"
+        }
+      },
+      "source": "\"Zcerneboch, id est nigrum deum\", in English (our reading); the name occurs once in the chronicle — [S1 I.52], [S1] (the quote; story 7)"
+    },
+    {
+      "id": "nothing",
+      "narration": "Other gods in that chapter get temples, idols and priests. He gets no face, no temple, no story. Even the good god has no name.",
+      "durationSec": 10.8,
+      "visual": {
+        "type": "clip",
+        "src": "assets/chernobog-2/clip-scene-7-nothing-clearing.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "7-nothing-clearing",
+          "brief": "Night on a hillside at the edge of a wood, a split composition. Left: a timber temple with a carved wooden idol standing in its lit doorway, torches burning, priests in white robes climbing the steps with offerings, a villager leading a goat up on a rope: what Helmold gives other gods (temples, idols, priests, sacrifices; Prove, Siwa, Radigast, Zvantevith, story 8 [S1 I.52]). Right: an empty dark clearing at the edge of the same wood with nothing in it: bare grass, no idol, no building, no altar, no figure, no silhouette, a wide gap the viewer sees as an absence; wind moves the grass and one owl flies across it. Camera wide and centred on the dividing line, faces of the priests and the idol in the upper two thirds. Fact: Helmold gives Zcerneboch no image, no temple, no horns and no story (story 8), and his good god no name (story 9). Design choices, flagged: the look of the temple, idol and priests (no source describes them in this fact sheet), the hillside setting, the goat. No horned figure anywhere.",
+          "figures": [],
+          "clip": true,
+          "wear": {},
+          "animate": "Left: torches flare, priests climb the steps with offerings, the villager leads the goat by its rope, the carved idol stands steady in the doorway. Right: the empty clearing stays empty; grass ripples, an owl glides across, mist drifts. Wind in torch smoke and robes. Slow pan from the lit temple to the dark empty clearing."
+        },
+        "title": "THE OTHER GODS",
+        "caption": "PROVE, SIWA, RADIGAST",
+        "tail": {
+          "src": "assets/chernobog-2/clip-scene-7-nothing-clearing-last.png",
+          "depth": "assets/chernobog-2/clip-scene-7-nothing-clearing-last.depth.png",
+          "motion": "push-in"
+        }
+      },
+      "source": "other gods get temples, idols, priests; Zcerneboch no image, temple, horns or story; the good god is unnamed — [S1 I.52], [S2 p. 179] (story 8, 9)"
+    },
+    {
+      "id": "white",
+      "narration": "Nearly four centuries later, around 1538, a chronicle of Pomerania pairs him with a white god. Later books print the two together: white god, black god.",
+      "durationSec": 11.2,
+      "visual": {
+        "type": "clip",
+        "src": "assets/chernobog-2/clip-scene-8-print-shop.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "8-print-shop",
+          "brief": "Inside a sixteenth-century print shop at night, one oil lamp, deep indigo and gold. A pressman hauls the long bar of a wooden screw press toward himself with his whole body, the platen coming down; an apprentice peels a freshly printed sheet off the press and hangs it on a line of drying sheets, the next already in his other hand. The sheets are blocks of dark text only, no legible letters, no pictures. A shelf of bound books behind them, ink pots and a leather ink ball on the bench. Camera at chest height from the front, both men's faces and the hanging sheets in the upper two thirds. Facts: a 'white god', Bialbug, first appears in Kantzow's chronicle of Pomerania, about 1538, paired with Zernebug, 'the black god', who does harm (story 10); Münster prints 'Belbuck & Zernebuck, quasi album & nigrum deum' in 1554 (story 11); scholars disagree whether the white god was made up or came from a separate tradition, so the pair is a reconstruction (story 12, 'Reconstruction') [S2]. Design choices, flagged: the print shop stands for 'later books' (the sources give no workshop, town or press); the two men are unnamed. No picture of either god: nothing is known of how they looked. No horns. Kantzow's own chronicle is not shown as printed.",
+          "figures": [],
+          "clip": true,
+          "wear": {},
+          "animate": "The pressman hauls the press bar toward himself and the platen presses down; the apprentice peels the fresh sheet off and hangs it on the line, then hurries back with the next. The press stands firm; only its bar and platen move, under the pressman's hands. Lamp flame flickers, dust drifts in the light, hanging sheets sway. Slow push-in."
+        },
+        "title": "POMERANIA, C. 1538",
+        "caption": "BIALBUG, THE WHITE GOD",
+        "tail": {
+          "src": "assets/chernobog-2/clip-scene-8-print-shop-last.png",
+          "depth": "assets/chernobog-2/clip-scene-8-print-shop-last.depth.png",
+          "motion": "push-in"
+        }
+      },
+      "source": "Kantzow's chronicle of Pomerania, about 1538, names a white god beside the black god; Munster prints the pair in 1554 — [S2] (story 10, 11)"
+    },
+    {
+      "id": "horned",
+      "narration": "The horned Chernobog you have seen is not in that sentence. He came later.",
+      "durationSec": 6.2,
+      "visual": {
+        "type": "clip",
+        "src": "assets/chernobog-2/clip-scene-9-horned-page.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "9-horned-page",
+          "brief": "Night, a close shot over a reader's shoulder: two hands in plain sleeves (no face shown) hold open a thick illustrated book on a bare wooden table under a lamp, one hand mid-turn of the page. On the open page, clearly a flat printed drawing inside a gilded border, a huge black horned devil with curling horns, bat wings and red eyes rises from drawn flames: the only horned devil allowed in this video, shown as a picture on a page, the later layer shown as later. Beside the book on the bare table stands the plain shallow wooden bowl from the feast. The page and the hands in the upper two thirds. Facts: Helmold gives Zcerneboch no image or horns (story 8 [S1 I.52]); the horned image is therefore later (the narrator's reading). Design choices, flagged: the book, the lamp and the reader; no date is claimed for when the horned devil appeared (the fact sheet gives none); the bowl beside the book is the painter's contrast between the famous picture and what the source shows.",
+          "figures": [],
+          "clip": true,
+          "wear": {},
+          "animate": "The hand turns the page and the horned-devil picture is revealed, flat and unmoving as a printed drawing; the other hand rests on the table. The bowl stays exactly where it stands beside the book. The lamp flame flickers, page edges lift and settle in a draught, shadows shift. Slow pull-out from the page."
+        },
+        "title": "A LATER IMAGE",
+        "tail": {
+          "src": "assets/chernobog-2/clip-scene-9-horned-page-last.png",
+          "depth": "assets/chernobog-2/clip-scene-9-horned-page-last.depth.png",
+          "motion": "push-in"
+        }
+      },
+      "source": "no horns in Helmold; the horned image is later (the narrator's reading) — [S1 I.52] (story 8; survives None)"
+    },
+    {
+      "id": "bowl",
+      "narration": "One bowl, one curse, one name. And to this day,",
+      "durationSec": 4.6,
+      "visual": {
+        "type": "clip",
+        "src": "assets/chernobog-2/clip-scene-10-bowl-last.mp4",
+        "clipSec": 5.042,
+        "plan": {
+          "id": "10-bowl-last",
+          "brief": "The hall of painting 2 after the feast, the last embers of the fire pit glowing. The long table is bare and the benches empty but for one woman in a wool tunic, who has just set the shallow wooden bowl down in the middle of the table and pulls her shawl tight to leave through the open door. The bowl stands alone in the centre of the table, catching the last red-gold of the fire; smoke rises to the rafters. Beyond the open doorway, far out at the edge of the dark and the pines, the faint featureless black silhouette of painting 1 with a thin gold rim light (a shape only: no face, no horns). Camera low at table height; the bowl in the upper two thirds, the doorway to one side above the bottom fifth. Ending shape 'Last image': it returns to painting 2's bowl, changed (empty hall, one bowl, one shape in the dark) [S1 I.52]. Design choices, flagged: the woman, the empty hall and the silhouette at the door (the text never says the black god appears; the shape is the same stand-in as painting 1).",
+          "figures": [],
+          "clip": true,
+          "wear": {},
+          "animate": "The woman sets the bowl down, her hand leaving it, pulls her shawl tight and walks out of the door; the bowl stays still where she left it. Embers glow and dim, smoke drifts up, a draught moves her shawl and the flames; far out in the dark the faint silhouette stands motionless while mist moves round it. Slow pull-out from the bowl toward the open door."
+        },
+        "tail": {
+          "src": "assets/chernobog-2/clip-scene-10-bowl-last-last.png",
+          "depth": "assets/chernobog-2/clip-scene-10-bowl-last-last.depth.png",
+          "motion": "push-in"
+        }
+      },
+      "source": "closes the hook: the bowl, the curse, the name — [S1 I.52] (story 3, 4, 6)"
+    }
+  ]
+}

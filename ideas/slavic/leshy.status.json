@@ -80,6 +80,9 @@
       "musicVolume": 0.21,
       "approvedAt": "2026-12-11T03:35:14.520Z",
       "hash": "sha1:168629794f77062b491a8c535a9d4227079af970"
+    },
+    "kit": {
+      "approvedAt": "2026-12-11T16:31:11.871Z"
     }
   },
   "history": [
@@ -292,6 +295,21 @@
       "at": "2026-12-11T03:35:14.530Z",
       "event": "preview approved (music at 0.21)",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-11T14:26:43.021Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T16:31:11.872Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T16:33:49.695Z",
+      "event": "marked uploaded 2026-12-11",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -313,5 +331,10 @@
       "file": "music-slavic-score-s3366-75s.wav",
       "approvedAt": "2026-12-11T03:16:17.072Z"
     }
+  },
+  "uploaded": {
+    "date": "2026-12-11",
+    "youtube": "https://youtube.com/shorts/e-JUUBJQeIM",
+    "instagram": "https://www.instagram.com/reel/Dg0Kheouk8j/"
   }
 }

@@ -16,7 +16,8 @@ if (cfg) {
   if (cfg.name !== name) errors.push(`config.json name "${cfg.name}" does not match folder "${name}"`);
   if (cfg.format.minSec >= cfg.format.maxSec) errors.push("format.minSec must be less than maxSec");
   if (cfg.accuracy.sourcesRequired && !cfg.accuracy.acceptableSources) warnings.push("sourcesRequired is true but acceptableSources is empty");
-  for (const [k, b] of Object.entries(cfg.bookends ?? {})) {
+  // the current intro/outro, and the old ones kept for videos made before the niche dropped them
+  for (const [k, b] of [...Object.entries(cfg.bookends ?? {}), ...Object.entries(cfg.legacyBookends ?? {})]) {
     if (!existsSync(join(ROOT, b.file))) errors.push(`bookends.${k}: clip not found at ${b.file}`);
     if (b.video && !existsSync(join(ROOT, b.video))) errors.push(`bookends.${k}: video not found at ${b.video}`);
     else if (b.video) {

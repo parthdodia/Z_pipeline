@@ -18,7 +18,7 @@
   },
   "audio": {
     "voice": null,
-    "music": "assets/aos-si-2/music-celtic-score-s2294-83s.wav",
+    "music": "assets/aos-si-2/music-slavic-score-s1430-83s.wav",
     "tts": {
       "engine": "kokoro",
       "voice": "af_nicole",
@@ -32,7 +32,7 @@
   "scenes": [
     {
       "id": "hook",
-      "narration": "The thing in Mrs. Sullivan's cradle was fifteen hundred years old. It lay where her healthy boy should be, shrivelled, crying without stopping.",
+      "narration": "The thing in Mrs Sullivan's cradle was fifteen hundred years old. It lay where her healthy boy should be, shrivelled, crying without stopping.",
       "durationSec": 10,
       "visual": {
         "type": "clip",
@@ -80,7 +80,8 @@
           "src": "assets/aos-si-2/clip-scene-1-hook-carried-last.png",
           "depth": "assets/aos-si-2/clip-scene-1-hook-carried-last.depth.png",
           "motion": "push-in"
-        }
+        },
+        "textPosition": "middle"
       }
     },
     {
@@ -137,7 +138,7 @@
     },
     {
       "id": "test",
-      "narration": "So the wise woman, Ellen Leah, gave Mrs. Sullivan a test. Boil egg-shells in a pot, and you will soon know if it is your own boy.",
+      "narration": "So the wise woman, Ellen Leah, gave Mrs Sullivan a test. Boil egg-shells in a pot, and you will soon know if it is your own boy.",
       "durationSec": 11.7,
       "visual": {
         "type": "clip",
@@ -159,8 +160,7 @@
           },
           "animate": "Ellen Leah jabs a bony finger toward the pot and nods; Mrs. Sullivan tips the egg-shells from her hands into the pot and steps back, while in the cradle the changeling hauls itself upright and stares, speaking. Steam rises, the fire flickers and spits, light and shadows shift across the whitewashed wall; slow push-in. The pot hangs on its hook over the fire and does not move."
         },
-        "title": "ELLEN LEAH",
-        "caption": "THE WISE WOMAN",
+        "title": "THE WISE WOMAN",
         "tail": {
           "src": "assets/aos-si-2/clip-scene-8-wise-woman-last.png",
           "depth": "assets/aos-si-2/clip-scene-8-wise-woman-last.depth.png",

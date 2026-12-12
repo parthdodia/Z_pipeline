@@ -109,7 +109,13 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
   const jobs = useJobsFor(slug);
   const f = v.final;
   const [ver, setVer] = useState<string | null>(null);
-  const [th, setTh] = useState({ painting: v.paintingChoices[0] ?? "", lines: "", name: "" });
+  // starts from the current thumbnails: the last Make thumbnails run, else the kit's THUMBNAIL note
+  const lastThumbArgs = useJobsFor(slug).find((j) => j.command === "thumbs")?.args;
+  const [th, setTh] = useState({
+    painting: lastThumbArgs?.painting ?? v.final?.thumbNow?.painting ?? v.paintingChoices[0] ?? "",
+    lines: lastThumbArgs?.lines ?? v.final?.thumbNow?.lines ?? "",
+    name: lastThumbArgs?.name ?? "",
+  });
   const [up, setUp] = useState({ date: today(), youtube: "", instagram: "" });
   const kitStage = v.stages.find((s: any) => s.key === "kit");
   const lastThumbs = jobs.find((j) => j.command === "thumbs");
@@ -141,8 +147,8 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
             const vert = f?.thumbs?.find((t: any) => /vertical/.test(t.path));
             return vert ? <GridPreview src={media(vert.path, vert.mtime)} /> : null;
           })()}
-          <details style={{ marginTop: 10 }}>
-            <summary className="small">Remake thumbnails</summary>
+          <details style={{ marginTop: 10 }} open={!f?.thumbs?.length || undefined}>
+            <summary><strong>Remake thumbnails</strong> <span className="small faint">(another painting or other words)</span></summary>
             <div className="col" style={{ marginTop: 8 }}>
               <label className="field">Painting
                 <select value={th.painting} onChange={(e) => setTh({ ...th, painting: e.target.value })}>
@@ -151,7 +157,9 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
               </label>
               <label className="field">Lines (| between lines, *stars* for the big word): 2-4 famous words people know and search for<input value={th.lines} onChange={(e) => setTh({ ...th, lines: e.target.value })} placeholder="PANDORA'S|*BOX*" /></label>
               <label className="field">Name label (optional)<input value={th.name} onChange={(e) => setTh({ ...th, name: e.target.value })} placeholder="only if the name is not in the text" /></label>
-              <button disabled={!f || !th.painting || !th.lines.trim()} onClick={() => run("thumbs", { slug, ...th })}>Make thumbnails</button>
+              {th.painting && <img src={media(th.painting)} alt="" style={{ width: 120, borderRadius: 6 }} />}
+              <button className="primary" disabled={!f || !th.painting || !th.lines.trim()} onClick={() => run("thumbs", { slug, ...th })}>Make thumbnails</button>
+              {!th.lines.trim() && <span className="small" style={{ color: "var(--gold)" }}>Type the thumbnail text in Lines to make them.</span>}
               <span className="small faint">Makes new thumbnails in the FinalCut folder (the current ones move to its old/ folder); the kit approval is cleared because the files change.</span>
               {lastThumbs && <JobInline id={lastThumbs.id} />}
             </div>

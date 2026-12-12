@@ -4,9 +4,10 @@
 "Ramayan: the Why". The reason behind the Ramayana's famous events and choices, taken from
 Valmiki's own text and told with weight and respect.
 
-Same channel as the lore niche (The Lore Scroll): same look, same voice, same FinalCut numbering. No
-intro. Each video ends on its own callback line, then the fixed tag "This is Ramayan: The Why." over the
-Ramayan logo video (owner, 2026-11-28). Set up 2026-11-26. Full writing guide: `script-guide.md`. Topic backlog:
+Same channel as the lore niche (The Lore Scroll): same look, same voice, same FinalCut numbering. From
+2026-12-12 new videos follow the slavic story format (owner): no intro, the hook is the first sound. Every video,
+old and new, ends with the fixed tag "This is Ramayan: The Why." over the Ramayan logo video (owner, 2026-11-28;
+kept for new videos, owner 2026-12-12). Set up 2026-11-26. Full writing guide: `script-guide.md`. Topic backlog:
 `ideas/ramayan/backlog.md`.
 
 ## Audience
@@ -42,7 +43,9 @@ Ramayan logo video (owner, 2026-11-28). Set up 2026-11-26. Full writing guide: `
    the person.
 4. **Beat 3, "The choice", is the heart of the script.** It says whose choice it was and gives the
    reason in their own (paraphrased) words.
-5. **The 10-beat format (v3.0, 2026-12-08).** **The 10-beat format (v3.0, 2026-12-08; details and the Maricha example in `script-guide.md` section 2):** 10 beats of about 14 words, 130-160 words, about 48-56 s (config `beats`, `wordsMin`, `wordsMax`). Beat 1 is the hook, the first spoken line; present tense; one timeline; one direct quote (or `no-quote-survives`); a second reversal at the midpoint (beats 5-7); a "you" beat (9-10); the comment question spoken; the last line closes the loop. One beat = one painting = one clip.
+5. **The story format (owner, 2026-12-12; the slavic niche's rules, config `format.style` `"story"`; full rules in `niches/slavic/script-guide.md` section 0 and `/draft` step 4):** no fixed beats. The true story from the fact sheet, told straight: the strangest true moment first, a named person in trouble early, something new every few lines, no sources or questions in the voice, an ending that pays off the hook, and a last line that loops back into the first. One paragraph per scene, at most 10; 130-190 words; 35-180 s. **No intro:** the hook is the first sound. **The outro stays** (owner, 2026-12-12): after the loop line, the tag "This is Ramayan: The Why." over the logo video, as on every Ramayan video. Videos made before 2026-12-12 keep their old format (config `format.legacy`).
+   The Valmiki verse still goes on screen where it is spoken (config `verseOnScreen`).
+   *Before 2026-12-12:* **The 10-beat format (v3.0, 2026-12-08; details and the Maricha example in `script-guide.md` section 2):** 10 beats of about 14 words, 130-160 words, about 48-56 s (config `beats`, `wordsMin`, `wordsMax`). Beat 1 is the hook, the first spoken line; present tense; one timeline; one direct quote (or `no-quote-survives`); a second reversal at the midpoint (beats 5-7); a "you" beat (9-10); the comment question spoken; the last line closes the loop. One beat = one painting = one clip.
    Then the fixed tag follows (added by the voice step, never written in the script). The three
    Why hooks and the seven ending shapes of 2026-12-01 are retired.
 
@@ -57,14 +60,14 @@ Ramayan logo video (owner, 2026-11-28). Set up 2026-11-26. Full writing guide: `
 - Never claim a date, number or quote without a source.
 
 ## Format defaults
-- Length: 10 beats, 130-160 words; `check-script` allows 45-75 s in total (the tag included).
-- Hook: beat 1, the strangest true line, spoken; a Why question is allowed but no longer required (v3.0).
+- Length: story format, 130-190 words, 35-180 s (owner, 2026-12-12). Before: 10 beats, 130-160 words, 45-75 s with the tag.
+- Hook: the strangest true moment, spoken first; not a Why question about the story (story format).
 - Voice: bm_lewis at 0.94 (config); the next script tests 1.0 as a per-video setting on the Sound card.
 - Visual mix: full-screen paintings in the channel's painted style, one per beat (up to 10). For
   Hanuman topics, the built-in `hanuman` figure and the `leap`, `mountain` and `shore` scenes are
   free extra visuals.
 - **No intro.** The video opens on the hook over its first painting (owner, 2026-11-26).
-- **The ending (owner, 2026-11-28):** 1 s after the last story line, the Ramayan logo video
+- **The ending (owner, 2026-11-28; kept for the story format, owner 2026-12-12):** 1 s after the last story line, the Ramayan logo video
   (`video/outro.mp4`, from 2026-11-29: the title card, an ancient palm-leaf manuscript with रामायण, a
   bow-and-arrow wax seal, a diya and RAMAYAN / THE WHY, animated with PixVerse V6 from the owner's painted image;
   1080x1920, 5 s, a keyframe on every frame; the download is kept in `video/originals/`, the earlier code-made

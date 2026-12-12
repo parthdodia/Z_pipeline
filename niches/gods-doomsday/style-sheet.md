@@ -1,0 +1,44 @@
+# Style sheet: gods-doomsday
+
+Colours, font, voice and length limits live in `config.json`. This file is how the videos should feel.
+
+**Painted look:** the channel's painted style from `niches/lore/style-sheet.md` and `art/README.md`
+(angular planes like carved wood, strong key light), here weighted to **ash and ember** (owner,
+2026-12-12): near-black ash skies, bone-white light, ember-orange fire and molten-gold highlights. The end
+of a world: burning horizons, black seas, falling stars, frozen land, as the source describes it. Gods and
+creatures painted from the texts, never from any film's designs.
+
+## Camera: one take (owner, 2026-12-12; config `format.camera` `"one-take"`)
+- The whole video is one continuous take: each clip travels from its painting to the next (doorway, push into
+  an eye, pull-out reveal, match cut), and the last clip lands back on the first painting, so the replay has
+  no seam. Paintings are planned as a sequence, each reachable from the one before.
+- The camera holds, makes one fast move on an action word of the narration, and holds again. A painting may
+  cut once to a punch-in (an eye, a hand, an object): at most two framings per painting.
+- Details: `docs/prd-gods-doomsday-camera-style.md`.
+
+## Hook
+- The doom itself: the most ominous true image the source gives, painted at full strength, as the first
+  sound and the first picture. No title card.
+
+## Pacing
+- Painting scenes 4-6 s; one painting covers 1-3 scenes. Slow, heavy camera moves; let the light sweep finish.
+
+## On-screen text
+- One-row chapter tags in gold capitals (title at most 18 characters, caption at most 30), about 3 seconds,
+  then fade. Names, places, time ("THE LAST WINTER", "BEFORE THE FLOOD") and the moment only; never a source.
+- **Names first:** a god or place given only by role gets its name on screen where it first appears
+  (title = the name, caption = who or what: "JÖRMUNGANDR" / "THE WORLD SERPENT"), since these viewers do
+  not know the myths.
+- Never the film's name, characters or logo on screen. The hook and the climax line stay clean.
+
+## Captions
+- Uppercase serif, 3-4 words, current word highlighted in molten gold (`#f2b544`).
+
+## Visual mix
+- Open on the doom; build the cause in order; the climax is the end itself; the last scene returns to the
+  hook's image (the loop) or shows what rises after, as the text says.
+- Deaths of gods and people with restraint: the moment before or after, silhouettes, fire and shadow.
+
+## Music and sound
+- Each episode's own score in its mythology's style (norse, greek, egyptian, hindu), climax on the key
+  action beat, low under the voice. No film music, no lyrics.

@@ -134,7 +134,7 @@ else if (F.style === "story") {
   if (!s.has("titles")) warnings.push("no '## Titles' section: give three options (claim, character, question)");
   else if (s.titles.length !== 3) warnings.push(`'## Titles' has ${s.titles.length} option(s); give three (claim, character, question)`);
 } else {
-  // niches without format.beats (demo): the general checks only
+  // niches without format.beats: the general checks only
   sentences(s.narration).forEach((sen) => {
     const n = wordCount(sen);
     if (F.maxSentenceWords && n > F.maxSentenceWords) warnings.push(`long sentence (${n} words), hard to follow by ear: "${sen.slice(0, 60)}..."`);

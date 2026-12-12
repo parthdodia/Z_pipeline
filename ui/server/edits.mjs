@@ -3,13 +3,13 @@
 // their music level from the Preview card (setMusicLevel).
 import { renameSync, existsSync, mkdirSync, statSync, readdirSync, rmdirSync } from "node:fs";
 import { join, extname, basename, dirname } from "node:path";
-import { parseScript, schemaErrors, mp4Seconds, planOf } from "../../scripts/lib.mjs";
+import { parseScript, schemaErrors, mp4Seconds, planOf, labelProblems, isLabelScene, isUploaded } from "../../scripts/lib.mjs";
 import { getSettings } from "./settings.mjs";
 import { HttpError, assertSlug, assertWord, assertSay, safePath, toRel } from "./security.mjs";
 import {
   abs, exists, readText, readJsonSafe, saveWithBackup, backup, atomicWrite, setSection, setTitle, scriptHash, readScript, hookFix, endingFix,
   scriptRel, ideaRel, sbRel, voicedRel, previewRel, previewMix, previewCurrent, voicedMixHash, fileHash, mtime, listNiches, listDir, paintings, clips, artDir,
-  setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax, openNames, namesToLookUp, reuseNicheNameResearch, nameResearch, researchFor, handAdded, addedRel, artReadiness, isLegacyVideo,
+  setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax, openNames, namesToLookUp, reuseNicheNameResearch, storyboardDrift, nameResearch, researchFor, handAdded, addedRel, artReadiness, isLegacyVideo,
   DISCARDED_HEADING,
 } from "./files.mjs";
 import { loadStatus, saveStatus, updateStatus, blank, event, now, statusRel } from "./status.mjs";
@@ -18,7 +18,10 @@ import * as boardMod from "./board.mjs";
 import { enqueue, runAndWait, musicPending } from "./jobs.mjs";
 
 const SCRIPT_SECTIONS = { title: "Title", titles: "Titles", hooks: "Hooks", "chosen hook": "Chosen hook", endings: "Endings", "chosen ending": "Chosen ending", narration: "Narration", quote: "Quote", sources: "Sources", notes: "Notes" };
-const VISUAL_FIELDS = new Set(["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "clipSec", "brief", "animate", "keep"]);
+const VISUAL_FIELDS = new Set(["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "clipSec", "brief", "animate", "keep",
+  // one take (format.camera "one-take"; owner, 2026-12-12): the plan's transition, the snap, the punch-in, the end painting
+  "transition", "snap", "punch", "endSrc"]);
+const TRANSITIONS = new Set(["push-eye", "pull-out", "doorway", "match-cut", "cut", "loop"]);
 // the picture settings: an owner edit to any of them marks the scene "keep", so Fill leaves it (owner, 2026-11-27)
 const PICTURE_FIELDS = ["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "fit"];
 // fields that only belong to one picture type; cleared when a scene changes type
@@ -155,6 +158,13 @@ async function saveStoryboard(slug, body) {
         for (const s of sb.scenes) if (s.visual?.plan?.id === scene.visual.plan.id) { if (brief) s.visual.plan.animate = brief; else delete s.visual.plan.animate; }
         continue;
       }
+      if (k === "transition") {
+        // a planned painting's hand-over to the next one (one take): every scene showing it gets it
+        if (!scene.visual.plan) throw new HttpError(400, `Scene ${id} has no planned painting`);
+        if (v !== null && v !== "" && !TRANSITIONS.has(String(v))) throw new HttpError(400, `transition must be one of ${[...TRANSITIONS].join(", ")}`);
+        for (const s of sb.scenes) if (s.visual?.plan?.id === scene.visual.plan.id) { if (v) s.visual.plan.transition = String(v); else delete s.visual.plan.transition; }
+        continue;
+      }
       if (k === "keep") { if (v === true) scene.visual.keep = true; else delete scene.visual.keep; continue; }
       if (v === null || v === "") { delete scene.visual[k]; continue; }
       if (k === "clipSec") throw new HttpError(400, "clipSec is read from the clip file; pick the clip instead");
@@ -167,7 +177,7 @@ async function saveStoryboard(slug, body) {
         scene.visual.clipSec = Math.round(mp4Seconds(abs(`${assetDir}/${file}`)) * 1000) / 1000;
         continue;
       }
-      if (k === "src" || k === "depth") {
+      if (k === "src" || k === "depth" || k === "endSrc") {
         const file = String(v).replace(/^assets\/[a-z0-9-]+\//, "");
         if (!/^[\w.-]+\.(png|jpe?g|webp)$/i.test(file)) throw new HttpError(400, `bad ${k}`);
         if (!exists(`${assetDir}/${file}`)) throw new HttpError(400, `${assetDir}/${file} not found`);
@@ -188,6 +198,13 @@ async function saveStoryboard(slug, body) {
       for (const k of CLIP_ONLY) delete scene.visual[k];
       if (/\.mp4$/i.test(scene.visual.src ?? "")) throw new HttpError(400, `Scene ${id}: a ${scene.visual.type} scene needs a picture, not a clip`);
     }
+  }
+  // on-screen labels (owner, 2026-12-12): a typed title or caption must fit one row and be a name, place, time or
+  // moment (scripts/lib.mjs labelProblems); refused here, not at the render. Uploaded videos keep theirs.
+  if (!isUploaded(sb.meta?.niche, slug)) {
+    const bad = Object.entries(patches).filter(([, p]) => p.visual && ("title" in p.visual || "caption" in p.visual))
+      .flatMap(([id]) => { const sc = sb.scenes.find((x) => x.id === id); return isLabelScene(sc) ? labelProblems(sc.visual).filter((q) => q.level === "error").map((q) => `scene ${id}: ${q.msg}`) : []; });
+    if (bad.length) throw new HttpError(422, `Not saved: ${bad.join("; ")}`);
   }
   const errs = schemaErrors("storyboard.schema.json", sb);
   if (errs.length) throw new HttpError(422, `Not saved; the storyboard would not match the schema: ${errs.slice(0, 5).join("; ")}`);
@@ -1086,6 +1103,48 @@ export function markUploaded(n, slug, body, ctx) {
  * body: { speed: number 0.5-2 | null }. null goes back to the niche's config speed. The voice then shows as
  * out of date until it is run again.
  */
+/**
+ * After a script change (owner, 2026-12-11), two ways to bring the storyboard up to date:
+ * "words": put the new words into the existing scenes (wordsSyncPlan), instantly and without a Claude run; only
+ *   the scenes' narration changes (pictures, labels, sources, camera, clips stay). The voice is then out of date.
+ * "remake": move the storyboard to storyboards/old/ (never deleted) and build a new scene plan from the script
+ *   with the same Claude run as after a first approval. The paintings may then need to change (gates 2 and 3).
+ */
+export function updateStoryboardFromScript(n, slug, body, ctx) {
+  nicheOk(n); assertSlug(slug);
+  const sc = readScript(n, slug);
+  if (!sc) throw new HttpError(404, "No script for this video.");
+  if (sc.status !== "approved") throw new HttpError(409, "Approve the script first.");
+  if (!exists(sbRel(slug))) throw new HttpError(409, "There is no storyboard yet: it is built after the script approval.");
+  const mode = body?.mode;
+  if (mode === "words") {
+    const drift = storyboardDrift(n, slug);
+    if (!drift) throw new HttpError(409, "The storyboard's narration already matches the script.");
+    const plan = drift.words;
+    if (!plan?.ok) throw new HttpError(409, `The words can't be put in place: ${plan?.reason ?? "unknown"}.`);
+    const sb = readJsonSafe(sbRel(slug));
+    const byId = new Map(plan.scenes.map((s) => [s.id, s.narration]));
+    for (const s of sb.scenes) if (!s.clip && byId.has(s.id)) s.narration = byId.get(s.id);
+    saveWithBackup(sbRel(slug), JSON.stringify(sb, null, 2) + "\n");
+    if (storyboardDrift(n, slug)) throw new HttpError(500, "The words were put in place but the storyboard still differs from the script; the previous storyboard is in Studio's backups.");
+    updateStatus(n, slug, (st) => event(st, `storyboard words updated from the script (${plan.changed.length} scene${plan.changed.length === 1 ? "" : "s"}: ${plan.changed.join(", ")}); run voice again`));
+    return { mode, changed: plan.changed };
+  }
+  if (mode === "remake") {
+    if (!getSettings().claudeRuns) throw new HttpError(409, "Claude runs are turned off in Settings.");
+    const moved = moveToOld("storyboards", `${slug}.storyboard.json`);
+    try {
+      enqueue("claude", { stage: "storyboard", niche: n, slug, mode: "start" }, ctx);
+    } catch (e) {
+      renameSync(abs(moved), abs(sbRel(slug)));   // could not queue the run: put the storyboard back
+      throw e;
+    }
+    updateStatus(n, slug, (st) => event(st, `scene plan remade from the changed script (the old storyboard is ${moved})`));
+    return { mode, moved };
+  }
+  throw new HttpError(400, 'mode must be "words" or "remake"');
+}
+
 export function setVoiceSpeed(n, slug, body) {
   nicheOk(n); assertSlug(slug);
   const raw = body?.speed;

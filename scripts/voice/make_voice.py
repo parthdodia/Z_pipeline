@@ -147,12 +147,15 @@ def main() -> None:
     if niche and niche_cfg.exists():
         ncfg = json.loads(niche_cfg.read_text(encoding="utf-8"))
         sb_wps = ncfg.get("format", {}).get("wordsPerSecond", 3.6)
-        bookends = ncfg.get("bookends", {})
+        # a niche that dropped its intro/outro (owner, 2026-12-12) keeps them as legacyBookends for older storyboards,
+        # whose scenes still play clip intro/outro; new storyboards have no such scenes
+        bookends = ncfg.get("bookends") or ncfg.get("legacyBookends") or {}
         music_cfg = ncfg.get("music", {})
 
     entries = lexicon.load(niche)
     all_text = " ".join(s["narration"] for s in sb["scenes"] if not s.get("clip"))
     pron_used: list[str] = []
+    years_used: list[str] = []
     pron_testing = [w for w in lexicon.find(all_text, entries) if entries[w]["status"] == "testing"]
     names_todo = lexicon.unchecked(all_text, entries)
     if names_todo:
@@ -178,6 +181,7 @@ def main() -> None:
         kind = scene.get("clip")
         lead_s, tail_s, min_s = LEAD_IN, TAIL, MIN_SCENE
         used: list[str] = []
+        year_words: list[str] = []
         pending_overlay = None
         show_captions = not kind or bookends.get(kind, {}).get("captions", True)
         if kind:
@@ -216,16 +220,21 @@ def main() -> None:
                 if kind == "intro" and b.get("videoEndsWithScene"):
                     pending_overlay["endWithScene"] = True
         elif text:
+            # years are read as years ("fifteen thirty-eight", "the eleven sixties"; owner, 2026-12-11); the
+            # captions keep the digits, and the years are trusted when Whisper hears them in words
+            say, years = lexicon.say_years(text)
+            years_used += [y for y in years if y not in years_used]
             if hasattr(engine, "phonemize"):   # respellings become exact phonemes (one stress per word)
-                ph, used = lexicon.apply_phonemes(text, entries, lambda t: engine.phonemize(t, cfg["lang"]))
+                ph, used = lexicon.apply_phonemes(say, entries, lambda t: engine.phonemize(t, cfg["lang"]))
                 if ph:
                     audio, sr = engine.synthesize(ph, cfg["voice"], cfg["speed"], cfg["lang"], phonemes=True)
                 else:
-                    audio, sr = engine.synthesize(text, cfg["voice"], cfg["speed"], cfg["lang"])
+                    audio, sr = engine.synthesize(say, cfg["voice"], cfg["speed"], cfg["lang"])
             else:                              # other engines: plain respelled text
-                spoken, used = lexicon.apply(text, entries)
+                spoken, used = lexicon.apply(say, entries)
                 audio, sr = engine.synthesize(spoken, cfg["voice"], cfg["speed"], cfg["lang"])
             pron_used += [w for w in used if w not in pron_used]
+            year_words = years + [t for y in years for t in y.replace("–", " ").replace("-", " ").split()]
         else:
             audio, sr = np.zeros(0, dtype=np.float32), 24000
         if sr_all is None:
@@ -250,7 +259,7 @@ def main() -> None:
             spoken_secs += max(s1 - s0, 0.01)
             if whisper is not None:
                 heard = whisper_heard(whisper, str(clip_path), cfg["lang"])
-                trusted = frozenset(n for w in used for n in (normalize(w), normalize(w) + "s"))
+                trusted = frozenset(n for w in used + year_words for n in (normalize(w), normalize(w) + "s"))
                 notes = reconcile(words, heard, s0, s1, trusted)
             else:
                 estimate(words, s0, s1)
@@ -331,6 +340,7 @@ def main() -> None:
         "- Pronunciations: "
         + ("; ".join(f'{w} → "{entries[w]["say"]}"' for w in pron_used) + f" (approved, niches/{niche}/pronunciations.json)" if pron_used else "none used"),
         *[f'- NOT USED, still testing: {w} → "{entries[w]["say"]}". Pick it with /pronounce {w}' for w in pron_testing],
+        "- Years read as years: " + ("; ".join(f'{y} → "{lexicon.say_years(y)[0]}"' for y in years_used) if years_used else "none"),
         f"- Names not checked for pronunciation: {', '.join(names_todo)} (run /pronounce)" if names_todo else "- Names: all checked",
         f"- Music: {music_note}",
         "",

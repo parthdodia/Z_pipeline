@@ -1,0 +1,24 @@
+{
+  "title": "File:Common Raven.ogg",
+  "query": "raven call",
+  "rank": 29,
+  "seconds": 22.7,
+  "mb": 0.2,
+  "page": "https://commons.wikimedia.org/wiki/File:Common_Raven.ogg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Common_Raven.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "mime": "application/ogg",
+  "licence": "pd",
+  "licenceName": "Public domain",
+  "licenceUrl": null,
+  "pdTemplates": [
+    "PD-Layout",
+    "PD-self"
+  ],
+  "author": "G. McGrane",
+  "credit": "Own work",
+  "description": "Common Raven in Acadia National Park, Maine.",
+  "target": "crow",
+  "file": "Common_Raven.ogg",
+  "downloadedAt": "2026-12-11T04:15:19.475Z",
+  "sha256": "eb828aef861d361f17519cf5b2272add87a6e92c19c9e9b46276d28a1d8c312f"
+}

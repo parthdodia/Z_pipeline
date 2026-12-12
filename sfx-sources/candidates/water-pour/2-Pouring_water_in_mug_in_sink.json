@@ -1,0 +1,32 @@
+{
+  "target": "water-pour",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/water-pour/2-Pouring_water_in_mug_in_sink.wav",
+  "seconds": 4.0,
+  "cut": "event at 0.5 s, 4.0 s long",
+  "source": {
+    "title": "File:Pouring water in mug in sink.ogg",
+    "query": "pouring water",
+    "rank": 2,
+    "seconds": 22.2,
+    "mb": 0.6,
+    "page": "https://commons.wikimedia.org/wiki/File:Pouring_water_in_mug_in_sink.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Pouring_water_in_mug_in_sink.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-author",
+      "PD-pdsounds.org"
+    ],
+    "author": "earthcalling",
+    "credit": "http://www.pdsounds.org/audio/download/73/waterinmuginsink.mp3 PDSounds description: http://www.pdsounds.org/sounds/pouring_water_in_mug_in_sink Transferred by F\u00e6",
+    "description": "Title Pouring Water in Mug in Sink Artist earthcalling Original mp3 data Length:0:22 minutes (525.14 KB) Format:MP3 Mono 44kHz 192Kbps (CBR) User tags Bath, dripping, Household, Liquid, pouring, Water Type Single Subject PDSounds record number 73",
+    "target": "water-pour",
+    "file": "Pouring_water_in_mug_in_sink.ogg",
+    "downloadedAt": "2026-12-11T04:04:40.040Z",
+    "sha256": "2003f548384de6cde78373c6686b573993c8f025657e332bd9a50d4f577dc945"
+  }
+}

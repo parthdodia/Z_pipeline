@@ -1,0 +1,14 @@
+{
+  "slug": "loki-binding",
+  "niche": "gods-doomsday",
+  "title": "after Baldr's death the gods hunt Loki down and bind him under the ...",
+  "archived": false,
+  "gates": {},
+  "history": [
+    {
+      "at": "2026-12-12T19:52:36.936Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    }
+  ]
+}

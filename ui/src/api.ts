@@ -76,7 +76,7 @@ export interface Card {
   /** made before v3.0: keeps the rules it was made under (owner, 2026-12-08) */
   legacy?: boolean;
 }
-export interface BacklogCard { line: number; group: string; topic: string; everyoneKnows: string; reason: string; source: string; hook: string; myth: string; watch: string; started: string | null }
+export interface BacklogCard { line: number; group: string; topic: string; everyoneKnows: string; reason: string; source: string; hook: string; myth: string; watch: string; started: string | null; niche?: string }
 export interface Job {
   id: string; command: string; args: any; label: string; lane: string; niche: string | null; slug: string | null;
   state: "queued" | "running" | "ok" | "failed" | "cancelled"; createdAt: string; startedAt: string | null; endedAt: string | null;
@@ -87,7 +87,7 @@ export interface Job {
 export interface NeedsItem { niche: string; slug: string; stage: string; gate?: string | null; title: string; detail: string }
 /** v3.0: grouped by the five gates (script, scenes, clips, preview, kit), then "other" (out of date). */
 export interface NeedsYou { total: number; items: NeedsItem[]; groups?: { key: string; label: string; items: NeedsItem[] }[] }
-export type ClaudeStage = "research" | "draft" | "art" | "storyboard" | "fill" | "briefs" | "publish";
+export type ClaudeStage = "research" | "draft" | "art" | "storyboard" | "labels" | "fill" | "briefs" | "publish";
 export interface Settings { port: number; sound: boolean; notifications: boolean; claudeRuns: boolean; creditConfirmAbove: number; creditChecks: boolean; models: Record<string, string> }
 /** The OpenArt balance: checkedAt is when it was read; checking/error describe the latest check. */
 export interface Credits {

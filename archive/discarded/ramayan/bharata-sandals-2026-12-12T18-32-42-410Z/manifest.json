@@ -1,0 +1,12 @@
+{
+  "discardedAt": "2026-12-12T18:32:42.422Z",
+  "niche": "ramayan",
+  "slug": "bharata-sandals",
+  "by": "owner (Studio board)",
+  "restore": "Move each file or folder under this folder back to the same path in the project (manifest.moved).",
+  "moved": [
+    "ideas/ramayan/bharata-sandals.md",
+    "ideas/ramayan/bharata-sandals.sources.md",
+    "ideas/ramayan/bharata-sandals.status.json"
+  ]
+}

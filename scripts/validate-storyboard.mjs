@@ -8,8 +8,9 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import {
-  ROOT, schemaErrors, loadNiche, parseScript, isLegacyScript, words, wordCount, findPhrases, hasClaim, uncheckedNames, report, seekProblem, mp4Seconds,
+  ROOT, schemaErrors, loadNiche, legacyView, isLegacyStoryboard, parseScript, isLegacyScript, words, wordCount, findPhrases, hasClaim, uncheckedNames, report, seekProblem, mp4Seconds,
   planOf, itemsToMake, parseDossier,
+  storyboardLabelProblems,
 } from "./lib.mjs";
 
 const args = process.argv.slice(2);
@@ -86,6 +87,8 @@ for (const run of new Set(clipRuns.values())) {
     const real = mp4Seconds(p);
     if (Math.abs(real - run.clipSec) > 0.15) errors.push(`clip ${run.src}: clipSec is ${run.clipSec} but the file is ${real.toFixed(2)}s`);
   }
+  // stretch (one-take niches, owner 2026-12-12): the clip fills its run at 0.5x-1.2x; checked with the one-take rules
+  if (run.fit === "stretch") continue;
   const rate = run.fit === "hold" ? 1 : Math.min(1, Math.max(0.6, run.clipSec / run.sec));
   const hold = run.sec - run.clipSec / rate;
   if (run.tail) {
@@ -124,7 +127,8 @@ let cfg = null;
 if (sb.meta.niche) {
   const r = loadNiche(sb.meta.niche);
   if (r.error) errors.push(r.error);
-  else { cfg = r.cfg; F = cfg.format; }
+  // a video made before its niche's current rules keeps the old format and intro/outro (owner, 2026-12-12)
+  else { cfg = isLegacyStoryboard(sb.meta.niche, sb.meta.slug) ? legacyView(r.cfg) : r.cfg; F = cfg.format; }
 } else warnings.push("meta.niche not set; niche rules not checked");
 
 if (planMode) {
@@ -148,6 +152,72 @@ if (planMode) {
   // v3.0 (2026-12-08): every beat gets a clip, at most format.maxClips; older niches keep the 2-3 key beats
   const maxClips = F.maxClips ?? 3;
   if (clipsPlanned > maxClips) warnings.push(`${clipsPlanned} clips planned; niche ${sb.meta.niche} allows at most ${maxClips}${F.maxClips ? " (format.maxClips)" : " key action beats per video"}`);
+}
+
+// ---------- one take (format.camera "one-take"; owner, 2026-12-12; docs/prd-gods-doomsday-camera-style.md) ----------
+// Every clip goes from its painting to the next run's painting (endSrc), the last back to the first (the loop);
+// clips stretch to fill their scenes (0.5x-1.2x); snap and punch words are in their scene; one punch per painting.
+{
+  const oneTake = F.camera === "one-take";
+  const nw = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
+  const inNarration = (s, w) => (s.narration ?? "").split(/\s+/).some((x) => nw(x) === nw(w));
+  const pics = sb.scenes.filter((s) => !s.clip && (s.visual?.type === "painting" || s.visual?.type === "clip"));
+  const used = pics.filter((s) => s.visual.snap || s.visual.punch || s.visual.endSrc || s.visual.fit === "stretch" || s.visual.plan?.transition);
+  if (!oneTake && used.length) warnings.push(`scenes ${used.map((s) => s.id).join(", ")} use one-take settings (snap, punch, endSrc, fit "stretch", transition), but niche ${sb.meta.niche ?? "?"} is not format.camera "one-take"`);
+  if (oneTake) {
+    // the plan: every painting names its transition; the last one is the loop, and only it
+    if (plan.length) {
+      const tr = (id) => pics.find((s) => s.visual.plan?.id === id)?.visual.plan.transition;
+      plan.forEach((p, i) => {
+        const t = tr(p.id);
+        if (!t) errors.push(`painting ${p.id}: no plan transition (one take: push-eye, pull-out, doorway, match-cut, cut; the last painting: loop)`);
+        else if (i === plan.length - 1 && t !== "loop") errors.push(`painting ${p.id} is the last painting: its transition must be "loop" (its clip goes back to painting ${plan[0].id})`);
+        else if (i < plan.length - 1 && t === "loop") errors.push(`painting ${p.id}: only the last painting has the "loop" transition`);
+      });
+    }
+    for (const s of pics) {
+      const v = s.visual;
+      if (v.snap?.word && !inNarration(s, v.snap.word)) errors.push(`scene ${s.id}: snap word "${v.snap.word}" is not a word of this scene's narration`);
+      if (v.punch?.word && !inNarration(s, v.punch.word)) errors.push(`scene ${s.id}: punch word "${v.punch.word}" is not a word of this scene's narration`);
+      if (v.type === "clip" && v.tail) warnings.push(`scene ${s.id}: a tail is not used in a one-take video (the clip stretches to fit and the next painting takes over)`);
+    }
+    const punches = new Map();
+    for (const s of pics.filter((s) => s.visual.type === "painting" && s.visual.punch)) punches.set(s.visual.src ?? s.visual.plan?.id, [...(punches.get(s.visual.src ?? s.visual.plan?.id) ?? []), s.id]);
+    for (const [k, list] of punches) if (list.length > 1) errors.push(`painting ${k}: punch in scenes ${list.join(", ")}; at most 2 framings per painting (one punch)`);
+    // filled storyboards: runs of the same picture, in order
+    if (!planMode) {
+      const runs = [];
+      for (const s of pics) {
+        const v = s.visual, key = `${v.type}:${v.src}`;
+        const last = runs.at(-1);
+        if (last && last.key === key && sb.scenes[sb.scenes.indexOf(s) - 1] === last.scenes.at(-1)) { last.scenes.push(s); last.sec += s.durationSec; }
+        else runs.push({ key, v, scenes: [s], sec: s.durationSec });
+      }
+      const picOf = (r) => ({ id: r.v.plan?.id ?? null, src: r.v.type === "painting" ? r.v.src : null });
+      const lands = (endSrc, pic) => {
+        const base = endSrc.split("/").pop().replace(/\.png$/, "");
+        return pic.id ? new RegExp(`^scene-${pic.id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(-v\\d+)?$`).test(base) : endSrc === pic.src;
+      };
+      const voiced = (sb.captions ?? []).length > 0;
+      runs.forEach((r, i) => {
+        if (r.v.type !== "clip") return;
+        const ids = r.scenes.map((s) => s.id).join(", ");
+        const next = runs[i + 1] ?? runs[0];
+        const loop = i === runs.length - 1;
+        if (!r.v.endSrc) errors.push(`clip ${r.v.src} (scenes ${ids}): no endSrc; in a one-take video every clip ends on ${loop ? "the first painting (the loop)" : "the next painting"} (/storyboard fill sets it)`);
+        else {
+          if (!existsSync(join(pub, r.v.endSrc))) errors.push(`clip ${r.v.src}: its endSrc ${r.v.endSrc} is missing`);
+          if (!lands(r.v.endSrc, picOf(next))) errors.push(`clip ${r.v.src} (scenes ${ids}) ends on ${r.v.endSrc}, but ${loop ? "the video loops back to" : "the next picture is"} ${picOf(next).id ? `painting ${picOf(next).id}` : next.key}`);
+        }
+        if (r.v.fit !== "stretch") warnings.push(`clip ${r.v.src} (scenes ${ids}): fit is "${r.v.fit ?? "slow"}"; one-take clips use "stretch" so the next painting arrives as its scene starts`);
+        else if (r.v.clipSec > 0) {
+          const rate = r.v.clipSec / r.sec;
+          if (rate < 0.5 || rate > 1.2) (voiced ? errors : warnings).push(`clip ${r.v.src} (scenes ${ids}): a ${r.v.clipSec.toFixed(1)}s clip over ${r.sec.toFixed(1)}s of scenes plays at ${rate.toFixed(2)}x, outside 0.5x-1.2x. ${rate < 0.5 ? "Make a 10 s clip, or give part of the run to the next painting" : "Join it with the next scene, or make a shorter clip"}`);
+        }
+      });
+      if (runs.length && runs.at(-1).v.type !== "clip") warnings.push(`the video ends on a painting, not the loop clip back to the first painting; the replay will jump (fine only if the budget dropped the loop clip)`);
+    }
+  }
 }
 
 if (total < F.minSec || total > F.maxSec) warnings.push(`total length ${total.toFixed(1)}s is outside ${F.minSec}-${F.maxSec}s`);
@@ -240,8 +310,12 @@ if (F.verseOnScreen && sb.meta.niche && sb.meta.slug) {
 {
   const pics = sb.scenes.filter((s) => !s.clip && ["painting", "clip", "scene", "image", "figure"].includes(s.visual?.type));
   const labelled = pics.filter((s) => (s.visual.title ?? "").trim() || (s.visual.caption ?? "").trim());
-  if (pics.length >= 4 && labelled.length < pics.length / 2)
-    warnings.push(`only ${labelled.length} of ${pics.length} picture scenes have on-screen text: add short context labels (the moment, time, place or who) to about two thirds of them (storyboard skill, title/caption)`);
+  if (pics.length >= 4 && labelled.length < pics.length / 3)
+    warnings.push(`only ${labelled.length} of ${pics.length} picture scenes have on-screen text: add a short label where it helps the viewer (a name the narration gives only by role, a place, a time jump) (storyboard skill, title/caption)`);
+  // One row each (owner, 2026-12-11), and only a name, place, time or moment (owner, 2026-12-12): never a
+  // source, no lists of three or more, no sentences. The rules live in scripts/lib.mjs (labelProblems), shared
+  // with the voice step's pre-check and Studio's scene editor. A video already uploaded keeps its labels (warnings).
+  for (const p of storyboardLabelProblems(sb)) (p.level === "error" ? errors : warnings).push(`scene "${p.scene}": ${p.msg}`);
 }
 
 // ---------- script drift ----------
@@ -257,9 +331,17 @@ if (scriptPath && existsSync(scriptPath)) {
   if (i < a.length || i < b.length) {
     const ctx = (arr) => arr.slice(Math.max(0, i - 3), i + 4).join(" ") || "(end)";
     errors.push(`narration differs from the approved script at word ${i + 1}: storyboard "...${ctx(a)}..." vs script "...${ctx(b)}..."`);
+  } else {
+    // same words, different punctuation or capitals (owner, 2026-12-11): the voice reads the storyboard's text
+    const raw = (t) => t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').split(/\s+/).filter(Boolean);
+    const ra = raw(sb.scenes.filter((s) => !s.clip).map((s) => s.narration).join(" ")), rb = raw(sc.narration);
+    let k = 0;
+    while (k < ra.length && k < rb.length && ra[k] === rb[k]) k++;
+    if (k < ra.length || k < rb.length)
+      warnings.push(`punctuation differs from the script at word ${k + 1}: storyboard "${ra[k] ?? "(end)"}" vs script "${rb[k] ?? "(end)"}" (Studio: Storyboard card, Update the words)`);
   }
 } else if (scriptArg) errors.push(`script not found: ${scriptArg}`);
-else if (sb.meta.niche && sb.meta.niche !== "demo") warnings.push(`no script found at ideas/${sb.meta.niche}/${sb.meta.slug}.script.md; drift not checked`);
+else if (sb.meta.niche) warnings.push(`no script found at ideas/${sb.meta.niche}/${sb.meta.slug}.script.md; drift not checked`);
 
 const toMake = planMode ? itemsToMake(plan) : [];
 const makeNote = toMake.length ? `, ${toMake.length} wardrobe items to make (${toMake.map((t) => `${t.folder}/${t.item}`).join(", ")})` : "";

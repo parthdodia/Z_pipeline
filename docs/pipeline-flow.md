@@ -137,7 +137,7 @@ briefs and the kit's "complete lore". Editing it after the script was approved m
 
 **Script** (`/draft`; Studio: Script card, **Draft script**, Sonnet, no web tools): the **10-beat format**.
 
-**Story format (owner, 2026-12-10; niches with config `format.style` `"story"`, slavic):** instead of the 10 beats
+**Story format (owner, 2026-12-10; niches with config `format.style` `"story"`: slavic, and lore and ramayan from 2026-12-12; new lore videos have no intro or outro, ramayan keeps its outro tag "This is Ramayan: The Why."; their old videos keep the old format and intro/outro via `format.legacy` and lore's `legacyBookends`):** instead of the 10 beats
 below, the true story from the fact sheet told straight: the strangest true moment first, a named person in trouble
 early, something new every few lines, no footnotes and no questions to the viewer in the voice, an ending that pays
 off the hook. One paragraph = one scene = one painting = one clip, at most 10; 130-190 words. `check-script` warns
@@ -209,7 +209,11 @@ every beat.
 | `animate` | one or two sentences on what the beat's AI clip shows |
 
 Rules: one painting per beat (about 5-6 s); intro and hook share the hook's painting; at most `maxPaintings`.
-On-screen text: context labels on about two thirds of the scenes, **names first** (owner, 2026-12-01): a
+On-screen text (reworked 2026-12-11): one-row labels (title at most 18 characters, caption at most 30) that show
+for about 3 seconds and fade out, only for names, places, times and the moment, never source citations, no quota;
+**label rules** (owner, 2026-12-12): never a source (book, author, chronicle, scholar, verse or page number), one
+idea per row, at most two names in a row, no full stops; checked when typed in Studio, before the voice and at the render;
+**names first** (owner, 2026-12-01): a
 person or place the narration gives only by role ("a hermit's son", "that kingdom") shows its fact-sheet name
 where it first appears (title = name, caption = who or where: "RISHYASRINGA" / "THE HERMIT'S SON",
 "ANGA" / "KING LOMAPADA'S LAND").
@@ -251,8 +255,8 @@ browsing. Each **Generate** button shows the video's running total against the c
 part and stops for review:
 
 1. **Character sheets** (a pre-step inside gate 2; a bad sheet is fixed by editing it, not approved separately).
-   - *Character sheet* (`characters/<name>/<name>-sheet-vN.png`): who they are, four full bodies + two
-     faces. A character the plan dresses with `wear` has a **neutral** sheet (plain base garment, no
+   - *Character sheet* (`characters/<name>/<name>-sheet-vN.png`): who they are, four full bodies (front, 3/4
+     front, side, back) + two face close-ups (front, 3/4) (owner, 2026-12-12; older sheets keep their layout). A character the plan dresses with `wear` has a **neutral** sheet (plain base garment, no
      props, empty hands).
    - *Wardrobe sheet* (`characters/<name>/wardrobe/<name>-wardrobe-vN.png`): no person, only their
      items (garments, armour, helmets, weapons, jewellery), cut into `wardrobe/items/<id>.png` and
@@ -297,6 +301,12 @@ are left alone.
   The renderer (`renderer/src/sfx.tsx`) dips them under speech; `audio.sfxVolume` sets the overall level.
   Visual-only, so no new voice run: Studio copies them into the voiced storyboard. Heard at gate 4. Trial
   render: `out/trials/dasharatha-curse-sfx/` (a copy; the uploaded video and its storyboards are unchanged).
+  **Recorded sounds (2026-12-10):** `node scripts/sfx/fetch_commons.mjs` searches Wikimedia Commons and keeps
+  only CC0 and public-domain audio (licence and PD template recorded per file); `--download-only` fetches the
+  hand picks in `sfx-sources/picks.json` into `sfx-sources/incoming/`; `scripts/sfx/prep_candidates.py` cuts
+  them into candidate loops and one-shots and writes `sfx-sources/compare.html` (candidates next to the
+  code-made sounds). A recording enters the library only after the owner picks it by ear, with its source and
+  licence in the catalog. Freesound needs the owner's account (not used).
 - Check: `validate-storyboard` without `--plan` (it also refuses sfx cues with unknown sounds or words the
   scene does not say). A repaint after the fill marks it out of date.
 
@@ -341,7 +351,7 @@ In the video's FinalCut folder:
 | File | Contents |
 |---|---|
 | `upload-details.txt` | Lore description: the whole story told fresh from the fact sheet, with the title and ~20-25 hashtags (for the long-form video or a pinned comment). YouTube: title (< ~60 characters) + 2 alternatives, a brief description based on the script in fresh words (format of `12-pandora`, `📜 Sources` line, hashtags), Tags (~15), settings (incl. Related video). Instagram: a brief caption from the script with ~15-20 hashtags, under 2,200 characters. Studio shows the three boxes with copy, edit and Rewrite (Claude, that box only) |
-| `thumbnail-vertical-1080x1920.jpg`, `thumbnail-16x9-1280x720.jpg` | `scripts/publish/make_thumbnail.py`: the painting that sells the story; 2-4 catchy words true to the video, one key word large in `*stars*`; Cinzel, white-to-yellow with a thick dark outline, placed between about 55% and 79% of the height so the phone grids show it (old thumbnails move to the folder's `old/`); Studio's Kit card previews it at grid size |
+| `thumbnail-vertical-1080x1920.jpg`, `thumbnail-16x9-1280x720.jpg` | `scripts/publish/make_thumbnail.py`: the painting that sells the story; 2-4 catchy words true to the video, one key word large in `*stars*`, at one fixed size on every thumbnail (too-long text is refused, not shrunk; owner 2026-12-11); the niche's `thumbnail.style` (Cinzel gold by default; slavic and lore: Griffy with a fire-gradient big word, owner 2026-12-11/12; ramayan: Cinzel gold), a thick dark outline, placed between about 55% and 79% of the height so the phone grids show it (old thumbnails move to the folder's `old/`); Studio's Kit card previews it at grid size |
 
 **▶ Gate 5: upload kit.** The owner uploads; the pipeline never posts. Studio: **Mark uploaded** (date and
 links).

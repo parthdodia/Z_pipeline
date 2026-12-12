@@ -1,0 +1,31 @@
+{
+  "target": "bell",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/bell/3-SingingBowl1.wav",
+  "seconds": 8.0,
+  "cut": "event at 0.1 s, 8.0 s long",
+  "source": {
+    "title": "File:SingingBowl1.ogg",
+    "query": "singing bowl",
+    "rank": 9,
+    "seconds": 12.8,
+    "mb": 0.1,
+    "page": "https://commons.wikimedia.org/wiki/File:SingingBowl1.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/SingingBowl1.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-self"
+    ],
+    "author": "BambooBeast",
+    "credit": "Own work",
+    "description": "Sound of a Singing Bowl",
+    "target": "bell",
+    "file": "SingingBowl1.ogg",
+    "downloadedAt": "2026-12-11T04:04:19.279Z",
+    "sha256": "01cec5656e84afd074a989ca860d0c37179633429dc5a792a412e6b2cf7a385e"
+  }
+}

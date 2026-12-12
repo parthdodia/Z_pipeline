@@ -28,7 +28,7 @@ speed. Their Needs-you items are grouped as "Older videos"; the Week view's gate
   clips gates also write the legacy `art.paintings`, `art.sheets`/`wardrobes`, `art.clips` and `art.approvedAt`
   fields, so plan status, fill and the voice keep working; `sources` and `storyboard` are kept, never written.
 - **Automatic steps** (server, `edits.mjs` / `index.mjs`): after gate 1 the names web check and the storyboard
-  plan run (serial Claude lane); when the first plan run ends, the default score (`afterPlan`); gate 2 queues the
+  plan run (one after the other: one job per video at a time); when the first plan run ends, the default score (`afterPlan`); gate 2 queues the
   clip briefs; gate 3 (or a single regenerated clip approved after it) queues Fill when planned pictures remain
   or newer approved art is due (`startFill`).
 - **Budget:** hard cap `format.budgetCredits` (1,200) per video. The credit dialog estimates the whole video
@@ -39,10 +39,11 @@ speed. Their Needs-you items are grouped as "Older videos"; the Week view's gate
   30 in v0.1), clip 70, edit 30.
 - **Week view** is the home screen (`/`, `GET /api/week`): gates to approve batched by type, the videos in
   progress with their credits against the cap; target 4-5 videos a week. The board moved to `/board`.
-- **Board columns:** Idea · Script · Scenes · Clips · Sound & Preview · Final Kit (Uploaded leaves the board).
+- **Board columns** (one per step again, owner 2026-12-11): Idea · Script · Scene Planning · Art · Sound & Preview · Final Kit (Uploaded leaves the board).
 - **Needs you** grouped by gate (`groups` in the needs-you payload), then "out of date / other".
-- **Video page timeline:** Overview · Idea · Fact sheet · Script · Art (sub-views: Scene plan, Scenes & clips,
-  Storyboard) · Sound & Preview (Sound, Preview) · Final Kit.
+- **Video page timeline** (one card per step again, owner 2026-12-11; the grouped v3.0 cards felt cramped; the five
+  gates are unchanged): Overview · Idea · Fact sheet · Script · Scene Planning · Art (character sheets, scenes, clips)
+  · Storyboard · Sound · Preview · Final Kit.
 - **Script card:** titles, the 10 beats with their roles and word counts, the quote, sources; the Hooks and
   Endings panels and their fix callouts are gone (older scripts show their hooks folded, read-only).
 - **Voice speed per video** (Sound card): `status.voice.speed` -> `make_voice.py --speed`; the voice shows out
@@ -242,6 +243,12 @@ Windows). Refused while a job runs for the video, and for a video with a rendere
 Shared files stay: character sheets, sources, the backlog, the credits ledger.
 
 ### On-screen text and the voice (2026-11-30)
+- **Label rules (2026-12-12):** `labelProblems` / `storyboardLabelProblems` in `scripts/lib.mjs` (length, sources,
+  lists of three or more, sentences). The router sends them as `storyboard.labels`; the scene editor shows a live
+  count and the save (`edits.mjs`) refuses a typed label with an error; the voice command refuses to start while any
+  label error remains; the Storyboard card lists the problems with **Shorten labels** (Claude stage `labels`: the
+  storyboard is saved when it starts and, after it, everything but titles and captions is put back). Uploaded
+  videos only warn.
 - **Storyboard approval** covers the plan only: `storyboardHash` leaves out each visual's on-screen text
   (`ON_SCREEN_TEXT`: title, caption, textPosition, text), so editing it keeps the approval. Approvals stored with
   the older hash (text included) still match while unchanged, and the board moves them to today's hash.
@@ -325,21 +332,30 @@ with date) · Archive toggle · Settings.
 
 ### 5.2 Week (home, v0.2) and Board (`/board`)
 Week: the five gates with the videos waiting at each (approve in batches by type), then every video in
-progress with its column, the gate waiting and a budget bar. Board columns (v0.2): Idea · Script · Scenes ·
-Clips · Sound & Preview · Final Kit (uploaded videos are on the Uploaded page).
-Each card: title, slug, niche colour, length, thumbnail (first painting), badges
-(**Needs you**, **Out of date**, **Running**, **Failed**). Click opens the video page.
+progress with its column, the gate waiting and a budget bar. Board columns (2026-12-11): Idea · Script · Scene
+Planning · Art · Sound & Preview · Final Kit (uploaded videos are on the Uploaded page).
+Board (owner, 2026-12-11: it looked empty): **All niches** by default, with niche pills to filter (remembered;
+`/board?n=<niche>` links one); a summary row (in progress, videos waiting for you, running, backlog ideas, uploaded,
+credits spent); each column says what it is for, with a dashed "Nothing at this step" when empty; a note with a link to
+Ideas when nothing is in progress. `GET /api/board?niche=all` returns every niche (backlog cards then carry `niche`).
+Each card: the first painting with the title over it (a niche-coloured initial when there is none), niche tag and
+length on the picture, a progress strip (one segment per step, coloured by state), badges (**Needs you**, **Out of
+date**, **Running**, **Failed**), what it needs from you or its next step, the budget bar, slug; Discard shows on
+hover. Click opens the video page.
 Backlog cards sit at the top of the Idea column (collapsed group).
 
-### 5.3 Video page (v0.2: seven cards across the top)
+### 5.3 Video page (2026-12-11: one card per step, ten cards across the top)
 | Card | Shows | Actions |
 |---|---|---|
 | Overview | Stage table, history, next step, budget bar, locked style and voice | Archive/restore |
 | Idea | The idea file + worksheet | Edit, Write the fact sheet / Draft script (Claude) |
 | Fact sheet | The fact sheet; the quote and survives-vs-reconstruction lines first; `check-dossier` results | Edit, Run checks, Request changes / Redo (Claude). No approval |
 | Script | Titles, the 10 beats (role, word count, long sentences flagged), quote, sources, notes, `check-script` results; the Names review line below | Edit (§6), Run checks, **Gate 1: Approve script**, Request changes (Claude); names: Change (test and set a respelling), add a missed name, check names on the web |
-| Art | Sub-views: **Scene plan** (plan table, drift sync, rebuild; no approval) · **Scenes & clips** (characters, paintings grid, clips grid, resources; gates 2 and 3 and the budget bar at the top) · **Storyboard** (the filled storyboard; Fill runs by itself) | Generate (credit dialog with the whole-video estimate and the cap), Set aside, Repaint note, Edit; **Make clips from these** (gate 2), **Approve the clips** (gate 3), Approve this clip (a regenerated one after gate 3) |
-| Sound & Preview | Sub-views: **Sound** (voice speed for this video, voice report, per-scene audio, music) · **Preview** (player, notes, music level) | Run voice; **Gate 4: Approve preview** → Render final |
+| Scene Planning | The plan table, script updates (update the words / remake the plan), rebuild; no approval | |
+| Art | Characters, paintings grid, clips grid, resources; gates 2 and 3 and the budget bar at the top | Generate (credit dialog with the whole-video estimate and the cap), Set aside, Repaint note, Edit; **Make clips from these** (gate 2), **Approve the clips** (gate 3), Approve this clip (a regenerated one after gate 3) |
+| Storyboard | The filled storyboard (Fill runs by itself after gate 3); pictures, camera, on-screen text | Edit |
+| Sound | Voice speed for this video, voice report, per-scene audio, music | Run voice |
+| Preview | Player, notes, music level | Make preview; **Gate 4: Approve preview** → Render final |
 | Final Kit | Final versions + player; upload-details sections with Copy; both thumbnails; results | Make kit (Claude `/publish`), Remake thumbnails, Edit text, **Gate 5: Approve kit**, **Mark uploaded**, Record results |
 
 ### 5.4 Ideas
@@ -381,6 +397,11 @@ Every save keeps a backup in `ui/state/backups/<path>/<timestamp>` (last 20 per 
 ---
 
 ## 7. Jobs and commands (whitelist in `ui/server/commands.mjs`)
+Parallel runs (owner, 2026-12-11; `jobs.mjs` `canStart`): jobs for different videos run side by side (Claude runs,
+voice, depth maps, music), at most 3 at once; one video's jobs run one after another; previews and finals run one at
+a time across all videos; a second voice or depth job waits for 2 GB of free memory; pronunciation jobs stay one at a
+time; checks always run in parallel.
+
 | Id | Runs (cwd = project root unless noted) |
 |---|---|
 | `check-niche` | `node scripts/check-niche.mjs <niche>` |

@@ -24,7 +24,7 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
    If the video has no fact sheet yet, stop and say `/research` comes first.
    Read the day-7 **weakest beat** notes of the niche's recent uploads (`ideas/$0/*.status.json`, `results`)
    when there are any, and avoid repeating that weakness.
-4. **The story format** (config `format.style` `"story"`; owner, 2026-12-10; slavic). **No fixed beats.** The
+4. **The story format** (config `format.style` `"story"`; owner, 2026-12-10; slavic, and lore and ramayan from 2026-12-12). **No fixed beats.** The
    script is the true story from the fact sheet, told straight, the way you would tell it to keep someone
    listening. When the niche uses it, follow this step and skip the 10 beats below.
    - **The first line is the hook:** the strangest true moment of the story, ideally a person and a danger

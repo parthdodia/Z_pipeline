@@ -2,11 +2,12 @@
   "name": "lore",
   "format": {
     "minSec": 35,
-    "maxSec": 70,
+    "maxSec": 180,
     "wordsPerSecond": 2.4,
+    "style": "story",
     "beats": 10,
     "wordsMin": 130,
-    "wordsMax": 160,
+    "wordsMax": 190,
     "maxHookWords": 16,
     "endingShapes": [
       "Mirror",
@@ -30,7 +31,14 @@
       "scene",
       "painting",
       "clip"
-    ]
+    ],
+    "legacy": {
+      "style": "beats",
+      "minSec": 35,
+      "maxSec": 70,
+      "wordsMin": 130,
+      "wordsMax": 160
+    }
   },
   "theme": {
     "background": "#0b0805",
@@ -58,11 +66,18 @@
       "game-changer",
       "delve",
       "you won't believe",
-      "smash that like button"
+      "smash that like button",
+      "unlock the secrets",
+      "myth busted",
+      "debunk",
+      "ancient secret"
     ],
     "blockedTopics": []
   },
-  "bookends": {
+  "thumbnail": {
+    "style": "griffy-fire"
+  },
+  "legacyBookends": {
     "intro": {
       "file": "niches/lore/voice/intro.wav",
       "text": "Have you ever wondered why?",

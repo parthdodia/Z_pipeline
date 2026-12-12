@@ -6,10 +6,10 @@ import { useJobsFor, useLive } from "../live";
 import { CopyButton, JobLog, JobState, Modal, Progress } from "./ui";
 import { BudgetBar } from "./budget";
 
-export type ClaudeStage = "research" | "draft" | "names" | "art" | "storyboard" | "sbsync" | "fill" | "briefs" | "publish";
+export type ClaudeStage = "research" | "draft" | "names" | "art" | "storyboard" | "sbsync" | "labels" | "fill" | "briefs" | "publish";
 /** The board stage each Claude run belongs to. */
-const BOARD_STAGE: Record<ClaudeStage, string> = { research: "sources", draft: "script", names: "names", art: "art", storyboard: "storyboard", sbsync: "storyboard", fill: "fill", briefs: "art", publish: "kit" };
-const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Write the fact sheet", draft: "Draft script", names: "Check names on the web", art: "Run art", storyboard: "Build storyboard plan", sbsync: "Update scene plan from script", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit" };
+const BOARD_STAGE: Record<ClaudeStage, string> = { research: "sources", draft: "script", names: "names", art: "art", storyboard: "storyboard", sbsync: "storyboard", labels: "fill", fill: "fill", briefs: "art", publish: "kit" };
+const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Write the fact sheet", draft: "Draft script", names: "Check names on the web", art: "Run art", storyboard: "Build storyboard plan", sbsync: "Update scene plan from script", labels: "Shorten labels", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit" };
 
 /** Latest Claude job for this video and stage. */
 export function useClaudeJob(slug: string, stage: ClaudeStage) {

@@ -6,6 +6,8 @@ change it. Where its config fields are named (maxHookWords, hookStartsWith, endi
 names.autoApprove), they are still in the niche config for these videos. Where it points to
 niches/<niche>/niche.md or script-guide.md, read niches/<niche>/legacy-v2/ instead when that folder exists (lore,
 ramayan); the slavic niche has no pre-v3.0 copy (its files were never in git), so use its current files. -->
+<!-- 2026-12-12 (owner): lore and ramayan now follow the slavic story format (lore without intro/outro; ramayan keeps its outro in bookends). For an old video of those niches, the config's old values are in format.legacy (style, minSec, maxSec, wordsMin, wordsMax) and lore's old intro/outro in legacyBookends: read them wherever this file says format or bookends. The scripts apply them themselves (scripts/lib.mjs legacyView). -->
+
 
 ---
 name: draft

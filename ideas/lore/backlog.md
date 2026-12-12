@@ -52,8 +52,8 @@ Recommended first: **Pandora** (universally known, two surprises, short solid so
 | Greek | Icarus | Why were they trapped at all? Daedalus's part in the Minotaur story. | Ovid, *Met.* 8; Apollodorus | Overlaps the Minotaur; do one, then the other |
 | Norse | Thor's short-handled hammer | Loki, as a fly, bit the smith's eyelid mid-forge; Loki's lips were sewn shut over the bet. | Prose Edda, *Skáldskaparmál* | Many objects in one story: keep to the hammer |
 | Norse | Baldr and the mistletoe | Everything swore not to harm him except mistletoe, thought too young to ask. | *Gylfaginning* 49 | Death of a god: tell with restraint |
-| Norse | Earthquakes | Loki, bound under the earth, flinches when the serpent's venom drips on him. | *Gylfaginning* 50 | |
-| Egyptian | Sekhmet | The goddess sent against humanity was stopped with beer dyed red to look like blood. | *Book of the Heavenly Cow* | Hathor/Sekhmet naming: check the translation |
+| Norse | Earthquakes → moved to gods-doomsday (loki-binding) | Loki, bound under the earth, flinches when the serpent's venom drips on him. | *Gylfaginning* 50 | |
+| Egyptian | Sekhmet → moved to gods-doomsday (sekhmet-destruction) | The goddess sent against humanity was stopped with beer dyed red to look like blood. | *Book of the Heavenly Cow* | Hathor/Sekhmet naming: check the translation |
 | Egyptian | Eye of Horus | Set tore out Horus's eye; its healing made it a sign of protection. | Several texts; versions differ | Must say "versions differ" |
 | Hindu | Shiva's blue throat | He drank the poison from the churning of the ocean to save the world. | Bhagavata Purana 8.7 | Names need `/pronounce` |
 

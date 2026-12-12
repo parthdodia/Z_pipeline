@@ -35,4 +35,8 @@ FinalCut/<NN>-<name>/
 | 23 | `23-baba/` | Why did Baba Yaga threaten to eat a girl, then give her fire? (`baba-yaga-v1.mp4`) | slavic | 80.3 s | 2026-12-07 | 2026-12-07 ([YouTube](https://youtube.com/shorts/KOTUlAf2E0I), [Instagram](https://www.instagram.com/p/Dgp4VTDOk7v/)) |
 | 24 | `24-aos/` | Why were the fairies who took children called "good"? (`aos-si-v1.mp4`) | slavic | 95.2 s | 2026-12-08 | 2026-12-08 ([YouTube](https://youtube.com/shorts/6_sfrS7HDQU), [Instagram](https://www.instagram.com/p/Dgsc5Ahuz8t/)) |
 | 25 | `25-chernobog/` | Chernobog's Whole Mythology Is One Sentence (`chernobog-v1.mp4`) | slavic | 81.6 s | 2026-12-10 | 2026-12-10 ([YouTube](https://youtube.com/shorts/9-Vd7mu-vOY), [Instagram](https://www.instagram.com/p/Dgxh52rOyK3/)) |
-| 26 | `26-leshy/` | The Leshy Can Wear Your Friend's Shape (`leshy-v1.mp4`) | slavic | 78.0 s | 2026-12-10 | (kit ready, not uploaded) |
+| 26 | `26-leshy/` | The Leshy Can Wear Your Friend's Shape (`leshy-v1.mp4`) | slavic | 78.0 s | 2026-12-10 | 2026-12-11 ([YouTube](https://youtube.com/shorts/e-JUUBJQeIM), [Instagram](https://www.instagram.com/reel/Dg0Kheouk8j/)) |
+| 27 | `27-baba/` | Sent to Baba Yaga for Fire (`baba-yaga-2-v1.mp4`; story-format remake of 23) | slavic | 74.6 s | 2026-12-11 | 2026-12-12 ([YouTube](https://youtube.com/shorts/9RbZRStV3Wg), [Instagram](https://www.instagram.com/p/Dg2t6IrukCE/)) |
+| 28 | `28-chernobog/` | Chernobog: The Black God Has No Story (`chernobog-2-v1.mp4`; story-format remake of 25) | slavic | 86.2 s | 2026-12-11 | not yet (kit awaiting gate 5) |
+| 29 | `29-aos/` | What Was in Mrs. Sullivan's Cradle? (`aos-si-2-v1.mp4`; story-format remake of 24) | slavic | 74.3 s | 2026-12-11 | not yet (kit awaiting gate 5) |
+| 30 | `30-mokosh/` | Mokosh, the Only Goddess on Vladimir's Hill (`mokosh-v1.mp4`) | slavic | 77.6 s | 2026-12-12 | not yet (kit awaiting gate 5) |

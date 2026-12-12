@@ -169,3 +169,63 @@ def apply(text: str, words: dict[str, dict], statuses: tuple[str, ...] = ("appro
         if n:
             text, used = new, used + [word]
     return text, used
+
+
+# ---------- years (owner, 2026-12-11) ----------
+# A year is read the way people say it, not as a count: 1538 -> "fifteen thirty-eight", the 1160s -> "the eleven
+# sixties", 1500 -> "fifteen hundred", 1905 -> "nineteen oh five", 1164-1168 -> "eleven sixty-four to eleven
+# sixty-eight". Only the text sent to the voice changes; the script and captions keep the digits.
+# A four-digit number from 1000 to 2099 counts as a year unless a count word follows it ("1500 years",
+# "1200 men") or it has a comma or decimal point ("1,500"); other numbers are left to the voice.
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+_COUNT_WORDS = ("years", "year", "people", "men", "women", "warriors", "soldiers", "ships", "miles", "kilometres", "kilometers",
+                "km", "times", "days", "nights", "verses", "lines", "words", "pages", "steps", "feet", "metres", "meters",
+                "horses", "cows", "cattle", "sons", "daughters", "wives", "gods", "heads", "arms", "eyes", "of")
+
+
+def _two(n: int) -> str:
+    if n < 20:
+        return _ONES[n]
+    t, o = divmod(n, 10)
+    return _TENS[t] + (f"-{_ONES[o]}" if o else "")
+
+
+def _plural(word: str) -> str:
+    """sixty -> sixties, hundred -> hundreds, ten -> tens, sixty-five -> sixty-fives."""
+    return word[:-1] + "ies" if word.endswith("y") else word + "s"
+
+
+def say_year(y: int, decade: bool = False) -> str:
+    hi, lo = divmod(y, 100)
+    if 2000 <= y <= 2009:
+        words = "two thousand" + (f" {_ONES[lo]}" if lo else "")
+        return _plural(words) if decade else words
+    if lo == 0:
+        words = "one thousand" if y == 1000 else f"{_two(hi)} hundred"
+    elif lo < 10:
+        words = f"{_two(hi)} oh {_ONES[lo]}"
+    else:
+        words = f"{_two(hi)} {_two(lo)}"
+    return _plural(words) if decade else words
+
+
+_YEAR = re.compile(r"(?<![\d,.$£€#])(1\d{3}|20\d{2})(?:\s*[-–]\s*(1\d{3}|20\d{2}|\d{2}))?(s?)(?![\w%]|[,.]\d)(?:(?=\s+(\w+))|)")
+
+
+def say_years(text: str) -> tuple[str, list[str]]:
+    """Return (text for the voice, the years written in it)."""
+    found: list[str] = []
+
+    def rep(m: re.Match) -> str:
+        a, b, s, nxt = m.group(1), m.group(2), m.group(3), m.group(4)
+        if not s and not b and nxt and nxt.lower() in _COUNT_WORDS:
+            return m.group(0)
+        found.append(m.group(0))
+        first = say_year(int(a), decade=bool(s) and not b)
+        if not b:
+            return first
+        end = int(b) if len(b) == 4 else int(a[:2] + b)
+        return f"{first} to {say_year(end, decade=bool(s))}"
+
+    return _YEAR.sub(rep, text), found

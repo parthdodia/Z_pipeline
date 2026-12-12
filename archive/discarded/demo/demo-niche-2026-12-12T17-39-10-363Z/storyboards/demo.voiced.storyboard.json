@@ -1,0 +1,224 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Pipeline smoke test",
+    "slug": "demo",
+    "niche": "demo",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0f172a",
+    "text": "#f8fafc",
+    "accent": "#22d3ee",
+    "fontFamily": "Inter, Arial, sans-serif",
+    "captionHighlight": "#facc15"
+  },
+  "audio": {
+    "voice": "assets/demo/voice.wav",
+    "music": null,
+    "musicVolume": 0.08,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "lang": "en-us",
+      "align": "whisper",
+      "whisperModel": "base.en"
+    }
+  },
+  "captions": [
+    {
+      "text": "Most",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "text": "people",
+      "start": 0.3,
+      "end": 0.62
+    },
+    {
+      "text": "edit",
+      "start": 0.62,
+      "end": 0.9
+    },
+    {
+      "text": "video",
+      "start": 0.9,
+      "end": 1.22
+    },
+    {
+      "text": "the",
+      "start": 1.22,
+      "end": 1.44
+    },
+    {
+      "text": "hard",
+      "start": 1.44,
+      "end": 1.62
+    },
+    {
+      "text": "way",
+      "start": 1.62,
+      "end": 1.92
+    },
+    {
+      "text": "One",
+      "start": 2.5,
+      "end": 2.78
+    },
+    {
+      "text": "idea",
+      "start": 2.78,
+      "end": 3.16
+    },
+    {
+      "text": "can",
+      "start": 3.16,
+      "end": 3.5
+    },
+    {
+      "text": "become",
+      "start": 3.5,
+      "end": 3.64
+    },
+    {
+      "text": "a",
+      "start": 3.64,
+      "end": 3.8
+    },
+    {
+      "text": "finished",
+      "start": 3.8,
+      "end": 4.04
+    },
+    {
+      "text": "short",
+      "start": 4.04,
+      "end": 4.36
+    },
+    {
+      "text": "Here",
+      "start": 5.0,
+      "end": 5.34
+    },
+    {
+      "text": "is",
+      "start": 5.34,
+      "end": 5.52
+    },
+    {
+      "text": "how",
+      "start": 5.52,
+      "end": 5.7
+    },
+    {
+      "text": "the",
+      "start": 5.7,
+      "end": 5.8
+    },
+    {
+      "text": "time",
+      "start": 5.8,
+      "end": 6.02
+    },
+    {
+      "text": "splits",
+      "start": 6.02,
+      "end": 6.34
+    },
+    {
+      "text": "up",
+      "start": 6.34,
+      "end": 6.6
+    },
+    {
+      "text": "Change",
+      "start": 7.133,
+      "end": 7.433
+    },
+    {
+      "text": "the",
+      "start": 7.433,
+      "end": 7.593
+    },
+    {
+      "text": "file",
+      "start": 7.593,
+      "end": 7.813
+    },
+    {
+      "text": "not",
+      "start": 8.073,
+      "end": 8.153
+    },
+    {
+      "text": "the",
+      "start": 8.153,
+      "end": 8.293
+    },
+    {
+      "text": "code",
+      "start": 8.293,
+      "end": 8.553
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Most people edit video the hard way.",
+      "durationSec": 2.5,
+      "visual": {
+        "type": "text",
+        "text": "Most people edit video the hard way",
+        "emphasis": "hard way"
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "One idea can become a finished short.",
+      "durationSec": 2.5,
+      "visual": {
+        "type": "stat",
+        "value": "1 idea",
+        "label": "becomes a finished short"
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "Here is how the time splits up.",
+      "durationSec": 2.1333,
+      "source": "Made-up numbers for the smoke test",
+      "visual": {
+        "type": "bars",
+        "title": "Minutes per stage",
+        "items": [
+          {
+            "label": "Script",
+            "value": 4
+          },
+          {
+            "label": "Voice",
+            "value": 2
+          },
+          {
+            "label": "Render",
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "Change the file, not the code.",
+      "durationSec": 2.0333,
+      "visual": {
+        "type": "text",
+        "text": "Change the file, not the code",
+        "emphasis": "file"
+      }
+    }
+  ]
+}

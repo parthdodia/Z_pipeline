@@ -55,7 +55,8 @@ where the twist is what the sources actually say.
 - Hook in the first 3 seconds, naming the being where it can.
 - **The loop (owner, 2026-12-10):** the last line leads straight back into the first, so the end flows into the
   replay without a seam and the video is watched to its end (see `script-guide.md` section 0).
-- One sourced fact named on screen when its line plays (the source line, see the style sheet).
+- No source citations on screen (owner, 2026-12-11): short one-row labels for names, places and time jumps only,
+  shown for about 3 seconds (style sheet).
 - The ending pays off the hook with what the source says happened.
 - No comment question in the narration (story format, owner 2026-12-10): the upload kit carries it, at the end
   of the YouTube description and the Instagram caption, and as the first comment.
@@ -75,6 +76,20 @@ its kit is made (the twist decides, not the cliché):
 | Mokosh | 🧵 | spinning, only if the dossier supports it; else ✨ |
 | Domovoy | 🏠 | the house spirit |
 | Chernobog | 🌑 | the "black god" in Helmold (no horns, no 😈) |
+
+## Thumbnail and title (owner, 2026-12-11; this niche only)
+Story-format videos sell the story, not a famous name. This replaces the publish skill's "catchy, famous,
+clickable" rule here; every other niche keeps that rule.
+- **Thumbnail text:** the strangest true moment of the story in 2-4 words, taken from the fact sheet, such as
+  `SHE CAME HOME|WITH A|*SKULL*` (Baba Yaga) or `NOT HER|*BABY*` (Aos Sí). It may give the hook's twist away,
+  because the video tells it in its first line. It must never promise anything the video does not show.
+- **Title:** adds the name the thumbnail leaves out, and never repeats the thumbnail's words, for example
+  "Sent to Baba Yaga for Fire" with the skull thumbnail.
+- **Picture:** the creature or the twist, never ordinary people (publish skill step 7). Leshy: scene 2, the
+  spirit filling the frame between the firs, not the traveller-and-friend hook painting.
+- **Look:** config `thumbnail.style` `griffy-fire` (owner, 2026-12-11): Griffy lettering, the starred word in
+  a fire gradient with a warm glow, cream lines; 16:9 text on a dark warm panel. Fixed sizes: one starred
+  word of up to about 6 letters, other lines up to about 13.
 
 ## Off-limits topics
 - Current politics of Russia, Ukraine, Belarus or the region (config `blockedTopics`); no modern

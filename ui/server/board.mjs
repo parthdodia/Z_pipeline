@@ -15,20 +15,20 @@ export const STAGES = [
   { key: "script", label: "Script", column: "script", gate: "script" }, // GATE 1
   { key: "names", label: "Names", column: "script" }, // a review line on the Script card; nothing waits on names
   // the storyboard plan (one scene and one painting per beat): built automatically after gate 1, no approval
-  { key: "storyboard", label: "Scene Planning", column: "scenes" },
-  { key: "art", label: "Scenes", column: "scenes", gate: "scenes" }, // GATE 2: character sheets + paintings
-  { key: "clips", label: "Clips", column: "clips", gate: "clips" }, // GATE 3: one clip per beat
-  { key: "fill", label: "Storyboard", column: "clips" }, // automatic after gate 3
+  { key: "storyboard", label: "Scene Planning", column: "plan" },
+  { key: "art", label: "Scenes", column: "art", gate: "scenes" }, // GATE 2: character sheets + paintings
+  { key: "clips", label: "Clips", column: "art", gate: "clips" }, // GATE 3: one clip per beat
+  { key: "fill", label: "Storyboard", column: "art" }, // automatic after gate 3
   { key: "voice", label: "Sound", column: "voice" },
   { key: "preview", label: "Preview", column: "voice", gate: "preview" }, // GATE 4
   { key: "final", label: "Final", column: "final" },
   { key: "kit", label: "Kit", column: "final", gate: "kit" }, // GATE 5
   { key: "uploaded", label: "Uploaded", column: "uploaded" },
 ];
-// six board columns (v3.0); "uploaded" is kept for the Uploaded page and hidden on the board
+// board columns, one per step again (owner, 2026-12-11; the five gates are unchanged); "uploaded" is kept for the Uploaded page and hidden on the board
 export const COLUMNS = [
-  { key: "idea", label: "Idea" }, { key: "script", label: "Script" }, { key: "scenes", label: "Scenes" },
-  { key: "clips", label: "Clips" }, { key: "voice", label: "Sound & Preview" }, { key: "final", label: "Final Kit" },
+  { key: "idea", label: "Idea" }, { key: "script", label: "Script" }, { key: "plan", label: "Scene Planning" },
+  { key: "art", label: "Art" }, { key: "voice", label: "Sound & Preview" }, { key: "final", label: "Final Kit" },
   { key: "uploaded", label: "Uploaded" },
 ];
 // the five gates, in order (Needs you groups by these)
@@ -98,7 +98,7 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
 
   // Videos made before v3.0 keep the rules they were made under (owner, 2026-12-08): the dossier, script and
   // names steps below are the pre-v3.0 ones for them (an approval gate each), word for word.
-  // (a storyboard with neither a script nor a fact sheet is an old demo or test video)
+  // (a storyboard with neither a script nor a fact sheet is an old test video)
   const legacy = isLegacyVideo(sc, ds) || (!sc && !ds && exists(sbRel(slug)));
 
   // Fact sheet (v3.0: no gate). Videos made before dossiers have a script and no fact sheet: skipped.
@@ -223,7 +223,7 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
       : legacy && !namesOk ? S("waiting", "Waits for every name to be approved (Names); Studio then builds the storyboard plan.")
       : S("todo", "No storyboard plan yet. It is built automatically after gate 1; if it did not run, build it on the Scene Planning card or with /storyboard.");
     else if (sc && !scriptOk) stages.storyboard = S("stale", "Out of date: the script is not approved (or changed). Approve the script; the plan then follows it.");
-    else if (sc && storyboardDrift(n, slug)) stages.storyboard = S("stale", "The plan's narration is from an older script. Update scene plan from script (Scene Planning).");
+    else if (sc && storyboardDrift(n, slug)) stages.storyboard = S("stale", "The narration is from an older script (or its punctuation changed): on the Storyboard card, update the words or remake the scene plan.");
     else { sbOk = true; stages.storyboard = S("done", `${sb.scenes?.length ?? 0} scenes planned`); }
 
     // Scenes: GATE 2 (character sheets are a pre-step, then the planned paintings, all approved in one grid)

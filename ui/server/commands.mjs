@@ -2,7 +2,7 @@
 // spawn (no shell). Nothing outside this list can run.
 import { join } from "node:path";
 import { existsSync } from "node:fs";
-import { uncheckedNames, isPlaceholder } from "../../scripts/lib.mjs";
+import { uncheckedNames, isPlaceholder, storyboardLabelProblems } from "../../scripts/lib.mjs";
 import {
   ROOT, HttpError, safePath, assertSlug, assertWord, assertSay, toRel,
 } from "./security.mjs";
@@ -24,8 +24,10 @@ const assertNiche = (n) => {
 const nicheOfStoryboard = (slug) => readJsonSafe(sbRel(slug))?.meta?.niche ?? null;
 
 /**
- * lanes: "render" (one at a time: voice, depth, preview, final), "pron" (one at a time, they
- * share pronunciations.json), "studio" (Remotion Studio, long-running), "check" (parallel).
+ * lanes: "render" (voice, depth, preview, final), "claude", "music": one job per video at a time, different
+ * videos in parallel (at most 3; previews and finals one at a time overall; see jobs.mjs canStart, owner
+ * 2026-12-11); "pron" (one at a time, they share pronunciations.json), "studio" (Remotion Studio,
+ * long-running), "check" (parallel).
  * `ctx.canRenderFinal(slug)` is supplied by the server (preview gate approved and current).
  */
 export const COMMANDS = {
@@ -113,6 +115,9 @@ export const COMMANDS = {
       if (planned) throw new HttpError(409, sc?.legacy
         ? `${planned} scenes still show planned pictures. Approve the art, then fill the storyboard (Storyboard card) before the voice.`
         : `${planned} scenes still show planned pictures. Approve the clips (gate 3); fill then runs automatically, before the voice.`);
+      // labels are checked before the voice (owner, 2026-12-12): the render refuses them anyway, after the voice run
+      const bad = storyboardLabelProblems(readJsonSafe(sbRel(a.slug))).filter((p) => p.level === "error");
+      if (bad.length) throw new HttpError(409, `Fix ${bad.length === 1 ? "this on-screen label" : `these ${bad.length} on-screen labels`} first (Storyboard card: edit the scene, or Shorten labels): ${bad.map((p) => `scene ${p.scene}: ${p.msg}`).join("; ")}`);
       // videos made before v3.0 keep their old rule (owner, 2026-12-08): every name is checked before the voice
       if (sc?.legacy) {
         const todo = uncheckedNames(sc.narration, n, a.slug);

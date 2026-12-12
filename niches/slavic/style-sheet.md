@@ -24,15 +24,18 @@ they are briefs for the storyboard plan, painted in this style, not a different 
 
 ## On-screen text
 - Short phrases in gold capitals, never full sentences. At most 8 words a scene (config).
-- **Context labels** on about two thirds of the scenes (the moment, time, place or who), true to the
-  dossier; the hook and the climax line stay clean (lore's rule).
+- **Context labels (owner, 2026-11-30; reworked 2026-12-11):** a one-row "chapter tag" (title at most 18
+  characters, caption at most 30) that shows for about 3 seconds and fades out. Only where it helps: names,
+  places, time jumps ("CENTURIES LATER", "KIEV, 980"), the moment ("THE SACRIFICE"). No source citations on screen; no quota. True to the source, never a new claim.
+  The hook and the climax line stay clean.
+  **Label rules (owner, 2026-12-12; storyboard skill):** a name, place, time or moment only; never a source
+  (book, author, chronicle, scholar, verse or page number); one idea per row (title the thing, caption what it
+  is); at most two names in a row; no full stops. Studio refuses a label that breaks them when it is typed.
 - **Names first:** a person or place the narration gives only by role gets its dossier name on screen
   where it first appears (title = the name, caption = who or where).
-- **The source line:** in the scene where the sourced fact is spoken, the source sits on screen, split
-  over title and caption within 8 words, e.g. title "AFANASYEV, TALE NO. 104", caption "VASILISA THE
-  BEAUTIFUL, 1855-63". The plan's longer source lines go in full in the upload kit's description.
-- **Reconstruction labels** (Veles, Mokosh, Chernobog): the scene that says "reconstruction" or
-  "scholars" carries it on screen too ("REBUILT IN 1974", "A 16TH-CENTURY ADDITION").
+- **No source line on screen** (owner, 2026-12-11; it was here for the 10-beat videos): the sources go in
+  full in the upload kit's description. A reconstruction may still be named in a short time label when the
+  narration says it ("REBUILT IN 1974", "16TH CENTURY").
 
 ## Captions
 - Uppercase serif, 3-4 words, current word highlighted in pale gold (theme from lore).

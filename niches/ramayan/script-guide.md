@@ -4,7 +4,7 @@ How to write a script for the Ramayan series on The Lore Scroll: a short that ta
 everyone knows from the Ramayana and gives the reason the text itself gives, usually a character's
 choice and the words they used to explain it.
 
-Version 3.0, 2026-12-08: the **10-beat format** (section 2) replaces the seven beats, the three Why hooks
+**Version 4.0, 2026-12-12: the story format (section 0) is the standard for new scripts.** Version 3.0, 2026-12-08: the **10-beat format** (section 2) replaces the seven beats, the three Why hooks
 and the seven ending shapes; the hook no longer has to be a Why question. Version 1.0, 2026-11-26, adapted from the lore guide (`niches/lore/script-guide.md`, v1.0). The
 short brief and series rules are in [`niche.md`](niche.md); the rules code checks are in
 [`config.json`](config.json). If this guide and either of those disagree, the config wins; fix the
@@ -13,6 +13,23 @@ guide.
 **How to use it:** pick a topic (section 1, ideas in [`ideas/ramayan/backlog.md`](../../ideas/ramayan/backlog.md)),
 fill in the worksheet (section 11), run `/research ramayan <slug>` (the fact sheet), then
 `/draft ramayan <slug>`. Check the draft against section 12 before you approve it.
+
+---
+
+## 0. The story format (owner, 2026-12-12): the standard for new scripts
+**New Ramayan scripts follow the slavic niche's rules** (config `format.style` `"story"`; the rules and the model
+are in `niches/slavic/script-guide.md` section 0; `/draft` step 4; `check-script` checks them). In short: open on the
+strangest true moment, with a person and a danger; tell what happened, in order, past tense; something new every
+two or three lines; no footnotes and no questions to the viewer in the voice (the kit carries the comment question);
+an ending that pays off the hook; a last line that loops straight back into the first. One paragraph per scene,
+6-10 paragraphs, 130-190 words. **No intro:** the hook is the first sound.
+**The outro stays (owner, 2026-12-12):** the voice step adds the tag "This is Ramayan: The Why." over the logo video
+after the last line, as on every Ramayan video; scripts never write it. The loop line still leads back into the hook.
+The Valmiki verse still goes on screen where it is spoken (config `verseOnScreen`); the hook is no longer a Why
+question about the story.
+Sections 1-13 below still give this niche's truth rules, sources, tone and voice details; wherever they ask for
+beats, hook options, a "you" beat or a spoken comment question, this section wins. They stay
+exactly as written for videos made before 2026-12-12, which keep their old format.
 
 ---
 
@@ -288,36 +305,13 @@ Its "They will say... The truth is..." verdict is the close this series has reti
 
 ## 11. Worksheet (copy this into the idea file before `/research`)
 
+The story format (section 0), the same worksheet as slavic. The facts, names and the story itself come
+from the fact sheet at `/research`; the old 10-beat worksheet is kept for old videos in
+`niches/ramayan/legacy-v2/script-guide.md` section 11.
 ```
-Figure:
-Mythology and source text (with section):
-Everyone knows (the famous moment):
-The choice (who decided what):
-The reason nobody knows:
-Who gives that reason in the text (speech or narration, ref):
-Who persuaded them, and with what argument (if anyone):
-Why it changes how you see them (the turn):
-Other versions (named: Ramcharitmanas, TV, folk) and how they differ:
-Named figures (max 4) and their roles:
-Names (the web check runs after the script):
-Beats (one line each, about 14 words, what happens):
-   1 Hook (the strangest true line, spoken):
-   2 Place:
-   3 Rule:
-   4 Stakes:
-   5 First reversal:
-   6 Evidence:
-   7 Quote / second reversal (the verse beat):
-   8 Consequence:
-   9 "You" beat:
-  10 Last line:
-The quote (the verse) and its source:
-The "you" beat:
-The closing line, and what it answers in beat 1:
-The comment question (spoken; asks for a story, not yes/no):
-Titles: claim / character / question:
-Cluster and character sheets (existing / new):
-(Lines marked "to verify" are leads for /research: the fact sheet checks them against the text.)
+Survives / later source / reconstruction (which is which):
+The sourced fact to name on screen (≤8 words, title + caption):
+The quote (oath, name, line) or "no quotable line survives":
 ```
 
 ### Example sketch: Kaikeyi (to verify at `/research`)

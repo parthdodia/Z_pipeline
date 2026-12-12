@@ -1,0 +1,32 @@
+{
+  "target": "birds",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/birds/1-20090610_0_ambience.wav",
+  "seconds": 14.0,
+  "cut": "loop of 14.0 s from 22.7 s",
+  "source": {
+    "title": "File:20090610 0 ambience.ogg",
+    "query": "dawn chorus",
+    "rank": 19,
+    "seconds": 123.4,
+    "mb": 3.5,
+    "page": "https://commons.wikimedia.org/wiki/File:20090610_0_ambience.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/20090610_0_ambience.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-author",
+      "PD-pdsounds.org"
+    ],
+    "author": "nille",
+    "credit": "http://www.pdsounds.org/audio/download/707/20090610_0.mp3 PDSounds description: http://www.pdsounds.org/sounds/20090610_0_ambience Transferred by F\u00e6",
+    "description": "Title forest ambience Artist nille Original mp3 data Length:2:03 minutes (4.71 MB) Format:MP3 Stereo 44kHz 320Kbps (CBR) User tags Ambience, ambient, ambient noise, Birds, crow, Forest, Insect, jungle in costa rica, Nature, raven, tree, Wind, wind noise, Woods Type Natural PDSounds record number 707",
+    "target": "birds",
+    "file": "20090610_0_ambience.ogg",
+    "downloadedAt": "2026-12-11T03:53:37.700Z",
+    "sha256": "43848c3eda5f42829f1033112c2a91ba3e5c91b79a0532fda264c9f59856d431"
+  }
+}

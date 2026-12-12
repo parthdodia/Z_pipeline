@@ -1,0 +1,26 @@
+{
+  "title": "File:Yellowstone sound library - Common Raven - 001.mp3",
+  "query": "raven call",
+  "rank": 2,
+  "seconds": 12.6,
+  "mb": 0.4,
+  "page": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Common_Raven_-_001.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Yellowstone_sound_library_-_Common_Raven_-_001.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "mime": "audio/mpeg",
+  "licence": "pd",
+  "licenceName": "Public domain",
+  "licenceUrl": null,
+  "pdTemplates": [
+    "PD-Layout",
+    "PD-USGov",
+    "PD-USGov/en",
+    "PD-USGov/layout"
+  ],
+  "author": "NPS/David Restivo",
+  "credit": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-raven.htm",
+  "description": "As the thermal features of Black Sand Basin bubble in the background, a raven calls to its mate and takes flight.",
+  "target": "crow",
+  "file": "Yellowstone_sound_library_-_Common_Raven_-_001.mp3",
+  "downloadedAt": "2026-12-11T04:15:24.760Z",
+  "sha256": "538acbc56806cf8f716c8c1cb91497a6ebf01904a64a497654f62eff797fbf13"
+}

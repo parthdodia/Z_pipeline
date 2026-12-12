@@ -42,6 +42,30 @@ export function loadNiche(name) {
   return { cfg };
 }
 
+/**
+ * The niche config as a video made before the niche's current rules sees it (owner, 2026-12-12: lore and ramayan
+ * moved to the slavic story format; old videos keep the rules they were made under): format.legacy's values over
+ * the format, and the old intro/outro (legacyBookends) as bookends. A config without them is returned as it is.
+ */
+export function legacyView(cfg) {
+  if (!cfg) return cfg;
+  const out = structuredClone(cfg);
+  if (out.format?.legacy) out.format = { ...out.format, ...out.format.legacy };
+  if (!out.bookends && out.legacyBookends) out.bookends = out.legacyBookends;
+  return out;
+}
+
+/**
+ * Whether a storyboard belongs to a video made before its niche's current rules: its script has hook options
+ * (pre-v3.0), or it has no script and no v3.0 fact sheet (an old test or a long-dossier video).
+ */
+export function isLegacyStoryboard(niche, slug) {
+  const sc = join(ROOT, "ideas", niche, `${slug}.script.md`);
+  if (existsSync(sc)) return isLegacyScript(parseScript(sc));
+  const ds = join(ROOT, "ideas", niche, `${slug}.sources.md`);
+  return !(existsSync(ds) && parseDossier(ds).factSheet);
+}
+
 // ---------- text helpers ----------
 export const fixQuotes = (s) => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
 export const words = (text) =>
@@ -418,4 +442,75 @@ export function report(label, errors, warnings, okLine) {
   for (const e of errors) console.log(`ERROR ${e}`);
   if (errors.length) { console.log(`\n${label}: ${errors.length} error(s). Fix before continuing.`); process.exit(1); }
   console.log(`\nOK  ${okLine}${warnings.length ? `, ${warnings.length} warning(s)` : ""}`);
+}
+
+// ---------- on-screen labels (owner, 2026-12-11 length; 2026-12-12 rules) ----------
+// A label is a one-row chapter tag (title, optional caption) shown ~3 s: a name, a place, a time or the moment.
+// Never a source (book, author, chronicle, scholar, verse number); no lists of more than two names; no sentences.
+// A Sanskrit verse (Devanagari) has its own setting and is not a label. Used by validate-storyboard.mjs, the voice
+// step's pre-check and Studio's scene editor, so a label is refused when it is typed, not at the render.
+export const LABEL_MAX = { title: 18, caption: 30 };
+const LABEL_TYPES = ["painting", "clip", "scene", "image", "figure"];
+const SOURCE_TERMS = /\b(chronicles?|chronicler'?s?|chronica|scholars?'?s?|translat\w*|edition|manuscripts?|according to|the text|sources?|codex|folio|quoted|wrote|writes)\b/i;
+const CITATION = /\b[IVXLC]+\.\d+\b|\b\d+\.\d+\b|\bPP?\.\s?\d+|§/i;
+const ABBREV = /\b(MRS?|MS|ST|DR|MT|C)\.$/i;
+export const isLabelScene = (s) => !s.clip && LABEL_TYPES.includes(s.visual?.type);
+export const isDevanagari = (t) => /[ऀ-ॿ]/.test(t);
+
+/**
+ * Problems with one scene's title and caption: [{ level: "error"|"warn", field, msg }].
+ * `sourceOnly`: words that appear in the fact sheet's Sources list but nowhere in the story (author and
+ * translator names, book titles); a label using one is probably a citation (a warning: it may be a real name).
+ */
+export function labelProblems(visual, { sourceOnly = new Set() } = {}) {
+  const out = [];
+  const t = String(visual?.title ?? "").trim(), c = String(visual?.caption ?? "").trim();
+  if (isDevanagari(t + c)) return out;
+  for (const [field, text] of [["title", t], ["caption", c]]) {
+    if (!text) continue;
+    const max = LABEL_MAX[field];
+    if (text.length > max) out.push({ level: "error", field, msg: `${field} "${text}" is ${text.length} characters; one row holds ${max}: ${field === "title" ? "shorten it (a name, place or time)" : "shorten it, or leave it out"}` });
+    if (SOURCE_TERMS.test(text) || CITATION.test(text))
+      out.push({ level: "error", field, msg: `${field} "${text}" looks like a source citation; sources go in the description, never on screen (a label is a name, place, time or moment)` });
+    else {
+      const hit = (text.match(/[A-Za-z][A-Za-z'-]{3,}/g) ?? []).find((w) => sourceOnly.has(w.toLowerCase().replace(/'s$/, "")));
+      if (hit) out.push({ level: "warn", field, msg: `${field} "${text}": "${hit}" appears only in the fact sheet's Sources (an author or book?); a label is a name, place, time or moment, never a source` });
+    }
+    const items = text.split(/\s*(?:,|;|&|\bAND\b)\s*/i).filter(Boolean);
+    if (items.length >= 3) out.push({ level: "error", field, msg: `${field} "${text}" lists ${items.length} things; at most two in a row (split them over title and caption, or name the one the picture shows)` });
+    if (/[.!]$/.test(text) && !ABBREV.test(text) || /[.!?]\s+\S/.test(text.replace(/\b(MRS?|MS|ST|DR|MT|C)\.\s/gi, "")))
+      out.push({ level: "warn", field, msg: `${field} "${text}" reads like a sentence; a label is a tag (no full stops)` });
+  }
+  return out;
+}
+
+/** Words in a fact sheet's Sources list that its story and the narration never use (author names, book titles). */
+export function sourceOnlyWords(dossierPath, narration = "") {
+  if (!dossierPath || !existsSync(dossierPath)) return new Set();
+  const d = parseDossier(dossierPath);
+  const story = `${d.title} ${d.story.join(" ")} ${(d.characters ?? []).join(" ")} ${narration}`.toLowerCase();
+  const out = new Set();
+  for (const s of d.sources) for (const w of String(s.text).replace(/https?:\/\/\S+/g, "").match(/\b[A-Z][A-Za-z'-]{3,}/g) ?? []) {
+    const k = w.toLowerCase().replace(/'s$/, "");
+    if (!story.includes(k)) out.add(k);
+  }
+  return out;
+}
+
+/** A video already uploaded keeps its labels (they only warn). */
+export function isUploaded(niche, slug) {
+  try {
+    const st = join(ROOT, "ideas", niche ?? "", `${slug}.status.json`);
+    return existsSync(st) && !!JSON.parse(readFileSync(st, "utf8")).uploaded;
+  } catch { return false; }
+}
+
+/** Every label problem in a storyboard: [{ scene, level, field, msg }]; errors become warnings once uploaded. */
+export function storyboardLabelProblems(sb) {
+  const n = sb?.meta?.niche, slug = sb?.meta?.slug;
+  const narration = (sb?.scenes ?? []).map((s) => s.narration ?? "").join(" ");
+  const sourceOnly = n && slug ? sourceOnlyWords(join(ROOT, "ideas", n, `${slug}.sources.md`), narration) : new Set();
+  const uploaded = n && slug ? isUploaded(n, slug) : false;
+  return (sb?.scenes ?? []).filter(isLabelScene).flatMap((s) => labelProblems(s.visual, { sourceOnly })
+    .map((p) => ({ scene: s.id, ...p, level: uploaded ? "warn" : p.level })));
 }

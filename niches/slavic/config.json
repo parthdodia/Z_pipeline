@@ -74,6 +74,9 @@
       "invasion"
     ]
   },
+  "thumbnail": {
+    "style": "griffy-fire"
+  },
   "music": {
     "file": "niches/lore/music/lore-ambience.wav",
     "volume": 0.1,

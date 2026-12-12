@@ -7,7 +7,15 @@ import { GildedPilot, PILOT_FRAMES } from "./shorts/gilded/GildedPilot";
 import { AngularPilot, ANGULAR_FRAMES } from "./shorts/gilded/AngularPilot";
 import { RamayanOutro, OUTRO_FPS, OUTRO_FRAMES } from "./shorts/ramayan-outro/RamayanOutro";
 import { RamayanManuscript, MANUSCRIPT_FPS, MANUSCRIPT_FRAMES } from "./shorts/ramayan-outro/RamayanManuscript";
-import demo from "../../storyboards/demo.storyboard.json";
+
+// What Remotion Studio shows before a storyboard is passed with --props (every real render passes one; the
+// demo niche that used to fill this was removed on 2026-12-12).
+const placeholder: Storyboard = {
+  version: "1.0",
+  meta: { title: "No storyboard", slug: "placeholder" },
+  theme: { background: "#0b0805", text: "#e8d3a8", accent: "#d9a85a" },
+  scenes: [{ id: "placeholder", narration: "", durationSec: 3, visual: { type: "text", text: "Pass a storyboard with --props" } }],
+};
 
 // Size, fps and length all come from the storyboard, so any storyboard renders
 // without touching this file.
@@ -38,7 +46,7 @@ export const Root = () => (
     fps={30}
     width={1080}
     height={1920}
-    defaultProps={demo as Storyboard}
+    defaultProps={placeholder}
     calculateMetadata={calculateMetadata}
   />
   </>

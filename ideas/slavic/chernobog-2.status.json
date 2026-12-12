@@ -1,0 +1,148 @@
+{
+  "slug": "chernobog-2",
+  "niche": "slavic",
+  "title": "The Black God Has No Story",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-11T16:47:40.937Z",
+      "hash": "sha1:b4ebe3de5ec6d42915f6789bc96efa1f99e8f5fe",
+      "basis": "sha1:0c992c8ac1a5264e66d93756cf843d3995965923"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-shadow.png": "approved",
+        "scene-2-feast-bowl.png": "approved",
+        "scene-3-curse-bowl.png": "approved",
+        "scene-4-fortune-fields.png": "approved",
+        "scene-5-helmold-writes.png": "approved",
+        "scene-6-quote-ink.png": "approved",
+        "scene-7-nothing-clearing.png": "approved",
+        "scene-8-print-shop.png": "approved",
+        "scene-9-horned-page.png": "approved",
+        "scene-10-bowl-last.png": "approved"
+      },
+      "sheets": {
+        "helmold": "helmold-sheet-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-shadow.mp4": "approved",
+        "clip-scene-10-bowl-last.mp4": "approved",
+        "clip-scene-2-feast-bowl.mp4": "approved",
+        "clip-scene-3-curse-bowl.mp4": "approved",
+        "clip-scene-4-fortune-fields.mp4": "approved",
+        "clip-scene-5-helmold-writes.mp4": "approved",
+        "clip-scene-6-quote-ink.mp4": "approved",
+        "clip-scene-7-nothing-clearing.mp4": "approved",
+        "clip-scene-8-print-shop.mp4": "approved",
+        "clip-scene-9-horned-page.mp4": "approved"
+      },
+      "approvedAt": "2026-12-11T16:47:53.191Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-11T16:47:47.255Z",
+      "files": [
+        "scene-1-hook-shadow.png",
+        "scene-2-feast-bowl.png",
+        "scene-3-curse-bowl.png",
+        "scene-4-fortune-fields.png",
+        "scene-5-helmold-writes.png",
+        "scene-6-quote-ink.png",
+        "scene-7-nothing-clearing.png",
+        "scene-8-print-shop.png",
+        "scene-9-horned-page.png",
+        "scene-10-bowl-last.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-11T16:47:53.191Z",
+      "files": [
+        "clip-scene-1-hook-shadow.mp4",
+        "clip-scene-10-bowl-last.mp4",
+        "clip-scene-2-feast-bowl.mp4",
+        "clip-scene-3-curse-bowl.mp4",
+        "clip-scene-4-fortune-fields.mp4",
+        "clip-scene-5-helmold-writes.mp4",
+        "clip-scene-6-quote-ink.mp4",
+        "clip-scene-7-nothing-clearing.mp4",
+        "clip-scene-8-print-shop.mp4",
+        "clip-scene-9-horned-page.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-11T17:53:49.476Z",
+      "hash": "sha1:b33881a0f48bcd96df64d5131a74db0b506bb072"
+    },
+    "kit": {
+      "approvedAt": "2026-12-12T18:09:49.114Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-11T16:41:47.182Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T16:47:40.941Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T16:47:40.967Z",
+      "event": "names already checked in this niche, reused: Slavs, Helmold, Chernobog",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T16:47:41.256Z",
+      "event": "checking Bosau on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T16:47:47.255Z",
+      "event": "gate 2: scenes approved (10 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T16:47:53.191Z",
+      "event": "gate 3: clips approved (10)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T16:48:27.401Z",
+      "event": "Claude names run ok ($0.27), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-11T16:48:30.772Z",
+      "event": "music approved: music-slavic-score-s9241.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T17:53:49.478Z",
+      "event": "preview approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-11T21:19:21.623Z",
+      "event": "Claude publish run ok ($0.55), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T18:09:49.115Z",
+      "event": "kit approved",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "names": "3a84820c-66a0-4064-9bfb-ef65795567c8",
+    "publish": "2fb05cba-5889-4cd4-b11c-48a6d24aeea3"
+  },
+  "music": {
+    "approved": {
+      "file": "music-slavic-score-s9241.wav",
+      "approvedAt": "2026-12-11T16:48:30.772Z"
+    }
+  }
+}

@@ -101,7 +101,12 @@ summary so the owner can change it.
    accepts more than 5 in a caption). With a verse block: the English first line stays first (the
    caption is cut after a line or two), then the verse block, then the rest.
 7. **Thumbnail.** Pick the painting that best sells the story (from `art/videos/<slug>/`, the
-   version the video uses), with faces and the key object in its upper half: the script puts the text
+   version the video uses). **The picture is the hook (owner, 2026-12-11):** show the lore's main character
+   (the creature, god or witch the video is about) big in the frame, face clear and ideally looking out at
+   the viewer, or the main twist or mystery itself (Baba Yaga holding out the glowing skull; the changeling
+   in the cradle; the Leshy filling the frame between the firs). Never pick a scene of ordinary people doing
+   something ordinary (a traveller on a path, a man pulling on a boot), even when it carries the hook.
+   Faces and the key object go in its upper half: the script puts the text
    between about 55% and 79% of the height, where the phone grids can show it (owner, 2026-11-27:
    text at the very bottom was hidden by the views label and YouTube's crop).
    **Thumbnail text (owner's rule, 2026-11-23): catchy, famous, clickable.** Use 2-4 words people
@@ -115,12 +120,27 @@ summary so the owner can change it.
    - Still true to the video: name what the video is about and never promise something it does
      not deliver (the famous phrase is fine when the video itself uses it, as Pandora's hook
      asks "why did she open the box?").
+   - **Story-format niches (slavic; lore and ramayan from 2026-12-12; owner, 2026-12-11) use their own rule instead:** the strangest true
+     moment in 2-4 words (`SHE CAME HOME|WITH A|*SKULL*`), and a title that adds the name without
+     repeating the thumbnail. See the niche's `niche.md`, section "Thumbnail and title".
    - Wrap the one key word in stars. Add `--name` only if the main character's name is not
      already in the text.
    Propose the painting and text to me in one line (with one alternative), then run:
    `.venv/Scripts/python.exe scripts/publish/make_thumbnail.py <painting.png> FinalCut/<NN>-<name> --lines "LINE|*BIG WORD*|LINE" [--name <MAIN CHARACTER>]`
    Look at both thumbnails yourself: nothing cut off, no face or key object covered, and readable at
-   phone-grid size (about 310 px wide; Studio's Kit card shows it). Prefer 2-3 words: fewer words are bigger.
+   phone-grid size (about 310 px wide; Studio's Kit card shows it).
+   **One standard text size (owner, 2026-12-11):** the script never shrinks or enlarges text to fit, so
+   every thumbnail on the channel looks the same. At most 3 lines and one starred line; stars go around a
+   whole line, never a word inside one. Text that is too long is refused, not shrunk: shorten it or split
+   it with `|` (`SHE CAME HOME|WITH A|*SKULL*`).
+   **Style per niche (owner, 2026-12-11):** the script reads the niche's config `thumbnail.style` through the
+   kit folder's `video.json` (`--style` overrides it):
+   - `cinzel-gold` (the default): Cinzel, white-to-yellow starred word, gold lines. Vertical 150 / 96 / 80 px
+     (starred word / other lines / `--name`), 16:9 116 / 74 / 62: about 8 letters starred, 13 per line.
+   - `griffy-fire` (slavic, lore): Griffy (`renderer/public/fonts/griffy`, SIL OFL), the starred word in a fire
+     gradient with a warm glow, cream lines, dark outline and drop shadow; 16:9 text on a dark warm panel
+     fading into the painting. Vertical 260 / 106 / 88 px, 16:9 200 / 76 / 66: Griffy is wide, so the
+     starred word holds about 6 letters (FACE, SKULL, BABY); other lines about 13.
 7b. **Music credit (CC BY samples; owner, 2026-11-30).** Read the sidecar `.json` of the video's music
    (`renderer/public/assets/<slug>/<audio.music>.json`). When it has a `credit` (e.g. the tabla samples:
    `Tabla samples: "Tabla strokes dataset" by Subodh Deolekar (Zenodo, DOI 10.5281/zenodo.4327350), CC BY 4.0.`),

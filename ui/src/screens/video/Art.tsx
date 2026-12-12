@@ -48,6 +48,8 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
   // videos made before v3.0 keep their old approvals here (owner, 2026-12-08): the plan approval, each character,
   // painting and clip approved, then the art set. New videos: the two gates.
   const legacy = !!v.legacy;
+  // one take (format.camera "one-take"; owner, 2026-12-12): clips are transitions between two paintings
+  const oneTake = v.nicheInfo?.camera === "one-take";
   // v3.0: no plan approval; the plan only has to exist and match the approved script
   const planNotApproved = legacy
     ? (!v.ok.scriptOk ? "Approve the script first" : !v.storyboard ? "Build the storyboard plan first (Scene Planning)" : plan && !v.ok.sbOk ? "Approve the storyboard plan first (Scene Planning)" : null)
@@ -351,17 +353,21 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         {plan ? (
           clipRows.length ? (
             <table className="t">
-              <thead><tr><th></th><th>Painting</th><th>Scene</th><th>What the clip shows</th><th>Clips</th></tr></thead>
+              <thead><tr><th></th><th>Painting</th>{oneTake && <th>Lands on</th>}<th>Scene</th><th>What the clip shows</th><th>Clips</th></tr></thead>
               <tbody>{clipRows.map((row: any) => (
                 <tr key={row.id}>
                   <td><input type="checkbox" checked={pick.includes(row.painting)} onChange={() => toggle(row.painting)} aria-label={`Animate ${row.id}`} /></td>
                   <td><img className="sb-thumb" src={media(`art/videos/${slug}/${row.painting}`)} alt="" loading="lazy" onClick={() => setZoom({ src: media(`art/videos/${slug}/${row.painting}`), list: clipRows.map((x: any) => media(`art/videos/${slug}/${x.painting}`)) })} /></td>
+                  {oneTake && <td className="small">{row.nextApproved
+                    ? <img className="sb-thumb" src={media(`art/videos/${slug}/${row.nextApproved}`)} alt={`ends on ${row.next}`} title={`The clip ends on painting ${row.next}`} loading="lazy" />
+                    : <span className="faint">{row.next ? `${row.next} (not approved)` : "no transition"}</span>}
+                    {row.transition && <div><span className="badge plain">{row.transition}</span></div>}</td>}
                   <td><code>{row.id}</code></td>
                   <td className="small" style={{ maxWidth: 420 }}>
                     {row.animate ?? <em className="faint">{writingBriefs ? "Writing the brief…" : "No brief yet: use Write briefs above, or Edit brief."}</em>}
                     <div><button className="small" onClick={() => setBrief({ id: row.id, scene: row.scenes[0], text: row.animate ?? "" })}>Edit brief</button></div>
                   </td>
-                  <td className="small">{row.made.length ? row.made.map((c: any) => <div key={c.file} className="mono">{c.file}{c.approved ? " ✓" : ""}</div>) : <span className="faint">none</span>}</td>
+                  <td className="small">{row.made.length ? row.made.map((c: any) => <div key={c.file} className="mono">{c.file}{c.approved ? " ✓" : ""}</div>) : row.animated ? <span className="badge ok" title="Your pick: no AI clip; the painting is animated in the renderer (camera, depth, ripple). 0 credits.">Animated painting</span> : <span className="faint">none</span>}</td>
                 </tr>
               ))}</tbody>
             </table>
@@ -403,6 +409,18 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
               <div className="meta">
                 <div className="row"><span className="mono file-name">{c.file}</span>
                   <button className="small right" title="Open full screen; ‹ › step through the clips" onClick={() => setZoom({ src: media(c.path, c.mtime), list: clips.map((x) => media(x.path, x.mtime)) })}>⤢ Open</button></div>
+                {oneTake && (() => {
+                  // one take: each clip is a transition between two paintings; show the pair it must join
+                  const it = (plan?.items ?? []).find((i: any) => new RegExp(`^clip-scene-${i.id}(?:-v\\d+)*\\.mp4$`, "i") /* plan ids are [0-9a-z-] only (schema) */.test(c.file));
+                  return it?.approved ? (
+                    <div className="row small" style={{ gap: 6 }} title="One take: this clip starts on the first painting and must land on the second">
+                      <img className="sb-thumb" src={media(`art/videos/${slug}/${it.approved}`)} alt={`from ${it.id}`} loading="lazy" />
+                      <span>→</span>
+                      {it.nextApproved ? <img className="sb-thumb" src={media(`art/videos/${slug}/${it.nextApproved}`)} alt={`to ${it.next}`} loading="lazy" /> : <span className="faint">{it.next ?? "?"}</span>}
+                      {it.transition && <span className="badge plain">{it.transition}</span>}
+                    </div>
+                  ) : null;
+                })()}
                 {c.frames && <img src={media(c.frames, c.mtime)} alt={`${c.file} frames`} loading="lazy" style={{ aspectRatio: "auto", cursor: "zoom-in" }} onClick={() => setZoom({ src: media(c.frames, c.mtime), list: clips.filter((x) => x.frames).map((x) => media(x.frames, x.mtime)) })} />}
                 {!c.inAssets && <div className="callout stale small">Not in renderer/public/assets/{slug}/; fetch it with scripts/art/fetch_clip.mjs.</div>}
                 <div className="row actions">
@@ -414,6 +432,20 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                   <EditImage v={v} niche={niche} slug={slug} target={`clip:${c.file}`} label={c.file} initial={{ clips: 1 }} />
                   <button className="small" onClick={() => setAside(c.file)}>Set aside</button>
                 </div>
+              </div>
+            </div>
+          ))}
+          {/* planned clips the owner replaced with an animated painting (owner, 2026-12-12): their preview, beside the clips */}
+          {(plan?.items ?? []).filter((i: any) => i.animated).map((i: any) => (
+            <div key={i.animated} className="painting card approved">
+              <div className="media">
+                <video controls muted loop preload="metadata" src={media(i.animated)} style={{ width: "100%", aspectRatio: "9 / 16", background: "#000", display: "block" }} />
+                <span className="badge ok">animated painting</span>
+              </div>
+              <div className="meta">
+                <div className="row"><span className="mono file-name">scene-{i.id}</span>
+                  <button className="small right" title="Open full screen" onClick={() => setZoom({ src: media(i.animated), list: [media(i.animated)] })}>⤢ Open</button></div>
+                <div className="small muted">Your pick instead of an AI clip: the approved painting with a camera push-in, depth and moving sky, made in the renderer (0 credits). It is in the storyboard as a kept scene; the preview fades in and out only because it was rendered on its own.</div>
               </div>
             </div>
           ))}
