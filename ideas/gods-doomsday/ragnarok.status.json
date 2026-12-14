@@ -1,13 +1,84 @@
 {
   "slug": "ragnarok",
   "niche": "gods-doomsday",
-  "title": "The Wolf Will Swallow the Sun: The Norse Doomsday",
+  "title": "Ragnarok: The Gods' Doomsday",
   "archived": false,
   "gates": {
     "script": {
-      "approvedAt": "2026-12-12T21:10:54.499Z",
+      "approvedAt": "2026-12-14T17:35:32.242Z",
       "hash": "sha1:ef45a56d25cf4bd7c8b996b3f7ac9961ae22a224",
       "basis": "sha1:e7559d344b3a34356eba9d613999e870ae410a36"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-wolves.png": "approved",
+        "scene-2-fetters.png": "approved",
+        "scene-3-jaws.png": "approved",
+        "scene-4-surt.png": "approved",
+        "scene-5-vigrid.png": "approved",
+        "scene-6-thor.png": "approved",
+        "scene-7-vidar.png": "approved",
+        "scene-8-fire.png": "approved",
+        "scene-9-green.png": "approved"
+      },
+      "sheets": {
+        "fenris-wolf": "fenris-wolf-sheet-v1.png",
+        "surt": "surt-sheet-v1.png",
+        "odin": "odin-sheet-v1.png",
+        "thor": "thor-sheet-v1.png"
+      },
+      "wardrobes": {
+        "thor": "thor-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-wolves.mp4": "approved",
+        "clip-scene-2-fetters.mp4": "approved",
+        "clip-scene-3-jaws.mp4": "approved",
+        "clip-scene-4-surt.mp4": "approved",
+        "clip-scene-5-vigrid.mp4": "approved",
+        "clip-scene-6-thor.mp4": "approved",
+        "clip-scene-7-vidar.mp4": "approved",
+        "clip-scene-8-fire.mp4": "approved",
+        "clip-scene-9-green.mp4": "approved"
+      },
+      "approvedAt": "2026-12-13T19:03:16.777Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-12T21:44:38.747Z",
+      "files": [
+        "scene-1-hook-wolves.png",
+        "scene-2-fetters.png",
+        "scene-3-jaws.png",
+        "scene-4-surt.png",
+        "scene-5-vigrid.png",
+        "scene-6-thor.png",
+        "scene-7-vidar.png",
+        "scene-8-fire.png",
+        "scene-9-green.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-13T19:03:16.777Z",
+      "files": [
+        "clip-scene-1-hook-wolves.mp4",
+        "clip-scene-2-fetters.mp4",
+        "clip-scene-3-jaws.mp4",
+        "clip-scene-4-surt.mp4",
+        "clip-scene-5-vigrid.mp4",
+        "clip-scene-6-thor.mp4",
+        "clip-scene-7-vidar.mp4",
+        "clip-scene-8-fire.mp4",
+        "clip-scene-9-green.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-14T18:12:01.932Z",
+      "hash": "sha1:3d4403760670ce8e2efdd9373de552b4cab0c708",
+      "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-14T18:42:49.574Z"
     }
   },
   "history": [
@@ -75,6 +146,136 @@
       "at": "2026-12-12T21:26:17.538Z",
       "event": "Claude art run ok ($1.93), claude-opus-5-5; 60 credits spent",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-12T21:40:13.633Z",
+      "event": "Claude art run ok ($2.66), claude-opus-5-5; 184 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-12T21:44:38.747Z",
+      "event": "gate 2: scenes approved (9 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-13T18:36:00.368Z",
+      "event": "Claude art run ok ($0.72), claude-sonnet-5-5; 70 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-13T18:41:23.517Z",
+      "event": "Claude art run ok ($0.54), claude-sonnet-5-5; 70 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-13T19:03:04.416Z",
+      "event": "Claude art run ok ($0.91), claude-sonnet-5-5; 490 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-13T19:03:16.777Z",
+      "event": "gate 3: clips approved (9)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-13T19:03:16.999Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-13T19:04:01.478Z",
+      "event": "Claude fill run ok ($0.41), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T03:26:33.917Z",
+      "event": "storyboard visuals edited (fetters); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T03:26:34.089Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T03:26:57.815Z",
+      "event": "storyboard visuals edited (heaven); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T03:26:57.916Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T03:27:08.984Z",
+      "event": "storyboard visuals edited (vigrid); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T03:27:09.082Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T03:27:24.285Z",
+      "event": "storyboard visuals edited (vidar); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T03:27:24.388Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T04:32:15.168Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T04:32:21.151Z",
+      "event": "storyboard words updated from the script (8 scenes: fetters, jaws, heaven, vigrid, thor, vidar, fire, green); run voice again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T04:53:27.343Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T04:53:29.981Z",
+      "event": "storyboard words updated from the script (2 scenes: vidar, green); run voice again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T17:35:32.249Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T17:35:46.876Z",
+      "event": "music approved: music-norse-score-s3626-95s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T18:12:01.935Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T18:15:08.481Z",
+      "event": "Claude publish run ok ($0.62), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T18:32:45.670Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T18:42:49.574Z",
+      "event": "kit approved",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -82,12 +283,18 @@
     "draft": "4afa2384-a230-4bd2-9d53-8a701a961e96",
     "names": "b0a4aba5-15a5-4adc-b8bf-e57a7a8f0e99",
     "storyboard": "57a7734b-8e1e-4ff4-b2f8-a2d46cdf54a5",
-    "art": "381dcee8-c44e-4967-b74d-d31a6d3f3605"
+    "art": "4511046c-03a3-4af7-ad18-05c1a5c9c7d9",
+    "fill": "4ec09161-6f27-474a-949d-826f283dccfd",
+    "publish": "a87a2f15-cdfd-4ddd-8b5a-90374a3f17c1"
   },
   "music": {
-    "style": "norse"
+    "style": "norse",
+    "approved": {
+      "file": "music-norse-score-s3626-95s.wav",
+      "approvedAt": "2026-12-14T17:35:46.876Z"
+    }
   },
   "credits": {
-    "spent": 60
+    "spent": 874
   }
 }

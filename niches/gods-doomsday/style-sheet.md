@@ -14,6 +14,11 @@ creatures painted from the texts, never from any film's designs.
   no seam. Paintings are planned as a sequence, each reachable from the one before.
 - The camera holds, makes one fast move on an action word of the narration, and holds again. A painting may
   cut once to a punch-in (an eye, a hand, an object): at most two framings per painting.
+- On a painting, the hold is a slow push toward the scene's subject with depth (owner, 2026-12-13); the clip then
+  carries the camera to the next painting and settles onto it. No jolts: every move eases in and out.
+- The picture changes with the words (owner, 2026-12-14): each clip turns into the next painting exactly on the
+  next scene's first word (its `seam`). So each scene shows the previous clip arriving on its painting, the
+  dolly hold, then its own clip's action carrying over into the next scene.
 - Details: `docs/prd-gods-doomsday-camera-style.md`.
 
 ## Hook

@@ -25,6 +25,9 @@ video.json (its "niche"), or --style:
   griffy-fire  Griffy (renderer/public/fonts/griffy, SIL OFL) for folklore niches (slavic); the big word in
                a fire gradient (yellow, orange, red) with a warm glow, cream lines, a dark outline and drop
                shadow; 16:9 text on a dark warm panel that fades into the painting on the right.
+Series mark (optional, unused: the owner chose caption-only thumbnails, 2026-12-14): config `thumbnail.mark` {"text", "edge"}
+or --mark / --mark-edge: a small fixed line in wide-spaced steel capitals (Cinzel) just above the caption, the
+same on every thumbnail of the series. edge "green" adds a faint cold-green glow. --no-mark leaves it out.
 """
 from __future__ import annotations
 
@@ -43,6 +46,9 @@ FIRE = ((255, 255, 255), (255, 205, 60))
 WHITE = ((255, 255, 255), (230, 220, 200))
 EMBER = ((255, 236, 150), (255, 150, 30), (200, 50, 10))   # griffy-fire big word, top to bottom
 CREAM = ((250, 236, 205), (250, 236, 205))
+STEEL = ((236, 240, 245), (150, 158, 170), (252, 253, 255), (105, 112, 124))   # the series mark, chrome bands
+MARK_SIZE = {"v": 54, "w": 34}
+MARK_GLOW = {"green": ((70, 210, 120), 0.35, 1.1)}
 
 # The standard sizes per style (owner, 2026-12-11): (big word, other lines, name line) in px, and the outline
 # as a share of the size (None: the cinzel ratios). Text too long for them is refused, never shrunk.
@@ -140,6 +146,24 @@ def build_lines(spec: str, name: str | None, style: dict, which: str) -> list[Li
     return lines
 
 
+def mark_line(style: dict, which: str) -> Line | None:
+    """The series mark (owner, 2026-12-14) as a line: steel capitals, wide letter spacing, a thin dark outline."""
+    m = style.get("mark")
+    if not m or not m[0]:
+        return None
+    return Line(m[0].upper(), MARK_SIZE[which], STEEL, 0.22, 0.07, MARK_GLOW.get(m[1] or ""), path=FONT)
+
+
+def with_mark(lines: list[Line], gaps: list[float], h: float, style: dict, which: str):
+    """Put the mark above the block: returns (lines, gaps, height)."""
+    ml = mark_line(style, which)
+    if not ml:
+        return lines, gaps, h
+    ml.scale(1.0)
+    gap = 0.55 * ml.size
+    return [ml] + lines, [0.0, gap] + gaps[1:], h + ml.height + gap
+
+
 def layout(lines: list[Line], max_w: float, max_h: float) -> tuple[float, list[float]]:
     """The block at the standard sizes (never scaled); return its height and each line's gap above it.
     Refuses text that does not fit at those sizes, so every thumbnail's text is the same size."""
@@ -180,6 +204,7 @@ def vertical(src: Image.Image, spec: str, name: str | None, out: Path, style: di
     # the standard sizes of the style (owner, 2026-12-11), never scaled
     lines = build_lines(spec, name, style, "v")
     h, gaps = layout(lines, W * 0.94, H * 0.34)
+    lines, gaps, h = with_mark(lines, gaps, h, style, "v")
     # the block ends at 79% of the height: clear of the views label (bottom-left in both apps) and
     # YouTube's channel grid, which crops about 5% off the bottom of a Short
     bottom = H * 0.79
@@ -219,6 +244,7 @@ def wide(src: Image.Image, spec: str, name: str | None, out: Path, style: dict) 
     # the standard sizes for 16:9, in the same proportion as the vertical ones
     lines = build_lines(spec, name, style, "w")
     h, gaps = layout(lines, x0 - 80, H * 0.8)
+    lines, gaps, h = with_mark(lines, gaps, h, style, "w")
     draw_block(bg, lines, x0 / 2, (H - h) / 2, gaps)
     keep_old(out / "thumbnail-16x9-1280x720.jpg")
     bg.save(out / "thumbnail-16x9-1280x720.jpg", quality=90)
@@ -245,9 +271,24 @@ def wide_panel(src: Image.Image, spec: str, name: str | None, out: Path, style: 
     bg.paste(Image.new("RGB", (W, H), (120, 50, 15)), (0, 0), glow.filter(ImageFilter.GaussianBlur(120)))
     lines = build_lines(spec, name, style, "w")
     h, gaps = layout(lines, 650, H * 0.86)
+    lines, gaps, h = with_mark(lines, gaps, h, style, "w")
     draw_block(bg, lines, 345, (H - h) / 2, gaps)
     keep_old(out / "thumbnail-16x9-1280x720.jpg")
     bg.save(out / "thumbnail-16x9-1280x720.jpg", quality=90)
+
+
+def pick_mark(out: Path, text: str | None, edge: str | None, off: bool):
+    """--mark/--mark-edge, else the niche config's thumbnail.mark; None with --no-mark."""
+    if off:
+        return None
+    try:
+        niche = json.loads((out / "video.json").read_text(encoding="utf-8")).get("niche")
+        m = json.loads((ROOT / "niches" / niche / "config.json").read_text(encoding="utf-8")).get("thumbnail", {}).get("mark") or {}
+    except Exception:
+        m = {}
+    text = text or m.get("text")
+    edge = edge or m.get("edge")
+    return (text, None if edge == "none" else edge) if text else None
 
 
 def pick_style(out: Path, asked: str | None) -> str:
@@ -294,13 +335,16 @@ def main() -> None:
     ap.add_argument("--name", default=None)
     ap.add_argument("--style", choices=sorted(STYLES), default=None,
                     help="override the niche config's thumbnail.style")
+    ap.add_argument("--mark", default=None, help="series mark text (default: config thumbnail.mark.text)")
+    ap.add_argument("--mark-edge", choices=["none", "green"], default=None)
+    ap.add_argument("--no-mark", action="store_true")
     a = ap.parse_args()
     check_spec(a.lines)
     src = Image.open(a.painting).convert("RGB")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     style_name = pick_style(out, a.style)
-    style = STYLES[style_name]
+    style = {**STYLES[style_name], "mark": pick_mark(out, a.mark, a.mark_edge, a.no_mark)}
     # measure both sizes before moving any old thumbnail, so refused text leaves the folder untouched
     layout(build_lines(a.lines, a.name, style, "v"), 1080 * 0.94, 1920 * 0.34)
     wide_room = 650 if style["layout"] == "panel" else 1280 - int(src.width * 720 / src.height) - 80

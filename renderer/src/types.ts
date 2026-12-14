@@ -69,6 +69,19 @@ export type Visual =
       fit?: "slow" | "hold" | "stretch";
       /** One-take niches: the painting this clip ends on (the next run's painting, or the first for the loop). */
       endSrc?: string;
+      /** One-take niches (owner, 2026-12-13): the clip's own start painting. A clip too short for its run (below
+       * 0.5x) opens on it, held live, and plays in the run's last part at 0.8x. Unused when the clip fits. */
+      lead?: {
+        src: string; depth?: string;
+        /** The dolly (owner, 2026-12-13; fill sets it on every one-take clip): a slow one-way push
+         * toward this point (painting uv) with depth parallax over the hold, eased back out while the clip plays.
+         * With it, the lead is used whenever the clip would play below 0.8x. */
+        dolly?: { x: number; y: number; zoom?: number };
+      };
+      /** Owner, 2026-12-14: seconds into the clip where it turns into the next painting (endSrc). When every
+       * scene has one, the video is drawn as one track with each seam on the next scene's first frame
+       * (clips/OneTake.tsx). */
+      seam?: number;
       /** One-take niches: a light fast push over the clip's own motion. */
       snap?: Snap;
       /** The clip's last frame as a still (scripts/art/clip_tail.mjs), animated like a painting (depth parallax,

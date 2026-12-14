@@ -1,0 +1,101 @@
+THE LORE SCROLL - VIDEO 31: RAGNAROK (The Gods' Doomsday series)
+Video file: ragnarok-v1.mp4 (this folder; 1080x1920; 92.1 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- Length is the sum of the voiced storyboard's scene durations (92.1 s, from the voice report). Check it against the upload screen.
+  This video was made before the 70 s cap (config `format.videoLimits`); Shorts of this length are fine, but it is over a minute.
+- Every fact below comes from the approved fact sheet (`ragnarok.sources.md`): Snorri Sturluson, The Younger Edda (Prose Edda), tr. Anderson
+  (Project Gutenberg #18947), and the Voluspo of the Poetic Edda, tr. Bellows (Wikisource). The fact sheet is one page; I did not open the full
+  passages for this kit, so the retelling stays inside what the sheet says. The dates of the poem and of Snorri were not checked, so the kit
+  gives none and does not say which text is older.
+- Prophecy is told as prophecy (the texts foretell it). The kit never links the myth to anything in our world and never names the film;
+  the series link is only the hashtag #TheGodsDoomsday and the tags (niche brief).
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule). Say if you would rather have a wolf 🐺 or flame 🔥 on all three title lines.
+- CHANNEL LINE: I used "| The Lore Scroll" on the title lines as on the other kits. If this series goes out under its own channel or name,
+  change that one phrase.
+- THUMBNAIL: scene 1 (the two wolves taking the sun and the moon; the sun and the wolf's face sit in the upper half). Text "THE WOLF|SWALLOWS THE|*SUN*"
+  (the hook image; the video's first line says it). Alternative: scene 3 (the wolf's jaws from earth to heaven) with "JAWS FROM|EARTH TO|*HEAVEN*"; ask and I will remake the thumbnails.
+  The thumbnail names no wolf: the fact sheet says only "one wolf" takes the sun, so "Fenris" is not on it.
+- COMMENT QUESTION: the video does not speak one (story format). It is at the end of the YouTube description and the Instagram caption,
+  and is the first comment. Paste it again as the first comment after you upload.
+- The closing quote in the kit is the video's last claim ("But the earth will rise from the sea, green ..."). The video's very last words,
+  "The Norse told it like this:", lead back into the first line (the loop), so they are not quoted.
+- VOICE: the voice report flags "Surt" (heard "Cert" and "Sert"), "Lif" (heard "Lift"), "Lifthraser" (heard "lift -raiser"), "Hel" (heard "Hell"),
+  and the "Midgard-serpent writhes" line, and says Fenris-wolf and Lifthraser were not checked for pronunciation. Captions show the script's words
+  either way. Listen to those scenes once more before uploading.
+- FILM LINK 2026-12-14 (owner; niche brief "The film's name in the kit"): one context line naming Avengers: Doomsday
+  before the closing quote (YouTube and Instagram), #AvengersDoomsday after the main hashtags, "Avengers Doomsday" in the
+  tags. It names Thor, Odin and Loki, who are all in the fact sheet (Loki dies fighting Heimdal there). Please confirm
+  Thor and Loki are in the film's announced cast before uploading; I could not check it.
+- KIT OPTIONS 2026-12-14 (owner; niche config `publish`): no lore description (Shorts viewers rarely open it);
+  the Instagram caption opens on a one-line hook, then the title line. The YouTube description keeps its layout.
+- REWRITTEN 2026-12-14 (owner: "the description must be a story, not the same as the script"): the YouTube
+  description and the Instagram caption are retold in fresh words from the fact sheet;
+  `node scripts/publish/check_kit.mjs` finds no run of 5+ words from the script outside the quoted lines. The
+  title is the approved series title "Ragnarok: The Gods' Doomsday". The earlier kit is in old/.
+- THUMBNAILS: caption only, "THE WOLF|SWALLOWS THE|*SUN*" in Griffy fire, no series name on them (owner, 2026-12-14).
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (28 characters; the approved series title, owner 2026-12-14)
+Ragnarok: The Gods' Doomsday
+
+DESCRIPTION
+📜 Ragnarök — The Gods' Doomsday | The Lore Scroll
+
+Lore:
+Ragnarök is remembered as the day the Norse gods die. Yet what's often overlooked is how the old texts close: when the fire is out, a green earth comes back up out of the sea.
+
+In the Prose Edda and the Völuspá, the end is told as a prophecy. Two wolves gulp down the sun and the moon, no chain holds the Fenris-wolf any longer, and the ocean floods the land. The sky cracks open for Surt and his blazing sword; Odin is the first to ride at the wolf and is swallowed by it, Thor kills the serpent and lives only nine steps longer, and Odin's son Vidar rips the wolf's mouth open. Fire takes the world, and then a green earth comes back out of the sea, peopled again by Lif and Lifthraser, who hid through the flames.
+
+Before Avengers: Doomsday, the original doomsday: how the Norse texts say Thor, Odin and Loki meet their end.
+
+"But the earth will rise from the sea, green. Lif and Lifthraser, hidden through the fire, will fill it with people."
+
+📜 Sources: Snorri Sturluson, The Younger Edda (Prose Edda), tr. Rasmus B. Anderson (1880); The Poetic Edda, Voluspo, tr. Henry Adams Bellows (1923).
+
+Odin to the wolf, Thor to the serpent, Vidar to the jaws: whose part in the last battle stays with you?
+
+#Ragnarok #NorseMythology #TheGodsDoomsday #Odin #Thor #Loki #Doomsday #NorseDoomsday #AvengersDoomsday #Fenrir #Jormungandr #Surt #Voluspa #ProseEdda #VikingMythology #Norse #EndOfTheWorld #Mythology #TheLoreScroll #MythLore #MythExplained #MythologyShorts #Shorts
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Ragnarok, Ragnarök, Norse mythology, Norse doomsday, The Gods' Doomsday, Avengers Doomsday, doomsday myth, end of the world myth, Fenris-wolf, Fenrir, Odin and the wolf, Thor and the Midgard serpent, Surt, Voluspa, Prose Edda, Snorri Sturluson, Norse myths, mythology shorts, The Lore Scroll
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: The Gods' Doomsday (if you keep one)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+
+FIRST COMMENT (post it yourself after uploading)
+Odin to the wolf, Thor to the serpent, Vidar to the jaws: whose part in the last battle stays with you?
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Two wolves will swallow the sun and the moon: this is how the Norse said the world ends.
+
+📜 Ragnarök — The Gods' Doomsday
+
+In the old Norse texts, the end starts in the sky: two wolves gulp down the sun and the moon, and no chain can hold the Fenris-wolf any longer. The sky cracks open for Surt's blazing sword, Odin dies in the wolf's jaws, Thor outlives the serpent by nine steps, and Vidar rips the wolf's mouth open. Then fire takes the world, and a green earth comes back up out of the sea.
+
+Before Avengers: Doomsday, the original doomsday: how the Norse texts say Thor, Odin and Loki meet their end.
+
+"But the earth will rise from the sea, green. Lif and Lifthraser, hidden through the fire, will fill it with people."
+
+📜 Snorri's Prose Edda (Anderson tr.); Voluspo, Poetic Edda (Bellows tr.).
+
+Odin to the wolf, Thor to the serpent, Vidar to the jaws: whose part in the last battle stays with you?
+
+#Ragnarok #NorseMythology #TheGodsDoomsday #Odin #Thor #Loki #Doomsday #NorseDoomsday #AvengersDoomsday #Fenrir #Jormungandr #Surt #Voluspa #ProseEdda #VikingMythology #Norse #EndOfTheWorld #Mythology #TheLoreScroll #MythLore #MythExplained #MythologyShorts

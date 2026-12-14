@@ -20,13 +20,15 @@ import { enqueue, runAndWait, musicPending } from "./jobs.mjs";
 const SCRIPT_SECTIONS = { title: "Title", titles: "Titles", hooks: "Hooks", "chosen hook": "Chosen hook", endings: "Endings", "chosen ending": "Chosen ending", narration: "Narration", quote: "Quote", sources: "Sources", notes: "Notes" };
 const VISUAL_FIELDS = new Set(["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "clipSec", "brief", "animate", "keep",
   // one take (format.camera "one-take"; owner, 2026-12-12): the plan's transition, the snap, the punch-in, the end painting
-  "transition", "snap", "punch", "endSrc"]);
+  "transition", "snap", "punch", "endSrc",
+  // the seam (owner, 2026-12-14): seconds into a one-take clip where it turns into the next painting
+  "seam"]);
 const TRANSITIONS = new Set(["push-eye", "pull-out", "doorway", "match-cut", "cut", "loop"]);
 // the picture settings: an owner edit to any of them marks the scene "keep", so Fill leaves it (owner, 2026-11-27)
 const PICTURE_FIELDS = ["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "fit"];
 // fields that only belong to one picture type; cleared when a scene changes type
 const PAINTING_ONLY = ["depth", "motion", "focus", "parallax", "flicker", "sweep", "ripple"];
-const CLIP_ONLY = ["clipSec", "fit"];
+const CLIP_ONLY = ["clipSec", "fit", "seam"];
 
 /** Which kind of file this is, and its niche/slug. Anything not listed cannot be saved. */
 export function classify(rel) {
@@ -166,6 +168,13 @@ async function saveStoryboard(slug, body) {
         continue;
       }
       if (k === "keep") { if (v === true) scene.visual.keep = true; else delete scene.visual.keep; continue; }
+      if (k === "seam" && v !== null && v !== "") {
+        const n = Number(v), len = (scene.visual.clipSec ?? 0) - 0.06;
+        if (scene.visual.type !== "clip") throw new HttpError(400, `Scene ${id}: a seam belongs to a clip`);
+        if (!Number.isFinite(n) || n < 0.2 || (len > 0 && n > len - 0.2)) throw new HttpError(400, `seam must be seconds into the clip, 0.2-${len > 0 ? (len - 0.2).toFixed(2) : "?"}`);
+        scene.visual.seam = Math.round(n * 100) / 100;
+        continue;
+      }
       if (v === null || v === "") { delete scene.visual[k]; continue; }
       if (k === "clipSec") throw new HttpError(400, "clipSec is read from the clip file; pick the clip instead");
       if (k === "src" && /\.mp4$/i.test(String(v))) {

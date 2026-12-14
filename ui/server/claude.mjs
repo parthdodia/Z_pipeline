@@ -434,7 +434,7 @@ export const STAGES = {
     tools: ({ slug }) => [
       ...BASE, ...files(`storyboards/${slug}.storyboard.json`), ...files(`renderer/public/assets/${slug}/**`),
       ...both("node ui/tools/studio-tool.mjs copy-art *"), ...py(`scripts/art/make_depth.py *`),
-      ...both("node scripts/art/clip_tail.mjs *"),
+      ...both("node scripts/art/clip_tail.mjs *"), ...py(`scripts/art/seam_sheet.py *`),
       ...both("node scripts/validate-storyboard.mjs *"),
     ],
     prompt: ({ n, slug }) => `/storyboard fill ${scriptRel(n, slug)}`,
@@ -449,6 +449,7 @@ export const STAGES = {
       `  node ui/tools/studio-tool.mjs copy-art ${slug} <file.png> [<file.png> ...]     (copies paintings into renderer/public/assets/${slug}/; never overwrites)`,
       `  .venv/Scripts/python.exe scripts/art/make_depth.py renderer/public/assets/${slug}/<file.png> [...]     (name each file; no wildcards)`,
       `  node scripts/art/clip_tail.mjs ${slug} <clip.mp4> [...]     (a clip shorter than its scenes: its last frame keeps moving; set the printed "tail" on that clip visual; never add scenes for it)`,
+      `  .venv/Scripts/python.exe scripts/art/seam_sheet.py storyboards/${slug}.storyboard.json     (one-take niches: a sheet per clip in art/videos/${slug}/clips/seams/; read each and set the clip's "seam", skill step "One take")`,
       `  node scripts/validate-storyboard.mjs storyboards/${slug}.storyboard.json     (no --plan: every planned picture must be filled)`,
       `Approved clips are already in renderer/public/assets/${slug}/ (fetch_clip.mjs copied them); read their clipSec from art-notes.md or the clip's frames note.`,
       `Use every approved clip, not only the plan's "clip": true candidates (owner's rule): every scene whose plan id has an approved clip (the newest approved version) becomes a clip scene; the painting is used only where no clip of it is approved.${(() => {
@@ -466,10 +467,10 @@ export const STAGES = {
     tools: ({ slug }) => {
       const fin = finalFor(slug);
       return [...BASE, "WebFetch", ...files(`${fin.folder}/upload-details.txt`), ...files("FinalCut/README.md"),
-        ...py(`scripts/publish/make_thumbnail.py *`)];
+        ...py(`scripts/publish/make_thumbnail.py *`), ...both("node scripts/publish/check_kit.mjs *")];
     },
     prompt: ({ slug }) => `/publish ${voicedRel(slug)}`,
-    extra: ({ slug }) => `Never upload or post anything. The video's length: add up the scenes' durationSec in storyboards/${slug}.voiced.storyboard.json, or read storyboards/${slug}.voice-report.md (do not probe the MP4).`,
+    extra: ({ slug }) => `Never upload or post anything. After writing the kit run node scripts/publish/check_kit.mjs ${finalFor(slug)?.folder ?? "FinalCut/<NN>-<name>"}/upload-details.txt and retell every sentence it flags in fresh words until it passes (the descriptions are a story, never the script's phrasing). The video's length: add up the scenes' durationSec in storyboards/${slug}.voiced.storyboard.json, or read storyboards/${slug}.voice-report.md (do not probe the MP4).`,
     check: ({ slug }) => { if (!finalFor(slug)?.versions?.length) throw new HttpError(409, "Render the final first."); },
   },
 };

@@ -1,0 +1,47 @@
+{
+  "file": "music-ramayan-score-s7419-77s.wav",
+  "style": "ramayan",
+  "seed": 7419,
+  "seconds": 77.3,
+  "mode": "bhupali",
+  "key": "D",
+  "bpm": 68.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      10.6
+    ],
+    [
+      "A",
+      10.6,
+      24.7
+    ],
+    [
+      "B",
+      24.7,
+      31.8
+    ],
+    [
+      "climax",
+      31.8,
+      42.4
+    ],
+    [
+      "resolve",
+      42.4,
+      60.0
+    ],
+    [
+      "coda",
+      60.0,
+      77.6
+    ]
+  ],
+  "storyboard": "storyboards/dasharatha-sacrifice.storyboard.json",
+  "climax": "lure",
+  "climax_scenes": 2,
+  "rms_dbfs": -23.3,
+  "silent_seconds": 1.5,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

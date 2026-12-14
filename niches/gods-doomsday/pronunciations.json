@@ -1,5 +1,8 @@
 {
   "words": {
+    "Axe-time": {
+      "status": "as-written"
+    },
     "But": {
       "status": "as-written"
     },
@@ -10,7 +13,13 @@
     "Hel": {
       "status": "as-written"
     },
+    "Hel-roads": {
+      "status": "as-written"
+    },
     "Midgard-serpent": {
+      "status": "as-written"
+    },
+    "Moon": {
       "status": "as-written"
     },
     "Norse": {
@@ -19,12 +28,21 @@
     "Odin": {
       "status": "as-written"
     },
+    "Sun": {
+      "status": "as-written"
+    },
     "The": {
+      "status": "as-written"
+    },
+    "Then": {
       "status": "as-written"
     },
     "Vidar": {
       "say": "VEE-dahr",
       "status": "approved"
+    },
+    "Wind-time": {
+      "status": "as-written"
     }
   }
 }

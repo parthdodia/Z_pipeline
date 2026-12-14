@@ -1,0 +1,47 @@
+{
+  "file": "music-greek-score-s7144-70s.wav",
+  "style": "greek",
+  "seed": 7144,
+  "seconds": 69.8,
+  "mode": "phrygian",
+  "key": "E",
+  "bpm": 86.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      8.4
+    ],
+    [
+      "A",
+      8.4,
+      16.7
+    ],
+    [
+      "B",
+      16.7,
+      22.3
+    ],
+    [
+      "climax",
+      22.3,
+      33.5
+    ],
+    [
+      "resolve",
+      33.5,
+      55.8
+    ],
+    [
+      "coda",
+      55.8,
+      72.6
+    ]
+  ],
+  "storyboard": "storyboards/the-minotaur.storyboard.json",
+  "climax": "savage",
+  "climax_scenes": 2,
+  "rms_dbfs": -24.5,
+  "silent_seconds": 0.9,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

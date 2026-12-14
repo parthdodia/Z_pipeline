@@ -1,0 +1,47 @@
+{
+  "file": "music-slavic-score-s1430-83s.wav",
+  "style": "slavic",
+  "seed": 1430,
+  "seconds": 82.7,
+  "mode": "aeolian",
+  "key": "D",
+  "bpm": 59.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      8.1
+    ],
+    [
+      "A",
+      8.1,
+      32.5
+    ],
+    [
+      "B",
+      32.5,
+      61.0
+    ],
+    [
+      "climax",
+      61.0,
+      73.2
+    ],
+    [
+      "resolve",
+      73.2,
+      73.2
+    ],
+    [
+      "coda",
+      73.2,
+      85.4
+    ]
+  ],
+  "storyboard": "storyboards/aos-si-2.storyboard.json",
+  "climax": "poker",
+  "climax_scenes": 2,
+  "rms_dbfs": -22.5,
+  "silent_seconds": 0.6,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

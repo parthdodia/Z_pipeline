@@ -1,14 +1,84 @@
 {
   "slug": "fimbulwinter",
   "niche": "gods-doomsday",
-  "title": "three winters with no summer between, wolves swallowing the sun and...",
+  "title": "Fimbulwinter: The Doomsday Winter",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-14T18:52:55.123Z",
+      "hash": "sha1:8f796244b3981ba3f501fcc1eaa846b91afaa0aa",
+      "basis": "sha1:a9c99c05862b1ce9bd91e9a961aabfbe3ab26fe4"
+    }
+  },
   "history": [
     {
       "at": "2026-12-12T19:52:36.774Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-14T18:47:05.628Z",
+      "event": "Claude research run ok ($0.74), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T18:51:04.353Z",
+      "event": "Claude draft run ok ($0.79), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T18:52:55.127Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T18:52:55.138Z",
+      "event": "names already checked in this niche, reused: Fenris-wolf",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T18:52:55.274Z",
+      "event": "checking Axe-time, Wind-time, Then, Fimbul-winter, Skoll, Sun, Hati, Moon, Gjallarhorn, Hel-roads, Ragnarok, Har on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T18:52:55.345Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T18:54:46.912Z",
+      "event": "Claude names run ok ($0.60), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T18:54:47.082Z",
+      "event": "pronunciations approved by default (web check, high confidence): Axe-time (as written), Wind-time (as written), Then (as written), Sun (as written), Moon (as written), Hel-roads (as written)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T18:59:13.816Z",
+      "event": "Claude storyboard run ok ($1.00), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T18:59:24.631Z",
+      "event": "music: music-norse-score-s6170-68s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T18:59:24.638Z",
+      "event": "default norse tune in use: music-norse-score-s6170-68s.wav",
+      "by": "studio"
     }
-  ]
+  ],
+  "claude": {
+    "research": "32c72103-070a-4011-b23d-9b62f846386c",
+    "draft": "f7119272-2015-4d2e-8dfe-9a7748eaf57a",
+    "names": "353a946b-cb99-48cb-9888-127f0e5c78b1",
+    "storyboard": "9b7c9ace-a0f8-44b3-8914-41cc41aec24f"
+  },
+  "music": {
+    "style": "norse"
+  }
 }

@@ -1,0 +1,47 @@
+{
+  "file": "music-ramayan-score-s3710-70s.wav",
+  "style": "ramayan",
+  "seed": 3710,
+  "seconds": 69.9,
+  "mode": "shivaranjani",
+  "key": "E",
+  "bpm": 72.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      6.7
+    ],
+    [
+      "A",
+      6.7,
+      13.3
+    ],
+    [
+      "B",
+      13.3,
+      20.0
+    ],
+    [
+      "climax",
+      20.0,
+      30.0
+    ],
+    [
+      "resolve",
+      30.0,
+      56.7
+    ],
+    [
+      "coda",
+      56.7,
+      70.0
+    ]
+  ],
+  "storyboard": "storyboards/valmiki-first-verse.storyboard.json",
+  "climax": "curse",
+  "climax_scenes": 2,
+  "rms_dbfs": -23.3,
+  "silent_seconds": 1.4,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

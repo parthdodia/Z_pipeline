@@ -36,7 +36,11 @@
       "durationSec": 5.9,
       "source": "story 1: one wolf swallows the sun, the other the moon — [S1 1.16.5]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ragnarok/clip-scene-1-hook-wolves.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/ragnarok/scene-2-fetters.png",
         "snap": {
           "word": "swallow",
           "motion": "push-in"
@@ -48,7 +52,16 @@
           "clip": true,
           "transition": "match-cut",
           "animate": "First the left wolf's jaws close on the sun and its light dies; then the right wolf's jaws close on the moon. Stars streak down as sparks, the ridge shakes, uprooted trees and boulders tumble. The camera tips down after the falling stars; their trails turn into white sea-foam on a black sea breaking over a shore (painting 2)."
-        }
+        },
+        "lead": {
+          "src": "assets/ragnarok/scene-1-hook-wolves.png",
+          "depth": "assets/ragnarok/scene-1-hook-wolves.depth.png",
+          "dolly": {
+            "x": 0.57,
+            "y": 0.18
+          }
+        },
+        "seam": 3.25
       }
     },
     {
@@ -57,13 +70,16 @@
       "durationSec": 10.9,
       "source": "story 1-2: every bond and fetter snaps, the Fenris-wolf gets loose; the sea rushes over the land as the Midgard-serpent writhes in giant rage — [S1 1.16.5-1.16.6], [S2 1.50]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ragnarok/clip-scene-2-fetters.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/ragnarok/scene-3-jaws.png",
         "snap": {
           "word": "snap",
           "motion": "push-in"
         },
-        "title": "FENRIS-WOLF",
-        "caption": "BREAKS HIS FETTERS",
+        "title": "FENRIS",
         "plan": {
           "id": "2-fetters",
           "brief": "Ash and ember, black sea and bone-white spray. Camera low, in front of the Fenris-wolf, who stands on a shattered hill in the right half of the frame: a vast ash-grey wolf with exactly one head and four legs, head lowered and turned to face the camera, one ember-orange eye at the upper right third of the frame (the next transition pushes into it), fire flashing from his eyes. At his front paws a thick iron chain hangs from a split boulder, its links snapped, the broken ends glowing dull red. From the left a black wall of sea rushes over the land, white foam pouring across fields and splintered timber, and out of the waves the Midgard-serpent heaves up in giant rage: vast green-black scaled coils glistening, one head reared back with its jaw open, spray streaming off it, described in full (no sheet). Distant mountains topple, trees lie uprooted. No gods or people. The wolf's head and the serpent's head sit in the upper two thirds, above the bottom fifth, which holds surf, mud and the broken chain's lower links. Fact: all bonds and fetters are broken and snapped, the Fenris-wolf gets loose, the sea rushes over the earth for the Midgard-serpent writhes in giant rage and seeks to gain the land [S1 1.16.5]. Design choices, flagged: the wolf's and serpent's colours and sizes, the hill, the chain's look (the text says only 'bonds and fetters'). Left out of the picture: the ship Naglfar (in the fact sheet, not in the script). Object rule: the broken chain lies where it fell and does not move.",
@@ -73,7 +89,16 @@
           "clip": true,
           "transition": "push-eye",
           "animate": "First the chain's last link snaps and drops; then the Fenris-wolf rises on the hill and turns his head to the camera, fire flaring from his eyes. The black sea pours over the land and the Midgard-serpent heaves and writhes, spray flying. The camera pushes into the wolf's burning eye, which opens onto the wolf's gaping jaws (painting 3). The fallen chain stays where it lies."
-        }
+        },
+        "lead": {
+          "src": "assets/ragnarok/scene-2-fetters.png",
+          "depth": "assets/ragnarok/scene-2-fetters.depth.png",
+          "dolly": {
+            "x": 0.76,
+            "y": 0.33
+          }
+        },
+        "seam": 3.5
       }
     },
     {
@@ -82,7 +107,11 @@
       "durationSec": 8.6,
       "source": "story 3: open jaws, the upper reaching heaven, the lower on the earth, fire flashing from his eyes — [S1 1.16.6]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ragnarok/clip-scene-3-jaws.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/ragnarok/scene-4-surt.png",
         "snap": {
           "word": "jaws",
           "motion": "push-in"
@@ -96,7 +125,16 @@
           "clip": true,
           "transition": "doorway",
           "animate": "First the Fenris-wolf's jaws spread wider, the upper jaw rising into the cloud and the lower grinding on the earth; then fire flares from his eyes and nostrils and embers drip from his teeth. Ash and dust blow past, the fur streams in the wind. The camera rushes into the dark gap between the jaws and up into a black rent in the sky, where painting 4 begins."
-        }
+        },
+        "lead": {
+          "src": "assets/ragnarok/scene-3-jaws.png",
+          "depth": "assets/ragnarok/scene-3-jaws.depth.png",
+          "dolly": {
+            "x": 0.55,
+            "y": 0.42
+          }
+        },
+        "seam": 3.4
       }
     },
     {
@@ -105,13 +143,17 @@
       "durationSec": 8.6,
       "source": "story 4: heaven is split, Surt rides first, fire before and behind him, a sword brighter than the sun — [S1 1.16.6-1.16.7], [S2 1.52]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ragnarok/clip-scene-4-surt.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/ragnarok/scene-5-vigrid.png",
         "snap": {
           "word": "split",
           "motion": "rise"
         },
         "title": "SURT",
-        "caption": "LEADER OF MUSPEL'S SONS",
+        "caption": "ALSO KNOWN AS SURTUR",
         "plan": {
           "id": "4-surt",
           "brief": "Ash and ember. Camera low, looking steeply up into a vertical rent torn through the black-ash sky of heaven, its edges burning white-gold. Out of the rent rides Surt, first of the sons of Muspel: a gigantic figure wrapped in living flame, face lost in the fire, exactly two arms, flames burning in front of him and streaming behind him, one arm raised high with a long straight sword whose blade is brighter than the sun, bone-white and gold, flaring across the clouds and lighting them from below. He sits a dark horse wrapped in fire (design choice: the text says only that they ride). Behind him, in the column of fire pouring through the gap, four or five smaller riders, the sons of Muspel, in fire and black iron. Cloud banks burn orange. Surt's figure and the sword sit in the upper two thirds, the sword's flare at the upper centre; the bottom fifth holds only burning cloud. Fact: the heavens are rent in twain and the sons of Muspel come riding through the opening; Surt rides first, before and after him flames burning fire, a very good sword which shines brighter than the sun [S1 1.16.6-1.16.7]; the poem: 'Surt fares from the south... the sun of the battle-gods shone from his sword... heaven is cloven' [S2 1.52]. Design choices, flagged: Surt's size, helm and mount, the other riders' number and look (the fact sheet gives no face or size). Left out of the picture: Bifrost breaking under the riders (in the text, not in the script).",
@@ -121,7 +163,16 @@
           "clip": true,
           "transition": "pull-out",
           "animate": "First the rent in the sky tears wider; then Surt rides out through it, fire before and behind him, and sweeps his blazing sword down, its white light flaring; the sons of Muspel ride out behind. Burning clouds roll. The camera pulls back and down from the flare, over the clouds, to the plain of Vigrid below (painting 5)."
-        }
+        },
+        "lead": {
+          "src": "assets/ragnarok/scene-4-surt.png",
+          "depth": "assets/ragnarok/scene-4-surt.depth.png",
+          "dolly": {
+            "x": 0.55,
+            "y": 0.26
+          }
+        },
+        "seam": 3.25
       }
     },
     {
@@ -130,13 +181,15 @@
       "durationSec": 10,
       "source": "story 5, 7: Loke leads the frost-giants and the people of Hel; Odin rides first in a golden helmet, with his spear Gungner, against the wolf — [S1 1.16.7], [S1 1.16.9], [S2 1.51]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ragnarok/clip-scene-5-vigrid.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/ragnarok/scene-6-thor.png",
         "snap": {
           "word": "ride",
           "motion": "push-in"
         },
-        "title": "LOKI",
-        "caption": "LEADS THE FROST-GIANTS",
         "plan": {
           "id": "5-vigrid",
           "brief": "Ash and ember. The plain Vigrid at dusk, flat and endless, lit red-gold from the split sky overhead. Camera at ground level on the left of the host, looking across the plain. In the right foreground, Odin rides out first at a gallop on a grey horse (design choice: the fact sheet does not name his horse), exactly two arms, in a golden helmet and bright mail byrnie, grey-bearded, spear Gungner levelled in his right hand pointing toward the far wolf on the horizon, cloak streaming behind him; the golden helmet and his face in the upper right, above the bottom fifth. A few gods and fallen warriors in bright mail follow him. In the middle ground on the left, Loki leads the host: a lean, dark-haired man in a green-black tunic and a short black cloak, arm flung out pointing across the plain, a sly fierce face (described in full, not a sheet figure), with the frost-giants behind him, huge, pale blue-white, ice-rimed, in iron-grey armour with frost-white beards, and the people of Hel: grey, hollow-eyed, ragged dead in dark rusted mail. Far on the horizon a wolf's vast shape against the fire, its one eye a point of ember. The bottom fifth holds only trampled ash. Fact: Surt and the sons of Muspel go to the plain Vigrid (a hundred miles on each side), Loke and Hrym come with all the frost-giants, and in Loke's company all the friends of Hel [S1 1.16.7]; the poem puts Loki at the helm of the ship of Hel's people [S2 1.51] (the script follows Snorri's version: no ship); Odin rides first with golden helmet, resplendent byrnie and spear Gungner against the Fenris-wolf [S1 1.16.9]. Design choices, flagged: Odin's face and age (the fact sheet gives no face; no eye-patch is painted because the fact sheet does not mention one), the grey horse, Loki's looks, the giants' and dead's look. Loki's spelling: the narration says Loki, the fact sheet Loke; the label follows the narration. Hrym, Heimdal's horn and the gods' arming are left out (not in the script). Object rule: Gungner is held by Odin and moves only with his hand.",
@@ -146,7 +199,16 @@
           "clip": true,
           "transition": "push-eye",
           "animate": "First Loki flings out his arm and the frost-giants and the people of Hel surge forward behind him; then Odin spurs his grey horse out in front, spear Gungner levelled, cloak streaming, the gods following. Banners, dust and embers blow. The camera pushes into Odin's eye under the golden helmet, then follows his gaze to the shore where Thor fights (painting 6)."
-        }
+        },
+        "lead": {
+          "src": "assets/ragnarok/scene-5-vigrid.png",
+          "depth": "assets/ragnarok/scene-5-vigrid.depth.png",
+          "dolly": {
+            "x": 0.72,
+            "y": 0.2
+          }
+        },
+        "seam": 3.9
       }
     },
     {
@@ -155,7 +217,11 @@
       "durationSec": 10,
       "source": "story 8-9: Thor slays the serpent, walks nine paces, falls dead from its venom; Loke and Heimdal kill each other — [S1 1.16.10], [S2 1.56]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ragnarok/clip-scene-6-thor.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/ragnarok/scene-7-vidar.png",
         "snap": {
           "word": "fall",
           "motion": "fall"
@@ -178,7 +244,16 @@
           "clip": true,
           "transition": "pull-out",
           "animate": "First Thor's last blow has landed: the Midgard-serpent's head lies still, venom running from its mouth. Then Thor staggers, sinks to one knee and falls forward and lies still. On the ridge Loki and Heimdal strike and fall in silhouette. The serpent and Thor, once down, do not move. The camera rises and pulls back over the plain to the wolf's jaws on the horizon (painting 7)."
-        }
+        },
+        "lead": {
+          "src": "assets/ragnarok/scene-6-thor.png",
+          "depth": "assets/ragnarok/scene-6-thor.depth.png",
+          "dolly": {
+            "x": 0.6,
+            "y": 0.42
+          }
+        },
+        "seam": 3.1
       }
     },
     {
@@ -187,7 +262,11 @@
       "durationSec": 10.9,
       "source": "story 10: the wolf swallows Odin; his son Vidar sets a foot on the wolf's lower jaw, seizes the upper with one hand and tears the mouth apart (Snorri's version) — [S1 1.16.10], [S2 1.54]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ragnarok/clip-scene-7-vidar.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/ragnarok/scene-8-fire.png",
         "snap": {
           "word": "swallow",
           "motion": "push-in"
@@ -203,7 +282,17 @@
           "clip": true,
           "transition": "match-cut",
           "animate": "Vidar heaves, his foot on the lower jaw and his hand hauling the upper jaw up, and the mouth splits wider; the wolf's eye-fire gutters and dies and the great head sags and goes still. Ash and embers blow past; his tunic and hair whip in the wind. The spear in the ash stays put. The camera pushes into the torn mouth's red glow, which swells into painting 8's flung fire."
-        }
+        },
+        "lead": {
+          "src": "assets/ragnarok/scene-7-vidar.png",
+          "depth": "assets/ragnarok/scene-7-vidar.depth.png",
+          "dolly": {
+            "x": 0.48,
+            "y": 0.3
+          }
+        },
+        "textPosition": "middle",
+        "seam": 3.2
       }
     },
     {
@@ -212,7 +301,11 @@
       "durationSec": 11.4,
       "source": "story 11 and the quote: Surt flings fire over the earth and burns the whole world; 'The sun turns black, earth sinks in the sea' — [S1 1.16.10], [S2 1.57]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ragnarok/clip-scene-8-fire.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/ragnarok/scene-9-green.png",
         "snap": {
           "word": "fling",
           "motion": "pull-out"
@@ -226,7 +319,16 @@
           "clip": true,
           "transition": "match-cut",
           "animate": "First Surt hurls his arm out; then a sheet of fire rolls out over the whole earth under the black sun, and the black sea rises and closes over the burning land, hot stars whirling down, steam billowing. Surt stands still and huge. The camera pulls back as the last embers sink under the black water, which becomes the sea of painting 9."
-        }
+        },
+        "lead": {
+          "src": "assets/ragnarok/scene-8-fire.png",
+          "depth": "assets/ragnarok/scene-8-fire.depth.png",
+          "dolly": {
+            "x": 0.33,
+            "y": 0.35
+          }
+        },
+        "seam": 3.1
       }
     },
     {
@@ -235,7 +337,11 @@
       "durationSec": 12.7,
       "source": "story 12 and Characters: the earth rises again from the sea, green; Lif and Lifthraser, hidden through the fire in Hodmimer's-holt, fill the world with people; the loop line is the narrator's frame — [S1 1.17.7-1.17.11], [S2 1.59-1.62]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ragnarok/clip-scene-9-green.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/ragnarok/scene-1-hook-wolves.png",
         "snap": {
           "word": "rise",
           "motion": "rise"
@@ -247,7 +353,16 @@
           "clip": true,
           "transition": "loop",
           "animate": "First the sea draws off the hill, water streaming from its edges and green grass showing; then Lif and Lifthraser step out of the grove, look about them and kneel to drink the dew. Mist drifts and a bird flies. The camera rises past them up the dawn sky to the sun, and a wolf's jaws close on it: painting 1 (the loop)."
-        }
+        },
+        "lead": {
+          "src": "assets/ragnarok/scene-9-green.png",
+          "depth": "assets/ragnarok/scene-9-green.depth.png",
+          "dolly": {
+            "x": 0.36,
+            "y": 0.5
+          }
+        },
+        "seam": 3.35
       }
     }
   ]

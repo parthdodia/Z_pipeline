@@ -1,0 +1,240 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Fimbulwinter: The Doomsday Winter",
+    "slug": "fimbulwinter",
+    "niche": "gods-doomsday",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0d0b0a",
+    "text": "#ece4d8",
+    "accent": "#e0662a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f2b544",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/fimbulwinter/music-norse-score-s6170-68s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.1,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Three winters will come, one after another, with no summer between them.",
+      "durationSec": 5.9,
+      "source": "story 3 and the hook candidate: three such winters in succession, with no summer between them — [S1 1.16.1]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "summer",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-winter",
+          "brief": "The doom itself at full strength: ash and ember turned to ice, a near-black ash sky, bone-white light, cold steel-blue shadow, a few ember-orange points only from a buried hall's smoke-hole. Camera on a high black ridge, looking out over a frozen land that has never thawed: white drifts to the horizon, a frozen fjord, bare black rock. Three huge walls of snow-cloud stand in the sky one behind another, each darker and nearer than the last (design choice: the count of three winters, one after another, with no summer between), and snow drives across the whole picture in long streaks from every side. In the middle distance a turf-roofed longhouse buried to its eaves, its smoke torn flat by the wind; a few small figures in hooded furs haul a loaded sledge through the drifts toward its door, bent double against the wind, faces hidden in hoods, exactly two arms each (described in full, no sheets). The pale sun, a large bone-white disc with a cold halo and no rays, sits in the upper centre, clear of the cloud walls and large (the loop: the video's last clip comes through a hall doorway onto this view, so the sun's place matches painting 9's doorway). Everything important sits above the bottom fifth, which holds only drifting snow. Fact: there are three such winters in succession, without any intervening summer; snow drives from all quarters; there is no joy in the sun [S1 1.16.1]. Design choices, flagged: the three storm walls as the count of three, the longhouse, the people and sledge (the text gives no people here), the ridge and fjord.",
+          "figures": [],
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "First the wind rises and snow drives across the land in streaks from every side, tearing the longhouse smoke flat; the hooded figures haul the sledge on toward the door while the three cloud walls roll slowly forward. Then the camera tips down from the pale sun to the ground, where a round iron shield boss, half-buried in frost, takes the sun's place (painting 2)."
+        }
+      }
+    },
+    {
+      "id": "war-winters",
+      "narration": "Before them, three other winters of great wars. Brothers will slay each other for gain.",
+      "durationSec": 7.3,
+      "source": "story 4: before these come three other winters of great wars; brothers slay each other for gain — [S1 1.16.1]",
+      "visual": {
+        "type": "painting",
+        "title": "THE WAR-WINTERS",
+        "snap": {
+          "word": "slay",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-brothers",
+          "brief": "Dusk of a war-winter: a grey ash sky, thin frost on churned black earth, no blizzard yet (design choice: the text says only 'winters during which great wars rage'), a burning steading at the back throwing ember-orange light and bone-white sparks. Camera low, at ground level behind a split round shield whose iron boss lies in the middle foreground, lit like a small pale disc (the match-cut from the sun in painting 1; the whole boss above the bottom fifth). Behind it two men of the same build, the same red-brown hair and beard and the same red-ochre mark on their shields, brothers (design choice, shown by their matching looks), locked in a fight: the left one with a sword raised over his head, the right one with an axe swung low, plain wool tunics and leather jerkins, exactly two arms and two legs each, faces fierce and grief-struck, mostly in silhouette against the fire; the moment before the blow lands, no wound shown (restraint). Between their feet a leather purse has burst and silver rings and coins lie scattered in the mud (for the sake of gain). In the smoke beyond, small silhouettes of other men fighting in pairs. The men's faces and weapons sit in the upper two thirds; the bottom fifth holds only mud, frost and a few coins. Fact: three other winters during which great wars rage over all the world; brothers slay each other for the sake of gain [S1 1.16.1]; the poem: 'brothers shall fight and fell each other' [S2 1.45]. Design choices, flagged: that the brothers are alike, the silver, the burning steading, the setting. Object rule: the split shield and the spilled coins stay where they lie; only the two weapons move, in the men's hands. Left out: 'no one spares father or mother' (in the fact sheet, not in the script).",
+          "figures": [],
+          "clip": true,
+          "transition": "pull-out",
+          "animate": "First the brothers' blades meet in a shower of sparks, sword against axe; then the axe-man staggers back and the swordsman, grief on his face, raises his blade again. The burning steading roars and embers and thin snow drift past. The camera pulls up and back over the churned field until a lone woman stands on a rise among planted axes and swords (painting 3)."
+        }
+      }
+    },
+    {
+      "id": "wise-woman",
+      "narration": "The wise-woman foretells it: \"Axe-time, sword-time, shields are sundered, Wind-time, wolf-time, ere the world falls.\"",
+      "durationSec": 7.3,
+      "source": "story 5 and the quote: the prophecy (Voluspo, the Wise-Woman's Prophecy): axe-time, sword-time, shields sundered, wind-time, wolf-time, ere the world falls — [S2 1.45], [S1 1.16.2]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "foretells",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-wise-woman",
+          "brief": "Ash and ember, a battlefield after the war-winters, dusk, the wind rising. Camera low, looking up the slope of a bare rise. The wise-woman, the seeress of the poem, stands on top at the centre against a bone-white sky: tall, gaunt and old, long grey-white hair whipped sideways, a dark grey wool cloak lined with black fur, a carved staff in her left hand, her right arm flung out over the field, mouth open in prophecy, pale clouded eyes, exactly two arms (described in full, no sheet). Below her lie the poem's 'times' as things, not people: axes and swords stuck blade-down in the frozen earth in rows (axe-time, sword-time), round shields split in two lying in the snow (shields are sundered), tall tattered banners straining sideways in the rising wind (wind-time), and a line of huge wolf-prints crossing the snow toward the ridge (wolf-time; design choice). Snow begins to blow. Her face and her flung arm sit above the bottom fifth, which holds only snow and the nearest split shield. No other figures. The scene carries the quote, so no on-screen text. Fact: the prophecy is the Voluspo; 'Axe-time, sword-time, shields are sundered, Wind-time, wolf-time, ere the world falls' [S2 1.45]; Snorri cites it for the war-winters [S1 1.16.2]. Design choices, flagged: her looks and dress (the fact sheet gives none), the wolf-prints, the field. Object rule: the planted weapons and split shields stay where they are; only banners, hair, cloak and blown snow move.",
+          "figures": [],
+          "clip": true,
+          "transition": "push-eye",
+          "animate": "First the wise-woman flings her arm out over the field and her mouth opens in the verse; then the wind rises hard, tearing her hair, cloak and the banners sideways and lifting snow off the ground. The planted axes and swords stay fixed. The camera climbs the slope and pushes into her pale eyes, which fill with whirling white (painting 4)."
+        }
+      }
+    },
+    {
+      "id": "fimbul",
+      "narration": "Then the Fimbul-winter. Snow from every quarter, piercing winds, and no joy in the sun.",
+      "durationSec": 6.8,
+      "source": "story 1-2: the winter called the Fimbul-winter; snow drives from all quarters, the winds keen and piercing, no joy in the sun — [S1 1.16.1]",
+      "visual": {
+        "type": "painting",
+        "title": "FIMBUL-WINTER",
+        "snap": {
+          "word": "piercing",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-blizzard",
+          "brief": "Ash and ember turned white: a steading gate in the Fimbul-winter, snow driving from every side at once, from the left, from the right and over the wall, a grey-white whirl with ember-orange only at a barred hall's window slits and one torch. Camera at ground level, a little in front of the gate. A herdsman, a broad man in a sheepskin coat with a ragged beard rimed with frost, exactly two arms, hauls a lame shaggy cow through the drifts by a rope, leaning into the wind with his whole body, one forearm raised against the snow; a small girl in a hooded cloak clings to his coat; the wind tears at both (described in full, no sheets). Long icicles hang from the hall's turf eaves, the fence is half buried, the hall door barred. High above, the sun is a dull pale grey disc seen through the storm, no halo, no warmth, at the upper centre. Faces and figures sit above the bottom fifth, which holds only drifts. Fact: a winter called the Fimbul-winter, when snow drives from all quarters, the frosts are so severe, the winds so keen and piercing, that there is no joy in the sun [S1 1.16.1]. Design choices, flagged: the herdsman, girl, cow and steading (the text gives no people; they show who suffers), the colours. Left out: 'frosts severe' as a separate image (it is in the icicles and rime). Object rule: gate, fence and hall stay fixed; the rope is in the man's hand and moves with him.",
+          "figures": [],
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "First the wind slams in from both sides and the snow whirls; the herdsman hauls the cow on, the girl clinging to his coat, the cow's head low. Snow streams across the frame, icicles shiver, the torch gutters. The camera lifts through the storm to the dull sun, whose pale disc swells and turns to the golden-white car of the Sun in painting 5."
+        }
+      }
+    },
+    {
+      "id": "chase",
+      "narration": "Two wolves chase the sky: Skoll the Sun, who flees as if afraid, and Hati the Moon.",
+      "durationSec": 8.2,
+      "source": "story 6: two wolves chase the sky; Skoll runs after the Sun, who flees as if afraid; Hati bounds before her to catch the Moon — [S1 1.5.6], [S3 4.39]",
+      "visual": {
+        "type": "painting",
+        "title": "SKOLL, HATI",
+        "caption": "CHASING SUN AND MOON",
+        "snap": {
+          "word": "chase",
+          "motion": "rise"
+        },
+        "plan": {
+          "id": "5-chase",
+          "brief": "Ash and ember, high in the sky above the frozen world: a vast black-violet sky lit by cold bone-white and molten-gold light. Camera in the sky, looking along the chase from the side, the pursuit running from left to right. Left: Skoll, a huge soot-black wolf with ember-orange eyes and bared fangs, exactly one head and four legs, bounding across cloud tops, jaws open a few lengths behind the car (he has not caught her yet: 'he will one day overtake her'). Centre: the Sun, a young woman standing in the blazing golden car, fair-skinned with golden hair streaming, in a white-gold gown, the reins in both hands, looking back over her shoulder at the wolf in fear (she flees as if afraid), exactly two arms; the car's wheel a blazing disc of molten gold; two horses, Arvak and Alsvid, exactly two, galloping before it with flame-gold manes, as the text has the gods set her to drive them (described in full, no sheet). Right, ahead of the car: Hati, a huge bone-pale wolf with cold blue-white eyes, exactly one head and four legs, bounding over the clouds toward a pale grey Moon disc at the upper right, reaching for it. Both wolves are a different colour from the ash-grey Fenris-wolf so they do not read as him. The Sun's face, both wolf heads and the Moon sit above the bottom fifth, which holds only cloud and, far below, the dark frozen earth. Fact: the gods set Sun to drive the horses Arvak and Alsvid that draw the car of the sun [S1 1.5.5]; two wolves cause her toil: Skol runs after her, she fears him and he will one day overtake her; Hate bounds before her and wants to catch the moon [S1 1.5.6]; the poem names both wolves, Skoll and Hati [S3 4.39]. Lore: the car runs through the sky drawn by the two horses, with Sun in it [S1 1.5.5]. Design choices, flagged: the wolves' colours and size, the Sun's looks and dress, the car's look, the Moon as a plain pale disc (the text also gives Moon a guide and two children, Bil and Hjuke: left out, not in the script).",
+          "figures": [
+            "Skoll",
+            "Hati",
+            "Sun"
+          ],
+          "clip": true,
+          "transition": "pull-out",
+          "animate": "First Skoll surges forward, jaws snapping at the car's rear wheel; the Sun looks back in fear and lashes the reins, and Arvak and Alsvid gallop faster, flame manes streaming. Ahead Hati leaps over the cloud tops after the pale Moon. The camera pulls back and rises, so the wolves and both discs shrink in a vast dark sky, about to be seized (painting 6)."
+        }
+      }
+    },
+    {
+      "id": "devour",
+      "narration": "One wolf will devour the sun, the other the moon. The stars will be hurled from heaven.",
+      "durationSec": 8.2,
+      "source": "story 9: the wolf devours the sun, the other wolf the moon; the stars are hurled from heaven — [S1 1.16.5]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "devour",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-devour",
+          "brief": "Ash and ember, the loss of the lights. Camera high above a cloud floor, looking up at a black sky. On the left the soot-black wolf (Skoll of painting 5), exactly one head and four legs, its jaws closed around the sun, a bone-white disc whose rim is going dark as its light dies, embers streaming from the corners of the mouth. On the right the bone-pale wolf (Hati of painting 5), exactly one head and four legs, its jaws closing on the pale grey moon. Both wolves are huge, bodies stretched across the clouds. All across the sky the stars tear loose and fall as hundreds of streaks of hot orange sparks, like burning arrows, fanning down through the clouds; far below, the frozen land is lit only by those streaks. The sun, the moon, both wolf heads and the star-streaks sit above the bottom fifth, which holds only dark cloud and falling sparks. No gods, no people. Fact: the wolf devours the sun, the other wolf the moon, and the stars are hurled from heaven [S1 1.16.5]. Version note, flagged: the script names neither wolf as the sun's eater (the poem has one of Fenrir's brood steal the sun; Snorri names Skoll and Hati and Moongarm); the picture follows the chase of painting 5 (the black wolf after the sun, the pale one for the moon), which fits Snorri's order, without naming them. Design choices: the colours, the composition.",
+          "figures": [
+            "Skoll",
+            "Hati"
+          ],
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "First Skoll's jaws close on the sun and its light dies from the rim inward; then Hati's jaws close on the moon. The stars tear loose and rain down as sparks, trails fanning out through the dark clouds. The camera tips down and follows one falling star's burning streak, which becomes the crack that splits a mountain's face (painting 7)."
+        }
+      }
+    },
+    {
+      "id": "fetters",
+      "narration": "The mountains will topple. Every fetter will snap, and the Fenris-wolf will break loose.",
+      "durationSec": 6.8,
+      "source": "story 10: mountains topple, every bond and fetter snaps, the Fenris-wolf gets loose — [S1 1.16.5], [S2 1.44]",
+      "visual": {
+        "type": "painting",
+        "title": "FENRIS-WOLF",
+        "snap": {
+          "word": "snap",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-fetters",
+          "brief": "Ash and ember. Camera low in a rocky gorge, looking up. Behind, a mountain's face is splitting and toppling: a vast slab sliding off the cliff, boulders and pines tumbling, trees torn up by the roots, dust and ash filling the air under a red-black sky. At the centre the Fenris-wolf bursts out of a cleft at the mountain's foot, exactly one head and four legs, ash-grey fur, ember-orange eyes with flames at the eyes and nostrils, front paws up, jaws open, the moment he breaks loose. A thick iron chain runs from a split boulder behind him; its last links snap in a spray of orange sparks, the broken ends flung out. No collar or chain on his body (as on his sheet). No gods or people. His head and the falling slab sit in the upper two thirds; the bottom fifth holds only ash, rubble and loose links. Fact: the earth and the mountains shake so violently that trees are torn up by the roots, the mountains topple, and all bonds and fetters are broken and snapped; the Fenris-wolf gets loose [S1 1.16.5]; the poem: 'the fetters will burst, and the wolf run free' [S2 1.44]. Design choices, flagged: the gorge, the chain's look (the text says only 'bonds and fetters'), the pose. Left out: Garm's howl before Gnipahellir (in the fact sheet, not in the script). Not a repeat of the Ragnarok video's fetters painting: here the toppling mountains are the subject. Object rule: the broken links lie where they fall; the chain's snapped ends fly only at the instant it snaps.",
+          "figures": [
+            "Fenris-wolf"
+          ],
+          "clip": true,
+          "transition": "pull-out",
+          "animate": "First the ground heaves and the mountain face cracks and topples; then the chain's last link snaps in a spray of sparks and the Fenris-wolf lunges out of the cleft, fire at his eyes. Dust and uprooted pines tumble. The camera pulls back and up from the lunge, over the falling mountains and into a clear black sky, to a lone figure on a cloud edge at heaven's rim (painting 8)."
+        }
+      }
+    },
+    {
+      "id": "horn",
+      "narration": "Heimdall will blow the Gjallarhorn loud, and all on the Hel-roads will quake.",
+      "durationSec": 5.9,
+      "source": "story 12: Heimdall blows the Gjallarhorn loud, and all on the Hel-roads quake — [S2 1.46]",
+      "visual": {
+        "type": "painting",
+        "title": "HEIMDALL",
+        "snap": {
+          "word": "blow",
+          "motion": "rise"
+        },
+        "plan": {
+          "id": "8-horn",
+          "brief": "Ash and ember, the last sign before the battle. Camera low and a little to the side, looking up at Heimdall on a cliff-like edge of cloud at the rim of heaven (design choice: the fact sheet gives no place): a tall, broad man in bright silver-white mail with a dark-blue cloak streaming behind him, exactly two arms, fair hair and beard whipped by the wind, head thrown back, face fierce and calm (described in full, no sheet). He blows a vast curved Gjallarhorn, gold-ringed, held in both hands to his lips; the horn crosses the upper half of the frame and its great bell, a dark round mouth, points toward the camera at the upper right. The sound is shown as rings of pale gold light rolling out from the bell across the clouds. Far below, in the dark under the cloud edge, grey roads wind down into black mist, and on them small ragged grey figures of the dead cower and shake with their arms over their heads, the roads cracking, the mist shuddering (all on the Hel-roads quake). Heimdall's face, the horn and the sound rings sit in the upper two thirds; the bottom fifth holds only roads and mist. Fact: Heimdall blows the Gjallarhorn loud; in fear quake all who are on the Hel-roads [S2 1.46]. Design choices, flagged: Heimdall's looks, the horn's shape (the fact sheet does not state it), the place at heaven's rim, the dead as ragged figures on pale roads. Object rule: the horn is held in both his hands and moves only with him.",
+          "figures": [],
+          "clip": true,
+          "transition": "doorway",
+          "animate": "First Heimdall draws breath and lifts the horn; then he blows, rings of pale gold light rolling out from its bell over the clouds, and far below the dead on the roads cower and shake. His cloak and hair whip in the wind, the mist shudders. The camera pushes into the horn's dark bell, which opens as the doorway of a winter hall (painting 9)."
+        }
+      }
+    },
+    {
+      "id": "har",
+      "narration": "Asked what is told of Ragnarok, Har answers with a winter. First,",
+      "durationSec": 5.9,
+      "source": "story 1: asked what is told of Ragnarok, Har answers that first there comes a winter called the Fimbul-winter; the trailing 'First,' leads into the hook — [S1 1.16.1]",
+      "visual": {
+        "type": "painting",
+        "title": "HAR",
+        "caption": "ASKED ABOUT RAGNAROK",
+        "snap": {
+          "word": "answers",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "9-har",
+          "brief": "Ash and ember, the telling. A winter hall at night seen from inside: a long hall of dark timber, a hearth fire at the centre throwing ember-orange light over carved posts, frost on the roof beams. In the right foreground Har, the speaker: a tall, old, grey-bearded man in a deep-blue wool cloak with the hood thrown back, seated on a high carved seat, leaning toward the listener, one arm raised and pointing out of the open door, mouth open in his answer, exactly two arms (design choice: the fact sheet gives nothing about his looks; described in full, no sheet). In the left foreground the one who asked (Ganglere in the text, which has 'Then said Ganglere: What tidings are to be told of Ragnarok?' [S1 1.16.1]): a lean young man in a plain brown travelling cloak, hood up, mostly back to the camera, leaning in toward Har, one hand on his knee, exactly two arms. At the back of the hall the great door stands open on the frozen land of painting 1: framed in the doorway, the same pale bone-white sun disc at the upper centre of the frame, large and clear, and the black ridge and white drifts under it (the loop: the last clip rushes through this door onto painting 1). Snow blows in across the threshold; the hearth flames bend in the draught. Faces and the doorway sit in the upper two thirds; the bottom fifth holds only floorboards and shadow. Fact: asked what is told of Ragnarok, Har answers that first there is a winter called the Fimbul-winter [S1 1.16.1]. Design choices, flagged: the hall, the high seat, Har's and the asker's looks, the pointing arm, the open door.",
+          "figures": [],
+          "clip": true,
+          "transition": "loop",
+          "animate": "First Har's arm lifts and points to the open door; the hearth flames bend, snow blows across the threshold and the asker leans in as Har's mouth moves in answer. Then the camera rushes down the hall, through the open door and out into the white world, rising to the pale sun and the ridge view of painting 1 (the loop)."
+        }
+      }
+    }
+  ]
+}

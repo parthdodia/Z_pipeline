@@ -150,6 +150,21 @@
           "minimum": 4,
           "description": "Pre-v3.0 scripts only (hook and ending options; videos made before 2026-12-08 keep these rules, new videos use the 10-beat format). Longest ending option in words (check-script: an error for the chosen one, a warning for the others)."
         },
+        "videoLimits": {
+          "type": "object",
+          "description": "Per-video length limits for videos made under older ones (owner, 2026-12-14): slug -> {maxSec, wordsMax, minSec, wordsMin, note}. check-script and validate-storyboard use them over the format's for that video only; new videos use the format's.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "minSec": { "type": "number" },
+              "maxSec": { "type": "number" },
+              "wordsMin": { "type": "integer" },
+              "wordsMax": { "type": "integer" },
+              "note": { "type": "string" }
+            }
+          }
+        },
         "legacy": {
           "type": "object",
           "additionalProperties": false,
@@ -173,6 +188,26 @@
             "wordsMax": {
               "type": "integer"
             }
+          }
+        }
+      }
+    },
+    "publish": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Upload kit options (owner, 2026-12-14; /publish). loreDescription false: no LORE DESCRIPTION box (the long whole-story retelling; Shorts viewers rarely open the description). instagramHook true: the Instagram caption opens on a one-line hook in fresh words (only that line shows before 'more'), then the title line.",
+      "properties": {
+        "loreDescription": { "type": "boolean" },
+        "instagramHook": { "type": "boolean" },
+        "filmLink": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "hashtag", "episodes"],
+          "description": "Owner, 2026-12-14 (gods-doomsday): the related film named in the kit of these episodes only (slugs whose myth the film draws on): one context line in the YouTube description and Instagram caption, never claiming the film is based on the myth, the hashtag after the main ones, the name in the tags. Never in narration, on-screen text, titles or thumbnails.",
+          "properties": {
+            "name": { "type": "string" },
+            "hashtag": { "type": "string", "pattern": "^#\\w+$" },
+            "episodes": { "type": "array", "items": { "type": "string" } }
           }
         }
       }

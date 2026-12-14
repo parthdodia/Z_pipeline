@@ -9,6 +9,8 @@ import { SceneView } from "./scenes/SceneView";
 import { Captions } from "./Captions";
 import { Painting, type PaintingVisual } from "./paintings/Painting";
 import { Clip, type ClipVisual } from "./clips/Clip";
+import { OneTakeTrack, oneTakeSchedule } from "./clips/OneTake";
+import { SceneTitle } from "./paintings/Painting";
 import { musicLevelAt, musicLevels, speechSpans } from "./music";
 import { SoundEffects } from "./sfx";
 import { runCameras } from "./camera";
@@ -104,6 +106,9 @@ const EDGE_FADE = 8;
 // picture starts from, so the join needs only a few frames to hide small differences; and when the last clip
 // lands back on the first painting (the loop), the video neither fades in nor out, so the replay is seamless.
 const JOIN_FADE = 3;
+// The dolly (owner, 2026-12-13; on when a clip has lead.dolly, which fill sets in one-take videos): the AI's last frame only approximates the next
+// painting (redrawn details, softer), so the join dissolves over half a second instead of 3 frames.
+const JOIN_FADE_DOLLY = 15;
 
 type PaintRun = { runOffset: number; runFrames: number; fadeIn: number; fadeOut: number; extend: number; runStart: number };
 
@@ -116,6 +121,7 @@ const paintingRuns = (scenes: Storyboard["scenes"], fps: number, cover: OutroCov
     return v && (v.type === "painting" || v.type === "clip") && v.src ? `${v.type}:${v.src}` : null;
   };
   const out: (PaintRun | null)[] = [];
+  const joinFade = scenes.some((sc) => sc.visual?.type === "clip" && !!sc.visual.lead?.dolly) ? JOIN_FADE_DOLLY : JOIN_FADE;
   const endsOn = (k: number) => { const v = scenes[k]?.visual; return v?.type === "clip" && !!v.endSrc; };
   // the loop: the last picture is a one-take clip, and nothing is drawn after it
   const lastPic = [...scenes.keys()].reverse().find((k) => src(k));
@@ -129,7 +135,7 @@ const paintingRuns = (scenes: Storyboard["scenes"], fps: number, cover: OutroCov
     const lens = scenes.slice(i, j + 1).map((sc) => sceneFrames(sc, fps));
     const runFrames = lens.reduce((a, b) => a + b, 0);
     const prev = src(i - 1), next = src(j + 1);
-    const inJoin = endsOn(i - 1) ? JOIN_FADE : XFADE, outJoin = endsOn(j) ? JOIN_FADE : XFADE;
+    const inJoin = endsOn(i - 1) ? joinFade : XFADE, outJoin = endsOn(j) ? joinFade : XFADE;
     let off = 0;
     for (let n = i; n <= j; n++) {
       const last = n === j;
@@ -160,6 +166,8 @@ export const Video = (sb: Storyboard) => {
   // depend on the parts used: the props object itself is new on every render
   const spans = useMemo(() => speechSpans({ captions: sb.captions, scenes: sb.scenes } as Storyboard, fps), [sb.captions, sb.scenes, fps]);
   const music = musicLevels(sb);
+  // Owner, 2026-12-14: the seam-aligned one take, drawn as one track (clips/OneTake.tsx)
+  const oneTake = useMemo(() => oneTakeSchedule(sb, fps), [sb, fps]);
   let cursor = 0;
 
   return (
@@ -171,7 +179,18 @@ export const Video = (sb: Storyboard) => {
       }}
     >
       <style>{FONT_FACES}</style>
-      {sb.scenes.map((scene, i) => {
+      {oneTake && <OneTakeTrack items={oneTake} theme={sb.theme} />}
+      {oneTake && sb.scenes.map((scene, i) => {
+        const frames = sceneFrames(scene, fps);
+        const from = sb.scenes.slice(0, i).reduce((a, sc) => a + sceneFrames(sc, fps), 0);
+        const v = scene.visual as ClipVisual;
+        return (
+          <Sequence key={scene.id} from={from} durationInFrames={frames} name={scene.id}>
+            <SceneTitle title={v.title} caption={v.caption} theme={sb.theme} position={v.textPosition} />
+          </Sequence>
+        );
+      })}
+      {!oneTake && sb.scenes.map((scene, i) => {
         const frames = sceneFrames(scene, fps);
         const from = cursor;
         cursor += frames;

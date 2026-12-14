@@ -2,12 +2,12 @@
   "name": "gods-doomsday",
   "format": {
     "minSec": 35,
-    "maxSec": 180,
+    "maxSec": 70,
     "wordsPerSecond": 2.2,
     "style": "story",
     "beats": 10,
-    "wordsMin": 130,
-    "wordsMax": 190,
+    "wordsMin": 100,
+    "wordsMax": 140,
     "maxHookWords": 16,
     "maxOnScreenWords": 8,
     "maxSentenceWords": 22,
@@ -15,6 +15,9 @@
     "maxClips": 10,
     "camera": "one-take",
     "budgetCredits": 1200,
+    "videoLimits": {
+      "ragnarok": { "maxSec": 100, "wordsMax": 190, "note": "Made before the 70 s cap (owner, 2026-12-14): 92 s, 187 words." }
+    },
     "visualTypes": [
       "text",
       "stat",
@@ -81,6 +84,15 @@
       "world war",
       "nuclear"
     ]
+  },
+  "publish": {
+    "loreDescription": false,
+    "instagramHook": true,
+    "filmLink": {
+      "name": "Avengers: Doomsday",
+      "hashtag": "#AvengersDoomsday",
+      "episodes": ["ragnarok", "loki-binding", "fimbulwinter"]
+    }
   },
   "thumbnail": {
     "style": "griffy-fire"

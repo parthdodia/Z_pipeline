@@ -1,0 +1,47 @@
+{
+  "file": "music-hindu-score-s2846-61s.wav",
+  "style": "hindu",
+  "seed": 2846,
+  "seconds": 61.2,
+  "mode": "bhairav",
+  "key": "C#",
+  "bpm": 75.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      3.2
+    ],
+    [
+      "A",
+      3.2,
+      9.6
+    ],
+    [
+      "B",
+      9.6,
+      16.0
+    ],
+    [
+      "climax",
+      16.0,
+      25.6
+    ],
+    [
+      "resolve",
+      25.6,
+      48.0
+    ],
+    [
+      "coda",
+      48.0,
+      64.0
+    ]
+  ],
+  "storyboard": "storyboards/valmiki-first-verse.storyboard.json",
+  "climax": "cry",
+  "climax_scenes": 2,
+  "rms_dbfs": -23.1,
+  "silent_seconds": 0.9,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

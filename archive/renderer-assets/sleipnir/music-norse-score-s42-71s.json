@@ -1,0 +1,47 @@
+{
+  "file": "music-norse-score-s42-71s.wav",
+  "style": "norse",
+  "seed": 42,
+  "seconds": 71.0,
+  "mode": "aeolian",
+  "key": "C",
+  "bpm": 71.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      6.8
+    ],
+    [
+      "A",
+      6.8,
+      20.3
+    ],
+    [
+      "B",
+      20.3,
+      27.0
+    ],
+    [
+      "climax",
+      27.0,
+      43.9
+    ],
+    [
+      "resolve",
+      43.9,
+      60.8
+    ],
+    [
+      "coda",
+      60.8,
+      74.4
+    ]
+  ],
+  "storyboard": "storyboards/sleipnir.storyboard.json",
+  "climax": "mare",
+  "climax_scenes": 3,
+  "rms_dbfs": -23.1,
+  "silent_seconds": 0.7,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

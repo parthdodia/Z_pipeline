@@ -17,6 +17,18 @@ Voiced storyboard: `$0`. Run after `/produce` has rendered the final.
 The kit has three boxes (owner, 2026-11-26): the **lore description** (the whole story, kept as the
 video's record and reused for the long-form video), and the **YouTube** and **Instagram** text,
 which stay brief and are based on the script (the long-form videos carry the details).
+**Niche options (owner, 2026-12-14; config `publish`):** `"loreDescription": false` (gods-doomsday): leave out
+step 3 and the LORE DESCRIPTION banner; the kit has only YOUTUBE and INSTAGRAM (Shorts viewers rarely open the
+description, so the long retelling is not worth its fact-checking). `"instagramHook": true` (gods-doomsday): the
+Instagram caption's first line is a one-line hook in fresh words (the strangest true image plus why it matters,
+e.g. "Two wolves will swallow the sun and the moon: this is how the Norse said the world ends."), never the
+script's phrasing; the `<emoji> <Name> — <title>` line comes second. Only that first line shows before "more".
+`"filmLink"` (gods-doomsday, owner 2026-12-14): only for a slug in `filmLink.episodes`, add one context line just
+before the closing quote in the YouTube description and the Instagram caption, naming `filmLink.name` and tying
+the myth to it without claiming the film is based on it (e.g. "Before Avengers: Doomsday, the original doomsday:
+how the Norse texts say Thor, Odin and Loki meet their end."; name only gods the fact sheet has); add
+`filmLink.hashtag` after the main hashtags (never in the first three) and the film's name to the tags. Other
+episodes never name the film. Every episode of the niche gets `#Doomsday` and its mythology's doomsday hashtag.
 
 **The verse block** (only when the fact sheet, or an older video's dossier, has a `## The verse` section with a verse; the
 ramayan niche, owner 2026-11-26). Copy it from the fact sheet exactly, never from memory and never
@@ -153,6 +165,12 @@ summary so the owner can change it.
    altered/synthetic content question is the owner's call; category; language; "Related video":
    link the channel's long-form video on this lore when there is one), INSTAGRAM (cover, caption).
    When the owner asks to rewrite one box only, change that section and nothing else.
+   **Then check it (owner, 2026-12-14: "the description must be a story, not the same as the script"):**
+   `node scripts/publish/check_kit.mjs FinalCut/<NN>-<name>/upload-details.txt`. It refuses any sentence in the
+   lore description, the YouTube description or the Instagram caption that shares 5 or more words in a row with
+   the script's narration (a change of tense does not count as fresh), outside the quoted closing line and quoted
+   source lines. Retell each flagged sentence in fresh words (same facts, from the fact sheet) and run it again
+   until it passes. Never show the owner a kit that fails it.
 9. Add or update the video's row in `FinalCut/README.md`.
 9b. **No results block in the kit** (owner, 2026-12-10): the Instagram caption ends with its hashtags, and the file ends
    there. Day-7 results are recorded only on Studio's Uploaded page (the status file's `results`).

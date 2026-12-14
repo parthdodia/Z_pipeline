@@ -55,6 +55,14 @@ export function legacyView(cfg) {
   return out;
 }
 
+/** The format for one video: format.videoLimits[slug] (older videos' own length limits; owner, 2026-12-14) over it. */
+export function videoFormat(F, slug) {
+  const v = F?.videoLimits?.[slug];
+  if (!v) return F;
+  const { note, ...lim } = v;
+  return { ...F, ...lim };
+}
+
 /**
  * Whether a storyboard belongs to a video made before its niche's current rules: its script has hook options
  * (pre-v3.0), or it has no script and no v3.0 fact sheet (an old test or a long-dossier video).

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Phases 0-3 built 2026-12-12 (schema, validator, renderer, skills, Studio); phase 4 (the paid trial) waits for episode 1's approved paintings |
+| Status | Phases 0-3 built 2026-12-12 (schema, validator, renderer, skills, Studio); phase 4 (the paid trial) waits for episode 1's approved paintings. 2026-12-13: R4a, the lead, added after Ragnarök's 5 s clips came out too short for their voiced scenes; R4b, the dolly, approved by the owner after the out/trials/ragnarok-dolly renders (v3) |
 | Niche | `gods-doomsday` only, behind a config switch; other niches unchanged |
 | Decisions | [gods-doomsday-camera-style.md](gods-doomsday-camera-style.md) (owner, 2026-12-12) |
 | Touches | `schema/`, `scripts/`, `renderer/src/`, storyboard and art skills, Studio (`ui/`): a pipeline change the owner asked for |
@@ -62,6 +62,27 @@ Field names below are proposals; finalise them in the build plan.
   It describes how this painting hands over to the next one.
 - **R3** Clip visual `endSrc`: the painting the clip lands on (the next run's painting). Fill sets it.
 - **R4** Clip `fit: "stretch"`: the playback rate is `clipSec / runSec`, held to **0.5x-1.2x**.
+- **R4a** (owner, 2026-12-13) The lead: every one-take clip carries `lead` (its own start painting and depth map,
+  set by fill). When the R4 rate would fall below 0.5x, the run opens on that painting, held live (depth breathing,
+  the snaps pushing in), and the clip plays at 0.8x in the run's last part, cross-fading in over 6 frames (its first
+  frame is the same painting) and still landing on `endSrc` as the next scene starts. Hold, one big move, hold.
+  This replaces "make a 10 s clip" as the default fix (10 s clips stay an option); the validator accepts a slow
+  clip only with a lead.
+- **R4b** (owner, 2026-12-13, after trial renders in `out/trials/ragnarok-dolly/`, removed 2026-12-14) The dolly: the lead carries
+  `dolly {x, y, zoom?}` (fill sets it from the painting). It replaces the hold's breathing and the snap's
+  in-and-out bounce, which looked jerky:
+  - the hold is a slow one-way push from full frame to 1.14x toward the point, with depth parallax that fades
+    out before the hand-over; the snap word only quickens the push;
+  - the lead is used whenever the clip would play below 0.8x, so clips play near natural speed;
+  - the clip starts at the push's framing and eases back to full frame while it plays, so it lands full-frame on
+    `endSrc`;
+  - the clip's speed eases in (first 10%) and out (last 25%), so it settles onto the next painting instead of
+    stopping dead, and each output frame blends the two nearest clip frames (24 fps clips in a 30 fps video had a
+    repeated frame about every third frame);
+  - scene joins after such clips dissolve over 15 frames, and the next lead painting starts with a short focus
+    pull from the clip's softness.
+  Measured on Ragnarök: the largest frame-to-frame change at a join fell from 4-19 to 2-7. Hard cuts inside an AI
+  clip stay (a clip redo at gate 3).
 - **R5** Scene camera `snap`: `{ "word": "<a word of this scene's narration>", "motion": "push-in" |
   "pull-out" | "pan-left" | "pan-right" | "rise" | "fall", "sec": 0.6 }`. The word is found like sfx
   word cues (`renderer/src/sfx.tsx`).
@@ -114,6 +135,15 @@ Field names below are proposals; finalise them in the build plan.
   on the snap word's time from the voiced captions, then holds. On clips it is a light overlay (scale
   only) so it does not fight the clip's own motion.
 - **R20** A second framing is a hard cut to the second `focus`, on the snap or at a scene boundary.
+- **R20a** **The seam (owner, 2026-12-14; replaces R17's timing when every clip has one).** A one-take clip
+  spends its last 1.5-2 s becoming the next painting, so a clip fitted inside its own scene shows the next
+  scene's picture before its words. Each clip now has `seam`, the seconds into it where it turns (picked by Fill
+  from `scripts/art/seam_sheet.py`'s sheets). `clips/OneTake.tsx` draws the video as one track: every clip is
+  slid so its seam lands on the next scene's first frame; each scene shows the previous clip's arrival, a dolly
+  hold on its painting (push toward `lead.dolly`, depth parallax, as long as the scene allows), then its own
+  clip at 0.9x (up to 1.2x where a scene is short), dissolving into the painting under it; the last clip's end
+  wraps to the start (the loop). Titles and captions stay per scene. Chosen by the owner over the 50 s
+  shortened script and the mid-scene hold after trials in `out/trials/ragnarok-seam/` (Ragnarok, 92 s; trial files removed 2026-12-14, the final is `FinalCut/31-ragnarok/ragnarok-v1.mp4`).
 - **R21** Renders stay repeatable (exact frame per output frame, as today). A video in drift mode renders
   exactly as before.
 

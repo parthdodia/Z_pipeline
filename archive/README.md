@@ -16,6 +16,24 @@ whole `public/` folder on every render, so old folders there slow every render d
 | `gilded-ai/` | Gilded style pilot image | Gilded experiments |
 | `demo/` | Demo niche voice test | `storyboards/demo.voiced.storyboard.json` |
 | `clip-test/` | First AI clip (PixVerse V6, Zeus and Prometheus), 2026-11-24; kept source in `experiments/painting-test/clips/` | `experiments/painting-test/clip-test.storyboard.json` |
+| `aos-si/` | Uploaded 2026-12-08: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/24-aos/` | A re-render of `storyboards/aos-si.voiced.storyboard.json` |
+| `aos-si-2/` | Uploaded 2026-12-13: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/29-aos/` | A re-render of `storyboards/aos-si-2.voiced.storyboard.json` |
+| `arachne/` | Uploaded 2026-11-25: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/13-arachne/` | A re-render of `storyboards/arachne.voiced.storyboard.json` |
+| `baba-yaga/` | Uploaded 2026-12-07: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/23-baba/` | A re-render of `storyboards/baba-yaga.voiced.storyboard.json` |
+| `baba-yaga-2/` | Uploaded 2026-12-12: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/27-baba/` | A re-render of `storyboards/baba-yaga-2.voiced.storyboard.json` |
+| `chernobog/` | Uploaded 2026-12-10: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/25-chernobog/` | A re-render of `storyboards/chernobog.voiced.storyboard.json` |
+| `chernobog-2/` | Uploaded 2026-12-14: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/28-chernobog/` | A re-render of `storyboards/chernobog-2.voiced.storyboard.json` |
+| `dasharatha-curse/` | Uploaded 2026-12-01: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/18-dasharatha/` | A re-render of `storyboards/dasharatha-curse.voiced.storyboard.json` |
+| `dasharatha-sacrifice/` | Uploaded 2026-12-02: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/19-dasharatha/` | A re-render of `storyboards/dasharatha-sacrifice.voiced.storyboard.json` |
+| `kumbhakarna-brother/` | Uploaded 2026-12-05: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/22-kumbhakarna/` | A re-render of `storyboards/kumbhakarna-brother.voiced.storyboard.json` |
+| `leshy/` | Uploaded 2026-12-11: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/26-leshy/` | A re-render of `storyboards/leshy.voiced.storyboard.json` |
+| `maricha-deer/` | Uploaded 2026-12-04: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/21-maricha/` | A re-render of `storyboards/maricha-deer.voiced.storyboard.json` |
+| `pandora/` | Uploaded 2026-11-24: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/12-pandora/` | A re-render of `storyboards/pandora.voiced.storyboard.json` |
+| `sleipnir/` | Uploaded 2026-11-26: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/14-sleipnir/` | A re-render of `storyboards/sleipnir.voiced.storyboard.json` |
+| `the-minotaur/` | Uploaded 2026-11-27: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/15-the/` | A re-render of `storyboards/the-minotaur.voiced.storyboard.json` |
+| `valmiki-first-verse/` | Uploaded 2026-11-29: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/16-valmiki/` | A re-render of `storyboards/valmiki-first-verse.voiced.storyboard.json` |
+| `vishnu-born-human/` | Uploaded 2026-11-30: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/17-vishnu/` | A re-render of `storyboards/vishnu-born-human.voiced.storyboard.json` |
+| `vishvamitra-asks-rama/` | Uploaded 2026-12-03: voice, paintings, clips, depth maps, music (moved 2026-12-14). Final MP4 in `FinalCut/20-vishvamitra/` | A re-render of `storyboards/vishvamitra-asks-rama.voiced.storyboard.json` |
 
 **To use one again,** move its folder back to `renderer/public/assets/<name>/`. After a video is
 uploaded, its own folder can be moved here the same way (its final stays in `FinalCut/`).

@@ -29,12 +29,21 @@ dissolution and more), told straight from their primary texts as dark, cinematic
   (config `bannedPhrases`). No film footage, logos, posters or likenesses; gods are painted from the texts.
   Titles and thumbnails must never look like official film material.
 - "Doom" or "the end of the world" only where the source supports it. Never claim the film is based on a myth.
+- **The film's name in the kit (owner, 2026-12-14), Norse episodes only** (config `publish.filmLink.episodes`:
+  Ragnarök, Loki's binding, Fimbulwinter; the film features Thor and Loki, real Norse gods): one context line in
+  the YouTube description and the Instagram caption that ties the myth to the film without claiming the film
+  is based on it (Ragnarök: "Before Avengers: Doomsday, the original doomsday: how the Norse texts say Thor,
+  Odin and Loki meet their end."; every god named must be in that video's fact sheet), plus `#AvengersDoomsday`
+  after the main hashtags (never in the first three) and "Avengers Doomsday" in the tags. Every episode gets
+  `#Doomsday` and `#NorseDoomsday`-type hashtags (the mythology's own). Egyptian, Greek and Indian episodes never
+  name the film (it has no link to them; that would be misleading metadata). Narration, on-screen text, titles
+  and thumbnails still never name it.
 
 ## Tone and voice
 - Ominous, epic, restrained (owner): a prophecy being told. No hype words, no jokes; the source's own
   images carry the dread.
 - Narrator: af_nicole at speed 1.1 (owner picked from samples, 2026-12-12), a touch slower than lore.
-- Words to avoid (config `bannedPhrases`): the template's list, plus film and franchise names (Avengers,
+- Words to avoid in the narration and on screen (config `bannedPhrases`): the template's list, plus film and franchise names (Avengers,
   Marvel, MCU, Doctor Doom, multiverse), hype doom words ("apocalypse is coming", "the end is near",
   "mind-blowing", "terrifying truth") and modern prophecy talk ("predicted", "came true", "2012",
   "scientists say").
@@ -48,7 +57,10 @@ dissolution and more), told straight from their primary texts as dark, cinematic
 - Never claim: that a myth predicted a real event; that the film is based on a myth.
 
 ## Format defaults
-- Length: 35-180 seconds, 130-190 words, in the story format (config `format.style` `"story"`; slavic's
+- Length: 35-70 seconds, 100-140 words (owner, 2026-12-14: at most 70 s, never a 90 s script, so the video holds
+  up to 10 clips): up to 10 scenes of about 12-15 words (6-7.5 s) each, never under 12 words (a scene needs about
+  5.5 s for its clip's turn and the one before it). Each 5 s clip turns into the next painting on the next scene's
+  first word, with a short dolly hold on the painting between. Ragnarok (92 s) was made before this cap., in the story format (config `format.style` `"story"`; slavic's
   `script-guide.md` section 0, with this niche's differences in `script-guide.md`). No intro or outro.
 - Hook: **the doom itself** (owner): open on the most ominous true image from the source ("The wolf will
   swallow the sun."), then tell how it came to this.
@@ -60,9 +72,14 @@ dissolution and more), told straight from their primary texts as dark, cinematic
 
 ## Thumbnail and title
 - Config `thumbnail.style` `griffy-fire` (owner): Griffy lettering, the starred word in fire.
-- Thumbnail text: the doom image in 2-4 words from the fact sheet (e.g. `THE WOLF|EATS THE|*SUN*`).
-- Title: the myth and the series feel ("The Norse Doomsday: Ragnarök"); never the film's name or logo in the
-  title or thumbnail. The film's name may go in the tags.
+- Thumbnail text: the doom image in 2-4 words from the fact sheet, in the source's own verb (e.g.
+  `THE WOLF|SWALLOWS THE|*SUN*`); never the title's words again. Only the caption: no series name, title or other
+  line on the thumbnail (owner, 2026-12-14). Approved captions: `ideas/gods-doomsday/backlog.md`.
+- Title (owner, 2026-12-14): **"<Name>: The <...> Doomsday"** or **"<Name>: The Doomsday <...>"**: the myth's best-known
+  name first (what people search; Shorts cut titles from the end), then a short episode name with "Doomsday" in it,
+  the hint at the doomsday film. Write "Ragnarok" without the ö in titles (the description may use Ragnarök).
+  Approved titles: `ideas/gods-doomsday/backlog.md` (Titles). Never the film's name or logo in the title or
+  thumbnail. The film's name may go in the tags.
 - Hashtag #TheGodsDoomsday in every description.
 
 ## Off-limits topics (owner, 2026-12-12)

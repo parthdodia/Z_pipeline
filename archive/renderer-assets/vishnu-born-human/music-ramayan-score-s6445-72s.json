@@ -1,0 +1,47 @@
+{
+  "file": "music-ramayan-score-s6445-72s.wav",
+  "style": "ramayan",
+  "seed": 6445,
+  "seconds": 71.7,
+  "mode": "desh",
+  "key": "C#",
+  "bpm": 65.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      7.4
+    ],
+    [
+      "A",
+      7.4,
+      22.2
+    ],
+    [
+      "B",
+      22.2,
+      33.2
+    ],
+    [
+      "climax",
+      33.2,
+      44.3
+    ],
+    [
+      "resolve",
+      44.3,
+      55.4
+    ],
+    [
+      "coda",
+      55.4,
+      73.8
+    ]
+  ],
+  "storyboard": "storyboards/vishnu-born-human.storyboard.json",
+  "climax": "vishnu-asked",
+  "climax_scenes": 2,
+  "rms_dbfs": -22.4,
+  "silent_seconds": 1.0,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

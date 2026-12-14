@@ -3085,11 +3085,11 @@
       "niche": null,
       "ref": "balance-checks:2026-12-12",
       "kind": "claude",
-      "amount": 0.1191,
+      "amount": 0.1259,
       "category": "Balance checks",
-      "what": "29 OpenArt balance checks (on start, after jobs, on request)",
+      "what": "30 OpenArt balance checks (on start, after jobs, on request)",
       "source": "Studio OpenArt balance check (Haiku)",
-      "checks": 29
+      "checks": 30
     },
     {
       "date": "2026-12-12",
@@ -3190,6 +3190,188 @@
       "category": "Art runs",
       "what": "Made new character sheets for fenris-wolf, surt and odin (60 credits); the owner should review the three sheet previews and the two open poi; balance 12059 -> 11999",
       "source": "Studio art run"
+    },
+    {
+      "date": "2026-12-12",
+      "video": "ragnarok",
+      "niche": "gods-doomsday",
+      "ref": "mxkxndy8-f041a1",
+      "kind": "claude",
+      "amount": 2.66,
+      "category": "Art runs",
+      "what": "Claude: Run art ragnarok (generate paintings (9)), 65 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-12",
+      "video": "ragnarok",
+      "niche": "gods-doomsday",
+      "ref": "mxkxndy8-f041a1",
+      "kind": "openart",
+      "amount": 184,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "Painted all 9 planned scenes for ragnarok plus `scenes-contact.jpg` (184 credits, no plan changes). Look first at scene-3-jaws (head points ; balance 11999 -> 11815",
+      "source": "Studio art run"
+    },
+    {
+      "date": "2026-12-13",
+      "video": null,
+      "niche": null,
+      "ref": "balance-checks:2026-12-13",
+      "kind": "claude",
+      "amount": 0.088,
+      "category": "Balance checks",
+      "what": "23 OpenArt balance checks (on start, after jobs, on request)",
+      "source": "Studio OpenArt balance check (Haiku)",
+      "checks": 23
+    },
+    {
+      "date": "2026-12-13",
+      "video": "ragnarok",
+      "niche": "gods-doomsday",
+      "ref": "mxm6l45n-9044cf",
+      "kind": "claude",
+      "amount": 0.72,
+      "category": "Art runs",
+      "what": "Claude: Run art ragnarok (generate clips (1)), 28 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-13",
+      "video": "ragnarok",
+      "niche": "gods-doomsday",
+      "ref": "mxm6l45n-9044cf",
+      "kind": "openart",
+      "amount": 70,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "I made one 70-credit transition clip for painting 1 (`scene-1-hook-wolves` to `scene-2-fetters`); look at its frames to judge it, because it; balance 11815 -> 11745",
+      "source": "Studio art run"
+    },
+    {
+      "date": "2026-12-13",
+      "video": "ragnarok",
+      "niche": "gods-doomsday",
+      "ref": "mxm6snjm-e6d31d",
+      "kind": "claude",
+      "amount": 0.54,
+      "category": "Art runs",
+      "what": "Claude: Run art ragnarok (generate clips (1)), 28 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-13",
+      "video": "ragnarok",
+      "niche": "gods-doomsday",
+      "ref": "mxm6snjm-e6d31d",
+      "kind": "openart",
+      "amount": 70,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "I made the clip for scene-2-fetters, a 5 s transition from scene 2 to scene 3 (PixVerse V6, 720p, no audio, 70 credits), saved as `art/video; balance 11745 -> 11675",
+      "source": "Studio art run"
+    },
+    {
+      "date": "2026-12-13",
+      "video": "ragnarok",
+      "niche": "gods-doomsday",
+      "ref": "mxm7hkqg-ddd244",
+      "kind": "claude",
+      "amount": 0.91,
+      "category": "Art runs",
+      "what": "Claude: Run art ragnarok (generate clips (7)), 46 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-13",
+      "video": "ragnarok",
+      "niche": "gods-doomsday",
+      "ref": "mxm7hkqg-ddd244",
+      "kind": "openart",
+      "amount": 490,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "I made the seven transition clips for paintings 3–9 (PixVerse V6, 5 s, 720p, no audio, each from its painting to the next; 9 loops back to p; balance 11675 -> 11185",
+      "source": "Studio art run"
+    },
+    {
+      "date": "2026-12-13",
+      "video": "ragnarok",
+      "niche": "gods-doomsday",
+      "ref": "mxm7osdn-fe8ae5",
+      "kind": "claude",
+      "amount": 0.41,
+      "category": "Storyboard fills",
+      "what": "Claude: Fill storyboard ragnarok (start), 18 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-14",
+      "video": null,
+      "niche": null,
+      "ref": "balance-checks:2026-12-14",
+      "kind": "claude",
+      "amount": 0.0835,
+      "category": "Balance checks",
+      "what": "14 OpenArt balance checks (on start, after jobs, on request)",
+      "source": "Studio OpenArt balance check (Haiku)",
+      "checks": 14
+    },
+    {
+      "date": "2026-12-14",
+      "video": "ragnarok",
+      "niche": "gods-doomsday",
+      "ref": "mxnlc6v4-6f9269",
+      "kind": "claude",
+      "amount": 0.62,
+      "category": "Upload kits",
+      "what": "Claude: Make kit ragnarok (start), 23 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-14",
+      "video": "fimbulwinter",
+      "niche": "gods-doomsday",
+      "ref": "mxnmihv5-3e92c9",
+      "kind": "claude",
+      "amount": 0.74,
+      "category": "Lore research",
+      "what": "Claude: Write the fact sheet fimbulwinter (start), 20 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-14",
+      "video": "fimbulwinter",
+      "niche": "gods-doomsday",
+      "ref": "mxnmk9km-459bfb",
+      "kind": "claude",
+      "amount": 0.79,
+      "category": "Script drafts",
+      "what": "Claude: Draft script fimbulwinter (start), 22 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-14",
+      "video": "fimbulwinter",
+      "niche": "gods-doomsday",
+      "ref": "mxnmrbcc-f5e554",
+      "kind": "claude",
+      "amount": 0.6,
+      "category": "names",
+      "what": "Claude: Check names on the web fimbulwinter (start), 20 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-14",
+      "video": "fimbulwinter",
+      "niche": "gods-doomsday",
+      "ref": "mxnmrbfw-65a675",
+      "kind": "claude",
+      "amount": 1,
+      "category": "Storyboards",
+      "what": "Claude: Build storyboard plan fimbulwinter (start), 30 turns",
+      "source": "Studio Claude run"
     }
   ]
 }

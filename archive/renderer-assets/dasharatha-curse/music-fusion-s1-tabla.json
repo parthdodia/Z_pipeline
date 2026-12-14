@@ -1,0 +1,82 @@
+{
+  "file": "music-fusion-s1-tabla.wav",
+  "style": "fusion",
+  "raga": "shivaranjani",
+  "key": "C#",
+  "bpm": 80,
+  "seed": 1,
+  "seconds": 77.2,
+  "storyboard": "storyboards/dasharatha-curse.storyboard.json",
+  "moods": "ideas/ramayan/dasharatha-curse.moods.json",
+  "segments": [
+    {
+      "mood": "tension",
+      "from": 0.0,
+      "to": 5.8,
+      "rms_dbfs": -21.4
+    },
+    {
+      "mood": "sorrow",
+      "from": 5.8,
+      "to": 12.0,
+      "rms_dbfs": -27.3
+    },
+    {
+      "mood": "tension",
+      "from": 12.0,
+      "to": 21.4,
+      "rms_dbfs": -22.7
+    },
+    {
+      "mood": "action",
+      "from": 21.4,
+      "to": 26.1,
+      "rms_dbfs": -18.1
+    },
+    {
+      "mood": "sorrow",
+      "from": 26.1,
+      "to": 35.9,
+      "rms_dbfs": -27.2
+    },
+    {
+      "mood": "gravity",
+      "from": 35.9,
+      "to": 48.1,
+      "rms_dbfs": -21.3
+    },
+    {
+      "mood": "sorrow",
+      "from": 48.1,
+      "to": 54.0,
+      "rms_dbfs": -27.4
+    },
+    {
+      "mood": "calm",
+      "from": 54.0,
+      "to": 57.9,
+      "rms_dbfs": -26.7
+    },
+    {
+      "mood": "gravity",
+      "from": 57.9,
+      "to": 62.6,
+      "rms_dbfs": -21.9
+    },
+    {
+      "mood": "resolve",
+      "from": 62.6,
+      "to": 76.2,
+      "rms_dbfs": -24.1
+    }
+  ],
+  "hits": [
+    0.0,
+    21.4,
+    38.7
+  ],
+  "rms_dbfs": -23.0,
+  "tabla": "samples",
+  "license": "Composed in code by scripts/music/make_fusion.py (ours); sitar, piano, synth pad and drone played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL); Tabla samples: \"Tabla strokes dataset\" by Subodh Deolekar (Zenodo, DOI 10.5281/zenodo.4327350), CC BY 4.0. hits synthesized in code.",
+  "credit": "Tabla samples: \"Tabla strokes dataset\" by Subodh Deolekar (Zenodo, DOI 10.5281/zenodo.4327350), CC BY 4.0."
+}

@@ -1,0 +1,47 @@
+{
+  "file": "music-celtic-score-s1664-81s.wav",
+  "style": "celtic",
+  "seed": 1664,
+  "seconds": 80.6,
+  "mode": "dorian",
+  "key": "A",
+  "bpm": 84.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      8.6
+    ],
+    [
+      "A",
+      8.6,
+      20.0
+    ],
+    [
+      "B",
+      20.0,
+      28.6
+    ],
+    [
+      "climax",
+      28.6,
+      48.6
+    ],
+    [
+      "resolve",
+      48.6,
+      65.7
+    ],
+    [
+      "coda",
+      65.7,
+      82.9
+    ]
+  ],
+  "storyboard": "storyboards/chernobog.storyboard.json",
+  "climax": "helmold",
+  "climax_scenes": 3,
+  "rms_dbfs": -20.4,
+  "silent_seconds": 1.1,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

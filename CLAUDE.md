@@ -111,9 +111,18 @@ carry a `plan` (id, brief, figures, clip) from the storyboard plan; without `src
 (v3.0); on-screen text (title, caption, text position; owner 2026-11-30) and the filled-in picture settings
 are edited freely. Do not invent new types,
   figures or scenes; propose a change first.
-- `format.camera` `"one-take"` (owner, 2026-12-12; gods-doomsday only, `docs/prd-gods-doomsday-camera-style.md`):
+- `format.camera` `"one-take"` (owner, 2026-12-12; gods-doomsday only, `docs/prd-gods-doomsday-camera-style.md`;
+  its scripts are at most 70 s / 140 words, up to 10 scenes of 12-15 words, so 10 clips fit (owner, 2026-12-14);
+  a video made before a limit changed keeps its own in config `format.videoLimits`):
   every clip goes from its painting to the next (`endSrc`), the last back to the first (a seamless loop); clips
-  `fit: "stretch"` to their scenes (0.5x-1.2x); the camera holds, snaps on a narration word (`snap`) and holds; a
+  `fit: "stretch"` to their scenes (0.5x-1.2x), and a clip too short for that opens on its own painting held live
+  (`lead`, owner 2026-12-13) and plays at 0.8x in the scene's last part; the lead's `dolly` (owner 2026-12-13)
+  makes that hold a slow one-way push toward the subject with depth parallax, and the clip eases in and out with frame
+  blending, so it settles onto the next painting; **the seam (owner, 2026-12-14)**: every clip names where it
+  turns into the next painting (`seam`, seconds; Fill picks it from `scripts/art/seam_sheet.py`'s sheets), and
+  `renderer/src/clips/OneTake.tsx` draws the video as one track with each seam on the next scene's first word, so
+  the picture changes with the narration (each scene: the previous clip arriving, a dolly hold, its own clip's
+  action); the camera holds, snaps on a narration word (`snap`) and holds; a
   painting may cut once to a punch-in (`punch`); every plan item names its `transition`. Other niches keep `drift`.
 - `theme.look` (`flat` or `bronze`) sets the rendering style for figures and backgrounds. It comes
   from the niche config like the colours.

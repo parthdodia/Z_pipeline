@@ -100,7 +100,7 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const flickerAt = (t: number) =>
   1 + 0.05 * Math.sin(t * 7.3) + 0.03 * Math.sin(t * 13.1 + 1.7) + 0.02 * Math.sin(t * 23.7 + 0.4);
 
-type Camera = { scale: number; center: [number, number]; offset: [number, number]; zoom: number };
+export type Camera = { scale: number; center: [number, number]; offset: [number, number]; zoom: number };
 
 /** Camera for progress k (0..1 over the whole run of scenes using this painting). */
 export const cameraAt = (motion: Motion, k: number, focus: { x: number; y: number }, parallax: number, eased = true): Camera => {
@@ -224,10 +224,12 @@ const Canvas = ({ src, depth, mask, width, height, cam, flicker, sweep, ripple }
  * scenes that share the painting, so the camera keeps moving across them without a jump.
  * `fadeIn`/`fadeOut` are frame counts (0 = cut or continue).
  */
-export const Painting = ({ visual, theme, frames, runOffset, runFrames, fadeIn, fadeOut, camera }: {
+export const Painting = ({ visual, theme, frames, runOffset, runFrames, fadeIn, fadeOut, camera, fixedCam }: {
   visual: PaintingVisual; theme: Theme; frames: number; runOffset: number; runFrames: number; fadeIn: number; fadeOut: number;
   /** One-take niches: the run's snaps and punch-in (camera.ts); without them the camera drifts in one move. */
   camera?: RunCamera | null;
+  /** A camera set by the caller for this frame (a one-take clip's lead painting, Clip.tsx); replaces the moves. */
+  fixedCam?: Camera;
 }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -239,7 +241,7 @@ export const Painting = ({ visual, theme, frames, runOffset, runFrames, fadeIn, 
   const base = cameraAt(motion, snapK ?? k, visual.focus ?? { x: 0.5, y: 0.42 }, visual.parallax ?? 1, snapK === null);
   // the punch-in: a hard cut to a closer framing of its focus (the second and last framing of this painting)
   const pu = camera?.punch && runF >= camera.punch.at ? camera.punch : null;
-  const cam = pu ? { ...base, scale: base.scale * pu.zoom, center: [pu.focus.x, pu.focus.y] as [number, number] } : base;
+  const cam = fixedCam ?? (pu ? { ...base, scale: base.scale * pu.zoom, center: [pu.focus.x, pu.focus.y] as [number, number] } : base);
   const t = runF / fps;
   const flicker = visual.flicker ? flickerAt(t) : 1;
   // the sweep crosses once, through the middle of the run

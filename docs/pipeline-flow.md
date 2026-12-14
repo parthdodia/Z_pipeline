@@ -293,6 +293,12 @@ are left alone.
   continue one camera move; a new painting crossfades in.
 - A beat with an approved clip becomes a `clip` scene; scenes in a row with the same clip
   play it once, slowed to fit (down to 0.6x), then hold the last frame.
+- **One-take niches (gods-doomsday):** every clip gets `endSrc` (the next painting), `lead` (its own painting,
+  depth map, `dolly` point) and, since 2026-12-14 (owner), a `seam`: the seconds into the clip where it turns
+  into the next painting, picked from the sheets of `scripts/art/seam_sheet.py storyboards/<slug>.storyboard.json`
+  (`art/videos/<slug>/clips/seams/`). The renderer (`renderer/src/clips/OneTake.tsx`) then puts each seam on the
+  next scene's first word, so the picture changes with the narration; between seams it holds each painting with a
+  slow dolly. A seam can be changed in Studio's scene editor (visual only, no new voice run).
 - **Sound effects (trial, 2026-12-09; only when the owner asks, until the trial's verdict):** up to 4 `sfx` cues
   per picture scene from the library in `renderer/public/sfx/` (30 sounds, all made in code by
   `scripts/sfx/make_sfx.py`, licence: our own work; `--list` shows them). Beds (rain, river, fire, wind, night,

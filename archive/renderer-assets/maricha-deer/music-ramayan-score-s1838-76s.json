@@ -1,0 +1,47 @@
+{
+  "file": "music-ramayan-score-s1838-76s.wav",
+  "style": "ramayan",
+  "seed": 1838,
+  "seconds": 76.2,
+  "mode": "yaman",
+  "key": "D",
+  "bpm": 67.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      10.7
+    ],
+    [
+      "A",
+      10.7,
+      25.1
+    ],
+    [
+      "B",
+      25.1,
+      43.0
+    ],
+    [
+      "climax",
+      43.0,
+      53.7
+    ],
+    [
+      "resolve",
+      53.7,
+      64.5
+    ],
+    [
+      "coda",
+      64.5,
+      78.8
+    ]
+  ],
+  "storyboard": "storyboards/maricha-deer.storyboard.json",
+  "climax": "deer",
+  "climax_scenes": 2,
+  "rms_dbfs": -22.9,
+  "silent_seconds": 1.2,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

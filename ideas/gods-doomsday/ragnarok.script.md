@@ -1,7 +1,7 @@
-# The Wolf Will Swallow the Sun: The Norse Doomsday
+# Ragnarok: The Gods' Doomsday
 
 ## Titles
-1. [Claim] The Wolf Will Swallow the Sun: The Norse Doomsday
+1. [Claim] Ragnarok: The Gods' Doomsday (owner, 2026-12-14: the series title pattern)
 2. [Character] Odin and the Wolf: The Last Battle of the Norse Gods
 3. [Question] Did the Norse World End in Nothing?
 
@@ -58,6 +58,9 @@ Fact pass: every narration sentence matched to its fact-sheet line (story number
 - Version choice: Snorri's Vidar (tears the jaws); the poem's Loki at a ship's helm and Naglfar are not in this script. The fact sheet says nothing is a modern reconstruction.
 - Names to check (Studio's web check after gate 1): Fenris, Midgard, Surt, Loke, Heimdal, Vidar, Lif, Lifthraser, Odin, Thor, Hel.
 - Not in the voice: no film, studio or character names; no "predicted" or "came true".
+- **Back to this 92-second version (owner, 2026-12-14: "change everything in the pipeline based on the
+  long-seam").** The 50-second shortened script (backup: `ui/state/backups/ragnarok.script.short-50s.md`) was
+  rejected after the seam-aligned trials; this text is word for word the script approved before it.
 
 ## Status
 approved

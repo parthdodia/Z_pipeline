@@ -1,0 +1,193 @@
+{
+  "checkedAt": "2026-12-14",
+  "names": {
+    "Fenris-wolf": {
+      "say": "FEN-riss-wolf",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "(reused from the ragnarok check, 2026-12-12) Old Norse Fenrir ('Fenris' is the Prose Edda translators' form); Dictionary.com and Wiktionary both give English Fenrir as FEN-rir (US /ˈfɛn.ɹɪɹ/, UK /ˈfɛn.ɹɪə/), but neither page gives the -is ending or the compound, so the final 's' is inferred; Wiktionary's Fenris page has no pronunciation.",
+      "sources": [
+        {
+          "title": "Dictionary.com: Fenrir",
+          "url": "https://www.dictionary.com/browse/Fenrir"
+        },
+        {
+          "title": "Wiktionary: Fenrir",
+          "url": "https://en.wiktionary.org/wiki/Fenrir"
+        },
+        {
+          "title": "Wiktionary: Fenris",
+          "url": "https://en.wiktionary.org/wiki/Fenris"
+        }
+      ]
+    },
+    "Axe-time": {
+      "say": "axe-time",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English words (a translation of Old Norse öxartíð, 'axe-age' in the Voluspa quote), not a name; no web check needed.",
+      "sources": []
+    },
+    "Wind-time": {
+      "say": "wind-time",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English words (the noun 'wind', as in a storm wind, from the Voluspa quote), not a name; no web check needed.",
+      "sources": []
+    },
+    "Then": {
+      "say": "then",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (a sentence start), not a name; no web check needed.",
+      "sources": []
+    },
+    "Sun": {
+      "say": "sun",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (capitalised in the script as a name-like noun for the sun), not a name; no web check needed.",
+      "sources": []
+    },
+    "Moon": {
+      "say": "moon",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (capitalised in the script as a name-like noun for the moon), not a name; no web check needed.",
+      "sources": []
+    },
+    "Hel-roads": {
+      "say": "hel-roads",
+      "ipa": "hɛl",
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Compound of Hel (Norse goddess and realm of the dead) and the English word 'roads'; Dictionary.com (opened again this run) gives US and UK /hɛl/ 'hel', and the ragnarok check (2026-12-12) found Encyclopedia.com giving HEL too, so it rhymes with 'bell'; the compound itself is in no dictionary.",
+      "sources": [
+        {
+          "title": "Dictionary.com: Hel",
+          "url": "https://www.dictionary.com/browse/hel"
+        },
+        {
+          "title": "Encyclopedia.com: Hel (opened in the ragnarok check, 2026-12-12)",
+          "url": "https://www.encyclopedia.com/philosophy-and-religion/ancient-religions/ancient-religion/hel"
+        }
+      ]
+    },
+    "Fimbul-winter": {
+      "say": "FIM-buhl-win-ter",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Old Norse Fimbulvetr ('mighty winter'); none of the pages I opened gives any pronunciation (Wikipedia Fimbulwinter and Wiktionary Fimbulwinter have none, Dictionary.com has no entry, Merriam-Webster refused the fetch), so this respelling is my inference from the spelling (first-syllable stress, 'fimbul' like 'FIM-bull', then 'winter'): please listen to it.",
+      "sources": [
+        {
+          "title": "Wikipedia: Fimbulwinter (no pronunciation given)",
+          "url": "https://en.wikipedia.org/wiki/Fimbulwinter"
+        },
+        {
+          "title": "Wiktionary: Fimbulwinter (no pronunciation given)",
+          "url": "https://en.wiktionary.org/wiki/Fimbulwinter"
+        }
+      ]
+    },
+    "Skoll": {
+      "say": "SKOL",
+      "ipa": "ˈskɒl",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Old Norse Skǫll ('Mockery' or 'Treachery'), the wolf that chases the sun; only Wikipedia's page on the moon Skoll (named after the wolf) gives a pronunciation, English /ˈskɒl/ (rhymes with 'doll') and Old Norse [skœlː], while Wikipedia's Sköll article and Wiktionary's Skoll page have none; informal fan sites say 'skohl', which I did not open, so please listen to it.",
+      "sources": [
+        {
+          "title": "Wikipedia: Skoll (moon)",
+          "url": "https://en.wikipedia.org/wiki/Skoll_(moon)"
+        },
+        {
+          "title": "Wikipedia: Sköll (no pronunciation given)",
+          "url": "https://en.wikipedia.org/wiki/Sk%C3%B6ll"
+        },
+        {
+          "title": "Wiktionary: Skoll (no pronunciation given)",
+          "url": "https://en.wiktionary.org/wiki/Skoll"
+        }
+      ]
+    },
+    "Hati": {
+      "say": "HAH-tee",
+      "ipa": "ˈhati",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Old Norse Hati ('He Who Hates'), the wolf that chases the moon; only Wiktionary's English entry gives a pronunciation, /ˈhati/ (first-syllable stress, the 'a' as in 'father'), and Wikipedia's Hati Hróðvitnisson article has none, so one source only.",
+      "sources": [
+        {
+          "title": "Wiktionary: Hati",
+          "url": "https://en.wiktionary.org/wiki/Hati"
+        },
+        {
+          "title": "Wikipedia: Hati Hróðvitnisson (no pronunciation given)",
+          "url": "https://en.wikipedia.org/wiki/Hati_Hr%C3%B3%C3%B0vitnisson"
+        }
+      ]
+    },
+    "Gjallarhorn": {
+      "say": "YAHL-lahr-horn",
+      "ipa": "ˈjɑl lɑrˌhɔrn",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Old Norse Gjallarhorn ('the resounding horn'), Heimdall's horn; Dictionary.com (as Gjallar-horn) gives American /ˈjɑl lɑrˌhɔrn/ 'yahl-lahr-hawrn', stressed on the first syllable, while Wikipedia gives the Old Norse [ˈɡjɑlːɑrˌhorn] with a hard 'g' before the 'y', and Wiktionary has no page; only one English source, so please listen to it.",
+      "sources": [
+        {
+          "title": "Dictionary.com: Gjallar-horn",
+          "url": "https://www.dictionary.com/browse/gjallarhorn"
+        },
+        {
+          "title": "Wikipedia: Gjallarhorn (Old Norse IPA only)",
+          "url": "https://en.wikipedia.org/wiki/Gjallarhorn"
+        }
+      ]
+    },
+    "Ragnarok": {
+      "say": "RAG-nuh-rok",
+      "ipa": "ˈɹæɡ.nəˌɹɒk",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Old Norse Ragnarǫk ('fate of the gods'); stress is on the first syllable in every page I opened, but the first vowel differs: Wiktionary UK /ˈɹæɡ.nəˌɹɒk/ and Wikipedia /ˈræɡnərɒk/ 'RAG-nuh-rok' (also /ˈrɑːɡ-/ 'RAHG-'), Dictionary.com US 'rahg-nuh-rok' /ˈrɑg nəˌrɒk/; Old Norse [ˈrɑɣnɑˌrɒk] (Wikipedia); Merriam-Webster refused the fetch.",
+      "sources": [
+        {
+          "title": "Wiktionary: Ragnarok",
+          "url": "https://en.wiktionary.org/wiki/Ragnarok"
+        },
+        {
+          "title": "Wikipedia: Ragnarök",
+          "url": "https://en.wikipedia.org/wiki/Ragnar%C3%B6k"
+        },
+        {
+          "title": "Dictionary.com: Ragnarok",
+          "url": "https://www.dictionary.com/browse/Ragnarok"
+        }
+      ]
+    },
+    "Har": {
+      "say": "HAHR",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Old Norse Hár ('High'), the name Odin takes in the Prose Edda's Gylfaginning; the only pronunciation I found is Wikipedia's Old Norse [ˈhɑːrː] (long 'a' as in 'father', rolled 'r') on the page for High, Just-as-High, and Third, and no English dictionary or guide covers it, so the English respelling is my inference and an English reader might say it as 'har' (rhymes with 'far') or like 'hair'.",
+      "sources": [
+        {
+          "title": "Wikipedia: High, Just-as-High, and Third (Old Norse IPA only)",
+          "url": "https://en.wikipedia.org/wiki/H%C3%A1rr"
+        },
+        {
+          "title": "Wiktionary: Hár (no pronunciation given)",
+          "url": "https://en.wiktionary.org/wiki/H%C3%A1r"
+        }
+      ]
+    }
+  }
+}

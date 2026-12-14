@@ -653,6 +653,32 @@
                       "pattern": "\\.png$",
                       "description": "One-take niches (owner, 2026-12-12): the painting this clip ends on (its endFrame; public path, assets/<slug>/scene-<id>.png): the next run's painting, or for the last clip the first painting (the loop). Set by /storyboard fill."
                     },
+                    "lead": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["src"],
+                      "description": "One-take niches (owner, 2026-12-13): the clip's own start painting. When the clip is too short for its run (it would play below 0.5x, or below 0.8x with a dolly), the run opens on this painting, held live (depth parallax, the snaps), and the clip plays in the run's last part at 0.8x, landing on endSrc as the next scene starts. Unused when the clip fits. Set by /storyboard fill on every one-take clip.",
+                      "properties": {
+                        "src": { "type": "string", "pattern": "\\.png$", "description": "The clip's start painting (assets/<slug>/scene-<id>.png)." },
+                        "depth": { "type": "string", "pattern": "\\.depth\\.png$", "description": "Its depth map (make_depth.py)." },
+                        "dolly": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": ["x", "y"],
+                          "description": "Owner, 2026-12-13: the hold is a slow one-way push toward this point of the painting (x, y from 0 to 1 across and down) with depth parallax, eased back out while the clip plays; with it the lead is used whenever the clip would play below 0.8x, and the clip eases in and out with frame blending. Fill sets it on every one-take clip: the brief's subject, or where the transition goes (an eye for push-eye, a gap for doorway).",
+                          "properties": {
+                            "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                            "y": { "type": "number", "minimum": 0, "maximum": 1 },
+                            "zoom": { "type": "number", "minimum": 1, "maximum": 1.25, "description": "Zoom at the hand-over (default 1.14; above about 1.2 the painting goes soft)." }
+                          }
+                        }
+                      }
+                    },
+                    "seam": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "One-take niches (owner, 2026-12-14): seconds into the clip where it turns into the next painting (endSrc): its subject has gone and the next one has arrived. When every scene's clip has one (with endSrc and lead.dolly), the video is drawn as one track and each clip is slid so its seam lands on the first frame of the next scene's narration: the picture and the words change together (renderer/src/clips/OneTake.tsx). Each scene shows the previous clip arriving on its painting, a dolly hold on it, then its own clip's action. Picked by /storyboard fill from the clip's seam sheet (scripts/art/seam_sheet.py)."
+                    },
                     "snap": {
                       "$ref": "#/definitions/snap"
                     },

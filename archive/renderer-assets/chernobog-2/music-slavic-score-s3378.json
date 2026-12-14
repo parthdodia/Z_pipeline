@@ -1,0 +1,47 @@
+{
+  "file": "music-slavic-score-s3378.wav",
+  "style": "slavic",
+  "seed": 3378,
+  "seconds": 86.1,
+  "mode": "harmonic",
+  "key": "E",
+  "bpm": 57.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      8.4
+    ],
+    [
+      "A",
+      8.4,
+      33.7
+    ],
+    [
+      "B",
+      33.7,
+      58.9
+    ],
+    [
+      "climax",
+      58.9,
+      71.6
+    ],
+    [
+      "resolve",
+      71.6,
+      75.8
+    ],
+    [
+      "coda",
+      75.8,
+      88.4
+    ]
+  ],
+  "storyboard": "storyboards/chernobog-2.storyboard.json",
+  "climax": "white",
+  "climax_scenes": 2,
+  "rms_dbfs": -22.9,
+  "silent_seconds": 0.7,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

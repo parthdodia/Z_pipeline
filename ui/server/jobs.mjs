@@ -207,6 +207,25 @@ function handleLine(j, log, rawLine, stream) {
 let persistTimer = null;
 const persistSoon = () => { if (!persistTimer) persistTimer = setTimeout(() => { persistTimer = null; persist(); }, 2000); };
 
+/**
+ * A passing run clears the failed tags it makes out of date (owner, 2026-12-14): an earlier failure of the same
+ * command for the same video, and for a render the checks it runs first (render.mjs validates the storyboard, so a
+ * passing preview or final clears a failed validate; a passing final also clears a failed preview).
+ */
+const COVERS = { preview: ["validate"], final: ["validate", "preview"] };
+const clearedBy = (failed, okJob) => okJob.slug && okJob.slug === failed.slug && okJob.state === "ok"
+  && (okJob.command === failed.command || (COVERS[okJob.command] ?? []).includes(failed.command))
+  && (okJob.createdAt ?? "") > (failed.createdAt ?? "");
+const stillFailed = (j, list) => j.state === "failed" && !j.dismissed && !list.some((o) => clearedBy(j, o));
+function clearFailuresAfter(okJob) {
+  if (okJob.state !== "ok" || !okJob.slug) return;
+  for (const f of jobs) if (f.state === "failed" && !f.dismissed && clearedBy(f, okJob)) {
+    f.dismissed = true;
+    f.clearedBy = okJob.id;
+    broadcast("job", { job: strip(f) });
+  }
+}
+
 function finish(j, state, code, summary) {
   j.state = state;
   j.exitCode = code;
@@ -223,6 +242,7 @@ function finish(j, state, code, summary) {
   }
   if (state === "ok" && j.progress) j.progress = { pct: 100, what: "done" };
   delete j._spawn;
+  clearFailuresAfter(j);
   persist();
   broadcast("job", { job: strip(j) });
   for (const r of waiters.get(j.id) ?? []) r(strip(j));
@@ -284,14 +304,14 @@ export function jobsFor(slug) {
   const claudeRunning = mine.some((j) => j.command === "claude" && (j.state === "running" || j.state === "queued"));
   const latestByKey = new Map();
   for (const j of mine) latestByKey.set(j.command + JSON.stringify(j.args), j);
-  const failed = [...latestByKey.values()].filter((j) => j.state === "failed" && !j.dismissed).pop() ?? null;
+  const failed = [...latestByKey.values()].filter((j) => stillFailed(j, mine)).pop() ?? null;
   return { running, claudeRunning, failed: failed ? { id: failed.id, label: failed.label, summary: failed.summary } : null };
 }
 
 export function failedCount() {
   const latestByKey = new Map();
   for (const j of jobs) latestByKey.set(j.command + JSON.stringify(j.args), j);
-  return [...latestByKey.values()].filter((j) => j.state === "failed" && !j.dismissed).length;
+  return [...latestByKey.values()].filter((j) => stillFailed(j, jobs)).length;
 }
 
 /** Last finished run of a command for a slug (check results shown inline on the video page). */

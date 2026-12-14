@@ -1,0 +1,47 @@
+{
+  "file": "music-celtic-score-s7423-110s.wav",
+  "style": "celtic",
+  "seed": 7423,
+  "seconds": 110.4,
+  "mode": "dorian",
+  "key": "D",
+  "bpm": 94.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      12.8
+    ],
+    [
+      "A",
+      12.8,
+      23.0
+    ],
+    [
+      "B",
+      23.0,
+      40.9
+    ],
+    [
+      "climax",
+      40.9,
+      53.6
+    ],
+    [
+      "resolve",
+      53.6,
+      86.8
+    ],
+    [
+      "coda",
+      86.8,
+      112.3
+    ]
+  ],
+  "storyboard": "storyboards/aos-si.storyboard.json",
+  "climax": "november",
+  "climax_scenes": 2,
+  "rms_dbfs": -22.7,
+  "silent_seconds": 0.9,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

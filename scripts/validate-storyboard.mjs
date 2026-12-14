@@ -8,7 +8,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import {
-  ROOT, schemaErrors, loadNiche, legacyView, isLegacyStoryboard, parseScript, isLegacyScript, words, wordCount, findPhrases, hasClaim, uncheckedNames, report, seekProblem, mp4Seconds,
+  ROOT, schemaErrors, loadNiche, legacyView, videoFormat, isLegacyStoryboard, parseScript, isLegacyScript, words, wordCount, findPhrases, hasClaim, uncheckedNames, report, seekProblem, mp4Seconds,
   planOf, itemsToMake, parseDossier,
   storyboardLabelProblems,
 } from "./lib.mjs";
@@ -128,7 +128,7 @@ if (sb.meta.niche) {
   const r = loadNiche(sb.meta.niche);
   if (r.error) errors.push(r.error);
   // a video made before its niche's current rules keeps the old format and intro/outro (owner, 2026-12-12)
-  else { cfg = isLegacyStoryboard(sb.meta.niche, sb.meta.slug) ? legacyView(r.cfg) : r.cfg; F = cfg.format; }
+  else { cfg = isLegacyStoryboard(sb.meta.niche, sb.meta.slug) ? legacyView(r.cfg) : r.cfg; F = videoFormat(cfg.format, sb.meta.slug); }
 } else warnings.push("meta.niche not set; niche rules not checked");
 
 if (planMode) {
@@ -162,8 +162,8 @@ if (planMode) {
   const nw = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
   const inNarration = (s, w) => (s.narration ?? "").split(/\s+/).some((x) => nw(x) === nw(w));
   const pics = sb.scenes.filter((s) => !s.clip && (s.visual?.type === "painting" || s.visual?.type === "clip"));
-  const used = pics.filter((s) => s.visual.snap || s.visual.punch || s.visual.endSrc || s.visual.fit === "stretch" || s.visual.plan?.transition);
-  if (!oneTake && used.length) warnings.push(`scenes ${used.map((s) => s.id).join(", ")} use one-take settings (snap, punch, endSrc, fit "stretch", transition), but niche ${sb.meta.niche ?? "?"} is not format.camera "one-take"`);
+  const used = pics.filter((s) => s.visual.snap || s.visual.punch || s.visual.endSrc || s.visual.lead || s.visual.fit === "stretch" || s.visual.plan?.transition);
+  if (!oneTake && used.length) warnings.push(`scenes ${used.map((s) => s.id).join(", ")} use one-take settings (snap, punch, endSrc, lead, fit "stretch", transition), but niche ${sb.meta.niche ?? "?"} is not format.camera "one-take"`);
   if (oneTake) {
     // the plan: every painting names its transition; the last one is the loop, and only it
     if (plan.length) {
@@ -199,6 +199,39 @@ if (planMode) {
         return pic.id ? new RegExp(`^scene-${pic.id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(-v\\d+)?$`).test(base) : endSrc === pic.src;
       };
       const voiced = (sb.captions ?? []).length > 0;
+      // the seam (owner, 2026-12-14): seconds into each clip where it turns into the next painting. With a seam on
+      // every clip the video is one track (renderer/src/clips/OneTake.tsx): each seam sits on the next scene's
+      // first frame, so the picture changes with the words; the stretch and the lead's timing are then unused.
+      const withSeam = pics.filter((s) => s.visual.type === "clip" && typeof s.visual.seam === "number");
+      const seamMode = withSeam.length > 0;
+      if (seamMode) {
+        const fps = sb.meta.fps ?? 30;
+        const notClip = sb.scenes.filter((s) => s.visual?.type !== "clip");
+        const missing = pics.filter((s) => s.visual.type === "clip" && typeof s.visual.seam !== "number");
+        if (notClip.length) errors.push(`scenes ${notClip.map((s) => s.id).join(", ")}: not clips; the seam-aligned one take needs a clip in every scene`);
+        if (missing.length) errors.push(`scenes ${missing.map((s) => s.id).join(", ")}: no seam; give every clip one (/storyboard fill, scripts/art/seam_sheet.py) or none`);
+        for (const s of withSeam) {
+          const v = s.visual, len = (v.clipSec ?? 0) - 0.06;
+          if (!v.lead?.dolly) errors.push(`scene ${s.id}: a seam needs lead (its own painting, depth map) with a dolly, held before the clip`);
+          for (const f of [v.lead?.src, v.lead?.depth]) if (f && !existsSync(join(pub, f))) errors.push(`scene ${s.id}: its lead file ${f} is missing`);
+          if (v.clipSec && !(v.seam >= 0.2 && v.seam <= len - 0.2)) errors.push(`scene ${s.id}: seam ${v.seam}s is outside the clip (0.2-${(len - 0.2).toFixed(2)}s)`);
+        }
+        // same sums as OneTake.tsx: scene k shows clip k-1 after its seam and clip k up to its seam, at 0.9x-1.2x
+        if (!notClip.length && !missing.length) {
+          const sc = sb.scenes, n = sc.length;
+          const L = sc.map((s) => Math.max(0.5, (s.visual.clipSec ?? 5) - 0.06));
+          const M = sc.map((s, k) => Math.min(L[k] - 0.2, Math.max(0.2, s.visual.seam)));
+          const rate = sc.map(() => 0.9);
+          for (let pass = 0; pass < 3; pass++) for (let k = 0; k < n; k++) {
+            const p = (k + n - 1) % n, need = (L[p] - M[p]) / rate[p] + M[k] / rate[k], avail = sc[k].durationSec;
+            if (need > avail) { const f = need / avail; rate[p] = Math.min(1.2, rate[p] * f); rate[k] = Math.min(1.2, rate[k] * f); }
+          }
+          sc.forEach((s, k) => {
+            const p = (k + n - 1) % n, need = (L[p] - M[p]) / rate[p] + M[k] / rate[k];
+            if (need > s.durationSec + 1 / fps) (voiced ? errors : warnings).push(`scene ${s.id}: ${s.durationSec.toFixed(1)}s is too short for the end of the clip before it and the start of its own, even at 1.2x (needs ${need.toFixed(1)}s); join it with the next scene or lengthen its words`);
+          });
+        }
+      }
       runs.forEach((r, i) => {
         if (r.v.type !== "clip") return;
         const ids = r.scenes.map((s) => s.id).join(", ");
@@ -209,10 +242,25 @@ if (planMode) {
           if (!existsSync(join(pub, r.v.endSrc))) errors.push(`clip ${r.v.src}: its endSrc ${r.v.endSrc} is missing`);
           if (!lands(r.v.endSrc, picOf(next))) errors.push(`clip ${r.v.src} (scenes ${ids}) ends on ${r.v.endSrc}, but ${loop ? "the video loops back to" : "the next picture is"} ${picOf(next).id ? `painting ${picOf(next).id}` : next.key}`);
         }
+        if (seamMode) return;
         if (r.v.fit !== "stretch") warnings.push(`clip ${r.v.src} (scenes ${ids}): fit is "${r.v.fit ?? "slow"}"; one-take clips use "stretch" so the next painting arrives as its scene starts`);
         else if (r.v.clipSec > 0) {
-          const rate = r.v.clipSec / r.sec;
-          if (rate < 0.5 || rate > 1.2) (voiced ? errors : warnings).push(`clip ${r.v.src} (scenes ${ids}): a ${r.v.clipSec.toFixed(1)}s clip over ${r.sec.toFixed(1)}s of scenes plays at ${rate.toFixed(2)}x, outside 0.5x-1.2x. ${rate < 0.5 ? "Make a 10 s clip, or give part of the run to the next painting" : "Join it with the next scene, or make a shorter clip"}`);
+          // same sums as Clip.tsx: the clip's last decoded frame (0.06 s before its end) on the run's last frame
+          const fps = sb.meta.fps ?? 30;
+          const rate = Math.max(0, r.v.clipSec - 0.06) / Math.max(1 / fps, r.sec - 1 / fps);
+          // the lead (owner, 2026-12-13): a clip too short for its run opens on its own painting, held live
+          const lead = r.v.lead;
+          if (lead) {
+            if (!existsSync(join(pub, lead.src))) errors.push(`clip ${r.v.src}: its lead painting ${lead.src} is missing`);
+            else if (r.v.plan?.id && !lands(lead.src, { id: r.v.plan.id })) errors.push(`clip ${r.v.src} (scenes ${ids}): its lead ${lead.src} is not its own painting scene-${r.v.plan.id}.png (the clip's start frame)`);
+            if (lead.depth && !existsSync(join(pub, lead.depth))) errors.push(`clip ${r.v.src}: its lead depth map ${lead.depth} is missing`);
+            // the dolly (owner, 2026-12-13): the hold pushes toward a point of the painting
+            const d = lead.dolly;
+            if (!d) warnings.push(`clip ${r.v.src} (scenes ${ids}): its lead has no dolly (the slow push toward the subject, eased clip playback, frame blending); /storyboard fill sets it`);
+            else if (!(d.x >= 0 && d.x <= 1 && d.y >= 0 && d.y <= 1) || (d.zoom !== undefined && !(d.zoom >= 1 && d.zoom <= 1.25))) errors.push(`clip ${r.v.src}: lead.dolly needs x and y from 0 to 1 and a zoom from 1 to 1.25`);
+          } else warnings.push(`clip ${r.v.src} (scenes ${ids}): no lead (its own painting with a dolly target); /storyboard fill sets it`);
+          if (rate > 1.2 || (rate < 0.5 && !lead)) (voiced ? errors : warnings).push(`clip ${r.v.src} (scenes ${ids}): a ${r.v.clipSec.toFixed(1)}s clip over ${r.sec.toFixed(1)}s of scenes plays at ${rate.toFixed(2)}x, outside 0.5x-1.2x. ${rate < 0.5 ? "Give it a lead (its own painting, held first; /storyboard fill sets it), or make a 10 s clip" : "Join it with the next scene, or make a shorter clip"}`);
+          else if ((rate < 0.5 || (lead?.dolly && rate < 0.8)) && lead && !lead.depth) warnings.push(`clip ${r.v.src} (scenes ${ids}): opens on its lead painting with no depth map; make one (make_depth.py) so the hold has parallax`);
         }
       });
       if (runs.length && runs.at(-1).v.type !== "clip") warnings.push(`the video ends on a painting, not the loop clip back to the first painting; the replay will jump (fine only if the budget dropped the loop clip)`);

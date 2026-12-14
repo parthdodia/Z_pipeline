@@ -15,6 +15,28 @@ Everything below is a lead, not a fact. Each episode's facts come only from its 
 - "Doom", "the end of the world" only where the source supports it.
 - Order: release week first (Norse), then the other mythologies after release.
 
+## Titles (owner, 2026-12-14: approved for now; each is checked against its fact sheet at /research)
+1. Ragnarok: The Gods' Doomsday
+2. Loki: The Doomsday Prisoner
+3. Fimbulwinter: The Doomsday Winter
+4. Sekhmet: The Doomsday Goddess (the fact sheet decides Sekhmet or Hathor-Sekhmet)
+5. Zeus: The Doomsday Flood
+6. Hesiod: The Doomsday Prophecy
+7. Markandeya: The Doomsday Witness
+8. Dwarka: The Doomsday City
+
+## Thumbnail captions (owner, 2026-12-14; `make_thumbnail.py --lines`; each checked against its fact sheet)
+Only the caption on the thumbnail: no series name or title line (owner, 2026-12-14). The fire word is a whole line of
+at most about 5 letters (Griffy is wide); all eight fit the standard sizes (tested 2026-12-14).
+1. Ragnarok: `THE WOLF|SWALLOWS THE|*SUN*`
+2. Loki: `BOUND|UNTIL THE|*END*`
+3. Fimbulwinter: `*THREE*|WINTERS|NO SUMMER`
+4. Sekhmet: `*SENT*|TO DESTROY|MANKIND`
+5. Zeus: `*ZEUS*|DROWNED THE|WORLD`
+6. Hesiod: `WE ARE THE|*LAST*|RACE`
+7. Markandeya: `HE SAW|THE|*END*`
+8. Dwarka: `THE SEA|TOOK THE|*CITY*`
+
 ## Episodes
 
 | # | Episode | Idea file | Primary text (local library) | Status |

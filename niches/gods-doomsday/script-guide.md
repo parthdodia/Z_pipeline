@@ -2,7 +2,10 @@
 
 **Version 1.0, 2026-12-12.** The story format: **slavic's `script-guide.md` section 0 applies in full**
 (open on the strangest true moment, tell what happened in order, no footnotes or questions in the voice,
-the ending pays off the hook, the loop, no intro or outro, one paragraph per scene, 130-190 words). Lore's
+the ending pays off the hook, the loop, no intro or outro, one paragraph per scene, 100-140 words, at most 70 s; owner, 2026-12-14: never a 90 s script, so up to 10 clips fit: up to 10 scenes of
+about 12-15 words (6-7.5 s), none under 12 words. The renderer holds each painting with a short dolly and plays its
+5 s clip so the picture changes on the next scene's first word. Ragnarok's 92 s script predates this cap; a 50 s
+version with 10-12 word scenes and no holds was tried and rejected). Lore's
 guide covers truth and versions, writing for the ear and for the pictures. This file lists only what
 differs. If this guide and `config.json` disagree, the config wins; fix the guide.
 

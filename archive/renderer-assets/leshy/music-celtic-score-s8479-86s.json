@@ -1,0 +1,47 @@
+{
+  "file": "music-celtic-score-s8479-86s.wav",
+  "style": "celtic",
+  "seed": 8479,
+  "seconds": 86.4,
+  "mode": "mixolydian",
+  "key": "G",
+  "bpm": 94.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      10.2
+    ],
+    [
+      "A",
+      10.2,
+      20.4
+    ],
+    [
+      "B",
+      20.4,
+      28.1
+    ],
+    [
+      "climax",
+      28.1,
+      51.1
+    ],
+    [
+      "resolve",
+      51.1,
+      68.9
+    ],
+    [
+      "coda",
+      68.9,
+      86.8
+    ]
+  ],
+  "storyboard": "storyboards/leshy.storyboard.json",
+  "climax": "offerings",
+  "climax_scenes": 3,
+  "rms_dbfs": -20.6,
+  "silent_seconds": 1.4,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

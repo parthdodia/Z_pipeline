@@ -1,0 +1,47 @@
+{
+  "file": "music-slavic-score-s2603-75s.wav",
+  "style": "slavic",
+  "seed": 2603,
+  "seconds": 74.9,
+  "mode": "harmonic",
+  "key": "C",
+  "bpm": 61.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      7.9
+    ],
+    [
+      "A",
+      7.9,
+      23.6
+    ],
+    [
+      "B",
+      23.6,
+      43.3
+    ],
+    [
+      "climax",
+      43.3,
+      55.1
+    ],
+    [
+      "resolve",
+      55.1,
+      66.9
+    ],
+    [
+      "coda",
+      66.9,
+      78.7
+    ]
+  ],
+  "storyboard": "storyboards/leshy.storyboard.json",
+  "climax": "cure",
+  "climax_scenes": 2,
+  "rms_dbfs": -22.2,
+  "silent_seconds": 0.4,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

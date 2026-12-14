@@ -9,7 +9,7 @@
 // Exit 1 on errors.
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { parseScript, loadNiche, words, wordCount, sentences, estimateSeconds, bookendSeconds, findPhrases, hasClaim, report, dossierPathFor, parseDossier, citedIds, normalizeForQuote, fixQuotes } from "./lib.mjs";
+import { parseScript, loadNiche, words, wordCount, sentences, estimateSeconds, bookendSeconds, findPhrases, hasClaim, report, dossierPathFor, parseDossier, citedIds, normalizeForQuote, fixQuotes, videoFormat } from "./lib.mjs";
 
 const file = process.argv[2];
 if (!file || !existsSync(resolve(file))) { console.error("Usage: node scripts/check-script.mjs <ideas/<niche>/<slug>.script.md>"); process.exit(1); }
@@ -18,7 +18,7 @@ const s = parseScript(resolve(file));
 const errors = [], warnings = [];
 const { cfg, error } = loadNiche(s.niche);
 if (error) { report("script", [error, "script must live in ideas/<niche>/ for a niche that exists"], [], ""); }
-const F = cfg.format;
+const F = videoFormat(cfg.format, s.slug);
 
 if (!/^[a-z0-9-]+$/.test(s.slug)) errors.push(`file name slug "${s.slug}" must be lowercase letters, digits and hyphens`);
 if (!s.title) errors.push("missing '# Title' line");

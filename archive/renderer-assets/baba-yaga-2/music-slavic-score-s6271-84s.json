@@ -1,0 +1,47 @@
+{
+  "file": "music-slavic-score-s6271-84s.wav",
+  "style": "slavic",
+  "seed": 6271,
+  "seconds": 83.9,
+  "mode": "phrygian",
+  "key": "E",
+  "bpm": 64.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      7.5
+    ],
+    [
+      "A",
+      7.5,
+      33.8
+    ],
+    [
+      "B",
+      33.8,
+      60.0
+    ],
+    [
+      "climax",
+      60.0,
+      71.2
+    ],
+    [
+      "resolve",
+      71.2,
+      75.0
+    ],
+    [
+      "coda",
+      75.0,
+      86.2
+    ]
+  ],
+  "storyboard": "storyboards/baba-yaga-2.storyboard.json",
+  "climax": "skull",
+  "climax_scenes": 2,
+  "rms_dbfs": -22.2,
+  "silent_seconds": 0.6,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

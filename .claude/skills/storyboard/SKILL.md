@@ -225,9 +225,34 @@ scenes after a fill run anyway.
      plays at whatever speed, 0.5x-1.2x, lands its last frame on the run's last frame) and `"endSrc"`: the
      painting it ends on, `assets/<slug>/scene-<next id>.png` for the next plan id in order (copy that
      painting into the assets too), and for the last clip painting 1 (the loop). **No tails** in this mode.
+     Every clip also gets `"lead": { "src": "assets/<slug>/scene-<its own id>.png", "depth": "…/scene-<its own
+     id>.depth.png" }` (owner, 2026-12-13): its own start painting, with a depth map from `make_depth.py` (make
+     any that are missing). When the clip is too short for its scenes (below 0.5x) the renderer opens the run on
+     that painting, held live with its snap, and plays the clip at 0.8x in the run's last part; when the clip
+     fits, the lead is unused. So a 5 s clip over a 12 s scene needs no 10 s clip.
+     The lead also gets a **dolly** (owner, 2026-12-13): `"dolly": { "x": 0.76, "y": 0.33 }`, the point of the
+     painting (0 to 1 across and down) the hold pushes slowly toward. Look at the painting and pick the brief's
+     subject (a face, a weapon, the couple), or where the transition goes (the eye for `push-eye`, the gap for
+     `doorway`). Keep it on the subject's centre, not its edge; leave `zoom` out (default 1.14, at most 1.25).
+     With a dolly the renderer pushes in one way during the hold (the snap word only quickens it), uses the lead
+     whenever the clip would play below 0.8x, eases the clip in and out with frame blending, and joins scenes
+     with a half-second dissolve. List each painting's dolly point in the fill summary.
+     Every clip also gets a **seam** (owner, 2026-12-14): `"seam": 3.4`, the seconds into the clip where it
+     turns into its endSrc painting. Run `.venv/Scripts/python.exe scripts/art/seam_sheet.py
+     storyboards/<slug>.storyboard.json` and look at each sheet in `art/videos/<slug>/clips/seams/`: pick the
+     middle of the turn (the flash, blur, sweep or cut where this scene's subject has just gone and NEXT's is
+     coming in), to 0.05 s; never the last frame (clips settle for a second or more after the turn). Ragnarok's
+     5 s clips turned at 3.1-3.9 s. With a seam on every clip the renderer draws the video as one track
+     (`renderer/src/clips/OneTake.tsx`): each clip slides so its seam lands on the next scene's first word, so
+     the picture changes with the narration. Each scene shows the previous clip arriving on its painting, a dolly
+     hold on that painting (the longer the scene, the longer the hold), then its own clip's action, at 0.9x
+     (up to 1.2x in a scene too short for both). Every scene must then be a clip. List each clip's seam in the
+     fill summary. Without seams the older timing applies (each clip inside its own scene, which shows the next
+     picture 1.5-2 s before its words).
      Keep the plan's `snap` cues; for a `punch`, set its `focus` from looking at the painting (what the
      brief says the punch-in shows) and keep its word. A painting whose clip the budget dropped stays a
-     painting with its snap. The validator checks endSrc, the loop, the stretch range and the words.
+     painting with its snap. The validator checks endSrc, the loop, the stretch range (or, with seams, that each scene has room for
+     the end of the clip before it and the start of its own at up to 1.2x) and the words.
    - The `intro` and `outro` scenes get no picture. Older storyboards that still have one there keep
      it untouched; the renderer ignores it.
    - **Sound effects (trial, owner 2026-12-09; only when I ask for them for this video until I give my

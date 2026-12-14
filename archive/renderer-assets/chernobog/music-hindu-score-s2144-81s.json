@@ -1,0 +1,47 @@
+{
+  "file": "music-hindu-score-s2144-81s.wav",
+  "style": "hindu",
+  "seed": 2144,
+  "seconds": 80.6,
+  "mode": "yaman",
+  "key": "C#",
+  "bpm": 80.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      9.0
+    ],
+    [
+      "A",
+      9.0,
+      21.0
+    ],
+    [
+      "B",
+      21.0,
+      27.0
+    ],
+    [
+      "climax",
+      27.0,
+      48.0
+    ],
+    [
+      "resolve",
+      48.0,
+      66.0
+    ],
+    [
+      "coda",
+      66.0,
+      81.0
+    ]
+  ],
+  "storyboard": "storyboards/chernobog.storyboard.json",
+  "climax": "helmold",
+  "climax_scenes": 3,
+  "rms_dbfs": -21.2,
+  "silent_seconds": 1.2,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}

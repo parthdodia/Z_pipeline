@@ -1,0 +1,47 @@
+{
+  "file": "music-celtic-score-s120-94s.wav",
+  "style": "celtic",
+  "seed": 120,
+  "seconds": 93.7,
+  "mode": "dorian",
+  "key": "A",
+  "bpm": 87.0,
+  "sections": [
+    [
+      "intro",
+      0.0,
+      8.3
+    ],
+    [
+      "A",
+      8.3,
+      41.4
+    ],
+    [
+      "B",
+      41.4,
+      66.2
+    ],
+    [
+      "climax",
+      66.2,
+      77.1
+    ],
+    [
+      "resolve",
+      77.1,
+      85.4
+    ],
+    [
+      "coda",
+      85.4,
+      93.8
+    ]
+  ],
+  "storyboard": "storyboards/baba-yaga.storyboard.json",
+  "climax": "skull",
+  "climax_scenes": 2,
+  "rms_dbfs": -21.8,
+  "silent_seconds": 1.1,
+  "license": "Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), rendered with FluidSynth 2.6.2 (LGPL)."
+}
