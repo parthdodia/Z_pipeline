@@ -12,6 +12,10 @@ creatures painted from the texts, never from any film's designs.
 - The whole video is one continuous take: each clip travels from its painting to the next (doorway, push into
   an eye, pull-out reveal, match cut), and the last clip lands back on the first painting, so the replay has
   no seam. Paintings are planned as a sequence, each reachable from the one before.
+- Every transition passes through a bridge (owner, 2026-12-15): one thing fills the whole frame (a face, a blade,
+  a flame, a robe, a wave) and the next painting opens on its match, large in frame, so the change hides inside it.
+  The cursing sage's face becoming Krishna's face, and Satyaki's blade becoming a blade of grass (fall-of-dwarka),
+  are the model. Vary the kind from one transition to the next.
 - The camera holds, makes one fast move on an action word of the narration, and holds again. A painting may
   cut once to a punch-in (an eye, a hand, an object): at most two framings per painting.
 - On a painting, the hold is a slow push toward the scene's subject with depth (owner, 2026-12-13); the clip then
@@ -22,6 +26,10 @@ creatures painted from the texts, never from any film's designs.
 - Details: `docs/prd-gods-doomsday-camera-style.md`.
 
 ## Hook
+- **Screen hook (pipeline v3.1, owner 2026-12-16; new videos):** 3-6 words in large white capitals with a gold rule,
+  a little above the middle, on from the first frame for 3 s; the word captions and the first scene's label start
+  after it. A paradox, never the title, never the spoken words. Painting 1 opens close on a face, an eye or an
+  impossible object (`plan.opener`), and the loop brings it back with one change (`plan.loopShift`).
 - The doom itself: the most ominous true image the source gives, painted at full strength, as the first
   sound and the first picture. No title card.
 

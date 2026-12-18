@@ -4,7 +4,7 @@
 import { HttpError, assertSlug } from "./security.mjs";
 import {
   exists, readText, readScript, scriptRel, ideaRel, voicedRel, finalFor, listNiches, niche, atomicWrite, setSection, backup, sbRel, readJsonSafe, paintings,
-  clips, artReadiness, planStatus, dossierRel, readDossier, openNames, namesToLookUp, namesRel, backlog, DISCARDED_HEADING, storyboardDrift, mtime,
+  clips, artReadiness, planStatus, dossierRel, readDossier, openNames, namesToLookUp, namesRel, backlog, DISCARDED_HEADING, storyboardDrift, mtime, lengthInfo,
 } from "./files.mjs";
 
 /**
@@ -17,7 +17,12 @@ function approvedDossier(n, slug) {
   if (d.factSheet) return d;
   return d.status === "approved" && loadStatus(n, slug)?.gates?.sources?.hash === d.hash ? d : null;
 }
-import { planOf, isPlaceholder, storyboardLabelProblems, LABEL_MAX } from "../../scripts/lib.mjs";
+import { planOf, isPlaceholder, storyboardLabelProblems, LABEL_MAX, videoFormat, takesOf } from "../../scripts/lib.mjs";
+
+/** Camera-led takes (owner, 2026-12-16) for this video, or null (a clip per painting; older videos). */
+const takesFor = (n, slug) => takesOf(videoFormat(niche(n).cfg?.format, slug));
+/** What a take run is told (art/README.md "Camera-led takes"; the art skill, step 8 "Takes"). */
+const TAKE_RULES = "Camera-led takes (owner, 2026-12-16; art/README.md \"Camera-led takes\", skill step 8 \"Takes\"): ONE take per take group, model vivix-w1, mode element2video, 720p, 9:16, the group's paintings and the painting it lands on as Image 1..n references (visualReferences with their OpenArt URLs), its length from its scenes (up to 15 s), quoted with openart_model_cost first. The CAMERA tells the story: one clear, brisk camera move per painting (push-in, crane, arc, tracking, parallax drift, rack focus; an arc is a quarter-orbit in about 3 s, never sluggish), the figures almost still like a painting that breathes, moving only where the story needs it (a held sword trembles, lips as he speaks). Every hand-over is one continuous camera move that morphs into the next painting through its bridge (owner: never a hard cut; say \"no cut, one continuous shot\" at each hand-over). Time marks from the scenes' planned seconds. The paintings' style block in every prompt (flat 2D planes, dry-brush, not a 3D render). Fetch with node scripts/art/fetch_clip.mjs <url> <slug> clip-scene-<first painting id> (it removes the soundtrack).";
 import { listDir } from "./files.mjs";
 
 /** The newest character sheet file of a character (art/characters/<name>/<name>-sheet-vN.png), or null. */
@@ -123,6 +128,23 @@ ${items.map((i) => `- ${i.id}: figures ${i.figures.join(", ")}${Object.keys(i.we
     const i = plan?.items.find((x) => x.id === base(f));
     return `- ${f}${local.has(f) ? " [edited in code: no OpenArt resource matches it; upload this file as the start frame]" : ""}${i?.animate ? `: ${i.animate}` : i ? ` (no brief yet: write one from the painting's brief, "${i.brief.slice(0, 160)}", and show it in your summary)` : ""}`;
   });
+  const takes = takesFor(n, slug);
+  if (takes) {
+    const tl = targets.map((f) => {
+      const i = plan?.items.find((x) => x.id === base(f));
+      const g = i?.take ?? (i?.inTake ? plan.items.find((x) => x.id === i.inTake)?.take : null);
+      return g ? `- take ${g.name}: paintings ${g.ids.join(", ")}, landing on ${g.lands}${g.ids.map((id) => { const it = plan.items.find((x) => x.id === id); return it?.animate ? `\n    ${id}: ${it.animate}` : ""; }).join("")}` : `- ${f}`;
+    });
+    return [
+      `${head} step 8 (camera-led takes) for these takes only, one take each, then stop at gate 3 (clips):`,
+      [...new Set(tl)].join("\n"),
+      `References: the approved painting files, exactly as they are now. ${UPLOAD_HOW}`,
+      loreFirst(n, slug),
+      objectsFirst,
+      TAKE_RULES,
+      "Write the full prompt into art-notes.md with the take. Submit every take first, then wait with node ui/tools/studio-tool.mjs wait 100 (its own Bash call) and check all pending takes in one round with openart_creation_get; repeat until each is COMPLETED. Then fetch each, read its -frames.jpg and review it: the camera moves, no hard cut at a hand-over, figures on model, the painted look kept.",
+    ].join("\n\n");
+  }
   return [
     `${head} step 8 (AI clips) for these approved paintings only, one clip each, then stop at gate 3 (clips):`,
     lines.join("\n"),
@@ -141,6 +163,7 @@ function artEditPrompt(n, slug, message, targets) {
   const lines = targets.map((t) => {
     const [kind, name] = t.split(":");
     if (kind === "sheet") return `- character sheet art/characters/${name}/${latestSheet(name)} (its notes: art/characters/${name}/${name}-sheet.md)`;
+    if (kind === "clip" && takesFor(n, slug)) return `- camera-led take art/videos/${slug}/clips/${name}: make ONE new take of the same take group (the paintings and landing painting in art-notes.md), same settings, with what the owner asked changed. ${TAKE_RULES} Check the price first; while it renders, wait with node ui/tools/studio-tool.mjs wait 100 between checks; fetch it with node scripts/art/fetch_clip.mjs <url> ${slug} ${name.replace(/(-v\d+)*\.mp4$/i, "")}-vN (next free N) and review its frames`;
     if (kind === "clip") return `- AI clip art/videos/${slug}/clips/${name}: make ONE new clip from the same approved painting (its OpenArt resource as the start frame, as in art-notes.md), same settings (PixVerse V6, image2video, 720p, 5 s, no audio), with the motion changed as asked; the prompt opens with the lore at that moment (art/README.md "Every clip prompt opens with the lore", from ${exists(dossierRel(n, slug)) ? dossierRel(n, slug) : scriptRel(n, slug)}; the dead, sleeping or unconscious named and completely still; key objects keep their place and move only when someone moves them, art/README.md "Objects behave as objects"), and follows art/README.md "Every clip is a living scene" (whole-body motion for every figure, the others reacting, at least two setting motions, one camera move, no long "stays still" list); check the price with openart_model_cost first; while it renders, wait with node ui/tools/studio-tool.mjs wait 100 between checks (not more often); fetch it with node scripts/art/fetch_clip.mjs <url> ${slug} ${name.replace(/(-v\d+)*\.mp4$/i, "")}-vN (next free N) and review its frames`;
     if (kind === "wardrobe") return `- wardrobe sheet art/characters/${name}/wardrobe/${latestWardrobe(name)} (its items: art/characters/${name}/wardrobe/wardrobe.json; after the edit, cut the new version with ui/tools/cut_wardrobe.py into cut-vN and rename the changed items with studio-tool name-items, which moves the old item files to items/old/)`;
     const local = editedInCode(`art/videos/${slug}`).has(name) ? " [edited in code: no OpenArt resource matches it; upload this file as the reference]" : "";
@@ -244,6 +267,8 @@ export const STAGES = {
       ...BASE, ...(approvedDossier(n, slug) ? [] : ["WebSearch", "WebFetch"]), ...files(`ideas/${n}/**`),
       ...both("node scripts/check-script.mjs *"), ...both("node scripts/check-niche.mjs *"),
       ...py(`scripts/voice/pronounce.py ${n} scan *`), ...py(`scripts/voice/pronounce.py ${n} test *`),
+      // Suggest trims (v3.1): the run measures its shorter script before it stops (writes nothing in the project)
+      ...both(`node ui/tools/studio-tool.mjs measure-script ${slug}`),
     ],
     prompt: ({ n, slug }) => `/draft ${n} ${ideaRel(n, slug)}`,
     extra: ({ n, slug }) => [
@@ -301,6 +326,7 @@ export const STAGES = {
       ...OPENART, ...both("node ui/tools/studio-tool.mjs save-image *"), ...py("ui/tools/contact_sheet.py *"),
       // wardrobes and kit cards: cut a wardrobe sheet, name its items, build and upload kit cards (never overwrite)
       ...py("ui/tools/cut_wardrobe.py *"), ...py("ui/tools/kit_card.py *"),
+      ...both("node ui/tools/wardrobe_library.mjs find *"), ...both("node ui/tools/wardrobe_library.mjs files *"),
       ...both("node ui/tools/studio-tool.mjs name-items *"), ...both("node ui/tools/studio-tool.mjs upload *"),
       ...both("node ui/tools/studio-tool.mjs file-info *"), // a file's size and type for openart_upload_sign
       ...both(`node ui/tools/studio-tool.mjs plan-update ${slug} *`), // a repaint shows a new scene: its plan follows (owner, 2026-11-29)
@@ -311,16 +337,17 @@ export const STAGES = {
       ...both("node scripts/sources/search.mjs *"), ...both("node scripts/sources/show.mjs *"),
     ],
     prompt: ({ n, slug }) => `/art ${scriptRel(n, slug)}`,
-    extra: ({ slug }, args) => [
+    extra: ({ n, slug }, args) => [
       `The storyboard plan, storyboards/${slug}.storyboard.json (built automatically after gate 1; v3.0 has no plan gate), decides the paintings: paint exactly one painting per plan id (visual.plan), from its brief and figures, saved as scene-<id>.png (repaints scene-<id>-v2.png). Do not add, drop or merge paintings; if a brief cannot work, say so and stop (the owner sees plan changes at gate 2). v3.0: every beat gets a clip after gate 2 (one per plan id, at most format.maxClips).`,
       `OpenArt: save every generation in the "Personal Project" project, folder "${slug}" (create the folder if it is missing). Do not ask where to save.`,
       `Call openart_account_get at the start and again at the end of the run. Say the cost before every generation round.`,
       `The owner confirmed an estimate of about ${args.estimate} credits for this run. If the next round would take this run's total past that, stop and say so instead.`,
       `Save images with: node ui/tools/studio-tool.mjs save-image ${slug} <file-name.png> <https-url>   (character sheets: add --character <name>; wardrobe sheets: add --character <name> --sub wardrobe; it never overwrites, so name repaints -v2).`,
-      `Wardrobes and kit cards (art/README.md "Character sheet and wardrobe"; skill steps 4 and 6): cut a wardrobe sheet with .venv/Scripts/python.exe ui/tools/cut_wardrobe.py art/characters/<name>/wardrobe/<name>-wardrobe-vN.png art/characters/<name>/wardrobe/cut-vN, look at items-contact.jpg, then name the pieces with node ui/tools/studio-tool.mjs name-items <name> cut-vN 01=<item-id> 02=<item-id> ... and write their kind, description and basis into art/characters/<name>/wardrobe/wardrobe.json. For a figure with plan "wear": .venv/Scripts/python.exe ui/tools/kit_card.py art/videos/${slug}/kits/<painting>-<name>.png <character sheet> <item.png ...> (items in the order the plan lists them), then node ui/tools/studio-tool.mjs file-info <kit card> (its size in bytes), openart_upload_sign (image/png, that size), node ui/tools/studio-tool.mjs upload <signURL> <kit card>, and openart_upload_metadata_get; pass that visualReference as the figure's single reference.`,
+      `Wardrobes and kit cards (art/README.md "Character sheet and wardrobe"; skill steps 4 and 6): cut a wardrobe sheet with .venv/Scripts/python.exe ui/tools/cut_wardrobe.py art/characters/<name>/wardrobe/<name>-wardrobe-vN.png art/characters/<name>/wardrobe/cut-vN, look at items-contact.jpg, then name the pieces with node ui/tools/studio-tool.mjs name-items <name> cut-vN 01=<item-id> 02=<item-id> ... and write their kind, description and basis into art/characters/<name>/wardrobe/wardrobe.json. For a figure with plan "wear": .venv/Scripts/python.exe ui/tools/kit_card.py art/videos/${slug}/kits/<painting>-<name>.png <character sheet> <items exactly as the plan's wear names them, in its order> --character <name> (a "<mythology>/<id>" item comes from the wardrobe library art/wardrobes/, a pair adds both pieces; a bare id from the character's own wardrobe; never make a wardrobe sheet for library items), then node ui/tools/studio-tool.mjs file-info <kit card> (its size in bytes), openart_upload_sign (image/png, that size), node ui/tools/studio-tool.mjs upload <signURL> <kit card>, and openart_upload_metadata_get; pass that visualReference as the figure's single reference.`,
       `Paintings or sheets edited in code (a recipe in their folder's edits/ names them as "out") have no matching OpenArt resource: upload the file itself before using it as a reference or a clip's start frame. ${UPLOAD_HOW}`,
       planFollows(slug),
       `Previews and contact sheets: .venv/Scripts/python.exe ui/tools/contact_sheet.py <art/.../out.jpg> <images...>`,
+      ...(takesFor(n, slug) ? [`${TAKE_RULES} The plan's paintings go in takes of ${takesFor(n, slug).paintings} in order (Studio's plan status lists each take: its paintings and where it lands); this replaces one clip per beat.`] : []),
       `AI clips (skill step 8): only after gate 2 (scenes approved): one clip per beat from the plan's clip brief, at most format.maxClips; when the owner's message names paintings, make clips for exactly those and no others (a regeneration). Submit them all first, then pause with node ui/tools/studio-tool.mjs wait 100 between rounds of openart_creation_get (never check more often). Then: node scripts/art/fetch_clip.mjs <video-url> ${slug} clip-<painting-name>   (it also writes art/videos/${slug}/clips/<name>-frames.jpg: read that image to review the clip).`,
       `Your last line must be JSON on its own line: {"credits": <balance at the end>, "spent": <credits spent in this run>}`,
     ].join("\n"),
@@ -335,6 +362,13 @@ export const STAGES = {
       if (args.mode === "clips" && !v.legacy && !v.ok.scenesOk) throw new HttpError(409, "Approve the scenes first (gate 2): clips are made from the approved paintings.");
       // An edit in code spends no credits (local image tool only), so it needs no credit confirmation
       if (args.mode === "edit" && args.method === "code") return;
+      // v3.1 (owner, 2026-12-16): no art spend until the spoken length is measured and within the cap
+      // (videos made before the retention rules have no length block: lengthInfo is null for them)
+      const L = lengthInfo(n, slug, loadStatus(n, slug)?.voice?.speed ?? null);
+      if (L && !L.ok) throw new HttpError(409, L.missing
+        ? "Measure the length first: it runs by itself after the scene plan (Scene Planning card, Measure length)."
+        : L.stale ? "The narration or the voice speed changed since the length was measured: measure it again (Scene Planning card)."
+        : `Too long for art: the voice runs ${L.seconds.toFixed(1)} s, over this video's ${L.cap} s cap. Trim the script (Scene Planning card, Suggest trims; the trims come back to gate 1), then update the storyboard's words.`);
       // Every art run spends credits (continuing after a sheet approval too), so each one is confirmed.
       if (args.confirmCredits !== true || !(Number(args.estimate) > 0)) throw new HttpError(409, "Confirm the credit estimate first.");
       // v3.0 hard cap per video (format.budgetCredits): a run that would push the video over it is refused
@@ -353,6 +387,8 @@ export const STAGES = {
       ...both("node scripts/validate-storyboard.mjs *"), ...both("node scripts/check-script.mjs *"),
       // action-first briefs, fact-checked in the primary text (owner, 2026-11-29, art/README.md)
       ...both("node scripts/sources/search.mjs *"), ...both("node scripts/sources/show.mjs *"),
+      // the shared wardrobe library (owner, 2026-12-17): the plan's wear picks from it first
+      ...both("node ui/tools/wardrobe_library.mjs find *"),
     ],
     prompt: ({ n, slug }) => `/storyboard ${scriptRel(n, slug)}`,
     extra: ({ slug }) => `This is the storyboard plan (skill mode "plan"): for a painted niche, pictures are planned placeholders (visual.plan, no src): one scene and one painting per beat, with a clip brief for every beat; the art is painted from them next (v3.0: no plan approval; the owner sees the paintings at gate 2). Do not copy paintings or make depth maps. Validate with: node scripts/validate-storyboard.mjs storyboards/${slug}.storyboard.json --plan. Do not run /pronounce yourself; list unchecked names for the owner instead.`,
@@ -399,6 +435,7 @@ export const STAGES = {
     tools: ({ slug }) => [...BASE, ...files(`storyboards/${slug}.storyboard.json`), ...both("node scripts/validate-storyboard.mjs *")],
     prompt: ({ n, slug }) => [
       `Write the AI clip briefs for the video "${slug}". In storyboards/${slug}.storyboard.json, every planned painting (visual.plan) that has no plan.animate gets one: under 400 characters, saying what happens in a 5-second AI image-to-video clip made from that painting.`,
+      ...(takesFor(n, slug) ? ["Camera-led takes (owner, 2026-12-16; art/README.md \"Camera-led takes\"): this video's paintings are animated two at a time in one long take, and the camera does the moving. So each brief says (1) the camera move over this painting (push-in, crane, arc, tracking, parallax drift, rack focus; brisk, never sluggish), (2) the little the figures do: almost still, a painting that breathes, moving only where the story needs it (a held blade trembles, lips as he speaks), and (3) the hand-over: one continuous camera move that morphs into the next painting through the plan's bridge, never a cut. This replaces the \"living scene\" rule below for this video; the lore, the dead-stay-still and the objects rules still apply."] : []),
       "Owner's rule (art/README.md, \"Every clip is a living scene\"): play out what happens at that moment in the lore and the scene's script line as a short start-middle-end sequence, not one gesture. Every visible character moves with the whole body (steps, turns, leans, rises, kneels, reaches, speaks with changing expression) and the others react (turn, exchange glances, lean in, recoil); a hand gesture alone is never enough. Give the setting at least two motions where they fit (wind in hair, cloaks, manes, grass or trees; fire, smoke, embers; rain, snow, mist; water; drifting clouds; birds; dust; shifting light). End with one camera move that suits the beat. Look at each painting (art/videos/" + slug + "/) so the motion fits what is painted.",
       `Base each brief on the painting's brief and the narration of the scenes that show it, and only on what the script (${scriptRel(n, slug)}, with its Sources) has at that moment: nothing that happens later in the story, nothing invented, and nothing more violent than the painting's brief (keep it non-graphic).`,
       `Each brief starts with one sentence of lore context (what has just happened, the emotion of the moment), from ${exists(dossierRel(n, slug)) ? `the fact sheet ${dossierRel(n, slug)}` : "the script and its Sources"}, so the clip run can open its prompt with it (art/README.md "Every clip prompt opens with the lore"). Anyone dead, asleep or unconscious in the painting is named in the brief and does not move at all.`,
@@ -436,6 +473,9 @@ export const STAGES = {
       ...both("node ui/tools/studio-tool.mjs copy-art *"), ...py(`scripts/art/make_depth.py *`),
       ...both("node scripts/art/clip_tail.mjs *"), ...py(`scripts/art/seam_sheet.py *`),
       ...both("node scripts/validate-storyboard.mjs *"),
+      // sound effects (owner, 2026-12-14; niche config sfx.auto): the library list, and real CC0 recordings for what it lacks
+      ...py("scripts/sfx/make_sfx.py --list"), ...both("node scripts/sfx/fetch_freesound.mjs *"),
+      ...py("-I scripts/sfx/prep_candidates.py"), ...py("-I scripts/sfx/adopt.py *"), "Read(sfx-sources/**)",
     ],
     prompt: ({ n, slug }) => `/storyboard fill ${scriptRel(n, slug)}`,
     extra: ({ n, slug }) => [
@@ -452,6 +492,14 @@ export const STAGES = {
       `  .venv/Scripts/python.exe scripts/art/seam_sheet.py storyboards/${slug}.storyboard.json     (one-take niches: a sheet per clip in art/videos/${slug}/clips/seams/; read each and set the clip's "seam", skill step "One take")`,
       `  node scripts/validate-storyboard.mjs storyboards/${slug}.storyboard.json     (no --plan: every planned picture must be filled)`,
       `Approved clips are already in renderer/public/assets/${slug}/ (fetch_clip.mjs copied them); read their clipSec from art-notes.md or the clip's frames note.`,
+      ...(niche(n).cfg?.sfx?.auto ? [
+        "Sound effects (this niche has sfx.auto; owner, 2026-12-14): give every painting and clip scene its sfx cues (skill step 3, \"Sound effects\"), from the library: .venv/Scripts/python.exe scripts/sfx/make_sfx.py --list. Use recorded sounds (real CC0 recordings); never make a sound in code. When the story needs a sound the library lacks, get a real recording:",
+        "  node scripts/sfx/fetch_freesound.mjs <target>     (search only; targets are listed in that script; it writes sfx-sources/freesound-candidates.json, read it)",
+        "  node scripts/sfx/fetch_freesound.mjs --download <target>     (downloads its top picks, CC0 only)",
+        "  .venv/Scripts/python.exe -I scripts/sfx/prep_candidates.py     (cuts and levels them into sfx-sources/candidates/<target>/)",
+        "  .venv/Scripts/python.exe -I scripts/sfx/adopt.py <id> <Freesound id or candidate .wav>     (puts the one you choose into the library; read its candidate .json first: a real recording, not tagged synthesized, matching the scene)",
+        "Choose by the recording's name, tags, description and length (field recordings first). The owner tweaks the sounds in the Sounds panel under the Preview card, so no gate waits on them. List each scene's cues in your table, and any sound you adopted with its Freesound page.",
+      ] : []),
       `Use every approved clip, not only the plan's "clip": true candidates (owner's rule): every scene whose plan id has an approved clip (the newest approved version) becomes a clip scene; the painting is used only where no clip of it is approved.${(() => {
         const ok = Object.entries(loadStatus(n, slug)?.gates?.art?.clips ?? {}).filter(([, v]) => v === "approved").map(([f]) => f);
         return ok.length ? ` Approved clips for this video: ${ok.join(", ")}.` : "";
@@ -470,7 +518,7 @@ export const STAGES = {
         ...py(`scripts/publish/make_thumbnail.py *`), ...both("node scripts/publish/check_kit.mjs *")];
     },
     prompt: ({ slug }) => `/publish ${voicedRel(slug)}`,
-    extra: ({ slug }) => `Never upload or post anything. After writing the kit run node scripts/publish/check_kit.mjs ${finalFor(slug)?.folder ?? "FinalCut/<NN>-<name>"}/upload-details.txt and retell every sentence it flags in fresh words until it passes (the descriptions are a story, never the script's phrasing). The video's length: add up the scenes' durationSec in storyboards/${slug}.voiced.storyboard.json, or read storyboards/${slug}.voice-report.md (do not probe the MP4).`,
+    extra: ({ slug }) => `Never upload or post anything. After writing the kit run node scripts/publish/check_kit.mjs ${finalFor(slug)?.folder ?? "FinalCut/<NN>-<slug>"}/upload-details.txt and retell every sentence it flags in fresh words until it passes (the descriptions are a story, never the script's phrasing). The video's length: add up the scenes' durationSec in storyboards/${slug}.voiced.storyboard.json, or read storyboards/${slug}.voice-report.md (do not probe the MP4).`,
     check: ({ slug }) => { if (!finalFor(slug)?.versions?.length) throw new HttpError(409, "Render the final first."); },
   },
 };

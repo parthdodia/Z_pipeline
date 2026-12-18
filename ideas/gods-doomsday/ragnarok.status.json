@@ -73,9 +73,9 @@
     },
     "preview": {
       "notes": [],
-      "approvedAt": "2026-12-14T18:12:01.932Z",
-      "hash": "sha1:3d4403760670ce8e2efdd9373de552b4cab0c708",
-      "musicVolume": 0.1
+      "musicVolume": 0.1,
+      "approvedAt": "2026-12-14T23:23:58.724Z",
+      "hash": "sha1:08df0fe58a9c1f627303248602cb7912caa748b7"
     },
     "kit": {
       "approvedAt": "2026-12-14T18:42:49.574Z"
@@ -276,6 +276,26 @@
       "at": "2026-12-14T18:42:49.574Z",
       "event": "kit approved",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-14T22:14:32.824Z",
+      "event": "preview approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T22:43:04.975Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T23:23:58.728Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-15T14:49:16.035Z",
+      "event": "marked uploaded 2026-12-15",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -296,5 +316,10 @@
   },
   "credits": {
     "spent": 874
+  },
+  "uploaded": {
+    "date": "2026-12-15",
+    "youtube": "https://youtube.com/shorts/Xaf7rzr9S24",
+    "instagram": "https://www.instagram.com/p/Dg-RG5FOdpS/"
   }
 }

@@ -36,7 +36,7 @@ Storyboard: `$0`
    Tell me the file path and ask me to watch it. This is **gate 4 (final preview)**. **Stop and wait.**
 6. Only after I approve the preview (gate 4), render the final:
    `npm run render -- ../storyboards/<slug>.voiced.storyboard.json`
-   It writes `FinalCut/<NN>-<name>/<slug>-vN.mp4`: the video's numbered folder (a new video
+   It writes `FinalCut/<NN>-<slug>/<slug>-vN.mp4`: the video's numbered folder (a new video
    gets the next channel number) and the next free version N. Report the file path, duration
    and size. Never delete or overwrite earlier versions.
 7. Next step: `/publish $0` builds the upload kit (gate 5) (title, description, tags, Instagram caption,

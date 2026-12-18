@@ -61,7 +61,27 @@
             "y": 0.18
           }
         },
-        "seam": 3.25
+        "seam": 3.25,
+        "sfx": [
+          {
+            "sound": "wind-howl",
+            "volume": 0.3
+          },
+          {
+            "sound": "rumble",
+            "volume": 0.3
+          },
+          {
+            "sound": "wolf-growl",
+            "word": "swallow",
+            "volume": 0.55
+          },
+          {
+            "sound": "boom",
+            "word": "moon",
+            "volume": 0.45
+          }
+        ]
       }
     },
     {
@@ -98,7 +118,28 @@
             "y": 0.33
           }
         },
-        "seam": 3.5
+        "seam": 3.5,
+        "sfx": [
+          {
+            "sound": "rumble",
+            "volume": 0.3
+          },
+          {
+            "sound": "chain-snap",
+            "word": "snap",
+            "volume": 0.7
+          },
+          {
+            "sound": "wolf-growl",
+            "word": "loose",
+            "volume": 0.5
+          },
+          {
+            "sound": "waves",
+            "word": "rush",
+            "volume": 0.45
+          }
+        ]
       }
     },
     {
@@ -134,7 +175,27 @@
             "y": 0.42
           }
         },
-        "seam": 3.4
+        "seam": 3.4,
+        "sfx": [
+          {
+            "sound": "rumble",
+            "volume": 0.3
+          },
+          {
+            "sound": "wind",
+            "volume": 0.25
+          },
+          {
+            "sound": "wolf-growl",
+            "word": "jaws",
+            "volume": 0.6
+          },
+          {
+            "sound": "whoosh",
+            "word": "fire",
+            "volume": 0.4
+          }
+        ]
       }
     },
     {
@@ -172,7 +233,28 @@
             "y": 0.26
           }
         },
-        "seam": 3.25
+        "seam": 3.25,
+        "sfx": [
+          {
+            "sound": "thunder",
+            "word": "split",
+            "volume": 0.6
+          },
+          {
+            "sound": "fire",
+            "volume": 0.4
+          },
+          {
+            "sound": "gallop",
+            "word": "ride",
+            "volume": 0.3
+          },
+          {
+            "sound": "whoosh",
+            "word": "sword",
+            "volume": 0.45
+          }
+        ]
       }
     },
     {
@@ -208,7 +290,21 @@
             "y": 0.2
           }
         },
-        "seam": 3.9
+        "seam": 3.9,
+        "sfx": [
+          {
+            "sound": "gallop",
+            "volume": 0.35
+          },
+          {
+            "sound": "wind",
+            "volume": 0.25
+          },
+          {
+            "sound": "rumble",
+            "volume": 0.3
+          }
+        ]
       }
     },
     {
@@ -253,7 +349,27 @@
             "y": 0.42
           }
         },
-        "seam": 3.1
+        "seam": 3.1,
+        "sfx": [
+          {
+            "sound": "waves",
+            "volume": 0.3
+          },
+          {
+            "sound": "wind",
+            "volume": 0.2
+          },
+          {
+            "sound": "boom",
+            "word": "kill",
+            "volume": 0.45
+          },
+          {
+            "sound": "sword-clash",
+            "word": "each",
+            "volume": 0.5
+          }
+        ]
       }
     },
     {
@@ -292,7 +408,27 @@
           }
         },
         "textPosition": "middle",
-        "seam": 3.2
+        "seam": 3.2,
+        "sfx": [
+          {
+            "sound": "rumble",
+            "volume": 0.3
+          },
+          {
+            "sound": "wind",
+            "volume": 0.2
+          },
+          {
+            "sound": "wolf-growl",
+            "word": "swallow",
+            "volume": 0.55
+          },
+          {
+            "sound": "boom",
+            "word": "apart",
+            "volume": 0.4
+          }
+        ]
       }
     },
     {
@@ -328,7 +464,27 @@
             "y": 0.35
           }
         },
-        "seam": 3.1
+        "seam": 3.1,
+        "sfx": [
+          {
+            "sound": "fire",
+            "volume": 0.5
+          },
+          {
+            "sound": "rumble",
+            "volume": 0.4
+          },
+          {
+            "sound": "whoosh",
+            "word": "fling",
+            "volume": 0.5
+          },
+          {
+            "sound": "waves",
+            "word": "sinks",
+            "volume": 0.4
+          }
+        ]
       }
     },
     {
@@ -362,7 +518,21 @@
             "y": 0.5
           }
         },
-        "seam": 3.35
+        "seam": 3.35,
+        "sfx": [
+          {
+            "sound": "birds",
+            "volume": 0.35
+          },
+          {
+            "sound": "waves",
+            "volume": 0.2
+          },
+          {
+            "sound": "wind",
+            "volume": 0.12
+          }
+        ]
       }
     }
   ]

@@ -13,9 +13,12 @@ import { Painting, type Camera } from "../paintings/Painting";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 /** Clip speed: 0.9x by default (a little more footage per scene), up to 1.2x where a scene is too short. */
 const BASE_RATE = 0.9, MAX_RATE = 1.2;
+/** Camera-led takes (owner, 2026-12-16): the second part of a take slows down to this rather than stopping on
+ * its painting in the middle of the take. */
+const MIN_TAKE_RATE = 0.7;
 /** The dolly: zoom at the end of a full hold, its depth parallax, the hold length that gets the full push. */
 const ZOOM = 1.14, DEPTH = 0.1, FULL_HOLD_SEC = 3;
-/** Clip frames per second (PixVerse), the clip's fade in over the hold, its dissolve into the next painting. */
+/** Clip frames per second (PixVerse and Vivix), the clip's fade in over the hold, its dissolve into the next painting. */
 const CLIP_FPS = 24, XF_IN = 10, XF_OUT = 15;
 /** The painting starts as soft as the clip that landed on it and sharpens. */
 const SOFT_PX = 1.2, SOFT_FRAMES = 20;
@@ -23,7 +26,8 @@ const easeIO = (x: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.ma
 
 type Item = {
   src: string; lead: string; depth?: string; dolly: { x: number; y: number; zoom?: number };
-  len: number; seam: number; rate: number;
+  /** from: seconds into the file where this scene's part starts (camera-led takes); len and seam count from it */
+  from: number; len: number; seam: number; rate: number;
   /** clip start and end (composition frames; the last clip's end runs past the video's end and wraps) */
   S: number; E: number;
   /** the hold on this scene's painting, before the clip: from the previous clip's end to this clip's start */
@@ -44,8 +48,11 @@ export const oneTakeSchedule = (sb: Storyboard, fps: number): Item[] | null => {
   const n = sc.length;
   const base = sc.map((s) => {
     const v = s.visual as Extract<NonNullable<typeof s.visual>, { type: "clip" }>;
-    const len = Math.max(0.5, (v.clipSec ?? 5) - 0.06);
-    return { v, len, seam: Math.min(len - 0.2, Math.max(0.2, v.seam!)) };
+    // a take's part (owner, 2026-12-16): only the footage from `from` to `to`; the seam stays a time in the file
+    const from = Math.max(0, v.from ?? 0);
+    const end = Math.min(v.to ?? v.clipSec ?? 5, (v.clipSec ?? 5) - 0.06);
+    const len = Math.max(0.5, end - from);
+    return { v, from, len, seam: Math.min(len - 0.2, Math.max(0.2, v.seam! - from)) };
   });
   // speeds: scene k shows the tail of clip k-1 and the head of clip k; speed both up when they do not fit
   const rate = base.map(() => BASE_RATE);
@@ -61,11 +68,19 @@ export const oneTakeSchedule = (sb: Storyboard, fps: number): Item[] | null => {
       }
     }
   }
-  const items: Item[] = base.map(({ v, len, seam }, k) => {
+  // the second part of a take (from > 0) carries on from the first: slow it (down to 0.7x) rather than hold its
+  // painting in the middle of the take
+  for (let k = 0; k < n; k++) {
+    if (base[k].from <= 0) continue;
+    const p = (k + n - 1) % n;
+    const avail = (T[k + 1] - T[k]) / fps - (base[p].len - base[p].seam) / rate[p];
+    if (avail > base[k].seam / rate[k]) rate[k] = Math.max(MIN_TAKE_RATE, base[k].seam / avail);
+  }
+  const items: Item[] = base.map(({ v, from, len, seam }, k) => {
     const S = T[k + 1] - (seam / rate[k]) * fps;
     return {
       src: v.src!, lead: v.lead!.src, depth: v.lead!.depth, dolly: v.lead!.dolly!,
-      len, seam, rate: rate[k], S, E: S + (len / rate[k]) * fps, H0: 0, H1: 0, amp: 0,
+      from, len, seam, rate: rate[k], S, E: S + (len / rate[k]) * fps, H0: 0, H1: 0, amp: 0,
     };
   });
   items.forEach((it, k) => {
@@ -90,8 +105,8 @@ const framing = (it: Item, p: number) => {
 
 const ClipLayer = ({ it, t, opacity, p }: { it: Item; t: number; opacity: number; p: number }) => {
   const { fps } = useVideoConfig();
-  const srcF = Math.min(it.len, Math.max(0, t)) * CLIP_FPS, f0 = Math.floor(srcF), blend = srcF - f0;
-  const lastF = Math.floor(it.len * CLIP_FPS);
+  const srcF = (it.from + Math.min(it.len, Math.max(0, t))) * CLIP_FPS, f0 = Math.floor(srcF), blend = srcF - f0;
+  const lastF = Math.floor((it.from + it.len) * CLIP_FPS);
   const at = (k: number) => ((Math.min(k, lastF) + 0.25) / CLIP_FPS) * fps;
   const { z, c } = framing(it, p);
   const xf = `translate(${(0.5 - c[0]) * z * 100}%, ${(0.5 - c[1]) * z * 100}%) scale(${z})`;
@@ -154,5 +169,100 @@ export const OneTakeTrack = ({ items, theme }: { items: Item[]; theme: Theme }) 
     }
   });
 
+  return <AbsoluteFill style={{ backgroundColor: theme.background, overflow: "hidden" }}>{layers}</AbsoluteFill>;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Continuous takes (owner, 2026-12-17). A camera-led take (one file over two scenes) plays straight through its
+// scenes: no split into parts, no still-painting hold, no dissolve. Its speed eases (a monotone curve through the
+// scene boundaries) so the moment it turns into its second painting (the first scene's `seam`) lands on the next
+// scene's first word, and it is cut into the next take at the frame where the two match (the last scene's `seam`,
+// with the next take starting at its first scene's `from`): scripts/art/match_takes.py finds those frames. Since
+// 2026-12-17 (owner) the cut sits at the take's bridge peak and the next take fades in over it for its first scene's
+// `blend` seconds (match_takes writes 0.5) while this one keeps playing under it: a superimposed hand-over.
+// Used when two scenes in a row share a clip file; videos with a clip per painting keep the OneTakeTrack above.
+
+/** A cut between takes is blended over this many frames: invisible where the frames match, a quick soften where not. */
+const CUT_BLEND = 4;
+
+type Take = {
+  src: string; clipSec: number;
+  /** knots: composition frames (the take's scene boundaries) and the file times shown there */
+  xs: number[]; ys: number[]; ms: number[];
+  /** frames this take fades in over the one before (its first scene's `blend`, default CUT_BLEND) */
+  blendF: number;
+};
+
+/** Fritsch-Carlson slopes: a monotone cubic through the knots (smooth speed, never running backwards). */
+const monotoneSlopes = (xs: number[], ys: number[]) => {
+  const n = xs.length;
+  const d = xs.slice(0, -1).map((x, k) => (ys[k + 1] - ys[k]) / (xs[k + 1] - x));
+  if (n === 2) return [d[0], d[0]];
+  const m = xs.map((_, k) => (k === 0 ? d[0] : k === n - 1 ? d[n - 2] : d[k - 1] * d[k] <= 0 ? 0 : (d[k - 1] + d[k]) / 2));
+  for (let k = 0; k < n - 1; k++) {
+    if (d[k] === 0) { m[k] = 0; m[k + 1] = 0; continue; }
+    const a = m[k] / d[k], b = m[k + 1] / d[k], h = a * a + b * b;
+    if (h > 9) { const t = 3 / Math.sqrt(h); m[k] = t * a * d[k]; m[k + 1] = t * b * d[k]; }
+  }
+  return m;
+};
+
+const fileTime = (tk: Take, g: number) => {
+  const { xs, ys, ms } = tk, n = xs.length;
+  if (g <= xs[0]) return ys[0] + ms[0] * (g - xs[0]);
+  if (g >= xs[n - 1]) return ys[n - 1] + ms[n - 1] * (g - xs[n - 1]);
+  let k = 0;
+  while (g > xs[k + 1]) k++;
+  const h = xs[k + 1] - xs[k], t = (g - xs[k]) / h, t2 = t * t, t3 = t2 * t;
+  return (2 * t3 - 3 * t2 + 1) * ys[k] + (t3 - 2 * t2 + t) * h * ms[k] + (-2 * t3 + 3 * t2) * ys[k + 1] + (t3 - t2) * h * ms[k + 1];
+};
+
+export const takeSchedule = (sb: Storyboard, fps: number): Take[] | null => {
+  const sc = sb.scenes;
+  if (sc.length < 2) return null;
+  const clip = (s: (typeof sc)[number]) => (s.visual?.type === "clip" ? s.visual : null);
+  if (!sc.every((s) => { const v = clip(s); return !!v?.src && !!v.clipSec && typeof v.seam === "number"; })) return null;
+  if (!sc.some((s, k) => k > 0 && clip(s)!.src === clip(sc[k - 1])!.src)) return null;
+  const T: number[] = [0];
+  sc.forEach((s) => T.push(T[T.length - 1] + sceneFrames(s, fps)));
+  const takes: Take[] = [];
+  sc.forEach((s, k) => {
+    const v = clip(s)!;
+    const cur = takes.at(-1);
+    if (cur && k > 0 && clip(sc[k - 1])!.src === v.src) {
+      cur.xs.push(T[k + 1]); cur.ys.push(v.seam!);
+    } else {
+      const blendF = typeof v.blend === "number" ? Math.max(1, Math.round(v.blend * fps)) : CUT_BLEND;
+      takes.push({ src: v.src!, clipSec: v.clipSec!, xs: [T[k], T[k + 1]], ys: [Math.max(0, v.from ?? 0), v.seam!], ms: [], blendF });
+    }
+  });
+  takes.forEach((tk) => { tk.ms = monotoneSlopes(tk.xs, tk.ys); });
+  return takes;
+};
+
+export const TakeTrack = ({ takes, theme }: { takes: Take[]; theme: Theme }) => {
+  const f = useCurrentFrame();
+  const layers: React.ReactNode[] = [];
+  takes.forEach((tk, k) => {
+    const start = tk.xs[0], end = tk.xs[tk.xs.length - 1];
+    // drawn over its own scenes, and on under the next take for the blend (not past the video's end: the loop
+    // replays from frame 0, which shows the first take alone)
+    const until = k === takes.length - 1 ? end : end + takes[k + 1].blendF;
+    if (f < start || f >= until) return;
+    const t = Math.min(tk.clipSec - 0.06, Math.max(0, fileTime(tk, f)));
+    const opacity = k === 0 ? 1 : interpolate(f, [start, start + tk.blendF], [0, 1], clamp);
+    const it: Item = { src: tk.src, lead: "", dolly: { x: 0.5, y: 0.5 }, from: 0, len: tk.clipSec - 0.06, seam: 0, rate: 1, S: start, E: end, H0: 0, H1: 0, amp: 0 };
+    // takes are visited in order, so the outgoing take is drawn under the incoming one
+    layers.push(<ClipLayer key={`take-${k}`} it={it} t={t} opacity={opacity} p={0} />);
+  });
+  // the loop (owner, 2026-12-17): take 1's opening frame fades in over the last take's final `blend` (take 1's first
+  // scene), so the video's last frame is its first and the replay from frame 0 is seamless
+  const first = takes[0], last = takes[takes.length - 1];
+  const videoEnd = last.xs[last.xs.length - 1];
+  if (takes.length > 1 && first.blendF > CUT_BLEND && f >= videoEnd - first.blendF && f < videoEnd) {
+    const it: Item = { src: first.src, lead: "", dolly: { x: 0.5, y: 0.5 }, from: 0, len: first.clipSec - 0.06, seam: 0, rate: 1, S: first.xs[0], E: videoEnd, H0: 0, H1: 0, amp: 0 };
+    const opacity = interpolate(f, [videoEnd - first.blendF, videoEnd - 1], [0, 1], clamp);
+    layers.push(<ClipLayer key="loop-in" it={it} t={first.ys[0]} opacity={opacity} p={0} />);
+  }
   return <AbsoluteFill style={{ backgroundColor: theme.background, overflow: "hidden" }}>{layers}</AbsoluteFill>;
 };

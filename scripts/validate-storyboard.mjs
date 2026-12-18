@@ -9,8 +9,8 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import {
   ROOT, schemaErrors, loadNiche, legacyView, videoFormat, isLegacyStoryboard, parseScript, isLegacyScript, words, wordCount, findPhrases, hasClaim, uncheckedNames, report, seekProblem, mp4Seconds,
-  planOf, itemsToMake, parseDossier,
-  storyboardLabelProblems,
+  planOf, itemsToMake, missingLibraryItems, parseDossier, takesOf, takeGroups, transitionLook,
+  storyboardLabelProblems, retentionOf, notesKeys, hookTextProblems, normalizeForQuote,
 } from "./lib.mjs";
 
 const args = process.argv.slice(2);
@@ -71,7 +71,7 @@ sb.scenes.forEach((s, i) => {
   const v = s.visual;
   if (!(v.clipSec > 0)) { errors.push(`scene ${s.id}: clip ${v.src} has no clipSec (fetch_clip.mjs prints it)`); return; }
   const prev = sb.scenes[i - 1]?.clip ? null : sb.scenes[i - 1]?.visual;
-  const key = prev?.type === "clip" && prev.src === v.src && clipRuns.has(i - 1) ? clipRuns.get(i - 1) : { src: v.src, clipSec: v.clipSec, fit: v.fit, tail: v.tail, sec: 0, scenes: [] };
+  const key = prev?.type === "clip" && prev.src === v.src && (prev.from ?? 0) === (v.from ?? 0) && clipRuns.has(i - 1) ? clipRuns.get(i - 1) : { src: v.src, clipSec: v.clipSec, fit: v.fit, tail: v.tail, sec: 0, scenes: [] };
   key.sec += s.durationSec;
   key.scenes.push(s.id);
   clipRuns.set(i, key);
@@ -131,6 +131,9 @@ if (sb.meta.niche) {
   else { cfg = isLegacyStoryboard(sb.meta.niche, sb.meta.slug) ? legacyView(r.cfg) : r.cfg; F = videoFormat(cfg.format, sb.meta.slug); }
 } else warnings.push("meta.niche not set; niche rules not checked");
 
+// wardrobe library refs ("<mythology>/<id>", owner 2026-12-17) must name an item in art/wardrobes/<mythology>/catalog.json
+for (const m of missingLibraryItems(plan)) errors.push(`painting ${m.plan}: wear gives ${m.figure} "${m.ref}", which is not in the wardrobe library (node ui/tools/wardrobe_library.mjs find ${m.ref.split("/")[0]}); pick a library item, or name it as ${m.figure}'s own item (a bare id) for the art run to make`);
+
 if (planMode) {
   if (!plan.length) warnings.push("--plan: this storyboard plans no pictures (no visual has a plan)");
   for (const p of plan) {
@@ -163,7 +166,7 @@ if (planMode) {
   const inNarration = (s, w) => (s.narration ?? "").split(/\s+/).some((x) => nw(x) === nw(w));
   const pics = sb.scenes.filter((s) => !s.clip && (s.visual?.type === "painting" || s.visual?.type === "clip"));
   const used = pics.filter((s) => s.visual.snap || s.visual.punch || s.visual.endSrc || s.visual.lead || s.visual.fit === "stretch" || s.visual.plan?.transition);
-  if (!oneTake && used.length) warnings.push(`scenes ${used.map((s) => s.id).join(", ")} use one-take settings (snap, punch, endSrc, lead, fit "stretch", transition), but niche ${sb.meta.niche ?? "?"} is not format.camera "one-take"`);
+  if (!oneTake && used.length) warnings.push(`scenes ${used.map((s) => s.id).join(", ")} use one-take settings (snap, punch, endSrc, lead, fit "stretch", transition), but this video's camera is not "one-take" (niche ${sb.meta.niche ?? "?"} format.camera, or its format.videoLimits entry)`);
   if (oneTake) {
     // the plan: every painting names its transition; the last one is the loop, and only it
     if (plan.length) {
@@ -174,6 +177,60 @@ if (planMode) {
         else if (i === plan.length - 1 && t !== "loop") errors.push(`painting ${p.id} is the last painting: its transition must be "loop" (its clip goes back to painting ${plan[0].id})`);
         else if (i < plan.length - 1 && t === "loop") errors.push(`painting ${p.id}: only the last painting has the "loop" transition`);
       });
+      // camera-led takes (owner, 2026-12-16): one take per format.takes.paintings paintings; the camera carries every
+      // hand-over as one continuous move that morphs into the next painting, never a hard cut
+      const TK = takesOf(F);
+      if (TK) {
+        const groups = takeGroups(plan, TK);
+        if (F.maxClips != null && groups.length > F.maxClips) warnings.push(`${groups.length} takes planned; niche ${sb.meta.niche} allows at most ${F.maxClips} clips (format.maxClips)`);
+        plan.forEach((p) => { if (tr(p.id) === "cut") warnings.push(`painting ${p.id}: transition "cut"; in a camera-led take every hand-over is one continuous camera move that morphs into the next painting (owner, 2026-12-16)`); });
+        // filled: the scenes of a take's later paintings continue its file (same src, from > 0)
+        if (!planMode) for (const g of groups) {
+          const firstScene = pics.find((s) => s.visual.plan?.id === g.first);
+          const src = firstScene?.visual.type === "clip" ? firstScene.visual.src : null;
+          if (!src) continue;
+          for (const id of g.ids.slice(1)) {
+            const s = pics.find((x) => x.visual.plan?.id === id);
+            if (s && (s.visual.type !== "clip" || s.visual.src !== src || !(s.visual.from > 0))) warnings.push(`scene ${s.id} (painting ${id}): part of take ${g.name}, but it doesn't continue that clip (src ${src} with from > 0); /storyboard fill sets it`);
+          }
+        }
+      }
+      // the bridge (owner, 2026-12-15): one thing fills the frame and the next painting opens on its match. Checked
+      // on a plan being made and on videos planned with bridges; older videos (no bridges) are left alone.
+      const po = (id) => pics.find((s) => s.visual.plan?.id === id)?.visual.plan ?? {};
+      if (planMode || plan.some((p) => po(p.id).bridge)) {
+        const kinds = plan.map((p) => po(p.id).bridge?.kind ?? null);
+        plan.forEach((p, i) => {
+          const t = po(p.id).transition;
+          if (t && t !== "cut" && !kinds[i]) warnings.push(`painting ${p.id}: no plan bridge (what fills the frame at the end of its clip, and what the next painting opens on)`);
+          const nextKind = kinds[(i + 1) % plan.length];
+          if (kinds[i] && kinds[i] === nextKind && plan.length > 1 && transitionLook(po(p.id)) === transitionLook(po(plan[(i + 1) % plan.length].id))) (planMode ? errors : warnings).push(`painting ${p.id}: the same bridge kind (${kinds[i]}) as the next transition; vary them`);
+        });
+        // no two consecutive transitions alike (owner, 2026-12-17): compared by what the viewer sees (the "look":
+        // an eye push, a flash of light, fire, water, wind, a swing...), not only by bridge kind. Neighbouring
+        // hand-overs, and in camera-led takes neighbouring takes (the last take and take 1 too: the video loops).
+        // An error on a plan being made, a warning on a video already past its plan.
+        const looks = plan.map((p) => transitionLook(po(p.id)));
+        const repeat = planMode ? errors : warnings;
+        plan.forEach((p, i) => {
+          const j = (i + 1) % plan.length;
+          if (plan.length > 1 && looks[i] && looks[i] === looks[j] && kinds[i] !== kinds[j]) repeat.push(`painting ${p.id}: the same transition look (${looks[i]}) as the next one (${plan[j].id}); no two transitions in a row alike (owner, 2026-12-17)`);
+        });
+        if (TK) {
+          const groups = takeGroups(plan, TK);
+          const gl = groups.map((g) => new Set(g.ids.map((id) => looks[plan.findIndex((p) => p.id === id)]).filter(Boolean)));
+          groups.forEach((g, k) => {
+            const n = (k + 1) % groups.length;
+            if (groups.length < 2 || n === k) return;
+            const shared = [...gl[k]].filter((x) => gl[n].has(x));
+            if (shared.length) repeat.push(`takes ${g.name} and ${groups[n].name}: both use ${shared.map((x) => `${/^[aeiou]/.test(x) ? "an" : "a"} ${x}`).join(" and ")} transition; no two clips in a row with the same move (owner, 2026-12-17)`);
+          });
+        }
+        // counted by look (owner, 2026-12-17): a light flash, fire and a wave are all "element" bridges but read as three moves
+        const count = {};
+        for (const k of looks.filter(Boolean)) count[k] = (count[k] ?? 0) + 1;
+        for (const [k, n] of Object.entries(count)) if (n > 3) warnings.push(`${n} "${k}" transitions: at most 3 of one look per video, so the trick does not wear thin`);
+      }
     }
     for (const s of pics) {
       const v = s.visual;
@@ -188,7 +245,8 @@ if (planMode) {
     if (!planMode) {
       const runs = [];
       for (const s of pics) {
-        const v = s.visual, key = `${v.type}:${v.src}`;
+        // a take's two parts (from, owner 2026-12-16) are two runs of the same file
+        const v = s.visual, key = `${v.type}:${v.src}:${v.from ?? 0}`;
         const last = runs.at(-1);
         if (last && last.key === key && sb.scenes[sb.scenes.indexOf(s) - 1] === last.scenes.at(-1)) { last.scenes.push(s); last.sec += s.durationSec; }
         else runs.push({ key, v, scenes: [s], sec: s.durationSec });
@@ -210,21 +268,49 @@ if (planMode) {
         const missing = pics.filter((s) => s.visual.type === "clip" && typeof s.visual.seam !== "number");
         if (notClip.length) errors.push(`scenes ${notClip.map((s) => s.id).join(", ")}: not clips; the seam-aligned one take needs a clip in every scene`);
         if (missing.length) errors.push(`scenes ${missing.map((s) => s.id).join(", ")}: no seam; give every clip one (/storyboard fill, scripts/art/seam_sheet.py) or none`);
-        for (const s of withSeam) {
-          const v = s.visual, len = (v.clipSec ?? 0) - 0.06;
+        // continuous takes (owner, 2026-12-17; renderer/src/clips/OneTake.tsx TakeTrack): when two scenes in a row
+        // share a clip file, each take plays straight through its scenes and cuts into the next on matching frames
+        // (scripts/art/match_takes.py). Scene k shows its file from `from` (a take's first scene) or the scene
+        // before's seam, to its own seam; no lead hold is used.
+        const continuous = !notClip.length && sb.scenes.some((s, k) => k > 0 && s.visual?.src && s.visual.src === sb.scenes[k - 1].visual?.src);
+        if (continuous && !missing.length) {
+          sb.scenes.forEach((s, k) => {
+            const v = s.visual, prev = sb.scenes[k - 1]?.visual;
+            const a = k > 0 && prev?.src === v.src ? prev.seam : Math.max(0, v.from ?? 0), b = v.seam;
+            if (v.blend !== undefined && k > 0 && sb.scenes[k - 1].visual?.src === v.src) warnings.push(`scene ${s.id}: "blend" only works on a take's first scene (it fades that take in over the one before; on take 1, over the end of the video: the loop)`);
+            if (v.to !== undefined) warnings.push(`scene ${s.id}: "to" is not used by continuous takes (the last scene's seam is the cut; scripts/art/match_takes.py --write)`);
+            if (v.clipSec && b > v.clipSec - 0.04) errors.push(`scene ${s.id}: seam ${b}s is past the end of its clip (${v.clipSec}s)`);
+            if (!(b > a + 0.3)) { errors.push(`scene ${s.id}: its part of the take runs ${a}s-${b}s; the seam must come after where it starts`); return; }
+            const r = (b - a) / s.durationSec;
+            if (r < 0.6 || r > 1.5) (voiced ? errors : warnings).push(`scene ${s.id}: its part of the take (${a}-${b}s) plays at ${r.toFixed(2)}x in ${s.durationSec.toFixed(1)}s; keep it within 0.6-1.5x (move the take's middle seam, or match_takes.py)`);
+            else if (r < 0.75 || r > 1.35) warnings.push(`scene ${s.id}: its part of the take plays at ${r.toFixed(2)}x (comfortable: 0.75-1.35x)`);
+          });
+        }
+        for (const s of continuous ? [] : withSeam) {
+          const v = s.visual, len = Math.min(v.to ?? v.clipSec ?? 0, (v.clipSec ?? 0) - 0.06), from = v.from ?? 0;
+          if (v.to !== undefined && v.clipSec && v.to > v.clipSec + 0.05) errors.push(`scene ${s.id}: to ${v.to}s is past the end of the clip (${v.clipSec}s)`);
+          if (from && !(from < len - 0.5)) errors.push(`scene ${s.id}: from ${from}s leaves no footage before to/the end (${len.toFixed(2)}s)`);
           if (!v.lead?.dolly) errors.push(`scene ${s.id}: a seam needs lead (its own painting, depth map) with a dolly, held before the clip`);
           for (const f of [v.lead?.src, v.lead?.depth]) if (f && !existsSync(join(pub, f))) errors.push(`scene ${s.id}: its lead file ${f} is missing`);
-          if (v.clipSec && !(v.seam >= 0.2 && v.seam <= len - 0.2)) errors.push(`scene ${s.id}: seam ${v.seam}s is outside the clip (0.2-${(len - 0.2).toFixed(2)}s)`);
+          if (v.clipSec && !(v.seam >= from + 0.2 && v.seam <= len - 0.2)) errors.push(`scene ${s.id}: seam ${v.seam}s is outside its footage (${(from + 0.2).toFixed(2)}-${(len - 0.2).toFixed(2)}s)`);
         }
         // same sums as OneTake.tsx: scene k shows clip k-1 after its seam and clip k up to its seam, at 0.9x-1.2x
-        if (!notClip.length && !missing.length) {
+        if (!continuous && !notClip.length && !missing.length) {
           const sc = sb.scenes, n = sc.length;
-          const L = sc.map((s) => Math.max(0.5, (s.visual.clipSec ?? 5) - 0.06));
-          const M = sc.map((s, k) => Math.min(L[k] - 0.2, Math.max(0.2, s.visual.seam)));
+          // a take's part (owner, 2026-12-16): its footage from `from` to `to`; the seam counts from `from`
+          const Fr = sc.map((s) => Math.max(0, s.visual.from ?? 0));
+          const L = sc.map((s, k) => Math.max(0.5, Math.min(s.visual.to ?? s.visual.clipSec ?? 5, (s.visual.clipSec ?? 5) - 0.06) - Fr[k]));
+          const M = sc.map((s, k) => Math.min(L[k] - 0.2, Math.max(0.2, s.visual.seam - Fr[k])));
           const rate = sc.map(() => 0.9);
           for (let pass = 0; pass < 3; pass++) for (let k = 0; k < n; k++) {
             const p = (k + n - 1) % n, need = (L[p] - M[p]) / rate[p] + M[k] / rate[k], avail = sc[k].durationSec;
             if (need > avail) { const f = need / avail; rate[p] = Math.min(1.2, rate[p] * f); rate[k] = Math.min(1.2, rate[k] * f); }
+          }
+          // same as OneTake.tsx: a take's second part slows (down to 0.7x) rather than holding its painting mid-take
+          for (let k = 0; k < n; k++) {
+            if (Fr[k] <= 0) continue;
+            const p = (k + n - 1) % n, avail = sc[k].durationSec - (L[p] - M[p]) / rate[p];
+            if (avail > M[k] / rate[k]) rate[k] = Math.max(0.7, M[k] / avail);
           }
           sc.forEach((s, k) => {
             const p = (k + n - 1) % n, need = (L[p] - M[p]) / rate[p] + M[k] / rate[k];
@@ -268,7 +354,7 @@ if (planMode) {
   }
 }
 
-if (total < F.minSec || total > F.maxSec) warnings.push(`total length ${total.toFixed(1)}s is outside ${F.minSec}-${F.maxSec}s`);
+if (total < F.minSec || (total > F.maxSec && !retentionOf(F))) warnings.push(`total length ${total.toFixed(1)}s is outside ${F.minSec}-${F.maxSec}s`);
 
 if (cfg) {
   for (const k of ["background", "text", "accent", "fontFamily", "captionHighlight", "look"])
@@ -390,6 +476,37 @@ if (scriptPath && existsSync(scriptPath)) {
   }
 } else if (scriptArg) errors.push(`script not found: ${scriptArg}`);
 else if (sb.meta.niche) warnings.push(`no script found at ideas/${sb.meta.niche}/${sb.meta.slug}.script.md; drift not checked`);
+
+// ---------- v3.1 retention rules (owner, 2026-12-16; docs/prd-retention-v3.1.md) ----------
+// New videos only (retentionOf is null for videos made before). The screen hook on the first scene, the opener on
+// the first plan item, the loop shift on the last, and the length: over the cap is an error once voiced.
+const R = retentionOf(F);
+if (R) {
+  const sc = scriptPath && existsSync(scriptPath) ? parseScript(scriptPath) : null;
+  const N = notesKeys(sc?.notes);
+  const maxSec = (N.long && R.longCut ? R.longCut.maxSec : F.maxSec) + (R.toleranceSec ?? 0);
+  const voiced = /\.voiced\.storyboard\.json$/i.test(file);
+  if (total > maxSec) (voiced && !planMode ? errors : warnings).push(`total length ${total.toFixed(1)}s is over ${maxSec}s (${N.long ? "the long cut" : `the 45-55 s target${R.toleranceSec ? ` + ${R.toleranceSec} s tolerance` : ""}`}); trim the script (gate 1) or the pauses`);
+  const spoken = sb.scenes.filter((s) => !s.clip);
+  const first = spoken[0];
+  const hooked = sb.scenes.filter((s) => s.visual?.hook);
+  for (const s of hooked) if (s !== first) errors.push(`scene "${s.id}": a screen hook (visual.hook) belongs on the first scene only`);
+  if (sc?.screenHook) {
+    const shown = first?.visual?.hook ?? "";
+    if (!shown) errors.push(`the first scene has no screen hook: set visual.hook to the script's '## Screen hook' ("${sc.screenHook}")`);
+    else if (normalizeForQuote(shown) !== normalizeForQuote(sc.screenHook)) errors.push(`the first scene's screen hook "${shown}" differs from the approved script's "${sc.screenHook}"`);
+    for (const p of hookTextProblems(shown || sc.screenHook, { spokenHook: first?.narration ?? "", title: sc.title })) (p.level === "error" ? errors : warnings).push(p.msg);
+  } else if (sc) warnings.push("the script has no '## Screen hook'; the first frame has no hook text");
+  const planned = sb.scenes.filter((s) => s.visual?.plan);
+  const firstPlan = planned[0]?.visual.plan, lastPlan = planned.at(-1)?.visual.plan;
+  for (const s of planned) {
+    const p = s.visual.plan;
+    if (p.opener && p.id !== firstPlan.id) errors.push(`painting ${p.id}: an opener belongs on the first painting only`);
+    if (p.loopShift && p.id !== lastPlan.id) errors.push(`painting ${p.id}: a loopShift belongs on the last painting (the loop) only`);
+  }
+  if (firstPlan && !firstPlan.opener) warnings.push(`painting ${firstPlan.id}: no opener (face, eye or object): the first frame should open close on something that stops the scroll`);
+  if (lastPlan && lastPlan.id !== firstPlan?.id && !lastPlan.loopShift && F.camera === "one-take") warnings.push(`painting ${lastPlan.id}: no loopShift: the loop back to the first painting should come back with one change (grade, flicker, ripple, darken)`);
+}
 
 const toMake = planMode ? itemsToMake(plan) : [];
 const makeNote = toMake.length ? `, ${toMake.length} wardrobe items to make (${toMake.map((t) => `${t.folder}/${t.item}`).join(", ")})` : "";

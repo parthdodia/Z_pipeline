@@ -57,7 +57,8 @@ dissolution and more), told straight from their primary texts as dark, cinematic
 - Never claim: that a myth predicted a real event; that the film is based on a myth.
 
 ## Format defaults
-- Length: 35-70 seconds, 100-140 words (owner, 2026-12-14: at most 70 s, never a 90 s script, so the video holds
+- **Retention rules (pipeline v3.1, owner 2026-12-16; `docs/prd-retention-v3.1.md`), new videos:** 45-55 s (90-108 words; a 55-60 s long cut, up to 118 words, only for a story with a second reversal, approved at gate 1); present tense; a hook of at most 12 words; a re-hook in paragraph 2; a reversal by the middle; a send line in the payoff; the loop; a 3-6 word screen hook on the first frame; painting 1 opens close on a face, an eye or an impossible object. The length is measured after the plan and art waits until it fits (`/draft` skill).
+- Videos made before v3.1 (config `videoLimits`): 35-70 seconds, 100-140 words (owner, 2026-12-14: at most 70 s, never a 90 s script, so the video holds
   up to 10 clips): up to 10 scenes of about 12-15 words (6-7.5 s) each, never under 12 words (a scene needs about
   5.5 s for its clip's turn and the one before it). Each 5 s clip turns into the next painting on the next scene's
   first word, with a short dolly hold on the painting between. Ragnarok (92 s) was made before this cap., in the story format (config `format.style` `"story"`; slavic's

@@ -1,0 +1,19 @@
+{
+  "character": "deucalion",
+  "sheet": "deucalion-wardrobe-v1.png",
+  "made": "2026-12-17, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / deucalion-flood, history Pba9dQQdU11pVbfSJxiR, resource mRSYqNCQcuejUQFIqX7h",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (11 pieces), named copies in items/",
+  "items": {
+    "tunic-undyed-wool": { "file": "items/tunic-undyed-wool.png", "kind": "garment", "set": "everyday", "description": "Rough short-sleeved knee-length tunic of undyed oatmeal-cream wool, coarse weave, no border", "basis": "design choice (the plan dresses him in it in paintings 2, 5-8); Ovid gives no dress, only that they loosed their robes (Met. 1.517-1.518)" },
+    "belt-leather": { "file": "items/belt-leather.png", "kind": "accessory", "set": "everyday", "description": "Plain dark-brown leather belt with a simple bronze buckle", "basis": "Ovid Met. 1.497-1.498 (S1): 'ungird your robes'; its look is a design choice" },
+    "sandal-1": { "file": "items/sandal-1.png", "kind": "footwear", "set": "everyday", "description": "Plain brown strapped leather sandal (one of a pair)", "basis": "design choice" },
+    "sandal-2": { "file": "items/sandal-2.png", "kind": "footwear", "set": "everyday", "description": "Plain brown strapped leather sandal (one of a pair)", "basis": "design choice" },
+    "chiton-cream-linen": { "file": "items/chiton-cream-linen.png", "kind": "garment", "set": "ruler", "description": "Ankle-length finely pleated chiton of bleached cream-white linen, short sleeves", "basis": "Apollodorus 1.7.2 (S2): he reigned in the regions about Phthia; the dress is a design choice" },
+    "himation-madder": { "file": "items/himation-madder.png", "kind": "garment", "set": "ruler", "description": "Himation of deep madder-red wool with a black Greek meander border", "basis": "design choice" },
+    "fillet-bronze": { "file": "items/fillet-bronze.png", "kind": "jewellery", "set": "ruler", "description": "Plain narrow bronze head fillet, no jewels", "basis": "design choice (a ruler's simple mark, S2 1.7.2)" },
+    "veil-mantle-grey": { "file": "items/veil-mantle-grey.png", "kind": "garment", "set": "shared", "description": "Large fringed veil-mantle of undyed mid-grey wool, worn over the head", "basis": "Ovid Met. 1.497, 1.517 (S1): 'veil your brows' / 'veiled their heads'; the grey wool is a design choice (painting 7)" },
+    "water-skin": { "file": "items/water-skin.png", "kind": "prop", "set": "shared", "description": "Plain leather water skin with a wooden stopper and a cord strap", "basis": "design choice" },
+    "knife-iron": { "file": "items/knife-iron.png", "kind": "weapon", "set": "shared", "description": "Plain iron knife in a simple leather sheath", "basis": "design choice" },
+    "oar": { "file": "items/oar.png", "kind": "prop", "set": "shared", "description": "Long plain weathered wooden boat oar with a narrow flat blade", "basis": "Ovid Met. 1.419 (S1): they arrive 'in a small and fragile boat'; the oar is a design choice" }
+  }
+}

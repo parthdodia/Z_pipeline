@@ -1,0 +1,42 @@
+{
+  "target": "rumble",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/rumble/1-freesound-203281-EARTHQUAKE_OR_DISTANT_S.wav",
+  "seconds": 12.0,
+  "cut": "loop of 12.0 s from 2.1 s",
+  "source": {
+    "title": "Freesound 203281: EARTHQUAKE OR DISTANT SPACE SHUTTLE RUMBLE.WAV",
+    "query": "earthquake rumble",
+    "queryIndex": 0,
+    "rank": 0,
+    "seconds": 30.7,
+    "page": "https://freesound.org/people/metrostock99/sounds/203281/",
+    "url": "https://cdn.freesound.org/previews/203/203281_1256155-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "metrostock99",
+    "credit": null,
+    "downloads": 10935,
+    "rating": 4.603305785123967,
+    "ratings": 121,
+    "tags": [
+      "atmospheric",
+      "dark",
+      "deep",
+      "earthquake",
+      "rumble",
+      "shuttle",
+      "space"
+    ],
+    "description": "The rumbling sound of an earthquake or the space shuttle from very far away. Created on my synths. Peace.",
+    "source": "freesound",
+    "target": "rumble",
+    "file": "freesound-203281-EARTHQUAKE_OR_DISTANT_SPACE_SHUTTLE_RUMBLE.ogg",
+    "downloadedAt": "2026-12-14T20:15:33.930Z",
+    "sha256": "23cba39473eba7c5264ca428c5544be3030b64721da0347a6e76bd182e6850ea"
+  }
+}

@@ -1,0 +1,1302 @@
+{
+  "mythology": "hindu",
+  "note": "Shared wardrobe library (owner, 2026-12-17; art/README.md \"Wardrobe library\"). A plan's wear names an item as \"hindu/<id>\". files are relative to this folder; a pair has two. from: the character wardrobe item it was copied from.",
+  "items": {
+    "belt-fibre-cord": {
+      "folder": "clothing",
+      "files": [
+        "clothing/belt-fibre-cord.png"
+      ],
+      "description": "Thick twisted belt of brown plant fibre tied in a knot, two hanging tasselled ends",
+      "basis": "design choice; not in the text",
+      "outfit": "exile",
+      "from": [
+        "rama/belt-fibre-cord"
+      ]
+    },
+    "belt-iron-studded": {
+      "folder": "clothing",
+      "files": [
+        "clothing/belt-iron-studded.png"
+      ],
+      "description": "Broad black leather war belt with two rows of iron rivets and a plain square iron buckle",
+      "basis": "design choice; not in the text",
+      "outfit": "fiend",
+      "from": [
+        "maricha/belt-iron-studded"
+      ]
+    },
+    "blackbuck-skin": {
+      "folder": "clothing",
+      "files": [
+        "clothing/blackbuck-skin.png"
+      ],
+      "description": "Whole blackbuck antelope skin, dark brown-black back and cream belly, with the head and two long spiral horns still on it, laid flat; worn as an upper wrap over one shoulder",
+      "basis": "design choice (the antelope skin of a Vedic sacrificer); not in the dossier. The head and horns came with it: say in a scene prompt whether they show",
+      "outfit": "rite",
+      "from": [
+        "vishvamitra/blackbuck-skin"
+      ]
+    },
+    "bodice-amber-silk": {
+      "folder": "clothing",
+      "files": [
+        "clothing/bodice-amber-silk.png"
+      ],
+      "description": "Plain short-sleeved bodice of amber silk with a thin gold edge",
+      "basis": "design choice (matches the amber sari [S1 3.47.6])",
+      "outfit": "exile",
+      "from": [
+        "sita/bodice-amber-silk"
+      ]
+    },
+    "bodice-lotus-pink": {
+      "folder": "clothing",
+      "files": [
+        "clothing/bodice-lotus-pink.png"
+      ],
+      "description": "Short-sleeved fitted bodice of lotus-pink silk with patterned gold trim at the neck and sleeves",
+      "basis": "design choice (matches the sari); not in the text",
+      "outfit": "court",
+      "from": [
+        "sita/bodice-lotus-pink"
+      ]
+    },
+    "deerskin-hermit-wrap": {
+      "folder": "clothing",
+      "files": [
+        "clothing/deerskin-hermit-wrap.png"
+      ],
+      "description": "One whole tawny-brown spotted deerskin with pale cream spots and a ragged edge, worn over one shoulder and wrapped to the knees; a twist of grass rope is painted tied round its waist",
+      "basis": "'He saw the fiend Maricha there With deerskin garb, and matted hair Coiled up in hermit guise' [S1 3.35.9]; the hide's colours and cut are a design choice",
+      "outfit": "hermit",
+      "from": [
+        "maricha/deerskin-hermit-wrap"
+      ]
+    },
+    "deerskin-spotted": {
+      "folder": "clothing",
+      "files": [
+        "clothing/deerskin-spotted.png"
+      ],
+      "description": "Golden-tawny spotted-deer (chital) hide with rows of white spots and a pale belly edge, draped as if over one shoulder",
+      "basis": "the plan's 'deerskin over one shoulder' (5-deer, 6-lure) and 'Bred with the deer that round him roam' [S1 1.8.2]; the spotted hide is a design choice, so he never wears the black-and-white blackbuck skin of the hermit's son in dasharatha-curse",
+      "outfit": "forest",
+      "from": [
+        "rishyasringa/deerskin-spotted"
+      ]
+    },
+    "dhoti-ash-grey-short": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-ash-grey-short.png"
+      ],
+      "description": "Knee-length dhoti of coarse undyed ash-grey cotton, tucked up between the legs for walking, a flat front panel",
+      "basis": "design choice; not in the text",
+      "outfit": "travel",
+      "from": [
+        "vishvamitra/dhoti-ash-grey-short"
+      ]
+    },
+    "dhoti-battle-ochre": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-battle-ochre.png"
+      ],
+      "description": "Short battle dhoti of deep turmeric-ochre cotton tucked tight for riding, dark-brown border (reads like knee-length shorts)",
+      "basis": "design choice for Krishna the charioteer: 'he who used to stalk in advance of my car' [S1 16.8.6]; the yellow-ochre keeps his yellow robes [S1 16.8.5]",
+      "outfit": "battle",
+      "from": [
+        "krishna/dhoti-battle-ochre"
+      ]
+    },
+    "dhoti-black-battle": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-black-battle.png"
+      ],
+      "description": "Knee-length tucked battle dhoti of black silk with a ruby-red border and a red front pleat",
+      "basis": "design choice (a second outfit, owner's wardrobe rule); not in the text",
+      "outfit": "battle",
+      "from": [
+        "ravana/dhoti-black-battle"
+      ]
+    },
+    "dhoti-cream-cotton": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-cream-cotton.png"
+      ],
+      "description": "Ankle-length dhoti of plain undyed cream-white cotton, front pleats, thin dark-brown border",
+      "basis": "design choice for a Brahmana sage 'of Bhrigu's race' [S1 3.187.21]; the text gives no dress",
+      "outfit": "hermitage",
+      "from": [
+        "markandeya/dhoti-cream-cotton"
+      ]
+    },
+    "dhoti-crimson": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-crimson.png"
+      ],
+      "description": "Wrap of deep crimson-red silk with front pleats and a narrow gold border (came out about calf-length)",
+      "basis": "design choice (a second outfit, owner's wardrobe rule); not in the text",
+      "outfit": "ritual",
+      "from": [
+        "brahma/dhoti-crimson"
+      ]
+    },
+    "dhoti-indigo-short": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-indigo-short.png"
+      ],
+      "description": "Knee-length dhoti of dark indigo cotton, tucked up between the legs for walking and running, wide waist wrap",
+      "basis": "design choice; the dossier does not give his clothes (for Rama on that day Maricha recalls 'A single robe his only wear' [S1 3.38.6])",
+      "outfit": "road",
+      "from": [
+        "lakshmana/dhoti-indigo-short"
+      ]
+    },
+    "dhoti-indigo-silk": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-indigo-silk.png"
+      ],
+      "description": "Ankle-length dhoti of deep indigo-blue silk with front pleats and a gold-and-indigo border at the hem",
+      "basis": "design choice (indigo complements Rama's yellow and green and keeps clear of Dasharatha's crimson and saffron); not in the text",
+      "outfit": "court",
+      "from": [
+        "lakshmana/dhoti-indigo-silk"
+      ]
+    },
+    "dhoti-ivory-silk": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-ivory-silk.png"
+      ],
+      "description": "Dhoti of ivory-white silk with front pleats and a broad gold border at the hem (came out calf-length; asked ankle-length)",
+      "basis": "Sundara 10 'a white silken cloth' (Shastri tr., read 2026-11-22, see ravana-sheet.md); the cut is a design choice",
+      "outfit": "court",
+      "from": [
+        "ravana/dhoti-ivory-silk"
+      ]
+    },
+    "dhoti-ochre": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-ochre.png"
+      ],
+      "description": "Long wrap of faded saffron-ochre handspun cotton, plain, front pleats (came out about calf-length; asked ankle-length)",
+      "basis": "design choice (a hermit sage [S1 1.1.2]); the text gives no clothing beyond the bark girdle",
+      "outfit": "hermitage",
+      "from": [
+        "valmiki/dhoti-ochre"
+      ]
+    },
+    "dhoti-rust-red": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-rust-red.png"
+      ],
+      "description": "Ankle-length wrapped dhoti of deep rust-red homespun cotton (dark terracotta, the colour of embers), side pleats, a narrow darker brown border at the hem",
+      "basis": "design choice (ember colour for the sage 'resplendent like the burning fire' [S1 1.20.1-1.20.4], kept apart from Dasharatha's crimson and saffron); his clothes are not stated in the dossier",
+      "outfit": "rite",
+      "from": [
+        "vishvamitra/dhoti-rust-red"
+      ]
+    },
+    "dhoti-tussar-silk": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-tussar-silk.png"
+      ],
+      "description": "Ankle-length pleated dhoti in muted golden-beige with a narrow dark-brown border at the hem. Asked for as raw tussar silk; it came out with a streaky, wood-grain look close to the bark wrap",
+      "basis": "design choice: he leads the horse rite and the second rite at Ayodhya [S1 1.11.1, 1.14.1], dress not stated; kept clear of the king's saffron and crimson and of Vasishtha's white",
+      "outfit": "rite",
+      "from": [
+        "rishyasringa/dhoti-tussar-silk"
+      ]
+    },
+    "dhoti-white-silk": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-white-silk.png"
+      ],
+      "description": "Long wrap of white silk (reads warm cream) with front pleats and a broad pale-gold border at the hem (came out about calf-length)",
+      "basis": "design choice from the approved storyboard plan (7-brahma, 8-asks: 'in white', 'white garment'); the text gives no clothing [S1 1.2.5]",
+      "outfit": "divine",
+      "from": [
+        "brahma/dhoti-white-silk"
+      ]
+    },
+    "dhoti-yellow-silk": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-yellow-silk.png"
+      ],
+      "description": "Ankle-length dhoti of rich turmeric-yellow silk with front pleats and a patterned gold border at the hem (the cut carries a tiny dark sliver at its bottom-right edge)",
+      "basis": "design choice; yellow cloth (pitambara) follows tradition (Ramcharitmanas, noted in experiments/ramayan/characters/rama/rama-prompt.md); not in this video's dossier",
+      "outfit": "court",
+      "from": [
+        "rama/dhoti-yellow-silk"
+      ]
+    },
+    "dhoti-yellow-silk-child": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dhoti-yellow-silk-child.png"
+      ],
+      "description": "Child's knee-length dhoti of bright golden-yellow silk, soft front pleats, narrow gold border",
+      "basis": "'attired in yellow robes' [S1 3.187.27]; the cut and border are a design choice",
+      "outfit": "yellow",
+      "from": [
+        "narayana/dhoti-yellow-silk"
+      ]
+    },
+    "girdle-bark": {
+      "folder": "clothing",
+      "files": [
+        "clothing/girdle-bark.png"
+      ],
+      "description": "Thick twisted rope belt of brown bark fibre, knotted, two short frayed hanging ends",
+      "basis": "[S1 1.2.1-1.2.2] the 'zone of bark' Bharadvaja hands him and he ties at his waist to bathe; plan 2-river: 'a bark-cloth girdle tied at his waist'; look is a design choice",
+      "outfit": "river",
+      "from": [
+        "valmiki/girdle-bark"
+      ]
+    },
+    "girdle-bark-cord": {
+      "folder": "clothing",
+      "files": [
+        "clothing/girdle-bark-cord.png"
+      ],
+      "description": "Girdle of twisted dull-brown bark-fibre cord, knotted at the front, frayed hanging ends",
+      "basis": "design choice; not in the text",
+      "outfit": "flood",
+      "from": [
+        "markandeya/girdle-bark-cord"
+      ]
+    },
+    "girdle-grass-rope": {
+      "folder": "clothing",
+      "files": [
+        "clothing/girdle-grass-rope.png"
+      ],
+      "description": "Loop of twisted dry straw-coloured grass rope with a knot and two short frayed ends",
+      "basis": "design choice (a hermit's plain girdle); not in the text",
+      "outfit": "hermit",
+      "from": [
+        "maricha/girdle-grass-rope"
+      ]
+    },
+    "girdle-kusha-grass": {
+      "folder": "clothing",
+      "files": [
+        "clothing/girdle-kusha-grass.png"
+      ],
+      "description": "Girdle of twisted pale-green kusha grass rope tied in a front knot with two short tasselled ends",
+      "basis": "design choice (grass of the rite; the grove's altar has grass [S1 1.31.1-1.32.2]); not stated as his dress",
+      "outfit": "rite",
+      "from": [
+        "vishvamitra/girdle-kusha-grass"
+      ]
+    },
+    "girdle-munja-grass": {
+      "folder": "clothing",
+      "files": [
+        "clothing/girdle-munja-grass.png"
+      ],
+      "description": "Thin girdle of twisted pale-green and straw-coloured munja grass, knotted, with two short hanging ends",
+      "basis": "he lives by 'those laws ... Which lives of youthful Bráhmans guide' [S1 1.8.2]; the grass girdle of a young Brahman student is a design choice from that, not named in the text",
+      "outfit": "forest",
+      "from": [
+        "rishyasringa/girdle-munja-grass"
+      ]
+    },
+    "kilt-black-leather": {
+      "folder": "clothing",
+      "files": [
+        "clothing/kilt-black-leather.png"
+      ],
+      "description": "Knee-length war kilt of overlapping jagged black leather strips over a storm-grey cloth underskirt, pointed ragged hem",
+      "basis": "design choice, after 'Like some vast sable cloud I showed' [S1 3.38.1]; his clothes are not in the text",
+      "outfit": "fiend",
+      "from": [
+        "maricha/kilt-black-leather"
+      ]
+    },
+    "mantle-bark-cloth": {
+      "folder": "clothing",
+      "files": [
+        "clothing/mantle-bark-cloth.png"
+      ],
+      "description": "Rough shoulder mantle of reddish-brown bark-cloth strips with frayed edges, tied at the throat with a bark string (redder than Rama's tan-ochre bark so the two read apart)",
+      "basis": "Rama 'tied The rough bark mantle on her, o'er The silken raiment that she wore' [S1 2.37.4]; colour and cut are a design choice",
+      "outfit": "exile",
+      "from": [
+        "sita/mantle-bark-cloth"
+      ]
+    },
+    "night-shawl": {
+      "folder": "clothing",
+      "files": [
+        "clothing/night-shawl.png"
+      ],
+      "description": "Large soft shawl of muted maroon wool with a thin gold border, draped (the cut carries a thin red sliver of the upper cloth at its bottom-left edge)",
+      "basis": "design choice; not in the text",
+      "outfit": "night",
+      "from": [
+        "dasharatha/night-shawl"
+      ]
+    },
+    "old-king-night-robe": {
+      "folder": "clothing",
+      "files": [
+        "clothing/old-king-night-robe.png"
+      ],
+      "description": "Long loose ankle-length night robe of ivory-cream cotton with long wide sleeves, deep crimson borders at neck, front, cuffs and hem, tied at the waist with a crimson sash (the cut carries a tiny dark speck at its bottom-right corner)",
+      "basis": "design choice; the text has him in bed at midnight [S1 2.63.1, 2.64.14-2.64.17], clothes not stated",
+      "outfit": "night",
+      "from": [
+        "dasharatha/old-king-night-robe"
+      ]
+    },
+    "prince-hunting-tunic": {
+      "folder": "clothing",
+      "files": [
+        "clothing/prince-hunting-tunic.png"
+      ],
+      "description": "Knee-length short-sleeved hunting tunic of deep crimson cotton with saffron-orange borders at hem and sleeves, a wide saffron sash at the waist with one long hanging end, and a short dark-maroon shoulder cape with a gold clasp at the neck",
+      "basis": "design choice; the text gives only that he hunted at night in the rains from his car with bow and shafts [S1 2.63.3-2.63.4]; clothes not stated",
+      "outfit": "hunt",
+      "from": [
+        "dasharatha/prince-hunting-tunic"
+      ]
+    },
+    "royal-dhoti": {
+      "folder": "clothing",
+      "files": [
+        "clothing/royal-dhoti.png"
+      ],
+      "description": "Ankle-length pleated dhoti of saffron-orange silk with a broad crimson-and-gold woven border at the hem",
+      "basis": "design choice; not in this video's text (for later videos of the series)",
+      "outfit": "court",
+      "from": [
+        "dasharatha/royal-dhoti"
+      ]
+    },
+    "royal-upper-cloth": {
+      "folder": "clothing",
+      "files": [
+        "clothing/royal-upper-cloth.png"
+      ],
+      "description": "Long upper cloth of crimson silk with gold stripes and a gold woven border, hanging in a drape (the cut carries a sliver of the night robe's hem at its top-left and a gold speck at its bottom-left)",
+      "basis": "design choice; not in the text",
+      "outfit": "court",
+      "from": [
+        "dasharatha/royal-upper-cloth"
+      ]
+    },
+    "sari-amber-silk": {
+      "folder": "clothing",
+      "files": [
+        "clothing/sari-amber-silk.png"
+      ],
+      "description": "Full-length sari of warm amber-honey silk with a narrow gold border, simply pleated, end over one shoulder",
+      "basis": "in the forest Ravana sees her 'Arrayed in silks of amber hue' [S1 3.47.6], the day of the golden deer",
+      "outfit": "exile",
+      "from": [
+        "sita/sari-amber-silk"
+      ]
+    },
+    "sari-lotus-pink": {
+      "folder": "clothing",
+      "files": [
+        "clothing/sari-lotus-pink.png"
+      ],
+      "description": "Full-length sari of deep lotus-pink silk with a wide woven gold border, front pleats, the end draped over one shoulder",
+      "basis": "'Sita, in her silks arrayed' before the exile [S1 2.37.3]; the colour and border are a design choice (pink and gold keep her apart from Rama's yellow and green, Ravana's ivory and ruby, Lakshmana's indigo and Kausalya's blue and silver)",
+      "outfit": "court",
+      "from": [
+        "sita/sari-lotus-pink"
+      ]
+    },
+    "sash-pale-gold": {
+      "folder": "clothing",
+      "files": [
+        "clothing/sash-pale-gold.png"
+      ],
+      "description": "Long pale-gold silk sash with fringed ends, shown as a diagonal loop",
+      "basis": "design choice from the approved storyboard plan (7-brahma, 8-asks: 'a pale gold sash')",
+      "outfit": "divine",
+      "from": [
+        "brahma/sash-pale-gold"
+      ]
+    },
+    "sash-tan-cotton": {
+      "folder": "clothing",
+      "files": [
+        "clothing/sash-tan-cotton.png"
+      ],
+      "description": "Broad waist sash of undyed tan cotton knotted at the side with two long hanging ends (the cut carries a thin dark sliver of the quiver's top and strap at its lower-left edge)",
+      "basis": "design choice; not in the text",
+      "outfit": "road",
+      "from": [
+        "lakshmana/sash-tan-cotton"
+      ]
+    },
+    "shawl-brown-wool": {
+      "folder": "clothing",
+      "files": [
+        "clothing/shawl-brown-wool.png"
+      ],
+      "description": "Heavy dark-brown wool travelling shawl draped around both shoulders, open at the front, long fringe at the hem",
+      "basis": "design choice; not in the text",
+      "outfit": "travel",
+      "from": [
+        "vishvamitra/shawl-brown-wool"
+      ]
+    },
+    "shawl-crimson": {
+      "folder": "clothing",
+      "files": [
+        "clothing/shawl-crimson.png"
+      ],
+      "description": "Crimson-red silk upper shawl with a narrow gold border, draped (reads like a short shoulder cape)",
+      "basis": "design choice; not in the text",
+      "outfit": "ritual",
+      "from": [
+        "brahma/shawl-crimson"
+      ]
+    },
+    "shawl-green-silk": {
+      "folder": "clothing",
+      "files": [
+        "clothing/shawl-green-silk.png"
+      ],
+      "description": "Long upper shawl of deep forest-green silk with a narrow gold border, hanging in a diagonal drape",
+      "basis": "design choice (kept green so his court dress never echoes Ravana's ivory and golden-yellow); not in the text",
+      "outfit": "court",
+      "from": [
+        "rama/shawl-green-silk"
+      ]
+    },
+    "shawl-ochre": {
+      "folder": "clothing",
+      "files": [
+        "clothing/shawl-ochre.png"
+      ],
+      "description": "Long upper shawl of faded ochre cotton with a narrow deep rust-brown striped border, loosely draped",
+      "basis": "design choice; not in the text",
+      "outfit": "hermitage",
+      "from": [
+        "valmiki/shawl-ochre"
+      ]
+    },
+    "upper-cloth-bark": {
+      "folder": "clothing",
+      "files": [
+        "clothing/upper-cloth-bark.png"
+      ],
+      "description": "Short folded upper cloth of the same tan-ochre bark cloth with frayed ends",
+      "basis": "design choice (as wrap-bark-cloth)",
+      "outfit": "exile",
+      "from": [
+        "rama/upper-cloth-bark"
+      ]
+    },
+    "upper-cloth-bark-torn": {
+      "folder": "clothing",
+      "files": [
+        "clothing/upper-cloth-bark-torn.png"
+      ],
+      "description": "Long narrow ragged upper cloth of the same ash-grey bark cloth, torn at both ends, hanging in a drape",
+      "basis": "design choice; the plan paints him bare-chested in the flood, so this is optional",
+      "outfit": "flood",
+      "from": [
+        "markandeya/upper-cloth-bark-torn"
+      ]
+    },
+    "upper-cloth-cream-silk": {
+      "folder": "clothing",
+      "files": [
+        "clothing/upper-cloth-cream-silk.png"
+      ],
+      "description": "Long upper cloth of unbleached cream silk with a woven indigo-and-gold zigzag border, in a diagonal drape over one shoulder",
+      "basis": "design choice; not in the text",
+      "outfit": "court",
+      "from": [
+        "lakshmana/upper-cloth-cream-silk"
+      ]
+    },
+    "upper-cloth-tussar": {
+      "folder": "clothing",
+      "files": [
+        "clothing/upper-cloth-tussar.png"
+      ],
+      "description": "Long upper cloth of the same golden-beige cloth with the same dark-brown border, in a draped fold (the cut carries a small tan speck below its bottom-left corner)",
+      "basis": "design choice (as dhoti-tussar-silk)",
+      "outfit": "rite",
+      "from": [
+        "rishyasringa/upper-cloth-tussar"
+      ]
+    },
+    "upper-cloth-undyed": {
+      "folder": "clothing",
+      "files": [
+        "clothing/upper-cloth-undyed.png"
+      ],
+      "description": "Short upper cloth of rough undyed oatmeal cotton, folded, frayed fringe at both ends",
+      "basis": "design choice (plan 2-river: 'a plain hermit's wrap'); not in the text",
+      "outfit": "river",
+      "from": [
+        "valmiki/upper-cloth-undyed"
+      ]
+    },
+    "upper-cloth-yellow-silk": {
+      "folder": "clothing",
+      "files": [
+        "clothing/upper-cloth-yellow-silk.png"
+      ],
+      "description": "Long upper cloth of the same yellow silk, narrow gold border, small gold bell tassels at both ends, hanging in a folded drape",
+      "basis": "'clad in yellow robes' [S1 16.8.5]; the upper cloth's look is a design choice",
+      "outfit": "court",
+      "from": [
+        "krishna/upper-cloth-yellow-silk"
+      ]
+    },
+    "upper-cloth-yellow-silk-child": {
+      "folder": "clothing",
+      "files": [
+        "clothing/upper-cloth-yellow-silk-child.png"
+      ],
+      "description": "Child's long upper cloth of the same golden-yellow silk with a narrow gold border, folded drape (the robe that billows in 8-narayana)",
+      "basis": "'attired in yellow robes' [S1 3.187.27]; the upper cloth's look is a design choice",
+      "outfit": "yellow",
+      "from": [
+        "narayana/upper-cloth-yellow-silk"
+      ]
+    },
+    "wrap-bark-cloth-fawn": {
+      "folder": "clothing",
+      "files": [
+        "clothing/wrap-bark-cloth-fawn.png"
+      ],
+      "description": "Knee-length wrap of pale-fawn beaten tree-bark strips with a folded waistband and a ragged, frayed lower edge",
+      "basis": "the storyboard plan's 'plain undyed bark cloth' (5-deer, 6-lure, 1-hook-anga); the text gives no clothes [S1 1.8.2; dossier Characters], so a design choice from the forest-hermit tradition",
+      "outfit": "forest",
+      "from": [
+        "rishyasringa/wrap-bark-cloth"
+      ]
+    },
+    "wrap-bark-cloth-red-brown": {
+      "folder": "clothing",
+      "files": [
+        "clothing/wrap-bark-cloth-red-brown.png"
+      ],
+      "description": "Knee-length lower wrap of rough tree-bark cloth, layered strips of red-brown and tan bark, frayed lower edge",
+      "basis": "design choice from the approved storyboard plan (1-hook-hen animate: 'his bark-cloth wrap'); the text names only a bark girdle [S1 1.2.1]",
+      "outfit": "river",
+      "from": [
+        "valmiki/wrap-bark-cloth"
+      ]
+    },
+    "wrap-bark-cloth-tan": {
+      "folder": "clothing",
+      "files": [
+        "clothing/wrap-bark-cloth-tan.png"
+      ],
+      "description": "Knee-length wrap of layered tan-ochre tree-bark strips with a folded waistband and frayed lower edge (thin stray marks at its left edge)",
+      "basis": "design choice from tradition: bark garments for the forest exile (Valmiki's Ayodhya Kanda and the Ramcharitmanas 'municira'; not opened in this run, not in the dossier)",
+      "outfit": "exile",
+      "from": [
+        "rama/wrap-bark-cloth"
+      ]
+    },
+    "wrap-bark-torn": {
+      "folder": "clothing",
+      "files": [
+        "clothing/wrap-bark-torn.png"
+      ],
+      "description": "Knee-length waist wrap of rough ash-grey bark cloth, torn and ragged at the hem, frayed and water-stained",
+      "basis": "design choice for the sage who 'wanders in affliction' over the flood [S1 3.187.19]; the plan's briefs (1-hook-sage, 7-gust) give him a torn ash-grey bark wrap",
+      "outfit": "flood",
+      "from": [
+        "markandeya/wrap-bark-torn"
+      ]
+    },
+    "belt-war-crescent": {
+      "folder": "armour",
+      "files": [
+        "armour/belt-war-crescent.png"
+      ],
+      "description": "Wide black leather war belt studded with gold diamonds, gold crescent-moon buckle",
+      "basis": "design choice (crescent echoes his moon-like diadem, Yuddha 59, see ravana-sheet.md)",
+      "outfit": "battle",
+      "from": [
+        "ravana/belt-war-crescent"
+      ]
+    },
+    "bracer-leather": {
+      "folder": "armour",
+      "files": [
+        "armour/bracer-leather.png"
+      ],
+      "description": "Single laced brown leather archer's forearm guard",
+      "basis": "design choice (an archer's guard); not in the text",
+      "from": [
+        "rama/bracer-leather"
+      ]
+    },
+    "cuirass-black-scale": {
+      "folder": "armour",
+      "files": [
+        "armour/cuirass-black-scale.png"
+      ],
+      "description": "Chest cuirass of black iron scales edged in gold, gold layered shoulder guards, a large ruby boss on the chest",
+      "basis": "design choice; he fights in the war [S1 6.60.2] but the text read gives no armour",
+      "outfit": "battle",
+      "from": [
+        "ravana/cuirass-black-scale"
+      ]
+    },
+    "cuirass-bronze-scale": {
+      "folder": "armour",
+      "files": [
+        "armour/cuirass-bronze-scale.png"
+      ],
+      "description": "Sleeveless cuirass of overlapping dark-bronze scales on a deep indigo quilted lining, leather shoulder straps with bronze bosses",
+      "basis": "design choice; the Vrishnis' armour is named among the omens [S1 16.3.1], Krishna's own armour is not described",
+      "outfit": "battle",
+      "from": [
+        "krishna/cuirass-bronze-scale"
+      ]
+    },
+    "guard-lizard-skin": {
+      "folder": "armour",
+      "files": [
+        "armour/guard-lizard-skin.png"
+      ],
+      "description": "Archer's forearm guard of mottled grey-green lizard-skin leather, laced with brown cord, with a finger guard hanging from its strap",
+      "basis": "'On arm and hand the guard they wore' [S1 1.24.2]; Sanskrit बद्धगोधाङ्गुलित्राणौ, finger-guards of lizard-skin bound on (dossier, my reading) [S2 1.22.6-1.22.9]; its look is a design choice",
+      "outfit": "road",
+      "from": [
+        "lakshmana/guard-lizard-skin"
+      ]
+    },
+    "helmet-bronze": {
+      "folder": "armour",
+      "files": [
+        "armour/helmet-bronze.png"
+      ],
+      "description": "Close rounded dark-bronze helmet with a gold band, side bosses, cheek and neck guards and a small gold spike finial, no horns",
+      "basis": "design choice; not in the text",
+      "outfit": "battle",
+      "from": [
+        "krishna/helmet-bronze"
+      ]
+    },
+    "axe-battle": {
+      "folder": "weapons",
+      "files": [
+        "weapons/axe-battle.png"
+      ],
+      "description": "Huge long-handled battle axe: dark hammered-iron broad blade with a hooked back spike, long black wooden haft bound with gold wire. CUT FLAW: the piece carries the lower halves of both gold armlets along its top edge (they sat inside its box on the sheet); cover them before using it on a kit card",
+      "basis": "'A crown I wore, an axe I swayed' [S1 3.38.1]; 'Raising my murderous axe on high' [S1 3.38.7]; the axe's look is a design choice",
+      "from": [
+        "maricha/axe-battle"
+      ]
+    },
+    "bow-and-quiver": {
+      "folder": "weapons",
+      "files": [
+        "weapons/bow-and-quiver.png"
+      ],
+      "description": "Long recurved hunting bow of dark lacquered wood with gold-bound grip and tips, strung, with a crimson-leather quiver with gold bands and a gold sun-disc, full of white-fletched arrows, lying across it: one piece by design (the cut carries the sword's gold tip at its top right and a gold speck of the necklace pendant at its top left; the bow is thin at this scale)",
+      "basis": "'Armed with my bow ... An archer prince who shoots by sound', 'I threw to earth my shafts and bow' [S1 2.63.3, 2.63.7]; the look is a design choice",
+      "from": [
+        "dasharatha/bow-and-quiver"
+      ]
+    },
+    "bow-ash-wood": {
+      "folder": "weapons",
+      "files": [
+        "weapons/bow-ash-wood.png"
+      ],
+      "description": "Tall recurved war bow of pale ash-coloured wood, strung, indigo-wrapped grip and copper tips, laid horizontally (thin at this scale; small specks from the items above sit at the top of the cut)",
+      "basis": "'Quiver and bow and sword they bore' [S1 1.24.2]; Lakshmana armed like Rama, closely following [S1 1.24.1]; its look is a design choice",
+      "from": [
+        "lakshmana/bow-ash-wood"
+      ]
+    },
+    "bow-black-horn": {
+      "folder": "weapons",
+      "files": [
+        "weapons/bow-black-horn.png"
+      ],
+      "description": "Great recurved war bow of black horn with gold-bound grip and gold tips, strung (thin at this scale; a tiny speck at its left)",
+      "basis": "Yuddha 59, his bow (see ravana-sheet.md); look is a design choice",
+      "from": [
+        "ravana/bow-black-horn"
+      ]
+    },
+    "quiver-arrows": {
+      "folder": "weapons",
+      "files": [
+        "weapons/quiver-arrows.png"
+      ],
+      "description": "Tall cylindrical dark-brown leather quiver with gold bands and a shoulder strap, full of arrows with white fletching (the cut carries a scrap of the bark upper cloth's fringe at its top-right corner)",
+      "basis": "Rama's arrows drive Ravana back in the war [S1 6.60.2 context, dossier story 14]; the quiver's look is a design choice",
+      "from": [
+        "rama/quiver-arrows"
+      ]
+    },
+    "quiver-indigo": {
+      "folder": "weapons",
+      "files": [
+        "weapons/quiver-indigo.png"
+      ],
+      "description": "Tall cylindrical quiver of indigo-dyed leather with three copper bands and a shoulder strap, full of arrows with grey-brown fletching",
+      "basis": "'Quiver and bow and sword they bore' [S1 1.24.2]; its look is a design choice",
+      "from": [
+        "lakshmana/quiver-indigo"
+      ]
+    },
+    "spear-iron": {
+      "folder": "weapons",
+      "files": [
+        "weapons/spear-iron.png"
+      ],
+      "description": "Long spear with a broad iron leaf-shaped blade, gold collars and a black shaft (thin at this scale; two tiny specks from the bow above its middle)",
+      "basis": "Yuddha 59, the spear he fights with (see ravana-sheet.md: 'the bow and spear of Yuddha 59'); look is a design choice",
+      "from": [
+        "ravana/spear-iron"
+      ]
+    },
+    "sword-indigo-scabbard": {
+      "folder": "weapons",
+      "files": [
+        "weapons/sword-indigo-scabbard.png"
+      ],
+      "description": "Short straight sword in a dark-indigo leather scabbard with a copper crossguard, copper chape and round copper pommel, upright",
+      "basis": "'Quiver and bow and sword they bore' [S1 1.24.2]; Sanskrit खड्गवन्तौ (dossier, my reading); its look is a design choice",
+      "from": [
+        "lakshmana/sword-indigo-scabbard"
+      ]
+    },
+    "sword-red-scabbard": {
+      "folder": "weapons",
+      "files": [
+        "weapons/sword-red-scabbard.png"
+      ],
+      "description": "Straight sword in a dark-red lacquered scabbard with a gold hilt and gold tip, laid diagonally (the cut carries the tips of the quiver's arrows at its bottom edge)",
+      "basis": "design choice; not in the text",
+      "from": [
+        "dasharatha/sword-red-scabbard"
+      ]
+    },
+    "sword-scabbard": {
+      "folder": "weapons",
+      "files": [
+        "weapons/sword-scabbard.png"
+      ],
+      "description": "Straight sword in a plain dark-wood scabbard with a simple gold hilt and round pommel, laid diagonally (tiny bark-fringe specks at the top of the cut)",
+      "basis": "design choice; not in the dossier",
+      "from": [
+        "rama/sword-scabbard"
+      ]
+    },
+    "whip-charioteer": {
+      "folder": "weapons",
+      "files": [
+        "weapons/whip-charioteer.png"
+      ],
+      "description": "Charioteer's whip: carved dark-wood handle bound in gold wire, a long braided leather lash in loose coils",
+      "basis": "design choice for the charioteer [S1 16.8.6]; his car and its four horses [S1 16.3.1-16.3.2]",
+      "outfit": "battle",
+      "from": [
+        "krishna/whip-charioteer"
+      ]
+    },
+    "anklet-gold-bells": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/anklet-gold-bells.png"
+      ],
+      "description": "Single gold anklet with a row of tiny hanging gold bells",
+      "basis": "design choice (as necklace-pearl-gold [S1 2.118.5])",
+      "from": [
+        "sita/anklet-gold-bells"
+      ]
+    },
+    "anklet-gold-bells-child": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/anklet-gold-bells-child-1.png",
+        "jewellery/anklet-gold-bells-child-2.png"
+      ],
+      "description": "Small gold anklet of square plaques hung with tiny bells (left foot)",
+      "basis": "design choice; not in the text (his feet are 'well-shaped ... with soles bright as burnished copper' [S1 3.187.28])",
+      "from": [
+        "narayana/anklet-gold-bells-1",
+        "narayana/anklet-gold-bells-2"
+      ]
+    },
+    "armlet-gold-leaf-child": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/armlet-gold-leaf-child-1.png",
+        "jewellery/armlet-gold-leaf-child-2.png"
+      ],
+      "description": "Small gold armlet with a leaf relief and a leaf-shaped front plate (left arm)",
+      "basis": "design choice; not in the text",
+      "from": [
+        "narayana/armlet-gold-1",
+        "narayana/armlet-gold-2"
+      ]
+    },
+    "armlet-gold-lotus": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/armlet-gold-lotus-1.png",
+        "jewellery/armlet-gold-lotus-2.png"
+      ],
+      "description": "Broad gold armlet with a raised lotus motif (one of a pair)",
+      "basis": "design choice; not in the text",
+      "from": [
+        "brahma/armlet-gold-left",
+        "brahma/armlet-gold-right"
+      ]
+    },
+    "armlet-gold-plain": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/armlet-gold-plain-1.png",
+        "jewellery/armlet-gold-plain-2.png"
+      ],
+      "description": "Broad plain polished gold armlet, a thick smooth band (one of a pair)",
+      "basis": "'My golden armlets flashed and glowed' [S1 3.38.1]; 'My arms adorned with golden rings' [S1 3.38.6]",
+      "from": [
+        "maricha/armlet-gold-1",
+        "maricha/armlet-gold-2"
+      ]
+    },
+    "armlet-gold-sapphire": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/armlet-gold-sapphire-1.png",
+        "jewellery/armlet-gold-sapphire-2.png"
+      ],
+      "description": "Broad gold armlet with leaf relief and a sapphire at the front (left arm)",
+      "basis": "design choice; not in the text",
+      "from": [
+        "krishna/armlet-gold-1",
+        "krishna/armlet-gold-2"
+      ]
+    },
+    "bangles-gold": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/bangles-gold.png"
+      ],
+      "description": "Stack of thin plain gold bangles",
+      "basis": "design choice (as necklace-pearl-gold [S1 2.118.5])",
+      "from": [
+        "sita/bangles-gold"
+      ]
+    },
+    "belt-gold-ruby": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/belt-gold-ruby.png"
+      ],
+      "description": "Broad ring belt of octagonal gold plates each set with a ruby, small rubies between",
+      "basis": "design choice, in the rubies and gold of his diadem (Sundara 10 'decorated with rubies and precious stones, gleaming with gold')",
+      "outfit": "court",
+      "from": [
+        "ravana/belt-gold-ruby"
+      ]
+    },
+    "crystal-beads": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/crystal-beads.png"
+      ],
+      "description": "Loop of clear crystal prayer beads with a small gold tassel",
+      "basis": "design choice (traditional iconography); crystal so it never reads as Valmiki's brown rudraksha",
+      "from": [
+        "brahma/crystal-beads"
+      ]
+    },
+    "garland-jasmine-lotus": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/garland-jasmine-lotus.png"
+      ],
+      "description": "Long garland of white jasmine and pale pink-tipped lotus buds with tulsi leaves",
+      "basis": "design choice; not in the text",
+      "outfit": "crowned",
+      "from": [
+        "narayana/garland-jasmine-lotus"
+      ]
+    },
+    "garland-jasmine-red": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/garland-jasmine-red.png"
+      ],
+      "description": "Long knee-length garland of white jasmine with clusters of deep-red flowers and a red tassel at the bottom",
+      "basis": "design choice; not in the text",
+      "outfit": "court",
+      "from": [
+        "krishna/garland-jasmine"
+      ]
+    },
+    "garland-jasmine-white": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/garland-jasmine-white.png"
+      ],
+      "description": "Long loop garland of white jasmine buds and small green leaves",
+      "basis": "design choice: he is honoured as a guest in Ayodhya, 'Graced like the king with love and praise' [S1 1.10.6]; no garland is in the text",
+      "outfit": "rite",
+      "from": [
+        "rishyasringa/garland-jasmine"
+      ]
+    },
+    "girdle-gold-bells": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/girdle-gold-bells.png"
+      ],
+      "description": "Broad waist girdle of square gold plaques embossed with lotus flowers, hung with a fringe of tiny gold bells",
+      "basis": "design choice; 'robes and gems of price' were given to her from the royal treasure [S1 2.39.3], their look is not in the text",
+      "outfit": "court",
+      "from": [
+        "sita/girdle-gold-bells"
+      ]
+    },
+    "girdle-gold-plaques": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/girdle-gold-plaques.png"
+      ],
+      "description": "Broad waist girdle of linked gold lotus plaques with a hanging gold fringe",
+      "basis": "design choice; not in the text",
+      "outfit": "ritual",
+      "from": [
+        "brahma/girdle-gold-plaques"
+      ]
+    },
+    "necklace-gold-emerald": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/necklace-gold-emerald.png"
+      ],
+      "description": "Collar necklace of linked square gold plaques with a large hanging emerald pendant",
+      "basis": "design choice; not in the text",
+      "outfit": "court",
+      "from": [
+        "rama/necklace-gold-emerald"
+      ]
+    },
+    "necklace-gold-ruby": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/necklace-gold-ruby.png"
+      ],
+      "description": "Broad collar necklace of linked square gold plaques set with rubies, with a ruby teardrop pendant",
+      "basis": "design choice; not in the text",
+      "from": [
+        "dasharatha/necklace-gold-ruby"
+      ]
+    },
+    "necklace-gold-sapphire": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/necklace-gold-sapphire.png"
+      ],
+      "description": "Round collar of gold beads with three blue sapphire drops",
+      "basis": "design choice; not in the text",
+      "outfit": "court",
+      "from": [
+        "lakshmana/necklace-gold-sapphire"
+      ]
+    },
+    "necklace-pearl-gold": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/necklace-pearl-gold.png"
+      ],
+      "description": "Necklace of small pearls between gold beads with a teardrop gold pendant",
+      "basis": "design choice; she keeps gems in the forest (Anasuya's gift 'These gems thy limbs to ornament' [S1 2.118.5]; robes and gems for the exile years [S1 2.39.3])",
+      "from": [
+        "sita/necklace-pearl-gold"
+      ]
+    },
+    "necklace-pearl-sapphire": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/necklace-pearl-sapphire.png"
+      ],
+      "description": "Two strands of pearls with a small round gold pendant set with one blue sapphire",
+      "basis": "design choice ('like the abode of Lakshmi herself' [S1 3.187.20]); not described",
+      "from": [
+        "narayana/necklace-pearl-sapphire"
+      ]
+    },
+    "pearls-ruby-pendant": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/pearls-ruby-pendant.png"
+      ],
+      "description": "Single long strand of white pearls with one ruby drop pendant",
+      "basis": "Sundara 10 'his well-developed chest bearing a string of pearls'; the ruby pendant is a design choice (as on his sheet)",
+      "from": [
+        "ravana/pearls-ruby-pendant"
+      ]
+    },
+    "rudraksha-mala": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/rudraksha-mala.png"
+      ],
+      "description": "Long rosary of brown rudraksha beads with a small russet tassel",
+      "basis": "design choice; he is 'plunged in severe ascetic austerities' [S1 3.187.2]",
+      "from": [
+        "markandeya/rudraksha-mala"
+      ]
+    },
+    "sacred-thread": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/sacred-thread.png"
+      ],
+      "description": "Plain white cotton sacred thread, several strands, laid in a loop with a small binding",
+      "basis": "design choice: he won Brahman rank by penance (dossier Characters, [S1 1.20.1-1.20.4]); the thread itself is not mentioned",
+      "from": [
+        "vishvamitra/sacred-thread"
+      ]
+    },
+    "crown-gold-ruby": {
+      "folder": "headwear",
+      "files": [
+        "headwear/crown-gold-ruby.png"
+      ],
+      "description": "Tall tiered gold crown with a pointed finial, set with rubies, a radiant gold sun-disc on its front",
+      "basis": "design choice (the sun-disc for the solar line; rubies keep it apart from Rama's emerald crown); not in the text",
+      "outfit": "court",
+      "from": [
+        "dasharatha/crown-gold-ruby"
+      ]
+    },
+    "crown-gold-small": {
+      "folder": "headwear",
+      "files": [
+        "headwear/crown-gold-small.png"
+      ],
+      "description": "Small tall tiered pointed gold crown in ancient South Indian style, set with sapphires and edged with pearls",
+      "basis": "design choice (no crown in the text); the plan paints him with no crown in 5-boy and 8-narayana",
+      "outfit": "crowned",
+      "from": [
+        "narayana/crown-gold-small"
+      ]
+    },
+    "crown-gold-tiered": {
+      "folder": "headwear",
+      "files": [
+        "headwear/crown-gold-tiered.png"
+      ],
+      "description": "Tall tiered gold crown tapering to a lotus-bud finial, set with pale-blue teardrop gems",
+      "basis": "design choice (traditional iconography of a god); no crown in the text",
+      "outfit": "divine",
+      "from": [
+        "brahma/crown-gold-tiered"
+      ]
+    },
+    "crown-iron-spiked": {
+      "folder": "headwear",
+      "files": [
+        "headwear/crown-iron-spiked.png"
+      ],
+      "description": "Tall jagged crown of blackened iron with uneven spikes, thin gold bands and three dull smoky green-grey stones (no rubies, no crescents, so it never echoes Ravana's crown)",
+      "basis": "'A crown I wore' [S1 3.38.1]; its look is a design choice",
+      "outfit": "fiend",
+      "from": [
+        "maricha/crown-iron-spiked"
+      ]
+    },
+    "diadem-gold-sapphire": {
+      "folder": "headwear",
+      "files": [
+        "headwear/diadem-gold-sapphire.png"
+      ],
+      "description": "Slim open gold diadem band rising to a low point at the front, set with one blue sapphire",
+      "basis": "design choice (a younger prince's diadem, smaller than Rama's and Dasharatha's crowns); not in the text",
+      "outfit": "court",
+      "from": [
+        "lakshmana/diadem-gold-sapphire"
+      ]
+    },
+    "hunting-turban": {
+      "folder": "headwear",
+      "files": [
+        "headwear/hunting-turban.png"
+      ],
+      "description": "Compact wrapped turban of saffron-orange cloth with a crimson band and a gold sun-disc clasp at the front",
+      "basis": "design choice (sun-disc for the solar line of Ikshvaku); not in the text",
+      "outfit": "hunt",
+      "from": [
+        "dasharatha/hunting-turban"
+      ]
+    },
+    "sandal-paduka": {
+      "folder": "footwear",
+      "files": [
+        "footwear/sandal-paduka-1.png",
+        "footwear/sandal-paduka-2.png"
+      ],
+      "description": "Plain wooden sandal (paduka), one of a pair, with a single round wooden toe-knob, seen from above",
+      "basis": "design choice; not in the text",
+      "outfit": "travel",
+      "from": [
+        "vishvamitra/sandal-wooden-left",
+        "vishvamitra/sandal-wooden-right"
+      ]
+    },
+    "antelope-skin-mat": {
+      "folder": "props",
+      "files": [
+        "props/antelope-skin-mat.png"
+      ],
+      "description": "Spotted tawny antelope-skin meditation mat, roughly rectangular with natural edges",
+      "basis": "design choice for 9-verse (he sits in meditation [S1 1.3.2]); a deer-hide is among the hermits' gifts to Kusa and Lava [S1 1.4.4], not named as his",
+      "from": [
+        "valmiki/antelope-skin-mat"
+      ]
+    },
+    "basket-flowers": {
+      "folder": "props",
+      "files": [
+        "props/basket-flowers.png"
+      ],
+      "description": "Shallow round woven cane basket full of pale mango-blossom sprays and bright orange-red Ashoka flowers",
+      "basis": "she was gathering spring flowers, 'plucked the mango's spray, and now The bloom from an Asoka bough', when she saw the deer [S1 3.42.8, 3.43.1]; the basket is a design choice",
+      "outfit": "exile",
+      "from": [
+        "sita/basket-flowers"
+      ]
+    },
+    "fire-sticks-bundle": {
+      "folder": "props",
+      "files": [
+        "props/fire-sticks-bundle.png"
+      ],
+      "description": "Bundle of straight pale fire sticks tied in the middle with a twist of grass",
+      "basis": "his care to 'nurse the holy fire' [S1 1.8.2]; the plan's 5-deer has him feeding the fire a stick; the bundle is a design choice",
+      "from": [
+        "rishyasringa/fire-sticks-bundle"
+      ]
+    },
+    "ladle-ghee-wood": {
+      "folder": "props",
+      "files": [
+        "props/ladle-ghee-wood.png"
+      ],
+      "description": "Long wooden ghee ladle of pale wood with a deep round bowl and a carved end, laid diagonally",
+      "basis": "the plan's 'ladle of ghee' (8-second-rite); he makes the offering into the fire [S2 1.15.3, my reading in the dossier]; the ladle's look is a design choice",
+      "from": [
+        "rishyasringa/ladle-ghee-wood"
+      ]
+    },
+    "ladle-sacrificial": {
+      "folder": "props",
+      "files": [
+        "props/ladle-sacrificial.png"
+      ],
+      "description": "Long-handled wooden sacrificial ladle with a carved spoon-shaped bowl, laid horizontally (thin at this scale; a tiny speck at the top-right of the cut)",
+      "basis": "the hermitage altar with its ladles [S1 1.31.1-1.32.2] (dossier setting); plan 3-rite-demons has his hands on the ladle; its look is a design choice",
+      "from": [
+        "vishvamitra/ladle-sacrificial"
+      ]
+    },
+    "lotus-pink": {
+      "folder": "props",
+      "files": [
+        "props/lotus-pink.png"
+      ],
+      "description": "Open pink lotus on a long green stem (the cut carries a tiny speck of the crimson dhoti hem at its top-right corner)",
+      "basis": "design choice (traditional iconography of Brahma); not in the text, which names no held object [S1 1.2.5]",
+      "from": [
+        "brahma/lotus-pink"
+      ]
+    },
+    "palm-leaf-vedas": {
+      "folder": "props",
+      "files": [
+        "props/palm-leaf-vedas.png"
+      ],
+      "description": "Bound palm-leaf manuscript between carved dark wooden covers, tied with red string",
+      "basis": "design choice (traditional iconography: the Vedas); not in the text",
+      "from": [
+        "brahma/palm-leaf-vedas"
+      ]
+    },
+    "staff-bamboo": {
+      "folder": "props",
+      "files": [
+        "props/staff-bamboo.png"
+      ],
+      "description": "Tall straight bamboo walking staff with knotted joints, worn smooth at the grip",
+      "basis": "design choice; plan 7-gust paints him without a staff",
+      "from": [
+        "markandeya/staff-bamboo"
+      ]
+    },
+    "water-pot-clay": {
+      "folder": "props",
+      "files": [
+        "props/water-pot-clay.png"
+      ],
+      "description": "Round-bellied unglazed red-brown clay water pot with a short spout and a loop handle",
+      "basis": "the plan's 'clay water pot' at his hut (5-deer); he gives his guests 'water for their feet' [S1 1.9.7]; the look is a design choice",
+      "from": [
+        "rishyasringa/water-pot-clay"
+      ]
+    },
+    "water-pot-copper": {
+      "folder": "props",
+      "files": [
+        "props/water-pot-copper.png"
+      ],
+      "description": "Polished copper water pot with a round body, a high loop handle and a curved spout (it reads close to a kettle; a kamandalu was asked for)",
+      "basis": "design choice; not in the text",
+      "from": [
+        "vishvamitra/water-pot-copper"
+      ]
+    },
+    "water-pot-gold": {
+      "folder": "props",
+      "files": [
+        "props/water-pot-gold.png"
+      ],
+      "description": "Polished gold water pot with a slim spout and an arched handle",
+      "basis": "design choice (traditional iconography); kept gold so it never reads as Valmiki's dark gourd pot",
+      "from": [
+        "brahma/water-pot-gold"
+      ]
+    },
+    "water-pot-gourd": {
+      "folder": "props",
+      "files": [
+        "props/water-pot-gourd.png"
+      ],
+      "description": "Hermit's water pot of dark brown dried gourd, round body, short spout, arched handle of twisted fibre (the cut carries a small sliver of the ochre dhoti hem at its top-right corner)",
+      "basis": "plan 2-river ('a water pot in his hand') and 9-verse ('a little water pot'); he bathes and pours offerings [S1 1.2.2]; gourd look is a design choice",
+      "from": [
+        "valmiki/water-pot-gourd"
+      ]
+    }
+  }
+}

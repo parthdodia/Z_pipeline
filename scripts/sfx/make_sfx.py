@@ -10,7 +10,10 @@ the tabla hits in make_fusion.py: no recordings, no downloads, no credits.
 Writes renderer/public/sfx/<id>.wav (48 kHz mono, 16-bit) and renderer/public/sfx/catalog.json (id -> file, loop,
 seconds, what it is, when to use it, licence). Beds (loop: true) loop seamlessly: everything in them is built
 circularly over the loop's length. Beds are levelled to the same loudness (about -22 dBFS RMS) and one-shots to a
--3 dBFS peak, so the volumes in a storyboard's cues mean the same thing for every sound. Deterministic (fixed seeds).
+-3 dBFS peak. Each catalog entry also carries measure.py's numbers (librosa, owner 2026-12-15): `loudness` (LUFS),
+`gain` (the renderer's correction so sounds of a kind are equally loud to the ear) and, for one-shots, `hit` (seconds
+before the sound is really heard; the renderer starts it that much earlier), so the volumes and timing in a
+storyboard's cues mean the same thing for every sound. Deterministic (fixed seeds).
 Storyboards use them as `sfx` cues on painting and clip scenes (schema/storyboard.schema.json); the renderer mixes
 them under the voice (renderer/src/sfx.tsx).
 """
@@ -30,6 +33,12 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "renderer" / "public" / "sfx"
 SR = 48000
 LICENSE = "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+# Recorded sounds that replaced code-made ones (owner, 2026-12-14; scripts/sfx/adopt.py): never remade here
+ADOPTED = ROOT / "sfx-sources" / "adopted.json"
+
+
+def adopted() -> dict:
+    return json.loads(ADOPTED.read_text(encoding="utf-8")).get("sounds", {}) if ADOPTED.exists() else {}
 
 
 # ---------------------------------------------------------------- helpers
@@ -478,10 +487,34 @@ def metal(rng, f0, dur, decays=(1.2, 0.9, 0.6, 0.4, 0.25)):
     return out
 
 
+def clang(rng, dur, lo, hi, modes, dmin, dmax, tilt=0.0):
+    """A struck metal object as real ones sound (owner, 2026-12-14: metal() rang like bells and chimes): many
+    inharmonic modes spread at random over lo..hi, each dying fast, so there is no clear pitch; tilt > 0 favours
+    the low modes."""
+    n = int(dur * SR)
+    t = secs(n)
+    out = np.zeros(n)
+    for f in np.exp(rng.uniform(np.log(lo), np.log(hi), modes)):
+        a = rng.uniform(0.3, 1.0) * (lo / f) ** tilt
+        out += a * np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) * np.exp(-t / rng.uniform(dmin, dmax))
+    return out / (np.max(np.abs(out)) + 1e-12)
+
+
 def s_sword_clash(rng):
-    out = metal(rng, 610, 2.2) * 0.5
-    add(out, click(rng, 0.03, 1500, 10000, 0.004) * 1.2, 0, False)
-    return fade(out, 0.0, 0.3)
+    """Two blades struck edge to edge (remade 2026-12-14; the old one rang like a bell): a hard bright crack, a short
+    dense ring with no clear pitch, and the edges grinding apart."""
+    n = int(0.9 * SR)
+    t = secs(n)
+    out = np.zeros(n)
+    add(out, 1.0 * click(rng, 0.025, 1500, 14000, 0.004), 0, False)  # the edges meeting
+    add(out, 0.55 * clang(rng, 0.8, 1800, 9500, 60, 0.03, 0.22), 0, False)
+    add(out, 0.35 * clang(rng, 0.5, 700, 2500, 25, 0.02, 0.09), 0, False)  # the heavier body of the blades
+    add(out, 0.25 * thump(220, 120, 0.12, 0.03), 0, False)
+    scrape = noise(rng, n, lambda f: bp(f, 2500, 11000) * peak(f, 5500, 0.6, 6))
+    grain = 0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 70 * t + 4 * np.sin(2 * np.pi * 5 * t)))
+    scrape *= grain * np.clip((t - 0.02) / 0.03, 0, 1) * np.exp(-np.maximum(t - 0.05, 0) / 0.12)
+    out += 0.3 * scrape
+    return fade(out, 0.0, 0.15)
 
 
 def s_sword_draw(rng):
@@ -561,6 +594,92 @@ def s_shimmer(rng):
     return fade(out, 0.05, 0.5)
 
 
+def hall(rng, x, tail=2.5, wet=0.35, bright=2500):
+    """A big, dark space around a one-shot: convolved with a decaying noise tail (synthetic, no impulse recordings)."""
+    m = int(tail * SR)
+    ir = noise(rng, m, lambda f: lp(f, bright, 1)) * np.exp(-secs(m) / (tail / 6.9))
+    ir[: int(0.02 * SR)] = 0  # a short gap before the reflections
+    n = len(x) + m
+    rev = np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)
+    rev *= np.max(np.abs(x)) / (np.max(np.abs(rev)) + 1e-12)
+    return np.pad(x, (0, m)) * (1 - wet) + wet * rev
+
+
+def s_war_horn(rng):
+    """A great war horn blown once (owner, 2026-12-14; Heimdall's Gjallarhorn): a low brassy note that scoops up to
+    pitch, swells and grows brighter as it gets louder, with breath and a slow waver, then rings out in a hall."""
+    dur = 3.6
+    n = int(dur * SR)
+    t = secs(n)
+    f0 = 73.4  # D2
+    env = np.clip(t / 0.35, 0, 1) ** 1.5 * (1 + 0.15 * np.sin(np.pi * np.clip((t - 0.3) / 2.4, 0, 1)))
+    env *= np.where(t < 2.9, 1.0, np.exp(-(t - 2.9) / 0.18))
+    pitch = f0 * (1 - 0.06 * np.exp(-t / 0.12)) * (1 + 0.004 * np.sin(2 * np.pi * 4.6 * t) * np.clip((t - 0.6) / 0.8, 0, 1))
+    ph = 2 * np.pi * np.cumsum(pitch) / SR
+    out = np.zeros(n)
+    for k in range(1, 28):  # brass: the higher harmonics rise with loudness
+        if f0 * k > 6000:
+            break
+        a = env ** (1 + 0.35 * (k - 1)) / k ** 1.1
+        out += a * np.sin(k * ph + rng.uniform(0, 6.28))
+    out = np.tanh(1.3 * out / (np.max(np.abs(out)) + 1e-12))
+    out = filt(out, lambda f: lp(f, 1600, 2) * peak(f, 450, 0.7, 4), circular=False)  # a big bore: dark and full
+    low = 0.45 * env * np.sin(0.5 * ph)  # a sub-octave for the horn's size
+    breath = 0.03 * noise(rng, n, lambda f: bp(f, 300, 1800)) * env
+    x = fade(out + low + breath, 0.0, 0.05)
+    return fade(hall(rng, x, tail=2.8, wet=0.4, bright=1800), 0.0, 0.6)
+
+
+def s_chain_snap(rng):
+    """An iron chain pulled taut until it snaps (remade 2026-12-14; the first rang like a wind chime): the links grind
+    under strain, a hard crack with a heavy clank, then thick links clattering down onto rock, dull and short."""
+    dur = 2.2
+    n = int(dur * SR)
+    t = secs(n)
+    out = np.zeros(n)
+    snap_s = 0.5
+    snap_at = int(snap_s * SR)
+    for tt in poisson_times(rng, snap_s, 70):  # links grinding against each other as it strains
+        g = 0.06 + 0.2 * (tt / snap_s) ** 2
+        add(out, g * clang(rng, 0.03, 500, 3500, 12, 0.003, 0.012), int(tt * SR), False)
+    grind = noise(rng, n, lambda f: bp(f, 400, 3000)) * np.clip(t / snap_s, 0, 1) ** 2 * (t < snap_s)
+    out += 0.08 * grind
+    add(out, 1.0 * click(rng, 0.03, 400, 9000, 0.006), snap_at, False)  # the link bursting
+    add(out, 0.8 * clang(rng, 0.25, 350, 4000, 40, 0.015, 0.07, tilt=0.5), snap_at, False)
+    add(out, 0.9 * thump(140, 55, 0.35, 0.08), snap_at, False)
+    for tt in poisson_times(rng, 1.4, 55):  # the broken ends whipping and landing: thick links, quick dull clanks
+        if rng.uniform() > np.exp(-tt / 0.6):
+            continue
+        g = rng.uniform(0.2, 0.6)
+        hit = mix(clang(rng, 0.06, 450, 3800, 14, 0.004, 0.02, tilt=0.4), 0.5 * click(rng, 0.012, 300, 5000, 0.003))
+        add(out, g * hit, snap_at + int((0.04 + tt) * SR), False)
+    out = filt(out, lambda f: lp(f, 8000, 2) * hp(f, 60, 2), circular=False)
+    return fade(out, 0.0, 0.25)
+
+
+def s_rockslide(rng):
+    """A mountainside cracking and toppling (owner, 2026-12-14): a deep crack, a boom, then rocks and boulders
+    tumbling in a cascade over a grinding rumble that dies away."""
+    dur = 6.0
+    n = int(dur * SR)
+    t = secs(n)
+    out = np.zeros(n)
+    add(out, 0.8 * click(rng, 0.08, 300, 5000, 0.02), 0, False)  # the crack
+    add(out, s_boom(rng) * 0.9, int(0.05 * SR), False)
+    grind = noise(rng, n, lambda f: lp(f, 300, 2) * brown(f) * hp(f, 25))
+    grind *= np.clip(t / 0.4, 0, 1) * np.exp(-np.maximum(t - 1.2, 0) / 1.5)
+    out += 0.7 * grind / (np.max(np.abs(grind)) + 1e-12)
+    for tt in poisson_times(rng, 4.8, 40):  # rocks tumbling: dense at first, thinning out
+        if rng.uniform() > np.exp(-tt / 1.6):
+            continue
+        size = rng.uniform()
+        hit = thump(rng.uniform(90, 220) * (1.5 - size), 50, 0.25, 0.04 + 0.08 * size) * (0.3 + 0.7 * size)
+        hit = mix(hit, 0.6 * click(rng, 0.05, 250, 3500, 0.015))
+        add(out, rng.uniform(0.25, 0.7) * hit, int((0.15 + tt) * SR), False)
+    out = filt(out, lambda f: lp(f, 2500, 2), circular=False)
+    return fade(out, 0.0, 0.8)
+
+
 # ---------------------------------------------------------------- the library
 
 # id: (maker, loop seconds or None for a one-shot, what it is, when to use it, tags)
@@ -597,6 +716,9 @@ LIB = {
     "door-creak": (lambda r, n: s_door_creak(r), None, "A wooden door creaking open", "a door or gate opening", ["interior"]),
     "whoosh": (lambda r, n: s_whoosh(r), None, "A soft passing whoosh", "a fast movement past the camera, a leap", ["movement"]),
     "shimmer": (lambda r, n: s_shimmer(r), None, "A magical shimmer of high bells", "magic, a divine appearance, an enchantment", ["magic"]),
+    "war-horn": (lambda r, n: s_war_horn(r), None, "A great war horn blown once, ringing out", "a horn blown in the picture (Heimdall's Gjallarhorn, a call to battle)", ["ritual", "weapon"]),
+    "chain-snap": (lambda r, n: s_chain_snap(r), None, "An iron chain strained until it snaps, links rattling down", "a chain, fetter or bond breaking", ["impact", "metal"]),
+    "rockslide": (lambda r, n: s_rockslide(r), None, "A mountainside cracking and toppling: crack, boom, rocks tumbling", "mountains toppling, a cliff or wall collapsing, an avalanche of rock", ["impact"]),
 }
 
 
@@ -627,9 +749,21 @@ def make(sid: str) -> dict:
 
 
 def entry(sid: str, path: Path) -> dict:
-    _, loop_sec, what, use, tags = LIB[sid]
+    if str(Path(__file__).parent) not in sys.path:  # python -I leaves the script's folder off the path
+        sys.path.insert(0, str(Path(__file__).parent))
+    from measure import measure  # librosa (owner, 2026-12-15): hit and gain, so every cue lands and sounds alike
     info = sf.info(str(path))
+    rec = adopted().get(sid)
+    if rec:
+        s = rec["source"]
+        return {"file": f"sfx/{sid}.wav", "loop": rec["loop"], "seconds": round(info.frames / info.samplerate, 3),
+                "family": rec.get("like") or sid, **measure(path, rec["loop"]),
+                "what": rec["what"], "use": rec.get("use", ""), "tags": rec.get("tags", []),
+                "license": f"{s.get('licenceName')} ({s.get('licenceUrl') or 'public domain'}): recording by {s.get('author')}, {s.get('page')}",
+                "recorded": True}
+    _, loop_sec, what, use, tags = LIB[sid]
     return {"file": f"sfx/{sid}.wav", "loop": bool(loop_sec), "seconds": round(info.frames / info.samplerate, 3),
+            "family": sid, **measure(path, bool(loop_sec)),
             "what": what, "use": use, "tags": tags, "license": LICENSE}
 
 
@@ -643,14 +777,19 @@ def main() -> None:
         for sid, (_, loop_sec, what, use, _t) in LIB.items():
             print(f"{sid:14} {'bed ' + str(loop_sec) + 's' if loop_sec else 'one-shot':9} {what} | {use}")
         return
-    bad = [i for i in a.ids if i not in LIB]
+    rec = adopted()
+    bad = [i for i in a.ids if i not in LIB and i not in rec]
     if bad:
         sys.exit(f"Unknown sound(s): {', '.join(bad)}. --list shows the library.")
     if a.force and not a.ids:
         sys.exit("--force needs the ids to remake.")
     OUT.mkdir(parents=True, exist_ok=True)
     made = []
+    if a.force and [i for i in a.ids if i in rec]:
+        sys.exit(f"Refused: {', '.join(i for i in a.ids if i in rec)} is a recording (sfx-sources/adopted.json); sounds are no longer made in code.")
     for sid in a.ids or LIB:
+        if sid in rec:
+            continue
         path = OUT / f"{sid}.wav"
         if path.exists():
             if not a.force:
@@ -665,7 +804,7 @@ def main() -> None:
     catalog = {
         "note": "Sound-effects library for storyboard sfx cues (owner, 2026-12-09). Written by scripts/sfx/make_sfx.py; "
                 "do not edit by hand. loop: true = a bed that loops under a scene; false = a one-shot at a moment.",
-        "sounds": {sid: entry(sid, OUT / f"{sid}.wav") for sid in LIB if (OUT / f"{sid}.wav").exists()},
+        "sounds": {sid: entry(sid, OUT / f"{sid}.wav") for sid in [*LIB, *(i for i in rec if i not in LIB)] if (OUT / f"{sid}.wav").exists()},
     }
     (OUT / "catalog.json").write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
     print(f"{len(made)} made, {len(catalog['sounds'])} in renderer/public/sfx/catalog.json")

@@ -1,5 +1,7 @@
 # Lore script guide: "Every myth hides a reason"
 
+> **Pipeline v3.1 (owner, 2026-12-16): the retention rules win for new videos.** 45-55 s (the niche config's `wordsMin`-`wordsMax`; a long cut up to 60 s only for a second reversal), present tense, a hook of at most 12 words, a re-hook in paragraph 2, a reversal by the middle, a send line in the payoff, the loop, a `## Screen hook` and the Notes lines `Re-hook`, `Reversal`, `Send`, `Loop` (`.claude/skills/draft/SKILL.md`, `docs/prd-retention-v3.1.md`). Where this guide gives other lengths or tenses, they are for videos made before.
+
 How to write a script for The Lore Scroll: a short that takes a figure everyone knows and gives
 the reason almost nobody knows. Built from the channel's best shorts (Medusa, Fenrir,
 Jörmungandr, Odin) and the approved Kumbhakarna script (video #11).
@@ -347,4 +349,4 @@ remember. The worksheet can sit below those lines.
 | Publish kit | `/publish storyboards/<slug>.voiced.storyboard.json` | **gate 5: kit**; you upload |
 
 Titles for upload come from the script's `## Titles` (claim, character, question), under 60 characters. The description follows the channel format in
-`FinalCut/11-kumbhakarna/upload-details.txt`.
+`FinalCut/11-kumbhakarna-loyalty/upload-details.txt`.

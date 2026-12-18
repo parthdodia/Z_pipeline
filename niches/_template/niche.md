@@ -27,7 +27,8 @@ colours, voice) go in config.json, so keep the two in agreement.
 - Never claim: <e.g. guaranteed returns, medical outcomes>
 
 ## Format defaults
-- Length: 35-180 seconds, 130-190 words, in the story format (config `format.style` `"story"`, the slavic niche's
+- **Retention rules (pipeline v3.1, owner 2026-12-16; `docs/prd-retention-v3.1.md`), new videos:** 45-55 s (96-118 words; a 55-60 s long cut, up to 128 words, only for a story with a second reversal, approved at gate 1); present tense; a hook of at most 12 words; a re-hook in paragraph 2; a reversal by the middle; a send line in the payoff; the loop; a 3-6 word screen hook on the first frame; painting 1 opens close on a face, an eye or an impossible object. The length is measured after the plan and art waits until it fits (`/draft` skill).
+- Story format (config `format.style` `"story"`, the slavic niche's
   rules, owner 2026-12-12: `niches/slavic/script-guide.md` section 0). No intro or outro unless the owner asks.
 - Hook style: <question / surprising number / bold claim / "you're doing X wrong">
 - Visual mix: <mostly text and stats / charts / images>

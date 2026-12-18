@@ -40,3 +40,13 @@ No text opened describes his face, hair or beard.
   well-known film/comic hammer silhouette; the owner may want a different shape before it is used. The two gauntlets
   may both be drawn as the same hand.
 - Status: **waiting for the owner's approval** (sheet and wardrobe).
+
+## Wardrobe add-on v2 (loki-binding, 2026-12-14)
+- `wardrobe/thor-wardrobe-v2.png` (20 credits, history `B6i52mA0ddsEft2wmGhI`; prompt named no god, it went through):
+  a second attire set, **battle** (umber quilted war coat, blackened mail byrnie, bear-fur shoulder cape, spectacle
+  helmet, war boots x2), plus `mjolnir-amulet`, an alternative hammer shaped after the old hammer amulets (flared
+  head, spiral knotwork, very short handle) in case the owner wants to move away from the blocky v1 hammer. All
+  design choices except the short handle (prose-edda-anderson 9.5-9.6). 7 pieces cut (`cut-v2/`); the byrnie came out
+  hip-length; boot-war-1 carries a tiny stray fleck at its lower right corner. Sets now tagged in `wardrobe.json`:
+  everyday (tunic), battle, shared (belt, both hammers, gauntlets).
+- The sheet is neutral (plain oatmeal tunic, cord, brown trousers and boots; no gear): no remake needed.

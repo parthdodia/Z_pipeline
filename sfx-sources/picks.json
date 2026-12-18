@@ -72,6 +72,13 @@
     ],
     "elephant": [
       "File:Elephant sound effect.wav"
+    ],
+    "rumble": [
+      "File:Earthquake.ogg"
+    ],
+    "war-horn": [
+      "File:Hunting horn tone.ogg",
+      "File:Horn fifths.ogg"
     ]
   }
 }

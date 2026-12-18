@@ -4,13 +4,14 @@
     "autoApprove": false
   },
   "format": {
-    "minSec": 35,
-    "maxSec": 180,
+    "minSec": 40,
+    "maxSec": 55,
     "wordsPerSecond": 2.6,
     "style": "story",
     "beats": 10,
-    "wordsMin": 130,
-    "wordsMax": 190,
+    "wordsMin": 104,
+    "wordsMax": 126,
+    "retention": { "targetSec": 50, "maxHookWords": 12, "toleranceSec": 3, "longCut": { "maxSec": 60, "wordsMax": 138 } },
     "maxHookWords": 16,
     "hookStartsWith": "Why",
     "endingShapes": [
@@ -28,7 +29,18 @@
     "maxSentenceWords": 22,
     "maxPaintings": 10,
     "maxClips": 10,
+    "camera": "one-take",
+    "videoLimits": {
+      "dasharatha-curse": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." },
+      "dasharatha-sacrifice": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." },
+      "kumbhakarna-brother": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." },
+      "maricha-deer": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." },
+      "valmiki-first-verse": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." },
+      "vishnu-born-human": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." },
+      "vishvamitra-asks-rama": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." }
+    },
     "budgetCredits": 1200,
+    "takes": { "model": "vivix-w1", "mode": "element2video", "resolution": "720p", "paintings": 2, "seconds": 15, "credits": 90 },
     "visualTypes": [
       "text",
       "stat",
@@ -42,7 +54,8 @@
       "minSec": 45,
       "maxSec": 75,
       "wordsMin": 130,
-      "wordsMax": 160
+      "wordsMax": 160,
+      "retention": null
     }
   },
   "theme": {
@@ -89,7 +102,7 @@
       "Hindutva"
     ]
   },
-  "bookends": {
+  "legacyBookends": {
     "outro": {
       "file": "niches/ramayan/voice/outro.wav",
       "text": "This is Ramayan: The Why.",
@@ -98,6 +111,10 @@
       "videoVolume": 0,
       "captions": false
     }
+  },
+  "sfx": {
+    "auto": true,
+    "note": "Owner, 2026-12-14: sound effects in every video from now on (real CC0 recordings, added by Fill); the owner tweaks them in the Sounds panel under the Preview card."
   },
   "music": {
     "file": "niches/lore/music/lore-ambience.wav",

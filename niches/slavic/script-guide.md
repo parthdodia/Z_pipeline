@@ -1,5 +1,7 @@
 # Slavic script guide: "the dark original behind a familiar name"
 
+> **Pipeline v3.1 (owner, 2026-12-16): the retention rules win for new videos.** 45-55 s (the niche config's `wordsMin`-`wordsMax`; a long cut up to 60 s only for a second reversal), present tense, a hook of at most 12 words, a re-hook in paragraph 2, a reversal by the middle, a send line in the payoff, the loop, a `## Screen hook` and the Notes lines `Re-hook`, `Reversal`, `Send`, `Loop` (`.claude/skills/draft/SKILL.md`, `docs/prd-retention-v3.1.md`). Where this guide gives other lengths or tenses, they are for videos made before.
+
 **Version 4.0, 2026-12-10: the story format (section 0) is the standard for new scripts.** Before it, version 3.0, 2026-12-08: **the 10-beat format** (lore's guide, section 2, with the Maricha example) is the
 standard for every new script here; the nine-beat template of 2026-12-06 (section 3c) is kept as a story and
 voice reference. Version 1.1, 2026-12-06; version 1.0, 2026-12-05. **Lore's guide applies in full**

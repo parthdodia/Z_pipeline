@@ -26,7 +26,8 @@ Create the niche `$0`.
    (`format.beats` 10, `wordsMin` 130, `wordsMax` 160; lore's `script-guide.md` section 2), a 1-page fact sheet
    per video (`/research`), the five gates (script, scenes, clips, final preview, upload kit; nothing else waits
    for me), a hard cap of 1,200 OpenArt credits per video (`format.budgetCredits`), at most 10 paintings and 10
-   clips (`maxPaintings`, `maxClips`), and **cinematic 3D devotional** (deep indigo and gold) as the default look
+   clips (`maxPaintings`, `maxClips`), camera-led takes (`format.takes` from `_template`: one Vivix W1 take per two
+   paintings, the camera doing the moving; owner 2026-12-16), and **cinematic 3D devotional** (deep indigo and gold) as the default look
    unless I pick another. Ask about the theme and voice as before.
 6. Run `node scripts/check-niche.mjs $0` and fix until it passes.
 7. Show me a short summary of the niche and the config values. Next step: `/research $0 <idea>` (the fact sheet), then `/draft`.

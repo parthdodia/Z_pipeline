@@ -30,6 +30,17 @@ script checks (`scripts/check-script-v2.mjs`, picked by `check-script.mjs`), the
 the dossier, names, plan and per-item art approvals in Studio, no credit cap, and the skills' `legacy-v2.md` (with
 `niches/<niche>/legacy-v2/` for lore and ramayan). Never rewrite an old video in the v3.0 format.
 
+**v3.1, the retention rules (owner, 2026-12-16; `docs/prd-retention-v3.1.md`, summary in `docs/pipeline-flow.md`).**
+New scripts only (config `format.retention`; videos made before carry `retention: null` in `format.videoLimits`, or
+`format.legacy`, and keep their rules): 45-55 s (a 55-60 s long cut only for a second reversal, `Cut: long`, approved
+at gate 1), present tense, a hook of at most 12 words, a re-hook in paragraph 2, a reversal by the middle, a send line
+in the payoff, the loop, a `## Screen hook` (3-6 words on the first frame). After the plan, `make_voice.py --measure`
+writes `storyboards/<slug>.length.json` and Studio refuses art until the video fits its cap plus `retention.toleranceSec` (3 s, owner 2026-12-16: 58 s, long cut 63 s) (Suggest trims sends the
+script back to gate 1). The default score is a loop at that length (`make_score.py --loop`, `audio.musicLoop`);
+painting 1 has `plan.opener`, the last painting `plan.loopShift`; the kit leads Instagram with the hook as a question,
+a binary comment choice, the YouTube title as the hook question with a pinned comment, and 5-8 hashtags. New ramayan
+videos have no outro.
+
 Stages: idea -> fact sheet -> script [GATE 1] -> storyboard plan (automatic) -> character sheets -> scenes [GATE 2]
 -> clips [GATE 3] -> fill (automatic) -> voice -> captions/music -> preview [GATE 4] -> final -> kit [GATE 5]
 -> I upload -> day-7 results logged.
@@ -68,13 +79,31 @@ one, and so on); target 4-5 videos a week.
    -> `storyboards/<slug>.storyboard.json`. No plan approval: I can read it and ask for changes.
 5. `/art <script>`          character sheets, then exactly the planned paintings (`art/videos/<slug>/scene-<id>.png`,
    max 10) **[gate 2]**, then AI clips for all the beats (max 10) **[gate 3]** -> `art/` (paid OpenArt credits).
+   **Camera-led takes (owner, 2026-12-16; every new one-take video, niche config `format.takes`):** instead of a clip
+   per painting, one Vivix W1 take (element2video, 720p, up to 15 s, ~90 credits) per two paintings, the take's
+   paintings and its landing painting as references; the camera does the moving (brisk push-in, crane, arc,
+   tracking, parallax), the figures hardly move (only what the story needs), every hand-over is one continuous
+   camera move that morphs into the next painting, never a hard cut. Named `clip-scene-<first id>.mp4`; fill splits
+   it over its two scenes (`from`/`to`, a seam each; `renderer/src/clips/OneTake.tsx`). **Continuous takes (owner,
+   2026-12-17):** a take plays straight through its scenes, its speed eased so the middle seam lands on the next
+   scene's first word, and cuts into the next take on the frame where the two match, pose included (`scripts/art/match_takes.py
+   --write` finds it: whole frame and the figure's head and shoulders, up to 4 s into the next take, speeds kept
+   within 0.6-1.5x; owner 2026-12-17, after a bowed head cut to a raised one; every take opens and lands holding its
+   painting's exact pose, and the joins are checked before gate 3). **Superimposed at the bridge (owner, 2026-12-17:
+   "much cleaner"):** a take is never played through its landing (that showed the next painting twice); it is cut at
+   its bridge's peak (the white of a flash, a robe across the lens, the thick of the mist) and the next take fades in
+   over 0.5 s on top while it keeps playing underneath (the incoming scene's `blend`; match_takes.py finds the peak
+   and writes it); the last take bridges into painting 1 only at the very end of its scene (owner, 2026-12-17); **the fade ends at the peak (owner, 2026-12-17, sekhmet-destruction):** a join is cut half a second of playback before the peak, so the outgoing take never clears into its own landing under the fade (two framings of one painting), and at the loop take 1's opening frame fades in over the video's last 0.5 s, so the last frame is the first; no still-painting holds or dissolves inside or between takes (`TakeTrack`). Videos with a
+   clip per painting keep the older track. Rules: `art/README.md`
+   "Camera-led takes". Videos made before keep a clip per painting (`format.videoLimits[slug].takes: null`:
+   ragnarok, fimbulwinter, loki-binding, fall-of-dwarka).
    **Budget:** hard cap `format.budgetCredits` (1,200) per video. Before any art spend the whole video is estimated
    (sheets + wardrobes + paintings + clips); over the cap it trims, without asking, (1) cheaper paintings (fewer
    references, 38 -> 24), (2) then 9 clips, (3) only then stops and asks me. A run that would push the video over
    the cap is refused. Spend is recorded per video in `docs/credits-ledger.json`. After gate 3, fill
    (`/storyboard fill`) runs automatically: it puts the approved pictures in (depth maps, camera).
 6. `/produce <storyboard>`  voice (at the video's own speed when one is set), captions, intro/outro, music,
-   preview **[gate 4]**; the final renders only after it -> `FinalCut/<NN>-<name>/<slug>-vN.mp4`
+   preview **[gate 4]**; the final renders only after it -> `FinalCut/<NN>-<slug>/<slug>-vN.mp4`
 7. `/publish <voiced>`      upload kit in the same folder **[gate 5]**: `upload-details.txt` (lore description = the whole
    story with title and hashtags; YouTube title, a brief description based on the script in fresh words, tags,
    settings; a brief Instagram caption with hashtags) + two thumbnails
@@ -98,11 +127,14 @@ optional `fit`, `tail`, `title`, `caption`; v3.0: one per beat, at most `format.
 its scene gets a `tail` (owner, 2026-12-10: no frozen pause, no extra scenes): its last frame, from `scripts/art/clip_tail.mjs`, keeps
 moving like a painting until the scene ends). `painting` and `clip`
 also take `sfx` (**trial, owner 2026-12-09**: up to 4 sound-effect cues per scene from the library in
-`renderer/public/sfx/` (`catalog.json`), all made in code by `scripts/sfx/make_sfx.py` (ours, no recordings):
+`renderer/public/sfx/` (`catalog.json`), made in code by `scripts/sfx/make_sfx.py` until replaced; **owner, 2026-12-14: real recordings only, under an open licence (CC0 or public domain; Freesound via `scripts/sfx/fetch_freesound.mjs`, Commons), put in the library with `scripts/sfx/adopt.py` (source and licence in `sfx-sources/adopted.json`); no new sounds made in code. Each sound is measured with librosa (`scripts/sfx/measure.py`, owner 2026-12-15): the catalog's `gain` evens out loudness and a one-shot's `hit` makes it start early so it lands on its word. **No repeats (owner, 2026-12-15):** most sounds have variants (`wind`, `wind-2`...: other recordings, catalog `family` and `character`); each scene gets the recording that fits it, no bed plays longer than its loop and no one-shot recording twice in a video (`scripts/sfx/vary.py <slug>` checks); the renderer crossfades one bed into the next at a cut. Claude picks the recordings and the cues; the owner tweaks them after the preview**):
 beds such as rain, river, fire that run on across scenes with the same bed, and one-shots such as
 `arrow-release` cued on a narration `word`; mixed under the voice by `renderer/src/sfx.tsx`, overall level
-`audio.sfxVolume`; sounds only for what is in the picture or its source; added by `/storyboard fill` only when
-I ask, until my verdict on the Dasharatha's Curse trial in `out/trials/dasharatha-curse-sfx/`) and `textPosition` (`top`, the default, or `middle`: where the title and caption sit; owner
+`audio.sfxVolume`; sounds only for what is in the picture or its source; added by `/storyboard fill`
+in every video of a niche whose config has `sfx.auto: true` (owner, 2026-12-14: every niche, and new niches from `_template`), otherwise only when I ask;
+no gate: I tweak them in Studio's **Sounds panel under the Preview card** (sounds, levels, timing, other recordings
+for one video as variants like `war-horn-2`), where the preview plays them from their own track
+(`out/<slug>-preview-sfx.wav`; `render.mjs --sfx-stem` renders only that track again after a change)) and `textPosition` (`top`, the default, or `middle`: where the title and caption sit; owner
 2026-11-27; a Devanagari title or caption is set in Nirmala UI) and `keep: true` (the owner picked that
 scene's picture in Studio: `/storyboard fill` leaves the whole visual alone, and Studio restores kept
 scenes after a Fill run). `painting` and `clip`
@@ -111,8 +143,10 @@ carry a `plan` (id, brief, figures, clip) from the storyboard plan; without `src
 (v3.0); on-screen text (title, caption, text position; owner 2026-11-30) and the filled-in picture settings
 are edited freely. Do not invent new types,
   figures or scenes; propose a change first.
-- `format.camera` `"one-take"` (owner, 2026-12-12; gods-doomsday only, `docs/prd-gods-doomsday-camera-style.md`;
-  its scripts are at most 70 s / 140 words, up to 10 scenes of 12-15 words, so 10 clips fit (owner, 2026-12-14);
+- `format.camera` `"one-take"` (owner, 2026-12-12, gods-doomsday; **every niche from 2026-12-15 (owner)** for videos planned
+  from then on, and in `_template`; the lore, ramayan and slavic videos made before keep `drift` through config
+  `format.videoLimits[slug].camera`, which Studio, the checks and the skills read; `docs/prd-gods-doomsday-camera-style.md`;
+  gods-doomsday's scripts are at most 70 s / 140 words, up to 10 scenes of 12-15 words, so 10 clips fit (owner, 2026-12-14);
   a video made before a limit changed keeps its own in config `format.videoLimits`):
   every clip goes from its painting to the next (`endSrc`), the last back to the first (a seamless loop); clips
   `fit: "stretch"` to their scenes (0.5x-1.2x), and a clip too short for that opens on its own painting held live
@@ -123,7 +157,7 @@ are edited freely. Do not invent new types,
   `renderer/src/clips/OneTake.tsx` draws the video as one track with each seam on the next scene's first word, so
   the picture changes with the narration (each scene: the previous clip arriving, a dolly hold, its own clip's
   action); the camera holds, snaps on a narration word (`snap`) and holds; a
-  painting may cut once to a punch-in (`punch`); every plan item names its `transition`. Other niches keep `drift`.
+  painting may cut once to a punch-in (`punch`); every plan item names its `transition` and, from 2026-12-15 (owner), its `bridge`: one thing fills the frame at the end of the clip (a face, a blade, a flame, a robe) and the next painting opens on its match, large in frame, so the change hides inside it instead of jumping (fall-of-dwarka clips 3 and 5); kinds face, swing, element, cloth, shape, varied (validate-storyboard warns). **No two transitions in a row alike (owner, 2026-12-17):** by what the viewer sees (an eye push, a light flash, fire, water, wind, a swing, a cloth sweep, a shape match), neither two neighbouring hand-overs nor two consecutive takes (the last take and take 1 too) share one; validate-storyboard refuses it in a new plan (`transitionLook`, scripts/lib.mjs) and warns on videos past their plan. Videos made before their niche switched keep `drift`.
 - `theme.look` (`flat` or `bronze`) sets the rendering style for figures and backgrounds. It comes
   from the niche config like the colours.
 - `scripts/`: `check-niche.mjs`, `check-script.mjs`, `validate-storyboard.mjs`, `voice/`, `render.mjs`.
@@ -229,10 +263,19 @@ are edited freely. Do not invent new types,
 - Copy `theme` and `audio.tts` from the niche's config.json; never improvise them.
 - Never copy another creator's footage, wording or branding. Only assets that are mine, licensed
   or royalty-free.
-- Never delete or overwrite rendered videos.
+- Never delete or overwrite rendered videos. The one exception (owner, 2026-12-17): **when a video is marked uploaded,
+  Studio cleans it up** (`cleanAfterUpload`, ui/server/edits.mjs): its preview renders (`out/<slug>-preview*`, render
+  logs) and the media in `renderer/public/assets/<slug>/` (copies of the art, voice, music, depth maps) are deleted.
+  Kept: `FinalCut/` (every final), all of `art/` (characters, paintings, clips) and every text file. Test renders and
+  experiments are not kept either once they have served their purpose.
 - Painted art follows `art/README.md`. A character whose outfit or props change between scenes has a neutral
   character sheet plus a wardrobe sheet (items only); the plan's `wear` picks the items per painting and the
-  art run paints from a kit card (sheet + only those items), so props appear only where the story has them. Supporting characters must never resemble the main
+  art run paints from a kit card (sheet + only those items), so props appear only where the story has them.
+  **Wardrobe library (owner, 2026-12-17):** items anyone of a mythology could wear or hold live in
+  `art/wardrobes/<mythology>/` (clothing, armour, weapons, jewellery, headwear, footwear, props, tack; index
+  `catalog.json`, tool `ui/tools/wardrobe_library.mjs`). The plan's `wear` picks from it first as `"<mythology>/<id>"`
+  (no wardrobe sheet, no credits); a bare id is the character's own item, kept for signature pieces (Mjolnir, Hathor's
+  crown) or what the library lacks. Items are copied in, never moved; old videos keep their character wardrobes. Supporting characters must never resemble the main
   character (skin, face, hair, crown, jewellery, garment colours); their colours complement his
   and keep him the focus. Describe every other figure fully in the prompt, since the model copies
   the main character's sheet onto everyone.
@@ -258,6 +301,9 @@ are edited freely. Do not invent new types,
   plan's brief, update that plan (brief, figures, wear, animate) in the same step with
   `node ui/tools/studio-tool.mjs plan-update <slug> <plan id> <art/videos/<slug>/edits/plan-<id>.json>`; it never
   touches narration, titles or captions. The owner sees the change at the scenes gate.
+- **Camera over characters (owner, 2026-12-16):** in camera-led takes the camera tells the story and the figures
+  stay almost still; big character motion was making viewers leave. Movement only where the story needs it. Never a
+  hard cut between paintings: the camera morphs into the next one. Camera moves are brisk, never sluggish.
 - Every image-to-video (clip) prompt opens with the lore at that moment (owner, 2026-11-27): two or
   three sentences from the fact sheet (or an older video's dossier) and the scene's script line (what just happened, who is
   who, the emotion), then the motion. Anyone dead, asleep or unconscious is named and stays completely

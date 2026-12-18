@@ -8,6 +8,7 @@ import { join, dirname, basename } from "node:path";
 import { createHash } from "node:crypto";
 import {
   ROOT, parseScript, loadNiche, allNames, addedNames, textHasWord, wordCount, estimateSeconds, bookendSeconds, words, planOf, itemsToMake, characterFolder, parseDossier, isLegacyScript, legacyView,
+  videoFormat, takesOf, takeGroups, retentionOf, notesKeys, lengthCapSec, isLibraryRef, missingLibraryItems,
 } from "../../scripts/lib.mjs";
 import { toRel } from "./security.mjs";
 
@@ -167,7 +168,50 @@ export const scriptHash = (p) => sha1(JSON.stringify({
   ...(p.endings?.length ? { endings: p.endings, chosenEnding: p.chosenEnding } : {}),
   // v3.0 10-beat scripts (no hooks section): the beats as split and the quote are covered too
   ...(!p.hooks?.length && p.beats?.length ? { beats: p.beats, quote: p.quote ?? "" } : {}),
+  // v3.1 (owner, 2026-12-16): the screen hook is approved with the script (left out when absent, so older approvals still match)
+  ...(p.screenHook ? { screenHook: p.screenHook } : {}),
 }));
+
+/**
+ * Pipeline v3.1 (owner, 2026-12-16; docs/prd-retention-v3.1.md): the measured length of a new video against its cap,
+ * from storyboards/<slug>.length.json (make_voice.py --measure). null for a video made before the retention rules.
+ * stale: the storyboard's narration or the voice speed changed since it was measured. Art is refused unless it is
+ * measured, fresh and within the cap (claude.mjs art check).
+ */
+export const lengthRel = (slug) => `storyboards/${slug}.length.json`;
+export const narrationHash = (sb) => sha1((sb?.scenes ?? []).filter((s) => !s.clip).map((s) => String(s.narration ?? "").trim()).join("\n"));
+export function lengthInfo(n, slug, speedOverride = null) {
+  const rel = scriptRel(n, slug);
+  if (!exists(rel)) return null;
+  const p = parseScript(abs(rel));
+  if (isLegacyScript(p)) return null;
+  const cfg = loadNicheCached(n)?.cfg;
+  const R = retentionOf(videoFormat(cfg?.format, slug));
+  if (!R) return null;
+  const N = notesKeys(p.notes);
+  const cap = lengthCapSec(R, N.long);
+  const m = readJsonSafe(lengthRel(slug));
+  const sb = readJsonSafe(`storyboards/${slug}.storyboard.json`);
+  const speed = speedOverride ?? cfg?.tts?.speed ?? null;
+  const stale = !!m && (!sb || m.narrationHash !== narrationHash(sb) || (speed != null && m.speed !== speed));
+  const seconds = m?.seconds ?? null;
+  const over = seconds != null && seconds > cap;
+  // about how many words to cut: the measured pace, plus a second of margin
+  const wps = seconds && m?.words ? m.words / seconds : null;
+  const trimWords = over && wps ? Math.ceil((seconds - cap + 1) * wps) : 0;
+  return { slug, seconds, words: m?.words ?? null, at: m?.at ?? null, cap, target: R.targetSec, long: N.long, missing: !m, stale, over, trimWords, ok: !!m && !stale && !over };
+}
+
+/** The Request changes message Studio sends for "Suggest trims" (a draft run; the trims come back to gate 1). */
+export function trimMessage(L) {
+  return [
+    `The measured voice runs ${L.seconds.toFixed(1)} s; this video's cap is ${L.cap} s (${L.long ? "the long cut" : `target ${L.target} s`}). Cut about ${L.trimWords} words from ## Narration.`,
+    "Cut repeats, footnotes and answers with no new question after them first. Keep the hook (first sentence), the Re-hook in paragraph 2, the reversal, the Send line and the loop line word for word, and keep their Notes lines true; keep the Screen hook.",
+    "Write only from the fact sheet, change no facts, and keep one paragraph per scene, the same number of paragraphs as now, so the owner can use Update the words instead of remaking the scene plan. Prefer tightening a sentence to dropping a beat.",
+    `Update the ## Sources lines (and Notes) that quote a changed sentence. Set ## Status to draft and run check-script until it passes. Then measure it: node ui/tools/studio-tool.mjs measure-script ${L.slug} (it speaks the new narration with the real voice and pauses). If it is still over the cap, cut more and measure again; aim for the target, but never cut a beat to reach it. Stop at gate 1.`,
+    "In your Summary give the measured length before and after, then a table with one row per changed paragraph (old words | new words | words saved), and anything the cuts lost (a detail, an image) so the owner can choose.",
+  ].join(" ");
+}
 
 export function readScript(n, slug) {
   const rel = scriptRel(n, slug);
@@ -487,7 +531,8 @@ export function artReadiness(slug, gates = {}) {
   const cast = [...count.keys()].filter((f) => f === main || count.get(f) >= 2 || byFolder.has(characterFolder(f))).map((f) => {
     const folder = characterFolder(f);
     const c = byFolder.get(folder);
-    const wears = plan.items.some((i) => (i.wear?.[f] ?? []).length);
+    // only the figure's own wardrobe items need a wardrobe; library items ("<mythology>/<id>", owner 2026-12-17) don't
+    const wears = plan.items.some((i) => (i.wear?.[f] ?? []).some((it) => !isLibraryRef(it)));
     const sheetOk = !!c?.file && (a.sheets?.[folder] === c.file || (a.sheets?.[folder] === "approved" && /-sheet-v1\.png$/.test(c.file)));
     const wardrobeOk = !wears || (!!c?.wardrobe?.file && a.wardrobes?.[folder] === c.wardrobe.file);
     return { figure: f, folder, hasSheet: !!c?.file, sheetOk, wears, hasWardrobe: !!c?.wardrobe?.file, wardrobeOk };
@@ -558,17 +603,36 @@ export function voicedMixHash(slug) {
   if (v.audio) { delete v.audio.musicVolume; delete v.audio.musicGapVolume; }
   return sha1(JSON.stringify(v));
 }
+/**
+ * The voiced storyboard's hash without what changes over a preview without a new video render: the music level
+ * and, when the preview's sound effects have their own track (render.mjs sfxSplit), the sfx cues and sfxVolume.
+ * Same computation as scripts/render.mjs videoHash.
+ */
+export function voicedVideoHash(slug, noSfx) {
+  const v = readJsonSafe(voicedRel(slug));
+  if (!v) return null;
+  if (v.audio) { delete v.audio.musicVolume; delete v.audio.musicGapVolume; if (noSfx) delete v.audio.sfxVolume; }
+  if (noSfx) for (const s of v.scenes ?? []) if (s.visual) delete s.visual.sfx;
+  return sha1(JSON.stringify(v));
+}
+/** The sound cues of a storyboard object (scene id -> cues), as render.mjs sfxHash. */
+export const sfxHashOf = (sb) => sha1(JSON.stringify((sb?.scenes ?? []).map((s) => [s.id, s.visual?.sfx ?? null])));
+/** The preview's description (render.mjs --preview), when the preview exists. */
+export function previewInfo(slug) {
+  const m = readJsonSafe(previewMixRel(slug));
+  return m && exists(previewRel(slug)) ? m : null;
+}
 /** The preview's separate music track, when it has one and it still matches the voiced storyboard. */
 export function previewMix(slug) {
-  const m = readJsonSafe(previewMixRel(slug));
-  if (!m?.stem || !exists(m.stem) || !exists(previewRel(slug))) return null;
+  const m = previewInfo(slug);
+  if (!m?.stem || !exists(m.stem)) return null;
   return m;
 }
-/** The preview still shows the voiced storyboard (a music level saved since does not need a new render). */
+/** The preview still shows the voiced storyboard (a music level or sound cues saved since need no new video render). */
 export function previewCurrent(slug) {
   if (!exists(previewRel(slug)) || !exists(voicedRel(slug))) return false;
-  const m = previewMix(slug);
-  if (m?.voiced) return m.voiced === voicedMixHash(slug);
+  const m = previewInfo(slug);
+  if (m?.voiced) return m.voiced === voicedVideoHash(slug, !!m.sfxSplit);
   return mtime(previewRel(slug)) >= mtime(voicedRel(slug));
 }
 /**
@@ -713,6 +777,29 @@ export function planStatus(slug, artGate = {}) {
     const nx = items[i + 1] ?? (it.transition === "loop" ? items[0] : null);
     if (nx) { it.next = nx.id; it.nextApproved = nx.approved; }
   });
+  // camera-led takes (owner, 2026-12-16): one take covers takes.paintings paintings and lands on the next take's first
+  // painting. Its clip belongs to its first painting (clip-scene-<first id>.mp4); the others are "in" that take and
+  // need no clip of their own.
+  const nicheName = sbJson?.meta?.niche;
+  const nr = nicheName ? loadNiche(nicheName) : null;
+  const takes = nr?.cfg ? takesOf(videoFormat(nr.cfg.format, slug)) : null;
+  if (takes) {
+    const byId = new Map(items.map((it) => [it.id, it]));
+    for (const g of takeGroups(items, takes)) {
+      const head = byId.get(g.first), land = byId.get(g.lands);
+      head.take = { ids: g.ids, lands: g.lands, name: g.name };
+      head.next = g.lands; head.nextApproved = land?.approved ?? null;
+      for (const id of g.ids.slice(1)) {
+        const it = byId.get(id);
+        it.inTake = g.first;
+        it.clip = false;
+        it.clips = head.clips;
+        // its scenes show the take's file: out of date only when that clip isn't approved (or its painting is old)
+        it.stale = planSrcs(id).some((u) => (/\.mp4$/i.test(u) ? !head.clips.some((c) => c.file === u && c.approved) : !!it.approved && u !== it.approved))
+          || keptSrcs(id).some((u) => !approvedArt(u));
+      }
+    }
+  }
   // Character sheets the plan needs and art/characters/ lacks: the main character (first figure of the
   // first painting) and anyone in two or more paintings (art skill step 4), for the credit estimate.
   // the same folder name as everywhere else ("Poseidon's bull" -> poseidon-s-bull)
@@ -728,8 +815,11 @@ export function planStatus(slug, artGate = {}) {
   const wardrobeSheets = [...new Set(toMake.map((t) => t.folder))];
   return {
     items,
+    takes,
     sheetsNeeded,
     itemsToMake: toMake.map((t) => `${t.folder}/${t.item}`),
+    // wear refs to the wardrobe library that it lacks (the plan is refused until they are fixed)
+    libraryMissing: missingLibraryItems(plan).map((m) => `${m.plan}: ${m.figure} ${m.ref}`),
     wardrobeSheets,
     placeholders: items.reduce((n, i) => n + i.placeholders, 0),
     made: items.filter((i) => i.files.length).length,
@@ -872,19 +962,26 @@ export function storyboardSlugs() {
 }
 
 // ---------- FinalCut ----------
+/**
+ * Every video's final folder. A remake's folder may hold the video it replaced in `first-version/` (owner,
+ * 2026-12-17: baba-yaga in 27-baba-yaga-2, aos-si in 29-aos-si-2, chernobog in 28-chernobog-2): that is the
+ * replaced video's own final, listed under the remake's number (`name` is the top folder).
+ */
 export function finalFolders() {
-  return listDir("FinalCut", isDir).map((d) => {
+  const one = (d, name) => {
     const meta = readJsonSafe(`FinalCut/${d}/video.json`) ?? {};
     const files = listDir(`FinalCut/${d}`, isFile);
     const versions = files.map((f) => f.match(/^(.+)-v(\d+)\.mp4$/)).filter((m) => m && m[1] === meta.slug)
       .map((m) => ({ file: m[0], n: +m[2], path: `FinalCut/${d}/${m[0]}`, mtime: mtime(`FinalCut/${d}/${m[0]}`) }))
       .sort((a, b) => a.n - b.n);
     return {
-      folder: `FinalCut/${d}`, name: d, meta, versions,
+      folder: `FinalCut/${d}`, name, meta, versions,
       details: files.includes("upload-details.txt") ? `FinalCut/${d}/upload-details.txt` : null,
       thumbs: ["thumbnail-vertical-1080x1920.jpg", "thumbnail-16x9-1280x720.jpg"].filter((t) => files.includes(t)).map((t) => `FinalCut/${d}/${t}`),
     };
-  });
+  };
+  return listDir("FinalCut", isDir).flatMap((d) => [one(d, d),
+    ...(exists(`FinalCut/${d}/first-version/video.json`) ? [one(`${d}/first-version`, d)] : [])]);
 }
 export const finalFor = (slug) => finalFolders().find((f) => f.meta.slug === slug) ?? null;
 
@@ -1039,3 +1136,51 @@ export function testRenders() {
   return listDir("out/experiments", isFile).filter((f) => f.endsWith(".mp4")).map((f) => ({ path: `out/experiments/${f}`, mtime: mtime(`out/experiments/${f}`) }));
 }
 export { toRel, basename };
+
+// ---------- sound effects (owner, 2026-12-14: the Sounds panel under the Preview card) ----------
+export const SFX_DIR = "renderer/public/sfx";
+const SFX_CAND = "sfx-sources/candidates";
+/** The library (renderer/public/sfx/catalog.json): id, bed or one-shot, what it is, recorded or made in code. */
+export function sfxLibrary() {
+  const c = readJsonSafe(`${SFX_DIR}/catalog.json`)?.sounds ?? {};
+  return Object.entries(c).map(([id, e]) => ({
+    id, loop: !!e.loop, seconds: e.seconds, what: e.what, use: e.use ?? "", recorded: !!e.recorded, license: e.license ?? "",
+    file: `renderer/public/${e.file}`, mtime: exists(`renderer/public/${e.file}`) ? mtime(`renderer/public/${e.file}`) : null,
+  }));
+}
+/** The base sound a per-video variant was adopted for (war-horn-2 -> war-horn). */
+export const sfxBase = (id) => String(id).replace(/-\d+$/, "");
+/** Recorded candidates (sfx-sources/candidates/<target>/, prep_candidates.py), CC0 or public domain only, by target. */
+export function sfxCandidates() {
+  const out = {};
+  if (!exists(SFX_CAND)) return out;
+  for (const t of listDir(SFX_CAND)) {
+    for (const f of listDir(`${SFX_CAND}/${t}`).filter((x) => x.endsWith(".json"))) {
+      const r = readJsonSafe(`${SFX_CAND}/${t}/${f}`);
+      const s = r?.source;
+      if (!r?.candidate || !exists(r.candidate) || !["cc0", "pd"].includes(s?.licence)) continue;
+      (out[t] ??= []).push({ path: r.candidate, kind: r.kind, seconds: r.seconds, title: String(s.title ?? "").replace(/^(File:|Freesound \d+: )/, ""),
+        author: s.author ?? null, page: s.page ?? null, licence: s.licenceName ?? s.licence });
+    }
+  }
+  return out;
+}
+/** Everything the Sounds panel shows: the voiced storyboard's scenes and cues, the library, the preview's sound track. */
+export function sfxPanel(slug, nicheCfg) {
+  const v = readJsonSafe(voicedRel(slug));
+  if (!v) return null;
+  let t = 0;
+  const scenes = v.scenes.map((s) => {
+    const d = Number(s.durationSec ?? 0);
+    const r = { id: s.id, start: Math.round(t * 100) / 100, durationSec: d, narration: s.narration ?? "",
+      picture: !s.clip && ["painting", "clip"].includes(s.visual?.type), sfx: s.visual?.sfx ?? [] };
+    t += d;
+    return r;
+  });
+  const info = previewInfo(slug);
+  const stem = info?.sfxSplit && info.sfx?.stem && exists(info.sfx.stem) ? { path: info.sfx.stem, mtime: mtime(info.sfx.stem), ref: info.sfx.ref ?? 1 } : null;
+  return {
+    auto: !!nicheCfg?.sfx?.auto, level: v.audio?.sfxVolume ?? 1, scenes, library: sfxLibrary(), candidates: sfxCandidates(),
+    split: !!info?.sfxSplit, stem, stemCurrent: !!info?.sfxSplit && info.sfx?.hash === sfxHashOf(v),
+  };
+}

@@ -1,0 +1,42 @@
+{
+  "target": "rumble",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/rumble/2-freesound-217657-earth_rumble.wav",
+  "seconds": 12.0,
+  "cut": "loop of 12.0 s from 1.9 s",
+  "source": {
+    "title": "Freesound 217657: earth rumble.wav",
+    "query": "earthquake rumble",
+    "queryIndex": 0,
+    "rank": 5,
+    "seconds": 42,
+    "page": "https://freesound.org/people/Reitanna/sounds/217657/",
+    "url": "https://cdn.freesound.org/previews/217/217657_950925-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "Reitanna",
+    "credit": null,
+    "downloads": 7265,
+    "rating": 4.614678899082569,
+    "ratings": 109,
+    "tags": [
+      "earth",
+      "earthquake",
+      "quake",
+      "rocks",
+      "rumble",
+      "rumbling",
+      "shake"
+    ],
+    "description": "I've actually been frustrated with the lack of earthquake-type sounds, sooo I attempted my own. not very good. it consisted of different items making different sounds, then slowed down, pitch change, some reverse, some echo, blah blah blah. it's a mess, but that's what rumbling is supposed to be, ri",
+    "source": "freesound",
+    "target": "rumble",
+    "file": "freesound-217657-earth_rumble.ogg",
+    "downloadedAt": "2026-12-14T20:15:26.104Z",
+    "sha256": "502471ad7c4b63f25805f2fd97e4fcc845b1b22d762435e79a9612e4bd2ce7b6"
+  }
+}

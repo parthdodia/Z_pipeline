@@ -1,0 +1,10 @@
+{
+  "discardedAt": "2026-12-18T00:48:41.004Z",
+  "niche": "gods-doomsday",
+  "slug": "zz-take-test",
+  "by": "owner (Studio board)",
+  "restore": "Move each file or folder under this folder back to the same path in the project (manifest.moved).",
+  "moved": [
+    "ideas/gods-doomsday/zz-take-test.status.json"
+  ]
+}

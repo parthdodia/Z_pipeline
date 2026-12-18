@@ -352,13 +352,18 @@ def plan_sections(total_beats: float, bar: float, cuts: list[float], climax_at: 
             ("resolve", c1, r1, 1), ("coda", r1, end, 4)]
 
 
-def compose(style: str, seed: int, seconds: float, key: str | None, bpm_in: float | None, cuts_sec: list[float], climax_sec, climax_end_sec, mode_in: str | None = None):
+def compose(style: str, seed: int, seconds: float, key: str | None, bpm_in: float | None, cuts_sec: list[float], climax_sec, climax_end_sec, mode_in: str | None = None, loop: bool = False):
     st = STYLES[style]
     rng = np.random.default_rng(seed)
     mode = st["modes"][int(rng.integers(len(st["modes"])))]
     mode = mode_in or mode  # a chosen raga or mode (--mode); the seed still draws the rest
     key = key or st["keys"][int(rng.integers(len(st["keys"])))]
     bpm = bpm_in or float(rng.integers(st["bpm"][0], st["bpm"][1] + 1))
+    if loop:
+        # a loop (pipeline v3.1, owner 2026-12-16): a whole number of bars fills the video exactly, so the score ends
+        # on a bar line at the video's last frame and starts again on the beat (the tempo moves by a few percent)
+        bars_total = max(8, round(seconds * bpm / 60 / 4))
+        bpm = bars_total * 4 * 60 / seconds
     sc = Scale(mode, KEYS[key])
     bpb = 4.0
     total_beats = seconds * bpm / 60
@@ -407,7 +412,7 @@ def compose(style: str, seed: int, seconds: float, key: str | None, bpm_in: floa
         elif name == "climax":
             for ch in (CH["pad"], CH["pad2"], CH["ost"], CH["drone"], CH["lead"], CH["brass"]):
                 song.cc(ch, s0, 11, 124)
-        elif name == "coda":
+        elif name == "coda" and not loop:   # a loop keeps the opening's level to the end (no dying away)
             for ch in (CH["pad"], CH["pad2"], CH["drone"], CH["lead"], CH["intro_lead"]):
                 song.ramp(ch, s0, s1, 104, 46)
         elif name == "resolve":
@@ -420,8 +425,10 @@ def compose(style: str, seed: int, seconds: float, key: str | None, bpm_in: floa
         for bar in range(bars):
             b = s0 + bar * bpb
             deg = prog[bar % len(prog)]
-            chord = sc.chord(deg)
             last_bar = bar == bars - 1
+            if loop and name == "coda" and last_bar:
+                deg = theme_chords[0]   # the loop: the last bar is the opening chord, so the replay continues it
+            chord = sc.chord(deg)
             v = vel_of[lvl] - (8 if name == "resolve" else 0)
 
             # chords: voice-led, in the tonic octave; the pad answers in the choir/strings
@@ -520,6 +527,8 @@ def compose(style: str, seed: int, seconds: float, key: str | None, bpm_in: floa
                 for (bt, d, i) in first:
                     song.note(CH["brass"], sc.pitch(i) - 12 + octave, pb + bt, d * 0.95, mel_vel - 16)
 
+    if loop:   # no ringing last chord: the score is cut on the bar line and plays again from the top
+        return song, end_beat, dict(mode=mode, key=key, bpm=round(bpm, 3), loop=True, sections=[(n, round(a * 60 / bpm, 1), round(b * 60 / bpm, 1)) for (n, a, b, _) in sections])
     # the last chord rings: tonic in drone, bass and pad, a final drum
     fin = end_beat
     for p in sorted(sc.pitch(i) for i in sc.chord(0)):
@@ -551,7 +560,7 @@ def fft_eq(x: np.ndarray) -> np.ndarray:
     return np.fft.irfft(np.fft.rfft(x) * g, n)
 
 
-def render(song: Song, end_beat: float, seconds: float, out: Path, keep_midi: bool) -> dict:
+def render(song: Song, end_beat: float, seconds: float, out: Path, keep_midi: bool, loop: bool = False) -> dict:
     with tempfile.TemporaryDirectory() as td:
         mid = Path(td) / "score.mid"
         raw = Path(td) / "raw.wav"
@@ -573,7 +582,9 @@ def render(song: Song, end_beat: float, seconds: float, out: Path, keep_midi: bo
     audio = audio[:n] if len(audio) >= n else np.pad(audio, ((0, n - len(audio)), (0, 0)))
     L, R = fft_eq(audio[:, 0].astype(np.float64)), fft_eq(audio[:, 1].astype(np.float64))
     t = np.arange(n) / SR
-    env = np.minimum(1, t / 0.8) * np.minimum(1, (seconds - t) / 3.0)
+    # a loop starts and ends at full level, with only 30 ms declicks, so the replay is seamless
+    fin, fout = (0.03, 0.03) if loop else (0.8, 3.0)
+    env = np.minimum(1, t / fin) * np.minimum(1, (seconds - t) / fout)
     stereo = np.stack([L * env, R * env], axis=1)
     peak = np.abs(stereo).max() or 1
     stereo *= 0.708 / peak
@@ -614,6 +625,8 @@ def main() -> None:
     ap.add_argument("--bpm", type=float, default=None)
     ap.add_argument("--mode", default=None, choices=sorted(MODES), help="a raga or mode instead of the one the seed picks")
     ap.add_argument("--keep-midi", action="store_true", help="also save the score as <out>.mid")
+    ap.add_argument("--loop", action="store_true", help="pipeline v3.1: exactly --seconds long (or the storyboard's length), ending on "
+                    "the opening chord at full level with no fade, so the video's replay is seamless")
     a = ap.parse_args()
     # a mode must belong to the style (ramayan: never Bhairav, owner 2026-11-28)
     if a.mode and a.mode not in STYLES[a.style]["modes"]:
@@ -626,13 +639,13 @@ def main() -> None:
     cuts, c0, c1 = [], None, None
     if a.storyboard:
         video, cuts, c0, c1 = storyboard_times(Path(a.storyboard), a.climax, a.climax_scenes)
-        seconds = a.seconds or round(video + 6, 1)
+        seconds = a.seconds or (round(video, 2) if a.loop else round(video + 6, 1))
     elif a.climax:
         raise SystemExit("--climax needs --storyboard")
     else:
         seconds = a.seconds or 60.0
-    song, end_beat, info = compose(a.style, a.seed, seconds, a.key, a.bpm, cuts, c0, c1, a.mode)
-    stats = render(song, end_beat, seconds, out, a.keep_midi)
+    song, end_beat, info = compose(a.style, a.seed, seconds, a.key, a.bpm, cuts, c0, c1, a.mode, loop=a.loop)
+    stats = render(song, end_beat, seconds, out, a.keep_midi, loop=a.loop)
     licence = ("Composed in code by scripts/music/make_score.py (ours); played with the GeneralUser GS v2.0.3 soundfont "
                "by S. Christian Collins, licensed for commercial music (models/soundfonts/GeneralUser-GS-LICENSE.txt), "
                "rendered with FluidSynth 2.6.2 (LGPL).")

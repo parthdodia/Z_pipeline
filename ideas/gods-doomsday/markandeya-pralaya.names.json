@@ -1,0 +1,82 @@
+{
+  "checkedAt": "2026-12-16",
+  "names": {
+    "King": {
+      "say": "KING",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word; no web check needed.",
+      "sources": []
+    },
+    "Suns": {
+      "say": "SUNZ",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (capitalised in the script as the seven Suns); no web check needed.",
+      "sources": []
+    },
+    "He": {
+      "say": "HEE",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English pronoun (capitalised only because it starts a sentence); no web check needed.",
+      "sources": []
+    },
+    "Earth": {
+      "say": "URTH",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word; no web check needed.",
+      "sources": []
+    },
+    "Yudhishthira": {
+      "say": "yoo-DISH-teer",
+      "ipa": "/ju.d̪ʱiʂ.ʈʰi.ɾɐ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit yudhiṣṭhira; Wiktionary gives Classical Sanskrit /ju.d̪ʱiʂ.ʈʰi.ɾɐ/ and Hindi /jʊ.d̪ʱɪʂ.ʈʰɪɾ/ (final a dropped in Hindi); stress on the second syllable is inferred from the heavy syllable, not stated by a source, and the crowd-sourced HowToPronounce page (yoo-dhish-theeuhruh) is an English approximation, so only one good source.",
+      "sources": [
+        {"title": "Wiktionary: युधिष्ठिर (Hindi, Marathi, Sanskrit IPA)", "url": "https://en.wiktionary.org/wiki/%E0%A4%AF%E0%A5%81%E0%A4%A7%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%A0%E0%A4%BF%E0%A4%B0"},
+        {"title": "HowToPronounce: Yudhishthira (crowd-sourced, en-us approximation)", "url": "https://www.howtopronounce.com/yudhishthira"}
+      ]
+    },
+    "Markandeya": {
+      "say": "MAAR-kun-day",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Sanskrit mārkaṇḍeya (मार्कण्डेय); no dictionary or IPA source had an entry (Wiktionary pages returned 404, Wikipedia gives only the spelling, HowToPronounce is a crowd-sourced English approximation), so the respelling is built from the Sanskrit spelling (long ā, retroflex ṇ, long e, final a dropped as in Hindi) and the stress is a guess; please listen and decide.",
+      "sources": [
+        {"title": "Wikipedia: Markandeya (spelling only: Sanskrit मार्कण्डेय, IAST Mārkaṇḍeya)", "url": "https://en.wikipedia.org/wiki/Markandeya"},
+        {"title": "HowToPronounce: Markandeya (crowd-sourced, en-us approximation)", "url": "https://www.howtopronounce.com/markandeya"}
+      ]
+    },
+    "Narayana": {
+      "say": "naa-RAA-yun",
+      "ipa": "/nɑː.ɾɑː.jəɳ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit nārāyaṇa; Wiktionary gives Hindi /nɑː.ɾɑː.jəɳ/ (final a silent) and Classical Sanskrit /n̪ɑː.ɾɑː.jɐ.ɳɐ/; no source states stress, so the stress on the second syllable is inferred from the long vowels, and no second dictionary page confirmed it.",
+      "sources": [
+        {"title": "Wiktionary: नारायण (Hindi, Marathi, Sanskrit IPA)", "url": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%A3"},
+        {"title": "HowToPronounce: Narayana (crowd-sourced, en-us approximation)", "url": "https://www.howtopronounce.com/narayana"}
+      ]
+    },
+    "Brahma": {
+      "say": "BRAH-maa",
+      "ipa": "/ˈbɹɑːmə/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit brahmā; English dictionaries (Wiktionary /ˈbɹɑːmə/, Dictionary.com/Collins /ˈbrɑːmə/, American BRAH-muh) agree on stress on the first syllable, while the Hindi/Sanskrit entry (/bɾəɦ.mɑː/) has a short first vowel and a long final one, so the respelling follows the English stress with the long Hindi final vowel; the sources differ slightly in vowels, hence medium.",
+      "sources": [
+        {"title": "Wiktionary: Brahma (English IPA)", "url": "https://en.wiktionary.org/wiki/Brahma"},
+        {"title": "Dictionary.com: Brahma", "url": "https://www.dictionary.com/browse/brahma"},
+        {"title": "Wiktionary: ब्रह्मा (Hindi, Sanskrit IPA)", "url": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A5%8D%E0%A4%AE%E0%A4%BE"}
+      ]
+    }
+  }
+}

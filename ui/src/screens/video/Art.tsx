@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { media, post, put } from "../../api";
 import { useLive } from "../../live";
 import { Confirm, Lightbox, Markdown, Modal, type Zoom } from "../../components/ui";
@@ -78,7 +78,10 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
     : legacy ? (!r.sheetsReady ? `Approve the character sheets first${r.sheetsUnapproved.length ? ` (${r.sheetsUnapproved.join(", ")})` : ""}${r.wardrobesUnapproved.length ? `; wardrobes: ${r.wardrobesUnapproved.join(", ")}` : ""}${sheetCount + wardrobeCount ? "; some are not made yet" : ""}` : null)
     : sheetCount + wardrobeCount > 0 ? "Make the character sheets first (Characters tab); they are a pre-step of gate 2, not a gate" : null);
   // AI clips: one row per planned painting that has an approved painting
-  const clipRows = plan ? plan.items.filter((i: any) => i.approved).map((i: any) => ({ ...i, painting: i.approved, made: clips.filter((c) => c.file.startsWith(`clip-${base(i.approved)}`) || c.file.startsWith(`clip-scene-${i.id}`)) })) : [];
+  // camera-led takes (owner, 2026-12-16): one row per take (its first painting); paintings inside a take have no row
+  const takes = v.nicheInfo?.takes ?? null;
+  const itemOf = (id: string) => (plan?.items ?? []).find((i: any) => i.id === id);
+  const clipRows = plan ? plan.items.filter((i: any) => i.approved && !i.inTake).map((i: any) => ({ ...i, painting: i.approved, made: clips.filter((c) => c.file.startsWith(`clip-${base(i.approved)}`) || c.file.startsWith(`clip-scene-${i.id}`)) })) : [];
   const clipPick = pick.filter((f) => clipRows.some((row: any) => row.painting === f));
   const clipReason = legacy ? planNotApproved ?? (!clipRows.length ? "Approve paintings first" : null) : planNotApproved ?? (!v.ok.scenesOk ? "Approve the scenes first (gate 2)" : !clipRows.length ? "No approved paintings" : null);
   const missingBriefs = plan ? plan.items.filter((i: any) => !i.animate).length : 0;
@@ -336,7 +339,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
       <div className="panel" style={{ overflowX: "auto" }}>
         <div className="panel-head">
           <h3>Planned clips</h3>
-          <span className="small muted">{legacy ? "optional" : "one per beat (v3.0)"} · image-to-video from an approved painting, {COST.clip} credits each (720p, 5 s){legacy ? "" : "; after gate 2"}</span>
+          <span className="small muted">{legacy ? "optional" : "one per beat (v3.0)"} · {takes ? `camera-led takes: ${takes.paintings} paintings each, the camera does the moving, about ${takes.credits} credits a take (${takes.resolution}, up to ${takes.seconds} s)` : `image-to-video from an approved painting, ${COST.clip} credits each (720p, 5 s)`}{legacy ? "" : "; after gate 2"}</span>
           {plan && <div className="right row">
             <GenerateArt v={v} niche={niche} slug={slug} mode="clips" label={`Generate selected (${clipPick.length})`} title="AI clips: confirm credits" primary={false}
               initial={{ clips: clipPick.length }} targets={clipPick} disabledReason={clipReason ?? (!clipPick.length ? "Tick the scenes to animate" : null)} />
@@ -357,12 +360,15 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
               <tbody>{clipRows.map((row: any) => (
                 <tr key={row.id}>
                   <td><input type="checkbox" checked={pick.includes(row.painting)} onChange={() => toggle(row.painting)} aria-label={`Animate ${row.id}`} /></td>
-                  <td><img className="sb-thumb" src={media(`art/videos/${slug}/${row.painting}`)} alt="" loading="lazy" onClick={() => setZoom({ src: media(`art/videos/${slug}/${row.painting}`), list: clipRows.map((x: any) => media(`art/videos/${slug}/${x.painting}`)) })} /></td>
+                  <td><img className="sb-thumb" src={media(`art/videos/${slug}/${row.painting}`)} alt="" loading="lazy" onClick={() => setZoom({ src: media(`art/videos/${slug}/${row.painting}`), list: clipRows.map((x: any) => media(`art/videos/${slug}/${x.painting}`)) })} />
+                    {row.take && row.take.ids.slice(1).map((id: string) => itemOf(id)?.approved
+                      ? <img key={id} className="sb-thumb" src={media(`art/videos/${slug}/${itemOf(id).approved}`)} alt={id} title={`Also in this take: painting ${id}`} loading="lazy" />
+                      : <div key={id} className="faint small">{id} (not approved)</div>)}</td>
                   {oneTake && <td className="small">{row.nextApproved
                     ? <img className="sb-thumb" src={media(`art/videos/${slug}/${row.nextApproved}`)} alt={`ends on ${row.next}`} title={`The clip ends on painting ${row.next}`} loading="lazy" />
                     : <span className="faint">{row.next ? `${row.next} (not approved)` : "no transition"}</span>}
                     {row.transition && <div><span className="badge plain">{row.transition}</span></div>}</td>}
-                  <td><code>{row.id}</code></td>
+                  <td><code>{row.take ? row.take.ids.join(" + ") : row.id}</code></td>
                   <td className="small" style={{ maxWidth: 420 }}>
                     {row.animate ?? <em className="faint">{writingBriefs ? "Writing the brief…" : "No brief yet: use Write briefs above, or Edit brief."}</em>}
                     <div><button className="small" onClick={() => setBrief({ id: row.id, scene: row.scenes[0], text: row.animate ?? "" })}>Edit brief</button></div>
@@ -411,10 +417,11 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                   <button className="small right" title="Open full screen; ‹ › step through the clips" onClick={() => setZoom({ src: media(c.path, c.mtime), list: clips.map((x) => media(x.path, x.mtime)) })}>⤢ Open</button></div>
                 {oneTake && (() => {
                   // one take: each clip is a transition between two paintings; show the pair it must join
-                  const it = (plan?.items ?? []).find((i: any) => new RegExp(`^clip-scene-${i.id}(?:-v\\d+)*\\.mp4$`, "i") /* plan ids are [0-9a-z-] only (schema) */.test(c.file));
+                  const it = (plan?.items ?? []).find((i: any) => !i.inTake && new RegExp(`^clip-scene-${i.id}(?:-v\\d+)*\\.mp4$`, "i") /* plan ids are [0-9a-z-] only (schema) */.test(c.file));
                   return it?.approved ? (
                     <div className="row small" style={{ gap: 6 }} title="One take: this clip starts on the first painting and must land on the second">
                       <img className="sb-thumb" src={media(`art/videos/${slug}/${it.approved}`)} alt={`from ${it.id}`} loading="lazy" />
+                      {it.take && it.take.ids.slice(1).map((id: string) => itemOf(id)?.approved ? <Fragment key={id}><span>→</span><img className="sb-thumb" src={media(`art/videos/${slug}/${itemOf(id).approved}`)} alt={id} loading="lazy" /></Fragment> : null)}
                       <span>→</span>
                       {it.nextApproved ? <img className="sb-thumb" src={media(`art/videos/${slug}/${it.nextApproved}`)} alt={`to ${it.next}`} loading="lazy" /> : <span className="faint">{it.next ?? "?"}</span>}
                       {it.transition && <span className="badge plain">{it.transition}</span>}

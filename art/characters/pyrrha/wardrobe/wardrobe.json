@@ -1,0 +1,18 @@
+{
+  "character": "pyrrha",
+  "sheet": "pyrrha-wardrobe-v1.png",
+  "made": "2026-12-17, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / deucalion-flood, history Evd2X9adWCJXuraZvyn6, resource hR9GmpMVBpNJABwW4ETR",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (10 pieces), named copies in items/",
+  "items": {
+    "peplos-saffron": { "file": "items/peplos-saffron.png", "kind": "garment", "set": "everyday", "description": "Ankle-length sleeveless peplos of warm saffron-yellow wool, folded-over top flap, narrow russet-brown hem border", "basis": "design choice (the plan dresses her in it in paintings 2, 5-8); Ovid gives no dress, only that she loosed her robe (Met. 1.497-1.498, 1.517-1.518)" },
+    "girdle-russet": { "file": "items/girdle-russet.png", "kind": "accessory", "set": "everyday", "description": "Braided russet-brown wool girdle cord with tasselled ends", "basis": "Ovid Met. 1.497-1.498 (S1): 'ungird your robes'; its look is a design choice" },
+    "shawl-russet": { "file": "items/shawl-russet.png", "kind": "garment", "set": "everyday", "description": "Small rectangular russet-brown wool shoulder shawl", "basis": "design choice" },
+    "chiton-olive": { "file": "items/chiton-olive.png", "kind": "garment", "set": "travel", "description": "Long-sleeved ankle-length chiton of dark olive-green wool, plain", "basis": "design choice" },
+    "cloak-oxblood": { "file": "items/cloak-oxblood.png", "kind": "garment", "set": "travel", "description": "Hooded ankle-length travelling cloak of dark oxblood-red wool, hood up on the sheet, plain", "basis": "design choice" },
+    "sandal-1": { "file": "items/sandal-1.png", "kind": "footwear", "set": "travel", "description": "Plain brown leather sandal with thin straps (one of a pair)", "basis": "design choice" },
+    "sandal-2": { "file": "items/sandal-2.png", "kind": "footwear", "set": "travel", "description": "Plain brown leather sandal with thin straps (one of a pair)", "basis": "design choice" },
+    "veil-mantle-grey": { "file": "items/veil-mantle-grey.png", "kind": "garment", "set": "shared", "description": "Large fringed veil-mantle of undyed grey wool, worn over the head (came out a paler silver-grey than asked)", "basis": "Ovid Met. 1.497, 1.517 (S1): 'veil your brows' / 'veiled their heads'; the grey wool is a design choice (painting 7)" },
+    "pin-bronze-1": { "file": "items/pin-bronze-1.png", "kind": "jewellery", "set": "shared", "description": "Plain bronze dress pin with a round disc head (one of a pair, for the peplos shoulders)", "basis": "design choice" },
+    "pin-bronze-2": { "file": "items/pin-bronze-2.png", "kind": "jewellery", "set": "shared", "description": "Plain bronze dress pin with a round disc head (one of a pair)", "basis": "design choice" }
+  }
+}

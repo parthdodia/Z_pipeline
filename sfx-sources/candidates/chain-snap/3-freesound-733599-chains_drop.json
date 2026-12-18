@@ -1,0 +1,43 @@
+{
+  "target": "chain-snap",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/chain-snap/3-freesound-733599-chains_drop.wav",
+  "seconds": 1.05,
+  "cut": "event at 6.1 s, 1.1 s long",
+  "source": {
+    "title": "Freesound 733599: chains_drop",
+    "query": "chain drop",
+    "queryIndex": 2,
+    "rank": 22,
+    "seconds": 8.3,
+    "page": "https://freesound.org/people/C_Sander/sounds/733599/",
+    "url": "https://cdn.freesound.org/previews/733/733599_2853872-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "C_Sander",
+    "credit": null,
+    "downloads": 119,
+    "rating": 4.5,
+    "ratings": 4,
+    "tags": [
+      "chains",
+      "drop",
+      "hit",
+      "impact",
+      "iron",
+      "metal",
+      "metalic",
+      "swing"
+    ],
+    "description": "Chains folley pack I recorded for one of my short films. Recorded with Azden shotgun mic.",
+    "source": "freesound",
+    "target": "chain-snap",
+    "file": "freesound-733599-chains_drop.ogg",
+    "downloadedAt": "2026-12-14T20:16:46.457Z",
+    "sha256": "93e3de643f4208b8a0bbd73190f00b5e5692b4d667e3dd451889f212c67a100f"
+  }
+}

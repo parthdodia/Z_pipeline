@@ -16,6 +16,7 @@
 import { AbsoluteFill, Freeze, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Theme, Visual } from "../types";
 import { Painting, SceneTitle, type PaintingVisual } from "../paintings/Painting";
+import { HOOK_TEXT_SEC } from "../HookText";
 import { snapPulse, type RunCamera } from "../camera";
 
 export type ClipVisual = Extract<Visual, { type: "clip" }> & { src: string; clipSec: number };
@@ -159,7 +160,7 @@ export const Clip = ({ visual, theme, frames, runOffset, runFrames, fadeIn, fade
       )}
       {/* same gentle vignette as the painting shader (which draws its own under a lead painting) */}
       <AbsoluteFill style={{ opacity: clipIn, background:"radial-gradient(ellipse 75% 60% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.22) 100%)" }} />
-      <SceneTitle title={visual.title} caption={visual.caption} theme={theme} position={visual.textPosition} />
+      <SceneTitle title={visual.title} caption={visual.caption} theme={theme} position={visual.textPosition} afterSec={visual.hook ? HOOK_TEXT_SEC : 0} />
     </AbsoluteFill>
   );
 };

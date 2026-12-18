@@ -9,7 +9,24 @@ text stays gold, serif, spaced. The Bronze look below is the earlier Hanuman sty
 The Bronze look (see the style board): every figure is a bronze statue lit by a light that
 sweeps across it; backgrounds are near-black; type is gold, serif, spaced.
 
+## Camera: one take (owner, 2026-12-15; config `format.camera` `"one-take"`)
+- For videos planned from 2026-12-15; videos made before keep the drift camera (config `format.videoLimits`).
+- The whole video is one continuous take: one clip per painting, each travelling from its painting to the next
+  (doorway, push into an eye, pull-out reveal, match cut), and the last clip back to the first painting.
+  Paintings are planned as a sequence, each reachable from the one before.
+- Every transition passes through a bridge: one thing fills the whole frame (a face, a blade, a flame, a robe, a
+  wave) and the next painting opens on its match, large in frame, so the change hides inside it. For example one god's face becoming another's, a sword's swing wiping to the battlefield.
+  Vary the kind from one transition to the next.
+- The camera holds, makes one fast move on an action word of the narration, and holds again; on a painting the hold
+  is a slow push toward the subject with depth. Each clip turns into the next painting on the next scene's first
+  word. No jolts: every move eases in and out.
+- Details: `niches/gods-doomsday/style-sheet.md` (the model), the storyboard and art skills.
+
 ## Hook
+- **Screen hook (pipeline v3.1, owner 2026-12-16; new videos):** 3-6 words in large white capitals with a gold rule,
+  a little above the middle, on from the first frame for 3 s; the word captions and the first scene's label start
+  after it. A paradox, never the title, never the spoken words. Painting 1 opens close on a face, an eye or an
+  impossible object (`plan.opener`), and the loop brings it back with one change (`plan.loopShift`).
 - One line, figure on screen, no on-screen text except a single word or short title.
 
 ## Pacing

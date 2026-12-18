@@ -1,0 +1,571 @@
+{
+  "mythology": "greek",
+  "note": "Shared wardrobe library (owner, 2026-12-17; art/README.md \"Wardrobe library\"). A plan's wear names an item as \"greek/<id>\". files are relative to this folder; a pair has two. from: the character wardrobe item it was copied from.",
+  "items": {
+    "belt-bronze": {
+      "folder": "clothing",
+      "files": [
+        "clothing/belt-bronze.png"
+      ],
+      "description": "Plain flat bronze belt",
+      "basis": "design choice, from her v1/v2 sheets",
+      "from": [
+        "athena/belt-bronze"
+      ]
+    },
+    "belt-leather": {
+      "folder": "clothing",
+      "files": [
+        "clothing/belt-leather.png"
+      ],
+      "description": "Plain dark-brown leather belt with a simple bronze buckle",
+      "basis": "Ovid Met. 1.497-1.498 (S1): 'ungird your robes'; its look is a design choice",
+      "outfit": "everyday",
+      "from": [
+        "deucalion/belt-leather"
+      ]
+    },
+    "chiton-cream-linen": {
+      "folder": "clothing",
+      "files": [
+        "clothing/chiton-cream-linen.png"
+      ],
+      "description": "Ankle-length finely pleated chiton of bleached cream-white linen, short sleeves",
+      "basis": "Apollodorus 1.7.2 (S2): he reigned in the regions about Phthia; the dress is a design choice",
+      "outfit": "ruler",
+      "from": [
+        "deucalion/chiton-cream-linen"
+      ]
+    },
+    "chiton-olive": {
+      "folder": "clothing",
+      "files": [
+        "clothing/chiton-olive.png"
+      ],
+      "description": "Long-sleeved ankle-length chiton of dark olive-green wool, plain",
+      "basis": "design choice",
+      "outfit": "travel",
+      "from": [
+        "pyrrha/chiton-olive"
+      ]
+    },
+    "cloak-bronze-gold": {
+      "folder": "clothing",
+      "files": [
+        "clothing/cloak-bronze-gold.png"
+      ],
+      "description": "Bronze-gold cloak with a darker bronze wave-pattern border and a round gold brooch at the collar (came out shoulder-to-knee, cape-like, not long)",
+      "basis": "design choice from the approved storyboard plan (painting 1: 'bronze-gold sea-wind in his cloak'); the texts give no clothing",
+      "outfit": "court",
+      "from": [
+        "minos/cloak-bronze-gold"
+      ]
+    },
+    "cloak-oxblood": {
+      "folder": "clothing",
+      "files": [
+        "clothing/cloak-oxblood.png"
+      ],
+      "description": "Hooded ankle-length travelling cloak of dark oxblood-red wool, hood up on the sheet, plain",
+      "basis": "design choice",
+      "outfit": "travel",
+      "from": [
+        "pyrrha/cloak-oxblood"
+      ]
+    },
+    "girdle-russet": {
+      "folder": "clothing",
+      "files": [
+        "clothing/girdle-russet.png"
+      ],
+      "description": "Braided russet-brown wool girdle cord with tasselled ends",
+      "basis": "Ovid Met. 1.497-1.498 (S1): 'ungird your robes'; its look is a design choice",
+      "outfit": "everyday",
+      "from": [
+        "pyrrha/girdle-russet"
+      ]
+    },
+    "himation-madder": {
+      "folder": "clothing",
+      "files": [
+        "clothing/himation-madder.png"
+      ],
+      "description": "Himation of deep madder-red wool with a black Greek meander border",
+      "basis": "design choice",
+      "outfit": "ruler",
+      "from": [
+        "deucalion/himation-madder"
+      ]
+    },
+    "himation-storm-blue": {
+      "folder": "clothing",
+      "files": [
+        "clothing/himation-storm-blue.png"
+      ],
+      "description": "Heavy himation of deep storm-blue wool with a darker indigo border, no gold (the garment on his v1 sheet)",
+      "basis": "design choice, carried over from zeus-sheet-v1 (pandora video)",
+      "outfit": "olympian",
+      "from": [
+        "zeus/himation-storm-blue"
+      ]
+    },
+    "mantle-blue": {
+      "folder": "clothing",
+      "files": [
+        "clothing/mantle-blue.png"
+      ],
+      "description": "Large draped mantle (himation), deep sea-blue wool, thin gold border",
+      "basis": "design choice (new)",
+      "from": [
+        "athena/mantle-blue"
+      ]
+    },
+    "peplos-olive": {
+      "folder": "clothing",
+      "files": [
+        "clothing/peplos-olive.png"
+      ],
+      "description": "Ankle-length sleeveless peplos, soft olive-green, narrow gold key-pattern hem border",
+      "basis": "design choice, carried over from her v1/v2 sheets; the olive green echoes Ovid's olive (her tree) in Met. 6",
+      "from": [
+        "athena/peplos-olive"
+      ]
+    },
+    "peplos-saffron": {
+      "folder": "clothing",
+      "files": [
+        "clothing/peplos-saffron.png"
+      ],
+      "description": "Ankle-length sleeveless peplos of warm saffron-yellow wool, folded-over top flap, narrow russet-brown hem border",
+      "basis": "design choice (the plan dresses her in it in paintings 2, 5-8); Ovid gives no dress, only that she loosed her robe (Met. 1.497-1.498, 1.517-1.518)",
+      "outfit": "everyday",
+      "from": [
+        "pyrrha/peplos-saffron"
+      ]
+    },
+    "robe-crimson": {
+      "folder": "clothing",
+      "files": [
+        "clothing/robe-crimson.png"
+      ],
+      "description": "Long royal robe of deep crimson-red wool, short sleeves, narrow woven gold border at neck, sleeves and hem (came out about calf-length)",
+      "basis": "design choice from the approved storyboard plan (paintings 1, 3, 5: 'a long deep-red robe'); the texts give no clothing",
+      "outfit": "court",
+      "from": [
+        "minos/robe-crimson"
+      ]
+    },
+    "shawl-russet": {
+      "folder": "clothing",
+      "files": [
+        "clothing/shawl-russet.png"
+      ],
+      "description": "Small rectangular russet-brown wool shoulder shawl",
+      "basis": "design choice",
+      "outfit": "everyday",
+      "from": [
+        "pyrrha/shawl-russet"
+      ]
+    },
+    "traveller-cloak-brown": {
+      "folder": "clothing",
+      "files": [
+        "clothing/traveller-cloak-brown.png"
+      ],
+      "description": "Rough hooded ankle-length travelling cloak of undyed mid-brown wool, hood down, plain wooden toggle",
+      "basis": "Ovid Met. 1.280-1.315 (S1): he came down disguised in human form; the cloak is a design choice (the plan's disguise for painting 3)",
+      "outfit": "disguise",
+      "from": [
+        "zeus/traveller-cloak-brown"
+      ]
+    },
+    "tunic-coarse-grey-brown": {
+      "folder": "clothing",
+      "files": [
+        "clothing/tunic-coarse-grey-brown.png"
+      ],
+      "description": "Coarse short-sleeved knee-length tunic of plain grey-brown wool, no border",
+      "basis": "design choice (a plain mortal's dress for the disguise)",
+      "outfit": "disguise",
+      "from": [
+        "zeus/tunic-coarse-grey-brown"
+      ]
+    },
+    "tunic-undyed-wool": {
+      "folder": "clothing",
+      "files": [
+        "clothing/tunic-undyed-wool.png"
+      ],
+      "description": "Rough short-sleeved knee-length tunic of undyed oatmeal-cream wool, coarse weave, no border",
+      "basis": "design choice (the plan dresses him in it in paintings 2, 5-8); Ovid gives no dress, only that they loosed their robes (Met. 1.517-1.518)",
+      "outfit": "everyday",
+      "from": [
+        "deucalion/tunic-undyed-wool"
+      ]
+    },
+    "tunic-war-wine-red": {
+      "folder": "clothing",
+      "files": [
+        "clothing/tunic-war-wine-red.png"
+      ],
+      "description": "Short war tunic of dark wine-red linen, short sleeves, plain bronze-brown border",
+      "basis": "design choice; Minos made war on Athens and was 'master of the sea' [S1 3.15.8], no armour or clothing described",
+      "outfit": "battle",
+      "from": [
+        "minos/tunic-war-wine-red"
+      ]
+    },
+    "veil-mantle-grey": {
+      "folder": "clothing",
+      "files": [
+        "clothing/veil-mantle-grey.png"
+      ],
+      "description": "Large fringed veil-mantle of undyed mid-grey wool, worn over the head",
+      "basis": "Ovid Met. 1.497, 1.517 (S1): 'veil your brows' / 'veiled their heads'; the grey wool is a design choice (painting 7)",
+      "from": [
+        "deucalion/veil-mantle-grey"
+      ]
+    },
+    "cuirass-bronze": {
+      "folder": "armour",
+      "files": [
+        "armour/cuirass-bronze.png"
+      ],
+      "description": "Bronze muscle cuirass with a hanging skirt of dark leather strips with bronze studs",
+      "basis": "design choice (his war on Athens [S1 3.15.8]); no armour in the texts opened",
+      "outfit": "battle",
+      "from": [
+        "minos/cuirass-bronze"
+      ]
+    },
+    "helmet-crested-crimson": {
+      "folder": "armour",
+      "files": [
+        "armour/helmet-crested-crimson.png"
+      ],
+      "description": "Bronze helmet with long cheek-pieces and a tall dark crimson horsehair crest",
+      "basis": "design choice (his war on Athens [S1 3.15.8]); no helmet in the texts opened",
+      "outfit": "battle",
+      "from": [
+        "minos/helmet-crested"
+      ]
+    },
+    "helmet-crested-green": {
+      "folder": "armour",
+      "files": [
+        "armour/helmet-crested-green.png"
+      ],
+      "description": "Bronze Greek helmet, tall deep-green horsehair crest; came out as a closed Corinthian helmet (covers the face when worn down)",
+      "basis": "Ovid Met. 6 tapestry: 'a helmet on her head'; type and crest are design choices",
+      "from": [
+        "athena/helmet-crested"
+      ]
+    },
+    "shield-bronze-waves": {
+      "folder": "armour",
+      "files": [
+        "armour/shield-bronze-waves.png"
+      ],
+      "description": "Round bronze shield, raised rim, embossed rings of stylised sea waves",
+      "basis": "design choice; the wave rings nod to 'master of the sea' [S1 3.15.8]",
+      "outfit": "battle",
+      "from": [
+        "minos/shield-bronze-waves"
+      ]
+    },
+    "shield-round": {
+      "folder": "armour",
+      "files": [
+        "armour/shield-round.png"
+      ],
+      "description": "Large round plain polished bronze shield, raised rim, no emblem",
+      "basis": "Ovid Met. 6 tapestry: 'bearing a shield'; look is a design choice",
+      "from": [
+        "athena/shield-round"
+      ]
+    },
+    "knife-iron": {
+      "folder": "weapons",
+      "files": [
+        "weapons/knife-iron.png"
+      ],
+      "description": "Plain iron knife in a simple leather sheath",
+      "basis": "design choice",
+      "from": [
+        "deucalion/knife-iron"
+      ]
+    },
+    "spear": {
+      "folder": "weapons",
+      "files": [
+        "weapons/spear.png"
+      ],
+      "description": "Long spear, ash-wood shaft, leaf-shaped bronze point",
+      "basis": "Ovid Met. 6 tapestry: 'in her hand a lance, sharp-pointed'; look is a design choice",
+      "from": [
+        "athena/spear"
+      ]
+    },
+    "sword-bronze": {
+      "folder": "weapons",
+      "files": [
+        "weapons/sword-bronze.png"
+      ],
+      "description": "Bronze short sword with a gold hilt, sheathed in a dark-red leather scabbard with a gold chape, on a leather shoulder strap",
+      "basis": "design choice (a king and war leader [S1 3.15.8]); no weapon in the texts opened",
+      "from": [
+        "minos/sword-bronze"
+      ]
+    },
+    "armband-bronze": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/armband-bronze-1.png",
+        "jewellery/armband-bronze-2.png"
+      ],
+      "description": "Plain bronze upper-arm band (one of a pair)",
+      "basis": "design choice, from her v1/v2 sheets",
+      "from": [
+        "athena/armband-1",
+        "athena/armband-2"
+      ]
+    },
+    "armband-iron": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/armband-iron.png"
+      ],
+      "description": "Plain wide dark-iron upper-arm band, no ornament",
+      "basis": "design choice, carried over from zeus-sheet-v1",
+      "from": [
+        "zeus/armband-iron"
+      ]
+    },
+    "pin-bronze": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/pin-bronze-1.png",
+        "jewellery/pin-bronze-2.png"
+      ],
+      "description": "Plain bronze dress pin with a round disc head (one of a pair, for the peplos shoulders)",
+      "basis": "design choice",
+      "from": [
+        "pyrrha/pin-bronze-1",
+        "pyrrha/pin-bronze-2"
+      ]
+    },
+    "crown-gold-circlet": {
+      "folder": "headwear",
+      "files": [
+        "headwear/crown-gold-circlet.png"
+      ],
+      "description": "Narrow circlet of hammered gold with a row of small pointed gold leaves",
+      "basis": "design choice from the approved storyboard plan (paintings 1, 3, 5: 'crowned', 'gold circlet'); king of Crete [S1 3.1.2-3.1.3], but no text opened names a crown",
+      "outfit": "court",
+      "from": [
+        "minos/crown-gold-circlet"
+      ]
+    },
+    "fillet-bronze": {
+      "folder": "headwear",
+      "files": [
+        "headwear/fillet-bronze.png"
+      ],
+      "description": "Plain narrow bronze head fillet, no jewels",
+      "basis": "design choice (a ruler's simple mark, S2 1.7.2)",
+      "outfit": "ruler",
+      "from": [
+        "deucalion/fillet-bronze"
+      ]
+    },
+    "wreath-laurel": {
+      "folder": "headwear",
+      "files": [
+        "headwear/wreath-laurel.png"
+      ],
+      "description": "Round wreath of fresh green laurel and olive leaves tied with a thin red ribbon",
+      "basis": "[S1 3.15.7] at the sacrifice on Paros 'he threw away the garland from his head'; plan painting 2-prayer: 'a wreath of green leaves'; leaf kind is a design choice",
+      "from": [
+        "minos/wreath-laurel"
+      ]
+    },
+    "sandal-leather": {
+      "folder": "footwear",
+      "files": [
+        "footwear/sandal-leather-1.png",
+        "footwear/sandal-leather-2.png"
+      ],
+      "description": "Plain brown strapped leather sandal (one of a pair)",
+      "basis": "design choice",
+      "outfit": "everyday",
+      "from": [
+        "deucalion/sandal-1",
+        "deucalion/sandal-2"
+      ]
+    },
+    "libation-bowl": {
+      "folder": "props",
+      "files": [
+        "props/libation-bowl.png"
+      ],
+      "description": "Shallow round bronze libation bowl on a low foot",
+      "basis": "Minos sacrifices to Poseidon [S1 3.1.3] and on Paros [S1 3.15.7]; plan painting 2-prayer: 'a priest's bronze bowl' on the altar; look is a design choice",
+      "from": [
+        "minos/libation-bowl"
+      ]
+    },
+    "oar": {
+      "folder": "props",
+      "files": [
+        "props/oar.png"
+      ],
+      "description": "Long plain weathered wooden boat oar with a narrow flat blade",
+      "basis": "Ovid Met. 1.419 (S1): they arrive 'in a small and fragile boat'; the oar is a design choice",
+      "from": [
+        "deucalion/oar"
+      ]
+    },
+    "sceptre": {
+      "folder": "props",
+      "files": [
+        "props/sceptre.png"
+      ],
+      "description": "Long royal sceptre of dark polished wood with a gold band at the base and a round gold finial (very thin at this scale)",
+      "basis": "design choice (king and lawgiver [S1 3.1.2]); no sceptre in the texts opened",
+      "from": [
+        "minos/sceptre"
+      ]
+    },
+    "sceptre-ivory": {
+      "folder": "props",
+      "files": [
+        "props/sceptre-ivory.png"
+      ],
+      "description": "Long straight polished ivory sceptre with a plain rounded knob, no eagle, no gold",
+      "basis": "Ovid Met. 1.237-1.240 (S1): enthroned high, leaning on his ivory sceptre; its look is a design choice",
+      "outfit": "olympian",
+      "from": [
+        "zeus/sceptre-ivory"
+      ]
+    },
+    "shuttle-boxwood": {
+      "folder": "props",
+      "files": [
+        "props/shuttle-boxwood.png"
+      ],
+      "description": "Slender pale boxwood weaving shuttle, pointed at both ends, bobbin of thread",
+      "basis": "Ovid Met. 6: 'with her boxwood shuttle in her hand, struck the unhappy mortal on her head' (scene 6 only)",
+      "from": [
+        "athena/shuttle-boxwood"
+      ]
+    },
+    "water-skin": {
+      "folder": "props",
+      "files": [
+        "props/water-skin.png"
+      ],
+      "description": "Plain leather water skin with a wooden stopper and a cord strap",
+      "basis": "design choice",
+      "from": [
+        "deucalion/water-skin"
+      ]
+    },
+    "back-cloth-sea-blue": {
+      "folder": "tack",
+      "files": [
+        "tack/back-cloth-sea-blue.png"
+      ],
+      "description": "Ceremonial back-cloth of deep sea-blue wool with a gold wave-pattern border and gold tassels at the corners",
+      "basis": "design choice; sea-blue and waves for the sea god who sent it 'from the depths' [S1 3.1.3]",
+      "outfit": "offering",
+      "from": [
+        "poseidon-s-bull/back-cloth-sea-blue"
+      ]
+    },
+    "collar-bell": {
+      "folder": "tack",
+      "files": [
+        "tack/collar-bell.png"
+      ],
+      "description": "Wide dark-brown leather neck collar with a round bronze cattle bell",
+      "basis": "design choice (a herd animal [S1 3.1.3])",
+      "outfit": "herd",
+      "from": [
+        "poseidon-s-bull/collar-bell"
+      ]
+    },
+    "fillets-red-white": {
+      "folder": "tack",
+      "files": [
+        "tack/fillets-red-white.png"
+      ],
+      "description": "Band of twisted red and white wool with long red and white ribbons, to tie between the horns",
+      "basis": "design choice suiting a Greek sacrificial victim (the promise to sacrifice it [S1 3.1.3]); no text about fillets was opened this session",
+      "outfit": "offering",
+      "from": [
+        "poseidon-s-bull/fillets-red-white"
+      ]
+    },
+    "garland-white-flowers": {
+      "folder": "tack",
+      "files": [
+        "tack/garland-white-flowers.png"
+      ],
+      "description": "Thick neck garland of white flowers and dark green leaves, open ring",
+      "basis": "design choice (offering dress; promise to sacrifice [S1 3.1.3])",
+      "outfit": "offering",
+      "from": [
+        "poseidon-s-bull/garland-white-flowers"
+      ]
+    },
+    "halter-rope": {
+      "folder": "tack",
+      "files": [
+        "tack/halter-rope.png"
+      ],
+      "description": "Cattle halter of thick braided pale hemp rope, laid open in the shape it takes on a bull's head",
+      "basis": "[S1 3.1.3] 'he sent the bull to the herds'; look is a design choice",
+      "outfit": "herd",
+      "from": [
+        "poseidon-s-bull/halter-rope"
+      ]
+    },
+    "horn-sheath-gold": {
+      "folder": "tack",
+      "files": [
+        "tack/horn-sheath-gold-1.png",
+        "tack/horn-sheath-gold-2.png"
+      ],
+      "description": "Hollow gold sheath for one horn tip, curved cone with ridged base (one of a pair)",
+      "basis": "design choice suiting a Greek sacrificial victim; Minos promised to sacrifice the bull [S1 3.1.3]. Gilded horns are a known Greek sacrificial custom, but no text about it was opened this session",
+      "outfit": "offering",
+      "from": [
+        "poseidon-s-bull/horn-sheath-gold-1",
+        "poseidon-s-bull/horn-sheath-gold-2"
+      ]
+    },
+    "lead-rope": {
+      "folder": "tack",
+      "files": [
+        "tack/lead-rope.png"
+      ],
+      "description": "Coiled lead rope of the same braided hemp, with a loop at the end (cut as a separate piece from the halter)",
+      "basis": "as halter-rope",
+      "outfit": "herd",
+      "from": [
+        "poseidon-s-bull/lead-rope"
+      ]
+    },
+    "nose-ring-bronze": {
+      "folder": "tack",
+      "files": [
+        "tack/nose-ring-bronze.png"
+      ],
+      "description": "Heavy round bronze nose ring with a square clasp",
+      "basis": "design choice (a kept bull [S1 2.5.7])",
+      "from": [
+        "poseidon-s-bull/nose-ring-bronze"
+      ]
+    }
+  }
+}

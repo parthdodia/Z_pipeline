@@ -139,8 +139,51 @@ function SeriesTune({ niche, s }: { niche: string; s: any }) {
   );
 }
 
+const WARDROBE_FOLDERS = ["clothing", "armour", "weapons", "jewellery", "headwear", "footwear", "props", "tack"];
+/** The shared wardrobe library (owner, 2026-12-17): items by mythology and folder; a plan names one as "<mythology>/<id>". */
+function WardrobeLibrary({ data, setZoom }: { data: any; setZoom: (z: Zoom) => void }) {
+  const libs: any[] = data.wardrobes ?? [];
+  const [myth, setMyth] = useState<string>(libs[0]?.mythology ?? "");
+  const [q, setQ] = useState("");
+  if (!libs.length) return <div className="empty">No wardrobe library yet (art/wardrobes/).</div>;
+  const lib = libs.find((l) => l.mythology === myth) ?? libs[0];
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = lib.items.filter((it: any) => words.every((w) => `${it.id} ${it.folder} ${it.outfit ?? ""} ${it.description}`.toLowerCase().includes(w)));
+  return (
+    <div className="col">
+      <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+        {libs.map((l) => <button key={l.mythology} className={`small ${l.mythology === lib.mythology ? "primary" : ""}`} onClick={() => setMyth(l.mythology)}>{l.mythology} ({l.items.length})</button>)}
+        <input placeholder="search (kilt, gold, bow…)" value={q} onChange={(e) => setQ(e.target.value)} style={{ minWidth: 220 }} />
+      </div>
+      <p className="small muted">Shared by every video. A plan dresses a figure with <code>"{lib.mythology}/&lt;id&gt;"</code> in <code>wear</code>; no wardrobe sheet or credits needed. Signature items stay in each character's own wardrobe (Characters tab).</p>
+      {WARDROBE_FOLDERS.map((f) => {
+        const items = shown.filter((it: any) => it.folder === f);
+        if (!items.length) return null;
+        const list = items.flatMap((it: any) => it.paths.map((p: string) => media(p)));
+        return (
+          <div key={f} className="panel">
+            <div className="panel-head"><h3>{f}</h3><span className="small muted">{items.length}</span></div>
+            <div className="row" style={{ flexWrap: "wrap", gap: 10 }}>
+              {items.map((it: any) => (
+                <div key={it.id} className="col" style={{ width: 120, gap: 2 }} title={`${it.description}${it.basis ? `\n${it.basis}` : ""}\nfrom ${it.from.join(", ")}`}>
+                  <div className="row" style={{ gap: 2 }}>
+                    {it.paths.map((p: string) => <img key={p} src={media(p)} alt={it.id} onClick={() => setZoom({ src: media(p), list })}
+                      style={{ width: it.paths.length > 1 ? 58 : 120, height: 100, objectFit: "contain", background: "#d8d0c4", borderRadius: 4, cursor: "zoom-in" }} />)}
+                  </div>
+                  <code className="small" style={{ wordBreak: "break-all" }}>{it.id}</code>
+                  {it.outfit && <span className="small faint">{it.outfit}</span>}
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 const TABS = [
-  { key: "characters", label: "Characters" }, { key: "niches", label: "Niches" }, { key: "music", label: "Music" },
+  { key: "characters", label: "Characters" }, { key: "wardrobes", label: "Wardrobe library" }, { key: "niches", label: "Niches" }, { key: "music", label: "Music" },
   { key: "sources", label: "Sources" }, { key: "finalcut", label: "FinalCut index" }, { key: "pronunciations", label: "Pronunciations" }, { key: "tests", label: "Test renders" },
 ];
 
@@ -180,6 +223,7 @@ export default function Library() {
           ))}
         </div>
       )}
+      {tab === "wardrobes" && <WardrobeLibrary data={data} setZoom={setZoom} />}
       {tab === "niches" && <Niches data={data} />}
       {tab === "music" && (
         <div className="col">

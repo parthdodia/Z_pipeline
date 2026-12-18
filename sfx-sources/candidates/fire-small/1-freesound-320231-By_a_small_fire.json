@@ -1,0 +1,38 @@
+{
+  "target": "fire-small",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/fire-small/1-freesound-320231-By_a_small_fire.wav",
+  "seconds": 12.0,
+  "cut": "loop of 12.0 s from 16.6 s",
+  "source": {
+    "title": "Freesound 320231: By a small fire",
+    "query": "small fire",
+    "queryIndex": 2,
+    "rank": 34,
+    "seconds": 32.1,
+    "page": "https://freesound.org/people/Kukensius/sounds/320231/",
+    "url": "https://cdn.freesound.org/previews/320/320231_3658619-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "Kukensius",
+    "credit": null,
+    "downloads": 2673,
+    "rating": 4.733333333333333,
+    "ratings": 30,
+    "tags": [
+      "burning",
+      "crackling",
+      "fire"
+    ],
+    "description": "Sound of a small fire in August evening",
+    "source": "freesound",
+    "target": "fire-small",
+    "file": "freesound-320231-By_a_small_fire.ogg",
+    "downloadedAt": "2026-12-14T20:14:26.028Z",
+    "sha256": "fd80225f9cee8b6b2133b2f2874dfa36624d5f02e2d0b1d69a241676dd8808c3"
+  }
+}

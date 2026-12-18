@@ -1,13 +1,14 @@
 {
   "name": "lore",
   "format": {
-    "minSec": 35,
-    "maxSec": 180,
+    "minSec": 40,
+    "maxSec": 55,
     "wordsPerSecond": 2.4,
     "style": "story",
     "beats": 10,
-    "wordsMin": 130,
-    "wordsMax": 190,
+    "wordsMin": 96,
+    "wordsMax": 118,
+    "retention": { "targetSec": 50, "maxHookWords": 12, "toleranceSec": 3, "longCut": { "maxSec": 60, "wordsMax": 128 } },
     "maxHookWords": 16,
     "endingShapes": [
       "Mirror",
@@ -23,7 +24,17 @@
     "maxSentenceWords": 22,
     "maxPaintings": 10,
     "maxClips": 10,
+    "camera": "one-take",
+    "videoLimits": {
+      "arachne": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." },
+      "hanuman-devotion": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." },
+      "kumbhakarna-loyalty": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." },
+      "pandora": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." },
+      "sleipnir": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." },
+      "the-minotaur": { "camera": "drift", "note": "Made before the one-take camera came to this niche (owner, 2026-12-15): keeps the drift camera." }
+    },
     "budgetCredits": 1200,
+    "takes": { "model": "vivix-w1", "mode": "element2video", "resolution": "720p", "paintings": 2, "seconds": 15, "credits": 90 },
     "visualTypes": [
       "text",
       "stat",
@@ -37,7 +48,8 @@
       "minSec": 35,
       "maxSec": 70,
       "wordsMin": 130,
-      "wordsMax": 160
+      "wordsMax": 160,
+      "retention": null
     }
   },
   "theme": {
@@ -95,6 +107,10 @@
       "videoVolume": 0.35,
       "captions": false
     }
+  },
+  "sfx": {
+    "auto": true,
+    "note": "Owner, 2026-12-14: sound effects in every video from now on (real CC0 recordings, added by Fill); the owner tweaks them in the Sounds panel under the Preview card."
   },
   "music": {
     "file": "niches/lore/music/lore-ambience.wav",

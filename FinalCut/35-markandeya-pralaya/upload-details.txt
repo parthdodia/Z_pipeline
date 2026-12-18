@@ -1,0 +1,98 @@
+THE LORE SCROLL - VIDEO 35: MARKANDEYA (The Gods' Doomsday series)
+Video file: markandeya-pralaya-v1.mp4 (this folder; 1080x1920; 55.8 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- Length is the sum of the voiced storyboard's scene durations (55.8 s, from the voice report). Check it against the upload screen. I did not open the MP4;
+  the only file in the folder is markandeya-pralaya-v1.mp4.
+- Every fact below comes from the approved fact sheet (`markandeya-pralaya.sources.md`): Vyasa, Mahabharata, Book 3 (Vana Parva), Markandeya-Samasya,
+  sections 187-188, tr. Kisari Mohan Ganguli (1896), Project Gutenberg #15474. The fact sheet is one page; I did not open the full passages for this kit,
+  so the retelling stays inside what the sheet says. Later Purana versions were not checked and are not used. Kalki is not mentioned.
+- Told as the Mahabharata tells it, with respect: the boy is the god Narayana, as Markandeya himself says. Nothing links the myth to anything in our world.
+- THUMBNAILS (retention kit): the vertical one is the video's first frame, painting 1 (the sage's face over the black water) with the screen hook
+  "A CHILD|SURVIVED THE|*END*" in Griffy fire. The 16:9 one is the same picture and words (the script makes both from one painting). The text sits over
+  the water and his chest; his face, eyes and the red horizon stay clear. Honest flag: the picture shows the old sage while the words say "a child"
+  (the screen hook the script approved; the child is the boy he finds). The approved backlog caption was `HE SAW|THE|*END*`, which fits the picture
+  better but no longer matches the opening frame's words; say so and I will remake both. Another option: scene 5 (the boy on the bough) with "THE BOY|IN THE|*TREE*".
+- TITLE: the hook as a question in fresh words (42 characters, the point in the first ~40, what a Short shows). The approved series title
+  "Markandeya: The Doomsday Witness" is the first alternative if you prefer it.
+- COMMENT CHOICE: "Alone on the endless water or inside the boy's world for centuries: which would you pick?" Both sides are on the fact sheet (stories 7 and 10).
+  It is the third line of the Instagram caption and the pinned comment on YouTube (pin it yourself after uploading).
+- HASHTAGS: Instagram has 8 (#TheLoreScroll, #Doomsday, #HinduDoomsday and #TheGodsDoomsday inside). The YouTube description has 3, as the retention kit
+  asks; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule), on the YouTube and Instagram title lines. Say if you would rather have a
+  wave 🌊 on both.
+- CHANNEL LINE: "| The Lore Scroll" on the YouTube title line as on the other kits. If this series goes out under its own name, change that phrase.
+- FILM LINK: none. Markandeya is not in the niche's `filmLink.episodes` (Norse episodes only), so the kit never names the film.
+- The closing quote is the fact sheet's quote (Vana Parva 3.187.20, Ganguli), the sage's own wonder at the boy; the video's last words ("Ages pass,
+  and once more") lead back into its first line (the loop), so they are not quoted.
+- VOICE: the voice report flags two words. Scene 5: "banyan bough" heard as "-banion bow". Scene 9: "Ages pass" heard as "Age is past", and that is the
+  line that makes the loop. Captions show the script's words either way. Listen to scenes 5 and 9 once more before uploading. The names Markandeya
+  ("MAAR-kun-day") and Narayana ("naa-RAA-yun") are approved.
+- MUSIC: the video's own score (Hindu style, composed in code by us; the sidecar has no `credit`, so no credit line is needed).
+- KIT OPTIONS (owner; niche config `publish`): no lore description (Shorts viewers rarely open it); the Instagram caption opens on a one-line hook.
+- The YouTube description and the Instagram caption are retold in fresh words from the fact sheet; `node scripts/publish/check_kit.mjs` was run on
+  this file (result in the run summary).
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (42 characters; the hook as a question, point in the first 40)
+Who Sat in a Tree After the World Drowned?
+
+Alternatives
+- Markandeya: The Doomsday Witness   (the approved series title)
+- The Last Man Alive When the Universe Ended
+- What Did Markandeya Find Inside a Boy?   (matches the thumbnail's angle)
+
+DESCRIPTION
+📜 Markandeya — The Doomsday Witness | The Lore Scroll
+
+Lore:
+Markandeya is the sage who has watched many thousands of ages pass, so it is easy to picture him seeing the end from some safe place. Yet what's often overlooked is that there is none: the Mahabharata has him tell King Yudhishthira how he wandered the ruined world himself, with nowhere to rest, until he met a child.
+
+When the Kali age runs out, a long drought empties the land, and seven Suns rise to drain every river and sea. The fire Samvartaka, fanned by the wind, scorches the earth and the worlds beneath it and takes gods, Asuras, Yakshas and Snakes with it. Then clouds like herds of elephants, laced with lightning, pour for twelve years, the ocean breaks past its shores, the mountains split and the Earth goes under. Only the exhausted sage is left, until he spots a vast banyan in the flood and, far along a branch, a boy with a lotus-fair face who asks him to rest inside his body. Within, Markandeya finds cities, the Ganga and the Yamuna, the sun and moon, Himavat and Meru, and every god, and he roams there for many centuries without reaching its end. When he begs the god's protection, a gust carries him out, and the smiling boy, in yellow robes, names himself Narayana: he sleeps as a child until Brahma wakes, and then creates everything anew.
+
+"How doth this boy alone sit here when the world itself hath been destroyed?" (Vana Parva 3.187.20, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Book 3 (Vana Parva), Markandeya-Samasya, sections 187-188, tr. Kisari Mohan Ganguli (1896).
+
+#Markandeya #HinduMythology #TheGodsDoomsday
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Markandeya, Markandeya and Narayana, Markandeya pralaya, Narayana, Mahabharata, Vana Parva, Hindu mythology, Indian epics, Hindu doomsday, The Gods' Doomsday, Doomsday, doomsday myth, end of the world myth, boy on the banyan tree, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Alone on the endless water or inside the boy's world for centuries: which would you pick?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: The Gods' Doomsday (if you keep one)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Who is the child waiting on a branch after the whole world has gone under the water?
+
+📜 Markandeya — The Doomsday Witness
+
+Alone on the endless water or inside the boy's world for centuries: which would you pick?
+
+In the Mahabharata, Markandeya is the one man who outlasts the end: drought, seven Suns, a wind-fed fire and twelve years of rain leave nothing but open water. Then he finds a boy on a banyan branch who lets him rest inside his body, where he meets every land, river and god and roams for centuries without finding an edge. A gust puts him back outside, and the boy, smiling, says he is Narayana, who sleeps as a child until Brahma wakes and then makes it all anew.
+
+"How doth this boy alone sit here when the world itself hath been destroyed?" (Vana Parva 3.187.20, tr. Ganguli)
+
+📜 Mahabharata, Vana Parva (Ganguli tr.).
+
+#Markandeya #HinduMythology #TheGodsDoomsday #Doomsday #HinduDoomsday #Mahabharata #Narayana #TheLoreScroll

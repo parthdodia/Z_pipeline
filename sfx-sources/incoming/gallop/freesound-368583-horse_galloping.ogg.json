@@ -1,0 +1,31 @@
+{
+  "title": "Freesound 368583: horse_galloping.wav",
+  "query": "horse gallop",
+  "queryIndex": 0,
+  "rank": 10,
+  "seconds": 32.6,
+  "page": "https://freesound.org/people/telezon/sounds/368583/",
+  "url": "https://cdn.freesound.org/previews/368/368583_5492735-hq.ogg",
+  "mime": "audio/ogg",
+  "quality": "Freesound HQ preview (OGG)",
+  "licence": "cc0",
+  "licenceName": "CC0 1.0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "pdTemplates": [],
+  "author": "telezon",
+  "credit": null,
+  "downloads": 4315,
+  "rating": 4.363636363636363,
+  "ratings": 44,
+  "tags": [
+    "gallop",
+    "galloping",
+    "horse"
+  ],
+  "description": "Horse galloping in the countryside. Foley , made from scratch",
+  "source": "freesound",
+  "target": "gallop",
+  "file": "freesound-368583-horse_galloping.ogg",
+  "downloadedAt": "2026-12-14T20:15:15.116Z",
+  "sha256": "941f2633c4bd4a971cb54bb1cb1ff7ff5e356d379069897f5bcec673e1c2adae"
+}

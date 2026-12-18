@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-12-14",
+  "names": {
+    "Loki": {
+      "say": "LOH-kee",
+      "ipa": "/ˈloʊki/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Old Norse trickster god; Wiktionary gives US /ˈloʊki/ and UK /ˈləʊki/ and Dictionary.com gives [loh-kee], so English says LOH-kee (Old Norse /ˈlo.kɪ/ is close to it).",
+      "sources": [
+        { "title": "Wiktionary: Loki", "url": "https://en.wiktionary.org/wiki/Loki" },
+        { "title": "Dictionary.com: Loki", "url": "https://www.dictionary.com/browse/loki" }
+      ]
+    },
+    "Hoder": {
+      "say": "HOH-der",
+      "ipa": "/ˈhoʊdɚ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Blind Norse god (Old Norse Hǫðr, said roughly [ˈhɔðz̠] with a 'th' sound); only Wiktionary's Höðr entry gives an English reading (US /ˈhoʊdɚ/ or /ˈhɑdɚ/, UK /ˈhəʊdə/), and Wikipedia says English speakers say it in an ad hoc way, so HOH-der is the likeliest but not confirmed by a second source.",
+      "sources": [
+        { "title": "Wiktionary: Höðr", "url": "https://en.wiktionary.org/wiki/H%C3%B6%C3%B0r" },
+        { "title": "Wikipedia: Höðr", "url": "https://en.wikipedia.org/wiki/H%C3%B6%C3%B0r" }
+      ]
+    },
+    "Balder": {
+      "say": "BAWL-der",
+      "ipa": "/ˈbɔl dər/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Norse god of light (Old Norse Baldr); Dictionary.com gives [bawl-der] (US /ˈbɔl dər/, UK /ˈbɔːldə/) and Encyclopedia.com gives BAWL-der, but a search summary (page not opened) says norse-mythology.org prefers BALD-er, so the vowel is worth a listen.",
+      "sources": [
+        { "title": "Dictionary.com: balder", "url": "https://www.dictionary.com/browse/balder" },
+        { "title": "Encyclopedia.com: Balder", "url": "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/balder" }
+      ]
+    },
+    "Thor": {
+      "say": "THOR",
+      "ipa": "/θɔː/",
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Norse thunder god; Wiktionary gives UK /θɔː/ and US /θoɹ/ and Dictionary.com gives [thawr], which is how an ordinary English reading of the spelling sounds.",
+      "sources": [
+        { "title": "Wiktionary: Thor", "url": "https://en.wiktionary.org/wiki/Thor" },
+        { "title": "Dictionary.com: Thor", "url": "https://www.dictionary.com/browse/thor" }
+      ]
+    },
+    "Sigyn": {
+      "say": "SEE-gin",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Loki's loyal wife (Old Norse, 'woman friend of victory'); no dictionary I could open gives it, the only page with a reading was a crowdsourced HowToPronounce entry (si-jin, rated negatively, and Norse g is hard), and the SEE-gin reading comes from search snippets I could not confirm, so the owner should listen.",
+      "sources": [
+        { "title": "HowToPronounce: Sigyn (crowdsourced, si-jin, not relied on)", "url": "https://www.howtopronounce.com/sigyn" },
+        { "title": "Wikipedia: Sigyn (meaning only, no pronunciation)", "url": "https://en.wikipedia.org/wiki/Sigyn" }
+      ]
+    }
+  }
+}

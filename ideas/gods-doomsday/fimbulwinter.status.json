@@ -5,9 +5,76 @@
   "archived": false,
   "gates": {
     "script": {
-      "approvedAt": "2026-12-14T18:52:55.123Z",
-      "hash": "sha1:8f796244b3981ba3f501fcc1eaa846b91afaa0aa",
+      "approvedAt": "2026-12-17T04:23:15.141Z",
+      "hash": "sha1:99de14756a3032b59a8ae1407135f6d1d283c6ed",
       "basis": "sha1:a9c99c05862b1ce9bd91e9a961aabfbe3ab26fe4"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-winter.png": "approved",
+        "scene-2-brothers.png": "approved",
+        "scene-3-wise-woman.png": "approved",
+        "scene-4-blizzard.png": "approved",
+        "scene-5-chase.png": "approved",
+        "scene-6-devour.png": "approved",
+        "scene-7-fetters.png": "approved",
+        "scene-8-horn.png": "approved",
+        "scene-9-har.png": "approved"
+      },
+      "sheets": {
+        "skoll": "skoll-sheet-v1.png",
+        "hati": "hati-sheet-v1.png",
+        "fenris-wolf": "fenris-wolf-sheet-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-winter.mp4": "approved",
+        "clip-scene-2-brothers.mp4": "approved",
+        "clip-scene-3-wise-woman.mp4": "approved",
+        "clip-scene-4-blizzard.mp4": "approved",
+        "clip-scene-5-chase.mp4": "approved",
+        "clip-scene-6-devour.mp4": "approved",
+        "clip-scene-7-fetters.mp4": "approved",
+        "clip-scene-8-horn.mp4": "approved",
+        "clip-scene-9-har.mp4": "approved"
+      },
+      "approvedAt": "2026-12-14T19:28:45.158Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-14T19:20:34.902Z",
+      "files": [
+        "scene-1-hook-winter.png",
+        "scene-2-brothers.png",
+        "scene-3-wise-woman.png",
+        "scene-4-blizzard.png",
+        "scene-5-chase.png",
+        "scene-6-devour.png",
+        "scene-7-fetters.png",
+        "scene-8-horn.png",
+        "scene-9-har.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-14T19:28:45.158Z",
+      "files": [
+        "clip-scene-1-hook-winter.mp4",
+        "clip-scene-2-brothers.mp4",
+        "clip-scene-3-wise-woman.mp4",
+        "clip-scene-4-blizzard.mp4",
+        "clip-scene-5-chase.mp4",
+        "clip-scene-6-devour.mp4",
+        "clip-scene-7-fetters.mp4",
+        "clip-scene-8-horn.mp4",
+        "clip-scene-9-har.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "musicVolume": 0.05,
+      "approvedAt": "2026-12-17T05:02:13.786Z",
+      "hash": "sha1:834559eddfa4e36639dae329ac43e5ad64626ab3"
+    },
+    "kit": {
+      "approvedAt": "2026-12-17T05:30:41.746Z"
     }
   },
   "history": [
@@ -70,15 +137,225 @@
       "at": "2026-12-14T18:59:24.638Z",
       "event": "default norse tune in use: music-norse-score-s6170-68s.wav",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-14T19:05:19.038Z",
+      "event": "Claude art run ok ($1.79), claude-opus-5-5; 40 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T19:20:20.311Z",
+      "event": "Claude art run ok ($2.45), claude-opus-5-5; 160 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T19:20:34.902Z",
+      "event": "gate 2: scenes approved (9 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T19:28:06.459Z",
+      "event": "Claude art run ok ($1.21), claude-sonnet-5-5; 630 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T19:28:45.158Z",
+      "event": "gate 3: clips approved (9)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T19:28:45.322Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T19:31:57.627Z",
+      "event": "Claude fill run ok ($0.91), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T19:32:13.204Z",
+      "event": "music approved: music-norse-score-s6170-68s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T19:34:16.933Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T19:50:49.973Z",
+      "event": "Claude names run ok ($0.38), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T21:55:44.056Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T22:10:21.864Z",
+      "event": "name added by hand: Heimdall (says “HAYM-dahl”)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-15T02:30:59.294Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-15T17:53:00.111Z",
+      "event": "Claude publish run ok ($0.59), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T18:21:17.628Z",
+      "event": "sounds re-cued by Claude in chat (owner asked: variants per scene, no repeats): scene war-winters: wind-2, fire-4, sword-clash-2, sword-clash; scene wise-woman: wind-howl-2; scene fimbul: wind-howl-3, fire-small, whoosh-4; scene chase: wind, gallop, whoosh-2; scene devour: wind-4, rumble-2, boom-2, whoosh; scene fetters: rumble-3, rockslide, chain-snap, boom-3; scene horn: rumble, wind-3, war-horn; scene har: fire, wind-howl-4; preview approval cleared (listen and approve again)",
+      "by": "claude"
+    },
+    {
+      "at": "2026-12-15T18:28:03.136Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:23:15.152Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:23:38.246Z",
+      "event": "storyboard words updated from the script (9 scenes: hook, war-winters, wise-woman, fimbul, chase, devour, fetters, horn, har); run voice again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:24:55.019Z",
+      "event": "length measured: 57.0 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:31:11.061Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:31:15.020Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:31:18.055Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:31:23.431Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:31:28.322Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:31:38.082Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:31:47.300Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:32:07.935Z",
+      "event": "Claude storyboard run ok ($0.64), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:34:07.498Z",
+      "event": "length measured: 57.0 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:41:29.460Z",
+      "event": "music approval cleared",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:41:33.054Z",
+      "event": "music approved: music-norse-score-s6170-68s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:45:41.360Z",
+      "event": "music: music-norse-score-s9110-57s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:45:41.368Z",
+      "event": "new norse tune in use: music-norse-score-s9110-57s-loop.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:45:51.598Z",
+      "event": "music approved: music-norse-score-s9110-57s-loop.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:46:10.084Z",
+      "event": "music: music-norse-score-s9110-57s-loop.wav, volume 0.05; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T05:02:13.790Z",
+      "event": "preview approved (music at 0.05)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T05:25:29.782Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T05:28:51.848Z",
+      "event": "Claude publish run ok ($0.61), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T05:30:41.746Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T05:30:46.832Z",
+      "event": "marked uploaded 2026-12-17",
+      "by": "owner"
     }
   ],
   "claude": {
     "research": "32c72103-070a-4011-b23d-9b62f846386c",
     "draft": "f7119272-2015-4d2e-8dfe-9a7748eaf57a",
-    "names": "353a946b-cb99-48cb-9888-127f0e5c78b1",
-    "storyboard": "9b7c9ace-a0f8-44b3-8914-41cc41aec24f"
+    "names": "6e447bb5-4de2-4e08-88e0-033ab168060e",
+    "storyboard": "385d319c-ca34-48d3-a48f-65eca7247cd8",
+    "art": "e8660755-962c-4e08-b7a8-2dd362563ff6",
+    "fill": "b956fd41-392b-46d3-b10b-07ba08229061",
+    "publish": "9807f751-753a-4cd6-ba94-5d524b2e1ce8"
   },
   "music": {
-    "style": "norse"
+    "style": "norse",
+    "approved": {
+      "file": "music-norse-score-s9110-57s-loop.wav",
+      "approvedAt": "2026-12-17T04:45:51.598Z"
+    }
+  },
+  "credits": {
+    "spent": 830
+  },
+  "uploaded": {
+    "date": "2026-12-17",
+    "youtube": "https://youtube.com/shorts/h6rXPp0uxC8",
+    "instagram": "https://www.instagram.com/p/DhCbd--ODBI/"
   }
 }

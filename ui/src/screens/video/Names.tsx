@@ -226,7 +226,7 @@ export function NamesSection({ v, niche, slug, reload }: { v: any; niche: string
       </div>
       {!v.names.length && <div className="panel"><div className="empty">No names found in the narration.</div></div>}
       {v.names.length > 0 && (
-        <details className="panel names-list" open={!!v.legacy || undefined}>
+        <details className="panel names-list" open>
           <summary className="small">Review the {v.names.length} name{v.names.length === 1 ? "" : "s"} ({v.names.length - open.length} set{open.length ? `, ${open.length} said as written for now` : ""})</summary>
           {[...open, ...v.names.filter((n: any) => !open.includes(n))].map((n: any) => <NameRow key={n.word} n={n} niche={niche} slug={slug} reload={reload} />)}
         </details>

@@ -3,10 +3,55 @@
     "Axe-time": {
       "status": "as-written"
     },
+    "Balder": {
+      "say": "BAWL-der",
+      "status": "approved"
+    },
     "But": {
       "status": "as-written"
     },
+    "Deucalion": {
+      "say": "dyoo-KAY-lee-un",
+      "status": "approved"
+    },
+    "Dwarka": {
+      "say": "DWAAR-kaa",
+      "status": "approved"
+    },
+    "Earth": {
+      "status": "as-written"
+    },
+    "Eye": {
+      "status": "as-written"
+    },
+    "Fenris-wolf": {
+      "say": "FEN-riss-wolf",
+      "status": "approved"
+    },
+    "Fimbul-winter": {
+      "say": "FIM-buhl-win-ter",
+      "status": "approved"
+    },
+    "Gjallarhorn": {
+      "say": "YAHL-lahr-horn",
+      "status": "approved"
+    },
+    "Har": {
+      "say": "HAHR",
+      "status": "approved"
+    },
+    "Hati": {
+      "say": "HAH-tee",
+      "status": "approved"
+    },
+    "He": {
+      "status": "as-written"
+    },
     "Heimdal": {
+      "say": "HAYM-dahl",
+      "status": "approved"
+    },
+    "Heimdall": {
       "say": "HAYM-dahl",
       "status": "approved"
     },
@@ -16,11 +61,37 @@
     "Hel-roads": {
       "status": "as-written"
     },
+    "Hoder": {
+      "say": "HOH-der",
+      "status": "approved"
+    },
+    "King": {
+      "status": "as-written"
+    },
+    "Krishna": {
+      "status": "as-written"
+    },
+    "Lifthraser": {
+      "say": "LEEF-thrah-sir",
+      "status": "approved"
+    },
+    "Loki": {
+      "say": "LOH-kee",
+      "status": "approved"
+    },
+    "Markandeya": {
+      "say": "MAAR-kun-day",
+      "status": "approved"
+    },
     "Midgard-serpent": {
       "status": "as-written"
     },
     "Moon": {
       "status": "as-written"
+    },
+    "Narayana": {
+      "say": "naa-RAA-yun",
+      "status": "approved"
     },
     "Norse": {
       "status": "as-written"
@@ -28,13 +99,51 @@
     "Odin": {
       "status": "as-written"
     },
+    "Parnassus": {
+      "say": "pahr-NAS-us",
+      "status": "approved"
+    },
+    "Pyrrha": {
+      "say": "PIH-ruh",
+      "status": "approved"
+    },
+    "Ra": {
+      "say": "raa",
+      "status": "approved"
+    },
+    "Ragnarok": {
+      "say": "RAG-nuh-rok",
+      "status": "approved"
+    },
+    "Samva": {
+      "say": "SAAM-buh",
+      "status": "approved"
+    },
+    "Sigyn": {
+      "say": "SEE-gin",
+      "status": "approved"
+    },
+    "Skoll": {
+      "say": "SKOL",
+      "status": "approved"
+    },
     "Sun": {
+      "status": "as-written"
+    },
+    "Suns": {
       "status": "as-written"
     },
     "The": {
       "status": "as-written"
     },
+    "Themis": {
+      "say": "THEE-mis",
+      "status": "approved"
+    },
     "Then": {
+      "status": "as-written"
+    },
+    "Thor": {
       "status": "as-written"
     },
     "Vidar": {

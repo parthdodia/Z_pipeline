@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-17",
+  "names": {
+    "Eye": {
+      "say": "eye",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (the Eye of Ra); no web lookup needed.",
+      "sources": []
+    },
+    "Ra": {
+      "say": "raa",
+      "ipa": "/rɑː/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Egyptian sun god (also Re); Dictionary.com (US /rɑ/, UK /rɑː/) and Wiktionary (/ɹɑː/, enPR rä) agree on 'RAH', rhyming with 'spa'; a plain English reading of 'Ra' could be wrongly read as 'ray', so the respelling is kept. Wiktionary notes only that the Egyptological reading exists, with no IPA for the native form.",
+      "sources": [
+        {"title": "Dictionary.com: Ra", "url": "https://www.dictionary.com/browse/ra"},
+        {"title": "Wiktionary: Ra", "url": "https://en.wiktionary.org/wiki/Ra"}
+      ]
+    },
+    "Hathor": {
+      "say": "hath-or",
+      "ipa": "/ˈhæθɔː/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Egyptian goddess (from ḥwt-ḥr, 'house of Horus'); only Dictionary.com was opened (US [hath-awr, -er] /ˈhæθ ɔr, -ər/, UK /ˈhæθɔː/); a search snippet attributed Merriam-Webster's 'ˈha-thər' but that page returned 403 and was not opened, and Wiktionary and Wikipedia give no English pronunciation, so only one source is confirmed.",
+      "sources": [
+        {"title": "Dictionary.com: Hathor", "url": "https://www.dictionary.com/browse/Hathor"}
+      ]
+    }
+  }
+}

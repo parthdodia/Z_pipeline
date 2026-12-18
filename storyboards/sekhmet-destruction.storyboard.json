@@ -1,0 +1,512 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Ra's Eye: The Doomsday Goddess",
+    "slug": "sekhmet-destruction",
+    "niche": "gods-doomsday",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0d0b0a",
+    "text": "#ece4d8",
+    "accent": "#e0662a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f2b544",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/sekhmet-destruction/music-egyptian-score-s8327-53s-loop.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.1,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "musicLoop": true,
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Ra, the sun god, sends his own Eye to kill mankind.",
+      "durationSec": 5.5,
+      "source": "P1 (hook): Ra, king of men and gods, sends his Eye against mankind, and the goddess slays them. — [S1 3.1.1, 3.1.5-3.1.6]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/sekhmet-destruction/clip-scene-1-hook-eye.mp4",
+        "clipSec": 14.375,
+        "fit": "stretch",
+        "endSrc": "assets/sekhmet-destruction/scene-2-old-king.png",
+        "lead": {
+          "src": "assets/sekhmet-destruction/scene-1-hook-eye.png",
+          "depth": "assets/sekhmet-destruction/scene-1-hook-eye.depth.png",
+          "dolly": {
+            "x": 0.53,
+            "y": 0.16
+          }
+        },
+        "seam": 5.7,
+        "sfx": [
+          {
+            "sound": "rumble-2",
+            "volume": 0.3
+          },
+          {
+            "sound": "fire-3",
+            "volume": 0.2
+          },
+          {
+            "sound": "boom-3",
+            "word": "sends",
+            "volume": 0.45
+          }
+        ],
+        "hook": "Doomsday, stopped by beer",
+        "snap": {
+          "word": "sends",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-eye",
+          "brief": "The doom itself at full strength, and the cover frame: the opener is an impossible OBJECT. Ash and ember. Camera front-on. A vast burning Eye hangs in a near-black ash sky in the upper third of the frame, about half the frame's width: a disc of molten ember-gold ringed in fire, with a pale-gold iris and one black vertical-oval pupil, the lids lined in black kohl with the long Egyptian cosmetic stroke, set like a sun-disc yet unmistakably an eye, looking straight down at the world. Its pupil sits in the upper third, clear of the middle band that carries the screen hook. Rising from the lower middle, one old gold-skinned right hand of Ra (exactly one hand, five fingers, fine age lines, a thin gold armlet at the wrist, lit from above) is held open, palm up, as if it has just let the Eye go; the Eye hangs above the palm and does not touch it. Far below, small: the black Nile valley at night, a thin ember-orange line along the horizon, dark river, a few white mud-brick roofs, and the mountain lands as black teeth at the far edge. Bone-white light on the hand, ember-orange light from the Eye. The bottom fifth holds only black land and dark river. Fact: Ra sends his Eye against mankind, and the goddess slays them [S1 3.1.5-3.1.6]. Design choices, flagged: the Eye as a burning disc with a pupil (Budge gives the Eye no form; it goes out 'in the form of Hathor'), the hand as Ra's, the night valley. This is the picture the video loops back to. Object rule: the Eye hangs in the sky above the open hand and does not move toward it; only fire along its rim and its pupil move; the hand stays open and still.",
+          "figures": [
+            "Ra"
+          ],
+          "clip": true,
+          "opener": "object",
+          "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "the black pupil of the burning Eye swells until the whole frame is black",
+            "to": "Ra's own old gold-lidded eye with lapis-blue lashes, half-lidded and weary, large in the upper middle of the frame"
+          },
+          "animate": "Take 1, painting 1: the camera holds close on the burning Eye, rim fire licking, the pupil narrowing once; Ra's gold hand stays open and still, same pose for the first second. Then the camera pushes into the pupil until the black fills the frame, and out of the black Ra's own old gold-lidded eye opens (painting 2), no cut, one continuous shot."
+        },
+        "blend": 0.5
+      }
+    },
+    {
+      "id": "complaint",
+      "narration": "Men complain Ra is old. Stopping his Eye will take seven thousand vessels of beer.",
+      "durationSec": 7.3,
+      "source": "P2: men and women complain that his bones are like silver, his limbs gold, his hair lapis-lazuli (S1 3.1.1); P2 (re-hook): seven thousand vessels of beer, the beer that calms her — [S1 3.1.1, 3.1.6-3.1.9]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/sekhmet-destruction/clip-scene-1-hook-eye.mp4",
+        "clipSec": 14.375,
+        "fit": "stretch",
+        "endSrc": "assets/sekhmet-destruction/scene-3-eye-goes-forth.png",
+        "lead": {
+          "src": "assets/sekhmet-destruction/scene-2-old-king.png",
+          "depth": "assets/sekhmet-destruction/scene-2-old-king.depth.png",
+          "dolly": {
+            "x": 0.48,
+            "y": 0.22
+          }
+        },
+        "seam": 11.325,
+        "sfx": [
+          {
+            "sound": "wind-2",
+            "volume": 0.2
+          },
+          {
+            "sound": "river-3",
+            "volume": 0.2
+          }
+        ],
+        "title": "RA",
+        "caption": "SELF-CREATED KING OF GODS",
+        "snap": {
+          "word": "complain",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-old-king",
+          "brief": "The complaint, at the sun god's court on the riverbank in the day's last light. Ra, an old god-king (aged gold-bronze skin deeply lined, long hair and plaited beard of deep lapis-lazuli blue, a thin gold fillet, a broad gold collar, a white pleated linen kilt), sits slumped on a plain gold-and-cedar throne on a low mud-brick dais, three-quarter view, one gold arm along the armrest, tired, his half-lidded eye large in the upper middle of the frame (the match from the eye push: Ra's own eye), listening. Below and around the dais a crowd of Egyptian men and women of every age in undyed linen, brown and sun-tanned skin, shout up at him: mouths open, arms raised and pointing at his gold hands and blue hair, fists shaken, some turned to each other muttering; the complaint is that his bones have become like silver, his limbs gold and his hair like lapis-lazuli [S1 3.1.1]. Behind them palms and the wide river, a low ember-orange sun behind his throne (the light bridge swells from it). Exactly two arms each, no merged bodies. Faces above the bottom fifth, which holds only the crowd's linen shoulders and dust. Fact: men and women complain that he has grown old; Ra hears them [S1 3.1.1]. Design choices, flagged: Ra's face, beard, fillet, throne and dais (Budge gives no face, crown or clothes), the crowd's looks and number, the riverbank (the text gives no place for the complaint). Object rule: the throne and dais stay where they are; only the crowd's arms, dust, palm fronds and Ra's breath move.",
+          "figures": [
+            "Ra"
+          ],
+          "wear": {
+            "Ra": [
+              "kilt-white-linen",
+              "collar-gold-broad",
+              "fillet-gold-thin"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the low sun behind Ra's throne swells until the whole frame blazes white-gold",
+            "to": "a round pale-gold sun-disc set between a goddess's curved cow horns, large in the upper middle of the frame"
+          },
+          "animate": "Take 1, painting 2: the camera pushes in on Ra's weary face, almost still (his lips and breath); the crowd's arms, dust and palms stir; same pose in the first second. Then the low sun behind him swells until the whole frame is white-gold, and out of the glare a sun-disc between cow horns appears (the take lands on painting 3), no cut."
+        },
+        "from": 5.7
+      }
+    },
+    {
+      "id": "mountain",
+      "narration": "Nu says: send your Eye. In Hathor's form she slays those on the mountain.",
+      "durationSec": 6.8,
+      "source": "P3: Nu answers 'let thine Eye go against those who uttered blasphemies'; the Eye goes out 'in the form of Hathor' and slays the men and women on the mountain, where they had fled — [S1 3.1.3-3.1.6]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/sekhmet-destruction/clip-scene-3-eye-goes-forth.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/sekhmet-destruction/scene-4-night-river.png",
+        "lead": {
+          "src": "assets/sekhmet-destruction/scene-3-eye-goes-forth.png",
+          "depth": "assets/sekhmet-destruction/scene-3-eye-goes-forth.depth.png",
+          "dolly": {
+            "x": 0.4,
+            "y": 0.13
+          }
+        },
+        "seam": 7.5,
+        "sfx": [
+          {
+            "sound": "fire-2",
+            "volume": 0.35
+          },
+          {
+            "sound": "wind-howl-2",
+            "volume": 0.25
+          },
+          {
+            "sound": "boom-2",
+            "word": "slays",
+            "volume": 0.45
+          }
+        ],
+        "title": "NU",
+        "caption": "THE FIRST-BORN GOD",
+        "snap": {
+          "word": "slays",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-eye-goes-forth",
+          "brief": "The Eye goes forth in Hathor's form. Dusk on the bare mountain lands above the valley: black rock ridges and dry gullies. Camera low, looking up the slope at Hathor, a tall goddess (dark umber skin, long heavy black wig, kohl-lined eyes, a charcoal-black linen sheath dress and a turquoise collar), between her gilded cow horns a round pale-gold sun-disc, large in the upper middle of the frame (the match from the light bridge). She strides down the ridge toward the camera, one arm stretched out over the slope below, palm open, and from her palm and the disc a wall of ember-orange and white heat pours down over the rock. Below her on the slope, small, the men and women who fled here run and fall in silhouette, arms up, cloaks flying, scattered like leaves. RESTRAINT: only silhouettes, shadow and fire, nothing of the killing shown. Exactly two arms and two legs each. Ash-black sky, bone-white light on her face, ember-orange only in the heat wall and the horizon. Her face and the disc above the bottom fifth, which holds only dark rock and smoke. Fact: Nu answers 'let thine Eye go against those who have uttered blasphemies'; the men have fled into the mountain lands in fear; the Eye goes out 'in the form of Hathor' and slew the men and women on the mountain [S1 3.1.5-3.1.6]. Design choices, flagged: her looks (Budge gives no form; cow horns and a disc are Hathor's usual look, and no lion head is used), the open-palm wall of heat, the dusk. Nu speaks in the narration and is not painted (the text gives him no body). Object rule: the disc is fixed between her horns; nothing floats except heat, embers and smoke.",
+          "figures": [
+            "Hathor"
+          ],
+          "wear": {
+            "Hathor": [
+              "sheath-dress-charcoal-linen",
+              "crown-horns-sun-disc",
+              "collar-turquoise-faience"
+            ]
+          },
+          "clip": true,
+          "transition": "doorway",
+          "bridge": {
+            "kind": "cloth",
+            "from": "her black linen sleeve and wig sweep across the lens edge to edge as she strides past, then clear",
+            "to": "the same black linen hem dragging through dark water at night, large across the foreground"
+          },
+          "animate": "Take 2, painting 3: the camera arcs low around her as she strides, the figure almost still (hair and linen in the heat wind, her open palm steady); heat, embers and smoke pour down the slope; same pose in the first second. Then her black linen sweeps across the lens edge to edge and clears onto the same hem dragging in black river water at night (painting 4), no cut."
+        },
+        "from": 0.292,
+        "blend": 0.5
+      }
+    },
+    {
+      "id": "blood",
+      "narration": "Ra calls her back. She finds mastery over men sweet, and by night wades in their blood.",
+      "durationSec": 8.2,
+      "source": "P4 (reversal): Ra calls her back; she says the mastery over men was sweet to her heart; by night Sekhet of the offerings wades in their blood — [S1 3.1.6]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/sekhmet-destruction/clip-scene-3-eye-goes-forth.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/sekhmet-destruction/scene-5-beer-flood.png",
+        "lead": {
+          "src": "assets/sekhmet-destruction/scene-4-night-river.png",
+          "depth": "assets/sekhmet-destruction/scene-4-night-river.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.17
+          }
+        },
+        "seam": 13.198,
+        "sfx": [
+          {
+            "sound": "river-2",
+            "volume": 0.3
+          },
+          {
+            "sound": "wind-4",
+            "volume": 0.12
+          }
+        ],
+        "title": "HATHOR",
+        "caption": "RA'S EYE",
+        "snap": {
+          "word": "wades",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-night-river",
+          "brief": "The reversal: the Eye will not stop. Night on the river, a moonless black sky, the Nile broad and dark, the low river-fields flooded. Hathor wades hip-deep through the dark water toward the camera, large in the middle of the frame, her black linen hem dragging in the water (the match from the cloth bridge), her head lifted, a slow satisfied smile, eyes half-closed; the sun-disc between her horns glows as the only warm light and lays a thin ember-orange sheen on the water around her. Her arms trail loosely at her sides, exactly two arms. At the left edge, small and far on the dark bank, Ra, an old god-king (aged gold-bronze skin, long lapis-blue hair and plaited beard, a thin gold fillet, a white pleated kilt), stands with one arm stretched toward her in the call, a tiny gold figure, ignored: she does not turn. In the water behind her, dark shapes that read only as silhouettes and a dark stain thickening the water. RESTRAINT: no bodies, no wounds. Faces above the bottom fifth, which holds only black water and the hem. Fact: Ra says 'Come, come in peace, O Hathor, for the work is accomplished'; she answers that when she gained the mastery over men it was sweet to her heart; Sekhet of the offerings waded about in the night season in their blood, beginning at Suten-henen [S1 3.1.6]. Flagged for the owner: the text names the goddess Sekhet in this line (Budge does not say Hathor and Sekhet are one goddess, only that 'this goddess' does each act); the voice says 'she' and does not use that name. Design choices, flagged: her expression, Ra's distant call, the dark bank (the text gives no place beyond Suten-henen). Object rule: the disc stays between her horns; only water, hem, hair and the ember sheen move.",
+          "figures": [
+            "Hathor"
+          ],
+          "wear": {
+            "Hathor": [
+              "sheath-dress-charcoal-linen",
+              "crown-horns-sun-disc",
+              "collar-turquoise-faience"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "a black swell of the dark river rises and fills the whole frame with water",
+            "to": "the dark surface of a great clay brewing vat, thick with crushed roots, large across the middle of the frame"
+          },
+          "animate": "Take 2, painting 4: the camera pushes along the water toward her as she wades, she hardly moves (a slow smile, hem and hair stirring); tiny Ra keeps his arm out; same pose in the last second. Then a black swell rises and fills the whole frame, and out of it the dark surface of a great brewing vat opens (the take lands on painting 5), no cut."
+        },
+        "from": 7.5
+      }
+    },
+    {
+      "id": "beer",
+      "narration": "Maidservants brew mandrakes and the slain people's blood into beer. It floods the meadows where she slaughtered.",
+      "durationSec": 8.2,
+      "source": "P5: mandrakes are crushed and put, with some of the slain people's blood, into the beer the maidservants brew; the vessels are poured out where she slaughtered and the meadows of the Four Heavens are flooded — [S1 3.1.6-3.1.8]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/sekhmet-destruction/clip-scene-5-beer-flood.mp4",
+        "clipSec": 13.542,
+        "fit": "stretch",
+        "endSrc": "assets/sekhmet-destruction/scene-6-dawn-drink.png",
+        "lead": {
+          "src": "assets/sekhmet-destruction/scene-5-beer-flood.png",
+          "depth": "assets/sekhmet-destruction/scene-5-beer-flood.depth.png",
+          "dolly": {
+            "x": 0.4,
+            "y": 0.52
+          }
+        },
+        "seam": 8.3,
+        "sfx": [
+          {
+            "sound": "fire-small-2",
+            "volume": 0.2
+          },
+          {
+            "sound": "river-4",
+            "volume": 0.3
+          }
+        ],
+        "title": "THE BEER",
+        "caption": "SEVEN THOUSAND VESSELS",
+        "snap": {
+          "word": "floods",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-beer-flood",
+          "brief": "The beer, in the night. Foreground: a great round clay brewing vat, its dark surface in the middle of the frame (the match from the water bridge), thick with crushed mandrake roots (pale forked roots, grey-green leaves) and, wound through the liquid, dark threads of blood. RESTRAINT: a dark stain only, no wound, no body. Three maidservants (design choice, described in full: young Egyptian women, warm brown skin, short black wigs, kohl-lined eyes, plain undyed linen sheath dresses with a rough grey apron, bare arms) bruise the grain and crush the roots with wooden pestles, one tipping a basket of mandrakes in; exactly two arms each. Behind them, stretching away over a dark meadow to the horizon, rows upon rows of tall clay beer vessels, thousands, and in the middle ground servants tip them so that a pale foam-topped sheet of beer pours out and floods the low meadows ankle-deep, glinting under a pale moon and low stars. Ember-orange only from a few torches along the rows. Faces above the bottom fifth, which holds only the vat rim and foam. Fact: Ra sends swift messengers to Abu for mandrakes in great numbers; they are crushed and put, with some of the blood of the slain, into the vessels as the maidservants bruise the grain, and they make seven thousand vessels of beer [S1 3.1.6-3.1.7]; the vessels are poured out at night where the people were slaughtered and the meadows of the Four Heavens are filled [S1 3.1.8]. Design choices, flagged: the maidservants' looks and number, the torches, the vat, and the beer's colour (the text never gives it). Object rule: the vat and the vessels stay where they stand; vessels tip only in the hands of the servants who tip them; only the foam sheet flows.",
+          "figures": [],
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "swing",
+            "from": "a maidservant's bare arm and the tipped clay vessel she pours swing across the lens like a wipe, then clear",
+            "to": "the goddess's two cupped hands lifting pale beer to her lips, large in the middle of the frame"
+          },
+          "animate": "Take 3, painting 5: the camera tracks along the rows of vessels over the vat; the maidservants hardly move (pestles pressing, a basket tipping), the beer foams and floods the meadow, torch flames flicker; same pose in the first second. Then a maidservant's arm and tipped vessel swing across the lens like a wipe and clear onto a goddess's cupped hands raising beer (painting 6), no cut."
+        },
+        "blend": 0.5
+      }
+    },
+    {
+      "id": "dawn",
+      "narration": "At dawn she drinks and, drunk, ignores mankind.",
+      "durationSec": 4.1,
+      "source": "P6: at dawn she finds the flood, drinks, becomes drunk and gives no further attention to men and women — [S1 3.1.9]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/sekhmet-destruction/clip-scene-5-beer-flood.mp4",
+        "clipSec": 13.542,
+        "fit": "stretch",
+        "endSrc": "assets/sekhmet-destruction/scene-7-greeting.png",
+        "lead": {
+          "src": "assets/sekhmet-destruction/scene-6-dawn-drink.png",
+          "depth": "assets/sekhmet-destruction/scene-6-dawn-drink.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.27
+          }
+        },
+        "seam": 11.727,
+        "sfx": [
+          {
+            "sound": "birds-3",
+            "volume": 0.3
+          },
+          {
+            "sound": "river-5",
+            "volume": 0.18
+          }
+        ],
+        "snap": {
+          "word": "drinks",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-dawn-drink",
+          "brief": "Dawn on the flooded meadows. Hathor stands knee-deep in the pale beer that covers the meadows to the horizon, thin pink-gold dawn light behind far palms. In the middle of the frame her two cupped hands lift pale beer to her lips (the match from the swing bridge), her head tipped back a little, eyes closing, a drowsy, delighted face; her cow horns and sun-disc catch the first light, her wig loose over one shoulder, her whole body swaying slightly: she is drunk. She wears the charcoal linen sheath, wet to the knee. Behind her the mountain lands, now still. Exactly two arms. Face and hands above the bottom fifth, which holds only the pale flood and ripples. Fact: at the dawn of day she finds the Heavens flooded, is pleased, drinks of the beer and blood, her heart rejoices, she becomes drunk and gives no further attention to men and women [S1 3.1.9]. Design choices, flagged: her swaying, the dawn colours, that she drinks from her hands and not from a vessel (the text does not say). Object rule: the beer lies as one flat sheet; only ripples, her hands, hair and the dawn light move.",
+          "figures": [
+            "Hathor"
+          ],
+          "wear": {
+            "Hathor": [
+              "sheath-dress-charcoal-linen",
+              "crown-horns-sun-disc",
+              "collar-turquoise-faience"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the pale dawn mist lifting off the beer rolls across and fills the whole frame",
+            "to": "Ra's open right hand raised in greeting, palm out, large in the upper middle of the frame"
+          },
+          "animate": "Take 3, painting 6: the camera pushes in slowly on her face and cupped hands, she sways a little, hair and dawn mist stirring, ripples spreading; same pose in the last second. Then the pale mist rolls across and fills the whole frame, and as it thins an old god's raised open palm appears in full dawn light (the take lands on painting 7), no cut."
+        },
+        "from": 8.3
+      }
+    },
+    {
+      "id": "peace",
+      "narration": "Ra greets her in peace, and orders beer for every holy season.",
+      "durationSec": 5.5,
+      "source": "P7: Ra greets her, 'Come in peace, O Amit', and orders vessels of the sleep-giving beer at every holy season — [S1 3.1.9-3.1.10]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/sekhmet-destruction/clip-scene-7-greeting.mp4",
+        "clipSec": 11.542,
+        "fit": "stretch",
+        "endSrc": "assets/sekhmet-destruction/scene-8-festival.png",
+        "lead": {
+          "src": "assets/sekhmet-destruction/scene-7-greeting.png",
+          "depth": "assets/sekhmet-destruction/scene-7-greeting.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.2
+          }
+        },
+        "seam": 7.0,
+        "sfx": [
+          {
+            "sound": "birds-5",
+            "volume": 0.3
+          },
+          {
+            "sound": "wind-3",
+            "volume": 0.15
+          }
+        ],
+        "snap": {
+          "word": "greets",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-greeting",
+          "brief": "The greeting. The flooded meadow in full dawn, gold light across the pale sheet of beer, palms black on the horizon. Ra (old god-king: aged gold-bronze skin, lapis-blue hair and plaited beard, a thin gold fillet, a broad gold collar, a white pleated kilt) stands at the left on the dry bank in three-quarter view, his right hand raised open, palm out, large in the upper middle of the frame (the match from the mist bridge), his face mild and tired, speaking 'Come in peace'. Facing him at the right Hathor, still knee-deep in the beer, swaying, drowsy, eyes half-closed, head tilted, one hand loose at her side, a soft smile, the fire gone out of her; her horns and disc catch the dawn; no weapon, no heat wave. On the bank between and behind them a row of tall clay beer vessels, the vessels he orders for her, and in the lower right one tall vessel whose round dark mouth is large in the lower middle (the shape bridge swells from it). Exactly two arms each. Faces and Ra's hand above the bottom fifth, which holds only the pale beer and the bank. Fact: Ra says 'Come in peace, come in peace, O Amit'; he orders vessels of the beer which produces sleep at every holy time and season [S1 3.1.9-3.1.10]. Flagged: the text greets her as Amit; the voice keeps 'her' and does not say that name. Design choices, flagged: both looks, the row of vessels (the text gives their number only as the number of Ra's handmaidens), the dawn. Object rule: the vessels stand where they are; only the beer's ripples, hair, linen and mist move.",
+          "figures": [
+            "Ra",
+            "Hathor"
+          ],
+          "wear": {
+            "Ra": [
+              "kilt-white-linen",
+              "collar-gold-broad",
+              "fillet-gold-thin"
+            ],
+            "Hathor": [
+              "sheath-dress-charcoal-linen",
+              "crown-horns-sun-disc",
+              "collar-turquoise-faience"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "shape",
+            "from": "the round dark mouth of the nearest tall beer vessel swells until it fills the whole frame",
+            "to": "the round dark mouth of a festival beer jar held up in two hands, large in the middle of the frame"
+          },
+          "animate": "Take 4, painting 7: the camera arcs a quarter-orbit toward the two gods, who hardly move (Ra's lips, Hathor's slow sway, mist and ripples); same pose in the first second. Then the camera sinks into the round dark mouth of the nearest beer vessel until it fills the frame, and it opens as the mouth of a jar raised at a festival (painting 8), no cut."
+        },
+        "blend": 0.5
+      }
+    },
+    {
+      "id": "festival",
+      "narration": "That is the origin of Hathor's festival beer. It begins when",
+      "durationSec": 5.5,
+      "source": "P8 (send line and loop): the origin of the beer at the festival of Hathor; 'It begins when' runs into the hook — [S1 3.1.5, 3.1.10]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/sekhmet-destruction/clip-scene-7-greeting.mp4",
+        "clipSec": 11.542,
+        "fit": "stretch",
+        "endSrc": "assets/sekhmet-destruction/scene-1-hook-eye.png",
+        "lead": {
+          "src": "assets/sekhmet-destruction/scene-8-festival.png",
+          "depth": "assets/sekhmet-destruction/scene-8-festival.depth.png",
+          "dolly": {
+            "x": 0.46,
+            "y": 0.27
+          }
+        },
+        "seam": 10.75,
+        "sfx": [
+          {
+            "sound": "fire-5",
+            "volume": 0.35
+          },
+          {
+            "sound": "fire-small-4",
+            "volume": 0.15
+          }
+        ],
+        "snap": {
+          "word": "festival",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "8-festival",
+          "brief": "Hathor's festival, kept 'from that early time until now'. A torch- and brazier-lit courtyard of a mud-brick temple at night. In the left foreground a woman's two raised hands (exactly two) hold up a tall clay beer jar, its round dark mouth large in the upper middle of the frame (the match from the shape bridge). In the middle, on a low shrine, a gilded wooden image of Hathor, a cow-horned goddess with a round sun-disc, her painted face calm and smiling as on her sheet. Around it a crowd of women and men in white festival linen with flower garlands in their hair, raising tall jars, drinking, laughing; some already asleep, sitting against the wall with a jar in their arm (the beer 'which makes them to sleep'); a row of tall jars along the wall. At the right foreground a great bronze brazier burns, its golden flame rising (the loop bridge swells from it), smoke curling up into a black sky. Exactly two arms each. Faces, the image and the jar's mouth above the bottom fifth, which holds only courtyard floor and the brazier's base. Fact: 'from that early time until now men have been wont to make on the occasions of the festival of Hathor vessels of the beer which make them to sleep, in number according to the number of the handmaidens of Ra' [S1 3.1.10]. Design choices, flagged: the courtyard, garlands, the sleepers, and that the goddess is shown by an image (the text gives no body). Object rule: the image, shrine, jars and brazier stay where they are; only people, flames and smoke move. The last frame's bridge is the brazier's flame filling the frame; the loop lands on painting 1.",
+          "figures": [
+            "Hathor"
+          ],
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "flicker-off",
+          "bridge": {
+            "kind": "element",
+            "from": "the great brazier's golden flame swells until the whole frame is white-gold, ending on that peak",
+            "to": "the vast burning Eye-disc in a black sky, large in the upper middle of the frame (painting 1)"
+          },
+          "animate": "Take 4, painting 8: the camera cranes up past the raised jar over the lit courtyard, almost still (a jar tilting to a mouth, a sleeper's breath), flames flicker, smoke rises. Then, only in the last second, the brazier's golden flame swells until the whole frame is white-gold and fades over the burning Eye in the black sky: painting 1 (the loop), ending on the white."
+        },
+        "from": 7.0
+      }
+    }
+  ]
+}

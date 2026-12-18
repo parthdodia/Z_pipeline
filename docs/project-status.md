@@ -429,7 +429,7 @@ decode AAC audio). Watch renders in Windows Media Player or a browser. Audio che
 ## 7m. Publish kit step (2026-11-22, owner asked)
 
 - Owner's upload needs title, description, thumbnail. Kit made for video 11 in
-  `FinalCut/11-kumbhakarna/`: `upload-details.txt` (YouTube title + alternatives, description in
+  `FinalCut/11-kumbhakarna-loyalty/`: `upload-details.txt` (YouTube title + alternatives, description in
   the channel's Jörmungandr format with a sources line, hashtags, Tags box, settings; Instagram
   caption with 5 hashtags, Instagram's limit since Dec 2025) and two thumbnails from the boon
   painting with "THE GODS / *TWISTED* / HIS WISH" + "KUMBHAKARNA".
@@ -437,7 +437,7 @@ decode AAC audio). Watch renders in Windows Media Player or a browser. Audio che
   text, vertical + 16:9, Cinzel).
 - `FinalCut/` is now one numbered folder per video (`<NN>-<name>/`, the channel's video number)
   with a `video.json` (number, slug, title, niche). `scripts/render.mjs` finds the folder by slug
-  or creates the next number (next new video: 12). The video moved into `11-kumbhakarna/`.
+  or creates the next number (next new video: 12). The video moved into `11-kumbhakarna-loyalty/`.
 - Upload automation (YouTube Data API, Instagram API) discussed, not built: needs the owner's
   personal Google Cloud project / Instagram Creator account + Meta app; would keep a publish gate.
 

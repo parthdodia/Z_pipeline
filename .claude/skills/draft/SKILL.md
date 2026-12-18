@@ -32,7 +32,7 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
      question about the legend. Start from the fact sheet's hook candidate.
    - **A named person in trouble within the first two paragraphs.** For a belief or a god with no single tale,
      tell the one recorded event or rite the fact sheet gives, as a scene with people in it, not a list of traits.
-   - **Something new every two or three lines**, in the order the source tells it. Past tense, plain verbs,
+   - **Something new every two or three lines**, in the order the source tells it. Plain verbs (videos made before v3.1: past tense; new videos: present tense, below),
      short sentences; fragments for lists and turning points.
    - **No footnotes in the voice:** no "according to", "one record adds", "in X's book", "a priest writes".
      Sources go on the source card, the on-screen labels and the description. Exception: a reconstruction is
@@ -49,8 +49,42 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
    - **Quotes are optional;** a line in quotation marks is a character's words or the source's, word for word
      from the fact sheet. Paraphrased speech goes without quotation marks.
    - Each paragraph is one scene (one painting, one clip): 6 to `format.maxPaintings` (10) paragraphs, a blank
-     line between them. `wordsMin`-`wordsMax` words in total (slavic: 130-190).
+     line between them. `wordsMin`-`wordsMax` words in total (new videos: the retention rules below).
    - **Three titles** as below. Step 5 (the fact pass, telling it true) applies in full.
+
+   **The retention rules (pipeline v3.1, owner 2026-12-16; `docs/prd-retention-v3.1.md`).** Every new video (config
+   `format.retention`; a video listed in `format.videoLimits` with `retention: null` keeps the rules above only).
+   They come on top of the story format and win where they differ:
+   - **Length: 45-55 s.** The niche's `wordsMin`-`wordsMax` (gods-doomsday 90-108, lore and slavic 96-118, ramayan
+     104-126) is the short cut, the default. **The long cut** (55-60 s, `format.retention.longCut.wordsMax`) only for
+     a story with a genuine second reversal: write `Cut: long` in `## Notes` and say why when you show me; I approve
+     it at gate 1. Never add a fourth body turn to fill time; deepen the reversal instead.
+   - **Present tense:** "A king holds a tiny fish." Short sentences, concrete verbs; the shortest sentences come just
+     before the payoff.
+   - **The hook: the first sentence, at most 12 words** (`retention.maxHookWords`): a choice, a paradox or the
+     stakes, never setup and never a question (the question goes in the Instagram caption). Shapes that work:
+     "[Person] had [two bad options / one impossible fact]. He chose [the worse one]." / "[Familiar thing] was never
+     [what you think]." Ramayan no longer opens on "Why" (videos made before keep their own rule).
+   - **The re-hook, in paragraph 2** (by about 8 s): one line that promises the payoff is coming, with one concrete
+     detail as proof the story is real ("The reason is in the last line he ever spoke."). It rests on the fact sheet
+     like every line.
+   - **The reversal, by the middle** (about 30 s; at most paragraph `ceil(0.65 x paragraphs)`): the second turn of
+     the story, the one that saves the middle. No reversal means the script is a lecture: restructure it.
+   - **The send line, in the last two paragraphs:** one line a viewer would send to a friend who loves this
+     mythology or argues about fate: the debate or the identity in the payoff. Never a call to action, never a
+     question to the viewer.
+   - **The payoff, then the loop:** the payoff answers the hook in one line (the niche's ending shapes are the
+     payoff's shape); then the loop line, a half-line that runs straight back into the first sentence. Every new
+     video loops; nothing after the loop line (no outro, no "follow for more").
+   - **The screen hook** (`## Screen hook`): 3-6 words shown on the first frame for 3 s, a paradox that makes the
+     viewer stay: not the title, and no three words in a row from the spoken hook (the screen and the voice never say
+     the same words at the same moment). True to the fact sheet; no source on screen.
+   - **Notes lines** the checker reads (one per line, words quoted exactly as in the narration):
+     `Re-hook: "<words>"`, `Reversal: ¶<n>`, `Send: "<words>"`, `Loop: "<last words>" → "<first words>"`, and
+     `Cut: long` only for the long cut.
+   - The length is measured after the plan (Studio, `make_voice.py --measure`) and art waits until it fits the cap
+     (55 s; long cut 60 s). If I ask you to trim ("Suggest trims"), cut repeats, footnotes and answers with no new
+     question after them first; keep the hook, re-hook, reversal, send and loop lines and the screen hook.
 
    **The 10 beats** (niches without `format.style` `"story"`; config `format.beats`, `wordsMin`, `wordsMax`; the niche's script-guide, section 2):
    - 10 beats, about 14 words each, 130-160 words in total; no beat over 22 words.
@@ -106,6 +140,9 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
    2. [Character] <title>
    3. [Question] <title>
 
+   ## Screen hook
+   <3-6 words for the first frame (v3.1 videos only)>
+
    ## Narration
    <beat 1: the hook>
 
@@ -123,6 +160,10 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
    (or "- none" when the narration makes no factual claims)
 
    ## Notes
+   Re-hook: "<words in paragraph 2>"          (v3.1 videos: these four lines, and Cut: long only for the long cut)
+   Reversal: ¶<n>
+   Send: "<words in the last two paragraphs>"
+   Loop: "<last words>" → "<first words>"
    <pauses, the beat each painting covers, anything for the storyboard>
 
    ## Status
@@ -131,7 +172,8 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
 7. Run `node scripts/check-script.mjs ideas/$0/<slug>.script.md` and fix until it passes.
 8. Show me: the three titles, the 10 beats numbered with their word counts (mark the quote beat and the "you"
    beat; story format: the paragraphs numbered, as scenes), the total and estimated length, sources (each sentence's fact-sheet line, from the fact pass), and
-   any warnings. This is **gate 1 (script)**. Ask me to approve or request changes. **Stop and wait.**
+   any warnings. v3.1 videos: also the screen hook, and mark the hook, the re-hook, the reversal, the send line and
+   the loop in the numbered paragraphs; say short or long cut (and for the long cut, the second reversal that earns it). This is **gate 1 (script)**. Ask me to approve or request changes. **Stop and wait.**
 9. Only after I say it's approved: set `## Status` to `approved` and rerun the check. Nothing else waits for me
    until the scenes gate: Studio then runs the names web check and builds the storyboard plan
    (`/storyboard ideas/$0/<slug>.script.md`) by itself. Never approve anything for me.

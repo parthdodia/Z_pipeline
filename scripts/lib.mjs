@@ -1,5 +1,5 @@
 // Shared helpers for the check scripts. No dependencies beyond ajv (from renderer/).
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import { resolve, dirname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -55,12 +55,76 @@ export function legacyView(cfg) {
   return out;
 }
 
-/** The format for one video: format.videoLimits[slug] (older videos' own length limits; owner, 2026-12-14) over it. */
+/** The format for one video: format.videoLimits[slug] (older videos' own length limits, owner 2026-12-14, and camera, owner 2026-12-15) over it. */
 export function videoFormat(F, slug) {
   const v = F?.videoLimits?.[slug];
   if (!v) return F;
   const { note, ...lim } = v;
   return { ...F, ...lim };
+}
+
+/**
+ * Pipeline v3.1, the retention rules (owner, 2026-12-16; docs/prd-retention-v3.1.md): the video's retention settings
+ * ({ targetSec, maxHookWords, longCut }) or null for a video made before them (videoLimits[slug].retention: null,
+ * format.legacy). F is the video's format (videoFormat(cfg.format, slug), or a legacyView's format).
+ */
+export const retentionOf = (F) => F?.retention ?? null;
+
+/** The longest measured length a v3.1 video may have before art: targetSec + 5, or longCut.maxSec for a long cut. */
+// toleranceSec (owner, 2026-12-16): the measured voice may run a few seconds past the cap before art is refused.
+export const lengthCapSec = (R, long = false) => (long && R?.longCut ? R.longCut.maxSec : (R?.targetSec ?? 50) + 5) + (R?.toleranceSec ?? 0);
+
+/**
+ * The script's Notes lines the retention checks read ("Key: value", one per line): Re-hook, Reversal, Send, Cut, Loop.
+ * Values in quotation marks lose them ("Send: \"...\"" -> ...); Reversal accepts "¶6", "6" or "paragraph 6".
+ */
+export function notesKeys(notes) {
+  const out = {};
+  for (const line of String(notes ?? "").split(/\r?\n/)) {
+    const m = line.replace(/^\s*[-*]\s*/, "").match(/^(Re-hook|Reversal|Send|Cut|Loop)\s*:\s*(.+)$/i);
+    if (!m) continue;
+    const key = m[1].toLowerCase(), val = fixQuotes(m[2]).trim();
+    out[key] = val.replace(/^"(.*)"$/, "$1").trim();
+  }
+  if (out.reversal) { const n = out.reversal.match(/(\d+)/); out.reversalAt = n ? parseInt(n[1], 10) : null; }
+  out.long = /^long\b/i.test(out.cut ?? "");
+  return out;
+}
+
+/** Whether `needle` (a quoted line from the Notes) is in `text`, ignoring case and punctuation. */
+export const containsLine = (text, needle) => !!needle && normalizeForQuote(text).includes(normalizeForQuote(needle));
+
+/**
+ * The on-screen hook (v3.1, owner 2026-12-16): 3-6 words, shown on the first frame for about 3 s, a paradox, not the
+ * title, not the spoken hook again, and a label in every other way (no sources). [{ level, msg }].
+ */
+export const HOOK_TEXT_WORDS = [3, 6];
+export function hookTextProblems(text, { spokenHook = "", title = "" } = {}) {
+  const out = [];
+  const t = fixQuotes(String(text ?? "")).trim();
+  if (!t) return [{ level: "error", msg: "no screen hook: write 3-6 words for the first frame (a paradox, not the title)" }];
+  const n = wordCount(t);
+  if (n < HOOK_TEXT_WORDS[0] || n > HOOK_TEXT_WORDS[1]) out.push({ level: "error", msg: `screen hook "${t}" is ${n} word(s); it holds ${HOOK_TEXT_WORDS[0]}-${HOOK_TEXT_WORDS[1]}` });
+  if (SOURCE_TERMS.test(t) || CITATION.test(t)) out.push({ level: "error", msg: `screen hook "${t}" looks like a source; sources go in the description, never on screen` });
+  if (title && normalizeForQuote(t) === normalizeForQuote(title)) out.push({ level: "error", msg: `screen hook "${t}" is the title; it is a 3-6 word paradox, not the title` });
+  const sw = words(spokenHook), hw = words(t);
+  for (let i = 0; i + 3 <= hw.length; i++) {
+    const run = hw.slice(i, i + 3).join(" ");
+    if (sw.join(" ").includes(run)) { out.push({ level: "error", msg: `screen hook "${t}" repeats the spoken hook ("${run}"); the screen and the voice say different words at the same moment` }); break; }
+  }
+  return out;
+}
+
+// Past-tense heuristic for the present-tense rule (v3.1): the share of verbs-looking words in the past tense.
+const PAST_IRREGULAR = new Set("was were had did said went came saw took made gave knew thought told found left felt became began brought held kept stood ran fell rose sent spoke struck threw wept won wore broke chose drove flew forgot froze grew hid lay led lost meant met paid rode rang sang sank sat slept slew sought sold swore swam tore understood woke wrote bore bound built burnt caught dug drew drank ate fought fled hung heard hurt knelt lit".split(" "));
+const PRESENT_COMMON = new Set("is are has does says goes comes sees takes makes gives knows thinks tells finds leaves feels becomes begins brings holds keeps stands runs falls rises sends speaks strikes throws weeps wins wears breaks chooses drives flies forgets freezes grows hides lies leads loses means meets pays rides rings sings sinks sits sleeps slays seeks sells swears swims tears understands wakes writes bears binds builds burns catches digs draws drinks eats fights flees hangs hears hurts kneels lights".split(" "));
+export function pastTenseShare(text) {
+  let past = 0, present = 0;
+  for (const w of words(text)) {
+    if (PAST_IRREGULAR.has(w) || (/^[a-z]{4,}ed$/.test(w) && !/(?:need|feed|seed|speed|breed|bleed|proceed|exceed|succeed|bed|red|shed)$/.test(w))) past++;
+    else if (PRESENT_COMMON.has(w)) present++;
+  }
+  return past + present ? past / (past + present) : 0;
 }
 
 /**
@@ -262,6 +326,55 @@ export function planOf(sb) {
   return [...map.values()];
 }
 
+/**
+ * Camera-led takes (owner, 2026-12-16): the video's take settings, or null when its clips are one per painting.
+ * Takes apply only to one-take videos whose format has `takes` (a video made before keeps `takes: null` in
+ * format.videoLimits). F is the video's format (videoFormat(cfg.format, slug)).
+ */
+export function takesOf(F) {
+  if (F?.camera !== "one-take" || !F?.takes) return null;
+  return { model: "vivix-w1", mode: "element2video", resolution: "720p", paintings: 2, seconds: 15, credits: 90, ...F.takes };
+}
+
+/**
+ * The plan's paintings grouped into takes, in order: each take covers `paintings` plan ids (the last one may
+ * cover fewer) and lands on the first painting of the next take (the last take on painting 1: the loop).
+ * The take's clip is named after its first painting: clip-scene-<first id>.mp4.
+ */
+export function takeGroups(plan, T) {
+  if (!T || !plan?.length) return [];
+  const per = Math.max(1, T.paintings ?? 2);
+  const out = [];
+  for (let i = 0; i < plan.length; i += per) out.push({ ids: plan.slice(i, i + per).map((p) => p.id) });
+  out.forEach((g, k) => {
+    g.first = g.ids[0];
+    g.lands = (out[k + 1] ?? out[0]).ids[0];
+    g.loop = k === out.length - 1;
+    g.name = `clip-scene-${g.first}`;
+  });
+  return out;
+}
+
+/**
+ * What a hand-over looks like to the viewer (owner, 2026-12-17: no two transitions in a row alike), from a plan
+ * item's transition and bridge: "eye push" (a push into a face or eyes), "light" (a glow, flare, flash or glare
+ * fills the frame), "fire", "water", "wind" (smoke, dust, cloud, snow), or the bridge kind (swing, cloth, shape).
+ * Null when the item has neither.
+ */
+export function transitionLook(p) {
+  const b = p?.bridge, t = p?.transition;
+  const from = String(b?.from ?? "").toLowerCase();
+  if (b?.kind === "face" || t === "push-eye" || /\beyes?\b/.test(from)) return "eye push";
+  if (!b?.kind) return null;
+  if ((b.kind === "element" || b.kind === "shape") && /glow|flare|glare|flash|blaz|white-hot|\blight\b/.test(from)) return "light";
+  if (b.kind === "element") {
+    if (/flame|fire|ember|spark/.test(from)) return "fire";
+    if (/wave|water|sea|flood|spray|foam|river/.test(from)) return "water";
+    if (/wind|gust|smoke|dust|cloud|snow|mist|ash|fog/.test(from)) return "wind";
+  }
+  return b.kind;
+}
+
 /** A character's folder name under art/characters/ ("Athena" -> "athena"). */
 export const characterFolder = (name) => String(name).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -272,13 +385,47 @@ export function wardrobeOf(name) {
   try { return JSON.parse(readFileSync(f, "utf8")); } catch { return null; }
 }
 
-/** Wardrobe items a plan asks for that don't exist yet: [{ figure, folder, item, wardrobe: bool }]. */
+/**
+ * The shared wardrobe library (owner, 2026-12-17; art/README.md "Wardrobe library"): art/wardrobes/<mythology>/
+ * catalog.json. A plan's wear names a library item as "<mythology>/<id>"; a bare id is the figure's own wardrobe item.
+ */
+export const isLibraryRef = (item) => /^[a-z]+\/[a-z0-9]+(-[a-z0-9]+)*$/.test(String(item));
+const libCatalogs = new Map();
+export function libraryCatalog(mythology) {
+  // cached by the file's change time, so a long-running Studio sees items added later
+  const f = join(ROOT, "art", "wardrobes", mythology, "catalog.json");
+  const t = existsSync(f) ? statSync(f).mtimeMs : 0;
+  const hit = libCatalogs.get(mythology);
+  if (hit && hit.t === t) return hit.cat;
+  let cat = null;
+  try { cat = t ? JSON.parse(readFileSync(f, "utf8")) : null; } catch { cat = null; }
+  libCatalogs.set(mythology, { t, cat });
+  return cat;
+}
+/** A library item by its ref, with its image paths from the project root (a pair has two), or null. */
+export function libraryItem(ref) {
+  if (!isLibraryRef(ref)) return null;
+  const [m, id] = ref.split("/");
+  const it = libraryCatalog(m)?.items?.[id];
+  return it ? { ref, mythology: m, id, ...it, paths: it.files.map((f) => `art/wardrobes/${m}/${f}`) } : null;
+}
+/** Library refs in a plan's wear that are not in the library: [{ plan, figure, ref }]. */
+export function missingLibraryItems(plan) {
+  const out = [];
+  for (const p of plan) for (const [figure, items] of Object.entries(p.wear ?? {}))
+    for (const ref of items) if (isLibraryRef(ref) && !libraryItem(ref)) out.push({ plan: p.id, figure, ref });
+  return out;
+}
+
+/** Wardrobe items a plan asks for that don't exist yet: [{ figure, folder, item, wardrobe: bool }]. Library refs never
+ * count here (they come from art/wardrobes/; a missing one is a plan error, missingLibraryItems). */
 export function itemsToMake(plan) {
   const out = [];
   const seen = new Set();
   for (const p of plan) for (const [figure, items] of Object.entries(p.wear ?? {})) {
     const w = wardrobeOf(figure);
     for (const item of items) {
+      if (isLibraryRef(item)) continue;
       const key = `${characterFolder(figure)}/${item}`;
       if (seen.has(key) || w?.items?.[item]) continue;
       seen.add(key);
@@ -336,6 +483,9 @@ export function parseScript(path) {
     titles: listItems("titles").map((t) => { const m = t.match(/^\[([^\]]+)\]\s*(.*)$/); return m ? { kind: m[1].trim(), text: m[2].trim() } : { kind: "", text: t }; }),
     // ## Quote: the quote line(s) with their [S#] citation, or "no-quote-survives" (Mokosh rule)
     quote: body("quote"),
+    // v3.1 (owner, 2026-12-16): the 3-6 words on the first frame, and the Notes keys (Re-hook, Reversal, Send, Cut, Loop)
+    screenHook: body("screen hook").replace(/^\s*[-*]\s*/, "").replace(/^"(.*)"$/, "$1").trim(),
+    notes: body("notes"),
     sources: listItems("sources").filter((s) => !/^none\b/i.test(s)),
     status: body("status").toLowerCase().split(/\s/)[0] || "",
     niche: nicheDir,

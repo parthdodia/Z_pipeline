@@ -1,0 +1,253 @@
+{
+  "mythology": "egyptian",
+  "note": "Shared wardrobe library (owner, 2026-12-17; art/README.md \"Wardrobe library\"). A plan's wear names an item as \"egyptian/<id>\". files are relative to this folder; a pair has two. from: the character wardrobe item it was copied from.",
+  "items": {
+    "bead-net-carnelian-turquoise": {
+      "folder": "clothing",
+      "files": [
+        "clothing/bead-net-carnelian-turquoise.png"
+      ],
+      "description": "Bead-net overdress in a diamond lattice of red carnelian and turquoise beads, carnelian drops at the hem",
+      "basis": "design choice; not in the text",
+      "outfit": "festival",
+      "from": [
+        "hathor/bead-net-carnelian-turquoise"
+      ]
+    },
+    "belt-gold-lapis-apron": {
+      "folder": "clothing",
+      "files": [
+        "clothing/belt-gold-lapis-apron.png"
+      ],
+      "description": "Wide belt of gold plates set with lapis-blue squares, a ceremonial apron of gold and lapis bead strands with gold drops hanging from the front",
+      "basis": "design choice; lapis echoes 'his hair is like lapis-lazuli' [S1 3.1.1]",
+      "outfit": "court",
+      "from": [
+        "ra/belt-gold-lapis-apron"
+      ]
+    },
+    "girdle-black-turquoise": {
+      "folder": "clothing",
+      "files": [
+        "clothing/girdle-black-turquoise.png"
+      ],
+      "description": "Narrow black cord girdle strung with small turquoise beads, two long hanging tie ends with turquoise beads",
+      "basis": "design choice; not in the text",
+      "outfit": "eye",
+      "from": [
+        "hathor/girdle-black-turquoise"
+      ]
+    },
+    "kilt-saffron-linen": {
+      "folder": "clothing",
+      "files": [
+        "clothing/kilt-saffron-linen.png"
+      ],
+      "description": "Short wrapped kilt of deep saffron-orange linen with a gold border (a small corner of the collar's falcon head shows at its lower right in the cut)",
+      "basis": "design choice; not in the text",
+      "outfit": "barque",
+      "from": [
+        "ra/kilt-saffron-linen"
+      ]
+    },
+    "kilt-white-linen": {
+      "folder": "clothing",
+      "files": [
+        "clothing/kilt-white-linen.png"
+      ],
+      "description": "Knee-length kilt (shendyt) of finely pleated bright white linen with a tied front flap",
+      "basis": "design choice (Budge gives Ra no clothes [S1 3.1.1]); the plan's briefs 2-old-king and 7-greeting give him a white pleated kilt",
+      "outfit": "court",
+      "from": [
+        "ra/kilt-white-linen"
+      ]
+    },
+    "robe-white-pleated": {
+      "folder": "clothing",
+      "files": [
+        "clothing/robe-white-pleated.png"
+      ],
+      "description": "Sheer white pleated linen over-robe, open at the front, wide short sleeves, below the knee",
+      "basis": "design choice; not in the text",
+      "outfit": "court",
+      "from": [
+        "ra/robe-white-pleated"
+      ]
+    },
+    "sash-madder-red": {
+      "folder": "clothing",
+      "files": [
+        "clothing/sash-madder-red.png"
+      ],
+      "description": "Wide pleated madder-red linen sash with long hanging ends (a few menat beads show at its lower left in the cut)",
+      "basis": "design choice; not in the text",
+      "outfit": "festival",
+      "from": [
+        "hathor/sash-madder-red"
+      ]
+    },
+    "sash-saffron-red": {
+      "folder": "clothing",
+      "files": [
+        "clothing/sash-saffron-red.png"
+      ],
+      "description": "Long saffron-and-red linen sash with gold borders and gold-fringed ends",
+      "basis": "design choice; not in the text",
+      "outfit": "barque",
+      "from": [
+        "ra/sash-saffron-red"
+      ]
+    },
+    "shawl-charcoal-fringed": {
+      "folder": "clothing",
+      "files": [
+        "clothing/shawl-charcoal-fringed.png"
+      ],
+      "description": "Long fringed charcoal-black linen shawl with a thin ochre edge",
+      "basis": "design choice; not in the text",
+      "outfit": "eye",
+      "from": [
+        "hathor/shawl-charcoal-fringed"
+      ]
+    },
+    "sheath-dress-charcoal-linen": {
+      "folder": "clothing",
+      "files": [
+        "clothing/sheath-dress-charcoal-linen.png"
+      ],
+      "description": "Close-fitting ankle-length charcoal-black linen sheath dress on two wide shoulder straps, thin grey hem border",
+      "basis": "design choice (Budge gives the goddess no form [S1 3.1.5-3.1.9]); the plan's briefs 3, 4, 6 and 7 give her a charcoal linen sheath",
+      "outfit": "eye",
+      "from": [
+        "hathor/sheath-dress-charcoal-linen"
+      ]
+    },
+    "sheath-dress-madder-red": {
+      "folder": "clothing",
+      "files": [
+        "clothing/sheath-dress-madder-red.png"
+      ],
+      "description": "Ankle-length deep madder-red linen sheath dress on two shoulder straps",
+      "basis": "design choice for the festival of Hathor [S1 3.1.10]; not described in the text",
+      "outfit": "festival",
+      "from": [
+        "hathor/sheath-dress-madder-red"
+      ]
+    },
+    "corselet-falcon-feather": {
+      "folder": "armour",
+      "files": [
+        "armour/corselet-falcon-feather.png"
+      ],
+      "description": "Sleeveless corselet of overlapping gold and red falcon-feather scales on two thin gold straps",
+      "basis": "design choice; not in the text",
+      "outfit": "barque",
+      "from": [
+        "ra/corselet-falcon-feather"
+      ]
+    },
+    "armlet-gold-plain": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/armlet-gold-plain-1.png",
+        "jewellery/armlet-gold-plain-2.png"
+      ],
+      "description": "Plain wide gold armlet, left",
+      "basis": "design choice; plan 1-hook-eye shows a thin gold armlet at his wrist",
+      "from": [
+        "ra/armlet-gold-1",
+        "ra/armlet-gold-2"
+      ]
+    },
+    "bracelet-turquoise": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/bracelet-turquoise-1.png",
+        "jewellery/bracelet-turquoise-2.png"
+      ],
+      "description": "Wide turquoise faience bracelet banded with gold, left",
+      "basis": "design choice",
+      "from": [
+        "hathor/bracelet-turquoise-1",
+        "hathor/bracelet-turquoise-2"
+      ]
+    },
+    "collar-gold-broad": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/collar-gold-broad.png"
+      ],
+      "description": "Broad gold collar (wesekh): rows of gold beads and gold drop pendants, two falcon-head terminals with lapis inlay (a small gold tip from the kilt above shows in the cut)",
+      "basis": "design choice; 'his limbs are like gold' [S1 3.1.1]; the plan's briefs 2-old-king and 7-greeting give him a broad gold collar",
+      "from": [
+        "ra/collar-gold-broad"
+      ]
+    },
+    "collar-turquoise-faience": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/collar-turquoise-faience.png"
+      ],
+      "description": "Broad collar of turquoise faience tube beads in rows, small red carnelian drops along the lower edge, two round turquoise terminals",
+      "basis": "design choice; the plan's brief 3-eye-goes-forth gives her a turquoise collar",
+      "from": [
+        "hathor/collar-turquoise-faience"
+      ]
+    },
+    "menat-turquoise": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/menat-turquoise.png"
+      ],
+      "description": "Menat necklace: a heavy string of turquoise beads with a long bronze counterpoise",
+      "basis": "design choice; not in the text",
+      "from": [
+        "hathor/menat-turquoise"
+      ]
+    },
+    "fillet-gold-thin": {
+      "folder": "headwear",
+      "files": [
+        "headwear/fillet-gold-thin.png"
+      ],
+      "description": "Thin plain gold fillet (circlet) with a small gold rearing cobra at the front",
+      "basis": "design choice; the plan's briefs give him a thin gold fillet (Budge gives no crown)",
+      "from": [
+        "ra/fillet-gold-thin"
+      ]
+    },
+    "ankh-gold": {
+      "folder": "props",
+      "files": [
+        "props/ankh-gold.png"
+      ],
+      "description": "Gold ankh, about forearm length",
+      "basis": "design choice; not in the text",
+      "from": [
+        "ra/ankh-gold"
+      ]
+    },
+    "sceptre-was": {
+      "folder": "props",
+      "files": [
+        "props/sceptre-was.png"
+      ],
+      "description": "Long was-sceptre: lapis-blue shaft with gold bands, stylized animal-head top, forked foot",
+      "basis": "design choice; not in the text",
+      "from": [
+        "ra/sceptre-was"
+      ]
+    },
+    "sistrum-bronze": {
+      "folder": "props",
+      "files": [
+        "props/sistrum-bronze.png"
+      ],
+      "description": "Bronze loop sistrum with three rattle rods, its handle a cow-eared goddess face",
+      "basis": "design choice (Hathor's rattle); not in the text",
+      "from": [
+        "hathor/sistrum-bronze"
+      ]
+    }
+  }
+}

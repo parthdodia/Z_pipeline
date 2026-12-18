@@ -35,3 +35,11 @@ from `wardrobe/` (green-and-black tunic, short cloak, sky-shoes, flax net).
 - Wardrobe v1 (`wardrobe/loki-wardrobe-v1.png`, 20 credits): 5 items cut cleanly. The short cloak came out with a
   hood (not asked for).
 - Status: **waiting for the owner's approval** (sheet and wardrobe).
+
+## Wardrobe add-on v2 (loki-binding, 2026-12-14)
+- `wardrobe/loki-wardrobe-v2.png` (20 credits, history `5TyfHqtCwtQloqNuDiPe`): a second attire set, **battle**
+  (olive quilted war coat, black lamellar cuirass, nasal helmet, bracers x2, knee boots x2), plus shared serpent
+  brooch and seax. All design choices. Cut cleanly into 9 pieces (`cut-v2/`). The bracers came out tall enough to
+  read as greaves. Sets now tagged in `wardrobe.json`: everyday (tunic, short cloak), battle, shared (net, sky-shoes,
+  brooch, seax).
+- The sheet is neutral (plain ochre tunic, cord, brown trousers and shoes; no gear): no remake needed.

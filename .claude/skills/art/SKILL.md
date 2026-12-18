@@ -1,6 +1,6 @@
 ---
 name: art
-description: Make the painted art for a storyboard plan - character sheets, exactly the planned scene paintings (gate 2), then a clip for every beat (gate 3) - on OpenArt, within the 1,200-credit cap per video, estimated before any spend.
+description: Make the painted art for a storyboard plan - character sheets, exactly the planned scene paintings (gate 2), then a clip for every beat or, in new one-take videos, a camera-led take per two paintings (gate 3) - on OpenArt, within the 1,200-credit cap per video, estimated before any spend.
 argument-hint: <ideas/niche/slug.script.md>
 disable-model-invocation: true
 ---
@@ -27,12 +27,16 @@ approves anything.
    reference or 38 with two, AI clip 70, edit ~30. Count the sheets and wardrobes still to make, every planned
    painting not made yet (two or more figures = 2 references), and a clip for every beat (at most
    `format.maxClips`), plus what the ledger (`docs/credits-ledger.json`) already records for this video.
+   **Camera-led takes** (the video's `format.takes`, owner 2026-12-16; new one-take videos): count one take per
+   `format.takes.paintings` paintings (an odd last painting is a take of its own) at `format.takes.credits` (about 90
+   for 15 s) instead of a clip per beat: 10 paintings = 5 takes = about 450. Quote one with `openart_model_cost`
+   (vivix-w1, element2video, its seconds) before the first spend.
    Over the cap, trim **without asking**, in this order: (1) cheaper paintings first (fewer references, 38 → 24:
    describe the second figure in full instead of passing its sheet); (2) then 9 clips (drop the weakest
    action beat's clip; it stays a painting with a camera move); (3) only then stop and ask me. **Refuse** any
    run that would push the video over the cap. Write the estimate and any trims at the top of `art-notes.md`
    and show them to me.
-   **One take (niche config `format.camera` `"one-take"`; owner, 2026-12-12; gods-doomsday;
+   **One take (`"one-take"` as the video's camera: niche config `format.camera`, or its `format.videoLimits[slug].camera`; owner, 2026-12-12; every niche for videos planned from 2026-12-15, older lore, ramayan and slavic videos keep drift;
    `docs/prd-gods-doomsday-camera-style.md`):** the clips are transitions, painting to painting, one per painting
    (the last one is the loop back to painting 1), at their real lengths: 5 s, or 10 s for a painting whose
    scenes run longer than 10 s (the plan's paintings table says which). Quote a clip with an end frame with
@@ -62,10 +66,17 @@ approves anything.
      with an outfit: image2image from it, changing only the costume (34 credits). Saved as
      `art/characters/<name>/<name>-sheet-vN.png` + a preview JPG + `<name>-sheet.md` (prompt,
      sources, design choices, result).
-   - **Wardrobe sheet** (what they wear; no person): when the plan's `wear` names items the
+   - **Wardrobe library first (owner, 2026-12-17):** a plan item `"<mythology>/<id>"` comes from the shared library
+     `art/wardrobes/<mythology>/` (`catalog.json`; `node ui/tools/wardrobe_library.mjs find <mythology> [words]`). It
+     needs no wardrobe sheet and costs nothing. A character dressed only from the library gets a neutral sheet and no
+     wardrobe of their own. Never copy, cut or remake library items in a run; adding an item to the library is the
+     owner's call (`wardrobe_library.mjs add`).
+   - **Wardrobe sheet** (what they wear; no person): when the plan's `wear` names own items (bare ids) the
      character's `wardrobe/wardrobe.json` lacks (the plan validator lists them as "wardrobe items to
      make"), or when the owner asks for one. Template 1b, text2image 16:9 4k (20 credits): the
-     missing items, plus a few more that suit the character and the sources. **Every wardrobe holds
+     missing items, plus a few more that suit the character and the sources. Own items are what identifies
+     the character (a signature crown, weapon or cloak) or what the library lacks; check the library before
+     making anything. **Every wardrobe holds
      at least two complete, clearly different attire sets** (owner, 2026-11-25; e.g. everyday or court
      dress and a battle or travel outfit, each with its own garments and, where it fits, armour and
      helmet), plus the character's signature weapon(s), jewellery and props shared by both. A
@@ -84,9 +95,16 @@ approves anything.
 5. **OpenArt place.** Personal Project; a folder named `<slug>` for this video (create it if it
    doesn't exist). Pass the project and folder on every generation.
 6. **Scene paintings.** Template 2, image2image, **one reference per figure**:
+   - **The opener (pipeline v3.1, owner 2026-12-16; new videos only):** when the first plan item has `opener`
+     (`face`, `eye` or `object`), painting 1 is composed close on that subject, large and sharp in the upper-middle
+     of the frame, readable at phone size: it is the video's first frame and its cover, with the screen hook over
+     the middle (keep the subject's eyes clear of the centre band) and the captions' band below. The last painting's
+     `loopShift` needs nothing from you: the renderer makes it in code.
    - a figure with `wear` in the plan: a **kit card**, the character sheet plus only the items
      listed for this painting, in that order:
-     `.venv/Scripts/python.exe ui/tools/kit_card.py art/videos/<slug>/kits/scene-<plan id>-<name>.png <sheet> <items...>`;
+     `.venv/Scripts/python.exe ui/tools/kit_card.py art/videos/<slug>/kits/scene-<plan id>-<name>.png <sheet> <items...> --character <name>`
+     with the items exactly as `wear` names them (a library `<mythology>/<id>` is found in `art/wardrobes/`, a pair
+     adds both pieces; a bare id is the character's own item);
      upload it (`openart_upload_sign` with image/png and its size, then
      `node ui/tools/studio-tool.mjs upload <signURL> <kit card>`, then `openart_upload_metadata_get`)
      and pass its visualReference. The prompt takes the face, hair and body from the sheet at the
@@ -156,17 +174,60 @@ approves anything.
    history IDs and costs in `art-notes.md` and `docs/credits-ledger.json`, and **stop at gate 3 (clips)**: I
    approve all the clips in one grid. A bad clip is regenerated on its own (70 credits, within the cap)
    without re-approving the others. A retry is a new name (`-v2`).
-   **One take (`format.camera` `"one-take"`, owner 2026-12-12):** each clip is a **transition**: PixVerse V6
+   **One take (the video's camera `"one-take"`, owner 2026-12-12; every niche from 2026-12-15):** each clip is a **transition**: PixVerse V6
    image2video with `startFrame` = painting k's resource and `endFrame` = painting k+1's resource (for the
    last painting, painting 1: the loop), 720p, no audio, 5 s or 10 s as the plan says. The prompt opens with
    the lore at that moment (as above), then the plan's `animate` in order, cause before effect ("first the
    chain snaps, then Fenrir lunges"), how the camera travels (the plan's `transition`: through the doorway,
-   into the eye, pull back, the shape that becomes the next thing), and that it arrives exactly on the
-   second picture. Both paintings carry the character references, so faces stay on model; say which figures
+   into the eye, pull back, the shape that becomes the next thing), then **the bridge** (the plan's `bridge`,
+   owner 2026-12-15): in the last second and a half, `from` fills the whole frame, and in it the second
+   picture's `to` appears, large, before the camera opens out onto the second picture ("then the camera
+   slides along the raised blade until its gleam fills the frame, and the gleam becomes a blade of grass in a
+   clenched fist, arriving exactly on the second picture"). Say what moves the bridge into the lens (the
+   camera's push, the sword's swing, the robe streaming upward) and that the thing stays what it is until the
+   change. Then that it arrives exactly on the second picture. When painting the pair (step 7), check that
+   painting k+1 really shows the `to` thing large in frame; if it came out without it, repaint or change the
+   bridge (plan-update) before any clip is made. At gate 3, a clip that jumps instead of passing through its
+   bridge is a bad transition, redone alone. Both paintings carry the character references, so faces stay on model; say which figures
    are in each. Keep the caption band (just above the bottom fifth) calm at key moments. Name the file
    `clip-scene-<id>` as usual (Studio finds clips by that name and pairs each with its next painting from
    the plan); note the end painting in `art-notes.md`. A bad transition is redone alone (same two paintings,
    `-v2`); the others stay approved. At gate 3, show each clip with its two paintings.
+   **Takes (camera-led; the video's `format.takes`, owner 2026-12-16; every new one-take video).** This replaces
+   the clip-per-painting steps above. Read `art/README.md` "Camera-led takes" first. In short:
+   - **Groups:** the plan's paintings in order, `format.takes.paintings` (2) per take; an odd last painting is a take
+     of its own. Each take lands on the next take's first painting, the last on painting 1 (the loop). Studio's plan
+     status lists them (`take`: ids, lands, name). Name the file after the take's first painting:
+     `clip-scene-<first id>` (a retry `-v2`).
+   - **Model:** `vivix-w1`, **element2video**, 720p, 9:16, `visualReferences` = the take's paintings, then the one
+     it lands on, as `Image 1`, `Image 2`, `Image 3` (`{type: "image", id: <resource id>, url: <its OpenArt URL>,
+     label: "Image N"}`; the URL from `openart_creation_get` on the painting's history). Quote the price first.
+   - **Length and time marks:** from the scenes' planned `durationSec`: the morph into painting 2 at about the first
+     scene's length, the landing at about the two scenes' total, then about a second settled on the landing painting;
+     seconds = that total rounded up, at most `format.takes.seconds` (15). Too long a take for its scenes fails the
+     fill check (a part can only speed up to 1.2x).
+   - **Prompt:** the lore at that moment (as above), then per timed part: the **camera move** (push-in, crane, arc,
+     tracking, parallax drift, rack focus; **brisk**: an arc is a quarter-orbit in about 3 s), the figures **almost
+     still** (only what the story needs: lips as he speaks, a trembling blade), the objects' behaviour, and the
+     **hand-over: one continuous camera move through the plan's bridge that subtly morphs into the next painting,
+     "no cut, one continuous shot"** (owner: never a hard cut). Then "smooth, weighty, like a crane and dolly on a
+     film set", the paintings' STYLE block, "not a 3D render, no smooth CGI shading, no glow or starburst effects",
+     "exactly two arms, no morphing of faces, no new figures, no text". **Both ends hold the paintings' pose**
+     (owner, 2026-12-17): the first second opens on Image 1's exact pose and the last (settled) second on the landing
+     image's exact pose: same head angle, same gaze, no turn or nod, so the takes cut together on a match. **The bridge fills the whole frame for about a
+     third of a second** (the flash fully white, the robe across the whole lens): the takes are cut there and
+     superimposed (owner, 2026-12-17). **The last take** stays on the last painting through its scene and makes the
+     loop's bridge into painting 1 only in its final second, at the very end (owner, 2026-12-17).
+     The full prompt goes in `art-notes.md`.
+   - **Fetch:** `node scripts/art/fetch_clip.mjs <url> <slug> clip-scene-<first id>` (accepts up to 15 s; removes
+     the soundtrack and keeps the download with it in `clips/originals/`). Review the frames: the camera moves,
+     **no hard cut at a hand-over**, figures on model and nearly still, the painted 2D look kept to the end, nothing
+     floating apart (a blade leaving its hilt). A bad take is redone alone (`-v2`); the others stay approved.
+   - **Joins, before gate 3:** `.venv/Scripts/python.exe scripts/art/match_takes.py storyboards/<slug>.storyboard.json`
+     (no `--write`). It prints each cut with its score and each scene's speed. Show the owner, next to the clips: a
+     **poor match**, a next take that starts more than about 1.5 s in (its opening pose differs from the landing:
+     compare the head and gaze in frame sheets of both sides), or a scene outside 0.75-1.35x. Those are redo
+     candidates; say which take and why.
 9. When I approve the clips (gate 3), fill runs automatically (`/storyboard fill $0`; Studio starts it, no
    button): it puts the approved paintings and clips into the planned scenes (copies them into `renderer/public/assets/<slug>/`,
    makes depth maps, sets the camera).

@@ -25,11 +25,13 @@ const groupWords = (words: CaptionWord[]) => {
   return groups;
 };
 
-export const Captions = ({ words, theme }: { words: CaptionWord[]; theme: Theme }) => {
+export const Captions = ({ words, theme, hideUntil = 0 }: { words: CaptionWord[]; theme: Theme; hideUntil?: number }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const groups = useMemo(() => groupWords(words), [words]);
+  // v3.1 (owner, 2026-12-16): no captions under the screen hook (HookText.tsx); they start when it has gone
+  if (t < hideUntil) return null;
 
   let active = words.findIndex((w) => t >= w.start && t < w.end);
   if (active === -1) {

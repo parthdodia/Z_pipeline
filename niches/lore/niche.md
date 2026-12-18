@@ -24,7 +24,8 @@ Bite-sized shorts on gods, heroes and monsters from world mythology, told with w
 - Never claim a date, number or quote without a source.
 
 ## Format defaults
-- Length: 35-180 seconds, 130-190 words, in the story format (owner, 2026-12-12; see the Script blueprint).
+- **Retention rules (pipeline v3.1, owner 2026-12-16; `docs/prd-retention-v3.1.md`), new videos:** 45-55 s (96-118 words; a 55-60 s long cut, up to 128 words, only for a story with a second reversal, approved at gate 1); present tense; a hook of at most 12 words; a re-hook in paragraph 2; a reversal by the middle; a send line in the payoff; the loop; a 3-6 word screen hook on the first frame; painting 1 opens close on a face, an eye or an impossible object. The length is measured after the plan and art waits until it fits (`/draft` skill).
+- Videos made before v3.1: 35-180 seconds, 130-190 words, in the story format (owner, 2026-12-12; see the Script blueprint).
 - Hook: the strangest true moment of the story, with a person and a danger (not a question about the legend).
 - Thumbnails: the griffy-fire lettering, like slavic (config `thumbnail.style`, owner 2026-12-12).
 - Visual mix: figure scenes for the deity, text scenes for the story beats, a stat for any number

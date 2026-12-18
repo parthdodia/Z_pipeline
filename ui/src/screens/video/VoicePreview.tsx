@@ -4,6 +4,7 @@ import { useLive, useJobsFor } from "../../live";
 import { CopyButton, JobInline, Markdown } from "../../components/ui";
 import { RequestChanges } from "../../components/claude";
 import { MusicPanel } from "./Music";
+import { SoundsPanel, SfxLevel, type SfxData } from "./Sounds";
 import { useGate, type TabProps } from "../Video";
 
 /**
@@ -132,6 +133,13 @@ export function PreviewTab({ v, reload, niche, slug }: TabProps) {
   useEffect(() => { if (mix) setLevel(mix.level); }, [mix?.level, mix?.stemMtime]); // eslint-disable-line react-hooks/exhaustive-deps
   const dirty = !!mix && Math.abs(level - mix.level) > 0.001;
   useMusicTrack(ref, audioRef, mix ? level / mix.stemLevel : 0, !!mix);
+  // the sound effects' own track (owner, 2026-12-14), played the same way at the live sound level
+  const sfx = (v.preview.sfx ?? null) as SfxData | null;
+  const sfxAudioRef = useRef<HTMLAudioElement>(null);
+  const [sfxLevel, setSfxLevel] = useState<number>(sfx?.level ?? 1);
+  useEffect(() => { if (sfx) setSfxLevel(sfx.level); }, [sfx?.level, sfx?.stem?.mtime]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sfxDirty = !!sfx?.stem && Math.abs(sfxLevel - sfx.level) > 0.001;
+  useMusicTrack(ref, sfxAudioRef, sfx?.stem ? sfxLevel / (sfx.stem.ref || 1) : 0, !!sfx?.stem);
   const stage = v.stages.find((s: any) => s.key === "preview");
   const lastPreview = jobs.find((j) => j.command === "preview");
   const lastFinal = jobs.find((j) => j.command === "final");
@@ -141,6 +149,7 @@ export function PreviewTab({ v, reload, niche, slug }: TabProps) {
   const saveLevel = () => call("preview", { action: "music-level", level }, `Music level ${level.toFixed(2)} saved; the final uses it`);
   const approve = async () => {
     if (dirty && !(await call("preview", { action: "music-level", level }))) return;
+    if (sfxDirty && !(await call("preview", { action: "sfx", level: sfxLevel }))) return;
     await call("preview", { action: "approve" }, dirty ? `Music level ${level.toFixed(2)} saved and preview approved` : "Preview approved");
   };
   return (
@@ -150,7 +159,8 @@ export function PreviewTab({ v, reload, niche, slug }: TabProps) {
           ? <video ref={ref} className="player" controls preload="metadata" src={media(v.preview.path, v.preview.mtime)} />
           : <div className="empty">No preview rendered yet.</div>}
         {mix && <audio ref={audioRef} preload="auto" src={media(mix.stem, mix.stemMtime)} />}
-        {v.preview.path && <p className="small faint" style={{ marginTop: 6 }}>{v.preview.path} · half resolution{mix ? " · music plays from its own track" : ""}</p>}
+        {sfx?.stem && <audio ref={sfxAudioRef} preload="auto" src={media(sfx.stem.path, sfx.stem.mtime)} />}
+        {v.preview.path && <p className="small faint" style={{ marginTop: 6 }}>{v.preview.path} · half resolution{mix ? " · music plays from its own track" : ""}{sfx?.stem ? " · sounds play from their own track" : ""}</p>}
         {mix && (
           <div className="col" style={{ gap: 6, marginTop: 8 }}>
             <label className="field">Music level: {level.toFixed(2)} <span className="faint">({dB(level / (mix.level || 0.01))} vs saved {mix.level})</span>
@@ -163,6 +173,7 @@ export function PreviewTab({ v, reload, niche, slug }: TabProps) {
             <span className="small faint">Changes are heard at once, with no new render. The saved level goes into the storyboard and the voiced storyboard, and the final is rendered with it. Saving a different level after approval clears the approval.</span>
           </div>
         )}
+        {sfx?.stem && <SfxLevel sfx={sfx} level={sfxLevel} setLevel={setSfxLevel} call={call} busy={busy} />}
         {v.preview.path && !mix && v.preview.hasMusic && (
           <div className="callout small" style={{ marginTop: 8 }}>This preview has the music mixed in. Render the preview again to set the music level here without re-rendering.</div>
         )}
@@ -176,7 +187,7 @@ export function PreviewTab({ v, reload, niche, slug }: TabProps) {
             {v.ok.previewOk
               ? <button disabled={!!busy} onClick={() => call("preview", { action: "clear" }, "Preview approval cleared")}>Clear approval</button>
               : <button className="primary" disabled={!!busy || !v.preview.path || stage.state === "stale"} onClick={approve}>{dirty ? `Approve at music level ${level.toFixed(2)}` : "Approve preview"}</button>}
-            <button className={v.ok.previewOk ? "primary" : ""} disabled={!v.ok.previewOk || dirty}
+            <button className={v.ok.previewOk ? "primary" : ""} disabled={!v.ok.previewOk || dirty || sfxDirty}
               title={dirty ? "Save or reset the music level first" : v.ok.previewOk ? `Renders the next free -vN into FinalCut; never overwrites${mix ? `. Music at ${mix.level}` : ""}` : "Approve the preview first"}
               onClick={() => run("final", { slug })}>Render final</button>
             {v.ok.previewOk && dirty && <span className="small muted">The music level changed: save it (approve again) or reset it before the final.</span>}
@@ -186,6 +197,7 @@ export function PreviewTab({ v, reload, niche, slug }: TabProps) {
             {lastFinal && <JobInline id={lastFinal.id} />}
           </div>
         </div>
+        {sfx && v.preview.path && <SoundsPanel sfx={sfx} slug={slug} video={ref} call={call} busy={busy} approved={!!v.ok.previewOk} />}
         <div className="panel">
           <div className="panel-head"><h3>Notes</h3><span className="small muted">timestamped, kept with the video</span>{notes.length > 0 && <span className="right"><CopyButton text={notesText} label="Copy notes for Claude" /></span>}</div>
           <div className="row">

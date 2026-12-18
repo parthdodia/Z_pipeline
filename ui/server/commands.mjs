@@ -8,7 +8,7 @@ import {
 } from "./security.mjs";
 import { buildClaude, buildIdeasRun } from "./claude.mjs";
 import { MUSIC_KEYS, MUSIC_STYLES, MUSIC_SCRIPT } from "./files.mjs";
-import { listNiches, exists, readJsonSafe, sbRel, voicedRel, scriptRel, finalFor, readScript } from "./files.mjs";
+import { listNiches, exists, readJsonSafe, sbRel, voicedRel, scriptRel, finalFor, readScript, lengthInfo } from "./files.mjs";
 import { loadStatus } from "./status.mjs";
 
 const NODE = process.execPath;
@@ -131,12 +131,49 @@ export const COMMANDS = {
       return { cmd: python(), argv, slug: a.slug, niche: n };
     },
   },
+  // Pipeline v3.1 (owner, 2026-12-16): the spoken length before any art spend (make_voice.py --measure writes only
+  // storyboards/<slug>.length.json). Runs by itself after the storyboard plan and after Update the words.
+  measure: {
+    label: (a) => `Measure length ${a.slug}`, lane: "render",
+    build: (a) => {
+      assertSlug(a.slug);
+      if (!exists(sbRel(a.slug))) throw new HttpError(404, "storyboard not found");
+      const n = nicheOfStoryboard(a.slug);
+      const speed = n ? loadStatus(n, a.slug)?.voice?.speed : null;
+      const argv = ["scripts/voice/make_voice.py", sbRel(a.slug), "--measure"];
+      if (typeof speed === "number" && speed >= 0.5 && speed <= 2) argv.push("--speed", String(speed));
+      return { cmd: python(), argv, slug: a.slug, niche: n };
+    },
+  },
   preview: {
     label: (a) => `Render preview ${a.slug}`, lane: "render",
     build: (a) => {
       assertSlug(a.slug);
       if (!exists(voicedRel(a.slug))) throw new HttpError(409, "Run voice first: no voiced storyboard");
       return { cmd: NODE, argv: ["scripts/render.mjs", voicedRel(a.slug), "--preview"], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
+    },
+  },
+  // Sound effects (owner, 2026-12-14): the Sounds panel under the Preview card
+  "sfx-stem": {
+    label: (a) => `Update the preview's sounds ${a.slug}`, lane: "render",
+    build: (a) => {
+      assertSlug(a.slug);
+      if (!exists(voicedRel(a.slug))) throw new HttpError(409, "Run voice first: no voiced storyboard");
+      return { cmd: NODE, argv: ["scripts/render.mjs", voicedRel(a.slug), "--sfx-stem"], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
+    },
+  },
+  "sfx-adopt": {
+    label: (a) => `Use another recording for ${a.sound} (${a.slug})`, lane: "check",
+    build: (a) => {
+      assertSlug(a.slug);
+      const sounds = readJsonSafe("renderer/public/sfx/catalog.json")?.sounds ?? {};
+      const base = String(a.sound ?? "");
+      if (!sounds[base]) throw new HttpError(400, `no sound ${base} in the library`);
+      const as = String(a.as ?? "");
+      if (!new RegExp(`^${base.replace(/-\d+$/, "")}-\d+$`).test(as) || sounds[as]) throw new HttpError(400, `bad or taken variant name: ${as}`);
+      const cand = toRel(safePath(String(a.candidate ?? ""), ["sfx-sources/candidates"]));
+      if (!/\.wav$/i.test(cand) || !exists(cand) || !exists(cand.replace(/\.wav$/i, ".json"))) throw new HttpError(404, `no candidate ${cand}`);
+      return { cmd: python(), argv: ["-I", "scripts/sfx/adopt.py", as, cand, "--like", base], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
     },
   },
   final: {
@@ -205,14 +242,20 @@ export const COMMANDS = {
       // a score as long as the storyboard plus a few seconds (make_score.py), its sections on the scene cuts
       const sb = readJsonSafe(sbRel(a.slug));
       const ids = (sb?.scenes ?? []).map((s) => s.id);
-      const seconds = Math.round((sb?.scenes ?? []).reduce((t, s) => t + Number(s.durationSec ?? 0), 0) + 6);
+      // v3.1 (owner, 2026-12-16): a new video's score is a loop, exactly as long as the measured voice, ending on its
+      // opening chord with no fade (make_score.py --loop), so the replay is seamless
+      const vn = nicheOfStoryboard(a.slug);
+      const L = vn ? lengthInfo(vn, a.slug) : null;
+      const loop = !!(L && !L.missing && L.seconds);
+      const seconds = loop ? Math.round(L.seconds) : Math.round((sb?.scenes ?? []).reduce((t, s) => t + Number(s.durationSec ?? 0), 0) + 6);
       const climax = a.climax ? String(a.climax) : null;
       if (climax && !ids.includes(climax)) throw new HttpError(400, `no scene ${climax} in the storyboard`);
       const span = Number(a.climaxScenes ?? 2);
       if (!Number.isInteger(span) || span < 1 || span > 6) throw new HttpError(400, "climax length: 1 to 6 scenes");
-      const out = `renderer/public/assets/${a.slug}/music-${style}-score-s${seed}-${seconds}s.wav`;
+      const out = `renderer/public/assets/${a.slug}/music-${style}-score-s${seed}-${seconds}s${loop ? "-loop" : ""}.wav`;
       if (exists(out)) throw new HttpError(409, "That tune already exists (same style and variation). Regenerate for another one.");
       const argv = [MUSIC_SCRIPT, out, "--style", style, "--seed", String(seed), "--storyboard", sbRel(a.slug)];
+      if (loop) argv.push("--loop", "--seconds", String(L.seconds));
       if (climax) argv.push("--climax", climax, "--climax-scenes", String(span));
       // the UI's keys are pitches like "D3" or "Bb2"; the score takes a note name
       if (key !== "auto") argv.push("--key", key.replace(/\d/g, "").replace(/^([A-G])b$/, (_, n) => ({ D: "C#", E: "D#", G: "F#", A: "G#", B: "A#" })[n] ?? n));

@@ -4,7 +4,8 @@
 // Brings a finished AI clip (image-to-video from an approved painting) into the pipeline:
 // 1. downloads it to art/videos/<slug>/clips/<name>.mp4 (the kept source),
 //    streamed to disk with a 120 s timeout and a 200 MB cap,
-// 2. validates it (real MP4, video track, 1-10 s, no audio track) before anything is copied,
+// 2. validates it (real MP4, video track, 1-15.5 s: 15 s for a camera-led take, owner 2026-12-16) before anything is
+//    copied; a soundtrack (Vivix always adds one) is removed, the download with it kept in clips/originals/,
 // 3. re-encodes it with a keyframe on every frame (scripts/video/make_seekable.mjs; the
 //    download is kept in clips/originals/), which the renderer needs,
 // 4. copies it to renderer/public/assets/<slug>/<name>.mp4 for the storyboard,
@@ -133,13 +134,13 @@ function validateClip(file) {
   const probe = probeClip(file);
   if (!probe) return null;
   if (!probe.hasVideo) { console.error("ERROR the clip has no video track"); process.exit(1); }
-  if (probe.hasAudio) { console.error("ERROR the clip has an audio track; PixVerse clips must have no audio"); process.exit(1); }
-  if (probe.duration != null && (probe.duration < 1 || probe.duration > 10)) {
-    console.error(`ERROR the clip is ${probe.duration.toFixed(2)}s; expected 1-10 seconds`);
+  if (probe.duration != null && (probe.duration < 1 || probe.duration > 15.5)) {
+    console.error(`ERROR the clip is ${probe.duration.toFixed(2)}s; expected 1-15 seconds`);
     process.exit(1);
   }
-  if (probe.width && probe.height && !((probe.width === 720 && probe.height === 1280) || (probe.width === 1280 && probe.height === 720))) {
-    console.log(`WARN  clip resolution is ${probe.width}x${probe.height}; expected 720x1280 or 1280x720`);
+  // Vivix's 9:16 comes out 720x1264 (the renderer covers the frame)
+  if (probe.width && probe.height && !((probe.width === 720 && (probe.height === 1280 || probe.height === 1264)) || (probe.width === 1280 && probe.height === 720))) {
+    console.log(`WARN  clip resolution is ${probe.width}x${probe.height}; expected 720x1280 (720x1264 from Vivix) or 1280x720`);
   }
   return probe;
 }
@@ -204,6 +205,22 @@ await downloadToFile(url, keep);
 // Validate before anything is copied: a bad clip stops here, the download is kept for inspection.
 const probe = validateClip(keep);
 
+// A soundtrack (Vivix always adds one; owner 2026-12-16) never reaches the video: our own voice, music and sound
+// effects play over the pictures. The download with its sound is kept in clips/originals/<name>.with-audio.mp4.
+if (probe?.hasAudio) {
+  const rem = join(ROOT, "renderer", "node_modules", "@remotion");
+  const comp = existsSync(rem) ? readdirSync(rem).find((d) => d.startsWith("compositor-")) : null;
+  const ffmpeg = (comp && [join(rem, comp, "ffmpeg.exe"), join(rem, comp, "ffmpeg")].find(existsSync)) || "ffmpeg";
+  const origDir = join(clipDir, "originals");
+  mkdirSync(origDir, { recursive: true });
+  const withAudio = join(origDir, `${name}.with-audio.mp4`);
+  if (existsSync(withAudio)) { console.error(`ERROR ${withAudio.slice(ROOT.length + 1)} already exists; use a new name (e.g. ${name}-v2)`); process.exit(1); }
+  copyFileSync(keep, withAudio);
+  const r = spawnSync(ffmpeg, ["-v", "error", "-y", "-i", withAudio, "-map", "0:v:0", "-c:v", "copy", "-an", keep], { stdio: "inherit" });
+  if (r.status !== 0) { console.error("ERROR could not remove the clip's soundtrack; the download is kept in clips/originals/"); process.exit(1); }
+  console.log(`OK    soundtrack removed (the download with it: art/videos/${slug}/clips/originals/${name}.with-audio.mp4)`);
+}
+
 const fix = spawnSync(process.execPath, [join(ROOT, "scripts", "video", "make_seekable.mjs"), keep], { stdio: "inherit" });
 if (fix.status !== 0) { console.error("ERROR make_seekable failed; the download is kept, nothing was copied to the assets"); process.exit(1); }
 
@@ -221,4 +238,4 @@ console.log(`\nKept    art/videos/${slug}/clips/${name}.mp4`);
 console.log(sheet ? `Frames  art/videos/${slug}/clips/${name}-frames.jpg` : "Frames  (not made; see the warning above)");
 console.log(`Asset   renderer/public/assets/${slug}/${name}.mp4  (${sec}s, ${frameCount ?? "unknown"} frames, ${mb} MB)`);
 console.log(`Visual  ${JSON.stringify({ type: "clip", src: `assets/${slug}/${name}.mp4`, clipSec: sec })}`);
-console.log("Reminder log the 70-credit PixVerse cost for this clip in docs/credits-ledger.json (and art-notes.md).");
+console.log("Reminder log this clip's credits (70 for a PixVerse clip, about 90 for a 15 s Vivix take) in docs/credits-ledger.json (and art-notes.md).");

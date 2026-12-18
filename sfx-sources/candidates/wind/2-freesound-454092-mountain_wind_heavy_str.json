@@ -1,0 +1,42 @@
+{
+  "target": "wind",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/wind/2-freesound-454092-mountain_wind_heavy_str.wav",
+  "seconds": 14.0,
+  "cut": "loop of 14.0 s from 78.4 s",
+  "source": {
+    "title": "Freesound 454092: mountain wind heavy strong gusts Swiss Alps.flac",
+    "query": "wind gusts",
+    "queryIndex": 0,
+    "rank": 15,
+    "seconds": 171.2,
+    "page": "https://freesound.org/people/kyles/sounds/454092/",
+    "url": "https://cdn.freesound.org/previews/454/454092_612689-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "kyles",
+    "credit": null,
+    "downloads": 2554,
+    "rating": 4.619047619047619,
+    "ratings": 21,
+    "tags": [
+      "Alps",
+      "Swiss",
+      "gusts",
+      "heavy",
+      "mountain",
+      "strong",
+      "wind"
+    ],
+    "description": "mountain wind heavy strong gusts Swiss Alps.flac",
+    "source": "freesound",
+    "target": "wind",
+    "file": "freesound-454092-mountain_wind_heavy_strong_gusts_Swiss_Alps.ogg",
+    "downloadedAt": "2026-12-14T20:12:41.472Z",
+    "sha256": "fc059051fb0f60adb4dc42e889e6b9d33c8b242280d46d516dd2fccdd6fac4fe"
+  }
+}

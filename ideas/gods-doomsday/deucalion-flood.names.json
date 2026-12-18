@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-17",
+  "names": {
+    "Pyrrha": {
+      "say": "PIH-ruh",
+      "ipa": "/ˈpɪrə/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Greek (Pyrrha, 'flame-coloured'), wife of Deucalion; Wiktionary and Dictionary.com both give English /ˈpɪrə/ (PIR-uh, first syllable stressed, 'rrh' read as a plain r); Greek and Latin said it with a doubled r.",
+      "sources": [
+        {"title": "Wiktionary: Pyrrha", "url": "https://en.wiktionary.org/wiki/Pyrrha"},
+        {"title": "Dictionary.com: Pyrrha", "url": "https://www.dictionary.com/browse/pyrrha"}
+      ]
+    },
+    "Parnassus": {
+      "say": "pahr-NAS-us",
+      "ipa": "/pɑrˈnæsəs/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Greek mountain near Delphi; only Dictionary.com opened with a pronunciation (US pahr-NAS-uhs /pɑrˈnæsəs/, UK /pɑːˈnæsəs/), Wiktionary's page shows none and Merriam-Webster refused the fetch (its snippet in search gave pär-ˈna-səs, second syllable stressed), so medium.",
+      "sources": [
+        {"title": "Dictionary.com: Parnassus", "url": "https://www.dictionary.com/browse/parnassus"}
+      ]
+    },
+    "Themis": {
+      "say": "THEE-mis",
+      "ipa": "/ˈθiːmɪs/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Greek Titan goddess of divine law and order; Wiktionary and Dictionary.com both give /ˈθiːmɪs/ (THEE-mis, first syllable stressed); the Greek was closer to 'THEH-mis', but English dictionaries use THEE.",
+      "sources": [
+        {"title": "Wiktionary: Themis", "url": "https://en.wiktionary.org/wiki/Themis"},
+        {"title": "Dictionary.com: Themis", "url": "https://www.dictionary.com/browse/themis"}
+      ]
+    },
+    "Deucalion": {
+      "say": "dyoo-KAY-lee-un",
+      "ipa": "/djuːˈkeɪlɪən/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Greek (Deukalion), son of Prometheus and survivor of the flood; Wiktionary gives /djuːˈkeɪlɪən/ and Dictionary.com dyoo-KAY-lee-uhn (US also doo-KAY-lee-uhn), so both agree on the stress and vowels and only the 'dy'/'d' start varies.",
+      "sources": [
+        {"title": "Wiktionary: Deucalion", "url": "https://en.wiktionary.org/wiki/Deucalion"},
+        {"title": "Dictionary.com: Deucalion", "url": "https://www.dictionary.com/browse/deucalion"}
+      ]
+    }
+  }
+}

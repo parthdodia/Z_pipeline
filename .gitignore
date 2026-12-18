@@ -17,6 +17,7 @@ tools/
 
 # ---- local / private state ----
 .claude/settings.local.json
+.secrets/
 ui/state/
 ui/dist/
 _incoming/

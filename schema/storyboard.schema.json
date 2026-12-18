@@ -109,6 +109,10 @@
           "maximum": 1,
           "description": "Music level in pauses of 0.9 s or more; under speech it stays at musicVolume. Default musicVolume x 1.6 (about +4 dB). Set it equal to musicVolume for flat music."
         },
+        "musicLoop": {
+          "type": "boolean",
+          "description": "Pipeline v3.1 (owner, 2026-12-16): the music is a loop score (make_score.py --loop) as long as the video, ending on its opening chord. The renderer then plays it with 50 ms declicks instead of the 1 s fade-in and 2 s fade-out, so the replay is seamless. Studio sets it when a loop score is put in use."
+        },
         "sfxVolume": {
           "type": "number",
           "minimum": 0,
@@ -570,6 +574,12 @@
                       ],
                       "description": "Where the title and caption sit: top (default) or middle of the frame (owner, 2026-11-27)."
                     },
+                    "hook": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 60,
+                      "description": "Pipeline v3.1 (owner, 2026-12-16): the screen hook, 3-6 words, from the approved script's '## Screen hook'; first scene only. Shown large and centred from the first frame for about 3 s (HOOK_TEXT_SEC); the word captions start after it. Never the title or the spoken hook again."
+                    },
                     "keep": {
                       "type": "boolean",
                       "description": "The owner picked this scene's picture settings in Studio: Fill leaves the whole visual as it is (owner, 2026-11-27)."
@@ -674,10 +684,26 @@
                         }
                       }
                     },
+                    "blend": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2,
+                      "description": "Continuous takes (owner, 2026-12-17, trial): on a take's first scene, seconds over which the take fades in over the one before, which keeps playing under it (a superimposed hand-over); on take 1, its opening frame fades in over the video's last seconds (the loop, owner 2026-12-17). Default: a 4-frame blend (renderer/src/clips/OneTake.tsx TakeTrack)."
+                    },
                     "seam": {
                       "type": "number",
                       "exclusiveMinimum": 0,
                       "description": "One-take niches (owner, 2026-12-14): seconds into the clip where it turns into the next painting (endSrc): its subject has gone and the next one has arrived. When every scene's clip has one (with endSrc and lead.dolly), the video is drawn as one track and each clip is slid so its seam lands on the first frame of the next scene's narration: the picture and the words change together (renderer/src/clips/OneTake.tsx). Each scene shows the previous clip arriving on its painting, a dolly hold on it, then its own clip's action. Picked by /storyboard fill from the clip's seam sheet (scripts/art/seam_sheet.py)."
+                    },
+                    "from": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Camera-led takes (owner, 2026-12-16): seconds into the file where this scene's part of a take starts. A take covers two scenes: the first scene's part runs from 0 (from left out) to just after its seam (to); the second scene's part starts half a second before that seam (from) and runs to the end, so the two overlap and the picture never stops. seam stays a time in the whole file. Set by /storyboard fill."
+                    },
+                    "to": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Camera-led takes (owner, 2026-12-16): seconds into the file where this scene's part of a take ends (left out: the end of the file). Set by /storyboard fill."
                     },
                     "snap": {
                       "$ref": "#/definitions/snap"
@@ -707,6 +733,12 @@
                         "middle"
                       ],
                       "description": "Where the title and caption sit: top (default) or middle of the frame (owner, 2026-11-27)."
+                    },
+                    "hook": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 60,
+                      "description": "Pipeline v3.1 (owner, 2026-12-16): the screen hook, 3-6 words, from the approved script's '## Screen hook'; first scene only. Shown large and centred from the first frame for about 3 s (HOOK_TEXT_SEC); the word captions start after it. Never the title or the spoken hook again."
                     },
                     "keep": {
                       "type": "boolean",
@@ -820,19 +852,41 @@
         },
         "wear": {
           "type": "object",
-          "description": "What each figure wears in this painting: figure name (as in figures) -> wardrobe item ids from art/characters/<name>/wardrobe/wardrobe.json. The art run builds a kit card (character sheet + only these items) as that figure's single reference. Ids not in the wardrobe yet are made by the art run. A figure left out uses their character sheet as it is.",
+          "description": "What each figure wears in this painting: figure name (as in figures) -> items: \"<mythology>/<id>\" from the shared wardrobe library (art/wardrobes/<mythology>/catalog.json, owner 2026-12-17; must exist), or a bare id from art/characters/<name>/wardrobe/wardrobe.json (the figure's own, signature items). The art run builds a kit card (character sheet + only these items) as that figure's single reference. Ids not in the wardrobe yet are made by the art run. A figure left out uses their character sheet as it is.",
           "additionalProperties": {
             "type": "array",
             "maxItems": 8,
             "items": {
               "type": "string",
-              "pattern": "^[a-z0-9-]+$"
+              "pattern": "^([a-z]+/)?[a-z0-9-]+$"
             }
           }
         },
         "transition": {
           "enum": ["push-eye", "pull-out", "doorway", "match-cut", "cut", "loop"],
           "description": "One-take niches (format.camera; owner, 2026-12-12): how this painting's clip hands over to the next painting. push-eye: into an eye or a detail that opens onto the next scene; pull-out: back to reveal the scale; doorway: through a threshold (a door, a cave mouth, a crack in the ice); match-cut: the same shape becomes a new thing (snow to ash, a link to a chain); cut: a plain join where nothing else fits; loop: the last painting back to the first (only the last plan item, and it must be it)."
+        },
+        "bridge": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "from", "to"],
+          "description": "One-take niches (owner, 2026-12-15; fall-of-dwarka clips 3 and 5): the bridge frame of this painting's transition. Near the end of its clip one thing fills the whole frame (from), and the next painting opens on the matching thing large in frame (to), so the change hides inside it instead of jumping. Not for cut or loop-less cuts. Neighbouring transitions use different kinds.",
+          "properties": {
+            "kind": {
+              "enum": ["face", "swing", "element", "cloth", "shape"],
+              "description": "face: push into a face or an eye until it fills the frame, and a new face appears (the next character); swing: a weapon, arm, staff or wing swings across the lens like a wipe and clears onto the next picture; element: a flame, smoke, a wave, snow or a flash of light fills the frame; cloth: a cloak, robe or banner sweeps across the lens; shape: the object fills the frame and becomes the same shape in the next picture (a blade becomes a blade of grass)."
+            },
+            "from": { "type": "string", "minLength": 3, "maxLength": 160, "description": "What fills the frame at the end of this painting's clip, and what moves it there (the sage's face as the camera pushes in; Satyaki's raised blade as the camera slides along it)." },
+            "to": { "type": "string", "minLength": 3, "maxLength": 160, "description": "What the next painting opens on, large in frame, matching it (Krishna's calm face; a blade of grass in a clenched fist). The next painting's brief must show it." }
+          }
+        },
+        "opener": {
+          "enum": ["face", "eye", "object"],
+          "description": "Pipeline v3.1 (owner, 2026-12-16): the first plan item only. Its painting opens close on a face, an eye or an impossible object, so the first frame stops the scroll and works as the cover. The brief names that subject."
+        },
+        "loopShift": {
+          "enum": ["grade-night", "grade-ash", "grade-red", "flicker-off", "flicker-on", "darken"],
+          "description": "Pipeline v3.1 (owner, 2026-12-16): the last plan item only (the loop). The same opening painting comes back with one change made in code, no credits: a colour grade (night, ash-grey, a red cast), a fire's flicker going out or coming on, or a darkening (renderer/src/LoopShift.tsx). It must rest on the story's outcome. The renderer applies it while the last clip lands and eases it off in the last frames, so the replay starts clean."
         },
         "animate": {
           "type": "string",

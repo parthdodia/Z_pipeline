@@ -60,3 +60,10 @@ these passages. "Aegis-holding" is only an epithet.
   dagger rather than "like a short spear". The blue is strong and saturated, which suits a storm
   god but will dominate any frame he shares with Pandora; scenes can keep him smaller or in shadow.
 - Status: **waiting for the owner's approval.**
+
+## Wardrobe (deucalion-flood, 2026-12-17)
+- `wardrobe/zeus-wardrobe-v1.png` (9 items, see `wardrobe/wardrobe.json`): olympian (storm-blue himation, ivory
+  sceptre), disguise (brown hooded traveller's cloak, grey-brown tunic, leather belt, sandals x2), shared
+  (thunderbolt, iron armband). The plan dresses him in `traveller-cloak-brown` for painting 3.
+- This sheet is reused as it is (owner's request). It is **not neutral** (himation, bolt), so the painting 3 kit card
+  prompt must say the blue himation, armband and bolt on the sheet must NOT appear.

@@ -1,13 +1,14 @@
 {
   "name": "gods-doomsday",
   "format": {
-    "minSec": 35,
-    "maxSec": 70,
+    "minSec": 40,
+    "maxSec": 55,
     "wordsPerSecond": 2.2,
     "style": "story",
     "beats": 10,
-    "wordsMin": 100,
-    "wordsMax": 140,
+    "wordsMin": 90,
+    "wordsMax": 108,
+    "retention": { "targetSec": 50, "maxHookWords": 12, "toleranceSec": 3, "longCut": { "maxSec": 60, "wordsMax": 118 } },
     "maxHookWords": 16,
     "maxOnScreenWords": 8,
     "maxSentenceWords": 22,
@@ -15,8 +16,12 @@
     "maxClips": 10,
     "camera": "one-take",
     "budgetCredits": 1200,
+    "takes": { "model": "vivix-w1", "mode": "element2video", "resolution": "720p", "paintings": 2, "seconds": 15, "credits": 90 },
     "videoLimits": {
-      "ragnarok": { "maxSec": 100, "wordsMax": 190, "note": "Made before the 70 s cap (owner, 2026-12-14): 92 s, 187 words." }
+      "ragnarok": { "minSec": 35, "maxSec": 100, "wordsMin": 100, "wordsMax": 190, "takes": null, "retention": null, "note": "Made before the 70 s cap (owner, 2026-12-14): 92 s, 187 words. Clips per painting (made before camera-led takes, 2026-12-16). Made before the retention rules (pipeline v3.1, owner 2026-12-16): keeps its old length limits and checks." },
+      "fimbulwinter": { "takes": null, "note": "Clips per painting (made before camera-led takes, owner 2026-12-16). Rewritten to the retention rules (pipeline v3.1, owner 2026-12-16) on its approved clips: the niche length limits apply." },
+      "loki-binding": { "takes": null, "note": "Clips per painting (made before camera-led takes, owner 2026-12-16). Rewritten to the retention rules (pipeline v3.1, owner 2026-12-16) on its approved clips: the niche length limits apply." },
+      "fall-of-dwarka": { "minSec": 35, "maxSec": 70, "wordsMin": 100, "wordsMax": 140, "takes": null, "retention": null, "note": "Clips per painting (made before camera-led takes, owner 2026-12-16); the Vivix tests are in art/videos/fall-of-dwarka/tests/. Made before the retention rules (pipeline v3.1, owner 2026-12-16): keeps its old length limits and checks." }
     },
     "visualTypes": [
       "text",
@@ -96,6 +101,10 @@
   },
   "thumbnail": {
     "style": "griffy-fire"
+  },
+  "sfx": {
+    "auto": true,
+    "note": "Owner, 2026-12-14: Fill adds sound effects to every video (real CC0 recordings); the owner tweaks them in the Sounds panel under the Preview card."
   },
   "music": {
     "file": "niches/lore/music/lore-ambience.wav",

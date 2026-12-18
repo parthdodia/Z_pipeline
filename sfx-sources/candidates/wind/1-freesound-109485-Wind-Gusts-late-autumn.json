@@ -1,0 +1,43 @@
+{
+  "target": "wind",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/wind/1-freesound-109485-Wind-Gusts-late-autumn.wav",
+  "seconds": 14.0,
+  "cut": "loop of 14.0 s from 235.9 s",
+  "source": {
+    "title": "Freesound 109485: Wind-Gusts-late-autumn.wav",
+    "query": "wind gusts",
+    "queryIndex": 0,
+    "rank": 10,
+    "seconds": 306.1,
+    "page": "https://freesound.org/people/BudJillett/sounds/109485/",
+    "url": "https://cdn.freesound.org/previews/109/109485_1213320-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "BudJillett",
+    "credit": null,
+    "downloads": 2672,
+    "rating": 4.777777777777778,
+    "ratings": 27,
+    "tags": [
+      "autumn",
+      "field-recording",
+      "forest",
+      "gust",
+      "gusting",
+      "gusts",
+      "pine",
+      "wind"
+    ],
+    "description": "Field recording in late autumn, New England, during 20+ MPH wind gusts. Pine forest.",
+    "source": "freesound",
+    "target": "wind",
+    "file": "freesound-109485-Wind-Gusts-late-autumn.ogg",
+    "downloadedAt": "2026-12-14T20:11:49.359Z",
+    "sha256": "67b408bef416872ebebe14e4c10cb61023ffa29e1d6e06abfc9cc2eb3b0db623"
+  }
+}

@@ -101,8 +101,12 @@
       "ipa": "ˈskɒl",
       "asWritten": false,
       "confidence": "medium",
-      "note": "Old Norse Skǫll ('Mockery' or 'Treachery'), the wolf that chases the sun; only Wikipedia's page on the moon Skoll (named after the wolf) gives a pronunciation, English /ˈskɒl/ (rhymes with 'doll') and Old Norse [skœlː], while Wikipedia's Sköll article and Wiktionary's Skoll page have none; informal fan sites say 'skohl', which I did not open, so please listen to it.",
+      "note": "Old Norse Skǫll ('Mockery' or 'Treachery'), the wolf that chases the sun; only Wikipedia's page on the moon Skoll (named after the wolf) gives a pronunciation, English /ˈskɒl/ (rhymes with 'doll') and Old Norse [skœlː], while Wikipedia's Sköll article, Wiktionary's Skoll page and vikingr.org have none; Old World Gods says 'skohl' (unsourced, long 'o'), so the vowel is uncertain between 'doll' and 'dole'; please listen to it.",
       "sources": [
+        {
+          "title": "Old World Gods: Skoll and Hati (unsourced 'skohl')",
+          "url": "https://oldworldgods.com/norse/skoll-and-hati-mythology"
+        },
         {
           "title": "Wikipedia: Skoll (moon)",
           "url": "https://en.wikipedia.org/wiki/Skoll_(moon)"
@@ -139,7 +143,7 @@
       "ipa": "ˈjɑl lɑrˌhɔrn",
       "asWritten": false,
       "confidence": "medium",
-      "note": "Old Norse Gjallarhorn ('the resounding horn'), Heimdall's horn; Dictionary.com (as Gjallar-horn) gives American /ˈjɑl lɑrˌhɔrn/ 'yahl-lahr-hawrn', stressed on the first syllable, while Wikipedia gives the Old Norse [ˈɡjɑlːɑrˌhorn] with a hard 'g' before the 'y', and Wiktionary has no page; only one English source, so please listen to it.",
+      "note": "Old Norse Gjallarhorn ('the resounding horn'), Heimdall's horn; Dictionary.com (as Gjallar-horn) gives American /ˈjɑl lɑrˌhɔrn/ 'yahl-lahr-hawrn', stressed on the first syllable, while Wikipedia gives the Old Norse [ˈɡjɑlːɑrˌhorn] with a hard 'g' before the 'y', and Wiktionary has no page; Norse-mythology.org gives none and WordReference would not load, so still one English source (re-opened this run): please listen to it.",
       "sources": [
         {
           "title": "Dictionary.com: Gjallar-horn",
@@ -156,8 +160,12 @@
       "ipa": "ˈɹæɡ.nəˌɹɒk",
       "asWritten": false,
       "confidence": "medium",
-      "note": "Old Norse Ragnarǫk ('fate of the gods'); stress is on the first syllable in every page I opened, but the first vowel differs: Wiktionary UK /ˈɹæɡ.nəˌɹɒk/ and Wikipedia /ˈræɡnərɒk/ 'RAG-nuh-rok' (also /ˈrɑːɡ-/ 'RAHG-'), Dictionary.com US 'rahg-nuh-rok' /ˈrɑg nəˌrɒk/; Old Norse [ˈrɑɣnɑˌrɒk] (Wikipedia); Merriam-Webster refused the fetch.",
+      "note": "Old Norse Ragnarǫk ('fate of the gods'); stress is on the first syllable in every page I opened, but the first vowel differs: Wiktionary UK /ˈɹæɡ.nəˌɹɒk/ and Wikipedia /ˈræɡnərɒk/ 'RAG-nuh-rok' (also /ˈrɑːɡ-/ 'RAHG-'), Dictionary.com US 'rahg-nuh-rok' /ˈrɑg nəˌrɒk/ and the American Heritage Dictionary (opened this run) rägnə-rŏk, i.e. 'RAHG-nuh-rok'; Old Norse [ˈrɑɣnɑˌrɒk] (Wikipedia); Merriam-Webster refused the fetch (403). US dictionaries say RAHG, UK/Wiktionary RAG; I keep RAG (the common film-era reading), so listen to it.",
       "sources": [
+        {
+          "title": "American Heritage Dictionary: Ragnarok",
+          "url": "https://ahdictionary.com/word/search.html?q=Ragnarok"
+        },
         {
           "title": "Wiktionary: Ragnarok",
           "url": "https://en.wiktionary.org/wiki/Ragnarok"

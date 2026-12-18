@@ -47,9 +47,9 @@ where the twist is what the sources actually say.
   where the plan's lines and the sources disagree.
 
 ## Format defaults
-- Length: no upper limit for this niche (owner, 2026-12-05): config `maxSec` is 180 s, the Shorts and
-  Reels ceiling (the schema needs a number). Minimum 35 s. The plan's scripts run 134-142 words, about
-  63-67 s by `check-script`'s estimate.
+- **Retention rules (pipeline v3.1, owner 2026-12-16; `docs/prd-retention-v3.1.md`), new videos:** 45-55 s (96-118 words; a 55-60 s long cut, up to 128 words, only for a story with a second reversal, approved at gate 1); present tense; a hook of at most 12 words; a re-hook in paragraph 2; a reversal by the middle; a send line in the payoff; the loop; a 3-6 word screen hook on the first frame; painting 1 opens close on a face, an eye or an impossible object. The length is measured after the plan and art waits until it fits (`/draft` skill).
+- Videos made before v3.1 (config `videoLimits` and `legacy`): no upper limit (owner, 2026-12-05; `maxSec` 180),
+  minimum 35 s, 130-190 words.
 - No intro or outro (owner, 2026-12-10): config has no `bookends`; the hook is the first sound of the video and the
   last story line is the last. Videos voiced before this keep theirs.
 - Hook in the first 3 seconds, naming the being where it can.

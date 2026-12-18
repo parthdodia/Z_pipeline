@@ -399,4 +399,4 @@ remember (see `kumbhakarna-loyalty.md`). The worksheet can sit below those lines
 
 Titles for upload follow the hook: a "Why …?" question, under 60 characters (#11: *"Why did
 Kumbhakarna fight for Ravana anyway?"*). The description follows the channel format in
-`FinalCut/11-kumbhakarna/upload-details.txt`.
+`FinalCut/11-kumbhakarna-loyalty/upload-details.txt`.

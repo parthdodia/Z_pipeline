@@ -1,0 +1,212 @@
+{
+  "mythology": "norse",
+  "note": "Shared wardrobe library (owner, 2026-12-17; art/README.md \"Wardrobe library\"). A plan's wear names an item as \"norse/<id>\". files are relative to this folder; a pair has two. from: the character wardrobe item it was copied from.",
+  "items": {
+    "cape-bear-fur": {
+      "folder": "clothing",
+      "files": [
+        "clothing/cape-bear-fur.png"
+      ],
+      "description": "Short shoulder cape of shaggy dark-brown bear fur, two round bronze clasps joined by a chain",
+      "basis": "design choice",
+      "outfit": "battle",
+      "from": [
+        "thor/cape-bear-fur"
+      ]
+    },
+    "cloak-short-black": {
+      "folder": "clothing",
+      "files": [
+        "clothing/cloak-short-black.png"
+      ],
+      "description": "Short hooded shoulder cloak of black wool, dark-green lining, black toggle at the throat (came out with a hood, not asked for)",
+      "basis": "design choice from the approved storyboard plan (3-stallion: 'with a short cloak')",
+      "outfit": "everyday",
+      "from": [
+        "loki/cloak-short-black"
+      ]
+    },
+    "coat-quilted-brown": {
+      "folder": "clothing",
+      "files": [
+        "clothing/coat-quilted-brown.png"
+      ],
+      "description": "Broad knee-length quilted war coat of umber-brown padded leather, horizontal quilting, long sleeves, open front",
+      "basis": "design choice (no text opened describes Thor's war dress; battle set per the owner's two-outfit rule)",
+      "outfit": "battle",
+      "from": [
+        "thor/coat-quilted-brown"
+      ]
+    },
+    "coat-quilted-olive": {
+      "folder": "clothing",
+      "files": [
+        "clothing/coat-quilted-olive.png"
+      ],
+      "description": "Slim knee-length quilted war coat of dark olive-green padded wool, vertical quilting, high collar, black leather edging, black frog toggles down the front",
+      "basis": "design choice (no text gives Loki armour or war gear; a battle set per the owner's two-outfit rule)",
+      "outfit": "battle",
+      "from": [
+        "loki/coat-quilted-olive"
+      ]
+    },
+    "gown-rose": {
+      "folder": "clothing",
+      "files": [
+        "clothing/gown-rose.png"
+      ],
+      "description": "Long flowing ankle-length gown of deep rose-pink wool, long flared sleeves, round neck, woven gold knotwork border at neck, cuffs and hem",
+      "basis": "design choice from the approved storyboard plan (painting 2-offer: 'a long gold-trimmed gown of deep rose'); the texts give no clothing",
+      "from": [
+        "freyja/gown-rose"
+      ]
+    },
+    "tunic-dark-red": {
+      "folder": "clothing",
+      "files": [
+        "clothing/tunic-dark-red.png"
+      ],
+      "description": "Broad long-sleeved tunic of deep dark-red wool, brown woven knotwork band at neck, cuffs and hem (came out hip-length, not knee-length)",
+      "basis": "design choice from the approved storyboard plan (painting 6-giant-thor: 'a dark-red tunic and leather belt'); the texts give no clothing",
+      "outfit": "everyday",
+      "from": [
+        "thor/tunic-dark-red"
+      ]
+    },
+    "tunic-green-black": {
+      "folder": "clothing",
+      "files": [
+        "clothing/tunic-green-black.png"
+      ],
+      "description": "Close-fitting long-sleeved knee-length tunic, deep emerald-green body, black sleeves, black stand collar, broad black hem band",
+      "basis": "design choice from the approved storyboard plan (paintings 3-stallion, 4-blame-loki, 7-foal: 'a tight green-and-black tunic'); the texts give no clothing",
+      "outfit": "everyday",
+      "from": [
+        "loki/tunic-green-black"
+      ]
+    },
+    "bracer-black": {
+      "folder": "armour",
+      "files": [
+        "armour/bracer-black-1.png",
+        "armour/bracer-black-2.png"
+      ],
+      "description": "Tall black leather bracer with three bronze buckles (came out long enough to read as a greave; one of a pair)",
+      "basis": "design choice",
+      "outfit": "battle",
+      "from": [
+        "loki/bracer-black-1",
+        "loki/bracer-black-2"
+      ]
+    },
+    "byrnie-iron": {
+      "folder": "armour",
+      "files": [
+        "armour/byrnie-iron.png"
+      ],
+      "description": "Short-sleeved shirt of blackened iron ring mail with bronze-ring edging at neck, sleeves and hem (came out hip-length, asked knee-length)",
+      "basis": "design choice",
+      "outfit": "battle",
+      "from": [
+        "thor/byrnie-iron"
+      ]
+    },
+    "cuirass-lamellar-black": {
+      "folder": "armour",
+      "files": [
+        "armour/cuirass-lamellar-black.png"
+      ],
+      "description": "Sleeveless cuirass of black leather lamellae laced with dark-green cord, bronze rivets, shoulder straps, side laces",
+      "basis": "design choice",
+      "outfit": "battle",
+      "from": [
+        "loki/cuirass-lamellar-black"
+      ]
+    },
+    "helmet-iron-nasal": {
+      "folder": "armour",
+      "files": [
+        "armour/helmet-iron-nasal.png"
+      ],
+      "description": "Open-faced pointed-round helmet of blackened iron with a green-patinated bronze brow band and nose guard; no horns or wings",
+      "basis": "design choice",
+      "outfit": "battle",
+      "from": [
+        "loki/helmet-iron-nasal"
+      ]
+    },
+    "helmet-spectacle": {
+      "folder": "armour",
+      "files": [
+        "armour/helmet-spectacle.png"
+      ],
+      "description": "Rounded iron helmet with a riveted spectacle eye-and-nose guard and a mail curtain at the neck and cheeks; no horns or wings",
+      "basis": "design choice (after Viking-age spectacle helmets)",
+      "outfit": "battle",
+      "from": [
+        "thor/helmet-spectacle"
+      ]
+    },
+    "seax": {
+      "folder": "weapons",
+      "files": [
+        "weapons/seax.png"
+      ],
+      "description": "Slim single-edged long knife (seax), dark horn grip, bronze pommel and fittings, in a black leather sheath tooled with a green interlace line",
+      "basis": "design choice (the texts give Loki no weapon)",
+      "from": [
+        "loki/seax"
+      ]
+    },
+    "brooch-serpent": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/brooch-serpent.png"
+      ],
+      "description": "Penannular cloak brooch of green-patinated bronze, a ring-serpent with its head at the top, long pin",
+      "basis": "design choice (the serpent echoes his punishment and his son the Midgard serpent; not stated as an ornament in any text)",
+      "from": [
+        "loki/brooch-serpent"
+      ]
+    },
+    "boot-black-laced": {
+      "folder": "footwear",
+      "files": [
+        "footwear/boot-black-laced-1.png",
+        "footwear/boot-black-laced-2.png"
+      ],
+      "description": "Knee-high black leather boot laced up the side with green cord, dark-green turned-down cuff (one of a pair)",
+      "basis": "design choice",
+      "outfit": "battle",
+      "from": [
+        "loki/boot-black-1",
+        "loki/boot-black-2"
+      ]
+    },
+    "boot-war-studded": {
+      "folder": "footwear",
+      "files": [
+        "footwear/boot-war-studded-1.png",
+        "footwear/boot-war-studded-2.png"
+      ],
+      "description": "Tall heavy dark-brown leather war boot with three iron-studded straps (one of a pair; the cut holds a tiny stray fleck at its lower right)",
+      "basis": "design choice",
+      "outfit": "battle",
+      "from": [
+        "thor/boot-war-1",
+        "thor/boot-war-2"
+      ]
+    },
+    "net-flax": {
+      "folder": "props",
+      "files": [
+        "props/net-flax.png"
+      ],
+      "description": "Hand-knotted fishing net of coarse pale flax yarn, square meshes, loose trailing ends",
+      "basis": "Prose Edda (Anderson), prose-edda-anderson 1.15.13: 'he took flax and yarn and worked them into meshes, in the manner that nets have since been made' (used in loki-binding painting 4-net)",
+      "from": [
+        "loki/net-flax"
+      ]
+    }
+  }
+}

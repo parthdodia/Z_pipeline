@@ -4,13 +4,15 @@ import { AbsoluteFill, Audio, Freeze, OffthreadVideo, Sequence, interpolate, sta
 const FONT_FACES = `
 @font-face { font-family: "Cinzel"; src: url("${staticFile("fonts/cinzel/Cinzel.ttf")}") format("truetype"); font-weight: 400 900; }
 `;
-import { sceneFrames, type Overlay, type Storyboard } from "./types";
+import { sceneFrames, type LoopShift, type Overlay, type Storyboard } from "./types";
 import { SceneView } from "./scenes/SceneView";
 import { Captions } from "./Captions";
 import { Painting, type PaintingVisual } from "./paintings/Painting";
 import { Clip, type ClipVisual } from "./clips/Clip";
-import { OneTakeTrack, oneTakeSchedule } from "./clips/OneTake";
+import { OneTakeTrack, oneTakeSchedule, TakeTrack, takeSchedule } from "./clips/OneTake";
 import { SceneTitle } from "./paintings/Painting";
+import { HOOK_TEXT_SEC, HookText } from "./HookText";
+import { LoopShiftLayer } from "./LoopShift";
 import { musicLevelAt, musicLevels, speechSpans } from "./music";
 import { SoundEffects } from "./sfx";
 import { runCameras } from "./camera";
@@ -168,6 +170,17 @@ export const Video = (sb: Storyboard) => {
   const music = musicLevels(sb);
   // Owner, 2026-12-14: the seam-aligned one take, drawn as one track (clips/OneTake.tsx)
   const oneTake = useMemo(() => oneTakeSchedule(sb, fps), [sb, fps]);
+  // Owner, 2026-12-17: camera-led takes play continuously and cut on matching frames (clips/OneTake.tsx TakeTrack)
+  const takes = useMemo(() => takeSchedule(sb, fps), [sb, fps]);
+  // v3.1 (owner, 2026-12-16): the screen hook on the first spoken scene, the loop shift on the last painting, and a
+  // loop score (audio.musicLoop) played without fades; storyboards without them render as before
+  const firstSpoken = sb.scenes.findIndex((s) => !s.clip);
+  const hookText = firstSpoken >= 0 ? ((sb.scenes[firstSpoken].visual as { hook?: string } | undefined)?.hook ?? "") : "";
+  const hookFrom = firstSpoken > 0 ? sb.scenes.slice(0, firstSpoken).reduce((a, sc) => a + sceneFrames(sc, fps), 0) : 0;
+  const planOfScene = (s: Storyboard["scenes"][number]) => (s.visual as { plan?: { loopShift?: LoopShift } } | undefined)?.plan;
+  const lastPlanned = [...sb.scenes].reverse().find((s) => planOfScene(s));
+  const shiftKind = lastPlanned ? planOfScene(lastPlanned)?.loopShift : undefined;
+  const fadeIn = sb.audio?.musicLoop ? 0.05 : 1, fadeOut = sb.audio?.musicLoop ? 0.05 : 2;
   let cursor = 0;
 
   return (
@@ -179,14 +192,14 @@ export const Video = (sb: Storyboard) => {
       }}
     >
       <style>{FONT_FACES}</style>
-      {oneTake && <OneTakeTrack items={oneTake} theme={sb.theme} />}
+      {takes ? <TakeTrack takes={takes} theme={sb.theme} /> : oneTake && <OneTakeTrack items={oneTake} theme={sb.theme} />}
       {oneTake && sb.scenes.map((scene, i) => {
         const frames = sceneFrames(scene, fps);
         const from = sb.scenes.slice(0, i).reduce((a, sc) => a + sceneFrames(sc, fps), 0);
         const v = scene.visual as ClipVisual;
         return (
           <Sequence key={scene.id} from={from} durationInFrames={frames} name={scene.id}>
-            <SceneTitle title={v.title} caption={v.caption} theme={sb.theme} position={v.textPosition} />
+            <SceneTitle title={v.title} caption={v.caption} theme={sb.theme} position={v.textPosition} afterSec={v.hook ? HOOK_TEXT_SEC : 0} />
           </Sequence>
         );
       })}
@@ -223,7 +236,15 @@ export const Video = (sb: Storyboard) => {
         <OverlayVideo key={`${o.src}-${i}`} o={o} fps={fps} total={durationInFrames} fadeInFrames={cover?.overlay === i ? cover.fadeFrames : 0} />
       ))}
 
-      {sb.captions && sb.captions.length > 0 ? <Captions words={sb.captions} theme={sb.theme} /> : null}
+      {shiftKind && <LoopShiftLayer kind={shiftKind} total={durationInFrames} />}
+
+      {hookText && (
+        <Sequence from={hookFrom} durationInFrames={Math.round(HOOK_TEXT_SEC * fps)} name="screen hook">
+          <HookText text={hookText} theme={sb.theme} />
+        </Sequence>
+      )}
+
+      {sb.captions && sb.captions.length > 0 ? <Captions words={sb.captions} theme={sb.theme} hideUntil={hookText ? hookFrom / fps + HOOK_TEXT_SEC : 0} /> : null}
 
       {sb.audio?.voice ? <Audio src={staticFile(sb.audio.voice)} /> : null}
       {/* sound effects: the scenes' sfx cues, under the voice (sfx.tsx) */}
@@ -235,8 +256,8 @@ export const Video = (sb: Storyboard) => {
           // keep counting frames across loops, so the speech timing and fades stay on the video's clock
           loopVolumeCurveBehavior="extend"
           // approved level under speech, a little higher in long pauses (music.ts); fade in over 1 s
-          // and out over the last 2 s so the music never starts or stops abruptly
-          volume={(f) => musicLevelAt(f / fps, spans, music.base, music.gap) * Math.min(1, f / fps, (durationInFrames - f) / (2 * fps))}
+          // and out over the last 2 s so the music never starts or stops abruptly (a loop score: 50 ms declicks only)
+          volume={(f) => musicLevelAt(f / fps, spans, music.base, music.gap) * Math.min(1, f / fps / fadeIn, (durationInFrames - f) / (fadeOut * fps))}
         />
       ) : null}
     </AbsoluteFill>

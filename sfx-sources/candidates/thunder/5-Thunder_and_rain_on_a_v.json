@@ -1,0 +1,32 @@
+{
+  "target": "thunder",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/thunder/5-Thunder_and_rain_on_a_v.wav",
+  "seconds": 8.0,
+  "cut": "event at 6.5 s, 8.0 s long",
+  "source": {
+    "title": "File:Thunder and rain on a v.ogg",
+    "query": "thunder",
+    "rank": 16,
+    "seconds": 30.2,
+    "mb": 0.4,
+    "page": "https://commons.wikimedia.org/wiki/File:Thunder_and_rain_on_a_v.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Thunder_and_rain_on_a_v.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-author",
+      "PD-pdsounds.org"
+    ],
+    "author": "ezwa",
+    "credit": "http://www.pdsounds.org/audio/download/685/rainonverandaandthunder-2.mp3 PDSounds description: http://www.pdsounds.org/sounds/thunder_and_rain_on_a_v Transferred by F\u00e6",
+    "description": "Title Thunder and rain on a veranda Artist ezwa Original mp3 data Length:0:30 minutes (475.55 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags peals of thunder, Rain, Rainshower, Rainwater, Thunder, Thunderbolts, thundering, Thunderstorm, Water Type Natural, Characteristic PDSounds record number 68",
+    "target": "thunder",
+    "file": "Thunder_and_rain_on_a_v.ogg",
+    "downloadedAt": "2026-12-11T03:42:35.955Z",
+    "sha256": "73197afb71ef11e54787abc29e239c6d4e67919ad608adef552fcf0647fe19f4"
+  }
+}

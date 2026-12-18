@@ -1,0 +1,17 @@
+{
+  "character": "zeus",
+  "sheet": "zeus-wardrobe-v1.png",
+  "made": "2026-12-17, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / deucalion-flood, history vtQ0tfhvGrB2JlBqH0uQ, resource V92SrC1rkCBToeu5Yucm",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (9 pieces), named copies in items/",
+  "items": {
+    "himation-storm-blue": { "file": "items/himation-storm-blue.png", "kind": "garment", "set": "olympian", "description": "Heavy himation of deep storm-blue wool with a darker indigo border, no gold (the garment on his v1 sheet)", "basis": "design choice, carried over from zeus-sheet-v1 (pandora video)" },
+    "sceptre-ivory": { "file": "items/sceptre-ivory.png", "kind": "prop", "set": "olympian", "description": "Long straight polished ivory sceptre with a plain rounded knob, no eagle, no gold", "basis": "Ovid Met. 1.237-1.240 (S1): enthroned high, leaning on his ivory sceptre; its look is a design choice" },
+    "traveller-cloak-brown": { "file": "items/traveller-cloak-brown.png", "kind": "garment", "set": "disguise", "description": "Rough hooded ankle-length travelling cloak of undyed mid-brown wool, hood down, plain wooden toggle", "basis": "Ovid Met. 1.280-1.315 (S1): he came down disguised in human form; the cloak is a design choice (the plan's disguise for painting 3)" },
+    "tunic-coarse-grey-brown": { "file": "items/tunic-coarse-grey-brown.png", "kind": "garment", "set": "disguise", "description": "Coarse short-sleeved knee-length tunic of plain grey-brown wool, no border", "basis": "design choice (a plain mortal's dress for the disguise)" },
+    "belt-leather": { "file": "items/belt-leather.png", "kind": "accessory", "set": "disguise", "description": "Plain worn leather belt with a simple iron buckle", "basis": "design choice" },
+    "sandal-1": { "file": "items/sandal-1.png", "kind": "footwear", "set": "disguise", "description": "Plain worn leather sandal (one of a pair)", "basis": "design choice" },
+    "sandal-2": { "file": "items/sandal-2.png", "kind": "footwear", "set": "disguise", "description": "Plain worn leather sandal (one of a pair)", "basis": "design choice" },
+    "thunderbolt": { "file": "items/thunderbolt.png", "kind": "weapon", "set": "shared", "description": "Short jagged zigzag thunderbolt of white-hot light with blue-white sparks (came out lying flat, softer and glowier than the house style)", "basis": "Ovid Met. 1.333-1.343 (S1, fact sheet story 5): his thunderbolts, laid aside for the flood; look carried over from zeus-sheet-v1" },
+    "armband-iron": { "file": "items/armband-iron.png", "kind": "jewellery", "set": "shared", "description": "Plain wide dark-iron upper-arm band, no ornament", "basis": "design choice, carried over from zeus-sheet-v1" }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "target": "gallop",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/gallop/4-freesound-619067-Horse_Galloping.wav",
+  "seconds": 9.0,
+  "cut": "loop of 9.0 s from 12.7 s",
+  "source": {
+    "title": "Freesound 619067: Horse Galloping.mp3",
+    "query": "horse gallop",
+    "queryIndex": 0,
+    "rank": 3,
+    "seconds": 31.9,
+    "page": "https://freesound.org/people/mrrap4food/sounds/619067/",
+    "url": "https://cdn.freesound.org/previews/619/619067_781461-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "mrrap4food",
+    "credit": null,
+    "downloads": 2299,
+    "rating": 4.766666666666667,
+    "ratings": 30,
+    "tags": [
+      "Horse",
+      "carriage",
+      "clop",
+      "field-recording",
+      "gallop",
+      "hooves",
+      "horse",
+      "horses"
+    ],
+    "description": "Horse Galloping",
+    "source": "freesound",
+    "target": "gallop",
+    "file": "freesound-619067-Horse_Galloping.ogg",
+    "downloadedAt": "2026-12-14T20:15:10.137Z",
+    "sha256": "b3fff5861023ca025c4e3d70f141ff0c0c7c2596b138ecbb5fd57a91b4990bd3"
+  }
+}

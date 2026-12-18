@@ -61,7 +61,7 @@ No lore dossier exists for this video (made before dossiers). Every line below w
   outro clip (1.0 s, then the sign-off) after the last line. Both are added by the voice step.
 - Pause of about 1-1.5 s after the hook, before "Kumbhakarna had devoured". In the storyboard this is
   a scene with empty narration.
-- This video was uploaded on 2026-11-23 (FinalCut/11-kumbhakarna). This redraft changes the narration,
+- This video was uploaded on 2026-11-23 (FinalCut/11-kumbhakarna-loyalty). This redraft changes the narration,
   so the storyboard, voice and paintings no longer match it; the uploaded video is untouched.
 
 ## Status

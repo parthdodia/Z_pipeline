@@ -1,13 +1,14 @@
 {
   "name": "CHANGE-ME",
   "format": {
-    "minSec": 35,
-    "maxSec": 180,
+    "minSec": 40,
+    "maxSec": 55,
     "wordsPerSecond": 3.6,
     "style": "story",
     "beats": 10,
-    "wordsMin": 130,
-    "wordsMax": 190,
+    "wordsMin": 96,
+    "wordsMax": 118,
+    "retention": { "targetSec": 50, "maxHookWords": 12, "toleranceSec": 3, "longCut": { "maxSec": 60, "wordsMax": 128 } },
     "maxOnScreenWords": 8,
     "maxSentenceWords": 22,
     "visualTypes": [
@@ -18,7 +19,9 @@
     ],
     "maxPaintings": 10,
     "maxClips": 10,
-    "budgetCredits": 1200
+    "camera": "one-take",
+    "budgetCredits": 1200,
+    "takes": { "model": "vivix-w1", "mode": "element2video", "resolution": "720p", "paintings": 2, "seconds": 15, "credits": 90 }
   },
   "theme": {
     "background": "#111827",
@@ -53,5 +56,9 @@
       "ancient secret"
     ],
     "blockedTopics": []
+  },
+  "sfx": {
+    "auto": true,
+    "note": "Owner, 2026-12-14: sound effects in every video from now on (real CC0 recordings, added by Fill); the owner tweaks them in the Sounds panel under the Preview card."
   }
 }

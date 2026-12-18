@@ -1,0 +1,14 @@
+{
+  "slug": "zz-take-test",
+  "niche": "gods-doomsday",
+  "title": "Dwarka: The Doomsday City",
+  "archived": false,
+  "gates": {},
+  "history": [
+    {
+      "at": "2026-12-16T20:09:09.321Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    }
+  ]
+}

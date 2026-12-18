@@ -1,0 +1,96 @@
+{
+  "note": "Hand-picked by Claude from sfx-sources/freesound-candidates.json (2026-12-14, Fimbulwinter): CC0 recordings, field recordings first; 'cinematic' and 'design' sounds left out as likely processed or synthetic. The owner judges them by ear before any is adopted.",
+  "picks": {
+    "wind-howl": [
+      505999,
+      117136,
+      420596,
+      521736
+    ],
+    "wind": [
+      109485,
+      454092,
+      454359
+    ],
+    "fire": [
+      563766,
+      563012,
+      563764,
+      624425
+    ],
+    "fire-small": [
+      637344,
+      320231,
+      414117,
+      519520
+    ],
+    "gallop": [
+      274898,
+      619067,
+      368583,
+      547967
+    ],
+    "rumble": [
+      217657,
+      524307,
+      203281,
+      353262
+    ],
+    "sword-clash": [
+      326862,
+      439538,
+      275159,
+      464439
+    ],
+    "whoosh": [
+      60030,
+      60019,
+      60026,
+      60000
+    ],
+    "boom": [
+      142598,
+      372086,
+      397596,
+      581124
+    ],
+    "rockslide": [
+      389303,
+      336023,
+      500638,
+      488660
+    ],
+    "chain-snap": [
+      734608,
+      453301,
+      733599,
+      167917
+    ],
+    "war-horn": [
+      539956,
+      392180,
+      704440,
+      512490
+    ],
+    "waves": [
+      384359,
+      376800,
+      411509
+    ],
+    "thunder": [
+      361772,
+      534023,
+      840628
+    ],
+    "birds": [
+      578523,
+      611453,
+      555408
+    ],
+    "wolf-growl": [
+      434049,
+      190595,
+      342204
+    ]
+  }
+}

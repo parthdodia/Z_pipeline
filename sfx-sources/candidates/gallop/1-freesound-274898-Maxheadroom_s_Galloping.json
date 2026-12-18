@@ -1,0 +1,42 @@
+{
+  "target": "gallop",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/gallop/1-freesound-274898-Maxheadroom_s_Galloping.wav",
+  "seconds": 9.0,
+  "cut": "loop of 9.0 s from 4.6 s",
+  "source": {
+    "title": "Freesound 274898: Maxheadroom's Galloping Horse (39 sec. loop)",
+    "query": "horse gallop",
+    "queryIndex": 0,
+    "rank": 8,
+    "seconds": 39.4,
+    "page": "https://freesound.org/people/Podsburgh/sounds/274898/",
+    "url": "https://cdn.freesound.org/previews/274/274898_4869300-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "Podsburgh",
+    "credit": null,
+    "downloads": 5729,
+    "rating": 4.6,
+    "ratings": 75,
+    "tags": [
+      "animal",
+      "field-recording",
+      "gallop",
+      "hooves",
+      "horse",
+      "running",
+      "thorobred"
+    ],
+    "description": "A 39 sec. loop of Maxheadroom's wonderful \"field-recording of a real live horse galloping on hard dry ground with some heavy snorting. Not a gallop past, but a constant gallop around the mic.\" Thanks Max! I needed it to be longer for our podcast, so I figured I'd share this. I will warn you, it's pr",
+    "source": "freesound",
+    "target": "gallop",
+    "file": "freesound-274898-Maxheadroom_s_Galloping_Horse_39_sec._loop_.ogg",
+    "downloadedAt": "2026-12-14T20:15:05.180Z",
+    "sha256": "d8e6a07ec5f1e9fecbcf2eb17dc66c87ca5b8b8aa6454a0e094ffb716bf7e168"
+  }
+}

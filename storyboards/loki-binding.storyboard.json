@@ -1,0 +1,569 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Loki's Binding: The Doomsday Prisoner",
+    "slug": "loki-binding",
+    "niche": "gods-doomsday",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0d0b0a",
+    "text": "#ece4d8",
+    "accent": "#e0662a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f2b544",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/loki-binding/music-norse-score-s6787-56s-loop.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.1,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1,
+    "musicLoop": true
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Every earthquake, the Norse said, is Loki twisting in his chains.",
+      "durationSec": 5.5,
+      "source": "story 11 and the hook candidate: Loki twists so violently in his bonds that the whole earth shakes: earthquakes — [S1 1.15.16], [S2 8.65p]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/loki-binding/clip-scene-1-hook-quake.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/loki-binding/scene-2-hoder.png",
+        "lead": {
+          "src": "assets/loki-binding/scene-1-hook-quake.png",
+          "depth": "assets/loki-binding/scene-1-hook-quake.depth.png",
+          "dolly": {
+            "x": 0.16,
+            "y": 0.64
+          }
+        },
+        "seam": 3.5,
+        "sfx": [
+          {
+            "sound": "rumble",
+            "volume": 0.75
+          },
+          {
+            "sound": "rockslide",
+            "word": "twisting",
+            "volume": 0.45
+          }
+        ],
+        "snap": {
+          "word": "twisting",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-quake",
+          "brief": "The doom itself at full strength, ash and ember: a cave in the earth at the moment of a great quake. Camera low at the cave's side, level with the rocks, the whole length of the prisoner receding away from the camera. In the left foreground the prisoner's right fist, clenched white-knuckled, the wrist locked in a dark iron band. Loki (as on his sheet: slim, pale, flame-red hair, clean-shaven, green eyes; wearing his green-and-black tunic only) lies stretched on his back across three tall slabs of grey rock set on edge, one under his shoulders, one under his loins, one under his hams, exactly two arms and two legs; heavy dark iron bands run across his shoulders, loins and hams through a bored hole in each rock (the fetters became iron; no entrails or gore shown, restraint). His body is arched violently off the rocks, head thrown back at the upper right, face twisted in agony, eyes shut, pale venom streaks on his cheek. The whole cave is shaking: the roof is cracking, with a long jagged fissure at the top through which a thin band of cold ash-grey light and a glimpse of the trembling ash-grey land above falls in; rocks, dust and ash rain down; the iron bands strain and shower ember-orange sparks. A dark serpent hangs coiled from the rock above his face, small and in shadow, so the viewer sees only a shape. No other figures: nobody stands beside him (the loop: painting 10 lands back on this view, so his fist is the camera's anchor). His fist, body and face sit above the bottom fifth, which holds only rubble and dust. Fact: he lies bound over three rocks; the venom drips into his face; he twists so violently that the whole earth shakes, and this is called earthquakes [S1 1.15.15-1.15.16], [S2 8.65p]. Design choices, flagged: the cave's shape, the ceiling fissure and the ash-grey land seen through it, the iron bands' look, the camera at his fist. Object rule: the three rocks stand fixed; only the bands strain, the body twists and debris falls. Clip candidate: the hook's clip.",
+          "figures": [
+            "Loki"
+          ],
+          "wear": {
+            "Loki": [
+              "tunic-green-black"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "opener": "object",
+          "animate": "First the ground heaves: dust and stones rain from the roof, the iron bands creak and his fist clenches; his body arches off the three rocks and his head throws back as the fissure flares with ash-grey light. Then the camera plunges into the clenched fist, which opens as the hand closing over blind Hoder's hand (painting 2)."
+        },
+        "hook": "Chained by his own son"
+      }
+    },
+    {
+      "id": "hoder",
+      "narration": "His chains are his son. Loki guides blind Hoder's hand. Balder dies.",
+      "durationSec": 5.9,
+      "source": "story 1-2: Loki guides blind Hoder's hand; Hoder shoots the mistletoe at Balder and he falls dead; the gods are exceedingly wroth — [S1 1.15.3-1.15.4], [S1 1.15.12]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/loki-binding/clip-scene-2-hoder.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/loki-binding/scene-3-salmon.png",
+        "lead": {
+          "src": "assets/loki-binding/scene-2-hoder.png",
+          "depth": "assets/loki-binding/scene-2-hoder.depth.png",
+          "dolly": {
+            "x": 0.16,
+            "y": 0.22
+          }
+        },
+        "seam": 3.75,
+        "sfx": [
+          {
+            "sound": "wind",
+            "volume": 0.2
+          },
+          {
+            "sound": "fire",
+            "volume": 0.15
+          },
+          {
+            "sound": "whoosh",
+            "word": "hand",
+            "at": 0.3,
+            "volume": 0.4
+          }
+        ],
+        "snap": {
+          "word": "dies",
+          "motion": "fall"
+        },
+        "plan": {
+          "id": "2-hoder",
+          "brief": "Ash and ember, dusk at the gods' meeting: a wide ring of tall grey standing stones on a bare ash-grey hill (design choice: the text says only a meeting and a holy peace-stead), a few torches throwing ember-orange light, a bone-white low sky. Camera at shoulder height inside the ring, the action at the centre-left. Hoder, a tall broad-shouldered young man standing apart on the left, ash-blond hair and a short pale beard, clouded milk-white sightless eyes that stare past everything, a grey-blue wool cloak, exactly two arms: his right hand holds a slender pale sprig-dart (the mistletoe) drawn back to throw, his left hand out for balance. Directly behind his shoulder stands Loki (as on his sheet: slim, pale, flame-red hair, clean-shaven, green eyes, green-and-black tunic and short black cloak), exactly two arms: his right hand closed over Hoder's hand, steering its aim across the ring; his green eyes bright, a thin sly smile (the guidance in the text; the hand is the match-cut from painting 1). Across the ring on the right, small and in silhouette against the torch glare, Balder, a tall figure with arms flung wide, struck and falling backward, the dart caught in his chest as a tiny dark line (restraint: the moment, silhouette only, no wound). Around the ring a dozen gods, all different (a grey-bearded man in iron-grey mail; a woman in a deep-green gown; a young man in russet leather and others, none red-haired), turning in horror, hands raised to their mouths, speechless (their hands fail them, not yet fury). Faces and the hands sit above the bottom fifth, which holds only grass and trampled earth. Fact: Hoder, blind, stood far to one side in the ring of men; Loki said 'I will show you where he stands; shoot at him with this wand'; Hoder shot under Loki's guidance; the dart pierced Balder and he fell dead [S1 1.15.3]; the gods were struck speechless with horror [S1 1.15.4]. The script's 'the gods were furious' is the text's 'exceedingly wroth' of the next section [S1 1.15.12]: shown here as the gods' faces turning toward Loki. Design choices, flagged: the standing stones, torches, Hoder's and Balder's looks (the text gives none besides blindness), the unnamed gods' looks. Left out: the mistletoe's origin, Frigg's oath. Object rule: the dart flies only in the instant of the throw; stones and torches stay fixed.",
+          "figures": [
+            "Loki"
+          ],
+          "wear": {
+            "Loki": [
+              "tunic-green-black",
+              "cloak-short-black"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "animate": "First Loki's hand tightens over Hoder's and swings its aim; Hoder looses the dart. Then it flies across the ring and Balder falls, silhouetted, while the gods recoil in horror and torch sparks rise. The camera pulls up and away fast over grey hills to a crag above a white waterfall, a house on its top (painting 3)."
+        }
+      }
+    },
+    {
+      "id": "salmon",
+      "narration": "Loki flees. By day, he hides as a salmon.",
+      "durationSec": 4.5,
+      "source": "story 2-3: Loki runs away and builds a house with four doors; by day he often takes a salmon's likeness and hides in Frananger Force — [S1 1.15.12], [S2 8.65p]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/loki-binding/clip-scene-3-salmon.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/loki-binding/scene-4-net.png",
+        "lead": {
+          "src": "assets/loki-binding/scene-3-salmon.png",
+          "depth": "assets/loki-binding/scene-3-salmon.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "seam": 3.9,
+        "sfx": [
+          {
+            "sound": "wind",
+            "volume": 0.25
+          },
+          {
+            "sound": "birds",
+            "volume": 0.2
+          },
+          {
+            "sound": "whoosh",
+            "word": "salmon",
+            "volume": 0.4
+          }
+        ],
+        "title": "FRANANGER FORCE",
+        "caption": "THE WATERFALL",
+        "snap": {
+          "word": "salmon",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-salmon",
+          "brief": "Ash and ember, grey dawn light on a wild waterfall. Camera low at the foot of a tall black rock crag, looking up across a thundering white waterfall (Frananger Force, falling in broad steps into a dark pool). In the foreground, filling the lower-middle of the frame above the bottom fifth, a huge silver salmon leaps out of the foam, body arched, scales glinting bone-white and ember-orange, one dark round eye that looks too knowing (Loki by day: the salmon is Loki, so he is not painted as a man here; exactly one fish, no human face). On top of the crag, small against the pale sky, a square timber house built into the rock, a door in each of its four walls, all four standing open so daylight shows through the house and the two far doors can be seen through the two near ones (four doors, to keep a look-out on every side: the text); the house is dark, empty, a thread of smoke rising from the roof. No people. Spray, mist and wind-torn grass. Everything important sits above the bottom fifth, which holds only foam and the pool's dark water. Fact: the gods wroth, he ran away and hid in a rock, built a house with four doors to keep an outlook on all sides, and often in the daytime took the likeness of a salmon and hid in Frananger Force [S1 1.15.12]; the Lokasenna's prose: he hid in Franang's waterfall in the guise of a salmon [S2 8.65p]. Design choices, flagged: the crag, the house's build, the salmon's colours and size, the dawn light. Object rule: the house and its doors stay fixed; only the salmon, the water, the mist and the grass move.",
+          "figures": [],
+          "clip": true,
+          "transition": "doorway",
+          "animate": "First the salmon surges up the falls and leaps in a spray of foam, then falls back into the pool; wind bends the grass and mist rolls off the water, smoke leans off the roof. Then the camera swoops up the crag to the house and rushes through its nearest open door into the dim, firelit inside (painting 4)."
+        }
+      }
+    },
+    {
+      "id": "net",
+      "narration": "He invents the net. Odin spots him. He burns it.",
+      "durationSec": 5,
+      "source": "story 4: in his house he knots flax and yarn into the first net; Odin spots him from Hlidskjalf and the gods come near; he throws the net on the fire and leaps into the river — [S1 1.15.13]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/loki-binding/clip-scene-4-net.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/loki-binding/scene-5-kvaser.png",
+        "lead": {
+          "src": "assets/loki-binding/scene-4-net.png",
+          "depth": "assets/loki-binding/scene-4-net.depth.png",
+          "dolly": {
+            "x": 0.33,
+            "y": 0.3
+          }
+        },
+        "seam": 4,
+        "sfx": [
+          {
+            "sound": "fire",
+            "volume": 0.35
+          }
+        ],
+        "title": "ODIN",
+        "caption": "SEES FROM HLIDSKJALF",
+        "snap": {
+          "word": "burns",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-net",
+          "brief": "Ash and ember, the inside of the four-door house by firelight (the same house as painting 3: the dim timber walls, doors in each wall). Camera low at the hearth, looking across the fire at Loki. Loki (as on his sheet: slim, pale, flame-red hair, clean-shaven, green eyes, green-and-black tunic), exactly two arms, has sprung up from his stool, caught in the moment he sees the gods coming: his right arm swings the half-knotted flax net, pale coarse yarn with square meshes, trailing loose ends, in a high arc into the hearth fire, which flares ember-orange and gold and swallows its meshes; his head is turned sharply to the open door on the right, his green eyes wide, one foot already turned toward the back door that gives on a glimpse of the river. Through the open door on the right, small and far: a few gods striding up the path in silhouette, and high up on a distant rock a tall seat (Hlidskjalf) on which a small cloaked figure sits looking down, no face visible (Odin, from the text: 'Odin had seen from Hlidskjalf where Loke kept himself'; he is seen small and in shadow so he cannot be mistaken for the main figure). Loki's face, the net and the door sit above the bottom fifth, which holds only the hearthstones and ash. Fact: sitting in his house, he took flax and yarn and worked them into meshes, as nets have since been made, a fire burning before him; he saw the gods not far away, Odin had seen from Hlidskjalf where he kept himself; Loki sprang up, cast the net on the fire and leaped into the river [S1 1.15.13]. Design choices, flagged: the stool, the hearth's shape, Odin's small silhouette and his seat's look, the gods' looks (their number is not given). Left out: the leap is for the next beat. Object rule: the hearth and house stay fixed; the net moves only as Loki throws it, then burns where it falls.",
+          "figures": [
+            "Loki"
+          ],
+          "wear": {
+            "Loki": [
+              "tunic-green-black",
+              "net-flax"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "First Loki's hands fly over the meshes; then he sees the gods, springs up and hurls the net into the fire, which flares and burns it to ash as he turns for the river door. Smoke and sparks rise. The camera pushes into the burning mesh, whose square pattern becomes the weighted net hauled through a river (painting 5)."
+        }
+      }
+    },
+    {
+      "id": "kvaser",
+      "narration": "Kvaser reads the ashes. The gods copy the net.",
+      "durationSec": 4.5,
+      "source": "story 5-6: Kvaser, wisest of the gods, sees the net's ashes in the fire and the gods make a net on its pattern; twice Loki slips them — [S1 1.15.13], [S1 1.15.14]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/loki-binding/clip-scene-5-kvaser.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/loki-binding/scene-6-thor.png",
+        "lead": {
+          "src": "assets/loki-binding/scene-5-kvaser.png",
+          "depth": "assets/loki-binding/scene-5-kvaser.depth.png",
+          "dolly": {
+            "x": 0.3,
+            "y": 0.24
+          }
+        },
+        "seam": 3.5,
+        "sfx": [
+          {
+            "sound": "wind",
+            "volume": 0.2
+          },
+          {
+            "sound": "fire-small",
+            "volume": 0.15
+          },
+          {
+            "sound": "whoosh",
+            "word": "net",
+            "volume": 0.4
+          }
+        ],
+        "title": "KVASER",
+        "caption": "WISEST OF THE GODS",
+        "snap": {
+          "word": "copy",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-kvaser",
+          "brief": "Ash and ember, the bank of the river below the falls, grey morning light, black water. Camera low on the bank. Left foreground, beside the burnt-out hearth of Loki's house (a black ring of ash and a charred door-post at the frame's edge): Kvaser, a tall lean grey-haired man with a long pointed silver-grey beard and calm narrow eyes, in a deep-blue wool robe with a leather belt, exactly two arms (described in full, no sheet; he is the wisest of the gods, so he is shown looking, not fighting): he crouches over the ashes and holds up a scrap of charred net, its square mesh black against the pale sky, with one finger pointing toward the river. Across the middle of the frame the gods, in two bands on opposite banks, haul a big flax net, its foot-line hung with grey weights, across the dark river; they wear plain wool and leather in different colours (a man in a russet jerkin, one in grey mail, one in forest green), no red hair. High over the net's top line at the upper right, a silver salmon leaps clear in an arc, spray flying off it (Loki the salmon, second cast: he sprang over the top of the net). Kvaser's face and hand sit above the bottom fifth, which holds only the bank's black shingle and ash. Fact: Kvaser, wisest of them all, saw in the fire the ashes of the net that had been burned and understood it must be a contrivance for catching fish; they took flax and made a net after the pattern [S1 1.15.13]; they cast it into the force; Loki lay between two stones and they drew the net over him; they cast it a second time with a great weight hung on it; Loki swam before the net, and when he saw he was near the sea he sprang over its top [S1 1.15.14]. Design choices, flagged: Kvaser's looks and robe (the text gives none), the two moments (reading the ashes, the second cast) shown in one painting, the bank and the gods' looks. Left out: the first cast (the stones). Object rule: the hearth stays; the net is moved by the gods' hands; the weights hang from the foot-line.",
+          "figures": [],
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "First Kvaser lifts the charred mesh and points to the river; then the gods haul the heavy net across the water, its weights swinging, and the salmon bursts out of the water and leaps over the top line. Spray and mist fly. The camera follows the leap's arc up and over to a huge figure standing waist-deep mid-stream (painting 6)."
+        }
+      }
+    },
+    {
+      "id": "thor",
+      "narration": "Thor grabs his tail. That's why salmon have slim tails.",
+      "durationSec": 5,
+      "source": "story 7: on the third sweep Thor wades mid-stream; Loki leaps again, Thor grabs him and he slips through Thor's hand to the tail, which is why the salmon has so slim a tail — [S1 1.15.15]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/loki-binding/clip-scene-6-thor.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/loki-binding/scene-7-rocks.png",
+        "lead": {
+          "src": "assets/loki-binding/scene-6-thor.png",
+          "depth": "assets/loki-binding/scene-6-thor.depth.png",
+          "dolly": {
+            "x": 0.78,
+            "y": 0.14
+          }
+        },
+        "seam": 3.5,
+        "sfx": [
+          {
+            "sound": "waves",
+            "volume": 0.25
+          },
+          {
+            "sound": "wind",
+            "volume": 0.15
+          },
+          {
+            "sound": "whoosh",
+            "word": "grabs",
+            "volume": 0.35
+          }
+        ],
+        "snap": {
+          "word": "grabs",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-thor",
+          "brief": "Ash and ember, the river's mouth at the sea, steel-grey light, pale foam. Camera low at the water's edge, looking up the stream. In the centre-left, Thor stands waist-deep in the middle of the stream: huge, very broad, copper-red hair tied at the nape and a full copper-red beard with one braid, storm-blue eyes wide with effort, wearing his dark-red tunic only (no hammer, no belt, no gloves: the text gives him none here), exactly two arms: his right arm shot out to full reach, his hand closing on a silver salmon that has just leapt over the net's top line; the fish twists, slips through his fist, only its slim tapering tail still in the grasp of his fingers. The salmon is in the upper-centre-right, arched in the air, spray off its scales (Loki). Behind Thor on both banks, small, the gods in two bands haul the net's top line taut, pulling it toward the grey sea on the horizon; spray, foam and floating cork floats on the net. Thor's face and the fish sit above the bottom fifth, which holds only churning water. Fact: the gods divided into two bands, but Thor waded in the middle of the stream, and they dragged the net toward the sea; Loki chose to leap again over the net's top line; Thor grasped after him and caught him, but he slipped in his hand so that Thor did not get a firm hold before the tail, and this is why the salmon has so slim a tail [S1 1.15.15]. Design choices, flagged: the copper-red hair and beard, the tunic and the grey sea (Thor's sheet; prompts naming 'Thor, god of thunder' have been refused by the model's safety filter: the art run names him with care). Object rule: the net stays in the gods' hands; the fish moves only as it leaps and slides.",
+          "figures": [
+            "Thor"
+          ],
+          "wear": {
+            "Thor": [
+              "tunic-dark-red"
+            ]
+          },
+          "clip": true,
+          "transition": "push-eye",
+          "animate": "First the salmon leaps over the net; Thor lunges and his fist closes on it, then it twists and slides through his hand toward its tail, and Thor roars. Spray flies, floats bob, the gods haul on both banks. The camera plunges into the salmon's round black eye, which opens as a dark cave mouth (painting 7)."
+        },
+        "to": 4.6
+      }
+    },
+    {
+      "id": "cave",
+      "narration": "In a cave, the gods bore through three rocks.",
+      "durationSec": 4.5,
+      "source": "story 8: Loki is brought to a cave; the gods set up three rocks on edge and bore a hole through each — [S1 1.15.15]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/loki-binding/clip-scene-7-rocks.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/loki-binding/scene-8-sons.png",
+        "lead": {
+          "src": "assets/loki-binding/scene-7-rocks.png",
+          "depth": "assets/loki-binding/scene-7-rocks.depth.png",
+          "dolly": {
+            "x": 0.33,
+            "y": 0.35
+          }
+        },
+        "seam": 3.4,
+        "sfx": [
+          {
+            "sound": "fire-small",
+            "volume": 0.25
+          },
+          {
+            "sound": "wind",
+            "volume": 0.12
+          }
+        ],
+        "snap": {
+          "word": "bore",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-rocks",
+          "brief": "Ash and ember, a deep cave seen from just inside its mouth, torch and ash-grey daylight. Camera low, looking into the cave along a row of three huge slabs of grey rock stood on edge, one behind the next, each with a round hole bored through its middle, the nearest hole large in the frame like a doorway (the transition to painting 8 goes through it). At the left, two gods on their knees at a slab, drilling with long iron augers, stone chips and pale dust flying (a broad grey-bearded man in iron-grey mail and a lean man in russet leather, exactly two arms each, no red hair). At the right, two stern gods in dark-green wool and brown leather drag Loki in by his arms from the cave mouth (Loki as on his sheet: slim, pale, flame-red hair, clean-shaven, green eyes, wearing the green-and-black tunic only, exactly two arms and two legs): he is taken without truce, twisting against their grip, his face defiant and afraid, boots scraping, his green eyes on the rocks. The ash-grey daylight from the mouth lights his face; the torch on the wall lights the drillers. Faces, the holes and Loki sit above the bottom fifth, which holds only the cave floor and stone chips. Fact: Loki was taken without truce and brought to a cave; the gods took three rocks, set them up on edge and bored a hole through each rock [S1 1.15.15]. Design choices, flagged: the augers, the gods' looks (unnamed; the text says 'the gods'), the cave's size. Object rule: the three rocks stand fixed; only the augers move, in the drillers' hands.",
+          "figures": [
+            "Loki"
+          ],
+          "wear": {
+            "Loki": [
+              "tunic-green-black"
+            ]
+          },
+          "clip": true,
+          "transition": "doorway",
+          "animate": "First the drillers heave on their augers and chips fly; the two gods drag Loki further in, and he twists against their grip. Torch flames bend and dust drifts. Then the camera pushes through the hole bored in the nearest rock, into a darker, firelit cave (painting 8)."
+        }
+      }
+    },
+    {
+      "id": "sons",
+      "narration": "Made a wolf, one son kills his brother. The entrails bind Loki.",
+      "durationSec": 5.9,
+      "source": "story 9: they change his son Vale into a wolf, who tears his brother Narfe to pieces; with Narfe's intestines they bind Loki over the three rocks — [S1 1.15.15-1.15.16]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/loki-binding/clip-scene-8-sons.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/loki-binding/scene-9-serpent.png",
+        "lead": {
+          "src": "assets/loki-binding/scene-8-sons.png",
+          "depth": "assets/loki-binding/scene-8-sons.depth.png",
+          "dolly": {
+            "x": 0.7,
+            "y": 0.2
+          }
+        },
+        "seam": 3.6,
+        "sfx": [
+          {
+            "sound": "fire",
+            "volume": 0.3
+          },
+          {
+            "sound": "wolf-growl",
+            "word": "wolf",
+            "volume": 0.4
+          }
+        ],
+        "title": "VALE AND NARFE",
+        "caption": "LOKI'S SONS",
+        "snap": {
+          "word": "kills",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "8-sons",
+          "brief": "Ash and ember, the cave by firelight, shadow heavy. Camera low in the left foreground, looking across a still, shadowed shape on the cave floor (Narfe, seen only as a dark form under the wolf's body, no wound or gore shown: restraint, the moment after). Standing over it, a big lean tawny-brown wolf with a grey ruff and pale yellow eyes, exactly one head and four legs, head lowered, flanks heaving, jaws closed, backing a step from the shape (Vale, whom the gods changed into a wolf; a different colour from the Fenris-wolf, Skoll and Hati so he reads as a new wolf). Right of centre, over the three rocks on edge (each with its bored hole, behind the wolf), three gods in dark wool and brown leather drag Loki down across the slabs and lash pale cords across his shoulders, loins and hams, the cords already darkening toward iron (Loki as on his sheet: slim, pale, flame-red hair, clean-shaven, green eyes, green-and-black tunic, exactly two arms and two legs): he struggles, his head turned toward the wolf, his green eyes wide and horror-struck, mouth open in a cry. A wall torch and a floor fire throw ember-orange light and long shadows over the rocks. Loki's face, the wolf's head and the cords sit above the bottom fifth, which holds only the cave floor and shadow. Fact: they took Loki's sons Vale and Narfe; Vale they changed into the likeness of a wolf, and he tore his brother Narfe to pieces; with his entrails the gods bound Loki over the three rocks, one under his shoulders, one under his loins, one under his hams, and the fetters became iron [S1 1.15.15-1.15.16]. Version note, flagged: Snorri's sons (Vale the wolf, Narfe torn apart); Bellows' and Thorpe's prose swap them; the video follows Snorri and does not mix. Design choices, flagged: the wolf's colour and look, the lashing, the dark cave floor, the gods' looks. Object rule: the rocks and the floor fire stay fixed; the cords move only in the gods' hands.",
+          "figures": [
+            "Loki"
+          ],
+          "wear": {
+            "Loki": [
+              "tunic-green-black"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "animate": "First the wolf lowers its head and backs away from the dark shape; then the gods wrench Loki down across the rocks and pull the pale cords tight over him, and they stiffen to dark iron as he cries out. Firelight sways, shadows lurch. The camera pulls back and up past the bound Loki to two women standing by his head (painting 9)."
+        }
+      }
+    },
+    {
+      "id": "serpent",
+      "narration": "Skade hangs a serpent over him. Only his wife's dish stops the quakes.",
+      "durationSec": 6.4,
+      "source": "story 10: Skade fastens a serpent above him so its venom drips into his face; his wife Sigyn stands by and holds a dish under the drops — [S1 1.15.16], [S2 8.65p]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/loki-binding/clip-scene-9-serpent.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/loki-binding/scene-10-venom.png",
+        "lead": {
+          "src": "assets/loki-binding/scene-9-serpent.png",
+          "depth": "assets/loki-binding/scene-9-serpent.depth.png",
+          "dolly": {
+            "x": 0.33,
+            "y": 0.6
+          }
+        },
+        "seam": 4.1,
+        "sfx": [
+          {
+            "sound": "fire-small",
+            "volume": 0.25
+          }
+        ],
+        "title": "SIGYN",
+        "caption": "LOKI'S WIFE",
+        "snap": {
+          "word": "serpent",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "9-serpent",
+          "brief": "Ash and ember, the cave, the bound prisoner, torchlight. Camera a little above eye level on the cave's side, Loki's body lying across the three rocks on edge in the lower-middle, head at the left (Loki as on his sheet: slim, pale, flame-red hair, clean-shaven, green eyes, green-and-black tunic, exactly two arms and two legs; dark iron bands across his shoulders, loins and hams; face turned up, eyes shut in dread). Above and behind his head on a rock ledge stands Skade (described in full, no sheet), a tall, hard, ice-pale woman with long straight raven-black hair, a charcoal wolf-fur cloak, a black belted gown and a stern cold face, exactly two arms: she reaches up with both hands and fastens a thick dark-scaled serpent, its body looped over a spike of rock above his face, its fangs hanging a hand's length over him, a bead of pale venom at each fang. At his head's left side stands Sigyn (a sheet to be made, see the art estimate): a slight, upright woman of middle years, warm fair skin, chestnut hair pinned in a low knot, grey-green eyes, a deep slate-blue wool gown and shawl, a calm grieving face, exactly two arms: both hands hold a wide shallow bowl, a dish of pale metal, under the venom-drops, steady, not glad (the poem: 'nor is glad'). The dish sits at the frame's lower left of centre, above the bottom fifth. Faces, the dish and the serpent sit in the upper two thirds. Fact: Skade took a serpent and fastened it up over him so that the venom should drop from it into his face; Sigyn, his wife, stands by him and holds a dish under the venom-drops [S1 1.15.16]; the Lokasenna's prose: Skathi took a poison-snake and fastened it up over Loki's face; Sigyn sat and held a shell under the poison [S2 8.65p]. Design choices, flagged: Skade's and Sigyn's looks (the texts give none), the ledge, the dish's shape (Bellows: a shell; Snorri: a dish), the two women's contrast so they cannot be mistaken for each other. Object rule: the serpent is fastened to the rock and stays; the dish is held in Sigyn's hands and moves only with them.",
+          "figures": [
+            "Sigyn",
+            "Loki"
+          ],
+          "wear": {
+            "Loki": [
+              "tunic-green-black"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "First Skade reaches up and fastens the serpent to the rock above Loki's face; venom beads at its fangs and a drop falls; Sigyn steps in and holds the dish under it, her face grieving. Torchlight sways and the serpent's coils shift. The camera pushes into the dish, whose bright rim becomes the rim of the full dish in painting 10."
+        }
+      }
+    },
+    {
+      "id": "venom",
+      "narration": "When she empties it, he twists. Bound until Ragnarok. Until then,",
+      "durationSec": 5.5,
+      "source": "story 11-12 and the quote: when the dish is full she goes to empty it; the venom falls on his face and he twists so violently that the whole earth shakes; he will lie bound until Ragnarok — [S1 1.15.16], [S2 8.65p]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/loki-binding/clip-scene-10-venom.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/loki-binding/scene-1-hook-quake.png",
+        "lead": {
+          "src": "assets/loki-binding/scene-10-venom.png",
+          "depth": "assets/loki-binding/scene-10-venom.depth.png",
+          "dolly": {
+            "x": 0.25,
+            "y": 0.55
+          }
+        },
+        "seam": 3.7,
+        "sfx": [
+          {
+            "sound": "fire-small",
+            "volume": 0.25
+          },
+          {
+            "sound": "rumble",
+            "volume": 0.35
+          },
+          {
+            "sound": "rockslide",
+            "word": "twists",
+            "volume": 0.45
+          }
+        ],
+        "snap": {
+          "word": "twists",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "10-venom",
+          "brief": "Ash and ember, the moment the dish is full: a closer view than painting 9, from the head end of the bound man, low and slightly above his head. Loki (as on his sheet: slim, pale, flame-red hair, clean-shaven, green eyes, green-and-black tunic, exactly two arms and two legs) lies in the upper-left of the frame with his face turned up, pale venom drops falling on it from the dark serpent's fangs just above (the serpent small, coiled on the rock above; its bead of venom caught mid-fall), his eyes shut, mouth open, his neck cords taut as the first jolt of pain takes him; the iron bands across his shoulders and loins are already straining, the body beginning to arch. At the right, Sigyn (a sheet to be made; as in painting 9: slight, upright, chestnut hair in a low knot, grey-green eyes, deep slate-blue wool gown and shawl, exactly two arms) has half-turned her back to the camera, carrying the full dish carefully in both hands toward the cave mouth to pour it away, her face in profile, grieving, steady. A single wall torch and a floor fire light her from the right and throw a long shadow of the three rocks. The loop: this painting hands over to painting 1 (the same cave, the clenched fist and the cracking roof), so the roof here is already trembling, dust loosening from the rock above. Faces, the dish and the venom's drops sit above the bottom fifth, which holds only rubble and shadow. Fact: when the dish becomes full she goes and pours away the venom, and meanwhile the venom drops onto Loki's face; then he twists his body so violently that the whole earth shakes; there he will lie bound until Ragnarok [S1 1.15.16]; the Lokasenna's prose: when the shell was full she bore away the poison, and meanwhile the poison dropped on Loki; he struggled so hard that the whole earth shook [S2 8.65p]. Design choices, flagged: the camera at the head end, Sigyn's pose with her back half turned, the torch. Object rule: the serpent stays fastened to the rock; only the venom falls, the dish moves with Sigyn's hands, and Loki twists.",
+          "figures": [
+            "Loki",
+            "Sigyn"
+          ],
+          "wear": {
+            "Loki": [
+              "tunic-green-black"
+            ]
+          },
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "darken",
+          "animate": "First the dish fills and Sigyn turns away with it; the venom falls on Loki's face, then he twists violently, the iron bands shrieking, and the whole cave shakes as stones fall from the roof. The camera pulls back and swings down along his arching body to the clenched fist at its end, the view of painting 1 (the loop)."
+        }
+      }
+    }
+  ]
+}

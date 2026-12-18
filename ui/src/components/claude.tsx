@@ -28,6 +28,8 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
   // With a storyboard plan, the counts come from it: paintings not made yet (2+ figures = 2 references)
   // and the character sheets it needs that art/characters/ lacks. Older videos keep the old guess.
   const plan = v.storyboard?.plan;
+  // camera-led takes (owner, 2026-12-16): one take (about 90 credits) per take.paintings paintings, not a clip each
+  const clipCost: number = v.nicheInfo?.takes?.credits ?? COST.clip;
   const todo = plan ? plan.items.filter((i: any) => !i.files.length) : [];
   const two = todo.filter((i: any) => (i.figures?.length ?? 0) >= 2).length;
   const guess: Counts = plan
@@ -42,7 +44,7 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
   const start0: Required<Counts> = { wardrobes: 0, ...guess, ...initial } as Required<Counts>;
   const trims: string[] = [];
   const wholeOf = (x: Required<Counts>, clipsN: number) => spent + x.sheets * COST.sheet + x.wardrobes * COST.wardrobe + x.scene1 * COST.scene1 + x.scene2 * COST.scene2 + x.edits * COST.edit
-    + Math.max(x.clips, clipsN) * COST.clip;
+    + Math.max(x.clips, clipsN) * clipCost;
   let clipsPlanned = initial?.clips != null ? 0 : clipsLeft;
   if (cap != null && plan) {
     if (wholeOf(start0, clipsPlanned) > cap && start0.scene2 > 0) { trims.push(`${start0.scene2} painting${start0.scene2 === 1 ? "" : "s"} with fewer references (38 -> 24 credits)`); start0.scene1 += start0.scene2; start0.scene2 = 0; }
@@ -52,7 +54,7 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
     }
   }
   const [n, setN] = useState<Required<Counts>>(start0);
-  const estimate = n.sheets * COST.sheet + n.scene1 * COST.scene1 + n.scene2 * COST.scene2 + n.clips * COST.clip + n.edits * COST.edit + n.wardrobes * COST.wardrobe;
+  const estimate = n.sheets * COST.sheet + n.scene1 * COST.scene1 + n.scene2 * COST.scene2 + n.clips * clipCost + n.edits * COST.edit + n.wardrobes * COST.wardrobe;
   const c = meta?.credits;
   // Read a fresh balance while the owner fills in the counts (the dialog updates when it lands).
   useEffect(() => { void checkCredits("art estimate"); }, []);
@@ -74,7 +76,7 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
           {field("wardrobes", "Wardrobe sheets", COST.wardrobe)}
           {field("scene1", "Scene paintings, 1 reference", COST.scene1)}
           {field("scene2", "Scene paintings, 2 references", COST.scene2)}
-          {field("clips", "AI clips, 720p 5 s", COST.clip)}
+          {field("clips", v.nicheInfo?.takes ? `Camera-led takes, ${v.nicheInfo.takes.resolution} up to ${v.nicheInfo.takes.seconds} s` : "AI clips, 720p 5 s", clipCost)}
           {field("edits", "Edits of existing images (about)", COST.edit)}
         </div>
         <div className="callout gold">

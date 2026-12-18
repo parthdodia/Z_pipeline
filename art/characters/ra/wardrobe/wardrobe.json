@@ -1,0 +1,25 @@
+{
+  "character": "ra",
+  "sheet": "ra-wardrobe-v1.png",
+  "made": "2026-12-17, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / sekhmet-destruction, history kPnsJoD8urDXW4S0CN9G, resource afhBu9AMTMNzR34e1u5O",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (12 pieces, one per item), named copies in items/",
+  "sets": {
+    "court": "the old king at his court: kilt-white-linen, robe-white-pleated, belt-gold-lapis-apron",
+    "barque": "the sun god on his journey: kilt-saffron-linen, corselet-falcon-feather, sash-saffron-red",
+    "shared": "collar-gold-broad, fillet-gold-thin, armlet-gold-1, armlet-gold-2, ankh-gold, sceptre-was"
+  },
+  "items": {
+    "kilt-white-linen": { "file": "items/kilt-white-linen.png", "kind": "garment", "set": "court", "description": "Knee-length kilt (shendyt) of finely pleated bright white linen with a tied front flap", "basis": "design choice (Budge gives Ra no clothes [S1 3.1.1]); the plan's briefs 2-old-king and 7-greeting give him a white pleated kilt" },
+    "robe-white-pleated": { "file": "items/robe-white-pleated.png", "kind": "garment", "set": "court", "description": "Sheer white pleated linen over-robe, open at the front, wide short sleeves, below the knee", "basis": "design choice; not in the text" },
+    "belt-gold-lapis-apron": { "file": "items/belt-gold-lapis-apron.png", "kind": "garment", "set": "court", "description": "Wide belt of gold plates set with lapis-blue squares, a ceremonial apron of gold and lapis bead strands with gold drops hanging from the front", "basis": "design choice; lapis echoes 'his hair is like lapis-lazuli' [S1 3.1.1]" },
+    "kilt-saffron-linen": { "file": "items/kilt-saffron-linen.png", "kind": "garment", "set": "barque", "description": "Short wrapped kilt of deep saffron-orange linen with a gold border (a small corner of the collar's falcon head shows at its lower right in the cut)", "basis": "design choice; not in the text" },
+    "corselet-falcon-feather": { "file": "items/corselet-falcon-feather.png", "kind": "armour", "set": "barque", "description": "Sleeveless corselet of overlapping gold and red falcon-feather scales on two thin gold straps", "basis": "design choice; not in the text" },
+    "sash-saffron-red": { "file": "items/sash-saffron-red.png", "kind": "garment", "set": "barque", "description": "Long saffron-and-red linen sash with gold borders and gold-fringed ends", "basis": "design choice; not in the text" },
+    "collar-gold-broad": { "file": "items/collar-gold-broad.png", "kind": "jewellery", "set": "shared", "description": "Broad gold collar (wesekh): rows of gold beads and gold drop pendants, two falcon-head terminals with lapis inlay (a small gold tip from the kilt above shows in the cut)", "basis": "design choice; 'his limbs are like gold' [S1 3.1.1]; the plan's briefs 2-old-king and 7-greeting give him a broad gold collar" },
+    "fillet-gold-thin": { "file": "items/fillet-gold-thin.png", "kind": "jewellery", "set": "shared", "description": "Thin plain gold fillet (circlet) with a small gold rearing cobra at the front", "basis": "design choice; the plan's briefs give him a thin gold fillet (Budge gives no crown)" },
+    "armlet-gold-1": { "file": "items/armlet-gold-1.png", "kind": "jewellery", "set": "shared", "description": "Plain wide gold armlet, left", "basis": "design choice; plan 1-hook-eye shows a thin gold armlet at his wrist" },
+    "armlet-gold-2": { "file": "items/armlet-gold-2.png", "kind": "jewellery", "set": "shared", "description": "The matching plain wide gold armlet, right", "basis": "design choice" },
+    "ankh-gold": { "file": "items/ankh-gold.png", "kind": "prop", "set": "shared", "description": "Gold ankh, about forearm length", "basis": "design choice; not in the text" },
+    "sceptre-was": { "file": "items/sceptre-was.png", "kind": "prop", "set": "shared", "description": "Long was-sceptre: lapis-blue shaft with gold bands, stylized animal-head top, forked foot", "basis": "design choice; not in the text" }
+  }
+}

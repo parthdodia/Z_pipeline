@@ -73,8 +73,14 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
      clouds, birds, dust, light), and one camera move.
    - `wear` (recurring characters whose outfit or props change by scene): figure name -> the
      wardrobe items they wear in this painting, e.g. `{"Athena": ["peplos-olive", "mantle-blue"]}`.
-     Use the ids in `art/characters/<name>/wardrobe/wardrobe.json` when the character has a
-     wardrobe; name new items in kebab-case (the art run makes them). Props and armour only where
+     **Pick from the shared wardrobe library first (owner, 2026-12-17):** `art/wardrobes/<mythology>/catalog.json`
+     for the story's mythology (egyptian, greek, hindu, norse, slavic, celtic), named `"<mythology>/<id>"`, e.g.
+     `{"Ra": ["egyptian/kilt-white-linen", "egyptian/collar-gold-broad"]}`; search it with
+     `node ui/tools/wardrobe_library.mjs find <mythology> [words]`. Library items cost nothing. A bare id is the
+     character's own item from `art/characters/<name>/wardrobe/wardrobe.json`: their signature pieces (a god's own
+     crown or weapon), or something the library lacks; name a new one in kebab-case and the art run makes it. Two
+     figures in one painting never wear the same library item (pick another colour). A library name that does
+     not exist is refused by validate-storyboard. Props and armour only where
      the story and its source have them at that moment (a weapon only in the scene that uses it).
      A figure left out of `wear` uses their character sheet as it is. Same id = same wear.
    - `title`/`caption`: **context labels (owner, 2026-11-30; reworked 2026-12-11).** A label is a one-row
@@ -125,18 +131,63 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
      the second ending `॥`. The renderer sets Devanagari in its own font and size.
    - Do not set `src`, `depth`, `motion` or `focus` now: fill mode sets them once the painting
      exists, because the camera depends on how it came out.
-   - **One take (niche config `format.camera` `"one-take"`; owner, 2026-12-12; gods-doomsday;
+   - **One take (`"one-take"` as the video's camera: niche config `format.camera`, or its `format.videoLimits[slug].camera`; owner, 2026-12-12; every niche for videos planned from 2026-12-15, older lore, ramayan and slavic videos keep drift;
      `docs/prd-gods-doomsday-camera-style.md`).** The video plays as one continuous take: every clip goes from
      its painting to the next painting, and the last clip back to the first, so the replay is seamless.
      - **Plan the paintings as a sequence.** Each painting must be reachable from the one before it in one
        5-10 s camera move: a shared element (the same wolf, the same tree, the same sky), a matching
        composition, or a threshold to pass through. Design neighbours together, not one at a time.
+     - **Camera-led takes** (the video's `format.takes`, owner 2026-12-16; `art/README.md` "Camera-led takes"):
+       the paintings are animated two at a time (1+2, 3+4 …) in one long take where the camera does the moving and
+       the figures hardly move. So each painting is a frozen dramatic moment the camera can travel through (depth
+       for a push-in or an arc, a foreground for parallax), and each plan `animate` names the camera move over it
+       (brisk, never sluggish), the little the figures do (only what the story needs) and the morph into the next.
+     - **The retention rules (pipeline v3.1, owner 2026-12-16; `docs/prd-retention-v3.1.md`), new videos only**
+       (config `format.retention`; not for videos with `videoLimits[slug].retention: null`):
+       - **The screen hook:** copy the approved script's `## Screen hook` word for word into the first spoken
+         scene's visual as `"hook"`. The renderer shows it for 3 s from frame 0 and starts the word captions after
+         it; the first scene's own label (title/caption) waits for it, so keep that label short or leave it out.
+       - **`plan.opener`** on the first painting only: `face`, `eye` or `object`. The first frame is the cover, so
+         painting 1 opens close on a face, an eye or an impossible object the hook is about, and its brief names
+         it. validate-storyboard warns when it is missing.
+       - **`plan.loopShift`** on the last painting only (the loop back to painting 1): the one change, made in code,
+         that the opening image comes back with: `grade-night`, `grade-ash`, `grade-red`, `darken`, `flicker-off`
+         (a fire dies) or `flicker-on` (a fire is lit). Pick the one that the story's outcome gives (the city
+         drowned: `grade-night` or `darken`; the pyre lit: `flicker-on`), never one the fact sheet does not support.
+       - **No outro scene** in new videos (ramayan's outro is for its older videos only, `legacyBookends`): the
+         last line loops straight into the first.
      - **`plan.transition`** on every painting, saying how it hands over to the next one: `push-eye` (into an
        eye or a detail that opens onto the next scene), `pull-out` (back to reveal the scale), `doorway`
        (through a door, a cave mouth, a crack in the ice), `match-cut` (the same shape becomes a new thing:
-       snow to ash, a chain link to Fenrir's chain), `cut` (only where nothing else fits). The **last**
+       snow to ash, a chain link to Fenrir's chain), `cut` (only where nothing else fits; **never in a video with
+       camera-led takes**, owner 2026-12-16: every hand-over there is one continuous camera move that morphs into the
+       next painting). The **last**
        painting is `loop` (its clip lands back on painting 1), and only it. For the loop, painting 1 is
        designed to be reachable from the last painting too.
+     - **`plan.bridge`: the bridge frame (owner, 2026-12-15).** Every transition except `cut` passes through a
+       bridge: near the end of the clip one thing fills the whole frame (`from`), and the next painting opens on
+       the matching thing, large in frame (`to`). The change hides inside that thing, so it reads as one camera
+       move. Without it the video model snaps onto the next painting at the last moment and the viewer sees a
+       jump. The proof is fall-of-dwarka: clip 3 pushes into the cursing sage's face and Krishna's calm face
+       appears in it, then the hall opens out; clip 5 slides along Satyaki's raised blade, whose gleam becomes a
+       blade of grass in a clenched fist. Its clips 4, 6, 7 and 8 had no bridge and jump. Kinds
+       (`bridge.kind`): `face` (push into a face or an eye; a new face appears: the next character), `swing` (a
+       weapon, arm, staff or wing swings across the lens like a wipe and clears onto the next picture), `element`
+       (a flame, smoke, a wave, snow or a flash of light fills the frame), `cloth` (a cloak, robe or banner
+       sweeps across the lens), `shape` (the object fills the frame and becomes the same shape in the next
+       picture: a bolt becomes a staff). The motion that carries it should come from the story (the sword is
+       raised because the taunt ends in a beheading), and it maps onto `transition` (face = `push-eye`, shape =
+       `match-cut`, swing and cloth = `match-cut` or `doorway`, element = any). **Design the pair together:**
+       the next painting's brief must show the `to` thing large in its frame (Dwarka's painting 6 is a fist of
+       grass in close-up, which is why clip 5 lands). **Vary them:** never the same kind in two neighbouring
+       transitions, at most 3 of one kind per video. **No two transitions in a row alike (owner, 2026-12-17):** judged
+       by what the viewer sees, not only the kind: an eye push, a flash or glow of light, fire, water, wind/smoke/snow,
+       a swing, a cloth sweep, a shape match. Two neighbouring hand-overs never share that look (a banyan glow flaring
+       white, then a sun disc swelling to a glare, is the same look twice), and in camera-led takes two consecutive
+       takes never share one either (take 7 pushing into the sage's eyes, then the loop take pushing into his eyes
+       again); the last take and take 1 count as neighbours, since the video loops. validate-storyboard
+       (`transitionLook` in `scripts/lib.mjs`) refuses a plan that repeats one. validate-storyboard warns on a missing bridge, a repeated
+       neighbour or a fourth of a kind; fix those warnings before you finish the plan.
      - **`animate` is the transition**, cause before effect, in the order it happens: what moves in painting
        k, then how the camera travels, then what painting k+1 shows on arrival ("first the horn sounds, then
        the wolves answer; the camera rushes through the hall door into the snow where..."). Where key props
@@ -211,7 +262,7 @@ scenes after a fill run anyway.
      `"clip": true` (owner, 2026-11-25: a clip that was paid for and approved is always used): make
      every scene of that plan id `"type": "clip"` with `src` (the newest approved version) and
      `clipSec` exactly as `fetch_clip.mjs` printed (`fit` only if needed); drop the painting-only
-     fields (`depth`, `motion`, `focus`, `flicker`, `sweep`, `ripple`), keep `plan`, `title`, `caption`.
+     fields (`depth`, `motion`, `focus`, `flicker`, `sweep`, `ripple`), keep `plan`, `title`, `caption` and `hook` (v3.1).
      The painting is used only where no clip of it is approved. Consecutive scenes
      with the same `src` play the clip once across them, slowed to fit (down to 0.6x, so a 5 s
      clip covers about 8 s). **Never a frozen pause, and never more than 10 scenes (owner, 2026-12-10):** when
@@ -221,7 +272,7 @@ scenes after a fill run anyway.
      "motion": "push-in" }` (another motion when the frame suits it). The clip's exact last frame then
      takes over and keeps moving like a painting (depth parallax, camera) until the scene ends. Never
      invent a clip.
-   - **One take (`format.camera` `"one-take"`, owner 2026-12-12):** every clip gets `"fit": "stretch"` (it
+   - **One take (the video's camera `"one-take"`, owner 2026-12-12; every niche from 2026-12-15):** every clip gets `"fit": "stretch"` (it
      plays at whatever speed, 0.5x-1.2x, lands its last frame on the run's last frame) and `"endSrc"`: the
      painting it ends on, `assets/<slug>/scene-<next id>.png` for the next plan id in order (copy that
      painting into the assets too), and for the last clip painting 1 (the loop). **No tails** in this mode.
@@ -249,24 +300,66 @@ scenes after a fill run anyway.
      (up to 1.2x in a scene too short for both). Every scene must then be a clip. List each clip's seam in the
      fill summary. Without seams the older timing applies (each clip inside its own scene, which shows the next
      picture 1.5-2 s before its words).
+     **Takes (camera-led; the video's `format.takes`, owner 2026-12-16).** A take covers two scenes' paintings in
+     one file (`clip-scene-<first id>.mp4`), so both scenes use the same `src` and `clipSec`, each its own part:
+     - the **first** scene: no `from`; `seam` = where the take morphs into the second painting; `to` = seam + 0.5;
+       `endSrc` = the second painting; `lead` = its own painting (with depth and dolly), as usual;
+     - the **second** scene: `from` = the first part's seam - 0.5 (the half-second overlap keeps the picture moving);
+       `seam` = where the take lands on the next take's first painting (a time in the whole file); no `to`;
+       `endSrc` = that landing painting (for the last take, painting 1: the loop); `lead` = its own painting.
+     An odd last painting's take is one part (no `from`, `to`). Pick the middle seam from the take's seam sheet
+     (`seam_sheet.py` shows the whole take with NEXT 1 and NEXT 2): the moment it has just turned into its second
+     painting (the bridge has cleared). **Continuous takes (owner, 2026-12-17):** the renderer plays each take
+     straight through its scenes (no parts, no still-painting hold, no dissolve; `TakeTrack` in
+     `renderer/src/clips/OneTake.tsx`), easing its speed so the middle seam lands on the second scene's first word,
+     and cuts into the next take on the frame where the two match. Then run
+     `.venv/Scripts/python.exe scripts/art/match_takes.py storyboards/<slug>.storyboard.json --write`: it compares
+     each take's ending with the next take's first 4 s frame by frame and sets the cut (the take's last scene's
+     `seam`) and the next take's start (its first scene's `from`); a later scene of a take gets `from` = the scene
+     before's seam, and `to` goes. **It matches the pose, not only the picture (owner, 2026-12-17):** each pair is
+     scored on the whole frame and on the subject area (head and shoulders), the worse counts, so a bowed head never
+     cuts to a raised one; it never picks a cut that plays a scene outside 0.6-1.5x and prefers 0.75-1.35x. Never set
+     a cut by hand without the same check: frame sheets of both sides, the head angle and gaze compared.
+     **Superimposed at the bridge (owner, 2026-12-17):** it then cuts each take at its bridge's peak instead of at the
+     landing (the frame the bridge fills: of the frames far from both the painting before and the landing, the one
+     with the least detail), and the next take's first scene gets `blend: 0.5`: the next take fades in over half a
+     second while this one keeps playing under it. So the next painting never shows twice. A take with no clear
+     bridge, or whose peak would push its scene outside 0.6-1.5x, keeps the matched cut (it says which). Look at the
+     peak frames it names in the take's frame sheet: the cut must sit in the fullest frame of the bridge, not at its
+     start. It prints each scene's speed: keep them within 0.75-1.35x (the validator refuses
+     outside 0.6-1.5x once voiced) by moving the middle seam a little, never past the moment the second painting
+     shows. A "poor match" (the take never quite landed) is played to its end and blended over 4 frames: name it in
+     the summary, a redo of that take is the real fix.
      Keep the plan's `snap` cues; for a `punch`, set its `focus` from looking at the painting (what the
      brief says the punch-in shows) and keep its word. A painting whose clip the budget dropped stays a
      painting with its snap. The validator checks endSrc, the loop, the stretch range (or, with seams, that each scene has room for
      the end of the clip before it and the start of its own at up to 1.2x) and the words.
    - The `intro` and `outro` scenes get no picture. Older storyboards that still have one there keep
      it untouched; the renderer ignores it.
-   - **Sound effects (trial, owner 2026-12-09; only when I ask for them for this video until I give my
-     verdict on the trial).** Give each painting or clip scene up to 4 `sfx` cues from the library
-     (`.venv/Scripts/python.exe scripts/sfx/make_sfx.py --list`; `renderer/public/sfx/catalog.json`), only for
-     what is in the picture, its clip brief or its source: a bed for the place (rain, river, fire, wind, night,
-     a lamp's `fire-small`, a bedchamber's `room-night`) and a one-shot for an action (`arrow-release`,
-     `thunder`, `pitcher-fill`...). Cue a one-shot on the narration word it belongs to (`"word": "shot"`, plus
-     `at` seconds after it if needed) so it follows the voice; never on a word the scene does not say. Use the
-     same bed id in consecutive scenes of one place so it runs on without a break. Levels: beds about 0.2-0.45,
-     one-shots 0.4-0.7; nothing louder than the voice. Never add a sound the library lacks; ask me instead (a
-     new sound is made in code in `make_sfx.py`). No human voices (cries, screams, speech) as effects. A kept
-     scene (`keep: true`) keeps its cues as they are. Example: Dasharatha's Curse trial,
-     `out/trials/dasharatha-curse-sfx/dasharatha-curse.voiced.storyboard.json`.
+   - **Sound effects (owner 2026-12-09; a feature since 2026-12-14).** When the niche config has `sfx.auto: true`
+     (every niche since 2026-12-14), add them in every fill; otherwise only when I ask for them for this video. Give each painting or
+     clip scene up to 4 `sfx` cues from the library (`.venv/Scripts/python.exe scripts/sfx/make_sfx.py --list`;
+     `renderer/public/sfx/catalog.json`), only for what is in the picture, its clip brief or its source: a bed for the
+     place (wind, fire, river, rain, night, a torch's `fire-small`...) and a one-shot for an action (`sword-clash`,
+     `war-horn`, `rockslide`, `boom`...). Cue a one-shot on the narration word it belongs to (`"word": "blow"`, plus
+     `at` seconds after it if needed) so it follows the voice; never on a word the scene does not say. **No repeats
+     (owner, 2026-12-15: one wind through a whole video sounded repetitive and cheap):** most sounds have variants,
+     other recordings of the same thing (`wind`, `wind-2`, `wind-3`...; catalog `family`, with librosa's `character`
+     words: dark/mid/bright, steady/shifting/surging, deep). Give each scene the recording that fits what it shows (a
+     light breeze in a quiet glade, a dark howl under a curse, surging waves for a flood); a bed may run on into the
+     next scene only while the place stays the same and never longer than its loop (`seconds`); never cue one one-shot
+     recording twice in a video (three sword clashes = three recordings). The renderer crossfades one bed into the
+     next at a cut. Check with `.venv/Scripts/python.exe -I scripts/sfx/vary.py <slug>` (exit 1 = something repeats;
+     it lists the unused recordings to use instead) and fix every REPEATS line before you finish. Levels:
+     beds about 0.15-0.5, one-shots 0.4-0.7; nothing louder than the voice. **Real recordings only (owner,
+     2026-12-14):** use recorded sounds (catalog `recorded: true`); never make a sound in code. When the story needs a
+     sound the library lacks, fetch CC0 candidates from Freesound (`node scripts/sfx/fetch_freesound.mjs [--download]
+     <target>`, then `.venv/Scripts/python.exe -I scripts/sfx/prep_candidates.py`), choose the best by name, tags,
+     description and length (field recordings first; nothing tagged synthesized), and adopt it with
+     `.venv/Scripts/python.exe -I scripts/sfx/adopt.py <id> <Freesound id>`; name its Freesound page in your summary.
+     No gate waits on sounds: I tweak them in the Sounds panel under Studio's Preview card. No human voices (cries,
+     screams, speech) as effects. A kept scene (`keep: true`) keeps its cues as they are. Example:
+     `storyboards/fimbulwinter.storyboard.json` (wind through scenes 1-6, rockslide on "topple", horn on "blow").
 4. Run `node scripts/validate-storyboard.mjs storyboards/<slug>.storyboard.json` (no `--plan`: every
    planned picture must now be filled) and fix until it passes.
 5. Show me the scenes table with the file, motion and focus per scene (and the sfx cues, when there are any). No approval is needed: I judge

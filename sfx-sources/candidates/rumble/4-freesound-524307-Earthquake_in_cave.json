@@ -1,0 +1,43 @@
+{
+  "target": "rumble",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/rumble/4-freesound-524307-Earthquake_in_cave.wav",
+  "seconds": 12.0,
+  "cut": "loop of 12.0 s from 2.5 s",
+  "source": {
+    "title": "Freesound 524307: Earthquake in cave",
+    "query": "earthquake rumble",
+    "queryIndex": 0,
+    "rank": 20,
+    "seconds": 22.4,
+    "page": "https://freesound.org/people/Bertsz/sounds/524307/",
+    "url": "https://cdn.freesound.org/previews/524/524307_6714882-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "Bertsz",
+    "credit": null,
+    "downloads": 3059,
+    "rating": 4.785714285714286,
+    "ratings": 42,
+    "tags": [
+      "cave",
+      "collapsing",
+      "earthquake",
+      "mountain",
+      "quake",
+      "rattle",
+      "rock",
+      "rumble"
+    ],
+    "description": "Layered some sounds and used granular synthesis to create a Earthquake sound effect",
+    "source": "freesound",
+    "target": "rumble",
+    "file": "freesound-524307-Earthquake_in_cave.ogg",
+    "downloadedAt": "2026-12-14T20:15:32.078Z",
+    "sha256": "9d487c0d792a688e00e35e4e460cd751991e3edc0f4a3e07dd12323cadacafe5"
+  }
+}

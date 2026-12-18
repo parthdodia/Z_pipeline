@@ -193,6 +193,38 @@ const ART_STATE = (i: any): [string, string] =>
   : i.placeholders ? ["ok", "approved, not filled in"]
   : ["ok", "in the storyboard"];
 
+/**
+ * Pipeline v3.1 (owner, 2026-12-16): the measured spoken length against the video's cap. Art is refused until it is
+ * measured, fresh and within the cap; Suggest trims asks Claude for a shorter script (it comes back to gate 1).
+ */
+export function LengthLine({ v, niche, slug }: { v: any; niche: string; slug: string }) {
+  const { run } = useLive();
+  const trimJob = useClaudeJob(slug, "draft");
+  const L = v.length;
+  if (!L) return null;
+  const trimming = trimJob?.state === "running" || trimJob?.state === "queued";
+  // the trims are written: the script now differs from the storyboard (gate 1, then Update the words, then measure)
+  const trimmed = !!v.storyboard?.drift;
+  const tone = L.missing || L.stale ? "plain" : L.over ? "needs" : "ok";
+  const text = L.missing ? "Not measured yet"
+    : `${fmtSec(L.seconds)} measured${L.stale ? " (out of date: the words or the voice speed changed)" : ""}`;
+  return (
+    <div className="row small" style={{ gap: 8, margin: "6px 0", flexWrap: "wrap" }}>
+      <span className={`badge ${tone}`}>Length</span>
+      <span>{text} · cap {L.cap} s{L.long ? " (long cut)" : ` (target ${L.target} s)`}</span>
+      {L.over && !L.stale && <span className="small" style={{ color: "var(--bad, #e07a6a)" }}>about {L.trimWords} words too long: art waits until it fits</span>}
+      {(L.missing || L.stale) && <span className="small muted">art waits for the measurement</span>}
+      <button className="small" onClick={() => run("measure", { slug })}>{L.missing ? "Measure length" : "Measure again"}</button>
+      {L.over && !L.stale && L.trimMessage && !trimming && !trimmed && (
+        <button className="small primary" title="A Claude run shortens the script and measures it with the real voice until it fits; the shorter script comes back to you at gate 1 (Script card), then Update the words"
+          onClick={() => run("claude", { stage: "draft", niche, slug, mode: "resume", message: L.trimMessage })}>Suggest trims (Claude)</button>
+      )}
+      {L.over && trimming && <span className="small muted">Claude is trimming the script and measuring it…</span>}
+      {L.over && !trimming && trimmed && <span className="small muted">The script has changed since this measurement: {v.ok?.scriptOk ? "Update the words (above), then Measure again" : "approve the trims on the Script card (gate 1), then Update the words and Measure again"}.</span>}
+    </div>
+  );
+}
+
 /** The planned paintings (storyboard plan): what each shows, which scenes, how long, and how far the art is. */
 export function PlanPanel({ v, slug, plan, action, pick, children }: {
   v: any; slug: string; plan: any; action?: ReactNode;
@@ -209,6 +241,7 @@ export function PlanPanel({ v, slug, plan, action, pick, children }: {
         {action && <div className="right row">{action}</div>}
       </div>
       <p className="small muted">From the storyboard plan (no approval, v3.0): one painting per row, painted as <code>art/videos/{slug}/scene-&lt;id&gt;.png</code>. To change what a painting shows, edit it in the Scene plan view (you see the result at gate 2).</p>
+      <LengthLine v={v} niche={v.nicheInfo.name} slug={slug} />
       {children}
       <table className="t">
         <thead><tr>{pick && <th></th>}<th>Painting</th><th>What it shows</th><th>Figures</th><th>Wears</th><th>Scenes</th><th>On screen</th><th>Art</th></tr></thead>
@@ -223,7 +256,8 @@ export function PlanPanel({ v, slug, plan, action, pick, children }: {
               <td className="small" style={{ maxWidth: 380 }}>{i.brief}{i.setting && <div className="faint">{i.setting}</div>}</td>
               <td className="small">{(i.figures ?? []).join(", ")}</td>
               <td className="small">{Object.entries(i.wear ?? {}).map(([f, items]: [string, any]) => (
-                <div key={f}><strong>{f}:</strong> {(items as string[]).map((it) => <span key={it} className={`badge ${(plan.itemsToMake ?? []).some((t: string) => t.endsWith(`/${it}`)) ? "needs" : "plain"}`} style={{ marginRight: 3 }}>{it}</span>)}</div>
+                <div key={f}><strong>{f}:</strong> {(items as string[]).map((it) => <span key={it} title={it.includes("/") ? `from the ${it.split("/")[0]} wardrobe library (art/wardrobes/)` : `${f}'s own wardrobe item`}
+                  className={`badge ${(plan.libraryMissing ?? []).some((t: string) => t.endsWith(` ${it}`)) || (plan.itemsToMake ?? []).some((t: string) => t.endsWith(`/${it}`) && !it.includes("/")) ? "needs" : it.includes("/") ? "ok" : "plain"}`} style={{ marginRight: 3 }}>{it}</span>)}</div>
               ))}</td>
               <td className="small mono">{i.scenes.join(", ")}</td>
               <td className="small nowrap">{fmtSec(i.seconds)}</td>
@@ -234,6 +268,7 @@ export function PlanPanel({ v, slug, plan, action, pick, children }: {
       </table>
       {plan.sheetsNeeded.length > 0 && <p className="small muted">New character sheets the art run will need: {plan.sheetsNeeded.join(", ")}.</p>}
       {plan.itemsToMake?.length > 0 && <p className="small muted">Wardrobe items the art run will make (highlighted): {plan.itemsToMake.join(", ")}.</p>}
+      {plan.libraryMissing?.length > 0 && <p className="small" style={{ color: "var(--bad, #e07a6a)" }}>Not in the wardrobe library (fix the plan's wear before art): {plan.libraryMissing.join("; ")}.</p>}
     </div>
   );
 }
@@ -329,6 +364,7 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
         </div>
         <p className="small muted">{fill ? fillStage?.detail : stage.detail}</p>
         {sb.drift && <ScriptUpdate v={v} niche={niche} slug={slug} drift={sb.drift} reload={reload} />}
+        {!fill && <LengthLine v={v} niche={niche} slug={slug} />}
         <div className="row">
           <button onClick={() => run("validate", { slug })}>Validate</button>
           {legacy && !fill && (stage.state === "done"
@@ -372,7 +408,7 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
       })()}
       <div className="panel" style={{ overflowX: "auto" }}>
         <table className="t">
-          <thead><tr><th></th><th>Scene</th><th>Narration (read-only)</th><th>Visual</th>{filled && <th>Motion / focus</th>}<th>On-screen text</th><th>Length</th><th></th></tr></thead>
+          <thead><tr><th></th><th>Scene</th><th>Narration (read-only)</th>{filled && <th>Motion / focus</th>}<th>On-screen text</th><th>Length</th><th></th></tr></thead>
           <tbody>
             {sb.scenes.map((s: any) => {
               // intro/outro scenes have no picture: the bookend video is their thumbnail (an old picture there is ignored)
@@ -383,7 +419,7 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
                       onMouseEnter={(e) => e.currentTarget.play().catch(() => {})} onMouseLeave={(e) => { e.currentTarget.pause(); e.currentTarget.currentTime = 0.5; }} /> : <div className="sb-thumb" />}</td>
                   <td><code>{s.id}</code><div><span className="badge plain">{s.clip} clip</span></div></td>
                   <td style={{ maxWidth: 360 }}>{s.narration}</td>
-                  <td className="small muted" colSpan={filled ? 3 : 2}>{bookend ? `The ${s.clip} video plays here; no picture of its own.` : "No picture."}{s.visual && <div><span className="badge stale">has a picture ({s.visual.type}): ignored</span></div>}</td>
+                  <td className="small muted" colSpan={filled ? 2 : 1}>{bookend ? `The ${s.clip} video plays here; no picture of its own.` : "No picture."}{s.visual && <div><span className="badge stale">has a picture ({s.visual.type}): ignored</span></div>}</td>
                   <td className="small nowrap">{fmtSec(s.durationSec)}</td>
                   <td></td>
                 </tr>
@@ -403,9 +439,8 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
                     : clip ? <video className="sb-thumb" src={`${media(clip)}#t=1`} muted preload="metadata" style={{ objectFit: "cover", background: "#000" }}
                         onMouseEnter={(e) => e.currentTarget.play().catch(() => {})} onMouseLeave={(e) => { e.currentTarget.pause(); e.currentTarget.currentTime = 1; }} />
                     : <div className="sb-thumb" />}</td>
-                  <td><code>{s.id}</code>{s.clip && <div><span className="badge plain">{s.clip} clip</span></div>}</td>
+                  <td><code>{s.id}</code>{s.clip && <div><span className="badge plain">{s.clip} clip</span></div>}{(planned || vis.keep || !clipOk) && <div>{planned && <span className="badge needs" title={vis.plan?.brief}>planned</span>}{vis.keep && <span className="badge ok" title="Your pick: Fill storyboard leaves this scene">kept</span>}{!clipOk && <span className="badge stale">clip not approved</span>}</div>}</td>
                   <td style={{ maxWidth: 360 }}>{s.narration || <em className="faint">(silent)</em>}{s.source && <div className="small faint" title={s.source}>source ✓</div>}</td>
-                  <td><span className="badge plain">{vis.type}</span>{planned && <span className="badge needs">planned</span>}{vis.keep && <span className="badge ok" title="Your pick: Fill storyboard leaves this scene">kept</span>}{vis.plan && <div className="small"><code>{vis.plan.id}</code></div>}{planned && vis.plan && <div className="small muted" style={{ maxWidth: 260 }}>{vis.plan.brief}</div>}{vis.src && <div className="small mono faint">{String(vis.src).split("/").pop()}</div>}{vis.flicker && <span className="small muted"> flicker</span>}{vis.sweep && <span className="small muted"> sweep</span>}{vis.ripple && <span className="small muted"> ripple</span>}{!clipOk && <div><span className="badge stale">clip not approved</span></div>}</td>
                   {filled && <td className="small">{vis.type === "clip" ? <>{vis.fit ?? "slow"}{vis.clipSec != null && <div className="faint">{fmtSec(vis.clipSec)} clip</div>}</> : vis.motion ?? (vis.type === "painting" ? "push-in" : "")}{vis.focus && <div className="faint">({vis.focus.x}, {vis.focus.y})</div>}{vis.parallax != null && <div className="faint">parallax {vis.parallax}</div>}{vis.snap && <div className="faint">snap{vis.snap.word ? ` “${vis.snap.word}”` : ""}</div>}{vis.punch && <div className="faint">punch-in{vis.punch.word ? ` “${vis.punch.word}”` : ""}</div>}{vis.endSrc && <div className="faint">→ {String(vis.endSrc).split("/").pop()}</div>}</td>}
                   <td className="small">{vis.title && <div><strong>{vis.title}</strong></div>}{vis.caption && <div className="muted">{vis.caption}</div>}{vis.text && <div>{vis.text}</div>}{vis.textPosition === "middle" && (vis.title || vis.caption) && <span className="badge plain">middle</span>}</td>
                   <td className="small nowrap">{fmtSec(s.durationSec)}</td>

@@ -1,0 +1,24 @@
+{
+  "character": "markandeya",
+  "sheet": "markandeya-wardrobe-v1.png",
+  "made": "2026-12-16, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / markandeya-pralaya, history bbnU2NUWykV0nMgnOPo4, resource pOHD0L7Zn4EQE7DCZV1n",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (11 pieces, one per item), named copies in items/",
+  "sets": {
+    "flood": "the flood wanderer at the end of the age, torn and water-stained ash-grey bark: wrap-bark-torn, girdle-bark-cord, upper-cloth-bark-torn",
+    "hermitage": "the forest sage before the end, undyed cotton and antelope skin: dhoti-cream-cotton, blackbuck-skin, sandal-wood-1, sandal-wood-2",
+    "shared": "rudraksha-mala, sacred-thread, water-pot-copper, staff-bamboo"
+  },
+  "items": {
+    "wrap-bark-torn": { "file": "items/wrap-bark-torn.png", "kind": "garment", "set": "flood", "description": "Knee-length waist wrap of rough ash-grey bark cloth, torn and ragged at the hem, frayed and water-stained", "basis": "design choice for the sage who 'wanders in affliction' over the flood [S1 3.187.19]; the plan's briefs (1-hook-sage, 7-gust) give him a torn ash-grey bark wrap" },
+    "girdle-bark-cord": { "file": "items/girdle-bark-cord.png", "kind": "garment", "set": "flood", "description": "Girdle of twisted dull-brown bark-fibre cord, knotted at the front, frayed hanging ends", "basis": "design choice; not in the text" },
+    "upper-cloth-bark-torn": { "file": "items/upper-cloth-bark-torn.png", "kind": "garment", "set": "flood", "description": "Long narrow ragged upper cloth of the same ash-grey bark cloth, torn at both ends, hanging in a drape", "basis": "design choice; the plan paints him bare-chested in the flood, so this is optional" },
+    "dhoti-cream-cotton": { "file": "items/dhoti-cream-cotton.png", "kind": "garment", "set": "hermitage", "description": "Ankle-length dhoti of plain undyed cream-white cotton, front pleats, thin dark-brown border", "basis": "design choice for a Brahmana sage 'of Bhrigu's race' [S1 3.187.21]; the text gives no dress" },
+    "blackbuck-skin": { "file": "items/blackbuck-skin.png", "kind": "garment", "set": "hermitage", "description": "Blackbuck antelope skin worn as a shoulder mantle, black above and white below, irregular hide edges (the small head of the hide shows at the top)", "basis": "design choice, the ascetic's antelope skin of the epic tradition; not stated for Markandeya" },
+    "sandal-wood-1": { "file": "items/sandal-wood-1.png", "kind": "footwear", "set": "hermitage", "description": "Plain dark-wood toe-knob sandal (paduka), left", "basis": "design choice; not in the text" },
+    "sandal-wood-2": { "file": "items/sandal-wood-2.png", "kind": "footwear", "set": "hermitage", "description": "The matching dark-wood toe-knob sandal (paduka), right", "basis": "design choice; not in the text" },
+    "rudraksha-mala": { "file": "items/rudraksha-mala.png", "kind": "jewellery", "set": "shared", "description": "Long rosary of brown rudraksha beads with a small russet tassel", "basis": "design choice; he is 'plunged in severe ascetic austerities' [S1 3.187.2]" },
+    "sacred-thread": { "file": "items/sacred-thread.png", "kind": "jewellery", "set": "shared", "description": "Sacred thread of plain white cotton strands, worn over the left shoulder", "basis": "design choice for a Brahmana ('O Brahmana' [S1 3.187.1]); not described in the text" },
+    "water-pot-copper": { "file": "items/water-pot-copper.png", "kind": "prop", "set": "shared", "description": "Round dull-copper water pot (kamandalu) with a curved spout and a loop handle over the top (reads a little like a kettle)", "basis": "design choice; not in the text" },
+    "staff-bamboo": { "file": "items/staff-bamboo.png", "kind": "prop", "set": "shared", "description": "Tall straight bamboo walking staff with knotted joints, worn smooth at the grip", "basis": "design choice; plan 7-gust paints him without a staff" }
+  }
+}

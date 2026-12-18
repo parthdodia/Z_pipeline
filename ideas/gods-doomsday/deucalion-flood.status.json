@@ -1,14 +1,260 @@
 {
   "slug": "deucalion-flood",
   "niche": "gods-doomsday",
-  "title": "Zeus decides to destroy mankind with a flood; Deucalion and Pyrrha ...",
+  "title": "Zeus: The Doomsday Flood",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-17T20:14:48.311Z",
+      "hash": "sha1:dff572ddf6a58fd548fc9ee4209a5fc8ba0c2a7a",
+      "basis": "sha1:dca943895f22579da3c3c4beb29a9f7bd37c0e16"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-bone.png": "approved",
+        "scene-2-pyrrha-refuses.png": "approved",
+        "scene-3-lycaon-feast.png": "approved",
+        "scene-4-zeus-oath.png": "approved",
+        "scene-5-parnassus.png": "approved",
+        "scene-6-themis-temple.png": "approved",
+        "scene-7-stones-thrown.png": "approved",
+        "scene-8-people-of-stone.png": "approved"
+      },
+      "sheets": {
+        "pyrrha": "pyrrha-sheet-v1.png",
+        "deucalion": "deucalion-sheet-v1.png",
+        "zeus": "zeus-sheet-v1.png"
+      },
+      "wardrobes": {
+        "pyrrha": "pyrrha-wardrobe-v1.png",
+        "deucalion": "deucalion-wardrobe-v1.png",
+        "zeus": "zeus-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-bone.mp4": "approved",
+        "clip-scene-3-lycaon-feast.mp4": "approved",
+        "clip-scene-5-parnassus.mp4": "approved",
+        "clip-scene-7-stones-thrown.mp4": "approved"
+      },
+      "approvedAt": "2026-12-17T21:21:47.719Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-17T20:52:53.879Z",
+      "files": [
+        "scene-1-hook-bone.png",
+        "scene-2-pyrrha-refuses.png",
+        "scene-3-lycaon-feast.png",
+        "scene-4-zeus-oath.png",
+        "scene-5-parnassus.png",
+        "scene-6-themis-temple.png",
+        "scene-7-stones-thrown.png",
+        "scene-8-people-of-stone.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-17T21:21:47.719Z",
+      "files": [
+        "clip-scene-1-hook-bone.mp4",
+        "clip-scene-3-lycaon-feast.mp4",
+        "clip-scene-5-parnassus.mp4",
+        "clip-scene-7-stones-thrown.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-17T21:38:43.970Z",
+      "hash": "sha1:0c74c474e92c524f90d310752917ff9aee58ddf3",
+      "musicVolume": 0.1
+    }
+  },
   "history": [
     {
       "at": "2026-12-12T19:52:36.554Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-17T16:48:05.963Z",
+      "event": "Claude research run ok ($0.86), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T16:58:51.542Z",
+      "event": "Claude draft run ok ($0.82), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T17:02:18.579Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T17:20:11.429Z",
+      "event": "Claude storyboard run ok ($1.25), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T17:22:02.924Z",
+      "event": "length measured: 61.0 s (cap 58 s, over: trim the script before art)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T17:22:14.794Z",
+      "event": "music: music-greek-score-s2637-61s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T17:22:14.800Z",
+      "event": "default greek tune in use: music-greek-score-s2637-61s-loop.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T19:03:38.406Z",
+      "event": "Claude draft run ok ($0.65), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:08:23.145Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T20:08:23.837Z",
+      "event": "checking Pyrrha, Parnassus, Themis, Deucalion on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:08:48.610Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T20:09:27.967Z",
+      "event": "length measured: 61.0 s (cap 58 s, over: trim the script before art)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:10:45.963Z",
+      "event": "Claude names run ok ($0.36), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:10:46.031Z",
+      "event": "pronunciations approved by default (web check, high confidence): Pyrrha → PIH-ruh, Themis → THEE-mis, Deucalion → dyoo-KAY-lee-un",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:11:59.472Z",
+      "event": "storyboard words updated from the script (3 scenes: lycaon, themis, stones); run voice again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T20:12:50.391Z",
+      "event": "length measured: 58.1 s (cap 58 s, over: trim the script before art)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:12:53.131Z",
+      "event": "music: music-greek-score-s1572-58s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T20:12:53.134Z",
+      "event": "default greek tune in use: music-greek-score-s1572-58s-loop.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:14:48.315Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T20:14:48.869Z",
+      "event": "Claude draft run ok ($0.56), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:15:00.005Z",
+      "event": "storyboard words updated from the script (2 scenes: lycaon, oath); run voice again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T20:15:58.327Z",
+      "event": "length measured: 57.5 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:16:01.541Z",
+      "event": "music: music-greek-score-s6471-58s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T20:16:01.547Z",
+      "event": "default greek tune in use: music-greek-score-s6471-58s-loop.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:24:58.230Z",
+      "event": "Claude art run ok ($3.07), claude-opus-5-5; 100 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:51:36.248Z",
+      "event": "Claude art run ok ($2.81), claude-opus-5-5; 202 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T20:52:53.879Z",
+      "event": "gate 2: scenes approved (8 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T21:05:03.385Z",
+      "event": "Claude art run ok ($1.27), claude-sonnet-5-5; 335 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:21:47.719Z",
+      "event": "gate 3: clips approved (4)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T21:21:48.004Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:25:13.858Z",
+      "event": "Claude fill run ok ($0.99), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:26:45.987Z",
+      "event": "music approved: music-greek-score-s6471-58s-loop.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T21:38:43.975Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
     }
-  ]
+  ],
+  "claude": {
+    "research": "b8bde610-d94a-4a92-b24d-1e21bb993420",
+    "draft": "7ff498e5-a6a7-493b-85c4-61a71c375f4b",
+    "storyboard": "825a490c-502a-4666-a4f5-991631d5a538",
+    "names": "d8d2c328-eff2-493b-a3a2-0a4685db442a",
+    "art": "20c1e5f5-1f5d-44fd-afca-648e223c1fc7",
+    "fill": "60d6d61f-86cd-4d22-acf6-c5cf395f6564"
+  },
+  "music": {
+    "style": "greek",
+    "approved": {
+      "file": "music-greek-score-s6471-58s-loop.wav",
+      "approvedAt": "2026-12-17T21:26:45.987Z"
+    }
+  },
+  "credits": {
+    "spent": 637
+  }
 }

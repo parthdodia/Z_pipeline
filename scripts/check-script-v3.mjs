@@ -9,7 +9,7 @@
 // Exit 1 on errors.
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { parseScript, loadNiche, words, wordCount, sentences, estimateSeconds, bookendSeconds, findPhrases, hasClaim, report, dossierPathFor, parseDossier, citedIds, normalizeForQuote, fixQuotes, videoFormat } from "./lib.mjs";
+import { parseScript, loadNiche, words, wordCount, sentences, estimateSeconds, bookendSeconds, findPhrases, hasClaim, report, dossierPathFor, parseDossier, citedIds, normalizeForQuote, fixQuotes, videoFormat, retentionOf, notesKeys, containsLine, hookTextProblems, pastTenseShare } from "./lib.mjs";
 
 const file = process.argv[2];
 if (!file || !existsSync(resolve(file))) { console.error("Usage: node scripts/check-script.mjs <ideas/<niche>/<slug>.script.md>"); process.exit(1); }
@@ -18,7 +18,12 @@ const s = parseScript(resolve(file));
 const errors = [], warnings = [];
 const { cfg, error } = loadNiche(s.niche);
 if (error) { report("script", [error, "script must live in ideas/<niche>/ for a niche that exists"], [], ""); }
-const F = videoFormat(cfg.format, s.slug);
+const F0 = videoFormat(cfg.format, s.slug);
+// v3.1, the retention rules (owner, 2026-12-16; docs/prd-retention-v3.1.md): new videos only (R is null for a video
+// made before them). A script with "Cut: long" in its Notes uses the long cut's limits (approved at gate 1).
+const R = retentionOf(F0);
+const N = notesKeys(s.notes);
+const F = R && N.long && R.longCut ? { ...F0, maxSec: R.longCut.maxSec, wordsMax: R.longCut.wordsMax } : F0;
 
 if (!/^[a-z0-9-]+$/.test(s.slug)) errors.push(`file name slug "${s.slug}" must be lowercase letters, digits and hyphens`);
 if (!s.title) errors.push("missing '# Title' line");
@@ -62,7 +67,9 @@ else if (F.style === "story") {
   // 3. the hook is the first line
   const hook = sents(P[0] ?? "")[0] ?? "";
   if (SETUP.test(hook)) warnings.push(`the first line reads as setup ("${hook.slice(0, 40)}..."); open on the strangest true moment of the story`);
-  if (wordCount(hook) > 16) warnings.push(`the first line (the hook) is ${wordCount(hook)} words; a hook usually lands in 16 or fewer`);
+  if (R?.maxHookWords) {
+    if (wordCount(hook) > R.maxHookWords) errors.push(`the first sentence (the spoken hook) is ${wordCount(hook)} words; at most ${R.maxHookWords}, so it lands in the first 3-5 seconds: "${hook.slice(0, 70)}"`);
+  } else if (wordCount(hook) > 16) warnings.push(`the first line (the hook) is ${wordCount(hook)} words; a hook usually lands in 16 or fewer`);
   // 4. a quote is optional; when there is one it is word for word from the fact sheet
   const quotes = [...fixQuotes(s.narration).matchAll(/"([^"]+)"/g)].map((m) => m[1]).filter((q) => wordCount(q) >= 3);
   if (dossier?.factSheet && quotes.length) {
@@ -81,6 +88,23 @@ else if (F.style === "story") {
   // 7. three title options
   if (!s.has("titles")) warnings.push("no '## Titles' section: give three options (claim, character, question)");
   else if (s.titles.length !== 3) warnings.push(`'## Titles' has ${s.titles.length} option(s); give three (claim, character, question)`);
+  // 8. v3.1 retention rules (owner, 2026-12-16): re-hook, reversal, send line, loop, screen hook, present tense
+  if (R) {
+    const maxAt = Math.max(2, Math.ceil(P.length * 0.65));
+    if (!N["re-hook"]) errors.push(`no 'Re-hook: "..."' line in '## Notes': paragraph 2 hints that the payoff is coming, with one concrete detail`);
+    else if (!containsLine(P[1] ?? "", N["re-hook"])) errors.push(`the Re-hook "${N["re-hook"].slice(0, 50)}" is not in paragraph 2 (word for word); it must land by about 8 seconds`);
+    if (!N.reversal) errors.push(`no 'Reversal: ¶N' line in '## Notes': name the paragraph where the story turns a second time${N.long ? " (the long cut needs one)" : ""}`);
+    else if (!N.reversalAt || N.reversalAt < 2 || N.reversalAt > P.length) errors.push(`'Reversal: ${N.reversal}' does not name a paragraph from 2 to ${P.length}`);
+    else if (N.reversalAt > maxAt) errors.push(`the reversal is in paragraph ${N.reversalAt} of ${P.length}; it must come by paragraph ${maxAt} (about 30 seconds), or the middle sags`);
+    if (!N.send) errors.push(`no 'Send: "..."' line in '## Notes': one line in the last two paragraphs a viewer would send to a friend (a debate or identity line, never a call to action)`);
+    else if (!containsLine(P.slice(-2).join(" "), N.send)) errors.push(`the Send line "${N.send.slice(0, 50)}" is not in the last two paragraphs (word for word)`);
+    if (!N.loop) errors.push(`no 'Loop: "<last words>" → "<first words>"' line in '## Notes': every new video loops`);
+    for (const p of hookTextProblems(s.screenHook, { spokenHook: hook, title: s.title }))
+      (p.level === "error" ? errors : warnings).push(p.msg + (s.has("screen hook") ? "" : " (add a '## Screen hook' section)"));
+    const past = pastTenseShare(s.narration);
+    if (past > 0.5) warnings.push(`the story reads in the past tense (${Math.round(past * 100)}% of its verbs); new scripts are told in the present tense ("she walks into the hut")`);
+    if (N.cut && !N.long && !/^short\b/i.test(N.cut)) warnings.push(`'Cut: ${N.cut}' is neither short nor long`);
+  }
 } else if (F.beats) {
   const B = s.beats;
   const total = wordCount(s.narration);
@@ -180,4 +204,5 @@ const be = bookendSeconds(cfg);
 const est = s.narration
   ? `~${(estimateSeconds(s.narration, F.wordsPerSecond) + be).toFixed(0)}s${be ? ` incl. ${be.toFixed(1)}s intro/outro` : ""}, ${wordCount(s.narration)} words${F.style === "story" ? `, ${s.beats.length} scenes (story format)` : F.beats ? `, ${s.beats.length} beats` : ""}`
   : "";
-report(`script ${s.slug}`, errors, warnings, `${s.niche}/${s.slug}: ${est}, status ${s.status}`);
+const rules = R ? `, v3.1 ${N.long ? "long cut" : "short cut"} (${F.minSec}-${F.maxSec}s, ${F.wordsMin}-${F.wordsMax} words)` : "";
+report(`script ${s.slug}`, errors, warnings, `${s.niche}/${s.slug}: ${est}${rules}, status ${s.status}`);

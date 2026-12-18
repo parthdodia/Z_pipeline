@@ -7,11 +7,11 @@ import {
 } from "./security.mjs";
 import {
   exists, readText, readJsonSafe, listDir, listNiches, niche, readScript, ideaRel, scriptRel, pronunciations, dossierRel, readDossier,
-  pronunciationClips, paintings, clips, artExtras, charactersFor, characters, sbRel, voicedRel, reportRel, previewRel, previewMix, finalFor,
+  pronunciationClips, paintings, clips, artExtras, charactersFor, characters, sbRel, voicedRel, reportRel, previewRel, previewMix, finalFor, sfxPanel,
   storyboardDrift, finalFolders, parseUploadDetails, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
-  nameResearch, researchFor, namesRel, handAdded, addedRel,
+  nameResearch, researchFor, namesRel, handAdded, addedRel, lengthInfo, trimMessage,
 } from "./files.mjs";
-import { legacyView, storyboardLabelProblems, LABEL_MAX } from "../../scripts/lib.mjs";
+import { legacyView, videoFormat, takesOf, storyboardLabelProblems, LABEL_MAX } from "../../scripts/lib.mjs";
 import { evaluate, board, needsYouTotal, COLUMNS, STAGES, GATES, uploadedVideos, frozenAfterUpload, weekView } from "./board.mjs";
 import { slugsIn } from "./board.mjs";
 import {
@@ -88,8 +88,11 @@ function videoDetails(n, slug, live = false) {
   return {
     ...v,
     nicheInfo: { name: n, painted: info.painted, color: info.color, visualTypes: info.cfg?.format?.visualTypes ?? [],
-      // one take (owner, 2026-12-12; gods-doomsday): transitions, snaps and punch-ins are shown and editable
-      camera: info.cfg?.format?.camera ?? "drift",
+      // one take (owner, 2026-12-12; every niche from 2026-12-15): transitions, snaps and punch-ins are shown and
+      // editable; a video made before its niche switched keeps drift (format.videoLimits[slug].camera)
+      camera: videoFormat(info.cfg?.format, slug)?.camera ?? "drift",
+      // camera-led takes (owner, 2026-12-16): one long take per two paintings; null = a clip per painting
+      takes: v.legacy ? null : takesOf(videoFormat(info.cfg?.format, slug)),
       // v3.0: no names gate; Studio applies the web check's high-confidence respellings in every niche
       // v3.0 videos always get the high-confidence respellings; videos made before v3.0 keep the niche's old choice
       namesAutoApprove: v.legacy ? info.cfg?.names?.autoApprove !== false : true,
@@ -105,6 +108,8 @@ function videoDetails(n, slug, live = false) {
     budget: budgetFor(n, slug, v.legacy ? null : info.cfg?.format?.budgetCredits ?? null),
     // v3.0: the per-video voice speed (Sound card); null = the niche's config speed
     voiceSettings: { speed: st.voice?.speed ?? null, configSpeed: info.cfg?.tts?.speed ?? null, voice: info.cfg?.tts?.voice ?? null },
+    // v3.1 (owner, 2026-12-16): the measured spoken length against the cap; art waits for it. null for older videos
+    length: (() => { const L = lengthInfo(n, slug, st.voice?.speed ?? null); return L ? { ...L, trimMessage: L.over ? trimMessage(L) : null } : null; })(),
     idea: exists(ideaRel(n, slug)) ? { path: ideaRel(n, slug), text: readText(ideaRel(n, slug)) } : null,
     // the fact sheet (v3.0; older videos: the lore dossier): the facts with their sources, no gate
     dossier: exists(dossierRel(n, slug)) ? (() => { try { return readDossier(n, slug); } catch { return null; } })() : null,
@@ -172,7 +177,9 @@ function videoDetails(n, slug, live = false) {
           level: voiced?.audio?.musicVolume ?? 0.08, approvedLevel: st.gates.preview?.approvedAt ? st.gates.preview?.musicVolume ?? null : null };
       })(),
       hasMusic: !!voiced?.audio?.music,
-    } : { path: null, notes: st.gates.preview?.notes ?? [], mix: null },
+      // the sound effects (owner, 2026-12-14): cues, library, the preview's separate sound track
+      sfx: sfxPanel(slug, niche(n).cfg),
+    } : { path: null, notes: st.gates.preview?.notes ?? [], mix: null, sfx: null },
     final: fin ? {
       folder: fin.folder, versions: fin.versions, thumbs: fin.thumbs.map((t) => ({ path: t, mtime: mtime(t) })),
       details: details ? { path: fin.details, text: details, sections: parseUploadDetails(details) } : null,
@@ -225,6 +232,11 @@ function library(n) {
   const idx = parseTables(fcReadme).find((t) => t.headers.some((h) => /uploaded/i.test(h)));
   return {
     characters: characters(),
+    // the shared wardrobe library (owner, 2026-12-17): art/wardrobes/<mythology>/catalog.json
+    wardrobes: (exists("art/wardrobes") ? listDir("art/wardrobes", (d) => d.isDirectory()) : []).map((m) => {
+      const cat = readJsonSafe(`art/wardrobes/${m}/catalog.json`);
+      return cat ? { mythology: m, items: Object.entries(cat.items ?? {}).map(([id, it]) => ({ id, ref: `${m}/${id}`, ...it, paths: it.files.map((f) => `art/wardrobes/${m}/${f}`) })) } : null;
+    }).filter(Boolean),
     music: nicheMusicTracks(),
     videoMusic: videoMusicTracks(),
     niches: listNiches().map((x) => {
@@ -349,7 +361,7 @@ export async function handleApi(req, res, url, port) {
 }
 
 // ---------- media (range-served, allowed folders only) ----------
-const MEDIA_ROOTS = ["FinalCut", "out", "art", "renderer/public/assets", "archive/renderer-assets"];
+const MEDIA_ROOTS = ["FinalCut", "out", "art", "renderer/public/assets", "archive/renderer-assets", "renderer/public/sfx", "sfx-sources/candidates"];
 const MEDIA_TYPES = {
   ".mp4": "video/mp4", ".wav": "audio/wav", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".png": "image/png",
   ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",

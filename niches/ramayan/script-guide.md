@@ -1,5 +1,7 @@
 # Ramayan script guide: "Ramayan: the Why"
 
+> **Pipeline v3.1 (owner, 2026-12-16): the retention rules win for new videos.** 45-55 s (the niche config's `wordsMin`-`wordsMax`; a long cut up to 60 s only for a second reversal), present tense, a hook of at most 12 words, a re-hook in paragraph 2, a reversal by the middle, a send line in the payoff, the loop, a `## Screen hook` and the Notes lines `Re-hook`, `Reversal`, `Send`, `Loop` (`.claude/skills/draft/SKILL.md`, `docs/prd-retention-v3.1.md`). Where this guide gives other lengths or tenses, they are for videos made before.
+
 How to write a script for the Ramayan series on The Lore Scroll: a short that takes a moment
 everyone knows from the Ramayana and gives the reason the text itself gives, usually a character's
 choice and the words they used to explain it.

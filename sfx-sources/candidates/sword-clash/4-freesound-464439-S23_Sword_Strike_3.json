@@ -1,0 +1,39 @@
+{
+  "target": "sword-clash",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/sword-clash/4-freesound-464439-S23_Sword_Strike_3.wav",
+  "seconds": 0.75,
+  "cut": "event at 0.0 s, 0.8 s long",
+  "source": {
+    "title": "Freesound 464439: S23_Sword_Strike_3.wav",
+    "query": "swords fight",
+    "queryIndex": 1,
+    "rank": 4,
+    "seconds": 1.2,
+    "page": "https://freesound.org/people/kaygrum/sounds/464439/",
+    "url": "https://cdn.freesound.org/previews/464/464439_6613454-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "kaygrum",
+    "credit": null,
+    "downloads": 629,
+    "rating": 4.625,
+    "ratings": 8,
+    "tags": [
+      "blade",
+      "fight",
+      "sword",
+      "swords"
+    ],
+    "description": "Sword fighting sounds",
+    "source": "freesound",
+    "target": "sword-clash",
+    "file": "freesound-464439-S23_Sword_Strike_3.ogg",
+    "downloadedAt": "2026-12-14T20:16:12.933Z",
+    "sha256": "eea344ee9c54bea77d2967a7e5c9a508a64a3acfde0b273de70ced96d173cb6f"
+  }
+}

@@ -1,0 +1,97 @@
+THE LORE SCROLL - VIDEO 33: DWARKA (The Gods' Doomsday series)
+Video file: fall-of-dwarka-v1.mp4 (this folder; 1080x1920; 70.2 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- Length is the sum of the voiced storyboard's scene durations (70.2 s, from the voice report). Check it against the upload screen.
+- Every fact below comes from the approved fact sheet (`fall-of-dwarka.sources.md`): Vyasa, Mahabharata, Book 16 (Mausala Parva), tr. Kisari Mohan
+  Ganguli (1896), Project Gutenberg #15474. The fact sheet is one page; I did not open the full passages for this kit, so the retelling stays inside
+  what the sheet says. It gives no dates, so the kit gives none. The later versions (Bhagavata Purana, Harivamsa) were not checked and are not used.
+- Told as the epic tells it, with respect: Krishna's death is only the heel, the hunter's fear, the comfort and the ascent, as in the video.
+  Nothing links the myth to anything in our world.
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule). Say if you would rather have a wave 🌊 on both title lines.
+- CHANNEL LINE: I used "| The Lore Scroll" on the title line as on the other kits. If this series goes out under its own name, change that one phrase.
+- THUMBNAIL: scene 9 (Arjuna on his chariot, pointing the survivors on, the white-and-gold city with the sea breaking over its walls behind him).
+  Text "THE SEA|TOOK THE|*CITY*" is the approved caption for this episode in `ideas/gods-doomsday/backlog.md`. The text sits over the chariot and the
+  people in the middle; Arjuna's face, the city and the waves stay clear. Alternative: scene 1 (the dark shore of iron bolts and fallen men, two
+  men fighting in front of the sea) with text such as "*GRASS*|BECAME|IRON"; ask and I will remake the thumbnails.
+- COMMENT QUESTION: the video does not speak one (story format). It is at the end of the YouTube description and the Instagram caption, and is the
+  first comment. Paste it again as the first comment after you upload.
+- THE CLOSING QUOTE is the fact sheet's quote (Mausala Parva 16.6.5, Ganguli), not the video's very last words. The video ends on "still full of wealth",
+  which leads back into the first line (the loop), so that line is not quoted. The kit gives the quote without naming who speaks it: the fact sheet
+  notes that Ganguli's "Vasudeva" in section 6 is Krishna's father, and I did not want to guess in the kit.
+- VOICE: the voice report flags one word: the script says "splendour" and the voice was heard saying "splendor" (in the ascent scene). The names
+  Dwarka ("DWAAR-kaa") and Samva ("SAAM-buh") are approved. Captions show the script's words. Listen to that scene once before uploading.
+- FILM LINK: none. Dwarka is not in the niche's `filmLink.episodes` (Norse episodes only), so the kit never names the film. It has #TheGodsDoomsday,
+  #Doomsday and #HinduDoomsday as the series hashtags.
+- KIT OPTIONS (owner; niche config `publish`): no lore description (Shorts viewers rarely open it); the Instagram caption opens on a one-line
+  hook, then the title line. The YouTube description keeps its layout.
+- Music: the video's own score (Hindu style, composed in code by us; no credit line needed, the sidecar has no `credit`).
+- The YouTube description and the Instagram caption are retold in fresh words from the fact sheet; `node scripts/publish/check_kit.mjs` is run on
+  this file (result in the run summary). The title is the approved series title "Dwarka: The Doomsday City".
+- THUMBNAILS: caption only, "THE SEA|TOOK THE|*CITY*" in Griffy fire, no series name on them (owner, 2026-12-14).
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (25 characters; the approved series title, owner 2026-12-14)
+Dwarka: The Doomsday City
+
+Alternatives
+- Arjuna: The Man Who Led Them Out of Dwarka
+- How Did Krishna's City Dwarka End?
+- The Sea Took Krishna's City: Dwarka's Last Day   (matches the thumbnail's angle)
+
+DESCRIPTION
+📜 Dwarka — The Doomsday City | The Lore Scroll
+
+Lore:
+Dwarka is remembered as Krishna's rich city on the sea, and its fall is easy to picture as a conquest. Yet what's often overlooked is that the Mahabharata names no conqueror: the Vrishni clans who lived there brought about their own end.
+
+The Mausala Parva begins with a prank that goes wrong. Young Vrishni heroes put Samva in women's clothes and scoff at three visiting sages, who answer in anger that Samva will bring forth an iron bolt and that the proud Vrishnis will wipe out their own line through it. Krishna takes the curse calmly: what is destined will come. Later, at Prabhasa on the coast, drink and a cruel taunt set off a killing, and soon every clansman is pulling up Eraka grass that turns to iron in his hand. Krishna's own end follows. Resting on the ground, he is struck in the heel by Jara, a hunter who has mistaken him for a deer. The frightened hunter reaches for his feet, Krishna reassures him, and then he rises into the sky in radiance. Arjuna guides the surviving women, children and elders out of the city, and as they go the ocean closes over Dwarka and its treasures.
+
+"This city of Dwaravati, after Arjuna's departure, will, with its walls and edifices, be swallowed up by the ocean without any delay." (Mausala Parva 16.6.5, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Book 16 (Mausala Parva), tr. Kisari Mohan Ganguli (1896).
+
+If you knew how your people's story would end, and could not stop it, what would you do with the time you had left?
+
+#Dwarka #Krishna #TheGodsDoomsday #Mahabharata #Doomsday #HinduDoomsday #Arjuna #MausalaParva #HinduMythology #IndianMythology #Dwaraka #Vrishnis #Samva #EpicMythology #Mythology #TheLoreScroll #MythLore #MythExplained #MythologyShorts #Shorts
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Dwarka, Dwaraka, fall of Dwarka, Krishna, Krishna's city, Arjuna, Mahabharata, Mausala Parva, Hindu mythology, Indian epics, Hindu doomsday, doomsday myth, end of the world myth, The Gods' Doomsday, Eraka grass, mythology shorts, The Lore Scroll
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: The Gods' Doomsday (if you keep one)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+
+FIRST COMMENT (post it yourself after uploading)
+If you knew how your people's story would end, and could not stop it, what would you do with the time you had left?
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Every blade of grass turned to iron in their hands, and a whole people fell by their own side: this is how the Mahabharata says Krishna's city ended.
+
+📜 Dwarka — The Doomsday City
+
+A curse spoken in Dwarka came due on the shore at Prabhasa, where a drunken quarrel grew into a slaughter between the clans. Krishna, who had said it would happen, was struck in the heel by a hunter's arrow and went up into the sky in radiance. Arjuna took the women, children and elders out of the city, and the ocean rose over it behind them.
+
+"This city of Dwaravati, after Arjuna's departure, will, with its walls and edifices, be swallowed up by the ocean without any delay." (Mausala Parva 16.6.5, tr. Ganguli)
+
+📜 Mahabharata, Mausala Parva (Ganguli tr.).
+
+If you knew how your people's story would end, and could not stop it, what would you do with the time you had left?
+
+#Dwarka #Krishna #TheGodsDoomsday #Mahabharata #Doomsday #HinduDoomsday #Arjuna #MausalaParva #HinduMythology #IndianMythology #Dwaraka #Vrishnis #EpicMythology #Mythology #TheLoreScroll #MythLore #MythExplained #MythologyShorts

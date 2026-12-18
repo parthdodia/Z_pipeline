@@ -1,0 +1,39 @@
+{
+  "target": "thunder",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/thunder/1-freesound-361772-2016-10-06_Thunder_Crac.wav",
+  "seconds": 8.0,
+  "cut": "event at 8.6 s, 8.0 s long",
+  "source": {
+    "title": "Freesound 361772: 2016-10-06 Thunder Crack.wav",
+    "query": "thunder crack",
+    "queryIndex": 0,
+    "rank": 3,
+    "seconds": 27.9,
+    "page": "https://freesound.org/people/kingsrow/sounds/361772/",
+    "url": "https://cdn.freesound.org/previews/361/361772_1857065-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "kingsrow",
+    "credit": null,
+    "downloads": 1524,
+    "rating": 4.766666666666667,
+    "ratings": 30,
+    "tags": [
+      "crack",
+      "lightning",
+      "storm",
+      "thunder"
+    ],
+    "description": "Good thunder crack with a bit of rain before and after. Recorded with stereo mics on a Tascam DR-60",
+    "source": "freesound",
+    "target": "thunder",
+    "file": "freesound-361772-2016-10-06_Thunder_Crack.ogg",
+    "downloadedAt": "2026-12-14T22:38:10.347Z",
+    "sha256": "0cc541a13daa943a76d631dc8665bfb98db0c0d58dc6e3adc5f30dbbe16c0abd"
+  }
+}

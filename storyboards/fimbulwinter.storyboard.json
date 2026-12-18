@@ -18,7 +18,7 @@
   },
   "audio": {
     "voice": null,
-    "music": "assets/fimbulwinter/music-norse-score-s6170-68s.wav",
+    "music": "assets/fimbulwinter/music-norse-score-s9110-57s-loop.wav",
     "tts": {
       "engine": "kokoro",
       "voice": "af_nicole",
@@ -26,17 +26,22 @@
       "lang": "en-us",
       "align": "whisper"
     },
-    "musicVolume": 0.1
+    "musicVolume": 0.05,
+    "musicLoop": true
   },
   "captions": [],
   "scenes": [
     {
       "id": "hook",
-      "narration": "Three winters will come, one after another, with no summer between them.",
-      "durationSec": 5.9,
+      "narration": "Three winters come, one after another, with no summer between.",
+      "durationSec": 5,
       "source": "story 3 and the hook candidate: three such winters in succession, with no summer between them — [S1 1.16.1]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/fimbulwinter/clip-scene-1-hook-winter.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fimbulwinter/scene-2-brothers.png",
         "snap": {
           "word": "summer",
           "motion": "push-in"
@@ -46,21 +51,47 @@
           "brief": "The doom itself at full strength: ash and ember turned to ice, a near-black ash sky, bone-white light, cold steel-blue shadow, a few ember-orange points only from a buried hall's smoke-hole. Camera on a high black ridge, looking out over a frozen land that has never thawed: white drifts to the horizon, a frozen fjord, bare black rock. Three huge walls of snow-cloud stand in the sky one behind another, each darker and nearer than the last (design choice: the count of three winters, one after another, with no summer between), and snow drives across the whole picture in long streaks from every side. In the middle distance a turf-roofed longhouse buried to its eaves, its smoke torn flat by the wind; a few small figures in hooded furs haul a loaded sledge through the drifts toward its door, bent double against the wind, faces hidden in hoods, exactly two arms each (described in full, no sheets). The pale sun, a large bone-white disc with a cold halo and no rays, sits in the upper centre, clear of the cloud walls and large (the loop: the video's last clip comes through a hall doorway onto this view, so the sun's place matches painting 9's doorway). Everything important sits above the bottom fifth, which holds only drifting snow. Fact: there are three such winters in succession, without any intervening summer; snow drives from all quarters; there is no joy in the sun [S1 1.16.1]. Design choices, flagged: the three storm walls as the count of three, the longhouse, the people and sledge (the text gives no people here), the ridge and fjord.",
           "figures": [],
           "clip": true,
+          "opener": "object",
           "transition": "match-cut",
+          "bridge": {
+            "kind": "shape",
+            "from": "the pale sun disc at the top of the frame, as the camera tips down from it toward the drifts",
+            "to": "a round iron shield boss, half-buried in frost, large in the middle of the frame where the sun was"
+          },
           "animate": "First the wind rises and snow drives across the land in streaks from every side, tearing the longhouse smoke flat; the hooded figures haul the sledge on toward the door while the three cloud walls roll slowly forward. Then the camera tips down from the pale sun to the ground, where a round iron shield boss, half-buried in frost, takes the sun's place (painting 2)."
-        }
+        },
+        "lead": {
+          "src": "assets/fimbulwinter/scene-1-hook-winter.png",
+          "depth": "assets/fimbulwinter/scene-1-hook-winter.depth.png",
+          "dolly": {
+            "x": 0.52,
+            "y": 0.58
+          }
+        },
+        "seam": 3.4,
+        "sfx": [
+          {
+            "sound": "wind-howl",
+            "volume": 0.4
+          }
+        ],
+        "hook": "The world ends in snow"
       }
     },
     {
       "id": "war-winters",
-      "narration": "Before them, three other winters of great wars. Brothers will slay each other for gain.",
+      "narration": "By the end, a wolf eats the sun. But first, brothers kill brothers for gain.",
       "durationSec": 7.3,
       "source": "story 4: before these come three other winters of great wars; brothers slay each other for gain — [S1 1.16.1]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/fimbulwinter/clip-scene-2-brothers.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fimbulwinter/scene-3-wise-woman.png",
         "title": "THE WAR-WINTERS",
         "snap": {
-          "word": "slay",
+          "word": "kill",
           "motion": "push-in"
         },
         "plan": {
@@ -69,17 +100,55 @@
           "figures": [],
           "clip": true,
           "transition": "pull-out",
+          "bridge": {
+            "kind": "swing",
+            "from": "the swordsman's raised blade swings across the lens like a wipe, then clears",
+            "to": "rows of axes and swords planted blade-down in the frozen earth below the wise-woman's rise, large across the middle of the frame"
+          },
           "animate": "First the brothers' blades meet in a shower of sparks, sword against axe; then the axe-man staggers back and the swordsman, grief on his face, raises his blade again. The burning steading roars and embers and thin snow drift past. The camera pulls up and back over the churned field until a lone woman stands on a rise among planted axes and swords (painting 3)."
-        }
+        },
+        "lead": {
+          "src": "assets/fimbulwinter/scene-2-brothers.png",
+          "depth": "assets/fimbulwinter/scene-2-brothers.depth.png",
+          "dolly": {
+            "x": 0.48,
+            "y": 0.22
+          }
+        },
+        "seam": 3.6,
+        "sfx": [
+          {
+            "sound": "wind-2",
+            "volume": 0.15
+          },
+          {
+            "sound": "fire-4",
+            "volume": 0.3
+          },
+          {
+            "sound": "sword-clash-2",
+            "word": "Brothers",
+            "volume": 0.5
+          },
+          {
+            "sound": "sword-clash",
+            "word": "kill",
+            "volume": 0.6
+          }
+        ]
       }
     },
     {
       "id": "wise-woman",
-      "narration": "The wise-woman foretells it: \"Axe-time, sword-time, shields are sundered, Wind-time, wolf-time, ere the world falls.\"",
-      "durationSec": 7.3,
+      "narration": "The wise-woman foretells it: \"Wind-time, wolf-time, ere the world falls.\"",
+      "durationSec": 5,
       "source": "story 5 and the quote: the prophecy (Voluspo, the Wise-Woman's Prophecy): axe-time, sword-time, shields sundered, wind-time, wolf-time, ere the world falls — [S2 1.45], [S1 1.16.2]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/fimbulwinter/clip-scene-3-wise-woman.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fimbulwinter/scene-4-blizzard.png",
         "snap": {
           "word": "foretells",
           "motion": "push-in"
@@ -90,20 +159,44 @@
           "figures": [],
           "clip": true,
           "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "the wise-woman's pale clouded eyes fill the frame and cloud over with whirling white",
+            "to": "a grey-white whirl of snow driving in from every side, filling the whole frame"
+          },
           "animate": "First the wise-woman flings her arm out over the field and her mouth opens in the verse; then the wind rises hard, tearing her hair, cloak and the banners sideways and lifting snow off the ground. The planted axes and swords stay fixed. The camera climbs the slope and pushes into her pale eyes, which fill with whirling white (painting 4)."
-        }
+        },
+        "lead": {
+          "src": "assets/fimbulwinter/scene-3-wise-woman.png",
+          "depth": "assets/fimbulwinter/scene-3-wise-woman.depth.png",
+          "dolly": {
+            "x": 0.57,
+            "y": 0.12
+          }
+        },
+        "seam": 3.6,
+        "sfx": [
+          {
+            "sound": "wind-howl-2",
+            "volume": 0.35
+          }
+        ]
       }
     },
     {
       "id": "fimbul",
-      "narration": "Then the Fimbul-winter. Snow from every quarter, piercing winds, and no joy in the sun.",
-      "durationSec": 6.8,
+      "narration": "Then the Fimbul-winter. Snow from every side. No joy in the sun.",
+      "durationSec": 5.5,
       "source": "story 1-2: the winter called the Fimbul-winter; snow drives from all quarters, the winds keen and piercing, no joy in the sun — [S1 1.16.1]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/fimbulwinter/clip-scene-4-blizzard.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fimbulwinter/scene-5-chase.png",
         "title": "FIMBUL-WINTER",
         "snap": {
-          "word": "piercing",
+          "word": "side",
           "motion": "push-in"
         },
         "plan": {
@@ -112,21 +205,54 @@
           "figures": [],
           "clip": true,
           "transition": "match-cut",
+          "bridge": {
+            "kind": "shape",
+            "from": "the dull pale grey sun disc seen through the storm swells to fill the frame",
+            "to": "the blazing golden-white wheel of the Sun's car, a round disc of molten gold, large at the centre of the frame"
+          },
           "animate": "First the wind slams in from both sides and the snow whirls; the herdsman hauls the cow on, the girl clinging to his coat, the cow's head low. Snow streams across the frame, icicles shiver, the torch gutters. The camera lifts through the storm to the dull sun, whose pale disc swells and turns to the golden-white car of the Sun in painting 5."
-        }
+        },
+        "lead": {
+          "src": "assets/fimbulwinter/scene-4-blizzard.png",
+          "depth": "assets/fimbulwinter/scene-4-blizzard.depth.png",
+          "dolly": {
+            "x": 0.47,
+            "y": 0.42
+          }
+        },
+        "seam": 3.6,
+        "sfx": [
+          {
+            "sound": "wind-howl-3",
+            "volume": 0.5
+          },
+          {
+            "sound": "fire-small",
+            "volume": 0.12
+          },
+          {
+            "sound": "whoosh-4",
+            "word": "Snow",
+            "volume": 0.45
+          }
+        ]
       }
     },
     {
       "id": "chase",
-      "narration": "Two wolves chase the sky: Skoll the Sun, who flees as if afraid, and Hati the Moon.",
-      "durationSec": 8.2,
+      "narration": "Skoll hunts the Sun, who flees in fear. Hati hunts the Moon.",
+      "durationSec": 5.5,
       "source": "story 6: two wolves chase the sky; Skoll runs after the Sun, who flees as if afraid; Hati bounds before her to catch the Moon — [S1 1.5.6], [S3 4.39]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/fimbulwinter/clip-scene-5-chase.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fimbulwinter/scene-6-devour.png",
         "title": "SKOLL, HATI",
         "caption": "CHASING SUN AND MOON",
         "snap": {
-          "word": "chase",
+          "word": "hunts",
           "motion": "rise"
         },
         "plan": {
@@ -139,19 +265,52 @@
           ],
           "clip": true,
           "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the black-violet sky and cloud close in dark across the whole frame as the camera pulls back from the chase",
+            "to": "a black sky with a bone-white sun disc, its rim going dark, large in the upper half of the frame"
+          },
           "animate": "First Skoll surges forward, jaws snapping at the car's rear wheel; the Sun looks back in fear and lashes the reins, and Arvak and Alsvid gallop faster, flame manes streaming. Ahead Hati leaps over the cloud tops after the pale Moon. The camera pulls back and rises, so the wolves and both discs shrink in a vast dark sky, about to be seized (painting 6)."
-        }
+        },
+        "lead": {
+          "src": "assets/fimbulwinter/scene-5-chase.png",
+          "depth": "assets/fimbulwinter/scene-5-chase.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.37
+          }
+        },
+        "seam": 4.1,
+        "sfx": [
+          {
+            "sound": "wind",
+            "volume": 0.25
+          },
+          {
+            "sound": "gallop",
+            "volume": 0.25
+          },
+          {
+            "sound": "whoosh-2",
+            "word": "flees",
+            "volume": 0.35
+          }
+        ]
       }
     },
     {
       "id": "devour",
-      "narration": "One wolf will devour the sun, the other the moon. The stars will be hurled from heaven.",
-      "durationSec": 8.2,
+      "narration": "The wolves catch them. Sun and moon are swallowed. The stars fall.",
+      "durationSec": 5.9,
       "source": "story 9: the wolf devours the sun, the other wolf the moon; the stars are hurled from heaven — [S1 1.16.5]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/fimbulwinter/clip-scene-6-devour.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fimbulwinter/scene-7-fetters.png",
         "snap": {
-          "word": "devour",
+          "word": "swallowed",
           "motion": "push-in"
         },
         "plan": {
@@ -163,20 +322,58 @@
           ],
           "clip": true,
           "transition": "match-cut",
+          "bridge": {
+            "kind": "shape",
+            "from": "one falling star's burning streak, a single hot orange line, fills the frame as the camera follows it down",
+            "to": "a long jagged crack splitting a mountain's face, large across the upper two thirds of the frame"
+          },
           "animate": "First Skoll's jaws close on the sun and its light dies from the rim inward; then Hati's jaws close on the moon. The stars tear loose and rain down as sparks, trails fanning out through the dark clouds. The camera tips down and follows one falling star's burning streak, which becomes the crack that splits a mountain's face (painting 7)."
-        }
+        },
+        "lead": {
+          "src": "assets/fimbulwinter/scene-6-devour.png",
+          "depth": "assets/fimbulwinter/scene-6-devour.depth.png",
+          "dolly": {
+            "x": 0.45,
+            "y": 0.33
+          }
+        },
+        "seam": 3.7,
+        "sfx": [
+          {
+            "sound": "wind-4",
+            "volume": 0.18
+          },
+          {
+            "sound": "rumble-2",
+            "volume": 0.3
+          },
+          {
+            "sound": "boom-2",
+            "word": "swallowed",
+            "volume": 0.55
+          },
+          {
+            "sound": "whoosh",
+            "word": "fall",
+            "volume": 0.45
+          }
+        ]
       }
     },
     {
       "id": "fetters",
-      "narration": "The mountains will topple. Every fetter will snap, and the Fenris-wolf will break loose.",
-      "durationSec": 6.8,
+      "narration": "Mountains topple. Every fetter snaps. The Fenris-wolf breaks loose.",
+      "durationSec": 4.5,
       "source": "story 10: mountains topple, every bond and fetter snaps, the Fenris-wolf gets loose — [S1 1.16.5], [S2 1.44]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/fimbulwinter/clip-scene-7-fetters.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fimbulwinter/scene-8-horn.png",
         "title": "FENRIS-WOLF",
         "snap": {
-          "word": "snap",
+          "word": "snaps",
           "motion": "push-in"
         },
         "plan": {
@@ -187,20 +384,59 @@
           ],
           "clip": true,
           "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "dust and ash from the toppling mountains billow up and fill the whole frame",
+            "to": "a clear black sky at heaven's rim with a cloud edge across the lower half of the frame"
+          },
           "animate": "First the ground heaves and the mountain face cracks and topples; then the chain's last link snaps in a spray of sparks and the Fenris-wolf lunges out of the cleft, fire at his eyes. Dust and uprooted pines tumble. The camera pulls back and up from the lunge, over the falling mountains and into a clear black sky, to a lone figure on a cloud edge at heaven's rim (painting 8)."
-        }
+        },
+        "lead": {
+          "src": "assets/fimbulwinter/scene-7-fetters.png",
+          "depth": "assets/fimbulwinter/scene-7-fetters.depth.png",
+          "dolly": {
+            "x": 0.57,
+            "y": 0.27
+          }
+        },
+        "seam": 3.4,
+        "sfx": [
+          {
+            "sound": "rumble-3",
+            "volume": 0.45
+          },
+          {
+            "sound": "rockslide",
+            "word": "topple",
+            "volume": 0.7
+          },
+          {
+            "sound": "chain-snap",
+            "word": "snaps",
+            "volume": 0.7
+          },
+          {
+            "sound": "boom-3",
+            "word": "loose",
+            "volume": 0.4
+          }
+        ]
       }
     },
     {
       "id": "horn",
-      "narration": "Heimdall will blow the Gjallarhorn loud, and all on the Hel-roads will quake.",
-      "durationSec": 5.9,
+      "narration": "Heimdall blows the Gjallarhorn. All on the Hel-roads quake.",
+      "durationSec": 4.5,
       "source": "story 12: Heimdall blows the Gjallarhorn loud, and all on the Hel-roads quake — [S2 1.46]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/fimbulwinter/clip-scene-8-horn.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fimbulwinter/scene-9-har.png",
         "title": "HEIMDALL",
         "snap": {
-          "word": "blow",
+          "word": "blows",
           "motion": "rise"
         },
         "plan": {
@@ -209,17 +445,50 @@
           "figures": [],
           "clip": true,
           "transition": "doorway",
+          "bridge": {
+            "kind": "swing",
+            "from": "the great curved horn swings toward the lens until its dark round bell fills the frame like a wipe",
+            "to": "the winter hall's open door, a dark rectangle edged in firelight, large at the back of the frame"
+          },
           "animate": "First Heimdall draws breath and lifts the horn; then he blows, rings of pale gold light rolling out from its bell over the clouds, and far below the dead on the roads cower and shake. His cloak and hair whip in the wind, the mist shudders. The camera pushes into the horn's dark bell, which opens as the doorway of a winter hall (painting 9)."
-        }
+        },
+        "lead": {
+          "src": "assets/fimbulwinter/scene-8-horn.png",
+          "depth": "assets/fimbulwinter/scene-8-horn.depth.png",
+          "dolly": {
+            "x": 0.8,
+            "y": 0.1
+          }
+        },
+        "seam": 3.4,
+        "sfx": [
+          {
+            "sound": "rumble",
+            "volume": 0.3
+          },
+          {
+            "sound": "wind-3",
+            "volume": 0.25
+          },
+          {
+            "sound": "war-horn",
+            "word": "blows",
+            "volume": 0.7
+          }
+        ]
       }
     },
     {
       "id": "har",
-      "narration": "Asked what is told of Ragnarok, Har answers with a winter. First,",
+      "narration": "Asked about Ragnarok, Har answers: the end starts with a winter. First,",
       "durationSec": 5.9,
       "source": "story 1: asked what is told of Ragnarok, Har answers that first there comes a winter called the Fimbul-winter; the trailing 'First,' leads into the hook — [S1 1.16.1]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/fimbulwinter/clip-scene-9-har.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fimbulwinter/scene-1-hook-winter.png",
         "title": "HAR",
         "caption": "ASKED ABOUT RAGNAROK",
         "snap": {
@@ -231,9 +500,34 @@
           "brief": "Ash and ember, the telling. A winter hall at night seen from inside: a long hall of dark timber, a hearth fire at the centre throwing ember-orange light over carved posts, frost on the roof beams. In the right foreground Har, the speaker: a tall, old, grey-bearded man in a deep-blue wool cloak with the hood thrown back, seated on a high carved seat, leaning toward the listener, one arm raised and pointing out of the open door, mouth open in his answer, exactly two arms (design choice: the fact sheet gives nothing about his looks; described in full, no sheet). In the left foreground the one who asked (Ganglere in the text, which has 'Then said Ganglere: What tidings are to be told of Ragnarok?' [S1 1.16.1]): a lean young man in a plain brown travelling cloak, hood up, mostly back to the camera, leaning in toward Har, one hand on his knee, exactly two arms. At the back of the hall the great door stands open on the frozen land of painting 1: framed in the doorway, the same pale bone-white sun disc at the upper centre of the frame, large and clear, and the black ridge and white drifts under it (the loop: the last clip rushes through this door onto painting 1). Snow blows in across the threshold; the hearth flames bend in the draught. Faces and the doorway sit in the upper two thirds; the bottom fifth holds only floorboards and shadow. Fact: asked what is told of Ragnarok, Har answers that first there is a winter called the Fimbul-winter [S1 1.16.1]. Design choices, flagged: the hall, the high seat, Har's and the asker's looks, the pointing arm, the open door.",
           "figures": [],
           "clip": true,
+          "loopShift": "darken",
           "transition": "loop",
+          "bridge": {
+            "kind": "element",
+            "from": "white snow blowing in through the open door and out over the threshold fills the whole frame",
+            "to": "the pale bone-white sun disc at the upper centre of the frozen ridge view of painting 1, large and clear"
+          },
           "animate": "First Har's arm lifts and points to the open door; the hearth flames bend, snow blows across the threshold and the asker leans in as Har's mouth moves in answer. Then the camera rushes down the hall, through the open door and out into the white world, rising to the pale sun and the ridge view of painting 1 (the loop)."
-        }
+        },
+        "lead": {
+          "src": "assets/fimbulwinter/scene-9-har.png",
+          "depth": "assets/fimbulwinter/scene-9-har.depth.png",
+          "dolly": {
+            "x": 0.45,
+            "y": 0.25
+          }
+        },
+        "seam": 3.3,
+        "sfx": [
+          {
+            "sound": "fire",
+            "volume": 0.35
+          },
+          {
+            "sound": "wind-howl-4",
+            "volume": 0.2
+          }
+        ]
       }
     }
   ]

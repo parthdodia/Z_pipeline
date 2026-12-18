@@ -1,0 +1,39 @@
+{
+  "target": "birds",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/birds/3-freesound-555408-Avon_dawn_chorus.wav",
+  "seconds": 14.0,
+  "cut": "loop of 14.0 s from 1.1 s",
+  "source": {
+    "title": "Freesound 555408: Avon dawn chorus",
+    "query": "dawn chorus",
+    "queryIndex": 0,
+    "rank": 12,
+    "seconds": 31.7,
+    "page": "https://freesound.org/people/lucyridesbikes/sounds/555408/",
+    "url": "https://cdn.freesound.org/previews/555/555408_12379121-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "lucyridesbikes",
+    "credit": null,
+    "downloads": 433,
+    "rating": 4.2,
+    "ratings": 5,
+    "tags": [
+      "birdsong",
+      "chorus",
+      "dawn",
+      "morning"
+    ],
+    "description": "Birdsong and river Avon at dawn",
+    "source": "freesound",
+    "target": "birds",
+    "file": "freesound-555408-Avon_dawn_chorus.ogg",
+    "downloadedAt": "2026-12-14T22:40:03.285Z",
+    "sha256": "864ecb315e22d162dd77f4c4b31fb8155152ebffccad681f2f230e7a30b71939"
+  }
+}

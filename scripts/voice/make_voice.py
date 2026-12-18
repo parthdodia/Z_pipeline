@@ -27,6 +27,11 @@ Options:
     --align whisper|estimate                     estimate = no Whisper, timings by word length
     --whisper-model base.en                      tiny.en / base.en / small.en / base / small ...
     --list-voices                                print Kokoro voice names and exit
+    --measure                                    pipeline v3.1 (owner, 2026-12-16): speak the narration and write
+                                                 only storyboards/<slug>.length.json (seconds with the scene pauses,
+                                                 words, narrationHash, speed); no voiced storyboard, no assets, no
+                                                 Whisper. Studio runs it after the storyboard plan and refuses art
+                                                 when the video runs over its cap (docs/prd-retention-v3.1.md).
 """
 from __future__ import annotations
 
@@ -86,6 +91,32 @@ def load_whisper(name: str):
     return WhisperModel(name, device="cpu", compute_type="int8")
 
 
+def narration_hash(sb: dict) -> str:
+    """The spoken text of a storyboard (scenes that are not intro/outro clips), as Studio hashes it (files.mjs)."""
+    import hashlib
+
+    text = "\n".join(s.get("narration", "").strip() for s in sb["scenes"] if not s.get("clip"))
+    return "sha1:" + hashlib.sha1(text.encode("utf-8")).hexdigest()
+
+
+def write_length(sb: dict, slug: str, seconds: float, words: int, cfg: dict) -> None:
+    """--measure (pipeline v3.1): the spoken length with the scene pauses, before any art spend."""
+    from datetime import datetime, timezone
+
+    out = ROOT / "storyboards" / f"{slug}.length.json"
+    data = {
+        "slug": slug,
+        "seconds": round(seconds, 2),
+        "words": words,
+        "narrationHash": narration_hash(sb),
+        "speed": cfg["speed"],
+        "voice": cfg["voice"],
+        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+    out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    print(f"Measured {seconds:.1f}s ({words} words at {cfg['speed']}x) -> {out.relative_to(ROOT).as_posix()}")
+
+
 def main() -> None:
     # Windows consoles default to cp1252, which can't print the report's arrows.
     if hasattr(sys.stdout, "reconfigure"):
@@ -99,7 +130,11 @@ def main() -> None:
     ap.add_argument("--align", choices=["whisper", "estimate"])
     ap.add_argument("--whisper-model")
     ap.add_argument("--list-voices", action="store_true")
+    ap.add_argument("--measure", action="store_true")
     args = ap.parse_args()
+    measure = args.measure
+    if measure:
+        args.align = "estimate"   # the length only: no Whisper
 
     if args.list_voices:
         print("\n".join(get_engine(args.engine or "kokoro").voices()))
@@ -129,7 +164,9 @@ def main() -> None:
     align_note = "Whisper word timings, corrected against the script"
     if cfg["align"] == "whisper":
         try:
-            print(f"Loading Whisper model {cfg['whisperModel']} (first run downloads it) ...")
+            snaps = Path(os.environ["HF_HOME"]) / "hub" / f"models--Systran--faster-whisper-{cfg['whisperModel']}" / "snapshots"
+            cached = snaps.is_dir() and any(snaps.iterdir())
+            print(f"Loading Whisper model {cfg['whisperModel']}" + (" ..." if cached else " (not cached yet: downloading it once) ..."))
             whisper = load_whisper(cfg["whisperModel"])
         except Exception as e:  # missing package, no network, bad model name
             reason = str(e).strip().splitlines()[0][:120] if str(e).strip() else type(e).__name__
@@ -162,7 +199,8 @@ def main() -> None:
         print(f"WARNING: names not checked for pronunciation yet: {', '.join(names_todo)} (run /pronounce)")
 
     out_dir = PUBLIC / "assets" / slug
-    out_dir.mkdir(parents=True, exist_ok=True)
+    if not measure:
+        out_dir.mkdir(parents=True, exist_ok=True)
 
     clips: list[np.ndarray] = []
     captions: list[dict] = []
@@ -202,7 +240,8 @@ def main() -> None:
                 src = ROOT / b["video"]
                 if not src.exists():
                     raise SystemExit(f"{kind} video not found: {b['video']}")
-                shutil.copyfile(src, out_dir / f"{kind}.mp4")
+                if not measure:
+                    shutil.copyfile(src, out_dir / f"{kind}.mp4")
                 vsec = video_seconds(src)
                 # Intro video starts with the scene and runs on under the hook, unless the niche cuts it at
                 # the end of the intro scene (bookends.intro.videoEndsWithScene; then it fades out there).
@@ -249,7 +288,8 @@ def main() -> None:
         lead = round(lead_s * sr)
         clip[lead : lead + len(audio)] = audio[: len(clip) - lead]
         clip_path = out_dir / f"scene-{scene['id']}.wav"
-        sf.write(clip_path, clip, sr)
+        if not measure:
+            sf.write(clip_path, clip, sr)
 
         words = script_words(text)
         notes: list[str] = []
@@ -292,6 +332,10 @@ def main() -> None:
         total_notes += sum(not n.startswith(MINOR) for n in notes)
         clips.append(clip)
         cursor += scene_sec
+
+    if measure:
+        write_length(sb, slug, cursor, spoken_words, cfg)
+        return
 
     voice = np.concatenate(clips) if clips else np.zeros(1, dtype=np.float32)
     peak = float(np.abs(voice).max()) or 1.0

@@ -1,7 +1,14 @@
 /** A sound effect from renderer/public/sfx/catalog.json: a bed under the scene or a one-shot at `at` seconds (after `word`, when given). */
 export type SfxCue = { sound: string; at?: number; word?: string; volume?: number };
 /** A planned picture (storyboard plan, approved before art); see schema/storyboard.schema.json. */
-export type Plan = { id: string; brief: string; figures?: string[]; setting?: string; clip?: boolean; transition?: string };
+export type LoopShift = "grade-night" | "grade-ash" | "grade-red" | "flicker-off" | "flicker-on" | "darken";
+export type Plan = {
+  id: string; brief: string; figures?: string[]; setting?: string; clip?: boolean; transition?: string;
+  /** v3.1 (owner, 2026-12-16): the first painting opens close on a face, an eye or an impossible object. */
+  opener?: "face" | "eye" | "object";
+  /** v3.1: the last painting (the loop) comes back with one change made in code (LoopShift.tsx). */
+  loopShift?: LoopShift;
+};
 export type Motion = "push-in" | "pull-out" | "pan-left" | "pan-right" | "rise" | "fall";
 /** One-take niches (owner, 2026-12-12): hold, one fast move starting on `word` (else 1 s in), hold. */
 export type Snap = { word?: string; motion?: Motion; sec?: number };
@@ -47,6 +54,8 @@ export type Visual =
       caption?: string;
       /** Where the title and caption sit: top (default) or middle of the frame. */
       textPosition?: "top" | "middle";
+      /** v3.1 (owner, 2026-12-16): the screen hook, 3-6 words on the first frame for HOOK_TEXT_SEC (first scene only). */
+      hook?: string;
       /** The owner picked this picture in Studio; Fill leaves it (not used by the renderer). */
       keep?: boolean;
       /** Sound effects for this picture (renderer/src/sfx.tsx). */
@@ -82,6 +91,13 @@ export type Visual =
        * scene has one, the video is drawn as one track with each seam on the next scene's first frame
        * (clips/OneTake.tsx). */
       seam?: number;
+      /** Continuous takes (owner, 2026-12-17, trial): on a take's first scene, seconds over which this take fades in
+       * over the one before, which keeps playing under it (a superimposed hand-over). Default: a 4-frame blend. */
+      blend?: number;
+      /** Camera-led takes (owner, 2026-12-16): this scene's part of a take that spans several scenes, as seconds
+       * into the file (from: default 0; to: default the file's end). seam stays a time in the whole file. */
+      from?: number;
+      to?: number;
       /** One-take niches: a light fast push over the clip's own motion. */
       snap?: Snap;
       /** The clip's last frame as a still (scripts/art/clip_tail.mjs), animated like a painting (depth parallax,
@@ -92,6 +108,8 @@ export type Visual =
       caption?: string;
       /** Where the title and caption sit: top (default) or middle of the frame. */
       textPosition?: "top" | "middle";
+      /** v3.1 (owner, 2026-12-16): the screen hook, 3-6 words on the first frame for HOOK_TEXT_SEC (first scene only). */
+      hook?: string;
       /** The owner picked this picture in Studio; Fill leaves it (not used by the renderer). */
       keep?: boolean;
       /** Sound effects for this picture (renderer/src/sfx.tsx). */
@@ -133,6 +151,8 @@ export type Storyboard = {
     musicVolume?: number;
     /** Music level in pauses of 0.9 s or more (default musicVolume x 1.6, about +4 dB; set it to musicVolume to keep the music flat). */
     musicGapVolume?: number;
+    /** v3.1: a loop score as long as the video: played with 50 ms declicks instead of fades. */
+    musicLoop?: boolean;
     /** Overall sound-effects level (default 1). */
     sfxVolume?: number;
     tts?: { engine?: string; voice?: string; speed?: number; lang?: string; align?: "whisper" | "estimate"; whisperModel?: string };

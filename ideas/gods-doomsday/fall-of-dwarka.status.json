@@ -1,14 +1,218 @@
 {
   "slug": "fall-of-dwarka",
   "niche": "gods-doomsday",
-  "title": "a curse, the Yadavas destroy each other in a drunken fight, Krishna...",
+  "title": "Dwarka: The Doomsday City",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-15T15:05:26.604Z",
+      "hash": "sha1:b8b08422d02b8d0a91416f119cb6dc05ed79892a",
+      "basis": "sha1:afeb1afee1b03b76f293b02a7e0b2f45d3355a2e"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-shore.png": "approved",
+        "scene-2-sages-gate.png": "approved",
+        "scene-3-curse.png": "approved",
+        "scene-4-destined.png": "approved",
+        "scene-5-feast.png": "approved",
+        "scene-6-grass-iron.png": "approved",
+        "scene-7-heel.png": "approved",
+        "scene-8-ascent.png": "approved",
+        "scene-9-flood.png": "approved"
+      },
+      "sheets": {
+        "krishna": "krishna-sheet-v2.png"
+      },
+      "wardrobes": {
+        "krishna": "krishna-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-shore.mp4": "approved",
+        "clip-scene-2-sages-gate.mp4": "approved",
+        "clip-scene-3-curse.mp4": "approved",
+        "clip-scene-4-destined.mp4": "approved",
+        "clip-scene-5-feast.mp4": "approved",
+        "clip-scene-6-grass-iron.mp4": "approved",
+        "clip-scene-7-heel.mp4": "approved",
+        "clip-scene-8-ascent.mp4": "approved",
+        "clip-scene-9-flood.mp4": "approved"
+      },
+      "approvedAt": "2026-12-15T17:09:05.946Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-15T16:57:55.862Z",
+      "files": [
+        "scene-1-hook-shore.png",
+        "scene-2-sages-gate.png",
+        "scene-3-curse.png",
+        "scene-4-destined.png",
+        "scene-5-feast.png",
+        "scene-6-grass-iron.png",
+        "scene-7-heel.png",
+        "scene-8-ascent.png",
+        "scene-9-flood.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-15T17:09:05.946Z",
+      "files": [
+        "clip-scene-1-hook-shore.mp4",
+        "clip-scene-2-sages-gate.mp4",
+        "clip-scene-3-curse.mp4",
+        "clip-scene-4-destined.mp4",
+        "clip-scene-5-feast.mp4",
+        "clip-scene-6-grass-iron.mp4",
+        "clip-scene-7-heel.mp4",
+        "clip-scene-8-ascent.mp4",
+        "clip-scene-9-flood.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-15T18:29:42.287Z",
+      "hash": "sha1:e87ba6f9e6569b2c02ffe12d034b635a82824ad4",
+      "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-16T14:55:48.836Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-12T19:52:36.667Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-15T14:54:11.595Z",
+      "event": "Claude research run ok ($0.91), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T14:59:49.706Z",
+      "event": "Claude draft run ok ($0.82), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T15:05:26.614Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-15T15:05:26.854Z",
+      "event": "checking Krishna, Dwarka, Samva on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T15:05:26.929Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T15:06:33.403Z",
+      "event": "Claude names run ok ($0.37), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T15:06:33.484Z",
+      "event": "pronunciations approved by default (web check, high confidence): Krishna (as written)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T15:10:39.723Z",
+      "event": "Claude storyboard run ok ($0.97), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T15:10:56.851Z",
+      "event": "music: music-hindu-score-s7196-73s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-15T15:10:56.855Z",
+      "event": "default hindu tune in use: music-hindu-score-s7196-73s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T15:31:40.584Z",
+      "event": "Claude art run ok ($2.16), claude-opus-5-5; 40 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T16:24:07.262Z",
+      "event": "Claude art run ok ($2.85), claude-opus-5-5; 102 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T16:57:55.862Z",
+      "event": "gate 2: scenes approved (9 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-15T17:05:44.187Z",
+      "event": "Claude art run ok ($1.22), claude-sonnet-5-5; 630 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T17:09:05.946Z",
+      "event": "gate 3: clips approved (9)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-15T17:09:06.101Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T17:12:46.404Z",
+      "event": "Claude fill run ok ($0.89), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T17:59:15.577Z",
+      "event": "sounds re-cued by Claude in chat (owner asked: variants per scene, no repeats): scene sages: fire-small-3, wind-3, waves-3; scene bolt: rumble-3, wind-4, boom-4; scene destined: fire-small-4, wind-2; scene feast: waves-4, fire-3, whoosh-2; scene grass: wind, waves, sword-clash-2, sword-clash-4; scene hunter: wind-3, whoosh-4; scene ascent: birds-4, wind-2; scene flood: waves-2, wind-4, rockslide",
+      "by": "claude"
+    },
+    {
+      "at": "2026-12-15T18:29:42.293Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-16T14:55:45.943Z",
+      "event": "Claude publish run ok ($0.59), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T14:55:48.836Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-16T14:59:39.561Z",
+      "event": "marked uploaded 2026-12-16",
+      "by": "owner"
     }
-  ]
+  ],
+  "claude": {
+    "research": "2876ff7e-48a0-415e-9539-c811ca231c46",
+    "draft": "96120cee-b1c4-4ac1-8166-69dc6d2cb694",
+    "names": "18a014a3-9cc7-4500-82d0-3328b0bc2b2e",
+    "storyboard": "5804e8e5-da83-4200-bef5-306e40f34c9c",
+    "art": "e3d01d39-816c-4b4e-bdf3-172f6d4dc1c0",
+    "fill": "4a929539-ffb4-44b4-bef7-53073fbf1239",
+    "publish": "9214db7c-90fb-4757-ad9e-3326c80aad1b"
+  },
+  "music": {
+    "style": "hindu"
+  },
+  "credits": {
+    "spent": 772
+  },
+  "uploaded": {
+    "date": "2026-12-16",
+    "youtube": "https://youtube.com/shorts/vNEwhSY48jQ",
+    "instagram": "https://www.instagram.com/p/DhA3yzuOa5w/"
+  }
 }

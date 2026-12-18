@@ -1,6 +1,6 @@
 // Checks an upload kit's descriptions against the video's script (owner, 2026-12-14: "the description must be a
 // story and not the same as the script"; publish skill steps 3, 4 and 6: never the script's sentences or phrasing).
-// Usage: node scripts/publish/check_kit.mjs FinalCut/<NN>-<name>/upload-details.txt
+// Usage: node scripts/publish/check_kit.mjs FinalCut/<NN>-<slug>/upload-details.txt
 // Reads the kit's LORE DESCRIPTION, YouTube DESCRIPTION and Instagram CAPTION, and the script named by the kit
 // folder's video.json (ideas/<niche>/<slug>.script.md). Refuses any run of 5 or more words in a row that is also in
 // the narration, except in the quoted closing line (the video's message, quoted on purpose) and quoted source
@@ -11,7 +11,7 @@ import { parseScript } from "../lib.mjs";
 
 const RUN = 5;
 const file = process.argv[2];
-if (!file || !existsSync(file)) { console.error("Usage: node scripts/publish/check_kit.mjs FinalCut/<NN>-<name>/upload-details.txt"); process.exit(1); }
+if (!file || !existsSync(file)) { console.error("Usage: node scripts/publish/check_kit.mjs FinalCut/<NN>-<slug>/upload-details.txt"); process.exit(1); }
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "../..");
 const meta = JSON.parse(readFileSync(join(dirname(file), "video.json"), "utf8"));
 const scriptFile = join(ROOT, "ideas", meta.niche, `${meta.slug}.script.md`);

@@ -1,14 +1,338 @@
 {
   "slug": "markandeya-pralaya",
   "niche": "gods-doomsday",
-  "title": "the sage Markandeya, who has lived through many ages, tells Yudhish...",
+  "title": "Markandeya: The Doomsday Witness",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-16T21:38:10.837Z",
+      "hash": "sha1:9bdef034af65690fcda3230f49b5138843f01a52",
+      "basis": "sha1:e19a8c011dc36be6cd050c875e0becb31e8daacc"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-sage.png": "approved",
+        "scene-2-far-banyan.png": "approved",
+        "scene-3-suns.png": "approved",
+        "scene-4-flood.png": "approved",
+        "scene-5-boy.png": "approved",
+        "scene-6-inside.png": "approved",
+        "scene-7-gust.png": "approved",
+        "scene-8-narayana.png": "approved",
+        "scene-9-creation.png": "approved"
+      },
+      "sheets": {
+        "markandeya": "markandeya-sheet-v1.png",
+        "narayana": "narayana-sheet-v1.png"
+      },
+      "wardrobes": {
+        "markandeya": "markandeya-wardrobe-v1.png",
+        "narayana": "narayana-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-sage.mp4": "approved",
+        "clip-scene-5-boy.mp4": "approved",
+        "clip-scene-7-gust.mp4": "approved",
+        "clip-scene-9-creation.mp4": "approved",
+        "clip-scene-3-suns-v2.mp4": "approved"
+      },
+      "approvedAt": "2026-12-17T05:32:26.199Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-17T04:38:30.805Z",
+      "files": [
+        "scene-1-hook-sage.png",
+        "scene-2-far-banyan.png",
+        "scene-3-suns.png",
+        "scene-4-flood.png",
+        "scene-5-boy.png",
+        "scene-6-inside.png",
+        "scene-7-gust.png",
+        "scene-8-narayana.png",
+        "scene-9-creation.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-17T05:32:26.199Z",
+      "files": [
+        "clip-scene-1-hook-sage.mp4",
+        "clip-scene-3-suns-v2.mp4",
+        "clip-scene-5-boy.mp4",
+        "clip-scene-7-gust.mp4",
+        "clip-scene-9-creation.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-17T16:39:14.869Z",
+      "hash": "sha1:85b174a918f4e5e26c4bbd4531409df4b8d0d264",
+      "musicVolume": 0.1
+    }
+  },
   "history": [
     {
       "at": "2026-12-12T19:52:37.009Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-16T15:08:22.088Z",
+      "event": "Claude research run ok ($0.72), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T15:43:35.387Z",
+      "event": "Claude draft run ok ($0.96), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T20:02:29.726Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-16T20:02:29.877Z",
+      "event": "checking King, Yudhishthira, Suns, Earth, Markandeya, Narayana, Brahma on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T20:02:29.964Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T20:04:50.566Z",
+      "event": "Claude names run ok ($0.64), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T20:04:50.661Z",
+      "event": "pronunciations approved by default (web check, high confidence): King (as written), Suns (as written), Earth (as written)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T20:09:15.371Z",
+      "event": "Claude storyboard run ok ($1.04), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T20:09:27.868Z",
+      "event": "music: music-hindu-score-s2178-73s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-16T20:09:27.875Z",
+      "event": "default hindu tune in use: music-hindu-score-s2178-73s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T21:30:13.753Z",
+      "event": "script approval cleared (back to draft)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-16T21:38:10.839Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-16T21:38:11.033Z",
+      "event": "checking He on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T21:38:17.987Z",
+      "event": "storyboard words updated from the script (9 scenes: hook, ages, suns, flood, wander, banyan, inside, gust, creation); run voice again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-16T21:38:27.013Z",
+      "event": "Claude names run ok ($0.23), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T21:38:27.060Z",
+      "event": "pronunciations approved by default (web check, high confidence): He (as written)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T21:39:23.625Z",
+      "event": "length measured: 55.8 s (cap 55 s, over: trim the script before art)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T21:42:43.740Z",
+      "event": "Claude storyboard run ok ($0.85), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-16T21:43:40.416Z",
+      "event": "length measured: 55.8 s (cap 55 s, over: trim the script before art)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:20:18.495Z",
+      "event": "Claude art run ok ($2.79), claude-opus-5-5; 80 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:35:47.973Z",
+      "event": "Claude art run ok ($2.46), claude-opus-5-5; 216 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:38:30.805Z",
+      "event": "gate 2: scenes approved (9 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:45:01.150Z",
+      "event": "Claude art run ok ($0.69), claude-sonnet-5-5; 80 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:49:01.964Z",
+      "event": "Claude art run ok ($0.62), claude-sonnet-5-5; 75 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:57:05.561Z",
+      "event": "Claude art run ok ($0.90), claude-sonnet-5-5; 215 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T05:00:38.724Z",
+      "event": "gate 3: clips approved (5)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T05:00:39.600Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T05:05:30.436Z",
+      "event": "Claude fill run ok ($1.01), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T05:06:56.236Z",
+      "event": "music: music-hindu-score-s593-56s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T05:06:56.240Z",
+      "event": "new hindu tune in use: music-hindu-score-s593-56s-loop.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T05:07:15.617Z",
+      "event": "music approved: music-hindu-score-s593-56s-loop.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T05:09:39.806Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T05:32:06.936Z",
+      "event": "AI clip set aside: clip-scene-3-suns.mp4 → art/videos/markandeya-pralaya/clips/old/clip-scene-3-suns.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T05:32:11.796Z",
+      "event": "gate 3: clip approved: clip-scene-3-suns-v2.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T05:32:12.048Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T05:32:20.860Z",
+      "event": "gate 3: clip approved: clip-scene-3-suns-v2.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T05:32:26.199Z",
+      "event": "gate 3: clips approved (5)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T05:32:37.547Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T05:34:42.436Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T05:34:46.344Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T05:35:20.098Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T05:35:33.206Z",
+      "event": "Claude fill run ok ($0.76), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T15:58:11.114Z",
+      "event": "storyboard visuals edited (flood); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T15:58:11.291Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T15:58:26.794Z",
+      "event": "storyboard visuals edited (smile); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T15:58:27.091Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T16:39:14.872Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-18T03:03:37.264Z",
+      "event": "Claude publish run ok ($0.65), claude-sonnet-5-5",
+      "by": "studio"
     }
-  ]
+  ],
+  "claude": {
+    "research": "c08902a4-5f07-46ee-836c-d87cab25f936",
+    "draft": "d8128d44-edb1-4638-8969-e30949ad805a",
+    "names": "8d0ef58c-10de-4200-b816-eaafce57713d",
+    "storyboard": "c9fa8f42-c842-49b9-8167-5ec5bd73d43d",
+    "art": "f59ad417-96aa-4666-b5f7-51f9f62ea847",
+    "fill": "974dfd41-3b66-49d7-952b-b6aac3f4af06",
+    "publish": "43c53f6b-ba79-4a0c-8cd4-0a55106af58e"
+  },
+  "music": {
+    "style": "hindu",
+    "approved": {
+      "file": "music-hindu-score-s593-56s-loop.wav",
+      "approvedAt": "2026-12-17T05:07:15.617Z"
+    }
+  },
+  "credits": {
+    "spent": 666
+  }
 }

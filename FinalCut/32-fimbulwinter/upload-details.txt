@@ -1,0 +1,104 @@
+THE LORE SCROLL - VIDEO 32: FIMBULWINTER (The Gods' Doomsday series)
+Video file: fimbulwinter-v3.mp4 (this folder; 1080x1920; 57.0 s, the v3.1 cut)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- This kit is rewritten for the v3.1 cut (57.0 s, from the voice report; the first kit described the 68.4 s cut). Check the length against the
+  upload screen. The newest file in the folder is fimbulwinter-v3.mp4; I did not open the MP4s, so confirm it is the one you upload.
+- Every fact below comes from the approved fact sheet (`fimbulwinter.sources.md`): Snorri Sturluson, The Younger Edda (Prose Edda), tr. Anderson
+  (Project Gutenberg #18947), and the Poetic Edda (Voluspo, Grimnismol, Vafthruthnismol), tr. Bellows (Wikisource). The fact sheet is one page; I did
+  not open the full passages for this kit, so the retelling stays inside what the sheet says. The dates of the poems and of Snorri were not checked,
+  so the kit gives none and does not say which text is older.
+- Prophecy is told as prophecy (the texts foretell it). The kit never links the myth to anything in our world.
+- THUMBNAILS (retention kit): the vertical one is the video's first frame, painting 1 (the opener) with the screen hook "THE WORLD|ENDS IN|*SNOW*" in
+  Griffy fire. The 16:9 one is the same picture and words (the script makes both from one painting). The text sits over the snow-buried hall; the
+  moon and the mountains stay clear. Alternative: scene 5 (Skoll and Hati chasing the Sun's chariot) with "TWO WOLVES|CHASE THE|*SUN*", but then
+  the cover no longer matches the opening frame; say so and I will remake them.
+- TITLE: the hook as a question, in fresh words, with the point in the first ~40 characters (what a Short shows). The series name "Fimbulwinter" is
+  in the description, tags and hashtags rather than the title; the approved series title is the first alternative if you prefer it.
+- COMMENT CHOICE: "Brothers at war or endless snow: which winter would you rather live through?" Both sides are on the fact sheet (the three war-winters
+  and the three Fimbul-winters). It is the third line of the Instagram caption and the pinned comment on YouTube (pin it yourself after uploading).
+- HASHTAGS: Instagram has 8 (the required ones inside: #TheLoreScroll, #Doomsday, #NorseDoomsday, #TheGodsDoomsday, #AvengersDoomsday). The YouTube
+  description has 3, as the retention kit asks, so #AvengersDoomsday and #Doomsday are not there; the full list, with "Avengers Doomsday", is in the tags.
+  Say if you want the film hashtag on YouTube too.
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule), on the YouTube and Instagram title lines. Say if you would rather have
+  a snowflake ❄️.
+- CHANNEL LINE: "| The Lore Scroll" on the YouTube title line as on the other kits. If this series goes out under its own name, change that phrase.
+- FILM LINK (owner, 2026-12-14; niche brief "The film's name in the kit"): one context line naming Avengers: Doomsday before the closing quote
+  (YouTube and Instagram). The fact sheet names no Thor, Odin or Loki, so the line names no god; it says only that this is the winter the texts put
+  before Ragnarok. It does not claim the film is based on the myth.
+- The closing quote is the poem's own line (Voluspo, the fact sheet's quote); the video's last words ("the end starts with a winter. First,") lead back
+  into its first line (the loop), so they are not quoted.
+- VOICE: the voice report flags "wise-woman" (heard "wise woman"), "Wind-time, wolf-time" (heard with commas), "Hel-roads" (heard "hillroads") and,
+  in the last scene, "First" not heard, which is the word that makes the loop. Captions show the script's words either way. Listen to the last scene once
+  more before uploading.
+- KIT OPTIONS (owner; niche config `publish`): no lore description (Shorts viewers rarely open it); the Instagram caption opens on a one-line hook.
+- The YouTube description and the Instagram caption are retold in fresh words from the fact sheet; `node scripts/publish/check_kit.mjs` was run on
+  this file (result in the run summary).
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (44 characters; the hook as a question, point in the first 40)
+Three Winters, No Summer: What Happens Next?
+
+Alternatives
+- Fimbulwinter: The Doomsday Winter   (the approved series title)
+- What Did the Norse Say Comes Before Ragnarok?
+- Skoll and Hati: The Wolves That Chase the Sun
+
+DESCRIPTION
+📜 Fimbulwinter — The Doomsday Winter | The Lore Scroll
+
+Lore:
+Fimbulwinter is easy to hear as a cold snap before Ragnarök. Yet what's often overlooked is the count: Snorri's Prose Edda gives three such winters back to back with no summer to break them, and puts three winters of war ahead of them, when brothers cut each other down over gain.
+
+Asked what is told of Ragnarök, Har names a winter first: snow driving in from every quarter, hard frost, cutting wind and a sun that cheers no one. The Völuspá hears the same dread in an axe-time, a sword-time and a wolf-time. Through it all the wolves Skoll and Hati race after the Sun and the Moon, and in the end they overtake them. The stars are flung from the sky, mountains collapse, every fetter gives way and the Fenris-wolf runs loose, and Heimdall sounds the Gjallarhorn while the Hel-roads shake.
+
+Before Avengers: Doomsday, the original doomsday: the winter the Norse texts say comes before Ragnarok.
+
+"Axe-time, sword-time, shields are sundered, Wind-time, wolf-time, ere the world falls" (Voluspo, tr. Bellows)
+
+📜 Sources: Snorri Sturluson, The Younger Edda (Prose Edda), tr. Rasmus B. Anderson (1880); The Poetic Edda, Voluspo, Grimnismol and Vafthruthnismol, tr. Henry Adams Bellows (1923).
+
+#Fimbulwinter #NorseMythology #TheGodsDoomsday
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Fimbulwinter, Fimbul winter, Norse mythology, Norse doomsday, The Gods' Doomsday, Doomsday, Avengers Doomsday, doomsday myth, end of the world myth, Ragnarok, Skoll and Hati, Heimdall Gjallarhorn, Fenris-wolf, Voluspa, Prose Edda, Snorri Sturluson, Norse myths, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Brothers at war or endless snow: which winter would you rather live through?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: The Gods' Doomsday (if you keep one)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Why does the Norse end of the world begin with snow?
+
+📜 Fimbulwinter — The Doomsday Winter
+
+Brothers at war or endless snow: which winter would you rather live through?
+
+In the Prose Edda, the first thing Har names about Ragnarok is a season: snow from every side, biting wind and a sun with no cheer in it, three times over with no summer between. Three winters of war, with brother killing brother, come before that. Meanwhile two wolves, Skoll and Hati, keep running down the Sun and the Moon until they finally close in. After that the stars fall, the mountains give way, every chain breaks and the Fenris-wolf runs free.
+
+Before Avengers: Doomsday, the original doomsday: the winter the Norse texts say comes before Ragnarok.
+
+"Axe-time, sword-time, shields are sundered, Wind-time, wolf-time, ere the world falls" (Voluspo, tr. Bellows)
+
+📜 Snorri's Prose Edda (Anderson tr.); Voluspo, Grimnismol, Vafthruthnismol, Poetic Edda (Bellows tr.).
+
+#Fimbulwinter #NorseMythology #TheGodsDoomsday #Doomsday #NorseDoomsday #AvengersDoomsday #Ragnarok #TheLoreScroll

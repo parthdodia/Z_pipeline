@@ -1,14 +1,270 @@
 {
   "slug": "loki-binding",
   "niche": "gods-doomsday",
-  "title": "after Baldr's death the gods hunt Loki down and bind him under the ...",
+  "title": "Loki's Binding: The Doomsday Prisoner",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-17T04:24:54.944Z",
+      "hash": "sha1:e85be95f1a217f2c071f049d638f1ee0fb16bb20",
+      "basis": "sha1:c205b3efc4b479b73012892b7f6a4b0060d77bb6"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-quake.png": "approved",
+        "scene-2-hoder.png": "approved",
+        "scene-3-salmon.png": "approved",
+        "scene-4-net.png": "approved",
+        "scene-5-kvaser.png": "approved",
+        "scene-6-thor.png": "approved",
+        "scene-7-rocks.png": "approved",
+        "scene-8-sons.png": "approved",
+        "scene-9-serpent.png": "approved",
+        "scene-10-venom.png": "approved"
+      },
+      "sheets": {
+        "loki": "loki-sheet-v1.png",
+        "thor": "thor-sheet-v1.png",
+        "sigyn": "sigyn-sheet-v1.png"
+      },
+      "wardrobes": {
+        "loki": "loki-wardrobe-v2.png",
+        "thor": "thor-wardrobe-v2.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-quake.mp4": "approved",
+        "clip-scene-10-venom.mp4": "approved",
+        "clip-scene-2-hoder.mp4": "approved",
+        "clip-scene-3-salmon.mp4": "approved",
+        "clip-scene-4-net.mp4": "approved",
+        "clip-scene-5-kvaser.mp4": "approved",
+        "clip-scene-6-thor.mp4": "approved",
+        "clip-scene-7-rocks.mp4": "approved",
+        "clip-scene-8-sons.mp4": "approved",
+        "clip-scene-9-serpent.mp4": "approved"
+      },
+      "approvedAt": "2026-12-15T00:35:17.553Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-15T00:22:27.938Z",
+      "files": [
+        "scene-1-hook-quake.png",
+        "scene-2-hoder.png",
+        "scene-3-salmon.png",
+        "scene-4-net.png",
+        "scene-5-kvaser.png",
+        "scene-6-thor.png",
+        "scene-7-rocks.png",
+        "scene-8-sons.png",
+        "scene-9-serpent.png",
+        "scene-10-venom.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-15T00:35:17.553Z",
+      "files": [
+        "clip-scene-1-hook-quake.mp4",
+        "clip-scene-10-venom.mp4",
+        "clip-scene-2-hoder.mp4",
+        "clip-scene-3-salmon.mp4",
+        "clip-scene-4-net.mp4",
+        "clip-scene-5-kvaser.mp4",
+        "clip-scene-6-thor.mp4",
+        "clip-scene-7-rocks.mp4",
+        "clip-scene-8-sons.mp4",
+        "clip-scene-9-serpent.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-17T17:15:44.787Z",
+      "hash": "sha1:787e1b91424718a311e923b522776d9c683fba69",
+      "musicVolume": 0.1
+    }
+  },
   "history": [
     {
       "at": "2026-12-12T19:52:36.936Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-14T22:56:55.625Z",
+      "event": "Claude research run ok ($0.87), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T23:02:54.820Z",
+      "event": "Claude draft run ok ($1.09), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T23:54:00.848Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T23:54:01.107Z",
+      "event": "checking Loki, Hoder, Balder, Thor, Sigyn on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T23:54:01.211Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T23:55:35.531Z",
+      "event": "Claude names run ok ($0.44), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-14T23:55:35.884Z",
+      "event": "pronunciations approved by default (web check, high confidence): Loki → LOH-kee, Thor (as written)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T00:00:35.309Z",
+      "event": "Claude storyboard run ok ($1.07), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T00:00:42.506Z",
+      "event": "music: music-norse-score-s8023-74s.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-15T00:00:42.513Z",
+      "event": "default norse tune in use: music-norse-score-s8023-74s.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T00:07:57.570Z",
+      "event": "Claude art run ok ($2.52), claude-opus-5-5; 60 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T00:22:27.939Z",
+      "event": "gate 2: scenes approved (10 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-15T00:22:47.671Z",
+      "event": "Claude art run ok ($3.34), claude-opus-5-5; 200 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T00:31:17.209Z",
+      "event": "Claude art run ok ($1.27), claude-sonnet-5-5; 700 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T00:35:17.542Z",
+      "event": "gate 3: clips approved (10)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-15T00:35:17.893Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T00:38:58.824Z",
+      "event": "Claude fill run ok ($0.85), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-15T00:41:30.455Z",
+      "event": "music approved: music-norse-score-s8023-74s.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-15T02:47:43.737Z",
+      "event": "sounds set at the preview: scene hook: rumble, rockslide; scene hoder: wind, fire, whoosh",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-16T15:06:54.720Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:24:54.949Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:25:38.625Z",
+      "event": "storyboard words updated from the script (10 scenes: hook, hoder, salmon, net, kvaser, thor, cave, sons, serpent, venom); run voice again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:27:39.010Z",
+      "event": "length measured: 55.5 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:30:57.698Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:31:14.588Z",
+      "event": "Claude storyboard run ok ($0.51), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:33:22.966Z",
+      "event": "length measured: 55.5 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:47:19.735Z",
+      "event": "music: music-norse-score-s6787-56s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T04:47:19.747Z",
+      "event": "new norse tune in use: music-norse-score-s6787-56s-loop.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T04:48:22.941Z",
+      "event": "music approved: music-norse-score-s6787-56s-loop.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T17:06:14.469Z",
+      "event": "storyboard visuals edited (hoder); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T17:06:14.622Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T17:15:44.789Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
     }
-  ]
+  ],
+  "claude": {
+    "research": "cc90614a-df23-49ac-9c39-e486e6c24add",
+    "draft": "95bbbcd7-6963-4c98-8285-917ca3db116d",
+    "names": "1a03d5c9-39da-45b8-a835-57683757f25d",
+    "storyboard": "9799c4ca-1d9d-42da-9118-8a7589b975bd",
+    "art": "e1ad4b2d-839a-40d6-bac7-efe88565351b",
+    "fill": "e6794ffd-056f-448d-a510-5c6bc54b349a"
+  },
+  "music": {
+    "style": "norse",
+    "approved": {
+      "file": "music-norse-score-s6787-56s-loop.wav",
+      "approvedAt": "2026-12-17T04:48:22.941Z"
+    }
+  },
+  "credits": {
+    "spent": 960
+  }
 }

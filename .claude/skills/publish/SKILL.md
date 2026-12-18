@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Voiced storyboard: `$0`. Run after `/produce` has rendered the final.
 
-1. **Find the folder.** The final lives in `FinalCut/<NN>-<name>/` (the folder whose
+1. **Find the folder.** The final lives in `FinalCut/<NN>-<slug>/` (the folder whose
    `video.json` has this slug; `npm run render` created it). If there is no final yet, stop and
    say so. Read the approved script `ideas/<niche>/<slug>.script.md` (narration and Sources).
 2. **Title.** Under ~60 characters, a question or a sharp claim, true to the video (the hook is
@@ -29,6 +29,24 @@ the myth to it without claiming the film is based on it (e.g. "Before Avengers: 
 how the Norse texts say Thor, Odin and Loki meet their end."; name only gods the fact sheet has); add
 `filmLink.hashtag` after the main hashtags (never in the first three) and the film's name to the tags. Other
 episodes never name the film. Every episode of the niche gets `#Doomsday` and its mythology's doomsday hashtag.
+
+**The retention kit (pipeline v3.1, owner 2026-12-16; `docs/prd-retention-v3.1.md`).** For new videos (the script has
+a `## Screen hook`); older videos keep the rules below unchanged. Where these differ from the steps below, these win:
+- **Instagram caption, line 1 = the hook as a question**, in fresh words, in every niche (Ramayan's proven
+  captions were questions: "Why did Krishna let his own city drown?"). True to the fact sheet; not the title and not
+  the script's sentence. The `<emoji> <Name> — <title>` line comes second.
+- **Line 3 = the comment choice:** one binary choice from the story, both sides true to the fact sheet ("Arrow or
+  curse — which would you pick?"). Not a yes/no question. Then the 2-4 sentences, the closing line and the sources.
+- **YouTube Shorts:** the YouTube **title is the hook question** (under 60 characters, the point in the first ~40,
+  which is what shows on a Short), with the alternatives below it. The YOUTUBE section gets a
+  `PINNED COMMENT:` line with the same choice line (I pin it after uploading). The YouTube description carries
+  **3 hashtags**; the full list goes in the tags.
+- **Hashtags 5-8** in the Instagram caption and the lore description (they classify; they don't spread the
+  reel). The required ones count inside the 8: `#TheLoreScroll`, and in gods-doomsday `#Doomsday`, the
+  mythology's doomsday hashtag and `filmLink.hashtag` for its episodes.
+- **The vertical thumbnail is the first frame:** painting 1 (the opener) with the screen hook's words
+  (`--lines` from `## Screen hook`, one starred word), so the cover and the opening match. The 16:9 thumbnail
+  keeps step 7's rules.
 
 **The verse block** (only when the fact sheet, or an older video's dossier, has a `## The verse` section with a verse; the
 ramayan niche, owner 2026-11-26). Copy it from the fact sheet exactly, never from memory and never
@@ -72,7 +90,7 @@ summary so the owner can change it.
    - About 20-25 hashtags, the three most important first, `#TheLoreScroll` among them.
 4. **YouTube description** (owner's rule, 2026-11-26: brief, based on the script), about 800-1,400
    characters plus the verse block. **Always this exact layout** (owner's final, 2026-11-30; the
-   reference is the DESCRIPTION in `FinalCut/17-vishnu/upload-details.txt`), one blank line between
+   reference is the DESCRIPTION in `FinalCut/17-vishnu-born-human/upload-details.txt`), one blank line between
    blocks:
    ```
    <emoji> <Name> — <Video title in the channel's words> | The Lore Scroll      (📜 in ramayan; see "The opening emoji")
@@ -138,7 +156,7 @@ summary so the owner can change it.
    - Wrap the one key word in stars. Add `--name` only if the main character's name is not
      already in the text.
    Propose the painting and text to me in one line (with one alternative), then run:
-   `.venv/Scripts/python.exe scripts/publish/make_thumbnail.py <painting.png> FinalCut/<NN>-<name> --lines "LINE|*BIG WORD*|LINE" [--name <MAIN CHARACTER>]`
+   `.venv/Scripts/python.exe scripts/publish/make_thumbnail.py <painting.png> FinalCut/<NN>-<slug> --lines "LINE|*BIG WORD*|LINE" [--name <MAIN CHARACTER>]`
    Look at both thumbnails yourself: nothing cut off, no face or key object covered, and readable at
    phone-grid size (about 310 px wide; Studio's Kit card shows it).
    **One standard text size (owner, 2026-12-11):** the script never shrinks or enlarges text to fit, so
@@ -158,7 +176,7 @@ summary so the owner can change it.
    `Tabla samples: "Tabla strokes dataset" by Subodh Deolekar (Zenodo, DOI 10.5281/zenodo.4327350), CC BY 4.0.`),
    add that line, word for word, on its own line right after the `📜 Sources:` line in the lore description,
    the YouTube description and the Instagram caption. The licence requires it; never drop it to save space.
-8. **Write** `FinalCut/<NN>-<name>/upload-details.txt` using the layout of
+8. **Write** `FinalCut/<NN>-<slug>/upload-details.txt` using the layout of
    `FinalCut/14-sleipnir/upload-details.txt`: header (video number, video file, thumbnails),
    LORE DESCRIPTION (its own `====` banner, before YOUTUBE; Studio reads it as the first box),
    YOUTUBE (title + alternatives, description, tags, other settings: not made for kids;
@@ -166,7 +184,7 @@ summary so the owner can change it.
    link the channel's long-form video on this lore when there is one), INSTAGRAM (cover, caption).
    When the owner asks to rewrite one box only, change that section and nothing else.
    **Then check it (owner, 2026-12-14: "the description must be a story, not the same as the script"):**
-   `node scripts/publish/check_kit.mjs FinalCut/<NN>-<name>/upload-details.txt`. It refuses any sentence in the
+   `node scripts/publish/check_kit.mjs FinalCut/<NN>-<slug>/upload-details.txt`. It refuses any sentence in the
    lore description, the YouTube description or the Instagram caption that shares 5 or more words in a row with
    the script's narration (a change of tense does not count as fresh), outside the quoted closing line and quoted
    source lines. Retell each flagged sentence in fresh words (same facts, from the fact sheet) and run it again

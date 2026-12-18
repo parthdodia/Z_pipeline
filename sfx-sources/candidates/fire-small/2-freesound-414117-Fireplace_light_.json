@@ -1,0 +1,40 @@
+{
+  "target": "fire-small",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/fire-small/2-freesound-414117-Fireplace_light_.wav",
+  "seconds": 12.0,
+  "cut": "loop of 12.0 s from 26.2 s",
+  "source": {
+    "title": "Freesound 414117: Fireplace (light).WAV",
+    "query": "small fire",
+    "queryIndex": 2,
+    "rank": 31,
+    "seconds": 65.1,
+    "page": "https://freesound.org/people/Makape/sounds/414117/",
+    "url": "https://cdn.freesound.org/previews/414/414117_4884657-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "Makape",
+    "credit": null,
+    "downloads": 2072,
+    "rating": 4.862068965517241,
+    "ratings": 58,
+    "tags": [
+      "burning",
+      "fire",
+      "fireplace",
+      "small",
+      "wood"
+    ],
+    "description": "Recorded with a cardioid MSH6 capsule - stereo mic open at certain extent - (via the ZOOM H6) the fireplace's sound gives a more discreet impression.",
+    "source": "freesound",
+    "target": "fire-small",
+    "file": "freesound-414117-Fireplace_light_.ogg",
+    "downloadedAt": "2026-12-14T20:14:42.219Z",
+    "sha256": "27bc9b4c54b7e9d2a9f419f82cce53ee4b85a761db62276322214a00ffe207ee"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "character": "narayana",
+  "sheet": "narayana-wardrobe-v1.png",
+  "made": "2026-12-16, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / markandeya-pralaya, history W7WhGXHWuq3OetISG0hl, resource HLlVa1uA8uC29wqOubsh",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (12 pieces, one per item), named copies in items/",
+  "sets": {
+    "yellow": "the yellow robes the text gives him: dhoti-yellow-silk, upper-cloth-yellow-silk, girdle-gold-bells",
+    "crowned": "the crowned god in ivory and gold: dhoti-ivory-silk, crown-gold-small, garland-jasmine-lotus",
+    "shared": "necklace-pearl-sapphire, armlet-gold-1, armlet-gold-2, anklet-gold-bells-1, anklet-gold-bells-2, conch-seat"
+  },
+  "items": {
+    "dhoti-yellow-silk": { "file": "items/dhoti-yellow-silk.png", "kind": "garment", "set": "yellow", "description": "Child's knee-length dhoti of bright golden-yellow silk, soft front pleats, narrow gold border", "basis": "'attired in yellow robes' [S1 3.187.27]; the cut and border are a design choice" },
+    "upper-cloth-yellow-silk": { "file": "items/upper-cloth-yellow-silk.png", "kind": "garment", "set": "yellow", "description": "Child's long upper cloth of the same golden-yellow silk with a narrow gold border, folded drape (the robe that billows in 8-narayana)", "basis": "'attired in yellow robes' [S1 3.187.27]; the upper cloth's look is a design choice" },
+    "girdle-gold-bells": { "file": "items/girdle-gold-bells.png", "kind": "jewellery", "set": "yellow", "description": "Slim gold waist girdle of linked square plaques hung with small round gold bells", "basis": "design choice; not in the text" },
+    "dhoti-ivory-silk": { "file": "items/dhoti-ivory-silk.png", "kind": "garment", "set": "crowned", "description": "Child's knee-length dhoti of ivory-white silk, deep pleats, broad woven gold border", "basis": "design choice; the text gives only yellow robes, so this set is not for the flood paintings unless the owner asks" },
+    "crown-gold-small": { "file": "items/crown-gold-small.png", "kind": "jewellery", "set": "crowned", "description": "Small tall tiered pointed gold crown in ancient South Indian style, set with sapphires and edged with pearls", "basis": "design choice (no crown in the text); the plan paints him with no crown in 5-boy and 8-narayana" },
+    "garland-jasmine-lotus": { "file": "items/garland-jasmine-lotus.png", "kind": "jewellery", "set": "crowned", "description": "Long garland of white jasmine and pale pink-tipped lotus buds with tulsi leaves", "basis": "design choice; not in the text" },
+    "necklace-pearl-sapphire": { "file": "items/necklace-pearl-sapphire.png", "kind": "jewellery", "set": "shared", "description": "Two strands of pearls with a small round gold pendant set with one blue sapphire", "basis": "design choice ('like the abode of Lakshmi herself' [S1 3.187.20]); not described" },
+    "armlet-gold-1": { "file": "items/armlet-gold-1.png", "kind": "jewellery", "set": "shared", "description": "Small gold armlet with a leaf relief and a leaf-shaped front plate (left arm)", "basis": "design choice; not in the text" },
+    "armlet-gold-2": { "file": "items/armlet-gold-2.png", "kind": "jewellery", "set": "shared", "description": "The matching gold armlet (right arm)", "basis": "design choice; not in the text" },
+    "anklet-gold-bells-1": { "file": "items/anklet-gold-bells-1.png", "kind": "jewellery", "set": "shared", "description": "Small gold anklet of square plaques hung with tiny bells (left foot)", "basis": "design choice; not in the text (his feet are 'well-shaped ... with soles bright as burnished copper' [S1 3.187.28])" },
+    "anklet-gold-bells-2": { "file": "items/anklet-gold-bells-2.png", "kind": "jewellery", "set": "shared", "description": "The matching gold anklet of tiny bells (right foot)", "basis": "design choice; not in the text" },
+    "conch-seat": { "file": "items/conch-seat.png", "kind": "prop", "set": "shared", "description": "His seat: a very large pure-white spiral conch shell lying on its side, overlaid with a thin pale-cream silk cushion with a gold border (the celestial bed)", "basis": "'seated on a conch, O king, overlaid with a celestial bed and attached to a far-extended bough of that banian' [S1 3.187.19-20]. Object rule: it is fixed to the bough and never moves" }
+  }
+}

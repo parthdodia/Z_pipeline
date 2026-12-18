@@ -60,14 +60,16 @@ kept for new videos, owner 2026-12-12). Set up 2026-11-26. Full writing guide: `
 - Never claim a date, number or quote without a source.
 
 ## Format defaults
-- Length: story format, 130-190 words, 35-180 s (owner, 2026-12-12). Before: 10 beats, 130-160 words, 45-75 s with the tag.
+- **Retention rules (pipeline v3.1, owner 2026-12-16; `docs/prd-retention-v3.1.md`), new videos:** 45-55 s (104-126 words; a 55-60 s long cut, up to 138 words, only for a story with a second reversal, approved at gate 1); present tense; a hook of at most 12 words; a re-hook in paragraph 2; a reversal by the middle; a send line in the payoff; the loop; a 3-6 word screen hook on the first frame; painting 1 opens close on a face, an eye or an impossible object. The length is measured after the plan and art waits until it fits (`/draft` skill).
+- Videos made before v3.1: story format, 130-190 words, 35-180 s (owner, 2026-12-12). Before: 10 beats, 130-160 words, 45-75 s with the tag.
 - Hook: the strangest true moment, spoken first; not a Why question about the story (story format).
 - Voice: bm_lewis at 0.94 (config); the next script tests 1.0 as a per-video setting on the Sound card.
 - Visual mix: full-screen paintings in the channel's painted style, one per beat (up to 10). For
   Hanuman topics, the built-in `hanuman` figure and the `leap`, `mountain` and `shore` scenes are
   free extra visuals.
 - **No intro.** The video opens on the hook over its first painting (owner, 2026-11-26).
-- **The ending (owner, 2026-11-28; kept for the story format, owner 2026-12-12):** 1 s after the last story line, the Ramayan logo video
+- **No outro in new videos (owner, 2026-12-16, pipeline v3.1):** the last line loops straight into the hook; the series name lives in the caption and the profile (config `legacyBookends`). Older videos keep the ending below.
+- **The ending of older videos (owner, 2026-11-28; kept for the story format, owner 2026-12-12; dropped for new videos 2026-12-16):** 1 s after the last story line, the Ramayan logo video
   (`video/outro.mp4`, from 2026-11-29: the title card, an ancient palm-leaf manuscript with रामायण, a
   bow-and-arrow wax seal, a diya and RAMAYAN / THE WHY, animated with PixVerse V6 from the owner's painted image;
   1080x1920, 5 s, a keyframe on every frame; the download is kept in `video/originals/`, the earlier code-made

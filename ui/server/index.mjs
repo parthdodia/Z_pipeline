@@ -15,7 +15,7 @@ import { getSettings } from "./settings.mjs";
 import { afterClaude } from "./claude.mjs";
 import { recordJob } from "./credits.mjs";
 import { requestCreditCheck } from "./openart.mjs";
-import { afterTune, archiveSuperseded, autoApproveNames, afterPlan, startPlanWhenNamesDone } from "./edits.mjs";
+import { afterTune, archiveSuperseded, autoApproveNames, afterPlan, afterMeasure, startPlanWhenNamesDone } from "./edits.mjs";
 import { ctx, setNeedsCache } from "./router.mjs";
 import { listNiches } from "./files.mjs";
 import { slugsIn, evaluate } from "./board.mjs";
@@ -151,6 +151,8 @@ function rescueRender(job) {
 setOnFinish((job) => {
   if ((job.command === "preview" || job.command === "final") && job.state === "failed" && rescueRender(job)) return;
   if (job.command === "music" && job.state === "ok") { try { afterTune(job); } catch (e) { console.error("after tune:", e.message); } }
+  // v3.1: after a length measurement, the default loop score at that length
+  if (job.command === "measure") { try { afterMeasure(job); } catch (e) { console.error("after measure:", e.message); } }
   if (job.command === "claude") { try { afterClaude(job); } catch (e) { console.error("after Claude run:", e.message); } }
   // "Get more ideas" has no video (afterClaude needs one): only its cost goes in the ledger
   if (job.command === "ideas") { try { recordJob(job); } catch (e) { console.error("credit ledger:", e.message); } }

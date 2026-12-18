@@ -1,0 +1,25 @@
+{
+  "character": "hathor",
+  "sheet": "hathor-wardrobe-v1.png",
+  "made": "2026-12-17, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / sekhmet-destruction, history CWrW1dRxMt8RecApgtR6, resource 68dvHFQM535CrYONo1hp",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (12 pieces, one per item), named copies in items/",
+  "sets": {
+    "eye": "the Eye going out against mankind, charcoal-black linen: sheath-dress-charcoal-linen, shawl-charcoal-fringed, girdle-black-turquoise",
+    "festival": "the goddess of the festival, madder red and beadwork: sheath-dress-madder-red, bead-net-carnelian-turquoise, sash-madder-red",
+    "shared": "crown-horns-sun-disc, collar-turquoise-faience, sistrum-bronze, menat-turquoise, bracelet-turquoise-1, bracelet-turquoise-2"
+  },
+  "items": {
+    "sheath-dress-charcoal-linen": { "file": "items/sheath-dress-charcoal-linen.png", "kind": "garment", "set": "eye", "description": "Close-fitting ankle-length charcoal-black linen sheath dress on two wide shoulder straps, thin grey hem border", "basis": "design choice (Budge gives the goddess no form [S1 3.1.5-3.1.9]); the plan's briefs 3, 4, 6 and 7 give her a charcoal linen sheath" },
+    "shawl-charcoal-fringed": { "file": "items/shawl-charcoal-fringed.png", "kind": "garment", "set": "eye", "description": "Long fringed charcoal-black linen shawl with a thin ochre edge", "basis": "design choice; not in the text" },
+    "girdle-black-turquoise": { "file": "items/girdle-black-turquoise.png", "kind": "garment", "set": "eye", "description": "Narrow black cord girdle strung with small turquoise beads, two long hanging tie ends with turquoise beads", "basis": "design choice; not in the text" },
+    "sheath-dress-madder-red": { "file": "items/sheath-dress-madder-red.png", "kind": "garment", "set": "festival", "description": "Ankle-length deep madder-red linen sheath dress on two shoulder straps", "basis": "design choice for the festival of Hathor [S1 3.1.10]; not described in the text" },
+    "bead-net-carnelian-turquoise": { "file": "items/bead-net-carnelian-turquoise.png", "kind": "garment", "set": "festival", "description": "Bead-net overdress in a diamond lattice of red carnelian and turquoise beads, carnelian drops at the hem", "basis": "design choice; not in the text" },
+    "sash-madder-red": { "file": "items/sash-madder-red.png", "kind": "garment", "set": "festival", "description": "Wide pleated madder-red linen sash with long hanging ends (a few menat beads show at its lower left in the cut)", "basis": "design choice; not in the text" },
+    "crown-horns-sun-disc": { "file": "items/crown-horns-sun-disc.png", "kind": "headdress", "set": "shared", "description": "Gold cow horns curving up like a lyre on a low gold modius, with a pale-gold sun-disc between them (on the sheet the disc floats above the base, not touching the horns: paint it fixed between the horn tips)", "basis": "design choice: Hathor's usual horns and disc; Budge gives the goddess no form, only that the Eye goes 'in the form of Hathor' [S1 3.1.5]" },
+    "collar-turquoise-faience": { "file": "items/collar-turquoise-faience.png", "kind": "jewellery", "set": "shared", "description": "Broad collar of turquoise faience tube beads in rows, small red carnelian drops along the lower edge, two round turquoise terminals", "basis": "design choice; the plan's brief 3-eye-goes-forth gives her a turquoise collar" },
+    "sistrum-bronze": { "file": "items/sistrum-bronze.png", "kind": "prop", "set": "shared", "description": "Bronze loop sistrum with three rattle rods, its handle a cow-eared goddess face", "basis": "design choice (Hathor's rattle); not in the text" },
+    "menat-turquoise": { "file": "items/menat-turquoise.png", "kind": "jewellery", "set": "shared", "description": "Menat necklace: a heavy string of turquoise beads with a long bronze counterpoise", "basis": "design choice; not in the text" },
+    "bracelet-turquoise-1": { "file": "items/bracelet-turquoise-1.png", "kind": "jewellery", "set": "shared", "description": "Wide turquoise faience bracelet banded with gold, left", "basis": "design choice" },
+    "bracelet-turquoise-2": { "file": "items/bracelet-turquoise-2.png", "kind": "jewellery", "set": "shared", "description": "The matching turquoise faience bracelet, right", "basis": "design choice" }
+  }
+}

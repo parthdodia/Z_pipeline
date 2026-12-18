@@ -1,0 +1,442 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Zeus: The Doomsday Flood",
+    "slug": "deucalion-flood",
+    "niche": "gods-doomsday",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0d0b0a",
+    "text": "#ece4d8",
+    "accent": "#e0662a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f2b544",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/deucalion-flood/music-greek-score-s6471-58s-loop.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.1,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "musicLoop": true,
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Zeus drowns mankind. Two survivors are told to throw bones behind them.",
+      "durationSec": 5.9,
+      "source": "P1 (hook): Jove swears to destroy the mortal race and floods the earth; only one man and one woman are left; Themis tells them to throw behind them the bones of their great mother — [S1 1.316-1.321, 1.333-1.387, 1.427-1.430, 1.497-1.499]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/deucalion-flood/clip-scene-1-hook-bone.mp4",
+        "clipSec": 12.209,
+        "fit": "stretch",
+        "endSrc": "assets/deucalion-flood/scene-2-pyrrha-refuses.png",
+        "lead": {
+          "src": "assets/deucalion-flood/scene-1-hook-bone.png",
+          "depth": "assets/deucalion-flood/scene-1-hook-bone.depth.png",
+          "dolly": { "x": 0.3, "y": 0.2 }
+        },
+        "seam": 5.5,
+        "sfx": [
+          { "sound": "rain-3", "volume": 0.35 },
+          { "sound": "waves-3", "volume": 0.2 },
+          { "sound": "thunder-3", "word": "drowns", "volume": 0.5 }
+        ],
+        "hook": "Drowned world, stone people",
+        "snap": {
+          "word": "drowns",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-bone",
+          "brief": "The doom itself at full strength, and the cover frame: the opener is an impossible OBJECT. Ash and ember. Camera very close on a woman's fair, freckled, sun-reddened right hand and wrist (Pyrrha's: no face, only her hand and forearm enter from the lower right, exactly one hand with five fingers, wet, trembling), holding up against the sky a long bone-shaped piece of grey stone: one end a knuckled bone joint, bone-white, the shaft veined and cracked like river stone, the object the riddle is about (design choice: the hook's picture, not a scene the text paints). The stone-bone fills the upper middle of the frame, clear of the bottom fifth, and is large because the swing bridge starts from it. Behind it, out of focus: the drowned world, a near-black ash sky split by one bone-white fork of lightning, a black sea with no shore to the horizon, a temple roof and a few treetops breaking the water, and far down the swell one tiny fragile boat with two small figures (the survivors, painting 5). Ember-orange only as a thin line along the far horizon. Rain streaks across the picture. The bottom fifth holds only black water and rain. Fact: Zeus (Jove) swears to destroy the whole mortal race and floods the earth until land and sea are 'a sea without a shore' [S1 1.316-1.321, 1.385-1.387]; one man and one woman are left, in a small and fragile boat [S1 1.419, 1.429-1.430]; Themis tells them to cast behind them 'the bones of your great mother' [S1 1.498-1.499]. Design choices, flagged: the held stone-bone, the hand (Pyrrha's, a fair freckled hand so painting 2 matches), the tiny boat in the distance. Object rule: the stone-bone stays in her hand and does not float or move on its own; only rain, spray and the lightning move. This is the picture the video loops back to.",
+          "figures": [
+            "Pyrrha"
+          ],
+          "clip": true,
+          "opener": "object",
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "swing",
+            "from": "her hand swings the held stone-bone across the lens like a wipe, then it clears",
+            "to": "Pyrrha's raised right hand, palm out in refusal, large in the upper middle of the frame"
+          },
+          "animate": "Take 1, painting 1: the camera holds close on the stone-bone in her trembling hand, same pose for the first second; rain streaks across, lightning forks behind it. Then her hand swings the stone-bone across the lens like a wipe and the camera sweeps on over wet rock to Pyrrha's own raised palm (painting 2), no cut, one continuous shot."
+        }
+      }
+    },
+    {
+      "id": "refuses",
+      "narration": "The bones are not what they seem. Pyrrha refuses.",
+      "durationSec": 4.5,
+      "source": "P2 (re-hook): the oracle's bones are the stones of Earth; Pyrrha is the first to refuse, fearing to wrong her mother's bones — [S1 1.500-1.512]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/deucalion-flood/clip-scene-1-hook-bone.mp4",
+        "clipSec": 12.209,
+        "fit": "stretch",
+        "endSrc": "assets/deucalion-flood/scene-3-lycaon-feast.png",
+        "lead": {
+          "src": "assets/deucalion-flood/scene-2-pyrrha-refuses.png",
+          "depth": "assets/deucalion-flood/scene-2-pyrrha-refuses.depth.png",
+          "dolly": { "x": 0.55, "y": 0.22 }
+        },
+        "from": 5.5,
+        "seam": 9.8,
+        "sfx": [
+          { "sound": "wind-3", "volume": 0.25 }
+        ],
+        "title": "PYRRHA",
+        "caption": "WIFE OF DEUCALION",
+        "snap": {
+          "word": "refuses",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-pyrrha-refuses",
+          "brief": "Outside the cold temple, on the bare rock of Parnassus's slope a pace below its steps, in the grey dusk after the storm: a mist-wet slope with rounded grey stones strewn at their feet, the black flood far below. The moment of the refusal, in action: Pyrrha (a slender woman of about thirty-five, fair freckled skin, long copper-red hair loose and wet, green-grey eyes) recoils a step, her right hand raised palm-out toward the unseen goddess and the near camera, large in the upper middle of the frame (the match from the swing bridge: the same fair freckled hand as painting 1), her left hand pressed to her breast, head shaking, eyes wet, mouth open on the word no. Beside her Deucalion (a lean weathered man of about forty, light olive sun-tanned skin, short black curling hair and a close black beard, steady dark tired eyes) reaches a hand toward her, brow furrowed, listening. Both bareheaded, in wet wool, exactly two arms each; they have NOT yet veiled their heads (Ovid has them veil only as they go down, 1.517). Behind them, small, the moss-gabled temple and its steps. Faces and her raised hand sit in the upper two thirds; the bottom fifth holds only stones and mist. The grey stones at their feet are the 'bones' that are not what they seem. Fact: after the oracle they stand 'in dumb amazement'; Pyrrha, first of voice, refuses the mandate and fears to violate her mother's bones [S1 1.499-1.504]; Deucalion reasons that Earth is the mother and the stones her bones [S1 1.508-1.512]. Design choices, flagged: both looks (the text gives none; Pyrrha is Epimetheus's daughter in Ovid, 1.507, and this version does not make her Pandora's), the slope, the stones underfoot. Object rule: the stones lie where they are; only mist, wet hair and their hands move. Order note: the script tells this refusal before the oracle itself (painting 6), as the re-hook.",
+          "figures": [
+            "Pyrrha",
+            "Deucalion"
+          ],
+          "wear": {
+            "Pyrrha": [
+              "peplos-saffron"
+            ],
+            "Deucalion": [
+              "tunic-undyed-wool"
+            ]
+          },
+          "clip": true,
+          "transition": "doorway",
+          "bridge": {
+            "kind": "cloth",
+            "from": "Pyrrha's wet saffron mantle, caught by the wind, sweeps across the lens edge to edge, then clears",
+            "to": "a plain brown wool travelling cloak, large across the left of the frame, over a seated stranger's shoulder"
+          },
+          "animate": "Take 1, painting 2: the camera pushes in toward her raised palm and tear-wet face, which hardly move (lips shaping 'no', Deucalion's hand reaching, mist and wet hair stirring); same pose in the last second. Then her mantle blows across the lens edge to edge and clears onto a plain brown travelling cloak in a lamp-lit hall (the take lands on painting 3), no cut."
+        }
+      }
+    },
+    {
+      "id": "lycaon",
+      "narration": "Zeus comes disguised. Lycaon serves him a murdered hostage's flesh.",
+      "durationSec": 6.4,
+      "source": "P3: Jove came down disguised in human form; the Arcadian tyrant Lycaon plotted to kill him and served him a murdered hostage's flesh — [S1 1.280-1.315]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/deucalion-flood/clip-scene-3-lycaon-feast.mp4",
+        "clipSec": 14.375,
+        "fit": "stretch",
+        "endSrc": "assets/deucalion-flood/scene-4-zeus-oath.png",
+        "lead": {
+          "src": "assets/deucalion-flood/scene-3-lycaon-feast.png",
+          "depth": "assets/deucalion-flood/scene-3-lycaon-feast.depth.png",
+          "dolly": { "x": 0.24, "y": 0.32 }
+        },
+        "seam": 5.2,
+        "blend": 0.5,
+        "sfx": [
+          { "sound": "fire-small-3", "volume": 0.3 }
+        ],
+        "title": "LYCAON",
+        "caption": "THE TYRANT OF ARCADIA",
+        "snap": {
+          "word": "serves",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-lycaon-feast",
+          "brief": "Twilight in the hall of Lycaon, the tyrant of Arcadia: a long low hall of dark timber, lamps and a hearth throwing ember-orange light, long shadows. Zeus in his disguise sits at the table in three-quarter profile: a plain brown wool travelling cloak, hood down, large across the left foreground (the match from the cloth bridge), under it his own face as on his sheet, silver-grey hair and beard, heavy brows, storm-grey eyes (the disguise is only the cloth: no bolt, no blue himation, no iron arm band shown). His storm-grey eyes sit in the upper middle of the frame, looking up at Lycaon, cold, the only cool point in the warm room (the eye push starts from them). Lycaon (design choice, described in full: a lean tall man of about forty-five, sharp hooked-nose face, black hair slicked back, thin black beard, bright amber eyes, a cruel pleased half-smile, a dark-red wool tunic with a grey wolf pelt over one shoulder) stands at the right, leaning over the table, setting down a covered bronze platter with a hand on its lid, steam curling from its rim. RESTRAINT: the platter stays covered, nothing of the hostage is shown. In the dark end of the hall, small, a few kneeling Arcadians with raised hands who took the stranger for a god, while Lycaon mocks them (design choice from 1.291-1.294). Exactly two arms each. Faces above the bottom fifth, which holds only table edge and shadow. Fact: Jove came down from Olympus disguised in human form; Lycaon, the Arcadian tyrant, mocked the people's prayers, prepared to kill him in his sleep, and cut the throat of a Molossian hostage and served the flesh at table [S1 1.280-1.304]. Design choices, flagged: Zeus's disguise looks, Lycaon's looks and wolf pelt (a nod to the wolf he becomes), the hall. Object rule: the platter, lid, table and lamps stay where they are; only Lycaon's hand on the lid, steam and flames move.",
+          "figures": [
+            "Zeus"
+          ],
+          "wear": {
+            "Zeus": [
+              "traveller-cloak-brown"
+            ]
+          },
+          "clip": true,
+          "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "the stranger's storm-grey eyes fill the frame as the camera pushes in across the table",
+            "to": "Zeus's own storm-grey eyes, huge across the upper middle of the frame, lit by lightning"
+          },
+          "animate": "Take 2, painting 3: the camera arcs brisk and low around the table; the stranger sits almost still, Lycaon sets the covered dish down, lamp flames and steam stir; same pose in the first second. Then the camera pushes in on the stranger's storm-grey eyes until they fill the frame and, one continuous shot, they become Zeus's own eyes in the sky (painting 4)."
+        }
+      }
+    },
+    {
+      "id": "oath",
+      "narration": "Zeus swears to destroy mankind. Rivers burst. Land and sea are one.",
+      "durationSec": 5.9,
+      "source": "P4: Jove swears by the Stygian streams to destroy mankind; the rivers burst out and land and sea become a sea without a shore — [S1 1.248-1.252, 1.316-1.321, 1.367-1.387]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/deucalion-flood/clip-scene-3-lycaon-feast.mp4",
+        "clipSec": 14.375,
+        "fit": "stretch",
+        "endSrc": "assets/deucalion-flood/scene-5-parnassus.png",
+        "lead": {
+          "src": "assets/deucalion-flood/scene-4-zeus-oath.png",
+          "depth": "assets/deucalion-flood/scene-4-zeus-oath.depth.png",
+          "dolly": { "x": 0.6, "y": 0.12 }
+        },
+        "from": 5.2,
+        "seam": 12.3,
+        "sfx": [
+          { "sound": "wind-howl-4", "volume": 0.25 },
+          { "sound": "rain-2", "volume": 0.3 },
+          { "sound": "waves-2", "volume": 0.3 },
+          { "sound": "thunder-2", "word": "swears", "volume": 0.5 }
+        ],
+        "snap": {
+          "word": "burst",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-zeus-oath",
+          "brief": "Zeus in his true form, over the world, in the storm: the camera is high on a cloud-bank at the edge of heaven. Zeus fills the upper half of the frame at colossal scale, head and shoulders in three-quarter view, face turned down toward the earth, as on his sheet (reddish-bronze skin, wild storm-grey and silver hair and beard, heavy brows, no crown or wreath, one dark-iron arm band, deep storm-blue himation). His storm-grey eyes are huge across the upper middle of the frame (the match from the eye push), lit by a fork of lightning. His left hand is raised open, swearing; in his right hand the thunderbolt hangs low and dimmed, pointing down, laid aside (he fears the fire would burn the axle of the universe and chooses water instead). Through a rent in the cloud floor below him, far down, the earth: black rivers bursting out of their banks, houses, grain and sheep swept away, and the land and sea running together into one black sheet marked only by white foam lines. Black-grey rain, bone-white light on his face, ember-orange nowhere except one thin line at the far horizon. Faces above the bottom fifth, which holds only cloud and rain. Fact: Jove swears by the Stygian streams to destroy the whole mortal race [S1 1.248-1.252, 1.316-1.321]; he lays the thunderbolts aside, fearing fire, and chooses water [S1 1.333-1.343]; the rivers burst and land and sea are 'a sea without a shore' [S1 1.367-1.387]. Design choices, flagged: the sky vantage (the text has him swear in his palace council, then sends the waters), his scale, Neptune/Poseidon not shown. Object rule: the thunderbolt stays in his lowered hand and does not rise or fly; only cloud, rain, hair, beard and the river water move.",
+          "figures": [
+            "Zeus"
+          ],
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "a black wave of the burst rivers rises and fills the whole frame with spray",
+            "to": "the prow of a small, fragile wooden boat breaking through white foam, large in the middle of the frame"
+          },
+          "animate": "Take 2, painting 4: the camera cranes up past his face; the dimmed bolt hangs in his lowered hand, only his lips move on the oath; below, the burst rivers surge and foam. Then a black wave rises and fills the whole frame with spray, and out of it the prow of a small fragile boat breaks through the foam (the take lands on painting 5), no cut."
+        }
+      }
+    },
+    {
+      "id": "parnassus",
+      "narration": "Deucalion and Pyrrha, both innocent, reach Parnassus. Zeus sees them and ends the storm.",
+      "durationSec": 6.8,
+      "source": "P5 (the reversal): Deucalion and Pyrrha land on Parnassus in a small boat; Jove sees them, innocent, and ends the storm — [S1 1.415-1.456]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/deucalion-flood/clip-scene-5-parnassus.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/deucalion-flood/scene-6-themis-temple.png",
+        "lead": {
+          "src": "assets/deucalion-flood/scene-5-parnassus.png",
+          "depth": "assets/deucalion-flood/scene-5-parnassus.depth.png",
+          "dolly": { "x": 0.45, "y": 0.14 }
+        },
+        "seam": 6.5,
+        "blend": 0.5,
+        "sfx": [
+          { "sound": "waves-4", "volume": 0.3 },
+          { "sound": "wind-4", "volume": 0.2 }
+        ],
+        "title": "PARNASSUS",
+        "caption": "THE TWO PEAKS",
+        "snap": {
+          "word": "ends",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-parnassus",
+          "brief": "The reversal: the storm breaks. Dusk-grey after the flood: a black sea running to the horizon, and rising out of it the twin summits of Parnassus, bare grey rock, the only land left. In the foreground, large in the middle of the frame, the prow of a small, fragile wooden boat breaking through white foam and nosing onto a rock ledge (the match from the wave bridge). In the boat Deucalion (lean weathered man of about forty, light olive sun-tanned skin, short black curls and beard, undyed wool tunic) steadies the prow with one hand and Pyrrha (slender, fair freckled skin, long copper-red hair wet to her back, saffron peplos) kneels beside him, both drenched and exhausted, their faces turned up to the sky, exactly two arms each. Above the peaks the storm clouds split: a round gap ringed in pale sun, large in the upper frame (the next bridge swells from it), and a single shaft of bone-white light falls on the two of them while the black cloud wall rolls back on both sides (Jove scatters the clouds and the cold north wind blows the storm away). Ember-orange only as one warm edge on the torn cloud. Faces above the bottom fifth, which holds only foam and dark water. Fact: only the twin summits of Parnassus stay above the water; Deucalion and his wife arrive there in a small and fragile boat; Jove sees one man and one helpless woman left of myriads, both innocent, scatters the clouds and the north wind blows the storm away [S1 1.415-1.436]. Design choices, flagged: both looks, the ledge, the single shaft of light, that no other living thing is in the picture (the text has them alone). Version: Ovid's small boat, not Apollodorus's chest. Object rule: the boat rests on the ledge and does not drift; only foam, spray, cloud and the shaft of light move; Triton and the conch (1.439-1.450) are left out.",
+          "figures": [
+            "Deucalion",
+            "Pyrrha"
+          ],
+          "wear": {
+            "Deucalion": [
+              "tunic-undyed-wool"
+            ],
+            "Pyrrha": [
+              "peplos-saffron"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "shape",
+            "from": "the round gap in the storm clouds, ringed in pale sun, swells to fill the whole frame",
+            "to": "the round pale glow of the temple's inner doorway, large in the middle of the frame"
+          },
+          "animate": "Take 3, painting 5: the camera tracks along the boat's prow as it noses onto the ledge; the two survivors barely move, foam slaps the rock, the cloud wall rolls back; same pose in the first second. Then the round gap in the clouds swells until the whole frame is pale sun, which opens onto the round pale glow of a temple doorway (painting 6), no cut."
+        }
+      }
+    },
+    {
+      "id": "themis",
+      "narration": "The goddess Themis answers: \"cast behind you as you go, the bones of your great mother.\"",
+      "durationSec": 9.5,
+      "source": "P6: they go to Themis's cold, moss-gabled temple and ask how to raise mankind again; she answers — [S1 1.459-1.499]; the quote: [S1 1.498-1.499]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/deucalion-flood/clip-scene-5-parnassus.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/deucalion-flood/scene-7-stones-thrown.png",
+        "lead": {
+          "src": "assets/deucalion-flood/scene-6-themis-temple.png",
+          "depth": "assets/deucalion-flood/scene-6-themis-temple.depth.png",
+          "dolly": { "x": 0.57, "y": 0.27 }
+        },
+        "from": 6.5,
+        "seam": 13.9,
+        "sfx": [
+          { "sound": "wind", "volume": 0.15 },
+          { "sound": "whoosh-3", "word": "mother", "at": 0.6, "volume": 0.4 }
+        ],
+        "title": "THEMIS",
+        "caption": "GODDESS OF ORACLES",
+        "snap": {
+          "word": "answers",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-themis-temple",
+          "brief": "The oracle: the cold temple of Themis, seen from the steps. Camera low on the temple steps looking in. Moss-befouled gables above, grey stone, an altar in the middle ground with a heap of old grey ash and every fire cold. In the foreground on the top steps Deucalion (left, in profile, lean, light olive skin, short black curls and beard, undyed wool tunic, tears on his face) and Pyrrha (right, three-quarter view, fair freckled skin, copper-red hair, saffron peplos) kneel, bareheaded, drenched, foreheads just lifted from the cold stone they have kissed, faces turned up toward the dark inner doorway, exactly two arms each. In the back of the temple the inner doorway, round-arched, large in the middle of the frame, is dark except for a cold pale glow inside it that has just flared: the goddess's reply (the match from the cloud-gap bridge). Themis is NOT painted in person: the text gives only her reply, no body. Mist on the floor, one breath of grey ash stirring on the altar. Ember-orange: none; only cold bone-white and grey-green moss. Faces above the bottom fifth, which holds only steps and mist. Fact: they turn their steps to the goddess's fane, its gables befouled with reeking moss and every altar fire cold; they fall on the earth and kiss the cold stone and beg Themis how to raise humanity again; moved by their prayer, she replies [S1 1.485-1.499]. Design choices, flagged: the glow as the reply, the ash heap, their looks; Themis not shown in person (fact sheet: not stated). Object rule: the altar, ash heap and doorway stay where they are; only mist, a thread of ash, the glow's pulse, their tears and breathing move.",
+          "figures": [
+            "Deucalion",
+            "Pyrrha"
+          ],
+          "wear": {
+            "Deucalion": [
+              "tunic-undyed-wool"
+            ],
+            "Pyrrha": [
+              "peplos-saffron"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "grey ash from the cold altar lifts in a gust and fills the whole frame",
+            "to": "a rounded grey river stone in Deucalion's veiled, raised hand, large in the foreground"
+          },
+          "animate": "Take 3, painting 6: the camera pushes in over the kneeling pair, who hardly move (a tear, trembling lips, a breath); same pose in the first second; the glow in the doorway flares once as the goddess answers. Then a gust lifts the altar's ash until it fills the frame grey, and out of it a raised hand holds a grey stone (the take lands on painting 7), no cut."
+        }
+      }
+    },
+    {
+      "id": "stones",
+      "narration": "Deucalion understands: the great mother is Earth, her bones stones. Thrown, they soften into people.",
+      "durationSec": 8.2,
+      "source": "P7: Deucalion reads the bones as the stones of Mother Earth; the thrown stones soften into people — [S1 1.508-1.531]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/deucalion-flood/clip-scene-7-stones-thrown.mp4",
+        "clipSec": 14.375,
+        "fit": "stretch",
+        "endSrc": "assets/deucalion-flood/scene-8-people-of-stone.png",
+        "lead": {
+          "src": "assets/deucalion-flood/scene-7-stones-thrown.png",
+          "depth": "assets/deucalion-flood/scene-7-stones-thrown.depth.png",
+          "dolly": { "x": 0.3, "y": 0.25 }
+        },
+        "seam": 8.8,
+        "blend": 0.5,
+        "sfx": [
+          { "sound": "wind-2", "volume": 0.2 },
+          { "sound": "rockslide-3", "word": "Thrown", "volume": 0.45 }
+        ],
+        "snap": {
+          "word": "soften",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-stones-thrown",
+          "brief": "The stones are thrown. Grey dawn on the slope of Parnassus, the flood fallen back into the valleys below. Camera low and to the side. Deucalion (lean, light olive skin, short black curls and beard, undyed wool tunic with the girdle loosened, a grey wool mantle pulled over his head as a veil, eyes shut or turned away) stands in the middle-left of the frame in profile, his right arm cocked back over his shoulder, a rounded grey river stone in his raised fist, large in the foreground (the match from the ash bridge), about to throw it behind him. A pace behind, Pyrrha (slender, fair freckled skin, copper-red hair under the same grey veil, saffron peplos with the girdle loosened) has her arm swung back too with a stone, head bowed, exactly two arms each. In the lower right the first stones they threw already lie on the slope and have begun to soften: rounded rock turning pale and fleshy, the faint outlines of a hand, a shoulder and, in the nearest boulder, a face with closed stone eyes emerging (the eye push into it is the bridge to painting 8), 'as a marble statue chiselled in the rough' [S1 1.525]. Bone-white dawn light, grey mist, one thin ember-orange line low in the east. Faces above the bottom fifth, which holds only the slope and the softening stones. Fact: Deucalion reasons 'our mother is the Earth, and I may judge the stones of earth are bones' [S1 1.510-1.512]; they descend from the temple, veil their heads, loose their robes and throw stones behind them; the stones soften, swell and take the rough shape of man [S1 1.516-1.525]; Deucalion's stones become men, Pyrrha's women [S1 1.529-1.531]. Design choices, flagged: their looks, the slope, the grey mantles as the veils, the dawn. Object rule: the held stones move only with their hands; thrown stones fly and land and then stay where they land, softening in place; nothing floats.",
+          "figures": [
+            "Deucalion",
+            "Pyrrha"
+          ],
+          "wear": {
+            "Deucalion": [
+              "tunic-undyed-wool",
+              "veil-mantle-grey"
+            ],
+            "Pyrrha": [
+              "peplos-saffron",
+              "veil-mantle-grey"
+            ]
+          },
+          "clip": true,
+          "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "the faint stone face half-formed in a softening boulder: the camera pushes in until its closed stone eyes fill the frame",
+            "to": "the same stone face, now a newborn man's, eyes just opening, large across the upper middle of the frame"
+          },
+          "animate": "Take 4, painting 7: the camera arcs a quarter-orbit around the veiled pair; Deucalion's arm swings the stone back and it flies, the figures otherwise still, veils blown. Then the camera follows the stones to the slope and pushes into the faint face in a softening boulder until its closed eyes fill the frame and open (the take lands on painting 8), no cut."
+        }
+      }
+    },
+    {
+      "id": "born",
+      "narration": "The people who come after are born of stone. But first,",
+      "durationSec": 5.5,
+      "source": "P8 (send line and loop): the stones become men and women; the flood comes before them — [S1 1.316-1.321, 1.497-1.531]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/deucalion-flood/clip-scene-7-stones-thrown.mp4",
+        "clipSec": 14.375,
+        "fit": "stretch",
+        "endSrc": "assets/deucalion-flood/scene-1-hook-bone.png",
+        "lead": {
+          "src": "assets/deucalion-flood/scene-8-people-of-stone.png",
+          "depth": "assets/deucalion-flood/scene-8-people-of-stone.depth.png",
+          "dolly": { "x": 0.57, "y": 0.3 }
+        },
+        "from": 8.8,
+        "seam": 13.4,
+        "sfx": [
+          { "sound": "wind-2", "volume": 0.2 },
+          { "sound": "thunder", "word": "first", "at": 0.1, "volume": 0.5 }
+        ],
+        "snap": {
+          "word": "born",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "8-people-of-stone",
+          "brief": "The people of stone rise. Dawn on the slope of Parnassus among the scattered rocks. In the middle foreground, large, a newborn man half out of a boulder: rough stone-grey shoulder and head, face still chiselled in the rough like a marble statue, eyes just opening, warm flesh colour spreading from his chest outward (the match from the eye push: the same stone face as in painting 7's nearest boulder, now with its eyes just opening, across the upper middle of the frame). Around and behind him on the slope a crowd of half-formed people at every stage, men on the left and women on the right: some still pure grey stone with only the outline of a face, some with warm skin and a first breath, some standing and looking at their hands (design choice: the text gives only 'the shape of man appeared, imperfect, faintly outlined' and the veins and bones taking their names, 1.523-1.528). Exactly two arms and two legs each, no merged bodies. Far back and small at the left, Deucalion and Pyrrha, veils pushed back, watching, in their undyed wool and saffron. A bone-white dawn and a clearing ash sky, ember-orange warm light only on the new flesh. Faces above the bottom fifth, which holds only rocks and mist. The sky behind is the same black ash that is about to return: the last frame's bridge is a flash of lightning (the loop to painting 1). Fact: the soft moist parts become flesh, the hard parts bone; every stone Deucalion threw takes the form of man and those Pyrrha cast take woman's form [S1 1.523-1.531]. Design choices, flagged: the crowd's size and poses, the dawn. Object rule: the boulders stay where they lie; only the half-formed people move, slowly, and only mist and dust drift.",
+          "figures": [
+            "Deucalion",
+            "Pyrrha"
+          ],
+          "wear": {
+            "Deucalion": [
+              "tunic-undyed-wool"
+            ],
+            "Pyrrha": [
+              "peplos-saffron"
+            ]
+          },
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "darken",
+          "bridge": {
+            "kind": "element",
+            "from": "a bone-white flash of lightning fills the whole frame behind the rising people",
+            "to": "the same white flash fading over the long bone-shaped stone in a fair freckled hand, large in the frame"
+          },
+          "animate": "Take 4, painting 8: the camera cranes up past the half-formed people, stone-grey flesh warming to colour from the heart outward, almost still, mist and dust drifting. Then, only in the last second, a flash of lightning fills the whole frame and fades over the stone-bone held in Pyrrha's raised hand: painting 1 (the loop), ending on the white."
+        }
+      }
+    }
+  ]
+}

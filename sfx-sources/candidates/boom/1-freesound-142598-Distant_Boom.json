@@ -1,0 +1,40 @@
+{
+  "target": "boom",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/boom/1-freesound-142598-Distant_Boom.wav",
+  "seconds": 3.0,
+  "cut": "event at 6.8 s, 3.0 s long",
+  "source": {
+    "title": "Freesound 142598: Distant Boom.wav",
+    "query": "distant explosion boom",
+    "queryIndex": 0,
+    "rank": 23,
+    "seconds": 10,
+    "page": "https://freesound.org/people/Henrythetrain/sounds/142598/",
+    "url": "https://cdn.freesound.org/previews/142/142598_2332249-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "Henrythetrain",
+    "credit": null,
+    "downloads": 8820,
+    "rating": 4.615384615384615,
+    "ratings": 52,
+    "tags": [
+      "Boom",
+      "Explosion",
+      "Long",
+      "Loud",
+      "Noise"
+    ],
+    "description": "Distant Boom and shockwave as it gets closer",
+    "source": "freesound",
+    "target": "boom",
+    "file": "freesound-142598-Distant_Boom.ogg",
+    "downloadedAt": "2026-12-14T20:16:18.734Z",
+    "sha256": "83ab8a810cd109e3258d1bba2bc8cc8d615dc035c17cf4573c41a2c2e2a83169"
+  }
+}

@@ -2,7 +2,8 @@
 
 Painted art for the lore videos, in the Rama style (angular planar shading like carved wood,
 2-3 tones, dry-brush texture, warm golden key light, violet-indigo shadows). Model: GPT Image 2.5
-Flare on OpenArt. Exact prompt wording for sheets, scenes and plates: `prompt-templates.md`.
+Flare on OpenArt (owner, 2026-12-16: it stays the primary image model after comparing the others; don't switch
+without asking). Exact prompt wording for sheets, scenes and plates: `prompt-templates.md`.
 The stage is run with the `/art` skill, after the storyboard plan is built (automatic, no gate since v3.0): the plan decides the
 paintings (one per `visual.plan` id, with its brief and figures), and the art run paints exactly those.
 
@@ -12,6 +13,7 @@ paintings (one per `visual.plan` id, with its brief and figures), and the art ru
 | `characters/<name>/` | Reusable character sheets (one combined 4k sheet: four full bodies (front, 3/4 front, side, back) + two face close-ups (front, 3/4); owner, 2026-12-12; older sheets keep their layout) and a `<name>-sheet.md` with the prompt, sources and design choices. Reused across videos. |
 | `videos/<slug>/` | One folder per video: backgrounds, scene paintings, `art-notes.md`. OpenArt keeps a matching folder per video. Scene paintings are named after their plan id: `scene-<id>.png` (e.g. `scene-5-jar.png`), repaints `scene-<id>-v2.png`; Studio matches them to the plan by that name. |
 | `characters/<name>/wardrobe/` | Wardrobe sheet(s), `cut-vN/` (raw pieces), `items/<id>.png` (named items; replaced ones in `items/old/`), `wardrobe.json`. |
+| `wardrobes/<mythology>/` | The shared wardrobe library (owner, 2026-12-17): eight item folders, `catalog.json` (the index), a `contact.jpg` per folder. See "Wardrobe library". |
 | `videos/<slug>/kits/` | Kit cards: character sheet + the items one painting needs, one per figure (`scene-<id>-<name>.png`). |
 | `videos/<slug>/clips/` | AI clips made from approved paintings (`scripts/art/fetch_clip.mjs`, named `clip-scene-<id>.mp4`; the raw downloads stay in `clips/originals/`). |
 | `videos/<slug>/<name>.mask.json` | Optional ripple mask shapes for a painting (`scripts/art/make_mask.py`). |
@@ -32,13 +34,32 @@ A character who changes outfit or props between scenes gets two sheets:
   tags and offers an add-on wardrobe to any character with fewer than two. What the sources give is
   used first; the rest is a design choice that suits the character and the mythology, noted as such
   in `basis`.
-- The storyboard plan says what each figure wears in each painting (`plan.wear`). For each painting,
+- The storyboard plan says what each figure wears in each painting (`plan.wear`), from the wardrobe library
+  first (below) and the character's own wardrobe for signature items. For each painting,
   `ui/tools/kit_card.py` glues the character sheet and only those items into one **kit card**
   (`videos/<slug>/kits/`), uploaded to OpenArt as that figure's single reference. So a weapon or helmet
   appears only in the scenes that list it, and a two-figure scene still has two references
   (33-38 credits; each extra reference would add 14).
 - Tested on Athena for the Arachne video (scenes 1 and 6, 2026-11-24): she wore exactly the items on her
   card. Used from the next video on; older characters keep their single sheet until a video dresses them.
+
+## Wardrobe library (owner, 2026-12-17)
+Clothes, armour, weapons, jewellery, headwear, footwear and props that anyone of a mythology could wear or hold are
+shared, in `art/wardrobes/<mythology>/` (egyptian, greek, hindu, norse, slavic, celtic; japanese when it has items):
+- Eight folders in every mythology: `clothing` (garments, belts, girdles, sashes), `armour` (armour, helmets, shields,
+  bracers), `weapons`, `jewellery`, `headwear` (crowns, diadems, fillets, caps, turbans, veils, wreaths), `footwear`,
+  `props` (things held or carried), `tack` (animal gear and an animal's ornaments). Each folder has a `contact.jpg`.
+- `catalog.json` is the index the code reads (never the folders): id -> folder, files (a pair has two), description,
+  basis, outfit, and `from` (the character wardrobe item it was copied from).
+- A plan's `wear` names a library item as `"<mythology>/<id>"`; a bare id is still the figure's own item. Kit cards take
+  both (`kit_card.py ... --character <name>`). A character dressed only from the library needs no wardrobe sheet.
+- **Signature items stay with their character** (`art/characters/<name>/wardrobe/`): anything that identifies one
+  person (Hathor's horned crown, Mjolnir, Rama's great bow, Krishna's discus). Nobody else wears them.
+- Items are **copied** in, never moved: character wardrobes and old videos' kit cards stay as they were. The first
+  library came from the 33 character wardrobes (sorting list, reviewed by the owner: `docs/wardrobe-library-sort.md`).
+- Tool: `node ui/tools/wardrobe_library.mjs` `find <mythology> [words]`, `files <ref>`, `add <character>/<item>
+  <mythology>/<folder>/<id>` (a new generic item from a character wardrobe, when the owner asks), `contacts <mythology>`.
+  It never overwrites.
 
 ## Every painting shows action, checked against the source (owner, 2026-11-29)
 A painting shows the story **happening**, not someone thinking about it. For each beat, paint the most
@@ -58,6 +79,15 @@ figures in that moment present and reacting.
   plan or art notes. Don't quietly pick one. Anything the text does not give is labelled a design choice.
 - **State the body count in the prompt**: heads and arms per figure ("exactly ten heads, exactly two arms"),
   or the model adds extra limbs and heads (8-remember-v2 got ghost arms; 1, 3, 4 and 8 got 11-13 heads).
+
+## The opener and the loop shift (pipeline v3.1, owner 2026-12-16)
+New videos only (`docs/prd-retention-v3.1.md`). **The opener:** the first plan item's `opener` (`face`, `eye` or
+`object`) makes painting 1 open close on that subject: it is the first frame and the Reel's cover, so it must stop
+the scroll at phone size, with the screen hook (3-6 words, about the middle of the frame for 3 s) over it; keep the
+subject's eyes out of that band. **The loop shift:** the last plan item's `loopShift` (`grade-night`, `grade-ash`,
+`grade-red`, `darken`, `flicker-off`, `flicker-on`) brings painting 1 back at the loop with one change made in code
+(`renderer/src/LoopShift.tsx`, no credits), resting on the story's outcome; it eases off in the last frames so the
+replay starts clean. A real change of content (the city under water) would need a paid image edit; ask the owner.
 
 ## Plans follow the paintings (owner, 2026-11-29)
 When a repaint or edit shows a different scene from its plan's brief (another setting, action, figures, outfits
@@ -81,7 +111,9 @@ a clip or an OpenArt edit of it uploads the file itself (`studio-tool.mjs file-i
 
 ## AI clips (owner, 2026-11-24)
 Image-to-video clips bring every beat to life (v3.0, 2026-12-08: one clip per beat, at most `format.maxClips` 10,
-within the 1,200-credit cap; a beat whose clip the budget trim drops stays a painting with a camera move). Default model: PixVerse V6, 720p, 5 s, no audio (70 credits). The start frame is
+within the 1,200-credit cap; a beat whose clip the budget trim drops stays a painting with a camera move). **New one-take
+videos (owner, 2026-12-16) use camera-led takes instead: one Vivix W1 take per two paintings, see "Camera-led takes"
+below.** For videos made before, the model is PixVerse V6, 720p, 5 s, no audio (70 credits). The start frame is
 the approved painting; the motion prompt keeps its style, faces and clothes and shows only what the
 source text supports. Expect some style softening and small layout changes; review the faces at
 full size. First test: `experiments/painting-test/image2video-test.md`.
@@ -90,9 +122,12 @@ full size. First test: `experiments/painting-test/image2video-test.md`.
 cause and effect, so every clip prompt writes the action in the order it happens: "first the chain snaps, then
 Fenrir lunges"; "first the horn sounds, then the wolves answer". And nothing important happens in the caption
 band (just above the bottom fifth of the frame) at the moment of a key action: faces and the action stay above it.
-**One take** (niche config `format.camera` `"one-take"`, gods-doomsday): each clip is a transition from one
+**One take** (the video's camera, niche config `format.camera` `"one-take"`: gods-doomsday from 2026-12-12, every niche for videos planned from 2026-12-15 (owner); older videos keep drift through `format.videoLimits`): each clip is a transition from one
 painting to the next (`startFrame` + `endFrame`), the last back to the first; see the art skill and
-`docs/prd-gods-doomsday-camera-style.md`.
+`docs/prd-gods-doomsday-camera-style.md`. **The bridge (owner, 2026-12-15):** each transition passes through one
+thing that fills the whole frame (a face, a blade, a flame, a robe, a wave) and the next painting opens on its match,
+large in frame, so the change hides inside it instead of jumping (fall-of-dwarka clips 3 and 5). Paint the next
+picture so it shows that match; the plan's `bridge` names both.
 
 **Every clip prompt opens with the lore (owner, 2026-11-27).** The image-to-video model only sees
 the painting, so the prompt first tells it the story at that moment, in two or three plain sentences
@@ -146,6 +181,73 @@ each clip prompt:
 - still keeps the painting's style, no morphing, no new figures, no text, nothing the source does not
   have at that moment.
 
+## Camera-led takes (owner, 2026-12-16)
+New one-take videos are animated in **long takes, the camera doing the moving**. Big character motion
+was making viewers leave, and it is where the AI breaks (extra limbs, see-through doubles, faces changing).
+This replaces "Every clip is a living scene" for those videos. Every other rule above still applies: the lore
+first, the dead stay still, objects behave as objects, the lore always wins, cause before effect, a calm caption band.
+Videos made before keep one clip per painting (`format.videoLimits[slug].takes: null`).
+
+- **Model and settings** (niche config `format.takes`): Vivix W1, **element2video**, 720p, 9:16 (it comes out
+  720x1264), up to 15 s, about 90 credits for 15 s (quote it with `openart_model_cost` first). Its soundtrack is
+  removed by `fetch_clip.mjs`; our voice, music and sound effects play over it.
+- **One take per two paintings** (`format.takes.paintings`), in plan order: take 1 = paintings 1+2, take 2 = 3+4,
+  and so on; an odd last painting gets a take of its own. Each take **lands on the next take's first painting**, and
+  the last one on painting 1 (the loop). It's named after its first painting: `clip-scene-<first id>.mp4`.
+- **Joins (owner, 2026-12-17):** `scripts/art/match_takes.py --write` cuts each take half a second of playback before
+  its bridge's peak and fades the next take in over it, so the fade is complete when the bridge is thickest (cut at
+  the peak, the bridge cleared under the fade into the take's own landing and showed two framings of one painting:
+  sekhmet-destruction at 25 s). The last take ends on its peak and take 1's opening frame fades in over the final
+  0.5 s, so the loop closes on painting 1 even when the last take never quite lands on it.
+- **References, not frames:** the take's paintings and the one it lands on go in as `Image 1..n` (visualReferences
+  with their OpenArt URLs). Image 1 is the opening frame, the middle ones are the beats, the last is where it lands.
+  This keeps the painted 2D look all the way through. In image2video mode (start and end frame only) the model
+  invented the middle and drifted to smooth 3D (fall-of-dwarka test, `art/videos/fall-of-dwarka/tests/README.md`).
+- **The camera tells the story.** For each painting, one clear camera move: a slow push-in toward a face or the
+  key object, a crane up or down, an **arc** around the frozen moment, a tracking move along a row of figures or a
+  blade, a parallax drift (the foreground passing close), a rack focus. **Brisk, never sluggish** (owner): an arc is
+  a quarter-orbit in about 3 s, a push-in covers real ground. Say "smooth, weighty, like a crane and dolly on a film
+  set; no shaking, no zoom bursts".
+- **The figures hardly move:** "almost still, like a painting that breathes". Movement only where the story needs
+  it: lips as he speaks, a held sword trembling at its peak, a flinching hand, a tear. Nobody walks, turns around or
+  swings. Fire, smoke, embers, water, cloth and hair in the wind keep moving.
+- **Every hand-over is one continuous camera move that morphs into the next painting** (owner: never a hard cut).
+  The move passes through the plan's `bridge` (the blade's gleam fills the frame and becomes the grass spike; the
+  camera rises into the smoke that opens on the next sky) and the next painting **subtly morphs in**. Write "no cut,
+  one continuous shot" at every hand-over; the fall-of-dwarka camera test cut twice where the prompt only said
+  "descends into".
+- **Time marks from the scenes.** The take's length and its marks come from the planned seconds of its scenes (the
+  storyboard's `durationSec`, about 2.2 words a second): the morph into painting 2 at about the first scene's length,
+  the landing at about the two scenes' total, then about a second settled on the landing painting. A take is only as
+  long as its scenes need (up to 15 s); one made longer than its scenes plays too fast or fails the check (fill can
+  speed a part up to 1.2x at most).
+- **Prompt order:** the lore at that moment, then the timed parts (`0-5 s, Image 1: …; 5-7 s: the move between …;
+  7-12 s, Image 2: …; 12-14 s, into Image 3: …`), each with its camera move, what little the figures do, and the
+  objects' behaviour, then the camera feel, then the paintings' own STYLE block (flat planes, dry-brush texture,
+  "not a 3D render, no smooth CGI shading, no glow or starburst effects"), then "exactly two arms, no morphing of
+  faces, no new figures, no text".
+- **Both ends hold the painting's pose (owner, 2026-12-17).** Takes are cut together where their frames match
+  (continuous takes, `scripts/art/match_takes.py`), and a head that is raised at the end of one take but bowed at
+  the start of the next makes a jump no camera move hides (markandeya-pralaya take 4 -> 5: the sage looked up as
+  take 4 landed, take 5 opened with his eyes down and only looked up 2.9 s in). So: the take **opens exactly on
+  Image 1's pose** (head angle, gaze, hands) and holds it for its first second, and **lands exactly on the last
+  image's pose** and holds it for the settled second; no head turn, nod or change of gaze in either. Say it in the
+  prompt ("in the first second and the last second the figures keep the paintings' exact pose: same head angle,
+  same gaze").
+- **The bridge fills the whole frame for a moment (owner, 2026-12-17).** The takes are cut at the bridge's peak
+  and the next take fades in over it (superimposed, 0.5 s), so the bridge is what hides the join: the flash goes
+  fully white, the robe covers the lens edge to edge, the wave or the mist fills the frame, for about a third of a
+  second. Say it in the hand-over ("the light swells until the whole frame is white, then ..."). A bridge that only
+  crosses part of the frame leaves the cut visible.
+- **The last take turns into painting 1 only at the very end (owner, 2026-12-17).** It stays on the last painting
+  through its scene, and the loop's bridge into painting 1 happens in its final second, ending on the bridge's
+  peak. Then the video ends on that peak and replays cleanly, and the cut sits at the take's end without slowing the
+  last scene (markandeya-pralaya's last take bridged too early, so its loop kept a weak matched cut).
+- **Check the joins on review.** When the takes are in, run `match_takes.py storyboards/<slug>.storyboard.json`
+  (without `--write`) before showing gate 3. A **poor match** (the take never landed) or a next take that starts
+  more than about 1.5 s in (it opened on another pose and the matcher had to wait for it) makes that scene play
+  slow: show it at gate 3 as a candidate for a redo, with the frames, instead of letting fill hide it.
+
 ## Character rules (owner, 2026-11-22)
 1. **Supporting characters never resemble the main character.** No shared skin colour, face,
    hair, crown, jewellery style or garment colours. Each must be told apart at a glance, even
@@ -168,15 +270,17 @@ each clip prompt:
 | Kumbhakarna | `characters/kumbhakarna/kumbhakarna-sheet-v1.png` | Approved 2026-11-22 |
 | Ravana | `characters/ravana/ravana-sheet-v2.png` (**one head**, neutral: plain charcoal wrap, bronze-brown skin, curled moustache, long straight hair; the owner's design choice, 2026-12-03; v1 ten-headed court look kept in the folder) + `wardrobe/` (11 pieces: court: ivory silk dhoti, yellow upper cloth, gold-ruby belt; battle: black battle dhoti, black scale cuirass, crescent war belt; shared: ruby crescent crown, pearls, crescent sword, spear, black horn bow) | v1 approved 2026-11-22; v2 waiting for the owner's approval (maricha-deer, 2026-12-03); wardrobe waiting for the owner's approval |
 | Pandora | `characters/pandora/pandora-sheet-v1.png` (bridal finery) | Approved by the owner in Studio 2026-11-23 (pandora video) |
-| Zeus | `characters/zeus/zeus-sheet-v1.png` (Olympian look, thunderbolt) | Approved by the owner in Studio 2026-11-23 (pandora video) |
+| Zeus | `characters/zeus/zeus-sheet-v1.png` (Olympian look, thunderbolt; not neutral) + `wardrobe/` (9 pieces: olympian: storm-blue himation, ivory sceptre; disguise: brown hooded traveller's cloak, grey-brown tunic, leather belt, sandals x2; shared: thunderbolt, iron armband) | Sheet approved by the owner in Studio 2026-11-23 (pandora video); wardrobe waiting for the owner's review (deucalion-flood, 2026-12-17) |
+| Pyrrha | `characters/pyrrha/pyrrha-sheet-v1.png` (neutral, pale dusty-blue chiton; about 35, fair freckled skin, long wavy copper-red hair, green-grey eyes) + `wardrobe/` (10 pieces: everyday: saffron peplos, russet girdle, russet shawl; travel: olive chiton, oxblood hooded cloak, sandals x2; shared: grey veil-mantle, bronze pins x2) | Waiting for the owner's review (deucalion-flood, 2026-12-17) |
+| Deucalion | `characters/deucalion/deucalion-sheet-v1.png` (neutral, slate-grey chiton; about 40, lean, light olive skin, short black curls, close black beard) + `wardrobe/` (11 pieces: everyday: undyed wool tunic, leather belt, sandals x2; ruler: cream linen chiton, madder himation, bronze fillet; shared: grey veil-mantle, water skin, iron knife, oar) | Waiting for the owner's review (deucalion-flood, 2026-12-17) |
 | Arachne | `characters/arachne/arachne-sheet-v1.png` (dyer's daughter, working clothes) | Approved by the owner in Studio 2026-11-24 (arachne video) |
 | Athena | `characters/athena/athena-sheet-v3.png` (neutral: fair, golden braid, plain grey chiton; v1 in `old/`, v2 with helmet/aegis/shuttle kept) + `wardrobe/` (10 items: peplos, mantle, aegis, helmet, shield, spear, shuttle, belt, armbands) | v3 approved by the owner in Studio 2026-11-24 (arachne video); wardrobe used for scenes 1 and 6 |
 | Sleipnir | `characters/sleipnir/sleipnir-sheet-v1.png` (grey, eight legs, plain saddle and bridle) | Waiting for the owner's approval (sleipnir video, 2026-11-25) |
 | Builder (giant in human disguise) | `characters/builder/builder-sheet-v1.png` (brown work clothes) | Waiting for the owner's approval (sleipnir video) |
 | Freyja | `characters/freyja/freyja-sheet-v1.png` (neutral, cream shift) + `wardrobe/` (3 items: gown, falcon-feather cloak, Brising necklace) | Waiting for the owner's approval (sleipnir video) |
-| Loki | `characters/loki/loki-sheet-v1.png` (neutral, ochre tunic) + `wardrobe/` (5 items: tunic, short cloak, flax net, sky-shoes x2) | Waiting for the owner's approval (sleipnir video) |
+| Loki | `characters/loki/loki-sheet-v1.png` (neutral, ochre tunic) + `wardrobe/` (14 items: everyday: tunic, short cloak; battle (add-on v2, loki-binding 2026-12-14): olive quilted coat, black lamellar cuirass, nasal helmet, bracers x2, boots x2; shared: flax net, sky-shoes x2, serpent brooch, seax) | Waiting for the owner's approval (sleipnir video); add-on waiting for review (loki-binding) |
 | Svadilfari (the builder's stallion) | `characters/svadilfari/svadilfari-sheet-v1.png` (dark bay draught horse, four legs, rope-trace harness) | Waiting for the owner's approval (sleipnir video, 2026-11-25) |
-| Thor | `characters/thor/thor-sheet-v1.png` (neutral, oatmeal tunic) + `wardrobe/` (5 items: tunic, belt of strength, Mjolnir, iron gauntlets x2) | Waiting for the owner's approval (sleipnir video). Prompts that name "Thor, god of thunder" can be refused by the model's safety filter |
+| Thor | `characters/thor/thor-sheet-v1.png` (neutral, oatmeal tunic) + `wardrobe/` (12 items: everyday: dark-red tunic; battle (add-on v2, loki-binding 2026-12-14): umber quilted coat, mail byrnie, bear-fur cape, spectacle helmet, war boots x2; shared: belt of strength, Mjolnir, alternative amulet-shaped hammer, iron gauntlets x2) | Waiting for the owner's approval (sleipnir video); add-on waiting for review (loki-binding). Prompts that name "Thor, god of thunder" can be refused by the model's safety filter |
 | Minos | `characters/minos/minos-sheet-v1.png` (neutral, stone-grey chiton) + `wardrobe/` (11 items: court robe, cloak, gold circlet; war tunic, cuirass, crested helmet, shield; shared laurel wreath, sword, libation bowl, sceptre) | Waiting for the owner's approval (the-minotaur video, 2026-11-26) |
 | Poseidon's bull | `characters/poseidon-s-bull/poseidon-s-bull-sheet-v1.png` (neutral, unadorned dark chestnut bull) + `wardrobe/` (9 pieces: herd halter, lead rope, bell collar; offering gold horn sheaths x2, fillets, garland, sea-blue back-cloth; shared nose ring) | Waiting for the owner's approval (the-minotaur video) |
 | The Minotaur (Asterius) | `characters/the-minotaur/the-minotaur-sheet-v1.png` (bull head, man's body, sackcloth wrap) | Waiting for the owner's approval (the-minotaur video) |
@@ -214,6 +318,14 @@ each clip prompt:
 | The Fenris-wolf `fenris-wolf` | `characters/fenris-wolf/fenris-wolf-sheet-v1.png` (one head, four legs; ash-grey fur, charcoal back and tail, ember eyes with small flames; no collar or chain; snarl close-up) | Waiting for the owner's review (ragnarok, 2026-12-12) |
 | Surt | `characters/surt/surt-sheet-v1.png` (fire giant: charred-rock skin with molten cracks, flame hair and beard, iron-plate kilt, sword brighter than the sun in his right hand) | Waiting for the owner's review (ragnarok) |
 | Odin (armed for Ragnarok) | `characters/odin/odin-sheet-v1.png` (old, grey beard, golden helmet, silver ring-mail byrnie, indigo tunic, midnight-blue cloak, spear Gungner; two eyes, per the plan) | Waiting for the owner's review (ragnarok) |
+| Skoll (sun-chasing wolf) | `characters/skoll/skoll-sheet-v1.png` (one head, four legs; lean runner, soot-black, ember-gold eyes, no flames; snarl close-up) | Waiting for the owner's review (fimbulwinter, 2026-12-14) |
+| Sigyn | `characters/sigyn/sigyn-sheet-v1.png` (middle years, warm fair skin, chestnut-brown hair in a low knot, grey-green eyes, deep slate-blue wool gown and darker shawl, no jewellery, empty hands; no wardrobe, the plan gives her no `wear`) | Waiting for the owner's review (loki-binding, 2026-12-14) |
+| Krishna | `characters/krishna/krishna-sheet-v2.png` (owner's sheet; v1 in old/) (neutral, pale wrap; two arms, deep blue skin, lotus eyes, clean-shaven, black topknot) + `wardrobe/` (15 pieces: court: yellow silk dhoti and upper cloth, gold peacock crown, jasmine garland; battle: ochre riding dhoti, bronze scale cuirass, bronze helmet, charioteer's whip; shared: conch, iron discus with adamant hub, bronze mace, bow Sarnga, ruby necklace, gold armlets x2) | Waiting for the owner's review (fall-of-dwarka, 2026-12-15) |
+| Markandeya | `characters/markandeya/markandeya-sheet-v1.png` (neutral, pale wrap; very old, tall, gaunt, bronze-brown skin, long white matted jata and beard) + `wardrobe/` (11 pieces: flood: torn ash-grey bark wrap, bark-cord girdle, torn bark upper cloth; hermitage: cream cotton dhoti, blackbuck skin, wooden sandals x2; shared: rudraksha mala, sacred thread, copper water pot, bamboo staff) | Waiting for the owner's review (markandeya-pralaya, 2026-12-16) |
+| Narayana (the boy on the banyan) | `characters/narayana/narayana-sheet-v1.png` (neutral, pale wrap; a boy of about seven, blue-violet Atasi skin, lotus eyes, small topknot, golden Sreevatsa mark, copper-red soles) + `wardrobe/` (12 pieces: yellow: yellow silk dhoti and upper cloth, gold bell girdle; crowned: ivory silk dhoti, small gold crown, jasmine-lotus garland; shared: pearl-sapphire necklace, gold armlets x2, gold bell anklets x2, conch seat) | Waiting for the owner's review (markandeya-pralaya, 2026-12-16); skin lighter than asked |
+| Ra | `characters/ra/ra-sheet-v1.png` (neutral, sand-beige wrap; very old, lean, gold skin, long lapis-blue hair and plaited beard, kohl eyes) + `wardrobe/` (12 pieces: court: white pleated kilt, white pleated over-robe, gold-lapis belt with apron; barque: saffron kilt, falcon-feather corselet, saffron-red sash; shared: broad gold collar, thin gold fillet, gold armlets x2, ankh, was-sceptre) | Waiting for the owner's review (sekhmet-destruction, 2026-12-17) |
+| Hathor (Ra's Eye) | `characters/hathor/hathor-sheet-v1.png` (neutral, pale shift; tall, dark umber skin, black tripartite wig, amber kohl-lined eyes; human head, no lion) + `wardrobe/` (12 pieces: eye: charcoal linen sheath, fringed charcoal shawl, black-turquoise girdle; festival: madder-red sheath, carnelian-turquoise bead net, madder sash; shared: gold horns with sun-disc, turquoise faience collar, sistrum, menat, turquoise bracelets x2) | Waiting for the owner's review (sekhmet-destruction, 2026-12-17); the disc floats above the horns on the wardrobe sheet |
+| Hati (moon-chasing wolf) | `characters/hati/hati-sheet-v1.png` (one head, four legs; heavy leaper, bone-white with thick ruff and plume tail, ice-blue eyes; snarl close-up) | Waiting for the owner's review (fimbulwinter, 2026-12-14) |
 
 Cost note (2026-11-23): GPT Image 2.5 Flare image2image, 9:16, 2k, medium now costs 24 credits
 with one reference and **38 with two** (was 30).

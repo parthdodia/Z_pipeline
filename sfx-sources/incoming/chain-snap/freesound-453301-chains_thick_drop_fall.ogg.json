@@ -1,0 +1,32 @@
+{
+  "title": "Freesound 453301: chains thick drop fall.flac",
+  "query": "chain drop",
+  "queryIndex": 2,
+  "rank": 20,
+  "seconds": 1.3,
+  "page": "https://freesound.org/people/kyles/sounds/453301/",
+  "url": "https://cdn.freesound.org/previews/453/453301_612689-hq.ogg",
+  "mime": "audio/ogg",
+  "quality": "Freesound HQ preview (OGG)",
+  "licence": "cc0",
+  "licenceName": "CC0 1.0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "pdTemplates": [],
+  "author": "kyles",
+  "credit": null,
+  "downloads": 195,
+  "rating": 4.333333333333333,
+  "ratings": 3,
+  "tags": [
+    "chains",
+    "drop",
+    "fall",
+    "thick"
+  ],
+  "description": "chains thick drop fall.flac",
+  "source": "freesound",
+  "target": "chain-snap",
+  "file": "freesound-453301-chains_thick_drop_fall.ogg",
+  "downloadedAt": "2026-12-14T20:16:44.483Z",
+  "sha256": "15a7d72e3175660efbc4ee577f78cea72f05bd0aad79cca970a8b06eb4cf91a6"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Freesound 392180: Battle_horn_1.wav",
+  "query": "viking horn",
+  "queryIndex": 1,
+  "rank": 2,
+  "seconds": 4.8,
+  "page": "https://freesound.org/people/kirmm/sounds/392180/",
+  "url": "https://cdn.freesound.org/previews/392/392180_4478330-hq.ogg",
+  "mime": "audio/ogg",
+  "quality": "Freesound HQ preview (OGG)",
+  "licence": "cc0",
+  "licenceName": "CC0 1.0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "pdTemplates": [],
+  "author": "kirmm",
+  "credit": null,
+  "downloads": 5093,
+  "rating": 4.685185185185185,
+  "ratings": 54,
+  "tags": [
+    "battlehorn",
+    "horn",
+    "viking",
+    "vikinghorn",
+    "warhorn"
+  ],
+  "description": "blowing the horn with some echo",
+  "source": "freesound",
+  "target": "war-horn",
+  "file": "freesound-392180-Battle_horn_1.ogg",
+  "downloadedAt": "2026-12-14T20:16:49.648Z",
+  "sha256": "5bfd694d3b3b5230e2a906854f16b1ed68f88fbb03a253839f1d95b22815f67c"
+}

@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-15",
+  "names": {
+    "Krishna": {
+      "say": "KRISH-nuh",
+      "ipa": "/ˈkɹɪʃnə/",
+      "asWritten": true,
+      "confidence": "high",
+      "note": "From Sanskrit kṛṣṇa; Wiktionary gives /ˈkɹɪʃnə/ and Dictionary.com gives krish-nuh /ˈkrɪʃ nə/ (UK /ˈkrɪʃnə/), stress on the first syllable, final a a short schwa; Merriam-Webster and Cambridge pages would not load.",
+      "sources": [
+        { "title": "Wiktionary: Krishna", "url": "https://en.wiktionary.org/wiki/Krishna" },
+        { "title": "Dictionary.com: Krishna", "url": "https://www.dictionary.com/browse/krishna" }
+      ]
+    },
+    "Dwarka": {
+      "say": "DWAAR-kaa",
+      "ipa": "/d̪ʋɑːɾ.kɑː/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Hindi/Gujarati form of Sanskrit Dvārakā; Wiktionary gives Hindi /d̪ʋɑːɾ.kɑː/ (the middle a is dropped) and Sanskrit /d̪ʋɑː.ɾɐ.kɑː/, but no source I could open marks stress or gives an English-dictionary form (Merriam-Webster and Britannica could not be read; Wikipedia has audio only), so stress on the first syllable is my assumption.",
+      "sources": [
+        { "title": "Wiktionary: द्वारका (Hindi and Sanskrit)", "url": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A4%BE" },
+        { "title": "Wikipedia: Dwarka (spelling and etymology only, audio not heard)", "url": "https://en.wikipedia.org/wiki/Dwarka" }
+      ]
+    },
+    "Samva": {
+      "say": "SAAM-buh",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Samva is this video's spelling of Sanskrit साम्ब (Sāmba, also Samba/Shamba) for Krishna's son; no page I opened gives an IPA or respelling, so SAAM-buh (long a, Hindi b, short final a) is inferred from the Sanskrit spelling and the owner should listen to it.",
+      "sources": [
+        { "title": "Wikipedia: Samba (Krishna's son), spelling only", "url": "https://en.wikipedia.org/wiki/Samba_(Krishna%27s_son)" },
+        { "title": "Wisdom Library: Samba, spelling only", "url": "https://www.wisdomlib.org/definition/samba" }
+      ]
+    }
+  }
+}

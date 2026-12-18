@@ -75,6 +75,9 @@
       "approvedAt": "2026-12-12T18:18:37.900Z",
       "hash": "sha1:166c3c8c6f0a3de52143375af09aa2efe1e8bfff",
       "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-14T22:55:13.946Z"
     }
   },
   "history": [
@@ -197,6 +200,16 @@
       "at": "2026-12-12T20:57:40.513Z",
       "event": "Claude publish run ok ($0.51), claude-sonnet-5-5",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-14T22:55:13.946Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-14T22:55:20.410Z",
+      "event": "marked uploaded 2026-12-14",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -217,5 +230,8 @@
       "file": "music-slavic-score-s4482-77s.wav",
       "approvedAt": "2026-12-12T17:33:51.934Z"
     }
+  },
+  "uploaded": {
+    "date": "2026-12-14"
   }
 }

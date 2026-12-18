@@ -7,6 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, cancelRender, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Theme, Visual } from "../types";
 import { snapProgress, type RunCamera } from "../camera";
+import { HOOK_TEXT_SEC } from "../HookText";
 
 /** A painting with its file (a planned one without src is drawn as a placeholder card by SceneView). */
 export type PaintingVisual = Extract<Visual, { type: "painting" }> & { src: string };
@@ -257,7 +258,7 @@ export const Painting = ({ visual, theme, frames, runOffset, runFrames, fadeIn, 
   return (
     <AbsoluteFill style={{ opacity, backgroundColor: theme.background, overflow: "hidden" }}>
       <Canvas src={visual.src} depth={visual.depth} mask={rp?.mask} width={width} height={height} cam={cam} flicker={flicker} sweep={sweep} ripple={ripple} />
-      <SceneTitle title={visual.title} caption={visual.caption} theme={theme} position={visual.textPosition} />
+      <SceneTitle title={visual.title} caption={visual.caption} theme={theme} position={visual.textPosition} afterSec={visual.hook ? HOOK_TEXT_SEC : 0} />
     </AbsoluteFill>
   );
 };
@@ -287,11 +288,12 @@ const LABEL_FADE_SEC = 0.6;
  * optional 40 px caption, shown for about 3 s and then faded out. A Sanskrit verse (Devanagari) keeps the
  * larger verse setting and stays for the whole scene, since it is read with the narration.
  */
-export const SceneTitle = ({ title: t, caption: c, theme, position = "top" }: { title?: string; caption?: string; theme: Theme; position?: "top" | "middle" }) => {
-  const f = useCurrentFrame();
+export const SceneTitle = ({ title: t, caption: c, theme, position = "top", afterSec = 0 }: { title?: string; caption?: string; theme: Theme; position?: "top" | "middle"; afterSec?: number }) => {
   const { fps } = useVideoConfig();
+  // v3.1: on the first scene the label waits for the screen hook (afterSec = HOOK_TEXT_SEC), then shows as usual
+  const f = useCurrentFrame() - Math.round(afterSec * fps);
   const title = keepDanda(t), caption = keepDanda(c);
-  if (!title && !caption) return null;
+  if ((!title && !caption) || f < 0) return null;
   const verse = DEVANAGARI.test(`${title ?? ""}${caption ?? ""}`);
   const holdF = LABEL_HOLD_SEC * fps;
   const textIn = interpolate(f, [6, 20], [0, 1], clamp) * (verse ? 1 : interpolate(f, [holdF, holdF + LABEL_FADE_SEC * fps], [1, 0], clamp));

@@ -1,0 +1,517 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Markandeya: The Doomsday Witness",
+    "slug": "markandeya-pralaya",
+    "niche": "gods-doomsday",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0d0b0a",
+    "text": "#ece4d8",
+    "accent": "#e0662a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f2b544",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/markandeya-pralaya/music-hindu-score-s593-56s-loop.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.1,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1,
+    "musicLoop": true
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "The universe is one dead expanse of water. Only the sage Markandeya wanders it.",
+      "durationSec": 6.8,
+      "source": "P1 (hook): the universe is one dead expanse of water; Markandeya alone wanders it — [S1 3.187.19, 3.187.1]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/markandeya-pralaya/clip-scene-1-hook-sage.mp4",
+        "clipSec": 13.542,
+        "fit": "stretch",
+        "endSrc": "assets/markandeya-pralaya/scene-2-far-banyan.png",
+        "lead": {
+          "src": "assets/markandeya-pralaya/scene-1-hook-sage.png",
+          "depth": "assets/markandeya-pralaya/scene-1-hook-sage.depth.png",
+          "dolly": {
+            "x": 0.33,
+            "y": 0.2
+          }
+        },
+        "seam": 7.6,
+        "sfx": [
+          {
+            "sound": "wind-2",
+            "volume": 0.2
+          }
+        ],
+        "hook": "A child survived the end",
+        "snap": {
+          "word": "dead",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-sage",
+          "brief": "The doom itself at full strength, and the cover frame: the opener is a FACE. Ash and ember. Camera at water level, very close, on Markandeya's face filling the upper two thirds of the frame: an old gaunt ascetic (design choice: the text gives no looks) with long white matted hair and a long white beard, hollow cheeks, deep-lined brow, eyes ember-lit and red-rimmed, hollow with grief and exhaustion, looking straight into the lens. Waist-deep in black water, bare-chested, a torn ash-grey bark wrap at his waist; his right arm reaches out ahead of him, low and to the right of the frame, feeling for something that is not there (the swing bridge starts from this arm), exactly two arms. Behind him a near-black ash sky with no sun, moon or stars (the text says the firmament itself has ceased to exist), one thin ember-orange line along the far horizon from the last of the fire, and a cold bone-white light that comes from no source and lies on the water. The sea is black with no shore and no object on it: no tree, no wreck, no creature, no body. Rings spread from his body. The bottom fifth holds only black water. Fact: the universe is one dead expanse of water, every mobile and immobile creature is destroyed, the firmament has ceased to exist, and Markandeya alone wanders in affliction [S1 3.187.19]. Design choices, flagged: his looks, the ember line, that he wades (the text says only that he wanders over the water). Object rule: nothing floats; only water, spray, his hair, beard and wrap move. This is the picture the video loops back to.",
+          "figures": [
+            "Markandeya"
+          ],
+          "clip": true,
+          "opener": "face",
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "swing",
+            "from": "Markandeya's reaching arm and open hand swing across the lens like a wipe, then clear",
+            "to": "the far banyan's crown with one small pale glow at its heart, large in the upper half of the frame"
+          },
+          "animate": "Take 1, painting 1: the camera holds close on his face, which hardly moves (only his lips, a slow blink, hair and beard stirring); black water rings round him, embers pulse on the horizon. Then his reaching arm swings across the lens as a wipe and the camera sweeps on over the water to a far banyan with a small pale glow in its crown (painting 2), no cut, one continuous shot."
+        }
+      }
+    },
+    {
+      "id": "tree",
+      "narration": "But he is not alone. Someone sits in a tree.",
+      "durationSec": 5,
+      "source": "P2 (re-hook): in the waters he sees a vast banyan and, on a far bough, a boy — [S1 3.187.19-3.187.20]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/markandeya-pralaya/clip-scene-1-hook-sage.mp4",
+        "clipSec": 13.542,
+        "fit": "stretch",
+        "endSrc": "assets/markandeya-pralaya/scene-3-suns.png",
+        "lead": {
+          "src": "assets/markandeya-pralaya/scene-2-far-banyan.png",
+          "depth": "assets/markandeya-pralaya/scene-2-far-banyan.depth.png",
+          "dolly": {
+            "x": 0.52,
+            "y": 0.18
+          }
+        },
+        "seam": 12.458,
+        "sfx": [
+          {
+            "sound": "wind-2",
+            "volume": 0.2
+          }
+        ],
+        "snap": {
+          "word": "sits",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-far-banyan",
+          "brief": "The first sight of the boy, far away: a small figure, not yet a face. Ash and ember: a flat black sea under an ash sky, one thin ember line at the horizon. Camera at water level, looking out across the swell. In the upper centre a vast banyan tree stands in the water, its huge crown spreading across the top of the frame, aerial roots hanging into the sea (the text: a vast and wide-extending banian tree, S1 3.187.19). On a far bough at the heart of the crown, a small seated child-shaped silhouette on a pale conch seat, lit by a soft pale-gold glow that is the only warm light in the picture and that lies on the leaves and the water below; the glow is large and round in the frame (the match from the swing bridge; the next bridge starts from it). The figure is tiny and distant, no detail of face. In the lower left Markandeya (the same old sage as painting 1), small, seen from behind, wading waist-deep toward the tree, one hand raised toward it, exactly two arms. His head sits above the bottom fifth, which holds only black water. Fact: some time after, in the expanse of waters he beholds a vast banyan, and on a far-extended bough a boy seated on a conch; wonder fills his heart [S1 3.187.19-3.187.20]. Design choices, flagged: the distance, the silhouette, the pale glow. Object rule: tree and bough stay fixed; only leaves, roots' drips, water, hair and the glow's light move.",
+          "figures": [
+            "Markandeya"
+          ],
+          "clip": true,
+          "transition": "doorway",
+          "bridge": {
+            "kind": "element",
+            "from": "the pale glow in the banyan's crown flares to white and fills the whole frame",
+            "to": "a white-hot sun disc, large at the top of the frame, in a black-red sky"
+          },
+          "animate": "Take 1, painting 2: the camera arcs low over the water toward the banyan, brisk, the sage a still shape, leaves stirring, the small seated glow breathing. Then the glow flares to white and fills the frame, and out of the white a blazing sun disc burns in a black-red sky, the take's hand-over to painting 3, no cut."
+        },
+        "from": 7.6
+      }
+    },
+    {
+      "id": "suns",
+      "narration": "Earlier, seven blazing suns drink the seas. Fire burns the gods.",
+      "durationSec": 5.5,
+      "source": "P3: seven blazing Suns drink up the waters of rivers and seas; the fire Samvartaka consumes the gods — [S1 3.187.15-3.187.16]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/markandeya-pralaya/clip-scene-3-suns-v2.mp4",
+        "clipSec": 13.542,
+        "fit": "stretch",
+        "endSrc": "assets/markandeya-pralaya/scene-4-flood.png",
+        "lead": {
+          "src": "assets/markandeya-pralaya/scene-3-suns.png",
+          "depth": "assets/markandeya-pralaya/scene-3-suns.depth.png",
+          "dolly": {
+            "x": 0.55,
+            "y": 0.1
+          }
+        },
+        "seam": 6.6,
+        "sfx": [
+          {
+            "sound": "fire-2",
+            "volume": 0.35
+          },
+          {
+            "sound": "wind-howl-4",
+            "volume": 0.2
+          },
+          {
+            "sound": "boom-2",
+            "word": "Fire",
+            "volume": 0.45
+          }
+        ],
+        "title": "THE END OF AN AGE",
+        "snap": {
+          "word": "drink",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-suns",
+          "brief": "The end of the age that came before the flood. Ash and ember. Camera low on a cracked, ash-grey river bed in the foreground, looking up and out, with a dry sea floor beyond and only a few last pools boiling away in white steam. In a black-red sky seven blazing Suns hang in a great curve, each a white-hot disc with a molten-gold halo, the nearest at the top of the frame and by far the largest (the match from painting 2's flare, large), the others dwindling along the arc. Along the horizon a wall of fire, the fire Samvartaka, races across the dried land, its flames bent flat by a hurricane wind; inside it, black silhouettes of tall crowned gods with arms raised, no faces and no wounds shown (restraint, and respect for the gods), burning and consumed. The foreground is bare cracked earth, a few withered ash-white trees, stones. No people. Everything important sits above the bottom fifth, which holds only cracked earth. Fact: seven blazing Suns appear and drink up all the waters of rivers and seas; the fire Samvartaka, driven by the wind, consumes the gods, Asuras, Yakshas and Snakes [S1 3.187.15-3.187.16]. Left out (not in the script): the drought, the Asuras, Yakshas and Snakes. Design choices, flagged: the arc of Suns, the silhouettes of the gods, the riverbed view. Object rule: nothing moves except flames, steam, heat shimmer, dust and the Suns' light.",
+          "figures": [],
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "element",
+            "from": "the wind-driven wall of the fire Samvartaka races at the lens and its flames fill the whole frame, then its black smoke rolls up over them",
+            "to": "a round, pale, lightning-lit hollow at the heart of a thunderhead, large in the top half of the frame"
+          },
+          "animate": "the camera pushes in low over the cracked bed, brisk, the Suns flaring, pools flashing to steam, the gods' silhouettes burning in the wall of fire. Then the wind drives the fire Samvartaka at the camera: its flames fill the frame, black smoke rolls up over them into storm cloud, and the camera rises into the lightning-lit heart of a thunderhead (painting 4), no cut."
+        },
+        "blend": 0.5
+      }
+    },
+    {
+      "id": "flood",
+      "narration": "Clouds like elephants rain for twelve years. The Earth sinks.",
+      "durationSec": 5,
+      "source": "P4: clouds like herds of elephants, wreathed in lightning, rain for twelve years; the Earth sinks under the flood — [S1 3.187.16-3.187.18]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/markandeya-pralaya/clip-scene-3-suns-v2.mp4",
+        "clipSec": 13.542,
+        "fit": "stretch",
+        "endSrc": "assets/markandeya-pralaya/scene-5-boy.png",
+        "lead": {
+          "src": "assets/markandeya-pralaya/scene-4-flood.png",
+          "depth": "assets/markandeya-pralaya/scene-4-flood.depth.png",
+          "dolly": {
+            "x": 0.65,
+            "y": 0.1
+          }
+        },
+        "seam": 11.75,
+        "sfx": [
+          {
+            "sound": "rain-3",
+            "volume": 0.4
+          },
+          {
+            "sound": "waves-2",
+            "volume": 0.3
+          },
+          {
+            "sound": "thunder-2",
+            "word": "rain",
+            "volume": 0.5
+          },
+          {
+            "sound": "rockslide-3",
+            "word": "Earth",
+            "volume": 0.45
+          }
+        ],
+        "snap": {
+          "word": "rain",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-flood",
+          "brief": "The great rain after the fire. Ash and ember cooling to steel and black. Camera high, looking down a long scorched land that the flood is taking. Filling the whole sky above: huge dark clouds piled like herds of elephants (bulk shoulders, trunk-like curls, tusk-like shafts of cloud: design choice for the shape), wreathed in lightning that lights their edges, pouring slanting sheets of rain; at the top of the frame one round, pale, lightning-lit hollow at the heart of the nearest thunderhead, large (the match from painting 3). Below, the burnt ground is drowning: brown-black water rises over it from every side, the last red embers of the quenched fire hissing in white steam, a mountain splitting apart with boulders sliding into the water. In the foreground a huge black wave of the ocean, overstepping its shores, rolls toward the camera (the element bridge starts here). No people, no gods. Everything above the bottom fifth, which holds only black water and rain. Fact: clouds like herds of elephants, wreathed in lightning, flood the earth, quench the fire and shower for twelve years; the ocean oversteps its continents, the mountains sunder in fragments, and the Earth sinks under the increasing flood [S1 3.187.16-3.187.18]. Design choices, flagged: the elephant shapes, the camera. Object rule: rocks fall and water rises only as the flood moves them.",
+          "figures": [],
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the flood's last great black wave rolls up to the lens and fills the frame",
+            "to": "the black swell's surface large across the lower half of the frame, a long flat wave settling to a dead sea"
+          },
+          "animate": "Take 2, painting 4: the camera cranes down through the thunderhead's hollow, brisk, lightning forking, rain hammering, the mountain cracking into the rising water. Then the huge black wave rolls up to the lens, fills the frame and settles into the long flat swell of a dead sea at the foot of a banyan (painting 5), no cut."
+        },
+        "from": 6.6
+      }
+    },
+    {
+      "id": "banyan",
+      "narration": "A boy sits on a far banyan bough. He invites the tired sage inside him.",
+      "durationSec": 7.3,
+      "source": "P5: a boy sits on a far banyan bough; he invites the tired sage to rest inside his body — [S1 3.187.19-3.187.21]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/markandeya-pralaya/clip-scene-5-boy.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/markandeya-pralaya/scene-6-inside.png",
+        "lead": {
+          "src": "assets/markandeya-pralaya/scene-5-boy.png",
+          "depth": "assets/markandeya-pralaya/scene-5-boy.depth.png",
+          "dolly": {
+            "x": 0.58,
+            "y": 0.12
+          }
+        },
+        "seam": 7.3,
+        "sfx": [
+          {
+            "sound": "wind-3",
+            "volume": 0.2
+          },
+          {
+            "sound": "shimmer",
+            "word": "invites",
+            "volume": 0.4
+          }
+        ],
+        "snap": {
+          "word": "invites",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-boy",
+          "brief": "The wonder in the dark: the boy, close enough to see now. Ash and ember: a black sea, an ash sky, and the only light in the world, a soft blazing effulgence from the boy. Camera at water level, a little below the bough, looking up; the long flat dead-sea swell fills the lower half (the match from painting 4, large). A vast banyan stands in the water, its crown spreading across the top of the frame, aerial roots hanging into the sea. On a far bough, in the upper centre, sits Narayana as a boy (new sheet: about seven years old, skin the deep blue-grey hue of the Atasi flower, large eyes like lotus petals, a face fair and luminous as the moon, the Sreevatsa mark on his chest, yellow robes, black hair in a small topknot, exactly two arms, no crown, no weapon), on a white conch-shell seat laid with a celestial bed of pale silk fixed to the bough (the translation's wording, S1 3.187.19-20; flagged). His calm face is turned to the sage; one hand is open toward him in invitation, the other lies on his knee; his mouth is closed and gently smiling (its opening is the next bridge). In the lower left Markandeya (the same old sage) wades waist-deep, seen from behind and the side, one hand against his chest, his face lifted in wonder, exactly two arms. The boy's light falls gold-white on the bark, the water and the sage. Faces above the bottom fifth, which holds only light on black water. Fact: on a far bough, on a celestial bed, a boy with a face fair as the lotus or the moon, lotus-petal eyes, the lustre of the Atasi flower, the mark of Sreevatsa; the boy invites the fatigued sage to rest within his body [S1 3.187.19-3.187.21]. Design choices, flagged: the boy's age, hair and the robes at this first close sighting (the text gives yellow robes at the second, 3.187.27), the conch seat, the camera. The boy is a god (Narayana, in the text Krishna as Janardana): paint him with respect. Object rule: the tree and bough stay fixed; only light, leaves, drips, water, hair and cloth move.",
+          "figures": [
+            "Narayana",
+            "Markandeya"
+          ],
+          "clip": true,
+          "transition": "doorway",
+          "bridge": {
+            "kind": "shape",
+            "from": "the boy's mouth opens and its dark round fills the frame as the camera dives in",
+            "to": "a huge dark round arch edged in pale light at the top of the frame, the same mouth seen from inside"
+          },
+          "animate": "Take 3, painting 5: the camera pushes up from the swell toward the bough, brisk; the boy hardly moves (his open hand lifts a little, his lips part), the sage bows his head, leaves stir, his light pulses. Then the camera dives into his open mouth, a dark round, which becomes a huge arch seen from inside over a glowing world (painting 6), no cut."
+        },
+        "from": 0.042,
+        "blend": 0.5
+      }
+    },
+    {
+      "id": "inside",
+      "narration": "Inside the boy is the whole earth: cities, rivers, sun, moon, every god.",
+      "durationSec": 6.4,
+      "source": "P6 (the reversal): inside the boy are the whole earth, cities and kingdoms, the Ganga and the Yamuna, the sun and moon, all the gods — [S1 3.187.22-3.187.26]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/markandeya-pralaya/clip-scene-5-boy.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/markandeya-pralaya/scene-7-gust.png",
+        "lead": {
+          "src": "assets/markandeya-pralaya/scene-6-inside.png",
+          "depth": "assets/markandeya-pralaya/scene-6-inside.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.55
+          }
+        },
+        "seam": 12.333,
+        "sfx": [
+          {
+            "sound": "birds-3",
+            "volume": 0.25
+          },
+          {
+            "sound": "river-4",
+            "volume": 0.25
+          }
+        ],
+        "title": "INSIDE THE BOY",
+        "snap": {
+          "word": "whole",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-inside",
+          "brief": "The reversal, the only colour in the video: the whole world inside him. Camera inside, high, looking out over a vast living land. At the very top of the frame a huge dark round arch edged in pale light, the boy's open mouth seen from inside (the shape bridge lands here), and under it a sky with a golden sun and a pale moon together (S1 3.187.23). Below: two long silver-blue rivers (the Ganga and the Yamuna) winding through green-gold plains to a bright ocean at the edge; white-walled cities and kingdoms with spires and smoke; snow-covered Himavat on the left and the golden peaks of Meru in the distance; forests with lions, tigers, boars and elephants; on the clouds in the upper sky a host of small gods in gold with their chief on a white elephant (Sakra, S1 3.187.25); small figures at sacrifices, ploughing and tending fires in the plains (S1 3.187.23). In the lower middle, above the bottom fifth, Markandeya, small, the same old sage, stands on the river bank with one hand shading his eyes, awestruck, exactly two arms. Fact: inside the boy's stomach he beholds the whole earth with cities and kingdoms, the rivers, the ocean, the sun and the moon, the earth with woods, the Brahmanas at sacrifices, Himavat, Meru, the animals and the whole tribe of gods [S1 3.187.22-3.187.25]. Left out: most rivers and mountains by name, the Asuras and Daityas. Design choices, flagged: the arch, the composition, the host on the clouds. Object rule: the land stays fixed; only water, smoke, animals, people, clouds and light move.",
+          "figures": [
+            "Markandeya"
+          ],
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "element",
+            "from": "a great gust of white wind, dust and cloud rushes down from the arch through the inner world and fills the frame",
+            "to": "the same white wind-rush, large across the frame, tearing past the sage's wind-whipped face"
+          },
+          "animate": "Take 3, painting 6: the camera crane-rises and arcs a quarter-orbit over the glowing land, brisk; the sage hardly moves (his hand shading his eyes), rivers glitter, smoke curls, clouds and the sun cross the sky. Then a great gust of white wind rushes down from the arch and fills the frame, clearing onto the sage in the wind (painting 7), no cut."
+        },
+        "from": 7.3
+      }
+    },
+    {
+      "id": "gust",
+      "narration": "For centuries Markandeya wanders there. A gust blows him out.",
+      "durationSec": 5,
+      "source": "P7: many centuries inside the boy, never finding the limits of his body; a gust of wind blows him out of the mouth — [S1 3.187.26]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/markandeya-pralaya/clip-scene-7-gust.mp4",
+        "clipSec": 12.209,
+        "fit": "stretch",
+        "endSrc": "assets/markandeya-pralaya/scene-8-narayana.png",
+        "lead": {
+          "src": "assets/markandeya-pralaya/scene-7-gust.png",
+          "depth": "assets/markandeya-pralaya/scene-7-gust.depth.png",
+          "dolly": {
+            "x": 0.28,
+            "y": 0.12
+          }
+        },
+        "seam": 5.7,
+        "sfx": [
+          {
+            "sound": "wind-howl-2",
+            "volume": 0.45
+          },
+          {
+            "sound": "whoosh-2",
+            "word": "gust",
+            "volume": 0.5
+          }
+        ],
+        "snap": {
+          "word": "gust",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-gust",
+          "brief": "Centuries inside the boy, and the moment the wind takes him. Camera close, at the sage's level, on a hill above the inner world's river. Markandeya (the same old sage) fills the upper-middle of the frame in three-quarter view, his face large and clear, grey with age and weariness, eyes wide, mouth open, bracing against a great gust of white wind that rushes across the frame from the left, carrying dust, torn cloud and loosened leaves: his white hair, beard and ash-grey wrap streaming sideways, his staff-less hands thrown up, exactly two arms (the wind rush large, the match from painting 6). Behind him, small and softly lit, the inner world: a silver river, white-walled cities, the sun and moon in one sky, and far above at the top a huge dark round arch edged in pale light, where the wind comes from. The bottom fifth holds only wind-torn grass and dust. Fact: living on fruits he dwells within the boy's body for many centuries, never finding its limits; he seeks the god's protection and is suddenly projected through the open mouth by a gust of wind [S1 3.187.26]. Design choices, flagged: the hill, the view, that the gust starts inside. Object rule: the land stays fixed; only wind, dust, leaves, hair, beard and cloth move.",
+          "figures": [
+            "Markandeya"
+          ],
+          "clip": true,
+          "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "Markandeya's wind-whipped face as the camera pushes into his wide eyes until they fill the frame",
+            "to": "the boy's lotus-petal eyes and calm smiling face, large in the upper centre of the frame"
+          },
+          "animate": "Take 4, painting 7: the camera arcs quickly round the sage as the gust hits, he braces, hair, beard and wrap streaming, dust and cloud tearing past. Then the camera is carried up and out through the arch on the wind and pushes into his wide eyes until they fill the frame, and a second pair of eyes, calm as lotus petals, opens in their place on a child's face in gold light (painting 8), no cut."
+        },
+        "blend": 0.5
+      }
+    },
+    {
+      "id": "smile",
+      "narration": "The boy smiles. \"I am Narayana.\" He creates all things again.",
+      "durationSec": 5.5,
+      "source": "P8 (payoff): the boy smiles and says 'I am Narayana'; he creates all things again — [S1 3.187.27], [S1 3.188.1], [S1 3.188.10-3.188.12]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/markandeya-pralaya/clip-scene-7-gust.mp4",
+        "clipSec": 12.209,
+        "fit": "stretch",
+        "endSrc": "assets/markandeya-pralaya/scene-9-creation.png",
+        "lead": {
+          "src": "assets/markandeya-pralaya/scene-8-narayana.png",
+          "depth": "assets/markandeya-pralaya/scene-8-narayana.depth.png",
+          "dolly": {
+            "x": 0.52,
+            "y": 0.1
+          }
+        },
+        "seam": 10.458,
+        "sfx": [
+          {
+            "sound": "waves-4",
+            "volume": 0.25
+          },
+          {
+            "sound": "bell-3",
+            "word": "Narayana",
+            "volume": 0.4
+          }
+        ],
+        "snap": {
+          "word": "smiles",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "8-narayana",
+          "brief": "The payoff: the boy is a god. Ash and ember again; the boy's light is the only light, and the first thread of gold begins on the water. Camera at water level, a little above the bough, close, on Narayana the boy (same sheet as painting 5), seated on his white conch seat and celestial bed on the far bough of the banyan, now plainly in yellow silk robes with the Sreevatsa mark on his chest, his lotus-petal eyes large and calm in the upper centre of the frame (the face bridge lands here), smiling, mouth slightly open as he speaks, exactly two arms, one hand open as if giving. In the right foreground his yellow silk robe billows hard in the last of the gust, its hem and folds large toward the camera (the cloth bridge starts here). In the lower left Markandeya (the same old sage), soaked, chest-deep in the black water, white hair and beard plastered and streaming, looking up with wonder, exactly two arms. Banyan leaves torn loose by the gust drift down; the water is whipped to spray. A first thread of golden light lies along the far horizon. Faces above the bottom fifth, which holds only spray and black water. Fact: he sees the same Being on the same bough in the form of a boy with the Sreevatsa mark, attired in yellow robes, who smilingly addresses him and says 'I am Narayana'; he sleeps in the form of a boy until Brahma wakes, then creates all things again [S1 3.187.27], [S1 3.188.1], [S1 3.188.10-3.188.12]. Left out: Brahma waking. Design choices, flagged: the golden thread, the close view. The boy is a god: paint him with respect. Object rule: tree and bough stay fixed; only wind, leaves, spray, cloth, hair and light move.",
+          "figures": [
+            "Narayana",
+            "Markandeya"
+          ],
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "cloth",
+            "from": "the boy's yellow silk robe billows across the lens and fills the frame",
+            "to": "a broad sweep of golden-yellow dawn light across the water, large in the lower half of the frame, the robe's yellow turned to dawn"
+          },
+          "animate": "Take 4, painting 8: the camera holds close on the boy's calm face, which hardly moves (his lips as he speaks, a gentle smile), the sage small and still below, spray and leaves falling. Then his yellow robe billows across the lens and fills the frame, and its gold becomes a sweep of dawn light on the water (painting 9), no cut."
+        },
+        "from": 5.7
+      }
+    },
+    {
+      "id": "loop",
+      "narration": "The last man alive was never alone. Ages pass, and once more",
+      "durationSec": 5.9,
+      "source": "P9 (send line and loop): the narrator's reading of stories 7 and 10; the ages turn in cycles, and the line runs into the hook — [S1 3.187.19, 3.187.22-3.187.26, 3.187.5-3.187.6]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/markandeya-pralaya/clip-scene-9-creation.mp4",
+        "clipSec": 7.209,
+        "fit": "stretch",
+        "endSrc": "assets/markandeya-pralaya/scene-1-hook-sage.png",
+        "lead": {
+          "src": "assets/markandeya-pralaya/scene-9-creation.png",
+          "depth": "assets/markandeya-pralaya/scene-9-creation.depth.png",
+          "dolly": {
+            "x": 0.34,
+            "y": 0.2
+          }
+        },
+        "seam": 7.159,
+        "sfx": [
+          {
+            "sound": "birds-5",
+            "volume": 0.3
+          },
+          {
+            "sound": "waves-4",
+            "volume": 0.25
+          }
+        ],
+        "snap": {
+          "word": "alone",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "9-creation",
+          "brief": "The world begins again, and the loop's landing picture: composed to match painting 1 (a face close in the frame, chest-deep in water) so the loop is seamless. Ash and ember lifting into gold. Camera at water level, close, on Markandeya (the same old sage) chest-deep in the water in three-quarter view, his face large in the upper two thirds, lifted and lit gold, eyes wide, wet, wondering, a little of the hollowness gone; his arms rest in the water, exactly two arms. A broad sweep of golden-yellow dawn light runs across the water in the foreground (the match from painting 8's robe, large). Behind him, far back, the banyan stands with its far bough now empty (the boy has vanished, S1 3.188.12), a last gold glow fading on it; at the horizon a golden sun rises through a lifting wall of ash cloud, the sky clearing to pale gold; green land rises from the water with a river, birds lift off the water, a lotus opens on it (the text names the firmament, earth, light, atmosphere, water and every creature, S1 3.188.11; the exact things shown are design choices). Face and sun above the bottom fifth, which holds only golden water. Fact: the Deity vanishes; Markandeya beholds the varied, wondrous creation start into life; the boy stays in his form until Brahma wakes, then creates all creatures, the firmament, the earth, light, the atmosphere and water [S1 3.188.10-3.188.12]. Design choices, flagged: the lotus, the birds, the rising sun, the close view. Object rule: the banyan stays fixed; only light, water, birds, the lotus, hair and beard move. Loop: the last clip lands on painting 1 and the grade turns to night.",
+          "figures": [
+            "Markandeya"
+          ],
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "grade-night",
+          "bridge": {
+            "kind": "face",
+            "from": "Markandeya's gold-lit face as the camera pushes into his wide eyes until they fill the frame",
+            "to": "the same face, hollow and ember-lit in the dark, large in the frame, the painting 1 close-up"
+          },
+          "animate": "Take 5, painting 9: the sun rises and gold light runs across the water; birds lift off, the lotus opens, the sage hardly moves (his breath, his gaze lifting). Then the camera pushes into his wide eyes until they fill the frame, the light drains into ash, and the same face is back in the black sea of painting 1 (the loop), no cut."
+        },
+        "from": 2.917,
+        "blend": 0.5
+      }
+    }
+  ]
+}

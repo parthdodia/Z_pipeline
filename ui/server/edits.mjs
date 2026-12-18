@@ -1,7 +1,7 @@
 // Editing rules (design §6), gates, new ideas, set aside, mark uploaded.
 // Every save keeps a backup; nothing is ever deleted; voiced storyboards are never written, except
-// their music level from the Preview card (setMusicLevel).
-import { renameSync, existsSync, mkdirSync, statSync, readdirSync, rmdirSync } from "node:fs";
+// their music level from the Preview card (setMusicLevel) and the sound effects from its Sounds panel (setSfx).
+import { renameSync, existsSync, mkdirSync, statSync, readdirSync, rmdirSync, unlinkSync } from "node:fs";
 import { join, extname, basename, dirname } from "node:path";
 import { parseScript, schemaErrors, mp4Seconds, planOf, labelProblems, isLabelScene, isUploaded } from "../../scripts/lib.mjs";
 import { getSettings } from "./settings.mjs";
@@ -10,7 +10,7 @@ import {
   abs, exists, readText, readJsonSafe, saveWithBackup, backup, atomicWrite, setSection, setTitle, scriptHash, readScript, hookFix, endingFix,
   scriptRel, ideaRel, sbRel, voicedRel, previewRel, previewMix, previewCurrent, voicedMixHash, fileHash, mtime, listNiches, listDir, paintings, clips, artDir,
   setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax, openNames, namesToLookUp, reuseNicheNameResearch, storyboardDrift, nameResearch, researchFor, handAdded, addedRel, artReadiness, isLegacyVideo,
-  DISCARDED_HEADING,
+  DISCARDED_HEADING, sfxLibrary, lengthInfo,
 } from "./files.mjs";
 import { loadStatus, saveStatus, updateStatus, blank, event, now, statusRel } from "./status.mjs";
 import { evaluate } from "./board.mjs";
@@ -28,7 +28,7 @@ const TRANSITIONS = new Set(["push-eye", "pull-out", "doorway", "match-cut", "cu
 const PICTURE_FIELDS = ["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "fit"];
 // fields that only belong to one picture type; cleared when a scene changes type
 const PAINTING_ONLY = ["depth", "motion", "focus", "parallax", "flicker", "sweep", "ripple"];
-const CLIP_ONLY = ["clipSec", "fit", "seam"];
+const CLIP_ONLY = ["clipSec", "fit", "seam", "from", "to"];
 
 /** Which kind of file this is, and its niche/slug. Anything not listed cannot be saved. */
 export function classify(rel) {
@@ -169,9 +169,11 @@ async function saveStoryboard(slug, body) {
       }
       if (k === "keep") { if (v === true) scene.visual.keep = true; else delete scene.visual.keep; continue; }
       if (k === "seam" && v !== null && v !== "") {
-        const n = Number(v), len = (scene.visual.clipSec ?? 0) - 0.06;
+        // a take's part (owner, 2026-12-16): the seam lies inside its own footage, from `from` to `to`
+        const from = scene.visual.from ?? 0, len = Math.min(scene.visual.to ?? Infinity, (scene.visual.clipSec ?? 0) - 0.06);
+        const n = Number(v);
         if (scene.visual.type !== "clip") throw new HttpError(400, `Scene ${id}: a seam belongs to a clip`);
-        if (!Number.isFinite(n) || n < 0.2 || (len > 0 && n > len - 0.2)) throw new HttpError(400, `seam must be seconds into the clip, 0.2-${len > 0 ? (len - 0.2).toFixed(2) : "?"}`);
+        if (!Number.isFinite(n) || n < from + 0.2 || (len > 0 && n > len - 0.2)) throw new HttpError(400, `seam must be seconds into the clip, ${(from + 0.2).toFixed(2)}-${len > 0 ? (len - 0.2).toFixed(2) : "?"}`);
         scene.visual.seam = Math.round(n * 100) / 100;
         continue;
       }
@@ -182,6 +184,8 @@ async function saveStoryboard(slug, body) {
         const file = String(v).replace(/^assets\/[a-z0-9-]+\//, "");
         if (!/^clip-[\w.-]+\.mp4$/i.test(file)) throw new HttpError(400, "bad clip file");
         if (!exists(`${assetDir}/${file}`)) throw new HttpError(400, `${assetDir}/${file} not found`);
+        // another clip: a take part's window (from, to) belonged to the old file
+        if (scene.visual.src !== `assets/${slug}/${file}`) { delete scene.visual.from; delete scene.visual.to; }
         scene.visual.src = `assets/${slug}/${file}`;
         scene.visual.clipSec = Math.round(mp4Seconds(abs(`${assetDir}/${file}`)) * 1000) / 1000;
         continue;
@@ -249,12 +253,15 @@ function saveMusicChoice(slug, sb, audio) {
   if ("music" in audio) {
     // musicGapVolume was set for the old track and level; drop it so the new one gets the default lift
     delete sb.audio.musicGapVolume;
-    if (audio.music === null || audio.music === "") { delete sb.audio.music; delete sb.audio.musicVolume; what.push("music back to the niche default"); }
+    if (audio.music === null || audio.music === "") { delete sb.audio.music; delete sb.audio.musicVolume; delete sb.audio.musicLoop; what.push("music back to the niche default"); }
     else {
       const file = String(audio.music).replace(/^assets\/[a-z0-9-]+\//, "");
       if (!/^music-[\w.-]+\.(wav|mp3|ogg)$/i.test(file)) throw new HttpError(400, "pick one of this video's music tracks (music-*.wav)");
       if (!exists(`renderer/public/assets/${slug}/${file}`)) throw new HttpError(404, `renderer/public/assets/${slug}/${file} not found`);
       sb.audio.music = `assets/${slug}/${file}`;
+      // v3.1: a loop score (make_score.py --loop, its sidecar says so) plays with no fades, so the replay is seamless
+      if (readJsonSafe(`renderer/public/assets/${slug}/${file.replace(/\.\w+$/, ".json")}`)?.loop) sb.audio.musicLoop = true;
+      else delete sb.audio.musicLoop;
       what.push(`music: ${file}`);
     }
   }
@@ -314,6 +321,76 @@ function setMusicLevel(slug, raw) {
   saveWithBackup(sbRel(slug), JSON.stringify(sb, null, 2) + "\n");
   saveWithBackup(voicedRel(slug), JSON.stringify(voiced, null, 2) + "\n");
   return { changed: level !== old, text: `music level ${old} → ${level} (set at the preview; the final uses it)` };
+}
+
+// ---------- sound effects (owner, 2026-12-14: the Sounds panel under the Preview card) ----------
+const normWord = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
+/** One scene's cues from the panel, checked like validate-storyboard does (a refusal names the problem). */
+function cleanCues(scene, raw, lib) {
+  if (!Array.isArray(raw) || raw.length > 4) throw new HttpError(400, `scene ${scene.id}: 0 to 4 sounds`);
+  if (scene.clip || !["painting", "clip"].includes(scene.visual?.type)) throw new HttpError(400, `scene ${scene.id} has no picture to put sounds under`);
+  const words = new Set(String(scene.narration ?? "").split(/\s+/).map(normWord).filter(Boolean));
+  const beds = new Set();
+  return raw.map((c, i) => {
+    const e = lib.get(String(c?.sound ?? ""));
+    if (!e) throw new HttpError(400, `scene ${scene.id}, sound ${i + 1}: "${c?.sound}" is not in the library`);
+    const cue = { sound: e.id };
+    if (c.word != null && c.word !== "") {
+      if (!words.has(normWord(c.word))) throw new HttpError(400, `scene ${scene.id}: "${c.word}" is not a word of its narration`);
+      cue.word = String(c.word).trim();
+    }
+    if (c.at != null && c.at !== "") {
+      const at = Math.round(Number(c.at) * 100) / 100;
+      if (!(at >= 0 && at <= 30)) throw new HttpError(400, `scene ${scene.id}, ${e.id}: start 0 to 30 s`);
+      if (!cue.word && at >= Number(scene.durationSec ?? 0)) throw new HttpError(400, `scene ${scene.id}, ${e.id}: starts after the scene ends`);
+      if (at > 0) cue.at = at;
+    }
+    if (c.volume != null && c.volume !== "") {
+      const vol = Math.round(Number(c.volume) * 100) / 100;
+      if (!(vol >= 0 && vol <= 1.5)) throw new HttpError(400, `scene ${scene.id}, ${e.id}: volume 0 to 1.5`);
+      cue.volume = vol;
+    }
+    if (e.loop) { if (beds.has(e.id)) throw new HttpError(400, `scene ${scene.id}: ${e.id} listed twice`); beds.add(e.id); }
+    return cue;
+  });
+}
+/**
+ * Saves the panel's sound cues ({ scenes: { <scene id>: cues[] } }, only those scenes change) and/or the overall level
+ * (sfxVolume, 0 to 1, heard live over the preview's separate sound track) into the storyboard, then the voiced
+ * storyboard (the final renders from it). Visual-only: no new voice run. Returns what changed.
+ */
+function setSfx(slug, body) {
+  const sb = readJsonSafe(sbRel(slug));
+  const voiced = readJsonSafe(voicedRel(slug));
+  if (!sb || !voiced) throw new HttpError(409, "Run voice first: no voiced storyboard.");
+  const lib = new Map(sfxLibrary().map((e) => [e.id, e]));
+  const what = [];
+  const edits = body?.scenes && typeof body.scenes === "object" ? Object.entries(body.scenes) : [];
+  for (const [id, raw] of edits) {
+    const vs = voiced.scenes.find((x) => x.id === id), ss = sb.scenes.find((x) => x.id === id);
+    if (!vs || !ss) throw new HttpError(400, `no scene ${id}`);
+    const cues = cleanCues(vs, raw, lib);
+    if (JSON.stringify(cues) === JSON.stringify(vs.visual.sfx ?? [])) continue;
+    for (const s of [vs, ss]) { if (cues.length) s.visual.sfx = cues; else delete s.visual.sfx; }
+    what.push(`scene ${id}: ${cues.length ? cues.map((c) => c.sound).join(", ") : "no sounds"}`);
+  }
+  if (body?.level != null) {
+    const level = Math.round(Number(body.level) * 100) / 100;
+    if (!(level >= 0 && level <= 1)) throw new HttpError(400, "sound-effects level 0 to 1");
+    const old = voiced.audio?.sfxVolume ?? 1;
+    if (level !== old || (sb.audio?.sfxVolume ?? 1) !== level) {
+      for (const o of [sb, voiced]) { o.audio ??= {}; if (level === 1) delete o.audio.sfxVolume; else o.audio.sfxVolume = level; }
+      what.push(`sound-effects level ${old} → ${level}`);
+    }
+  }
+  if (!what.length) return { changed: false, text: "sounds unchanged" };
+  for (const [rel, obj] of [[sbRel(slug), sb], [voicedRel(slug), voiced]]) {
+    const errs = schemaErrors("storyboard.schema.json", obj);
+    if (errs.length) throw new HttpError(422, `Not saved (${rel}): ${errs.slice(0, 3).join("; ")}`);
+  }
+  saveWithBackup(sbRel(slug), JSON.stringify(sb, null, 2) + "\n");
+  saveWithBackup(voicedRel(slug), JSON.stringify(voiced, null, 2) + "\n");
+  return { changed: true, text: `sounds set at the preview: ${what.join("; ")}` };
 }
 
 // ---------- tunes (scripts/music/make_score.py) ----------
@@ -538,6 +615,36 @@ export function startFill(n, slug, ctx) {
 }
 
 /**
+ * Pipeline v3.1 (owner, 2026-12-16): measure a new video's spoken length (make_voice.py --measure) when its
+ * narration changed: after the plan is built and after Update the words. Art waits for it (claude.mjs art check).
+ */
+export function startMeasure(n, slug, ctx) {
+  if (!exists(sbRel(slug)) || !lengthInfo(n, slug)) return;
+  try { enqueue("measure", { slug }, ctx); } catch (e) { if (!/^Already/.test(e.message)) console.error(`measure ${slug}:`, e.message); }
+}
+
+/**
+ * v3.1: when a measurement ends, the video's default score is made as a loop at the measured length, unless the
+ * video already uses a score of its own that is not one (the owner's pick stays) or one of the right length, or the
+ * niche has one series tune (ramayan).
+ */
+export function afterMeasure(job) {
+  const a = job.args ?? {};
+  if (job.command !== "measure" || job.state !== "ok" || !a.slug) return;
+  const sb = readJsonSafe(sbRel(a.slug));
+  const n = sb?.meta?.niche;
+  const L = n ? lengthInfo(n, a.slug) : null;
+  if (!L?.seconds) return;
+  updateStatus(n, a.slug, (st) => event(st, `length measured: ${L.seconds.toFixed(1)} s (cap ${L.cap} s${L.over ? ", over: trim the script before art" : ""})`, "studio"));
+  const inUse = sb.audio?.music ?? "";
+  const own = inUse.startsWith(`assets/${a.slug}/music-`);
+  const side = own ? readJsonSafe(`renderer/public/${inUse.replace(/\.\w+$/, ".json")}`) : null;
+  if (own && !side?.loop) return;                                     // the owner's own pick, not a loop: keep it
+  if (own && Math.abs(Number(side.seconds) - L.seconds) < 0.5) return; // a loop of the right length already
+  try { makeTune(n, a.slug, { auto: true, apply: true }); } catch (e) { console.error("default score:", e.message); }
+}
+
+/**
  * When the storyboard plan run ends (v3.0: no plan gate): the default score (unless the video already uses
  * one of its own, or the niche has one series tune) is made now, as it was at the plan approval.
  */
@@ -547,6 +654,9 @@ export function afterPlan(job) {
   if (!exists(sbRel(a.slug))) return;
   // a video made before v3.0 gets its default score when its plan is approved, as before (gate "storyboard")
   if (readScript(a.niche, a.slug)?.legacy) return;
+  // v3.1: measure the spoken length now, before any art spend; the default score (a loop at that exact length)
+  // is made when the measurement ends (afterMeasure)
+  if (lengthInfo(a.niche, a.slug)) { startMeasure(a.niche, a.slug); return; }
   const inUse = readJsonSafe(sbRel(a.slug))?.audio?.music ?? "";
   if (!inUse.startsWith(`assets/${a.slug}/music-`)) {
     try { makeTune(a.niche, a.slug, { auto: true, apply: true }); } catch (e) { console.error("default score:", e.message); }
@@ -898,6 +1008,12 @@ export async function gate(n, slug, which, body, ctx) {
       if (what.changed && p.approvedAt) { delete p.approvedAt; delete p.hash; event(st, `${what.text}; preview approval cleared (approve again at this level)`); }
       else event(st, what.text);
     }
+    else if (action === "sfx") {
+      if (ctx.jobsFor(slug).running) fail("A job is running for this video; save the sounds when it is done.");
+      const what = setSfx(slug, body);
+      if (what.changed && p.approvedAt) { delete p.approvedAt; delete p.hash; event(st, `${what.text}; preview approval cleared (listen and approve again)`); }
+      else if (what.changed) event(st, what.text);
+    }
     else if (action === "approve") {
       if (!v.ok.voiceOk) fail("The voice run is missing or out of date.");
       if (!previewCurrent(slug)) fail("Render the preview first (it must match the voiced storyboard).");
@@ -1083,6 +1199,11 @@ export function markUploaded(n, slug, body, ctx) {
   const st = v.status;
   st.uploaded = out;
   event(st, `marked uploaded ${date}`);
+  // owner, 2026-12-17: an uploaded video keeps only its FinalCut folder and its art; the preview renders and the
+  // renderer's asset copies go (they slow every render and fill the disk)
+  const cleaned = ctx.jobsFor?.(slug)?.running ? null : cleanAfterUpload(slug);
+  event(st, cleaned ? `cleaned up after upload: ${cleaned.files} files, ${cleaned.mb} MB (previews, renderer assets)`
+    : "not cleaned up after upload: a job was running for this video (mark it uploaded again later, or clean by hand)");
   saveStatus(st);
   const fin = finalFor(slug);
   let indexUpdated = false;
@@ -1103,7 +1224,33 @@ export function markUploaded(n, slug, body, ctx) {
       }
     }
   }
-  return { uploaded: out, indexUpdated };
+  return { uploaded: out, indexUpdated, cleaned };
+}
+
+const MEDIA = new Set([".mp4", ".mov", ".webm", ".wav", ".mp3", ".m4a", ".ogg", ".png", ".jpg", ".jpeg", ".webp"]);
+/**
+ * After upload (owner, 2026-12-17): delete the video's preview renders (out/<slug>-preview*, its render logs) and the
+ * media in its renderer asset folder (copies of the art, voice, music, depth maps). Kept: FinalCut/, art/, and every
+ * text file (storyboards, scripts, music sidecars). To render it again: copy the paintings and clips from art/ back
+ * into the assets and rerun the depth maps, voice and music (archive/README.md).
+ */
+export function cleanAfterUpload(slug) {
+  assertSlug(slug);
+  let files = 0, bytes = 0;
+  const drop = (rel) => { const a = abs(rel); bytes += statSync(a).size; unlinkSync(a); files++; };
+  const outRe = new RegExp(`^${slug.replace(/[-]/g, "\\-")}-(preview(\\.|-music\\.|-sfx\\.)|preview-render\\.log$|final-render\\.log$)`);
+  if (existsSync(abs("out"))) for (const f of readdirSync(abs("out"))) if (outRe.test(f) && statSync(abs(`out/${f}`)).isFile()) drop(`out/${f}`);
+  const walk = (rel) => {
+    if (!existsSync(abs(rel))) return;
+    for (const f of readdirSync(abs(rel))) {
+      const r = `${rel}/${f}`;
+      if (statSync(abs(r)).isDirectory()) { walk(r); if (!readdirSync(abs(r)).length) rmdirSync(abs(r)); }
+      else if (MEDIA.has(extname(f).toLowerCase())) drop(r);
+    }
+  };
+  walk(`renderer/public/assets/${slug}`);
+  if (existsSync(abs(`renderer/public/assets/${slug}`)) && !readdirSync(abs(`renderer/public/assets/${slug}`)).length) rmdirSync(abs(`renderer/public/assets/${slug}`));
+  return { files, mb: Math.round(bytes / 1048576) };
 }
 
 // ---------- results (owner-typed numbers after upload) ----------
@@ -1134,9 +1281,14 @@ export function updateStoryboardFromScript(n, slug, body, ctx) {
     const sb = readJsonSafe(sbRel(slug));
     const byId = new Map(plan.scenes.map((s) => [s.id, s.narration]));
     for (const s of sb.scenes) if (!s.clip && byId.has(s.id)) s.narration = byId.get(s.id);
+    // v3.1: the approved screen hook goes on the first scene too
+    const screenHook = parseScript(abs(scriptRel(n, slug))).screenHook;
+    const first = sb.scenes.find((s) => !s.clip);
+    if (screenHook && first?.visual && ["painting", "clip"].includes(first.visual.type)) first.visual.hook = screenHook;
     saveWithBackup(sbRel(slug), JSON.stringify(sb, null, 2) + "\n");
     if (storyboardDrift(n, slug)) throw new HttpError(500, "The words were put in place but the storyboard still differs from the script; the previous storyboard is in Studio's backups.");
     updateStatus(n, slug, (st) => event(st, `storyboard words updated from the script (${plan.changed.length} scene${plan.changed.length === 1 ? "" : "s"}: ${plan.changed.join(", ")}); run voice again`));
+    startMeasure(n, slug, ctx);
     return { mode, changed: plan.changed };
   }
   if (mode === "remake") {

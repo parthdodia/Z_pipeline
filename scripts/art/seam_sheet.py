@@ -12,6 +12,10 @@ after it, NEXT's). Not the last frame: the clip settles on the next painting for
 The Ragnarok clips (5 s each) turned between 3.1 and 3.9 s: hook 3.25, fetters 3.5, jaws 3.4, surt 3.25 (the
 flash), vigrid 3.9, thor 3.1, vidar 3.2, fire 3.1, green 3.35.
 
+Camera-led takes (owner, 2026-12-16): one 15 s file covers two scenes. The sheet shows the whole take with a NEXT
+tile per part: NEXT 1 is the take's second painting (the first part's seam: the middle of the morph into it,
+about 6-8 s in), NEXT 2 the painting it lands on (the second part's seam, about 13-14 s).
+
 Usage (from the project root):
   .venv/Scripts/python.exe scripts/art/seam_sheet.py storyboards/<slug>.storyboard.json
 Writes art/videos/<slug>/clips/seams/<clip>-seams.jpg (never overwrites a sheet: adds -2, -3 ...) and prints
@@ -57,7 +61,8 @@ def free(path: Path) -> Path:
     return p
 
 
-def sheet(clip: Path, end_png: Path | None, out: Path, fps: float = 24.0):
+def sheet(clip: Path, ends: list, out: Path, fps: float = 24.0):
+    """ends: the paintings the clip turns into, in order (one for a clip, one per part for a take)."""
     with tempfile.TemporaryDirectory() as td:
         fs = frames(clip, Path(td))
         n = len(fs)
@@ -69,16 +74,19 @@ def sheet(clip: Path, end_png: Path | None, out: Path, fps: float = 24.0):
         for t in times:
             i = min(n - 1, int(t * fps))
             tiles.append((f"{t:.1f}s", Image.open(fs[i]).convert("RGB").resize((TW, TH))))
-        if end_png and end_png.exists():
-            tiles.append(("NEXT", Image.open(end_png).convert("RGB").resize((TW, TH))))
+        for k, end_png in enumerate(ends):
+            if end_png and end_png.exists():
+                label = "NEXT" if len(ends) == 1 else f"NEXT {k + 1}"
+                tiles.append((label, Image.open(end_png).convert("RGB").resize((TW, TH))))
     rows = (len(tiles) + COLS - 1) // COLS
     img = Image.new("RGB", (COLS * TW, rows * (TH + 28) + 40), (16, 16, 20))
     d = ImageDraw.Draw(img)
-    d.text((8, 8), f"{clip.name}: pick the middle of the turn into NEXT (seam)", font=font(20), fill=(240, 220, 150))
+    what = "the turn into NEXT (seam)" if len(ends) == 1 else "each turn: into NEXT 1, NEXT 2 ... (one seam per part)"
+    d.text((8, 8), f"{clip.name}: pick the middle of {what}", font=font(20), fill=(240, 220, 150))
     for k, (label, tile) in enumerate(tiles):
         x, y = (k % COLS) * TW, 40 + (k // COLS) * (TH + 28)
         img.paste(tile, (x, y))
-        d.text((x + 6, y + TH + 3), label, font=font(20), fill=(255, 200, 80) if label == "NEXT" else (230, 230, 230))
+        d.text((x + 6, y + TH + 3), label, font=font(20), fill=(255, 200, 80) if label.startswith("NEXT") else (230, 230, 230))
     out.parent.mkdir(parents=True, exist_ok=True)
     out = free(out)
     img.save(out, quality=88)
@@ -91,16 +99,21 @@ def main():
     sb_path = Path(sys.argv[1])
     sb = json.loads(sb_path.read_text(encoding="utf8"))
     slug = sb["meta"]["slug"]
-    seen = set()
+    # a camera-led take (owner, 2026-12-16) is one file shared by two scenes (its parts, `from`): one sheet, a
+    # NEXT tile per part, one seam per part
+    parts = {}
     for s in sb["scenes"]:
         v = s.get("visual") or {}
-        if v.get("type") != "clip" or not v.get("src") or v["src"] in seen:
+        if v.get("type") != "clip" or not v.get("src"):
             continue
-        seen.add(v["src"])
-        clip = PUB / v["src"]
-        end = PUB / v["endSrc"] if v.get("endSrc") else None
-        out = sheet(clip, end, ROOT / "art/videos" / slug / "clips/seams" / f"{clip.stem}-seams.jpg")
-        print(f"{s['id']}: {out.relative_to(ROOT).as_posix()}  (seam now: {v.get('seam', 'none')})")
+        parts.setdefault(v["src"], []).append((s["id"], v))
+    for src, ps in parts.items():
+        clip = PUB / src
+        ends = [PUB / v["endSrc"] if v.get("endSrc") else None for _, v in ps]
+        out = sheet(clip, ends, ROOT / "art/videos" / slug / "clips/seams" / f"{clip.stem}-seams.jpg")
+        for k, (sid, v) in enumerate(ps):
+            nxt = "NEXT" if len(ps) == 1 else f"NEXT {k + 1}"
+            print(f"{sid}: {out.relative_to(ROOT).as_posix()}  ({nxt}; from {v.get('from', 0)}; seam now: {v.get('seam', 'none')})")
 
 
 if __name__ == "__main__":

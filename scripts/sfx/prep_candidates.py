@@ -42,6 +42,11 @@ TARGETS = {
     "water-pour": ("shot", 4, "pitcher-fill"), "door-creak": ("shot", 3, "door-creak"),
     "sword-clash": ("shot", 2.5, "sword-clash"), "crowd": ("bed", 12, None), "crow": ("shot", 3, None),
     "conch": ("shot", 6, None), "elephant": ("shot", 4, None),
+    # Fimbulwinter (owner, 2026-12-14: real recordings only)
+    "wind-howl": ("bed", 14, "wind-howl"), "fire-small": ("bed", 12, "fire-small"), "rumble": ("bed", 12, "rumble"),
+    "boom": ("shot", 3, "boom"), "rockslide": ("shot", 6, "rockslide"), "chain-snap": ("shot", 2.5, "chain-snap"),
+    "war-horn": ("shot", 6, "war-horn"), "whoosh": ("shot", 1.5, "whoosh"),
+    "wolf-growl": ("shot", 4, None),
 }
 FRAME = 0.05  # seconds per level frame
 

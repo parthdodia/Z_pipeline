@@ -1,0 +1,32 @@
+{
+  "target": "birds",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/birds/6-Gentle_breeze_and_birds_singing.wav",
+  "seconds": 14.0,
+  "cut": "loop of 14.0 s from 15.9 s",
+  "source": {
+    "title": "File:Gentle breeze and birds singing.ogg",
+    "query": "birds singing",
+    "rank": 27,
+    "seconds": 32.5,
+    "mb": 0.4,
+    "page": "https://commons.wikimedia.org/wiki/File:Gentle_breeze_and_birds_singing.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Gentle_breeze_and_birds_singing.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "mime": "application/ogg",
+    "licence": "pd",
+    "licenceName": "Public domain",
+    "licenceUrl": null,
+    "pdTemplates": [
+      "PD-Layout",
+      "PD-author",
+      "PD-pdsounds.org"
+    ],
+    "author": "ezwa",
+    "credit": "http://www.pdsounds.org/audio/download/129/wind_and_birds_singing.mp3 PDSounds description: http://www.pdsounds.org/sounds/gentle_breeze_and_birds_singing Transferred by F\u00e6",
+    "description": "Title Gentle breeze with a Blackcap Sylvia atricapilla and a Chaffinch Fringilla coelebs singing Artist ezwa Original mp3 data Length:0:33 minutes (512.7 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Ambience, Birds, Birdsong, Breeze, Countryside, Garden, Wind Type Natural PDSounds record number",
+    "target": "birds",
+    "file": "Gentle_breeze_and_birds_singing.ogg",
+    "downloadedAt": "2026-12-11T03:53:27.277Z",
+    "sha256": "399c31051dfe42f5f5af4bb2334b16aee9263ceaf594158654fa6f06d036d483"
+  }
+}

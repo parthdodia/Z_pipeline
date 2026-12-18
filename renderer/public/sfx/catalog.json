@@ -5,6 +5,18 @@
       "file": "sfx/rain.wav",
       "loop": true,
       "seconds": 12.0,
+      "family": "rain",
+      "loudness": -20.2,
+      "gain": 0.767,
+      "character": {
+        "brightness": 5499,
+        "motion": 0.6,
+        "low": 0.11,
+        "words": [
+          "bright",
+          "steady"
+        ]
+      },
       "what": "Steady rain: hiss, ticks on leaves and ground, drops",
       "use": "rain falling in the picture",
       "tags": [
@@ -17,6 +29,18 @@
       "file": "sfx/rain-light.wav",
       "loop": true,
       "seconds": 12.0,
+      "family": "rain-light",
+      "loudness": -19.6,
+      "gain": 0.716,
+      "character": {
+        "brightness": 5834,
+        "motion": 0.6,
+        "low": 0.0,
+        "words": [
+          "bright",
+          "steady"
+        ]
+      },
       "what": "Light rain and dripping",
       "use": "rain easing, dripping reeds or eaves",
       "tags": [
@@ -28,52 +52,116 @@
       "file": "sfx/wind.wav",
       "loop": true,
       "seconds": 14.0,
-      "what": "Wind in gusts, rising and falling",
+      "family": "wind",
+      "loudness": -22.3,
+      "gain": 0.977,
+      "character": {
+        "brightness": 3337,
+        "motion": 0.6,
+        "low": 0.26,
+        "words": [
+          "mid",
+          "steady"
+        ]
+      },
+      "what": "Wind in gusts, rising and falling (recorded: mountain wind heavy strong gusts Swiss Alps.flac)",
       "use": "outdoors, cloth or grass moving, open land",
       "tags": [
         "weather"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by kyles, https://freesound.org/people/kyles/sounds/454092/",
+      "recorded": true
     },
     "wind-howl": {
       "file": "sfx/wind-howl.wav",
       "loop": true,
       "seconds": 14.0,
-      "what": "Howling, whistling wind",
+      "family": "wind-howl",
+      "loudness": -23.9,
+      "gain": 1.175,
+      "character": {
+        "brightness": 4476,
+        "motion": 1.2,
+        "low": 0.71,
+        "words": [
+          "mid",
+          "shifting"
+        ]
+      },
+      "what": "Howling, whistling wind (recorded: Howling winter storm ambient sounds)",
       "use": "storms, mountains, a cold or eerie night",
       "tags": [
         "weather",
         "eerie"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by DBlover, https://freesound.org/people/DBlover/sounds/505999/",
+      "recorded": true
     },
     "fire": {
       "file": "sfx/fire.wav",
       "loop": true,
       "seconds": 12.0,
-      "what": "A fire burning: low roar, crackles, pops",
+      "family": "fire",
+      "loudness": -21.6,
+      "gain": 0.902,
+      "character": {
+        "brightness": 3388,
+        "motion": 0.6,
+        "low": 0.05,
+        "words": [
+          "mid",
+          "steady"
+        ]
+      },
+      "what": "A fire burning: low roar, crackles, pops (recorded: fire crackles)",
       "use": "a hearth, a campfire, a burning hut, torches",
       "tags": [
         "fire"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by florianreichelt, https://freesound.org/people/florianreichelt/sounds/563766/",
+      "recorded": true
     },
     "fire-small": {
       "file": "sfx/fire-small.wav",
       "loop": true,
       "seconds": 12.0,
-      "what": "A small flame: soft hiss and rare crackles",
+      "family": "fire-small",
+      "loudness": -24.0,
+      "gain": 1.189,
+      "character": {
+        "brightness": 5530,
+        "motion": 1.5,
+        "low": 0.67,
+        "words": [
+          "bright",
+          "shifting"
+        ]
+      },
+      "what": "A small flame: soft hiss and rare crackles (recorded: campfire fire small very little flame sound nice real chunky crackly texture.flac)",
       "use": "an oil lamp, a candle, embers",
       "tags": [
         "fire",
         "interior"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by kyles, https://freesound.org/people/kyles/sounds/637344/",
+      "recorded": true
     },
     "river": {
       "file": "sfx/river.wav",
       "loop": true,
       "seconds": 12.0,
+      "family": "river",
+      "loudness": -22.5,
+      "gain": 1.0,
+      "character": {
+        "brightness": 3442,
+        "motion": 0.9,
+        "low": 0.3,
+        "words": [
+          "mid",
+          "steady"
+        ]
+      },
       "what": "Flowing river with gurgles",
       "use": "a river or stream in the picture",
       "tags": [
@@ -85,17 +173,42 @@
       "file": "sfx/waves.wav",
       "loop": true,
       "seconds": 12.0,
-      "what": "Sea waves breaking and retreating",
+      "family": "waves",
+      "loudness": -22.5,
+      "gain": 1.0,
+      "character": {
+        "brightness": 2418,
+        "motion": 2.7,
+        "low": 0.24,
+        "words": [
+          "mid",
+          "shifting"
+        ]
+      },
+      "what": "Sea waves breaking and retreating (recorded: Waves Crashing Against Wall/Breakwater.wav)",
       "use": "a sea shore",
       "tags": [
         "water"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Ali_6868, https://freesound.org/people/Ali_6868/sounds/384359/",
+      "recorded": true
     },
     "night": {
       "file": "sfx/night.wav",
       "loop": true,
       "seconds": 12.0,
+      "family": "night",
+      "loudness": -19.7,
+      "gain": 0.724,
+      "character": {
+        "brightness": 265,
+        "motion": 0.8,
+        "low": 0.24,
+        "words": [
+          "dark",
+          "steady"
+        ]
+      },
       "what": "Night insects (crickets) and still air",
       "use": "outdoors at night, no rain",
       "tags": [
@@ -107,17 +220,43 @@
       "file": "sfx/birds.wav",
       "loop": true,
       "seconds": 14.0,
-      "what": "Birdsong, near and far",
+      "family": "birds",
+      "loudness": -19.5,
+      "gain": 0.708,
+      "character": {
+        "brightness": 4442,
+        "motion": 1.7,
+        "low": 0.11,
+        "words": [
+          "mid",
+          "shifting"
+        ]
+      },
+      "what": "Birdsong, near and far (recorded: Birds singing, Dawn chorus)",
       "use": "dawn or day outdoors, a forest or garden",
       "tags": [
         "day"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by SamsterBirdies, https://freesound.org/people/SamsterBirdies/sounds/578523/",
+      "recorded": true
     },
     "room-night": {
       "file": "sfx/room-night.wav",
       "loop": true,
       "seconds": 12.0,
+      "family": "room-night",
+      "loudness": -25.3,
+      "gain": 1.38,
+      "character": {
+        "brightness": 227,
+        "motion": 0.5,
+        "low": 0.87,
+        "words": [
+          "dark",
+          "steady",
+          "deep"
+        ]
+      },
       "what": "A quiet room at night, faint insects outside",
       "use": "interiors at night (a bedchamber, a hut)",
       "tags": [
@@ -130,17 +269,44 @@
       "file": "sfx/rumble.wav",
       "loop": true,
       "seconds": 12.0,
-      "what": "Low earth rumble, a drone of dread",
+      "family": "rumble",
+      "loudness": -27.7,
+      "gain": 1.82,
+      "character": {
+        "brightness": 226,
+        "motion": 0.8,
+        "low": 0.97,
+        "words": [
+          "dark",
+          "steady",
+          "deep"
+        ]
+      },
+      "what": "Low earth rumble, a drone of dread (recorded: earth rumble.wav)",
       "use": "an earthquake, a looming god, dread",
       "tags": [
         "eerie"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Reitanna, https://freesound.org/people/Reitanna/sounds/217657/",
+      "recorded": true
     },
     "heartbeat": {
       "file": "sfx/heartbeat.wav",
       "loop": true,
       "seconds": 6.0,
+      "family": "heartbeat",
+      "loudness": -25.8,
+      "gain": 1.462,
+      "character": {
+        "brightness": 98,
+        "motion": 19.6,
+        "low": 1.0,
+        "words": [
+          "dark",
+          "surging",
+          "deep"
+        ]
+      },
       "what": "A slow heartbeat, 60 a minute",
       "use": "fear, a death bed, a held breath (end it to show a death)",
       "tags": [
@@ -152,17 +318,43 @@
       "file": "sfx/gallop.wav",
       "loop": true,
       "seconds": 9.0,
-      "what": "A horse galloping on soft wet ground",
+      "family": "gallop",
+      "loudness": -20.1,
+      "gain": 0.759,
+      "character": {
+        "brightness": 5792,
+        "motion": 1.0,
+        "low": 0.1,
+        "words": [
+          "bright",
+          "shifting"
+        ]
+      },
+      "what": "A horse galloping on soft wet ground (recorded: horse_galloping.wav)",
       "use": "a rider or horses at speed",
       "tags": [
         "movement"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by telezon, https://freesound.org/people/telezon/sounds/368583/",
+      "recorded": true
     },
     "chariot": {
       "file": "sfx/chariot.wav",
       "loop": true,
       "seconds": 9.0,
+      "family": "chariot",
+      "loudness": -25.2,
+      "gain": 1.365,
+      "character": {
+        "brightness": 513,
+        "motion": 0.6,
+        "low": 0.86,
+        "words": [
+          "dark",
+          "steady",
+          "deep"
+        ]
+      },
       "what": "A chariot at speed: hooves, wheel rumble, wooden rattle",
       "use": "a chariot driven fast",
       "tags": [
@@ -174,6 +366,18 @@
       "file": "sfx/footsteps.wav",
       "loop": true,
       "seconds": 6.6,
+      "family": "footsteps",
+      "loudness": -23.2,
+      "gain": 1.084,
+      "character": {
+        "brightness": 5211,
+        "motion": 1.8,
+        "low": 0.75,
+        "words": [
+          "bright",
+          "shifting"
+        ]
+      },
       "what": "Footsteps walking on earth",
       "use": "a figure walking",
       "tags": [
@@ -185,6 +389,18 @@
       "file": "sfx/bow-draw.wav",
       "loop": false,
       "seconds": 1.4,
+      "family": "bow-draw",
+      "loudness": -17.6,
+      "gain": 1.135,
+      "hit": 0.021,
+      "character": {
+        "brightness": 3178,
+        "motion": 3.1,
+        "low": 0.02,
+        "words": [
+          "mid"
+        ]
+      },
       "what": "A bow drawn back: the wood creaks",
       "use": "a bow being drawn (put it before the release)",
       "tags": [
@@ -196,6 +412,18 @@
       "file": "sfx/arrow-release.wav",
       "loop": false,
       "seconds": 1.2,
+      "family": "arrow-release",
+      "loudness": -14.4,
+      "gain": 0.785,
+      "hit": 0.0,
+      "character": {
+        "brightness": 2296,
+        "motion": 23.0,
+        "low": 0.03,
+        "words": [
+          "mid"
+        ]
+      },
       "what": "Bowstring twang and the arrow's whoosh",
       "use": "an arrow loosed",
       "tags": [
@@ -207,6 +435,18 @@
       "file": "sfx/arrow-whoosh.wav",
       "loop": false,
       "seconds": 0.6,
+      "family": "arrow-whoosh",
+      "loudness": -13.0,
+      "gain": 0.668,
+      "hit": 0.021,
+      "character": {
+        "brightness": 2523,
+        "motion": 0.0,
+        "low": 0.0,
+        "words": [
+          "mid"
+        ]
+      },
       "what": "An arrow flying past",
       "use": "an arrow in flight",
       "tags": [
@@ -218,6 +458,18 @@
       "file": "sfx/arrow-hit.wav",
       "loop": false,
       "seconds": 0.7,
+      "family": "arrow-hit",
+      "loudness": -24.0,
+      "gain": 2.0,
+      "hit": 0.0,
+      "character": {
+        "brightness": 306,
+        "motion": 0.0,
+        "low": 0.8,
+        "words": [
+          "dark"
+        ]
+      },
       "what": "An arrow striking home: thud and quivering shaft",
       "use": "an arrow hitting (only where the story has it)",
       "tags": [
@@ -228,18 +480,43 @@
     "sword-clash": {
       "file": "sfx/sword-clash.wav",
       "loop": false,
-      "seconds": 2.2,
-      "what": "Blades clashing",
+      "seconds": 0.75,
+      "family": "sword-clash",
+      "loudness": -11.2,
+      "gain": 0.543,
+      "hit": 0.021,
+      "character": {
+        "brightness": 6569,
+        "motion": 0.0,
+        "low": 0.0,
+        "words": [
+          "bright"
+        ]
+      },
+      "what": "Blades clashing (recorded: Epic Sword Clang 2.wav)",
       "use": "a sword or metal weapon striking metal",
       "tags": [
         "weapon"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by ethanchase7744, https://freesound.org/people/ethanchase7744/sounds/439538/",
+      "recorded": true
     },
     "sword-draw": {
       "file": "sfx/sword-draw.wav",
       "loop": false,
       "seconds": 1.1,
+      "family": "sword-draw",
+      "loudness": -16.0,
+      "gain": 0.944,
+      "hit": 0.021,
+      "character": {
+        "brightness": 8183,
+        "motion": 5.6,
+        "low": 0.0,
+        "words": [
+          "bright"
+        ]
+      },
       "what": "A blade drawn from its sheath",
       "use": "a sword drawn",
       "tags": [
@@ -250,29 +527,68 @@
     "thunder": {
       "file": "sfx/thunder.wav",
       "loop": false,
-      "seconds": 6.5,
-      "what": "A thunder crack and rolling rumble",
+      "seconds": 8.0,
+      "family": "thunder",
+      "loudness": -19.8,
+      "gain": 1.462,
+      "hit": 0.075,
+      "character": {
+        "brightness": 1243,
+        "motion": 8.0,
+        "low": 0.37,
+        "words": [
+          "dark"
+        ]
+      },
+      "what": "A thunder crack and rolling rumble (recorded: 2016-10-06 Thunder Crack.wav)",
       "use": "lightning in the picture, a god's anger",
       "tags": [
         "weather"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by kingsrow, https://freesound.org/people/kingsrow/sounds/361772/",
+      "recorded": true
     },
     "boom": {
       "file": "sfx/boom.wav",
       "loop": false,
       "seconds": 3.0,
-      "what": "A deep impact boom",
+      "family": "boom",
+      "loudness": -15.6,
+      "gain": 0.902,
+      "hit": 0.0,
+      "character": {
+        "brightness": 1249,
+        "motion": 3.3,
+        "low": 0.86,
+        "words": [
+          "dark",
+          "deep"
+        ]
+      },
+      "what": "A deep impact boom (recorded: Distant Boom.wav)",
       "use": "a huge fall, a blow that shakes the earth, a reveal",
       "tags": [
         "impact"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Henrythetrain, https://freesound.org/people/Henrythetrain/sounds/142598/",
+      "recorded": true
     },
     "pitcher-fill": {
       "file": "sfx/pitcher-fill.wav",
       "loop": false,
       "seconds": 3.6,
+      "family": "pitcher-fill",
+      "loudness": -15.0,
+      "gain": 0.841,
+      "hit": 0.0,
+      "character": {
+        "brightness": 1805,
+        "motion": 1.0,
+        "low": 0.01,
+        "words": [
+          "mid"
+        ]
+      },
       "what": "A clay pitcher filling under water: rising glugs",
       "use": "a jar, pitcher or pot being filled at water",
       "tags": [
@@ -284,6 +600,18 @@
       "file": "sfx/splash.wav",
       "loop": false,
       "seconds": 1.6,
+      "family": "splash",
+      "loudness": -20.2,
+      "gain": 1.531,
+      "hit": 0.0,
+      "character": {
+        "brightness": 5420,
+        "motion": 10.3,
+        "low": 0.03,
+        "words": [
+          "bright"
+        ]
+      },
       "what": "A splash into water",
       "use": "something or someone entering water",
       "tags": [
@@ -295,6 +623,18 @@
       "file": "sfx/bell.wav",
       "loop": false,
       "seconds": 7.0,
+      "family": "bell",
+      "loudness": -14.9,
+      "gain": 0.832,
+      "hit": 0.0,
+      "character": {
+        "brightness": 354,
+        "motion": 6.6,
+        "low": 0.03,
+        "words": [
+          "dark"
+        ]
+      },
       "what": "A temple bell struck once",
       "use": "a temple, a ritual, a solemn moment",
       "tags": [
@@ -306,6 +646,18 @@
       "file": "sfx/door-creak.wav",
       "loop": false,
       "seconds": 2.0,
+      "family": "door-creak",
+      "loudness": -17.6,
+      "gain": 1.135,
+      "hit": 0.048,
+      "character": {
+        "brightness": 1462,
+        "motion": 3.8,
+        "low": 0.04,
+        "words": [
+          "dark"
+        ]
+      },
       "what": "A wooden door creaking open",
       "use": "a door or gate opening",
       "tags": [
@@ -316,24 +668,1584 @@
     "whoosh": {
       "file": "sfx/whoosh.wav",
       "loop": false,
-      "seconds": 1.0,
-      "what": "A soft passing whoosh",
+      "seconds": 0.45,
+      "family": "whoosh",
+      "loudness": -17.2,
+      "gain": 1.084,
+      "hit": 0.021,
+      "character": {
+        "brightness": 2206,
+        "motion": 0.0,
+        "low": 0.01,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "A soft passing whoosh (recorded: Swosh swoosh whoosh air sound, free, high quality)",
       "use": "a fast movement past the camera, a leap",
       "tags": [
         "movement"
       ],
-      "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by qubodup, https://freesound.org/people/qubodup/sounds/60026/",
+      "recorded": true
     },
     "shimmer": {
       "file": "sfx/shimmer.wav",
       "loop": false,
       "seconds": 3.0,
+      "family": "shimmer",
+      "loudness": -11.2,
+      "gain": 0.543,
+      "hit": 0.128,
+      "character": {
+        "brightness": 8600,
+        "motion": 8.3,
+        "low": 0.0,
+        "words": [
+          "bright"
+        ]
+      },
       "what": "A magical shimmer of high bells",
       "use": "magic, a divine appearance, an enchantment",
       "tags": [
         "magic"
       ],
       "license": "Own work: synthesized in code by scripts/sfx/make_sfx.py (no recordings or samples)."
+    },
+    "war-horn": {
+      "file": "sfx/war-horn.wav",
+      "loop": false,
+      "seconds": 4.5,
+      "family": "war-horn",
+      "loudness": -12.2,
+      "gain": 0.61,
+      "hit": 0.053,
+      "character": {
+        "brightness": 1249,
+        "motion": 5.3,
+        "low": 0.0,
+        "words": [
+          "dark"
+        ]
+      },
+      "what": "A great war horn blown once, ringing out (recorded: Battle_horn_1.wav)",
+      "use": "a horn blown in the picture (Heimdall's Gjallarhorn, a call to battle)",
+      "tags": [
+        "ritual",
+        "weapon"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by kirmm, https://freesound.org/people/kirmm/sounds/392180/",
+      "recorded": true
+    },
+    "chain-snap": {
+      "file": "sfx/chain-snap.wav",
+      "loop": false,
+      "seconds": 1.05,
+      "family": "chain-snap",
+      "loudness": -17.1,
+      "gain": 1.072,
+      "hit": 0.053,
+      "character": {
+        "brightness": 12068,
+        "motion": 5.6,
+        "low": 0.09,
+        "words": [
+          "bright"
+        ]
+      },
+      "what": "An iron chain strained until it snaps, links rattling down (recorded: chains_drop)",
+      "use": "a chain, fetter or bond breaking",
+      "tags": [
+        "impact",
+        "metal"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by C_Sander, https://freesound.org/people/C_Sander/sounds/733599/",
+      "recorded": true
+    },
+    "rockslide": {
+      "file": "sfx/rockslide.wav",
+      "loop": false,
+      "seconds": 4.65,
+      "family": "rockslide",
+      "loudness": -24.6,
+      "gain": 2.0,
+      "hit": 0.021,
+      "character": {
+        "brightness": 2830,
+        "motion": 6.6,
+        "low": 0.14,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "A mountainside cracking and toppling: crack, boom, rocks tumbling (recorded: rockfall2a.wav)",
+      "use": "mountains toppling, a cliff or wall collapsing, an avalanche of rock",
+      "tags": [
+        "impact"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by AlanCat, https://freesound.org/people/AlanCat/sounds/389303/",
+      "recorded": true
+    },
+    "wolf-growl": {
+      "file": "sfx/wolf-growl.wav",
+      "loop": false,
+      "seconds": 1.75,
+      "family": "wolf-growl",
+      "loudness": -17.5,
+      "gain": 1.122,
+      "hit": 0.021,
+      "character": {
+        "brightness": 859,
+        "motion": 2.9,
+        "low": 0.03,
+        "words": [
+          "dark"
+        ]
+      },
+      "what": "A deep animal growl (recorded: a German Shepherd's growl)",
+      "use": "",
+      "tags": [],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by klangfabrik, https://freesound.org/people/klangfabrik/sounds/434049/",
+      "recorded": true
+    },
+    "wind-2": {
+      "file": "sfx/wind-2.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "family": "wind",
+      "loudness": -23.3,
+      "gain": 1.096,
+      "character": {
+        "brightness": 2864,
+        "motion": 0.5,
+        "low": 0.56,
+        "words": [
+          "mid",
+          "steady"
+        ]
+      },
+      "what": "Wind in gusts, rising and falling (recorded: Wind-Gusts-late-autumn.wav)",
+      "use": "outdoors, cloth or grass moving, open land",
+      "tags": [
+        "weather"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by BudJillett, https://freesound.org/people/BudJillett/sounds/109485/",
+      "recorded": true
+    },
+    "wind-3": {
+      "file": "sfx/wind-3.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "family": "wind",
+      "loudness": -24.8,
+      "gain": 1.303,
+      "character": {
+        "brightness": 4261,
+        "motion": 0.6,
+        "low": 0.7,
+        "words": [
+          "mid",
+          "steady"
+        ]
+      },
+      "what": "Wind in gusts, rising and falling (recorded: wind light breeze whips through grass aspen sparse corn gusts rustle.flac)",
+      "use": "outdoors, cloth or grass moving, open land",
+      "tags": [
+        "weather"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by kyles, https://freesound.org/people/kyles/sounds/454359/",
+      "recorded": true
+    },
+    "wind-4": {
+      "file": "sfx/wind-4.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "family": "wind",
+      "loudness": -22.3,
+      "gain": 0.977,
+      "character": {
+        "brightness": 1055,
+        "motion": 1.7,
+        "low": 0.0,
+        "words": [
+          "dark",
+          "shifting"
+        ]
+      },
+      "what": "Wind in gusts, rising and falling (recorded: File:Howling wind.ogg)",
+      "use": "outdoors, cloth or grass moving, open land",
+      "tags": [
+        "weather"
+      ],
+      "license": "CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en): recording by Tvabutzku1234, https://commons.wikimedia.org/wiki/File:Howling_wind.ogg",
+      "recorded": true
+    },
+    "wind-howl-2": {
+      "file": "sfx/wind-howl-2.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "family": "wind-howl",
+      "loudness": -22.7,
+      "gain": 1.023,
+      "character": {
+        "brightness": 786,
+        "motion": 1.5,
+        "low": 0.17,
+        "words": [
+          "dark",
+          "shifting"
+        ]
+      },
+      "what": "Howling, whistling wind (recorded: Wind__Artic__Cold.wav)",
+      "use": "storms, mountains, a cold or eerie night",
+      "tags": [
+        "weather",
+        "eerie"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by cobratronik, https://freesound.org/people/cobratronik/sounds/117136/",
+      "recorded": true
+    },
+    "wind-howl-3": {
+      "file": "sfx/wind-howl-3.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "family": "wind-howl",
+      "loudness": -21.6,
+      "gain": 0.902,
+      "character": {
+        "brightness": 8052,
+        "motion": 1.1,
+        "low": 0.16,
+        "words": [
+          "bright",
+          "shifting"
+        ]
+      },
+      "what": "Howling, whistling wind (recorded: ice storm)",
+      "use": "storms, mountains, a cold or eerie night",
+      "tags": [
+        "weather",
+        "eerie"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by tammarpokk, https://freesound.org/people/tammarpokk/sounds/420596/",
+      "recorded": true
+    },
+    "wind-howl-4": {
+      "file": "sfx/wind-howl-4.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "family": "wind-howl",
+      "loudness": -22.7,
+      "gain": 1.023,
+      "character": {
+        "brightness": 816,
+        "motion": 1.0,
+        "low": 0.02,
+        "words": [
+          "dark",
+          "steady"
+        ]
+      },
+      "what": "Howling, whistling wind (recorded: Howling Wind)",
+      "use": "storms, mountains, a cold or eerie night",
+      "tags": [
+        "weather",
+        "eerie"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Fission9, https://freesound.org/people/Fission9/sounds/521736/",
+      "recorded": true
+    },
+    "waves-2": {
+      "file": "sfx/waves-2.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "waves",
+      "loudness": -22.2,
+      "gain": 0.966,
+      "character": {
+        "brightness": 3554,
+        "motion": 3.6,
+        "low": 0.29,
+        "words": [
+          "mid",
+          "surging"
+        ]
+      },
+      "what": "Sea waves breaking and retreating (recorded: Crashing Waves into Rocks 4)",
+      "use": "a sea shore",
+      "tags": [
+        "water"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by amholma, https://freesound.org/people/amholma/sounds/376800/",
+      "recorded": true
+    },
+    "waves-3": {
+      "file": "sfx/waves-3.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "waves",
+      "loudness": -22.0,
+      "gain": 0.944,
+      "character": {
+        "brightness": 3441,
+        "motion": 1.8,
+        "low": 0.1,
+        "words": [
+          "mid",
+          "shifting"
+        ]
+      },
+      "what": "Sea waves breaking and retreating (recorded: Waves crashing on the rocks in Veracruz)",
+      "use": "a sea shore",
+      "tags": [
+        "water"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by felix.blume, https://freesound.org/people/felix.blume/sounds/411509/",
+      "recorded": true
+    },
+    "waves-4": {
+      "file": "sfx/waves-4.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "waves",
+      "loudness": -26.9,
+      "gain": 1.66,
+      "character": {
+        "brightness": 3028,
+        "motion": 3.7,
+        "low": 0.93,
+        "words": [
+          "mid",
+          "surging",
+          "deep"
+        ]
+      },
+      "what": "Sea waves breaking and retreating (recorded: File:On a pebble beach.ogg)",
+      "use": "a sea shore",
+      "tags": [
+        "water"
+      ],
+      "license": "Public domain (public domain): recording by earthcalling, https://commons.wikimedia.org/wiki/File:On_a_pebble_beach.ogg",
+      "recorded": true
+    },
+    "fire-2": {
+      "file": "sfx/fire-2.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "fire",
+      "loudness": -23.2,
+      "gain": 1.084,
+      "character": {
+        "brightness": 4294,
+        "motion": 0.6,
+        "low": 0.47,
+        "words": [
+          "mid",
+          "steady"
+        ]
+      },
+      "what": "A fire burning: low roar, crackles, pops (recorded: flames sizzling of a bonfire - FIRE)",
+      "use": "a hearth, a campfire, a burning hut, torches",
+      "tags": [
+        "fire"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by florianreichelt, https://freesound.org/people/florianreichelt/sounds/563012/",
+      "recorded": true
+    },
+    "fire-3": {
+      "file": "sfx/fire-3.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "fire",
+      "loudness": -20.0,
+      "gain": 0.75,
+      "character": {
+        "brightness": 4862,
+        "motion": 1.3,
+        "low": 0.02,
+        "words": [
+          "bright",
+          "shifting"
+        ]
+      },
+      "what": "A fire burning: low roar, crackles, pops (recorded: bonfire flames sizzling)",
+      "use": "a hearth, a campfire, a burning hut, torches",
+      "tags": [
+        "fire"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by florianreichelt, https://freesound.org/people/florianreichelt/sounds/563764/",
+      "recorded": true
+    },
+    "fire-4": {
+      "file": "sfx/fire-4.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "fire",
+      "loudness": -24.2,
+      "gain": 1.216,
+      "character": {
+        "brightness": 1587,
+        "motion": 2.1,
+        "low": 0.97,
+        "words": [
+          "mid",
+          "shifting",
+          "deep"
+        ]
+      },
+      "what": "A fire burning: low roar, crackles, pops (recorded: Fire_Burning_03.flac)",
+      "use": "a hearth, a campfire, a burning hut, torches",
+      "tags": [
+        "fire"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by wwstudioswastaken, https://freesound.org/people/wwstudioswastaken/sounds/624425/",
+      "recorded": true
+    },
+    "fire-5": {
+      "file": "sfx/fire-5.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "fire",
+      "loudness": -20.9,
+      "gain": 0.832,
+      "character": {
+        "brightness": 8421,
+        "motion": 0.6,
+        "low": 0.46,
+        "words": [
+          "bright",
+          "steady"
+        ]
+      },
+      "what": "A fire burning: low roar, crackles, pops (recorded: File:Dry grass burning in open fireplace.ogg)",
+      "use": "a hearth, a campfire, a burning hut, torches",
+      "tags": [
+        "fire"
+      ],
+      "license": "Public domain (public domain): recording by ezwa, https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg",
+      "recorded": true
+    },
+    "fire-small-2": {
+      "file": "sfx/fire-small-2.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "fire-small",
+      "loudness": -25.2,
+      "gain": 1.365,
+      "character": {
+        "brightness": 7124,
+        "motion": 0.8,
+        "low": 0.87,
+        "words": [
+          "bright",
+          "steady",
+          "deep"
+        ]
+      },
+      "what": "A small flame: soft hiss and rare crackles (recorded: By a small fire)",
+      "use": "an oil lamp, a candle, embers",
+      "tags": [
+        "fire",
+        "interior"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Kukensius, https://freesound.org/people/Kukensius/sounds/320231/",
+      "recorded": true
+    },
+    "fire-small-3": {
+      "file": "sfx/fire-small-3.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "fire-small",
+      "loudness": -23.8,
+      "gain": 1.161,
+      "character": {
+        "brightness": 5640,
+        "motion": 1.3,
+        "low": 0.65,
+        "words": [
+          "bright",
+          "shifting"
+        ]
+      },
+      "what": "A small flame: soft hiss and rare crackles (recorded: Fireplace (light).WAV)",
+      "use": "an oil lamp, a candle, embers",
+      "tags": [
+        "fire",
+        "interior"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Makape, https://freesound.org/people/Makape/sounds/414117/",
+      "recorded": true
+    },
+    "fire-small-4": {
+      "file": "sfx/fire-small-4.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "fire-small",
+      "loudness": -24.6,
+      "gain": 1.274,
+      "character": {
+        "brightness": 2767,
+        "motion": 1.0,
+        "low": 0.89,
+        "words": [
+          "mid",
+          "shifting",
+          "deep"
+        ]
+      },
+      "what": "A small flame: soft hiss and rare crackles (recorded: maple fire)",
+      "use": "an oil lamp, a candle, embers",
+      "tags": [
+        "fire",
+        "interior"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Nivatius, https://freesound.org/people/Nivatius/sounds/519520/",
+      "recorded": true
+    },
+    "rumble-2": {
+      "file": "sfx/rumble-2.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "rumble",
+      "loudness": -28.0,
+      "gain": 1.884,
+      "character": {
+        "brightness": 70,
+        "motion": 0.6,
+        "low": 1.0,
+        "words": [
+          "dark",
+          "steady",
+          "deep"
+        ]
+      },
+      "what": "Low earth rumble, a drone of dread (recorded: EARTHQUAKE OR DISTANT SPACE SHUTTLE RUMBLE.WAV)",
+      "use": "an earthquake, a looming god, dread",
+      "tags": [
+        "eerie"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by metrostock99, https://freesound.org/people/metrostock99/sounds/203281/",
+      "recorded": true
+    },
+    "rumble-3": {
+      "file": "sfx/rumble-3.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "rumble",
+      "loudness": -24.3,
+      "gain": 1.23,
+      "character": {
+        "brightness": 996,
+        "motion": 0.8,
+        "low": 0.74,
+        "words": [
+          "dark",
+          "steady"
+        ]
+      },
+      "what": "Low earth rumble, a drone of dread (recorded: Earthquake in cave)",
+      "use": "an earthquake, a looming god, dread",
+      "tags": [
+        "eerie"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Bertsz, https://freesound.org/people/Bertsz/sounds/524307/",
+      "recorded": true
+    },
+    "rumble-4": {
+      "file": "sfx/rumble-4.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "rumble",
+      "loudness": -26.6,
+      "gain": 1.603,
+      "character": {
+        "brightness": 6841,
+        "motion": 0.8,
+        "low": 0.97,
+        "words": [
+          "bright",
+          "steady",
+          "deep"
+        ]
+      },
+      "what": "Low earth rumble, a drone of dread (recorded: Earthquake)",
+      "use": "an earthquake, a looming god, dread",
+      "tags": [
+        "eerie"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by TheSpiderWriter, https://freesound.org/people/TheSpiderWriter/sounds/353262/",
+      "recorded": true
+    },
+    "birds-2": {
+      "file": "sfx/birds-2.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "family": "birds",
+      "loudness": -24.5,
+      "gain": 1.259,
+      "character": {
+        "brightness": 2289,
+        "motion": 1.5,
+        "low": 0.87,
+        "words": [
+          "mid",
+          "shifting",
+          "deep"
+        ]
+      },
+      "what": "Birdsong, near and far (recorded: Avon dawn chorus)",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by lucyridesbikes, https://freesound.org/people/lucyridesbikes/sounds/555408/",
+      "recorded": true
+    },
+    "birds-3": {
+      "file": "sfx/birds-3.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "family": "birds",
+      "loudness": -18.9,
+      "gain": 0.661,
+      "character": {
+        "brightness": 5643,
+        "motion": 5.5,
+        "low": 0.02,
+        "words": [
+          "bright",
+          "surging"
+        ]
+      },
+      "what": "Birdsong, near and far (recorded: Dawn chorus.wav)",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Synge101, https://freesound.org/people/Synge101/sounds/611453/",
+      "recorded": true
+    },
+    "birds-4": {
+      "file": "sfx/birds-4.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "family": "birds",
+      "loudness": -19.6,
+      "gain": 0.716,
+      "character": {
+        "brightness": 2922,
+        "motion": 3.5,
+        "low": 0.05,
+        "words": [
+          "mid",
+          "surging"
+        ]
+      },
+      "what": "Birdsong, near and far (recorded: File:Waidachswald Oberschefflenz Abend 20250616 2005.ogg)",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "license": "CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en): recording by Evillan, https://commons.wikimedia.org/wiki/File:Waidachswald_Oberschefflenz_Abend_20250616_2005.ogg",
+      "recorded": true
+    },
+    "birds-5": {
+      "file": "sfx/birds-5.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "family": "birds",
+      "loudness": -19.0,
+      "gain": 0.668,
+      "character": {
+        "brightness": 5560,
+        "motion": 5.3,
+        "low": 0.05,
+        "words": [
+          "bright",
+          "surging"
+        ]
+      },
+      "what": "Birdsong, near and far (recorded: File:Birds singing in garden.ogg)",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "license": "Public domain (public domain): recording by ezwa, https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg",
+      "recorded": true
+    },
+    "birds-6": {
+      "file": "sfx/birds-6.wav",
+      "loop": true,
+      "seconds": 14.0,
+      "family": "birds",
+      "loudness": -29.1,
+      "gain": 2.0,
+      "character": {
+        "brightness": 4270,
+        "motion": 6.2,
+        "low": 0.99,
+        "words": [
+          "mid",
+          "surging",
+          "deep"
+        ]
+      },
+      "what": "Birdsong, near and far (recorded: File:Gentle breeze and birds singing.ogg)",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "license": "Public domain (public domain): recording by ezwa, https://commons.wikimedia.org/wiki/File:Gentle_breeze_and_birds_singing.ogg",
+      "recorded": true
+    },
+    "sword-clash-2": {
+      "file": "sfx/sword-clash-2.wav",
+      "loop": false,
+      "seconds": 0.55,
+      "family": "sword-clash",
+      "loudness": -11.2,
+      "gain": 0.543,
+      "hit": 0.0,
+      "character": {
+        "brightness": 3288,
+        "motion": 0.0,
+        "low": 0.0,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "Blades clashing (recorded: Sword Clash.wav)",
+      "use": "a sword or metal weapon striking metal",
+      "tags": [
+        "weapon"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Bird_man, https://freesound.org/people/Bird_man/sounds/275159/",
+      "recorded": true
+    },
+    "sword-clash-3": {
+      "file": "sfx/sword-clash-3.wav",
+      "loop": false,
+      "seconds": 0.75,
+      "family": "sword-clash",
+      "loudness": -15.3,
+      "gain": 0.871,
+      "hit": 0.0,
+      "character": {
+        "brightness": 4169,
+        "motion": 0.0,
+        "low": 0.0,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "Blades clashing (recorded: Sword_Clash (57).wav)",
+      "use": "a sword or metal weapon striking metal",
+      "tags": [
+        "weapon"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by JohnBuhr, https://freesound.org/people/JohnBuhr/sounds/326862/",
+      "recorded": true
+    },
+    "sword-clash-4": {
+      "file": "sfx/sword-clash-4.wav",
+      "loop": false,
+      "seconds": 0.75,
+      "family": "sword-clash",
+      "loudness": -25.5,
+      "gain": 2.0,
+      "hit": 0.053,
+      "character": {
+        "brightness": 6938,
+        "motion": 0.0,
+        "low": 0.0,
+        "words": [
+          "bright"
+        ]
+      },
+      "what": "Blades clashing (recorded: S23_Sword_Strike_3.wav)",
+      "use": "a sword or metal weapon striking metal",
+      "tags": [
+        "weapon"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by kaygrum, https://freesound.org/people/kaygrum/sounds/464439/",
+      "recorded": true
+    },
+    "whoosh-2": {
+      "file": "sfx/whoosh-2.wav",
+      "loop": false,
+      "seconds": 0.45,
+      "family": "whoosh",
+      "loudness": -22.9,
+      "gain": 2.0,
+      "hit": 0.021,
+      "character": {
+        "brightness": 2908,
+        "motion": 0.0,
+        "low": 0.7,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "A soft passing whoosh (recorded: 13th Whoosh Swing Sound)",
+      "use": "a fast movement past the camera, a leap",
+      "tags": [
+        "movement"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by qubodup, https://freesound.org/people/qubodup/sounds/60000/",
+      "recorded": true
+    },
+    "whoosh-3": {
+      "file": "sfx/whoosh-3.wav",
+      "loop": false,
+      "seconds": 0.6,
+      "family": "whoosh",
+      "loudness": -19.9,
+      "gain": 1.479,
+      "hit": 0.011,
+      "character": {
+        "brightness": 1504,
+        "motion": 0.0,
+        "low": 0.01,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "A soft passing whoosh (recorded: Quadruple Whoosh!!!)",
+      "use": "a fast movement past the camera, a leap",
+      "tags": [
+        "movement"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by qubodup, https://freesound.org/people/qubodup/sounds/60019/",
+      "recorded": true
+    },
+    "whoosh-4": {
+      "file": "sfx/whoosh-4.wav",
+      "loop": false,
+      "seconds": 0.35,
+      "family": "whoosh",
+      "loudness": -19.8,
+      "gain": 1.462,
+      "hit": 0.011,
+      "character": {
+        "brightness": 1700,
+        "motion": 0.0,
+        "low": 0.06,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "A soft passing whoosh (recorded: Swosh / Whoosh / Air Cut)",
+      "use": "a fast movement past the camera, a leap",
+      "tags": [
+        "movement"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by qubodup, https://freesound.org/people/qubodup/sounds/60030/",
+      "recorded": true
+    },
+    "boom-2": {
+      "file": "sfx/boom-2.wav",
+      "loop": false,
+      "seconds": 2.75,
+      "family": "boom",
+      "loudness": -18.9,
+      "gain": 1.318,
+      "hit": 0.021,
+      "character": {
+        "brightness": 342,
+        "motion": 10.3,
+        "low": 0.85,
+        "words": [
+          "dark",
+          "deep"
+        ]
+      },
+      "what": "A deep impact boom (recorded: Distant Explosion)",
+      "use": "a huge fall, a blow that shakes the earth, a reveal",
+      "tags": [
+        "impact"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Mr_KeybOred, https://freesound.org/people/Mr_KeybOred/sounds/372086/",
+      "recorded": true
+    },
+    "boom-3": {
+      "file": "sfx/boom-3.wav",
+      "loop": false,
+      "seconds": 0.95,
+      "family": "boom",
+      "loudness": -19.0,
+      "gain": 1.334,
+      "hit": 0.043,
+      "character": {
+        "brightness": 993,
+        "motion": 0.0,
+        "low": 0.3,
+        "words": [
+          "dark"
+        ]
+      },
+      "what": "A deep impact boom (recorded: Heavy Impacts)",
+      "use": "a huge fall, a blow that shakes the earth, a reveal",
+      "tags": [
+        "impact"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Nightflame, https://freesound.org/people/Nightflame/sounds/397596/",
+      "recorded": true
+    },
+    "boom-4": {
+      "file": "sfx/boom-4.wav",
+      "loop": false,
+      "seconds": 3.0,
+      "family": "boom",
+      "loudness": -20.1,
+      "gain": 1.514,
+      "hit": 0.021,
+      "character": {
+        "brightness": 323,
+        "motion": 4.1,
+        "low": 0.32,
+        "words": [
+          "dark"
+        ]
+      },
+      "what": "A deep impact boom (recorded: Distant Thunder 3)",
+      "use": "a huge fall, a blow that shakes the earth, a reveal",
+      "tags": [
+        "impact"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Fission9, https://freesound.org/people/Fission9/sounds/581124/",
+      "recorded": true
+    },
+    "rockslide-2": {
+      "file": "sfx/rockslide-2.wav",
+      "loop": false,
+      "seconds": 5.35,
+      "family": "rockslide",
+      "loudness": -21.3,
+      "gain": 1.738,
+      "hit": 0.0,
+      "character": {
+        "brightness": 3827,
+        "motion": 8.8,
+        "low": 0.64,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "A mountainside cracking and toppling: crack, boom, rocks tumbling (recorded: Rocks.wav)",
+      "use": "mountains toppling, a cliff or wall collapsing, an avalanche of rock",
+      "tags": [
+        "impact"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by adamgryu, https://freesound.org/people/adamgryu/sounds/336023/",
+      "recorded": true
+    },
+    "rockslide-3": {
+      "file": "sfx/rockslide-3.wav",
+      "loop": false,
+      "seconds": 1.45,
+      "family": "rockslide",
+      "loudness": -32.4,
+      "gain": 2.0,
+      "hit": 0.053,
+      "character": {
+        "brightness": 1988,
+        "motion": 2.7,
+        "low": 0.05,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "A mountainside cracking and toppling: crack, boom, rocks tumbling (recorded: Tumbling Rocks)",
+      "use": "mountains toppling, a cliff or wall collapsing, an avalanche of rock",
+      "tags": [
+        "impact"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Fission9, https://freesound.org/people/Fission9/sounds/488660/",
+      "recorded": true
+    },
+    "rockslide-4": {
+      "file": "sfx/rockslide-4.wav",
+      "loop": false,
+      "seconds": 6.0,
+      "family": "rockslide",
+      "loudness": -32.4,
+      "gain": 2.0,
+      "hit": 0.021,
+      "character": {
+        "brightness": 2187,
+        "motion": 2.3,
+        "low": 0.14,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "A mountainside cracking and toppling: crack, boom, rocks tumbling (recorded: 20120808_064004 Cathedral Mountain rock slide, slow blocky chunks.wav)",
+      "use": "mountains toppling, a cliff or wall collapsing, an avalanche of rock",
+      "tags": [
+        "impact"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by betchkal, https://freesound.org/people/betchkal/sounds/500638/",
+      "recorded": true
+    },
+    "war-horn-2": {
+      "file": "sfx/war-horn-2.wav",
+      "loop": false,
+      "seconds": 2.55,
+      "family": "war-horn",
+      "loudness": -8.7,
+      "gain": 0.407,
+      "hit": 0.0,
+      "character": {
+        "brightness": 703,
+        "motion": 16.1,
+        "low": 0.0,
+        "words": [
+          "dark"
+        ]
+      },
+      "what": "A great war horn blown once, ringing out (recorded: Distant War Horn.wav)",
+      "use": "a horn blown in the picture (Heimdall's Gjallarhorn, a call to battle)",
+      "tags": [
+        "ritual",
+        "weapon"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by DeVern, https://freesound.org/people/DeVern/sounds/512490/",
+      "recorded": true
+    },
+    "war-horn-3": {
+      "file": "sfx/war-horn-3.wav",
+      "loop": false,
+      "seconds": 4.05,
+      "family": "war-horn",
+      "loudness": -11.1,
+      "gain": 0.537,
+      "hit": 0.0,
+      "character": {
+        "brightness": 1320,
+        "motion": 4.3,
+        "low": 0.0,
+        "words": [
+          "dark"
+        ]
+      },
+      "what": "A great war horn blown once, ringing out (recorded: war horn.wav)",
+      "use": "a horn blown in the picture (Heimdall's Gjallarhorn, a call to battle)",
+      "tags": [
+        "ritual",
+        "weapon"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by adharca, https://freesound.org/people/adharca/sounds/539956/",
+      "recorded": true
+    },
+    "war-horn-4": {
+      "file": "sfx/war-horn-4.wav",
+      "loop": false,
+      "seconds": 4.95,
+      "family": "war-horn",
+      "loudness": -7.6,
+      "gain": 0.359,
+      "hit": 0.0,
+      "character": {
+        "brightness": 794,
+        "motion": 14.5,
+        "low": 0.0,
+        "words": [
+          "dark"
+        ]
+      },
+      "what": "A great war horn blown once, ringing out (recorded: Viking Horn in D.wav)",
+      "use": "a horn blown in the picture (Heimdall's Gjallarhorn, a call to battle)",
+      "tags": [
+        "ritual",
+        "weapon"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by roemergruft, https://freesound.org/people/roemergruft/sounds/704440/",
+      "recorded": true
+    },
+    "gallop-2": {
+      "file": "sfx/gallop-2.wav",
+      "loop": true,
+      "seconds": 9.0,
+      "family": "gallop",
+      "loudness": -29.4,
+      "gain": 2.0,
+      "character": {
+        "brightness": 4549,
+        "motion": 3.6,
+        "low": 0.94,
+        "words": [
+          "bright",
+          "surging",
+          "deep"
+        ]
+      },
+      "what": "A horse galloping on soft wet ground (recorded: Maxheadroom's Galloping Horse (39 sec. loop))",
+      "use": "a rider or horses at speed",
+      "tags": [
+        "movement"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Podsburgh, https://freesound.org/people/Podsburgh/sounds/274898/",
+      "recorded": true
+    },
+    "gallop-3": {
+      "file": "sfx/gallop-3.wav",
+      "loop": true,
+      "seconds": 9.0,
+      "family": "gallop",
+      "loudness": -22.8,
+      "gain": 1.035,
+      "character": {
+        "brightness": 2917,
+        "motion": 5.2,
+        "low": 0.01,
+        "words": [
+          "mid",
+          "surging"
+        ]
+      },
+      "what": "A horse galloping on soft wet ground (recorded: a_herd_of_horses.wav)",
+      "use": "a rider or horses at speed",
+      "tags": [
+        "movement"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by gurek, https://freesound.org/people/gurek/sounds/547967/",
+      "recorded": true
+    },
+    "gallop-4": {
+      "file": "sfx/gallop-4.wav",
+      "loop": true,
+      "seconds": 9.0,
+      "family": "gallop",
+      "loudness": -28.5,
+      "gain": 1.995,
+      "character": {
+        "brightness": 1224,
+        "motion": 2.7,
+        "low": 0.93,
+        "words": [
+          "dark",
+          "shifting",
+          "deep"
+        ]
+      },
+      "what": "A horse galloping on soft wet ground (recorded: Horse Galloping.mp3)",
+      "use": "a rider or horses at speed",
+      "tags": [
+        "movement"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by mrrap4food, https://freesound.org/people/mrrap4food/sounds/619067/",
+      "recorded": true
+    },
+    "gallop-5": {
+      "file": "sfx/gallop-5.wav",
+      "loop": true,
+      "seconds": 9.0,
+      "family": "gallop",
+      "loudness": -22.6,
+      "gain": 1.012,
+      "character": {
+        "brightness": 1958,
+        "motion": 3.6,
+        "low": 0.33,
+        "words": [
+          "mid",
+          "surging"
+        ]
+      },
+      "what": "A horse galloping on soft wet ground (recorded: File:Six Horses Galloping By.ogg)",
+      "use": "a rider or horses at speed",
+      "tags": [
+        "movement"
+      ],
+      "license": "CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en): recording by Freesound Community https://pixabay.com/users/freesound_community-46691455/ Bruno Auzet https://pixabay.com/sound-effects/nature-6-horses-gallopwav-14467/, https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg",
+      "recorded": true
+    },
+    "thunder-2": {
+      "file": "sfx/thunder-2.wav",
+      "loop": false,
+      "seconds": 8.0,
+      "family": "thunder",
+      "loudness": -28.8,
+      "gain": 2.0,
+      "hit": 0.016,
+      "character": {
+        "brightness": 850,
+        "motion": 10.1,
+        "low": 0.3,
+        "words": [
+          "dark"
+        ]
+      },
+      "what": "A thunder crack and rolling rumble (recorded: Thunderclap)",
+      "use": "lightning in the picture, a god's anger",
+      "tags": [
+        "weather"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Fission9, https://freesound.org/people/Fission9/sounds/534023/",
+      "recorded": true
+    },
+    "thunder-3": {
+      "file": "sfx/thunder-3.wav",
+      "loop": false,
+      "seconds": 8.0,
+      "family": "thunder",
+      "loudness": -14.5,
+      "gain": 0.794,
+      "hit": 0.037,
+      "character": {
+        "brightness": 1172,
+        "motion": 9.4,
+        "low": 0.12,
+        "words": [
+          "dark"
+        ]
+      },
+      "what": "A thunder crack and rolling rumble (recorded: Closeup Thunder Strike 01)",
+      "use": "lightning in the picture, a god's anger",
+      "tags": [
+        "weather"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by loganzsound, https://freesound.org/people/loganzsound/sounds/840628/",
+      "recorded": true
+    },
+    "rain-2": {
+      "file": "sfx/rain-2.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "rain",
+      "loudness": -20.4,
+      "gain": 0.785,
+      "character": {
+        "brightness": 3815,
+        "motion": 0.3,
+        "low": 0.02,
+        "words": [
+          "mid",
+          "steady"
+        ]
+      },
+      "what": "Steady rain: hiss, ticks on leaves and ground, drops (recorded: File:Light Rain Distant Thunder July 5th 2016.wav)",
+      "use": "rain falling in the picture",
+      "tags": [
+        "weather",
+        "night"
+      ],
+      "license": "CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en): recording by https://freesound.org/people/kvgarlic/, https://commons.wikimedia.org/wiki/File:Light_Rain_Distant_Thunder_July_5th_2016.wav",
+      "recorded": true
+    },
+    "rain-3": {
+      "file": "sfx/rain-3.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "rain",
+      "loudness": -21.3,
+      "gain": 0.871,
+      "character": {
+        "brightness": 4558,
+        "motion": 0.5,
+        "low": 0.18,
+        "words": [
+          "bright",
+          "steady"
+        ]
+      },
+      "what": "Steady rain: hiss, ticks on leaves and ground, drops (recorded: File:Rain (1).ogg)",
+      "use": "rain falling in the picture",
+      "tags": [
+        "weather",
+        "night"
+      ],
+      "license": "Public domain (public domain): recording by ezwa, https://commons.wikimedia.org/wiki/File:Rain_(1).ogg",
+      "recorded": true
+    },
+    "rain-4": {
+      "file": "sfx/rain-4.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "rain",
+      "loudness": -24.4,
+      "gain": 1.245,
+      "character": {
+        "brightness": 2585,
+        "motion": 1.9,
+        "low": 0.61,
+        "words": [
+          "mid",
+          "shifting"
+        ]
+      },
+      "what": "Steady rain: hiss, ticks on leaves and ground, drops (recorded: File:Rain against the window.ogg)",
+      "use": "rain falling in the picture",
+      "tags": [
+        "weather",
+        "night"
+      ],
+      "license": "Public domain (public domain): recording by cori, https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg",
+      "recorded": true
+    },
+    "river-2": {
+      "file": "sfx/river-2.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "river",
+      "loudness": -20.5,
+      "gain": 0.794,
+      "character": {
+        "brightness": 5673,
+        "motion": 1.0,
+        "low": 0.02,
+        "words": [
+          "bright",
+          "shifting"
+        ]
+      },
+      "what": "Flowing river with gurgles (recorded: File:363120 fractalstudios water-trickle.wav)",
+      "use": "a river or stream in the picture",
+      "tags": [
+        "water"
+      ],
+      "license": "CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en): recording by FractalStudios, https://commons.wikimedia.org/wiki/File:363120_fractalstudios_water-trickle.wav",
+      "recorded": true
+    },
+    "river-3": {
+      "file": "sfx/river-3.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "river",
+      "loudness": -22.3,
+      "gain": 0.977,
+      "character": {
+        "brightness": 3698,
+        "motion": 0.8,
+        "low": 0.37,
+        "words": [
+          "mid",
+          "steady"
+        ]
+      },
+      "what": "Flowing river with gurgles (recorded: File:433589 jackthemurray stream-river-water-up-close.wav)",
+      "use": "a river or stream in the picture",
+      "tags": [
+        "water"
+      ],
+      "license": "CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en): recording by jackthemurray, https://commons.wikimedia.org/wiki/File:433589_jackthemurray_stream-river-water-up-close.wav",
+      "recorded": true
+    },
+    "river-4": {
+      "file": "sfx/river-4.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "river",
+      "loudness": -21.5,
+      "gain": 0.891,
+      "character": {
+        "brightness": 2620,
+        "motion": 0.3,
+        "low": 0.07,
+        "words": [
+          "mid",
+          "steady"
+        ]
+      },
+      "what": "Flowing river with gurgles (recorded: File:Shallow small river with stony riverbed.ogg)",
+      "use": "a river or stream in the picture",
+      "tags": [
+        "water"
+      ],
+      "license": "Public domain (public domain): recording by stephan, https://commons.wikimedia.org/wiki/File:Shallow_small_river_with_stony_riverbed.ogg",
+      "recorded": true
+    },
+    "river-5": {
+      "file": "sfx/river-5.wav",
+      "loop": true,
+      "seconds": 12.0,
+      "family": "river",
+      "loudness": -19.7,
+      "gain": 0.724,
+      "character": {
+        "brightness": 4881,
+        "motion": 0.4,
+        "low": 0.0,
+        "words": [
+          "bright",
+          "steady"
+        ]
+      },
+      "what": "Flowing river with gurgles (recorded: File:Vojn\u00edkov, 3. jez, st\u0159eda.ogg)",
+      "use": "a river or stream in the picture",
+      "tags": [
+        "water"
+      ],
+      "license": "Public domain (public domain): recording by Juandev, https://commons.wikimedia.org/wiki/File:Vojn%C3%ADkov,_3._jez,_st%C5%99eda.ogg",
+      "recorded": true
+    },
+    "chain-snap-2": {
+      "file": "sfx/chain-snap-2.wav",
+      "loop": false,
+      "seconds": 1.8,
+      "family": "chain-snap",
+      "loudness": -13.2,
+      "gain": 0.684,
+      "hit": 0.0,
+      "character": {
+        "brightness": 3546,
+        "motion": 9.5,
+        "low": 0.0,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "An iron chain strained until it snaps, links rattling down (recorded: Hard steel chain plate drop)",
+      "use": "a chain, fetter or bond breaking",
+      "tags": [
+        "impact",
+        "metal"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by ani_music, https://freesound.org/people/ani_music/sounds/167917/",
+      "recorded": true
+    },
+    "chain-snap-3": {
+      "file": "sfx/chain-snap-3.wav",
+      "loop": false,
+      "seconds": 0.45,
+      "family": "chain-snap",
+      "loudness": -18.5,
+      "gain": 1.259,
+      "hit": 0.0,
+      "character": {
+        "brightness": 5033,
+        "motion": 0.0,
+        "low": 0.0,
+        "words": [
+          "bright"
+        ]
+      },
+      "what": "An iron chain strained until it snaps, links rattling down (recorded: chains thick drop fall.flac)",
+      "use": "a chain, fetter or bond breaking",
+      "tags": [
+        "impact",
+        "metal"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by kyles, https://freesound.org/people/kyles/sounds/453301/",
+      "recorded": true
+    },
+    "chain-snap-4": {
+      "file": "sfx/chain-snap-4.wav",
+      "loop": false,
+      "seconds": 0.55,
+      "family": "chain-snap",
+      "loudness": -19.6,
+      "gain": 1.429,
+      "hit": 0.021,
+      "character": {
+        "brightness": 6506,
+        "motion": 0.0,
+        "low": 0.0,
+        "words": [
+          "bright"
+        ]
+      },
+      "what": "An iron chain strained until it snaps, links rattling down (recorded: Chains - heavy)",
+      "use": "a chain, fetter or bond breaking",
+      "tags": [
+        "impact",
+        "metal"
+      ],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Vrymaa, https://freesound.org/people/Vrymaa/sounds/734608/",
+      "recorded": true
+    },
+    "wolf-growl-2": {
+      "file": "sfx/wolf-growl-2.wav",
+      "loop": false,
+      "seconds": 1.3,
+      "family": "wolf-growl",
+      "loudness": -7.6,
+      "gain": 0.359,
+      "hit": 0.021,
+      "character": {
+        "brightness": 3203,
+        "motion": 1.5,
+        "low": 0.01,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "A deep animal growl (recorded: Dog snarl (Self-made))",
+      "use": "",
+      "tags": [],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by deleted_user_3424813, https://freesound.org/people/deleted_user_3424813/sounds/190595/",
+      "recorded": true
+    },
+    "wolf-growl-3": {
+      "file": "sfx/wolf-growl-3.wav",
+      "loop": false,
+      "seconds": 1.85,
+      "family": "wolf-growl",
+      "loudness": -21.6,
+      "gain": 1.799,
+      "hit": 0.0,
+      "character": {
+        "brightness": 3625,
+        "motion": 10.9,
+        "low": 0.91,
+        "words": [
+          "mid",
+          "deep"
+        ]
+      },
+      "what": "A deep animal growl (recorded: Beast Snarling)",
+      "use": "",
+      "tags": [],
+      "license": "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/): recording by Christopherderp, https://freesound.org/people/Christopherderp/sounds/342204/",
+      "recorded": true
+    },
+    "bell-2": {
+      "file": "sfx/bell-2.wav",
+      "loop": false,
+      "seconds": 5.5,
+      "family": "bell",
+      "loudness": -15.6,
+      "gain": 0.902,
+      "hit": 0.037,
+      "character": {
+        "brightness": 2284,
+        "motion": 12.8,
+        "low": 0.0,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "A temple bell struck once (recorded: File:Striking a bell 15cm large.ogg)",
+      "use": "a temple, a ritual, a solemn moment",
+      "tags": [
+        "ritual"
+      ],
+      "license": "Public domain (public domain): recording by stephan, https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg",
+      "recorded": true
+    },
+    "bell-3": {
+      "file": "sfx/bell-3.wav",
+      "loop": false,
+      "seconds": 6.2,
+      "family": "bell",
+      "loudness": -14.7,
+      "gain": 0.813,
+      "hit": 0.016,
+      "character": {
+        "brightness": 1634,
+        "motion": 3.6,
+        "low": 0.1,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "A temple bell struck once (recorded: File:25822 heigh-hoo peace-bell-hiroshima.wav)",
+      "use": "a temple, a ritual, a solemn moment",
+      "tags": [
+        "ritual"
+      ],
+      "license": "CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en): recording by Heigh-hoo, https://commons.wikimedia.org/wiki/File:25822_heigh-hoo_peace-bell-hiroshima.wav",
+      "recorded": true
     }
   }
 }

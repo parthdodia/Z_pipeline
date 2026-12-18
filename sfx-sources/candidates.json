@@ -1,6 +1,6 @@
 {
   "note": "Written by scripts/sfx/fetch_commons.mjs: CC0 and public-domain audio on Wikimedia Commons per target. 'picked' are downloaded with --download.",
-  "searchedAt": "2026-12-11T03:40:36.196Z",
+  "searchedAt": "2026-12-14T19:53:29.528Z",
   "targets": {
     "rain": {
       "kind": "bed",
@@ -2829,409 +2829,48 @@
     "sword-clash": {
       "kind": "shot",
       "picked": [
-        "File:Charles L. Johnson - With Fire and Sword (1901).ogg",
-        "File:Swordbladespoppyseed 15 lowell 128kb.ogg",
-        "File:Swordbladespoppyseed 01 lowell 128kb.ogg",
-        "File:Swordbladespoppyseed 18 lowell 128kb.ogg"
+        "File:Monplaisir - 05 - Sword fight are we still in a dream .ogg",
+        "File:Monplaisir - 18 - Sword fight are we still in a dream .ogg"
       ],
       "found": [
         {
-          "title": "File:Charles L. Johnson - With Fire and Sword (1901).ogg",
-          "query": "swords",
-          "rank": 8,
-          "seconds": 233.9,
-          "mb": 5.1,
-          "page": "https://commons.wikimedia.org/wiki/File:Charles_L._Johnson_-_With_Fire_and_Sword_(1901).ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Charles_L._Johnson_-_With_Fire_and_Sword_%281901%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "title": "File:Monplaisir - 05 - Sword fight are we still in a dream .ogg",
+          "query": "sword fight",
+          "rank": 1,
+          "seconds": 205.7,
+          "mb": 4.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Monplaisir_-_05_-_Sword_fight_are_we_still_in_a_dream_.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Monplaisir_-_05_-_Sword_fight_are_we_still_in_a_dream_.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
           "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public domain",
-          "licenceUrl": null,
-          "pdTemplates": [
-            "PD-Layout",
-            "PD-US-expired",
-            "PD-US-expired-text",
-            "PD-US-expired/en",
-            "PD-US-expired/layout",
-            "PD-old-auto-expired",
-            "PD/1923"
-          ],
-          "author": "Gnissah",
-          "credit": "Own work",
-          "description": "Charles L. Johnson - With Fire and Sword (1901)"
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Monplaisir",
+          "credit": "Sword fight, are we still in a dream ? by Monplaisir",
+          "description": "Sword fight, are we still in a dream ? by Monplaisir"
         },
         {
-          "title": "File:Swordbladespoppyseed 15 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 15,
-          "seconds": 86.8,
-          "mb": 0.7,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_15_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Swordbladespoppyseed_15_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "title": "File:Monplaisir - 18 - Sword fight are we still in a dream .ogg",
+          "query": "sword fight",
+          "rank": 2,
+          "seconds": 205.7,
+          "mb": 4.8,
+          "page": "https://commons.wikimedia.org/wiki/File:Monplaisir_-_18_-_Sword_fight_are_we_still_in_a_dream_.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Monplaisir_-_18_-_Sword_fight_are_we_still_in_a_dream_.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
           "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "A Blockhead by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 01 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 16,
-          "seconds": 496.6,
-          "mb": 4.3,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_01_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Swordbladespoppyseed_01_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Anusha Iyer.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "Preface to Sword Blades and Poppy Seed by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 18 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 17,
-          "seconds": 91.3,
-          "mb": 0.8,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_18_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Swordbladespoppyseed_18_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Leonard Wilson.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "Happiness by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 03 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 18,
-          "seconds": 140,
-          "mb": 1.1,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_03_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Swordbladespoppyseed_03_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "The Captured Goddess by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 22 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 19,
-          "seconds": 64.1,
-          "mb": 0.5,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_22_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Swordbladespoppyseed_22_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Anusha Iyer.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "Absence by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 10 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 20,
-          "seconds": 83.1,
-          "mb": 0.7,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_10_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Swordbladespoppyseed_10_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "Storm-Racked by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 07 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 21,
-          "seconds": 108.8,
-          "mb": 0.9,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_07_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Swordbladespoppyseed_07_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Ben Adams.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "A London Thoroughfare. 2 A.M. by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 14 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 22,
-          "seconds": 72.6,
-          "mb": 0.6,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_14_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Swordbladespoppyseed_14_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "A Petition by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 04 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 23,
-          "seconds": 248,
-          "mb": 2,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_04_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Swordbladespoppyseed_04_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "The Precinct. Rochester by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 23 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 24,
-          "seconds": 57.1,
-          "mb": 0.5,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_23_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Swordbladespoppyseed_23_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Shakira Searle.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "A Gift by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 09 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 25,
-          "seconds": 213.2,
-          "mb": 1.8,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_09_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Swordbladespoppyseed_09_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Ben Adams.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "The Coal Picker by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 20 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 26,
-          "seconds": 479.7,
-          "mb": 4,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_20_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Swordbladespoppyseed_20_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Leonard Wilson.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "A Tale of Starvation by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 19 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 27,
-          "seconds": 168.3,
-          "mb": 1.4,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_19_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Swordbladespoppyseed_19_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Leonard Wilson.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "The Last Quarter of the Moon by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 16 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 28,
-          "seconds": 88.6,
-          "mb": 0.7,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_16_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Swordbladespoppyseed_16_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "Stupidity by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 17 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 29,
-          "seconds": 85.9,
-          "mb": 0.7,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_17_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Swordbladespoppyseed_17_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Ken Masters.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "Irony by Amy Lowell"
-        },
-        {
-          "title": "File:Swordbladespoppyseed 06 lowell 128kb.ogg",
-          "query": "swords",
-          "rank": 30,
-          "seconds": 105.7,
-          "mb": 1,
-          "page": "https://commons.wikimedia.org/wiki/File:Swordbladespoppyseed_06_lowell_128kb.ogg",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Swordbladespoppyseed_06_lowell_128kb.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "mime": "application/ogg",
-          "licence": "pd",
-          "licenceName": "Public Domain",
-          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-          "pdTemplates": [
-            "CC-Layout",
-            "Cc-pd",
-            "En",
-            "Iffile",
-            "Ifimage"
-          ],
-          "author": "Work written by Amy Lowell, Audiobook read by Jairus Amar.",
-          "credit": "Sword Blades and Poppy Seed by Amy Lowell at LibriVox.org",
-          "description": "Sunshine through a Cobwebbed Window by Amy Lowell"
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Monplaisir",
+          "credit": "Sword fight, are we still in a dream ? by Monplaisir",
+          "description": "Sword fight, are we still in a dream ? by Monplaisir"
         }
       ],
       "skipped": {
-        "licence": 7,
-        "other": 14
+        "licence": 4,
+        "other": 12
       }
     },
     "crowd": {
@@ -3665,6 +3304,482 @@
       "skipped": {
         "licence": 4,
         "other": 23
+      }
+    },
+    "wind-howl": {
+      "kind": "bed",
+      "picked": [
+        "File:Cornhuskers 01 11 Blizzard Notes.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Cornhuskers 01 11 Blizzard Notes.ogg",
+          "query": "blizzard",
+          "rank": 5,
+          "seconds": 36.2,
+          "mb": 0.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Cornhuskers_01_11_Blizzard_Notes.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Cornhuskers_01_11_Blizzard_Notes.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public Domain",
+          "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+          "pdTemplates": [
+            "CC-Layout",
+            "Cc-pd",
+            "Iffile",
+            "Ifimage",
+            "Infobox template tag"
+          ],
+          "author": "Carl Sandburg",
+          "credit": "http://librivox.org/cornhuskers_by_carl_sandburg/",
+          "description": "A poem from wikisource:Cornhuskers by w:Carl Sandburg, read aloud on LibriVox by Betsie Bush. Divided into poems by User:Quadell"
+        }
+      ],
+      "skipped": {
+        "licence": 14,
+        "other": 20
+      }
+    },
+    "fire-small": {
+      "kind": "bed",
+      "picked": [],
+      "found": [],
+      "skipped": {
+        "licence": 0,
+        "other": 0
+      }
+    },
+    "rumble": {
+      "kind": "bed",
+      "picked": [
+        "File:Earthquake.ogg",
+        "File:Earthquake 2005 pakistan wikinews.ogg",
+        "File:Rep. Solomon Ortiz Speaks on the 1999 Jiji Earthquake in Taiwan.ogg",
+        "File:The western American city of San Francisco, California suffered a huge earthquake on April 18th, 1906.ogg"
+      ],
+      "found": [
+        {
+          "title": "File:Earthquake.ogg",
+          "query": "earthquake",
+          "rank": 1,
+          "seconds": 160.1,
+          "mb": 1,
+          "page": "https://commons.wikimedia.org/wiki/File:Earthquake.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Earthquake.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-author",
+            "PD-pdsounds.org"
+          ],
+          "author": "igel457",
+          "credit": "http://www.pdsounds.org/audio/download/427/earth+quake.mp3 PDSounds description: http://www.pdsounds.org/sounds/earthquake Transferred by Fæ",
+          "description": "Title Earthquake Artist igel457 Original mp3 data Length:2:40 minutes (901.85 KB) Format:MP3 Mono 44kHz 45Kbps (VBR) User tags deep, droning, Noise, rumbling, shaking Type Synthesized PDSounds record number 427 Comment A synthesized noise that sounds like earthquake effects from films or games. Crea"
+        },
+        {
+          "title": "File:Earthquake 2005 pakistan wikinews.ogg",
+          "query": "earthquake",
+          "rank": 3,
+          "seconds": 193.3,
+          "mb": 2.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Earthquake_2005_pakistan_wikinews.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Earthquake_2005_pakistan_wikinews.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-self"
+          ],
+          "author": "No machine-readable author provided. Flying Canuck~commonswiki assumed (based on copyright claims).",
+          "credit": "No machine-readable source provided. Own work assumed (based on copyright claims).",
+          "description": "Wikinews article form Aisa earthquake 2005. October 8th."
+        },
+        {
+          "title": "File:Rep. Solomon Ortiz Speaks on the 1999 Jiji Earthquake in Taiwan.ogg",
+          "query": "earthquake",
+          "rank": 14,
+          "seconds": 103.5,
+          "mb": 2.5,
+          "page": "https://commons.wikimedia.org/wiki/File:Rep._Solomon_Ortiz_Speaks_on_the_1999_Jiji_Earthquake_in_Taiwan.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Rep._Solomon_Ortiz_Speaks_on_the_1999_Jiji_Earthquake_in_Taiwan.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-CSPAN",
+            "PD-CSPAN/en",
+            "PD-CSPAN/layout",
+            "PD-Layout"
+          ],
+          "author": "United States House of Representatives",
+          "credit": "House Session",
+          "description": "Rep. Solomon Ortiz Speaks on the 1999 Jiji Earthquake in Taiwan"
+        },
+        {
+          "title": "File:The western American city of San Francisco, California suffered a huge earthquake on April 18th, 1906.ogg",
+          "query": "earthquake",
+          "rank": 23,
+          "seconds": 11.3,
+          "mb": 0.1,
+          "page": "https://commons.wikimedia.org/wiki/File:The_western_American_city_of_San_Francisco,_California_suffered_a_huge_earthquake_on_April_18th,_1906.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/The_western_American_city_of_San_Francisco%2C_California_suffered_a_huge_earthquake_on_April_18th%2C_1906.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-VOA",
+            "PD-USGov-VOA/en",
+            "PD-USGov-VOA/layout"
+          ],
+          "author": "Voice of America",
+          "credit": null,
+          "description": "\"The western American city of San Francisco, California suffered a huge earthquake on April 18th, 1906.\" excerpt from"
+        },
+        {
+          "title": "File:Karine Jean-Pierre speaks on earthquakes in Turkey and Syria.ogg",
+          "query": "earthquake",
+          "rank": 24,
+          "seconds": 68.8,
+          "mb": 0.6,
+          "page": "https://commons.wikimedia.org/wiki/File:Karine_Jean-Pierre_speaks_on_earthquakes_in_Turkey_and_Syria.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Karine_Jean-Pierre_speaks_on_earthquakes_in_Turkey_and_Syria.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov",
+            "PD-USGov/en",
+            "PD-USGov/layout"
+          ],
+          "author": "'The White House' Official Governmental YouTube Channel of the White House",
+          "credit": "YouTube: https://www.youtube.com/watch?v=gl2eMxO_A8s – View/save archived versions on archive.org",
+          "description": "Karine Jean-Pierre speaks on earthquakes in Turkey and Syria at a White House Press Briefing"
+        },
+        {
+          "title": "File:Audio Recording of President Clinton's Remarks and an Exchange with Reporters on the Los Angeles Earthquake - DPLA - ded91cb136c35bad8e6288c32316699f.mp3",
+          "query": "earthquake",
+          "rank": 25,
+          "seconds": 390.6,
+          "mb": 6.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Audio_Recording_of_President_Clinton%27s_Remarks_and_an_Exchange_with_Reporters_on_the_Los_Angeles_Earthquake_-_DPLA_-_ded91cb136c35bad8e6288c32316699f.mp3",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Audio_Recording_of_President_Clinton%27s_Remarks_and_an_Exchange_with_Reporters_on_the_Los_Angeles_Earthquake_-_DPLA_-_ded91cb136c35bad8e6288c32316699f.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/mpeg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [],
+          "author": "Department of Defense. Defense Information Systems Agency. White House Communications Agency. 6/25/1991",
+          "credit": "File URL Catalog record",
+          "description": null
+        },
+        {
+          "title": "File:Audio Recording of President Clinton's Remarks on Signing California Earthquake Relief Legislation and an Exchange with Reporters - DPLA - 936d072289fc91c4ffc9e6d0ddbac667.mp3",
+          "query": "earthquake",
+          "rank": 26,
+          "seconds": 491.5,
+          "mb": 7.9,
+          "page": "https://commons.wikimedia.org/wiki/File:Audio_Recording_of_President_Clinton%27s_Remarks_on_Signing_California_Earthquake_Relief_Legislation_and_an_Exchange_with_Reporters_-_DPLA_-_936d072289fc91c4ffc9e6d0ddbac667.mp3",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Audio_Recording_of_President_Clinton%27s_Remarks_on_Signing_California_Earthquake_Relief_Legislation_and_an_Exchange_with_Reporters_-_DPLA_-_936d072289fc91c4ffc9e6d0ddbac667.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/mpeg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "Bulleted list",
+            "Collapse",
+            "DPLA metadata",
+            "Divbox",
+            "Divbox/styles.css"
+          ],
+          "author": "Department of Defense. Defense Information Systems Agency. White House Communications Agency. 6/25/1991",
+          "credit": "File URL Catalog record",
+          "description": null
+        },
+        {
+          "title": "File:Remarks by President Ronald Reagan during thank you message to the earthquake rescue workers. Roosevelt Room. - DPLA - 80becb02073a42d4601d5c43c4c27dec.mp3",
+          "query": "earthquake",
+          "rank": 27,
+          "seconds": 214.4,
+          "mb": 6.9,
+          "page": "https://commons.wikimedia.org/wiki/File:Remarks_by_President_Ronald_Reagan_during_thank_you_message_to_the_earthquake_rescue_workers._Roosevelt_Room._-_DPLA_-_80becb02073a42d4601d5c43c4c27dec.mp3",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Remarks_by_President_Ronald_Reagan_during_thank_you_message_to_the_earthquake_rescue_workers._Roosevelt_Room._-_DPLA_-_80becb02073a42d4601d5c43c4c27dec.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/mpeg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [],
+          "author": "Department of Defense. Defense Communications Agency. White House Communications Agency. 1962-6/25/1991",
+          "credit": "File URL Catalog record",
+          "description": null
+        },
+        {
+          "title": "File:Emergency broadcast in Uenohara city 211105.opus",
+          "query": "earthquake",
+          "rank": 30,
+          "seconds": 115.6,
+          "mb": 1.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Emergency_broadcast_in_Uenohara_city_211105.opus",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Emergency_broadcast_in_Uenohara_city_211105.opus?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Japan-exempt",
+            "PD-Japan-exempt/en",
+            "PD-Japan-exempt/lang",
+            "PD-Japan-exempt/layout",
+            "PD-Layout"
+          ],
+          "author": "山梨県上野原市",
+          "credit": "山梨県上野原市公式サイト 防災行政無線放送 https://www.city.uenohara.yamanashi.jp/gyosei/musen/",
+          "description": "A training broadcast of emergency earthquake early warning broadcasted by disaster prevention administrative radio in Uenohara City, Yamanashi Prefecture. Broadcast on November 5, 2021."
+        }
+      ],
+      "skipped": {
+        "licence": 2,
+        "other": 19
+      }
+    },
+    "boom": {
+      "kind": "shot",
+      "picked": [],
+      "found": [],
+      "skipped": {
+        "licence": 0,
+        "other": 0
+      }
+    },
+    "rockslide": {
+      "kind": "shot",
+      "picked": [
+        "File:Avalanche Warning.ogg",
+        "File:Audio Recording of President Clinton's Remarks to the 1996 National Hockey League Champion Colorado Avalanche - DPLA - 519072ba709c383ddbd6d0798b037b12.mp3"
+      ],
+      "found": [
+        {
+          "title": "File:Avalanche Warning.ogg",
+          "query": "avalanche",
+          "rank": 4,
+          "seconds": 130.7,
+          "mb": 1.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Avalanche_Warning.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Avalanche_Warning.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-NOAA",
+            "PD-USGov-NOAA/en",
+            "PD-USGov-NOAA/lang",
+            "PD-USGov-NOAA/layout"
+          ],
+          "author": "NOAA Weather Radio and Civil Authorities",
+          "credit": "Emergency Alert System",
+          "description": "The audio file represents the activation of the EAS for a Backcountry Avalanche Warning issued by the National Weather Service and civil authorities."
+        },
+        {
+          "title": "File:Audio Recording of President Clinton's Remarks to the 1996 National Hockey League Champion Colorado Avalanche - DPLA - 519072ba709c383ddbd6d0798b037b12.mp3",
+          "query": "avalanche",
+          "rank": 7,
+          "seconds": 494.2,
+          "mb": 7.9,
+          "page": "https://commons.wikimedia.org/wiki/File:Audio_Recording_of_President_Clinton%27s_Remarks_to_the_1996_National_Hockey_League_Champion_Colorado_Avalanche_-_DPLA_-_519072ba709c383ddbd6d0798b037b12.mp3",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Audio_Recording_of_President_Clinton%27s_Remarks_to_the_1996_National_Hockey_League_Champion_Colorado_Avalanche_-_DPLA_-_519072ba709c383ddbd6d0798b037b12.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/mpeg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-US",
+            "PD-US/en",
+            "PD-US/layout"
+          ],
+          "author": "Department of Defense. Defense Information Systems Agency. White House Communications Agency. 6/25/1991",
+          "credit": "File URL Catalog record",
+          "description": null
+        }
+      ],
+      "skipped": {
+        "licence": 2,
+        "other": 19
+      }
+    },
+    "chain-snap": {
+      "kind": "shot",
+      "picked": [],
+      "found": [],
+      "skipped": {
+        "licence": 24,
+        "other": 6
+      }
+    },
+    "war-horn": {
+      "kind": "shot",
+      "picked": [
+        "File:Hunting horn tone.ogg",
+        "File:Horn fifths.ogg",
+        "File:Pararira v1 - Horn 2 No Mute (G).wav",
+        "File:Pararira v1 - Horn 3 No Mute (F-).wav"
+      ],
+      "found": [
+        {
+          "title": "File:Hunting horn tone.ogg",
+          "query": "hunting horn",
+          "rank": 1,
+          "seconds": 14.3,
+          "mb": 6.4,
+          "page": "https://commons.wikimedia.org/wiki/File:Hunting_horn_tone.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Hunting_horn_tone.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "Alon-De-Lon",
+          "credit": "Own work",
+          "description": "Тональность охотничьего позывного рожка"
+        },
+        {
+          "title": "File:Horn fifths.ogg",
+          "query": "blowing horn",
+          "rank": 2,
+          "seconds": 14.8,
+          "mb": 0.2,
+          "page": "https://commons.wikimedia.org/wiki/File:Horn_fifths.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Horn_fifths.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-old",
+            "PD-old-text",
+            "PD-old-warning-text"
+          ],
+          "author": "Ludwig van Beethoven",
+          "credit": "Horn_fifths.mid",
+          "description": "Typical example of horn fifths from the finale of Beethoven's 9th Symphony"
+        },
+        {
+          "title": "File:Pararira v1 - Horn 2 No Mute (G).wav",
+          "query": "blowing horn",
+          "rank": 12,
+          "seconds": 5.5,
+          "mb": 1.1,
+          "page": "https://commons.wikimedia.org/wiki/File:Pararira_v1_-_Horn_2_No_Mute_(G).wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Pararira_v1_-_Horn_2_No_Mute_%28G%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "AdamYawe",
+          "credit": "Own work",
+          "description": "Horn 2 On the Pararira Matatu horn musical instrument designed by Adam Yawe. Recording Engineer - Kimina"
+        },
+        {
+          "title": "File:Pararira v1 - Horn 3 No Mute (F-).wav",
+          "query": "blowing horn",
+          "rank": 13,
+          "seconds": 6.6,
+          "mb": 1.3,
+          "page": "https://commons.wikimedia.org/wiki/File:Pararira_v1_-_Horn_3_No_Mute_(F-).wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Pararira_v1_-_Horn_3_No_Mute_%28F-%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "AdamYawe",
+          "credit": "Own work",
+          "description": "Horn 3 On the Pararira Matatu horn musical instrument designed by Adam Yawe. Recording Engineer - Kimina"
+        },
+        {
+          "title": "File:Horn-Bad Meinberg.ogg",
+          "query": "blowing horn",
+          "rank": 14,
+          "seconds": 2.2,
+          "mb": 0,
+          "page": "https://commons.wikimedia.org/wiki/File:Horn-Bad_Meinberg.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Horn-Bad_Meinberg.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "cc0",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [],
+          "author": "TUBS",
+          "credit": "Own work",
+          "description": "Pronunciation of Horn-Bad Meinberg, District of Lippe, North Rhine-Westphalia, Germany."
+        },
+        {
+          "title": "File:Pararira v1 - Horn 1 No Mute (D).wav",
+          "query": "blowing horn",
+          "rank": 15,
+          "seconds": 3.9,
+          "mb": 0.7,
+          "page": "https://commons.wikimedia.org/wiki/File:Pararira_v1_-_Horn_1_No_Mute_(D).wav",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Pararira_v1_-_Horn_1_No_Mute_%28D%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "audio/wav",
+          "licence": "cc0",
+          "licenceName": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "pdTemplates": [],
+          "author": "AdamYawe",
+          "credit": "Own work",
+          "description": "Horn 1 On the Pararira Matatu horn musical instrument designed by Adam Yawe. Recording Engineer - Kimina"
+        },
+        {
+          "title": "File:Kendra Horn speaks on living conditions within privatized military housing.ogg",
+          "query": "blowing horn",
+          "rank": 23,
+          "seconds": 166.8,
+          "mb": 1.7,
+          "page": "https://commons.wikimedia.org/wiki/File:Kendra_Horn_speaks_on_living_conditions_within_privatized_military_housing.ogg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Kendra_Horn_speaks_on_living_conditions_within_privatized_military_housing.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "mime": "application/ogg",
+          "licence": "pd",
+          "licenceName": "Public domain",
+          "licenceUrl": null,
+          "pdTemplates": [
+            "PD-Layout",
+            "PD-USGov-Congress",
+            "PD-USGov-Congress/en",
+            "PD-USGov-Congress/lang",
+            "PD-USGov-Congress/layout"
+          ],
+          "author": "U.S. House Armed Services Committee",
+          "credit": "https://www.congress.gov/committees/video/house-armed-services/hsas00/DRrMc13HATo",
+          "description": "Kendra Horn speaks on living conditions within privatized military housing at the U.S. House Armed Services Committee Hearing"
+        }
+      ],
+      "skipped": {
+        "licence": 17,
+        "other": 65
+      }
+    },
+    "whoosh": {
+      "kind": "shot",
+      "picked": [],
+      "found": [],
+      "skipped": {
+        "licence": 0,
+        "other": 30
       }
     }
   }

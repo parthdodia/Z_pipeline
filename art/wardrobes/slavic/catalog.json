@@ -1,0 +1,509 @@
+{
+  "mythology": "slavic",
+  "note": "Shared wardrobe library (owner, 2026-12-17; art/README.md \"Wardrobe library\"). A plan's wear names an item as \"slavic/<id>\". files are relative to this folder; a pair has two. from: the character wardrobe item it was copied from.",
+  "items": {
+    "apron-sacking": {
+      "folder": "clothing",
+      "files": [
+        "clothing/apron-sacking.png"
+      ],
+      "description": "Stained, ragged work apron of dark charcoal-grey sacking with a neck strap, ties and a torn hem",
+      "basis": "design choice (she sets Vasilissa housework: yard, floors, supper [S1 the tasks]); not in the text",
+      "outfit": "hut",
+      "from": [
+        "baba-yaga/apron-sacking"
+      ]
+    },
+    "blouse-white-embroidered": {
+      "folder": "clothing",
+      "files": [
+        "clothing/blouse-white-embroidered.png"
+      ],
+      "description": "Girl's long-sleeved white linen blouse, gathered neck, cornflower-blue embroidered bands at the shoulders and cuffs",
+      "basis": "design choice; S1 gives no dress, hair or colours for her [dossier Characters]",
+      "outfit": "home",
+      "from": [
+        "vasilissa/blouse-white-embroidered"
+      ]
+    },
+    "cloak-hooded-moss": {
+      "folder": "clothing",
+      "files": [
+        "clothing/cloak-hooded-moss.png"
+      ],
+      "description": "Long hooded cloak of very dark moss-green-black wool, the hem torn into ragged strips. The crop carries a small corner of the mortar's rim at its lower left",
+      "basis": "design choice (the plan's earlier 'dark cloak' idea was also a design choice [dossier Characters])",
+      "outfit": "ride",
+      "from": [
+        "baba-yaga/cloak-hooded-moss"
+      ]
+    },
+    "cloak-russet-hooded": {
+      "folder": "clothing",
+      "files": [
+        "clothing/cloak-russet-hooded.png"
+      ],
+      "description": "Long hooded travelling cloak of warm russet-brown wool, fastened with a wooden toggle",
+      "basis": "design choice for the night she is pushed out to fetch fire [S1 the fire goes out]",
+      "outfit": "journey",
+      "from": [
+        "vasilissa/cloak-russet-hooded"
+      ]
+    },
+    "coat-inside-out": {
+      "folder": "clothing",
+      "files": [
+        "clothing/coat-inside-out.png"
+      ],
+      "description": "The same brown coat turned inside out: pale cream linen lining outside, raw stitched seams and loose threads down the sides and sleeves, toggles hidden, hanging open",
+      "basis": "'To break his spell, a person turns their garments inside out' [S2 p. 262], [S1 p. 158] (story 9); the coat's look is a design choice",
+      "outfit": "travel",
+      "from": [
+        "the-traveller/coat-inside-out"
+      ]
+    },
+    "coat-sheepskin": {
+      "folder": "clothing",
+      "files": [
+        "clothing/coat-sheepskin.png"
+      ],
+      "description": "Long rough sheepskin coat, shaggy cream fleece outside, tanned brown leather edges, no belt, hanging open, one front skirt crossed over the other. The crop carries a small speck of the moss cloak's hood below it. Check: which skirt lies on top is hard to read on the flat sheet; the scene prompt must say 'left skirt over the right'",
+      "basis": "'He wears a sheepskin, ungirdled, with the left skirt crossed over the right' [S1 p. 153-154] (story 4); fleece outside, length and colour are design choices",
+      "outfit": "sheepskin",
+      "from": [
+        "the-leshy/coat-sheepskin"
+      ]
+    },
+    "coat-travel": {
+      "folder": "clothing",
+      "files": [
+        "clothing/coat-travel.png"
+      ],
+      "description": "Plain knee-length brown wool travel coat, single-breasted with four wooden toggle fastenings, small stand collar, long sleeves, no fur or embroidery",
+      "basis": "design choice, as the plan's briefs give it ('plain brown wool travel coat'); the sources give the traveller no dress [fact sheet Characters]",
+      "outfit": "travel",
+      "from": [
+        "the-traveller/coat-travel"
+      ]
+    },
+    "dress-ash-homespun": {
+      "folder": "clothing",
+      "files": [
+        "clothing/dress-ash-homespun.png"
+      ],
+      "description": "Very long narrow homespun shirt-dress of faded ash-brown coarse linen, long sleeves, darker patches, moss-green zigzag embroidery at the hem and cuffs",
+      "basis": "design choice; S1 gives none of her clothes [S1 the witch arrives; dossier Characters]",
+      "outfit": "hut",
+      "from": [
+        "baba-yaga/dress-ash-homespun"
+      ]
+    },
+    "girdle-flax-cord": {
+      "folder": "clothing",
+      "files": [
+        "clothing/girdle-flax-cord.png"
+      ],
+      "description": "Thin plaited cord girdle of undyed flax in a loop, a knotted tassel at each end",
+      "basis": "design choice; plaiting after [S3] (story 11), a scholar's reconstruction",
+      "outfit": "flax",
+      "from": [
+        "mokosh/girdle-flax-cord"
+      ]
+    },
+    "girdle-rope-bones": {
+      "folder": "clothing",
+      "files": [
+        "clothing/girdle-rope-bones.png"
+      ],
+      "description": "Girdle of knotted grey rope hung with three small yellowed animal bones and a bundle of dried herbs",
+      "basis": "design choice, echoing her fence of bones [S1 the hut]; she wears no bones in the text",
+      "outfit": "ride",
+      "from": [
+        "baba-yaga/girdle-rope-bones"
+      ]
+    },
+    "leg-wrap": {
+      "folder": "clothing",
+      "files": [
+        "clothing/leg-wrap-1.png",
+        "clothing/leg-wrap-2.png"
+      ],
+      "description": "Leg wrap of pale birch bark bound with crossed bast cords, one of a pair",
+      "basis": "design choice (not in the text)",
+      "outfit": "forest-lord",
+      "from": [
+        "the-leshy/leg-wrap-a",
+        "the-leshy/leg-wrap-b"
+      ]
+    },
+    "overrobe-ash-felt": {
+      "folder": "clothing",
+      "files": [
+        "clothing/overrobe-ash-felt.png"
+      ],
+      "description": "Long sleeveless open over-robe of dark ash-grey felted wool, rough and patched, frayed hem",
+      "basis": "design choice; not in the text",
+      "outfit": "ride",
+      "from": [
+        "baba-yaga/overrobe-ash-felt"
+      ]
+    },
+    "sarafan-cornflower": {
+      "folder": "clothing",
+      "files": [
+        "clothing/sarafan-cornflower.png"
+      ],
+      "description": "Long cornflower-blue linen sarafan (sleeveless pinafore dress) with a white-and-blue woven border down the front and at the hem",
+      "basis": "design choice (a merchant's daughter [S1 opening]); blue keeps her apart from Baba Yaga's moss and ash, the stepsisters' wine and mustard, and the stepmother's black and plum",
+      "outfit": "home",
+      "from": [
+        "vasilissa/sarafan-cornflower"
+      ]
+    },
+    "sash-red-ochre": {
+      "folder": "clothing",
+      "files": [
+        "clothing/sash-red-ochre.png"
+      ],
+      "description": "Long woven red-and-ochre sash belt with tasselled ends. The crop carries a small sliver of the bag's strap at its lower right corner",
+      "basis": "design choice (not in the text)",
+      "outfit": "village",
+      "from": [
+        "the-traveller/sash-red-ochre"
+      ]
+    },
+    "sash-red-white": {
+      "folder": "clothing",
+      "files": [
+        "clothing/sash-red-white.png"
+      ],
+      "description": "Woven sash belt in a red and white diamond pattern, tied in a loop, with two red-and-white tassels",
+      "basis": "design choice (not in the text)",
+      "outfit": "feast",
+      "from": [
+        "mokosh/sash-red-white"
+      ]
+    },
+    "shawl-cream-flowers": {
+      "folder": "clothing",
+      "files": [
+        "clothing/shawl-cream-flowers.png"
+      ],
+      "description": "Large cream wool shawl folded in a triangle, a border of small blue flowers, fringed edges. A tiny blue fleck sits at the crop's lower left",
+      "basis": "design choice",
+      "outfit": "journey",
+      "from": [
+        "vasilissa/shawl-cream-flowers"
+      ]
+    },
+    "shirt-embroidered": {
+      "folder": "clothing",
+      "files": [
+        "clothing/shirt-embroidered.png"
+      ],
+      "description": "Long-sleeved white linen shirt-tunic with a side-fastened stand collar, red cross-stitch embroidery at collar, cuffs and hem",
+      "basis": "design choice (not in the text), a Slavic peasant holiday shirt",
+      "outfit": "village",
+      "from": [
+        "the-traveller/shirt-embroidered"
+      ]
+    },
+    "towel-embroidered": {
+      "folder": "clothing",
+      "files": [
+        "clothing/towel-embroidered.png"
+      ],
+      "description": "Long narrow white linen ritual towel with red geometric cross-stitch bands at both ends and a short white fringe, hung in a deep U as if over narrow shoulders",
+      "basis": "design choice (not in the text)",
+      "outfit": "feast",
+      "from": [
+        "mokosh/towel-embroidered"
+      ]
+    },
+    "trousers-striped": {
+      "folder": "clothing",
+      "files": [
+        "clothing/trousers-striped.png"
+      ],
+      "description": "Loose blue-grey striped linen trousers with a drawstring",
+      "basis": "design choice (not in the text)",
+      "outfit": "village",
+      "from": [
+        "the-traveller/trousers-striped"
+      ]
+    },
+    "garland-flax-hanks": {
+      "folder": "jewellery",
+      "files": [
+        "jewellery/garland-flax-hanks.png"
+      ],
+      "description": "Collar garland of twisted hanks of pale gold raw flax tied with thin brown cords, a ring",
+      "basis": "design choice; flax and spinning after [S3] (story 11), a scholar's reconstruction",
+      "outfit": "flax",
+      "from": [
+        "mokosh/garland-flax-hanks"
+      ]
+    },
+    "cap-felt-brown": {
+      "folder": "headwear",
+      "files": [
+        "headwear/cap-felt-brown.png"
+      ],
+      "description": "Soft round brown felt cap with a turned-up brim",
+      "basis": "design choice (not in the text)",
+      "outfit": "travel",
+      "from": [
+        "the-traveller/cap-felt-brown"
+      ]
+    },
+    "cap-sheepskin": {
+      "folder": "headwear",
+      "files": [
+        "headwear/cap-sheepskin.png"
+      ],
+      "description": "Tall shaggy sheepskin cap with long fleece earflaps, fleece outside",
+      "basis": "design choice (not in the text); matches his sheepskin [S1 p. 153-154]",
+      "outfit": "sheepskin",
+      "from": [
+        "the-leshy/cap-sheepskin"
+      ]
+    },
+    "headband-cornflower": {
+      "folder": "headwear",
+      "files": [
+        "headwear/headband-cornflower.png"
+      ],
+      "description": "Plain cornflower-blue ribbon headband with two long ribbon ends",
+      "basis": "design choice",
+      "outfit": "home",
+      "from": [
+        "vasilissa/headband-cornflower"
+      ]
+    },
+    "headscarf-moss": {
+      "folder": "headwear",
+      "files": [
+        "headwear/headscarf-moss.png"
+      ],
+      "description": "Old dark moss-green wool headscarf with a faded charcoal border, knotted under the chin",
+      "basis": "design choice; her 'dishevelled hair' [S2 p. 147] stays wild when the scarf is off",
+      "outfit": "hut",
+      "from": [
+        "baba-yaga/headscarf-moss"
+      ]
+    },
+    "veil-linen": {
+      "folder": "headwear",
+      "files": [
+        "headwear/veil-linen.png"
+      ],
+      "description": "Long plain undyed grey-beige linen head veil, hanging full length, hollow inside",
+      "basis": "design choice; undyed linen echoes the flax and spinning reading of [S3] (story 11), a scholar's reconstruction",
+      "outfit": "flax",
+      "from": [
+        "mokosh/veil-linen"
+      ]
+    },
+    "wreath-birch-rowan": {
+      "folder": "headwear",
+      "files": [
+        "headwear/wreath-birch-rowan.png"
+      ],
+      "description": "Rough crown-wreath of bare birch twigs, fir sprigs, lichen and rowan-berry clusters",
+      "basis": "design choice (not in the text)",
+      "outfit": "forest-lord",
+      "from": [
+        "the-leshy/wreath-birch-rowan"
+      ]
+    },
+    "wreath-rye-cornflower": {
+      "folder": "headwear",
+      "files": [
+        "headwear/wreath-rye-cornflower.png"
+      ],
+      "description": "Round wreath of golden rye ears with blue cornflowers and red poppies",
+      "basis": "design choice (not in the text)",
+      "outfit": "feast",
+      "from": [
+        "mokosh/wreath-rye-cornflower"
+      ]
+    },
+    "bast-shoe-large": {
+      "folder": "footwear",
+      "files": [
+        "footwear/bast-shoe-large-1.png",
+        "footwear/bast-shoe-large-2.png"
+      ],
+      "description": "Very large woven birch-bark bast shoe (lapti) with a plaited rim, one of a pair",
+      "basis": "design choice: the sources give him no shoes [fact sheet Characters]",
+      "outfit": "sheepskin",
+      "from": [
+        "the-leshy/bast-shoe-a",
+        "the-leshy/bast-shoe-b"
+      ]
+    },
+    "bast-shoe-leg-wrap": {
+      "folder": "footwear",
+      "files": [
+        "footwear/bast-shoe-leg-wrap-1.png",
+        "footwear/bast-shoe-leg-wrap-2.png"
+      ],
+      "description": "Woven birch-bark bast shoe (lapti) with a white linen leg wrap and cords, one of a pair",
+      "basis": "design choice (not in the text)",
+      "outfit": "village",
+      "from": [
+        "the-traveller/bast-shoe-a",
+        "the-traveller/bast-shoe-b"
+      ]
+    },
+    "boot-brown-tall": {
+      "folder": "footwear",
+      "files": [
+        "footwear/boot-brown-tall-1.png",
+        "footwear/boot-brown-tall-2.png"
+      ],
+      "description": "The matching tall brown leather boot (drawn as the left boot)",
+      "basis": "as boot-right [S2 p. 262]; design choice",
+      "outfit": "travel",
+      "from": [
+        "the-traveller/boot-left",
+        "the-traveller/boot-right"
+      ]
+    },
+    "boot-felt-valenok": {
+      "folder": "footwear",
+      "files": [
+        "footwear/boot-felt-valenok-1.png",
+        "footwear/boot-felt-valenok-2.png"
+      ],
+      "description": "Tall felt winter boot (valenok) of undyed grey-cream felt, one of a pair",
+      "basis": "design choice",
+      "outfit": "journey",
+      "from": [
+        "vasilissa/boot-felt-left",
+        "vasilissa/boot-felt-right"
+      ]
+    },
+    "bag-canvas": {
+      "folder": "props",
+      "files": [
+        "props/bag-canvas.png"
+      ],
+      "description": "Grey-brown canvas shoulder bag with a long strap and a buckled flap. The crop carries a tiny red speck of the sash at its top left",
+      "basis": "design choice (not in the text)",
+      "from": [
+        "the-traveller/bag-canvas"
+      ]
+    },
+    "bowl-birch": {
+      "folder": "props",
+      "files": [
+        "props/bowl-birch.png"
+      ],
+      "description": "Plain round turned birch-wood bowl, empty",
+      "basis": "design choice for the sorting task (the plan's 5-price-grains has her holding a bowl); the text does not name a bowl",
+      "from": [
+        "vasilissa/bowl-birch"
+      ]
+    },
+    "bowl-grain": {
+      "folder": "props",
+      "files": [
+        "props/bowl-grain.png"
+      ],
+      "description": "Low round brown clay offering bowl heaped with golden grain",
+      "basis": "design choice; the Chronicle says only that people sacrificed to the idols, with no detail [S1 6488] (story 6)",
+      "from": [
+        "mokosh/bowl-grain"
+      ]
+    },
+    "broom": {
+      "folder": "props",
+      "files": [
+        "props/broom.png"
+      ],
+      "description": "Rough kitchen broom: a long crooked bare birch pole with a bundle of dry birch twigs bound with twine",
+      "basis": "she sweeps away her trail with a broom [S1 the witch arrives]; birch is a design choice",
+      "from": [
+        "baba-yaga/broom"
+      ]
+    },
+    "distaff": {
+      "folder": "props",
+      "files": [
+        "props/distaff.png"
+      ],
+      "description": "Long thin carved wooden distaff, laid horizontally, a small bundle of combed pale flax at one end. Its carved handle has a chevron pattern; the crop carries small specks along its top edge",
+      "basis": "design choice; spinning after [S3] (story 11), a scholar's reconstruction",
+      "from": [
+        "mokosh/distaff"
+      ]
+    },
+    "lantern": {
+      "folder": "props",
+      "files": [
+        "props/lantern.png"
+      ],
+      "description": "Small square hand lantern, black iron frame with a carrying ring, translucent horn panes, a lit candle stub inside",
+      "basis": "design choice, as the plan gives it for 4-lost (not in the text)",
+      "from": [
+        "the-traveller/lantern"
+      ]
+    },
+    "pouch-birch-bark": {
+      "folder": "props",
+      "files": [
+        "props/pouch-birch-bark.png"
+      ],
+      "description": "Small pouch of folded birch bark with a flap, on a plaited bast cord",
+      "basis": "design choice (not in the text)",
+      "from": [
+        "the-leshy/pouch-birch-bark"
+      ]
+    },
+    "spindle": {
+      "folder": "props",
+      "files": [
+        "props/spindle.png"
+      ],
+      "description": "Small carved wooden drop spindle with a red-brown clay whorl and wound pale flax thread, shown diagonally. The crop carries a small speck of a neighbouring item at its top right",
+      "basis": "design choice; spinning after [S3] (story 11) and the Friday spinning rule [S2 p. 284] (story 9); no source puts a spindle in Mokosh's hands",
+      "from": [
+        "mokosh/spindle"
+      ]
+    },
+    "staff-pine-root": {
+      "folder": "props",
+      "files": [
+        "props/staff-pine-root.png"
+      ],
+      "description": "Long gnarled staff made from a whole young pine trunk, tangled roots at one end, a few needle sprigs at the other. The crop carries specks of the items above it along its top edge",
+      "basis": "design choice (not in the text)",
+      "from": [
+        "the-leshy/staff-pine-root"
+      ]
+    },
+    "stick-hazel": {
+      "folder": "props",
+      "files": [
+        "props/stick-hazel.png"
+      ],
+      "description": "Plain straight walking stick of peeled hazel wood. The crop carries a small sliver of the bag's bottom above it",
+      "basis": "design choice (not in the text)",
+      "from": [
+        "the-traveller/stick-hazel"
+      ]
+    },
+    "whip-plaited": {
+      "folder": "props",
+      "files": [
+        "props/whip-plaited.png"
+      ],
+      "description": "Plaited brown leather whip, short thick wooden handle, long lash in loose coils",
+      "basis": "'He ... cracks his whip' [S2 p. 262] (story 5, painting 3-sounds); the plaited make is a design choice",
+      "from": [
+        "the-leshy/whip-plaited"
+      ]
+    }
+  }
+}

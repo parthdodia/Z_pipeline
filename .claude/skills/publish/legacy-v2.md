@@ -18,7 +18,7 @@ disable-model-invocation: true
 
 Voiced storyboard: `$0`. Run after `/produce` has rendered the final.
 
-1. **Find the folder.** The final lives in `FinalCut/<NN>-<name>/` (the folder whose
+1. **Find the folder.** The final lives in `FinalCut/<NN>-<slug>/` (the folder whose
    `video.json` has this slug; `npm run render` created it). If there is no final yet, stop and
    say so. Read the approved script `ideas/<niche>/<slug>.script.md` (narration and Sources).
 2. **Title.** Under ~60 characters, a question or a sharp claim, true to the video (the hook is
@@ -61,7 +61,7 @@ line and is spaced out with blank lines: see step 4.)
    - About 20-25 hashtags, the three most important first, `#TheLoreScroll` among them.
 4. **YouTube description** (owner's rule, 2026-11-26: brief, based on the script), about 800-1,400
    characters plus the verse block. **Always this exact layout** (owner's final, 2026-11-30; the
-   reference is the DESCRIPTION in `FinalCut/17-vishnu/upload-details.txt`), one blank line between
+   reference is the DESCRIPTION in `FinalCut/17-vishnu-born-human/upload-details.txt`), one blank line between
    blocks:
    ```
    📜 <Name> — <Video title in the channel's words> | The Lore Scroll
@@ -119,7 +119,7 @@ line and is spaced out with blank lines: see step 4.)
    - Wrap the one key word in stars. Add `--name` only if the main character's name is not
      already in the text.
    Propose the painting and text to me in one line (with one alternative), then run:
-   `.venv/Scripts/python.exe scripts/publish/make_thumbnail.py <painting.png> FinalCut/<NN>-<name> --lines "LINE|*BIG WORD*|LINE" [--name <MAIN CHARACTER>]`
+   `.venv/Scripts/python.exe scripts/publish/make_thumbnail.py <painting.png> FinalCut/<NN>-<slug> --lines "LINE|*BIG WORD*|LINE" [--name <MAIN CHARACTER>]`
    Look at both thumbnails yourself: nothing cut off, no face or key object covered, and readable at
    phone-grid size (about 310 px wide; Studio's Kit card shows it). Prefer 2-3 words: fewer words are bigger.
 7b. **Music credit (CC BY samples; owner, 2026-11-30).** Read the sidecar `.json` of the video's music
@@ -127,7 +127,7 @@ line and is spaced out with blank lines: see step 4.)
    `Tabla samples: "Tabla strokes dataset" by Subodh Deolekar (Zenodo, DOI 10.5281/zenodo.4327350), CC BY 4.0.`),
    add that line, word for word, on its own line right after the `📜 Sources:` line in the lore description,
    the YouTube description and the Instagram caption. The licence requires it; never drop it to save space.
-8. **Write** `FinalCut/<NN>-<name>/upload-details.txt` using the layout of
+8. **Write** `FinalCut/<NN>-<slug>/upload-details.txt` using the layout of
    `FinalCut/14-sleipnir/upload-details.txt`: header (video number, video file, thumbnails),
    LORE DESCRIPTION (its own `====` banner, before YOUTUBE; Studio reads it as the first box),
    YOUTUBE (title + alternatives, description, tags, other settings: not made for kids;

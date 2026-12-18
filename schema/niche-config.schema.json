@@ -94,7 +94,7 @@
             "drift",
             "one-take"
           ],
-          "description": "How the pictures move (owner, 2026-12-12; docs/prd-gods-doomsday-camera-style.md). drift (the default): each painting drifts in one slow move, each clip starts on its painting, pictures crossfade. one-take (gods-doomsday): every clip goes from one painting to the next (endSrc) and the last back to the first (a seamless loop); clips stretch to fit their scenes; the camera holds, snaps on a narration word (snap) and holds; a painting may cut once to a punch-in (punch); every plan item names its transition."
+          "description": "How the pictures move (owner, 2026-12-12; docs/prd-gods-doomsday-camera-style.md). drift (the default): each painting drifts in one slow move, each clip starts on its painting, pictures crossfade. one-take (every niche for videos planned from 2026-12-15, gods-doomsday from 2026-12-12; older videos keep drift through videoLimits): every clip goes from one painting to the next (endSrc) and the last back to the first (a seamless loop); clips stretch to fit their scenes; the camera holds, snaps on a narration word (snap) and holds; a painting may cut once to a punch-in (punch); every plan item names its transition."
         },
         "style": {
           "enum": [
@@ -124,6 +124,19 @@
           "minimum": 1,
           "description": "v3.0: hard cap of OpenArt credits per video (sheets + wardrobes + paintings + clips). Estimated before any spend; a run that would go over is refused."
         },
+        "takes": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Camera-led takes (owner, 2026-12-16; one-take videos only): instead of one 5 s clip per painting, one long AI take covers 'paintings' paintings in a row, with those paintings (and the one it lands on) as references, and lands on the first painting of the next take; the last take lands on painting 1 (the loop). The camera does the moving, the figures hardly move. Named after its first painting (clip-scene-<id>.mp4). Videos made before keep their clips per painting through videoLimits (takes: null).",
+          "properties": {
+            "model": { "type": "string", "description": "OpenArt model id (vivix-w1)." },
+            "mode": { "enum": ["element2video", "image2video"], "description": "element2video: the paintings as Image 1..n references (the default; keeps the painted look)." },
+            "resolution": { "type": "string" },
+            "paintings": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Paintings (scenes) per take (2)." },
+            "seconds": { "type": "integer", "minimum": 5, "maximum": 15, "description": "Length of a full take (15)." },
+            "credits": { "type": "integer", "minimum": 1, "description": "Price of a full take, for the estimate (90 at 720p 15 s); quoted again with openart_model_cost before spending." }
+          }
+        },
         "maxClips": {
           "type": "integer",
           "minimum": 0,
@@ -152,7 +165,7 @@
         },
         "videoLimits": {
           "type": "object",
-          "description": "Per-video length limits for videos made under older ones (owner, 2026-12-14): slug -> {maxSec, wordsMax, minSec, wordsMin, note}. check-script and validate-storyboard use them over the format's for that video only; new videos use the format's.",
+          "description": "Per-video settings for videos made under older rules: their length limits (owner, 2026-12-14) and their camera (owner, 2026-12-15: videos made before their niche moved to one-take keep drift): slug -> {maxSec, wordsMax, minSec, wordsMin, camera, takes, note}; takes: null for one-take videos made before camera-led takes (owner, 2026-12-16). check-script, validate-storyboard, Studio and the skills use them over the format's for that video only; new videos use the format's.",
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
@@ -161,7 +174,28 @@
               "maxSec": { "type": "number" },
               "wordsMin": { "type": "integer" },
               "wordsMax": { "type": "integer" },
+              "camera": { "enum": ["drift", "one-take"] },
+              "takes": { "type": "null", "description": "Made before camera-led takes (owner, 2026-12-16): its clips stay one per painting." },
+              "retention": { "type": "null", "description": "Made before the retention rules (pipeline v3.1, owner 2026-12-16): no re-hook, reversal, send line, screen hook or measured-length block." },
               "note": { "type": "string" }
+            }
+          }
+        },
+        "retention": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["targetSec"],
+          "description": "Pipeline v3.1, the retention rules (owner, 2026-12-16; docs/prd-retention-v3.1.md), for scripts drafted from then on: a hook of at most maxHookWords, a re-hook in paragraph 2, a named reversal, a send line, a screen hook, present tense, and a measured length (make_voice.py --measure) of at most targetSec + 5 before any art spend. A script with 'Cut: long' in its Notes (approved at gate 1) uses longCut. Videos made before keep their rules through videoLimits[slug].retention: null (or format.legacy).",
+          "properties": {
+            "targetSec": { "type": "number", "minimum": 20, "description": "The length the video aims at; art is refused when the measured voice runs over targetSec + 5 (the long cut: longCut.maxSec)." },
+            "maxHookWords": { "type": "integer", "minimum": 4, "description": "The first sentence (the spoken hook) in words, at most." },
+            "toleranceSec": { "type": "number", "minimum": 0, "maximum": 10, "description": "Owner, 2026-12-16: how many seconds the measured (and voiced) length may run past its cap (targetSec + 5, or longCut.maxSec) before art is refused. The script word band and estimate stay the writing target." },
+            "longCut": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["maxSec", "wordsMax"],
+              "description": "The 55-60 s cut, only for a story with a genuine second reversal, chosen in the script's Notes ('Cut: long') and approved at gate 1.",
+              "properties": { "maxSec": { "type": "number" }, "wordsMax": { "type": "integer" } }
             }
           }
         },
@@ -187,6 +221,10 @@
             },
             "wordsMax": {
               "type": "integer"
+            },
+            "retention": {
+              "type": "null",
+              "description": "Old videos have no retention rules (pipeline v3.1)."
             }
           }
         }
@@ -489,6 +527,15 @@
             }
           }
         }
+      }
+    },
+    "sfx": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Sound effects for this niche's videos (owner, 2026-12-14). auto: Fill adds sfx cues to every picture scene by default (real CC0 or public-domain recordings from renderer/public/sfx/; missing sounds are fetched from Freesound and adopted with scripts/sfx/adopt.py), and the owner tweaks them in the Sounds panel under the Preview card. Without it (or auto false): cues only when the owner asks.",
+      "properties": {
+        "auto": { "type": "boolean" },
+        "note": { "type": "string" }
       }
     },
     "thumbnail": {

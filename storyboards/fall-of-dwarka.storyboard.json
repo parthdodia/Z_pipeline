@@ -1,0 +1,475 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Dwarka: The Doomsday City",
+    "slug": "fall-of-dwarka",
+    "niche": "gods-doomsday",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0d0b0a",
+    "text": "#ece4d8",
+    "accent": "#e0662a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f2b544",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/fall-of-dwarka/music-hindu-score-s7196-73s.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.1,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "No enemy destroyed Krishna's people. They killed each other with blades of grass.",
+      "durationSec": 6.4,
+      "source": "P1: no enemy destroyed Krishna's people; the clans fall on one another, every blade of Eraka grass becomes an iron bolt — [S1 16.3.9-16.3.10], [S1 16.7.10]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/fall-of-dwarka/clip-scene-1-hook-shore.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fall-of-dwarka/scene-2-sages-gate.png",
+        "snap": {
+          "word": "killed",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-shore",
+          "brief": "The doom itself at full strength: ash and ember, a near-black ash sky with one ember-red band at the horizon, bone-white light on iron, molten-gold highlights. Camera low among tall Eraka grass on the flat shore of Prabhasa at the end of the day, looking inland-to-sea: in the far distance a black sea with pale breakers along the horizon line (the loop: painting 9's flood-water foam becomes these breakers). Every blade of grass in the foreground has a dull iron gleam, and iron bolts stand upright in the earth like spears among the reeds, one tall bolt upright at the lower-left third, its vertical line matching the sage's staff in painting 2 (the match-cut). Across the whole shore lie fallen warriors in crimson-and-old-gold clan tunics, all in the same colours, so that no enemy is anywhere in sight (design choice: one clan palette shows 'no enemy'), shown in silhouette and shadow, no wounds shown (restraint). In the middle distance the last two clansmen, a grey-bearded man and a younger man in the same crimson and gold, locked in a fight, the younger swinging an iron bolt at the elder's round shield, the moment before the blow lands, exactly two arms each (described in full, no sheets). Wind lays the grass flat and carries sparks across the shore. All faces and figures sit above the bottom fifth, which holds only grass, dark earth and loose bolts. Fact: no enemy destroyed Krishna's people (the fact sheet's hook); every blade of Eraka grass they picked up became an iron bolt, son killed sire and sire killed son [S1 16.3.9-16.3.10]; the sea floods Dwaraka last [S1 16.7.10]. Design choices, flagged: the shore as an end-of-slaughter view (the melee close-up is painting 6), the clan palette, the two last fighters. Object rule: the standing bolts and the dead stay where they lie; only the two fighters, grass, sparks and surf move.",
+          "figures": [],
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "First the last two clansmen clash, the younger man's iron bolt striking the elder's shield in a spark; wind whips the grass and embers across the shore, the fallen lie completely still. Then the camera drops to the tall iron bolt standing upright in the earth, which becomes the staff a sage plants at a city gate (painting 2)."
+        },
+        "lead": {
+          "src": "assets/fall-of-dwarka/scene-1-hook-shore.png",
+          "depth": "assets/fall-of-dwarka/scene-1-hook-shore.depth.png",
+          "dolly": {
+            "x": 0.55,
+            "y": 0.2
+          }
+        },
+        "seam": 4.1,
+        "sfx": [
+          {
+            "sound": "waves",
+            "volume": 0.25
+          },
+          {
+            "sound": "wind",
+            "volume": 0.3
+          },
+          {
+            "sound": "sword-clash",
+            "word": "killed",
+            "volume": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "sages",
+      "narration": "Three sages came to Dwarka. Its heroes dressed Samva as a woman and mocked them.",
+      "durationSec": 7.3,
+      "source": "P2: three sages, Vishvamitra, Kanwa and Narada, come to Dwaraka; the Vrishni heroes dress Samva as a woman and mock them — [S1 16.1.7]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/fall-of-dwarka/clip-scene-2-sages-gate.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fall-of-dwarka/scene-3-curse.png",
+        "title": "VISHVAMITRA, KANWA",
+        "caption": "AND NARADA, THE SAGES",
+        "snap": {
+          "word": "mocked",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-sages-gate",
+          "brief": "Ash and ember at dusk: the gate of a great white sea-city under a black-violet sky, lamps and braziers throwing ember-orange light on pale towers, the sea a dark band behind (design choice: the text names only Dwaraka). Camera low in front of the gate, looking slightly up. Foreground centre: the three sages, three old ascetics in plain ochre and ash-white wraps with long matted hair, each different (described in full, no sheets): the tallest with a black squared beard and a tall black coil of hair, planting an upright wooden staff in the earth in front of him, its vertical matching the iron bolt of painting 1 (the match-cut); a stooped one with a white beard; a lean one with a shaved head and grey stubble; exactly two arms each, faces stern and level, not yet wrathful. Round them the Vrishni heroes in crimson and old-gold tunics, armed, laughing and bowing in mock reverence, pointing. At the front of them Samva, a young man with warm brown skin and a thin moustache, in a bright saffron woman's sari and veil with a bundle padded under it as a belly, both hands on it, one raised to his mouth in mock innocence, exactly two arms. Faces sit above the bottom fifth, which holds only paving and shadow. Fact: the Vrishni heroes cause Samva to be disguised like a woman and ask the ascetics what the woman will bring forth [S1 16.1.7]. Design choices, flagged: looks and dress of all figures, the city's look, the staff (the text gives none). Object rule: the staff stays planted in the sage's hand; only robes, flames, veils and the laughing men move.",
+          "figures": [],
+          "clip": true,
+          "transition": "push-eye",
+          "animate": "First the heroes laugh and bow round the padded Samva while the sages turn and face them, stern and silent; lamp flames and robes sway in the sea wind. Then the camera pushes into the tall sage's eyes, which flare red with wrath and fill the frame (painting 3)."
+        },
+        "lead": {
+          "src": "assets/fall-of-dwarka/scene-2-sages-gate.png",
+          "depth": "assets/fall-of-dwarka/scene-2-sages-gate.depth.png",
+          "dolly": {
+            "x": 0.47,
+            "y": 0.17
+          }
+        },
+        "seam": 4.7,
+        "sfx": [
+          {
+            "sound": "fire-small-3",
+            "volume": 0.3
+          },
+          {
+            "sound": "wind-3",
+            "volume": 0.15
+          },
+          {
+            "sound": "waves-3",
+            "volume": 0.12
+          }
+        ]
+      }
+    },
+    {
+      "id": "bolt",
+      "narration": "Samva would bear an iron bolt, they said, and through it Krishna's people would destroy themselves.",
+      "durationSec": 7.7,
+      "source": "P3: the sages answer that Samva will bring forth a fierce iron bolt, and through it the proud Vrishnis will destroy their own race — [S1 16.1.8-16.1.9]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/fall-of-dwarka/clip-scene-3-curse.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fall-of-dwarka/scene-4-destined.png",
+        "title": "THE CURSE",
+        "snap": {
+          "word": "destroy",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-curse",
+          "brief": "Ash and ember: the curse itself. Camera very close, below the tall sage's chin, looking up and across at his face: eyes red in wrath, glowing like coals (the push-eye lands here), mouth open in the verdict, his right arm flung out, finger pointing at Samva. Beside him the two other sages, eyes also red, looking at each other. Across the frame Samva in the saffron woman's sari, the padded bundle slipping, stumbling back, face turning from smirk to terror; behind him the Vrishni heroes in crimson and gold, their laughter dying, mouths open, hands dropping from their weapons (described in full as in painting 2, no sheets, exactly two arms each). In the air between the sage's pointing hand and Samva hangs a fierce iron bolt, long, black and wedge-pointed, drawn in smoke and ember like a vision, 'a gigantic messenger of death' (design choice: the text has the bolt born the next day; here it is the curse's picture). Behind them the white towers under a red-black sky. All faces above the bottom fifth, which holds only robes and paving. Fact: the sages, 'with eyes red in wrath', say Samva will bring forth a fierce iron bolt through which the Vrishnis will destroy their own race [S1 16.1.8-16.1.9]; the bolt 'looked like a gigantic messenger of death' [S1 16.1.10]. Flag: the scene carries the curse, so the fact sheet's Rama and Krishna exception and the hunter's prophecy are left out (not in the script). Object rule: the ember-bolt is a vision and stays in the air; no weapon moves.",
+          "figures": [],
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "First the sage's arm sweeps out, his red eyes blaze, and the smoke-and-ember bolt in the air swells and darkens while Samva reels back and the heroes recoil. Then the camera pushes into the sage's red eye, whose glow becomes the calm dark eye of a man in a lamplit hall (painting 4)."
+        },
+        "lead": {
+          "src": "assets/fall-of-dwarka/scene-3-curse.png",
+          "depth": "assets/fall-of-dwarka/scene-3-curse.depth.png",
+          "dolly": {
+            "x": 0.19,
+            "y": 0.13
+          }
+        },
+        "seam": 3.8,
+        "sfx": [
+          {
+            "sound": "rumble-3",
+            "volume": 0.25
+          },
+          {
+            "sound": "wind-4",
+            "volume": 0.15
+          },
+          {
+            "sound": "boom-4",
+            "word": "bolt",
+            "volume": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "destined",
+      "narration": "Krishna heard it, and said only that what is destined will surely happen.",
+      "durationSec": 6.4,
+      "source": "P4: Krishna says only that what is destined will surely happen — [S1 16.1.9]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/fall-of-dwarka/clip-scene-4-destined.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fall-of-dwarka/scene-5-feast.png",
+        "title": "KRISHNA",
+        "caption": "KNEW HIS RACE'S END",
+        "plan": {
+          "id": "4-destined",
+          "brief": "Ash and ember, lamplight: the great hall of Krishna's mansion in Dwaraka, dark carved pillars, oil lamps throwing ember-orange light on pale stone. Camera at eye level, a little below the dais. Krishna stands at the centre on the dais steps: a tall man with deep blue skin (owner's sheet v2; the text: dark of complexion), lotus-shaped eyes, black hair in a topknot, yellow silk garments (the text: yellow robes), no crown, exactly two arms, one hand lowered palm-down in a calm gesture, speaking, his face grave and still: he knows the end and does not prevent it. Round him in a half-circle the Vrishni heroes in crimson and gold, silent and shaken, heads bowed or turned away; at the front Samva kneels in the half-removed woman's sari, head down, hands over his face (described in full, no sheets, exactly two arms each; their colours differ from Krishna's yellow and his blue skin). Behind Krishna a tall open arch frames a dusk sea-coast with the glow of many tents (the doorway to painting 5). Krishna's face and the arch sit in the upper two thirds; the bottom fifth holds only floor and shadow. Fact: Krishna, 'fully acquainted with what the end of his race would be', summoned the Vrishnis and told them of the curse; he simply said that what was destined would surely happen, and entered his mansion [S1 16.1.9]. Design choices, flagged: his looks beyond the text (face, topknot, no crown or jewellery), the hall, the arch. Object rule: pillars, lamps and dais stay put; only Krishna and the men move.",
+          "figures": [
+            "Krishna"
+          ],
+          "clip": true,
+          "transition": "doorway",
+          "animate": "First Krishna speaks calmly and turns away from the silent heroes; Samva kneels motionless, lamp flames lean. Then the camera follows him toward the tall arch and rushes through it into the dusk, over tents and braziers on a sea-coast (painting 5)."
+        },
+        "lead": {
+          "src": "assets/fall-of-dwarka/scene-4-destined.png",
+          "depth": "assets/fall-of-dwarka/scene-4-destined.depth.png",
+          "dolly": {
+            "x": 0.38,
+            "y": 0.22
+          }
+        },
+        "seam": 4.2,
+        "sfx": [
+          {
+            "sound": "fire-small-4",
+            "volume": 0.3
+          },
+          {
+            "sound": "wind-2",
+            "volume": 0.12
+          }
+        ]
+      }
+    },
+    {
+      "id": "feast",
+      "narration": "By the sea they feasted and drank, and a taunt ended in a beheading.",
+      "durationSec": 6.8,
+      "source": "P5: at Prabhasa by the sea they feast and drink; drunk, Satyaki taunts Kritavarma, then beheads him in front of Krishna — [S1 16.3.4-16.3.8]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/fall-of-dwarka/clip-scene-5-feast.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fall-of-dwarka/scene-6-grass-iron.png",
+        "title": "PRABHASA",
+        "caption": "WHERE THEY FEASTED",
+        "snap": {
+          "word": "beheading",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-feast",
+          "brief": "Ash and ember at dusk: the sea-coast of Prabhasa, a dark sea behind and a camp of awnings and tents lit by braziers and torches, the whole field loud with trumpets, dancers and players (all in the text: 'hundreds of trumpets', actors and dancers), wine jars and cups everywhere. Camera at eye level, close. Foreground: Satyaki, a lean tall warrior with light-brown skin, thick black moustache, crimson and old-gold tunic, drunk and furious, on his feet, his sword in his right hand raised high over his head, the stroke about to fall (restraint: the moment before the stroke); facing him Kritavarma, heavier, grey-streaked beard, dark-crimson tunic, half-risen from a cushion, one hand thrown out, face turned up in shock; exactly two arms each (described in full, no sheets). Round them feasters frozen mid-laugh, cups in the air, a dancer stopped, an overturned wine jar spilling in the foreground. Both faces, the sword and the sea sit above the bottom fifth, which holds only spilled wine, cushions and trampled grass. Fact: at Prabhasa on the sea-coast they began their revels, drinking chief among them; Yuyudhana (Satyaki), drunk, taunted Kritavarma; he then severed his head with a sword in the sight of Krishna [S1 16.3.4-16.3.8]. Design choices, flagged: the two men's looks, the camp's look. Left out: Krishna's angry glance and Satyabhama (in the text, not in the script; Krishna is kept off the picture so the scene stays on the two men). Object rule: the raised sword moves only in Satyaki's hand; jars and cushions stay where they lie.",
+          "figures": [],
+          "clip": true,
+          "transition": "match-cut",
+          "animate": "First Satyaki roars the taunt and hauls the sword high, Kritavarma recoiling, the feasters freezing, torches streaming in the sea wind. Then the camera slides along the raised blade, whose cold gleam becomes the gleam on a blade of grass in a clenched fist (painting 6)."
+        },
+        "lead": {
+          "src": "assets/fall-of-dwarka/scene-5-feast.png",
+          "depth": "assets/fall-of-dwarka/scene-5-feast.depth.png",
+          "dolly": {
+            "x": 0.27,
+            "y": 0.15
+          }
+        },
+        "seam": 3,
+        "sfx": [
+          {
+            "sound": "waves-4",
+            "volume": 0.2
+          },
+          {
+            "sound": "fire-3",
+            "volume": 0.3
+          },
+          {
+            "sound": "whoosh-2",
+            "word": "beheading",
+            "volume": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "grass",
+      "narration": "Every blade of grass they picked up became an iron bolt. Son killed father, father killed son.",
+      "durationSec": 8.2,
+      "source": "P6: every blade of Eraka grass they pick up becomes an iron bolt; son kills sire and sire kills son — [S1 16.3.9-16.3.10]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/fall-of-dwarka/clip-scene-6-grass-iron.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fall-of-dwarka/scene-7-heel.png",
+        "title": "ERAKA GRASS",
+        "snap": {
+          "word": "iron",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-grass-iron",
+          "brief": "Ash and ember: the moment the grass turns. Camera low in the tall Eraka grass on the shore, very close on one warrior's right fist, left of centre, closing round a handful of tall grass: the blades are caught mid-change, green-gold at the roots, a dark iron sheen running up each stalk to tips that have hardened into bolt-points; a spark of cold light on the nearest blade (the match-cut from the sword's blade in painting 5). Behind the fist, in the middle distance and in silhouette against the ember sky, the clans in melee: a young warrior swinging an iron bolt down at an older grey-bearded man who raises his own bolt in return, father and son (design choice: shown by age and the same crimson-and-gold clan tunics), and everywhere men striking each other with hurled bolts that pierce shields; nobody runs. Exactly two arms per man, five fingers on the fist; no wounds, no gore (restraint). The sea is a dark band at the far edge. The fist, the grass and the two fighters sit above the bottom fifth, which holds only grass and shadow. Fact: whoever took up a few blades of Eraka grass in wrath, they became a thunderbolt in his hand; every blade was a terrible bolt; son killed sire and sire killed son; no one among them thought of escaping by flight [S1 16.3.9-16.3.10]. Left out: Krishna himself taking up the grass in wrath after his son's death (in the text, not in the script). Design choices, flagged: the close framing, the silhouettes. Object rule: the grass stays rooted except the handful in the fist; bolts move only in hands.",
+          "figures": [],
+          "clip": true,
+          "transition": "pull-out",
+          "animate": "First the blades in the fist harden to dark iron from root to tip; then the young warrior's bolt crashes on the elder's, sparks flying, and the melee surges behind. Wind lashes the grass, embers drift. The camera pulls up and back over the shore and the clamour, drifting inland over dark trees to a hushed glade (painting 7)."
+        },
+        "lead": {
+          "src": "assets/fall-of-dwarka/scene-6-grass-iron.png",
+          "depth": "assets/fall-of-dwarka/scene-6-grass-iron.depth.png",
+          "dolly": {
+            "x": 0.3,
+            "y": 0.6
+          }
+        },
+        "seam": 3.5,
+        "sfx": [
+          {
+            "sound": "wind",
+            "volume": 0.35
+          },
+          {
+            "sound": "waves",
+            "volume": 0.12
+          },
+          {
+            "sound": "sword-clash-2",
+            "word": "iron",
+            "volume": 0.5
+          },
+          {
+            "sound": "sword-clash-4",
+            "word": "killed",
+            "volume": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "hunter",
+      "narration": "Krishna lay on bare earth. A hunter took him for a deer and pierced his heel.",
+      "durationSec": 7.7,
+      "source": "P7: Krishna lies down on the bare earth in high Yoga; the hunter Jara takes him for a deer and pierces his heel — [S1 16.4.5-16.4.7]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/fall-of-dwarka/clip-scene-7-heel.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fall-of-dwarka/scene-8-ascent.png",
+        "title": "JARA",
+        "caption": "THE HUNTER",
+        "plan": {
+          "id": "7-heel",
+          "brief": "Ash and ember at last light: a hushed forest glade, bare packed earth under tall dark trees, the far sea-glow of the shore a faint ember line between trunks, quiet after the clamour. Camera at ground level, looking along the length of Krishna, who lies on his side on the bare earth in high Yoga: deep blue skin, lotus-shaped eyes closed, black topknot, yellow silk garments, exactly two arms, his face calm and utterly still; his bare left heel in the foreground catches the last light as a pale shape in the leaves. At the right, half hidden at the tree line, Jara the hunter, a lean fierce man with weathered ruddy-ochre skin, short wiry beard, matted hair under a leaf band, a grey deerskin loincloth, a reed quiver at his back, exactly two arms, crouched and drawing a long bow at full draw, eyes narrowed on the pale shape he takes for a deer; the arrow is aimed at the heel and about to be loosed (restraint: the moment before it lands, no wound shown). Faces and the bow sit above the bottom fifth, which holds only earth and leaves. Fact: Krishna sat down on the bare earth, then laid himself down in high Yoga; Jara, desirous of deer, mistook him for a deer and pierced him at the heel with a shaft; Jara beheld a man in yellow robes [S1 16.4.5-16.4.7]. Flag: the text says Jara saw a man 'endued with many arms' (16.4.7); here Krishna has two arms in his human form (body-count rule, design choice); say if you want the many-armed form. Design choices: the glade, Jara's looks (the text gives none), Krishna's face. Object rule: the bow moves only in Jara's hands; no tree, rock or cloth moves on its own.",
+          "figures": [
+            "Krishna"
+          ],
+          "clip": true,
+          "transition": "push-eye",
+          "animate": "Krishna lies completely still: no breathing, no movement at all. First Jara draws his bow to full draw in the leaves and looses the arrow; then the camera follows the arrow's flight into the pale heel in a flash of light, and settles on a pair of bare feet in golden light, a man's hands touching them (painting 8)."
+        },
+        "lead": {
+          "src": "assets/fall-of-dwarka/scene-7-heel.png",
+          "depth": "assets/fall-of-dwarka/scene-7-heel.depth.png",
+          "dolly": {
+            "x": 0.76,
+            "y": 0.17
+          }
+        },
+        "seam": 3.2,
+        "sfx": [
+          {
+            "sound": "wind-3",
+            "volume": 0.15
+          },
+          {
+            "sound": "whoosh-4",
+            "word": "pierced",
+            "volume": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "id": "ascent",
+      "narration": "Afraid, the hunter touched his feet. Krishna comforted him and ascended, filling the sky with splendour.",
+      "durationSec": 7.7,
+      "source": "P8: Jara, afraid, touches his feet; Krishna comforts him and ascends, filling the sky with splendour — [S1 16.4.7]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/fall-of-dwarka/clip-scene-8-ascent.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fall-of-dwarka/scene-9-flood.png",
+        "snap": {
+          "word": "ascended",
+          "motion": "rise"
+        },
+        "plan": {
+          "id": "8-ascent",
+          "brief": "Molten gold on ash, the same glade at last light, now burning with the splendour of his going. Camera low, looking up. At the lower left Jara kneels on the bare earth, his long bow dropped beside him, both hands clasped round Krishna's bare feet, face upturned and afraid, tears on his weathered ochre cheeks (described in full as in painting 7, exactly two arms). Above him Krishna, deep blue skin, yellow silk garments lifting in the rising air, exactly two arms, one hand lowered toward the hunter in comfort, his face gentle and calm, his feet just rising clear of the earth in a column of molten-gold light that pours up through the dark trees into the sky; the whole sky is breaking open in gold and bone-white rays (filling the welkin with splendour). Faces and the column sit in the upper two thirds; the bottom fifth holds only earth, the fallen bow and leaves. Fact: Jara, filled with fear, touched Keshava's feet; the high-souled one comforted him and then ascended upwards, filling the entire welkin with splendour [S1 16.4.7]. Flag: the text's many arms (16.4.7) are left out, two arms as in painting 7. Design choices, flagged: the column of light, the posture, the hunter's tears. Object rule: the bow lies where it fell; only Krishna rises, with his robes and the light.",
+          "figures": [
+            "Krishna"
+          ],
+          "clip": true,
+          "transition": "pull-out",
+          "animate": "First Jara clasps the feet and bows his head, then Krishna's hand lowers in comfort and he lifts from the earth in the pouring light, robes streaming. The camera rises with him up the golden column and pulls back through the splendour into a clear gold dawn sky over a road (painting 9)."
+        },
+        "lead": {
+          "src": "assets/fall-of-dwarka/scene-8-ascent.png",
+          "depth": "assets/fall-of-dwarka/scene-8-ascent.depth.png",
+          "dolly": {
+            "x": 0.45,
+            "y": 0.18
+          }
+        },
+        "seam": 4.2,
+        "sfx": [
+          {
+            "sound": "birds-4",
+            "volume": 0.2
+          },
+          {
+            "sound": "wind-2",
+            "volume": 0.12
+          }
+        ]
+      }
+    },
+    {
+      "id": "flood",
+      "narration": "Arjuna led the women, children and old away. Behind them the ocean flooded Dwarka, still full of wealth.",
+      "durationSec": 8.6,
+      "source": "P9: Arjuna leads the women, children and old out of the city; behind them the ocean floods Dwaraka, still full of wealth — [S1 16.7.3], [S1 16.7.8-16.7.10]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/fall-of-dwarka/clip-scene-9-flood.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/fall-of-dwarka/scene-1-hook-shore.png",
+        "title": "ARJUNA",
+        "caption": "KRISHNA'S DEAR FRIEND",
+        "snap": {
+          "word": "flooded",
+          "motion": "pull-out"
+        },
+        "plan": {
+          "id": "9-flood",
+          "brief": "Gold dawn on ash: the seventh day at sunrise (the text: they set out on the seventh day, at sunrise). Camera ahead of the procession on a dusty road, looking back toward the city. Foreground: Arjuna standing in his chariot drawn by two white horses, reins in his left hand, his right arm stretched out ahead pointing the way on, facing the camera, grieving and grim: tall, broad-shouldered, warm brown skin, short black beard, black hair in a topknot, white and old-gold clothes, no crown, exactly two arms, his bow slung unstrung in the chariot (design choice; the text has it only later). Behind him, strung along the road, the survivors: women in white with dishevelled hair, children carried or running, old people on sticks, bullock carts and camels loaded with goods, all looking back over their shoulders and walking faster and faster, awe on their faces (described in full, no sheets). Far behind them Dwarka, white towers and gold domes still glittering with wealth, with the black ocean surging in through its streets and gates, white-capped waves breaking against the walls, towers half drowned, light flashing on the flood (the match for painting 1's breakers). Faces and the city sit above the bottom fifth, which holds only road, dust and the nearest wheel. Fact: Arjuna led the remnant of the Vrishnis and the Andhakas, 'numbering only women and the aged and the children'; after all had set out the ocean flooded Dwaraka, which still teemed with wealth; the inhabitants walked faster and faster [S1 16.7.3, 16.7.8-16.7.10]. Version note, flagged: the text has Arjuna set out 'mounting on his car' and escorting the whole procession slowly later; the picture shows the moment of the flood. Design choices: Arjuna's looks and dress, the white horses, the camera ahead. Object rule: the chariot, carts and wheels roll only with their teams; the city's towers stay standing as the water rises round them.",
+          "figures": [],
+          "clip": true,
+          "transition": "loop",
+          "animate": "First Arjuna drives on, arm out, and the survivors quicken their pace, looking back as the ocean surges through Dwarka's streets and white waves crash on the towers. Then the camera sweeps back and low over the flood-water and out to sea, its foam becoming the breakers on the dark shore of painting 1 (the loop)."
+        },
+        "lead": {
+          "src": "assets/fall-of-dwarka/scene-9-flood.png",
+          "depth": "assets/fall-of-dwarka/scene-9-flood.depth.png",
+          "dolly": {
+            "x": 0.33,
+            "y": 0.5
+          }
+        },
+        "seam": 4.6,
+        "sfx": [
+          {
+            "sound": "waves-2",
+            "volume": 0.4
+          },
+          {
+            "sound": "wind-4",
+            "volume": 0.15
+          },
+          {
+            "sound": "rockslide",
+            "word": "flooded",
+            "volume": 0.4
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "target": "chain-snap",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/chain-snap/1-freesound-167917-Hard_steel_chain_plate_.wav",
+  "seconds": 1.8,
+  "cut": "event at 0.1 s, 1.8 s long",
+  "source": {
+    "title": "Freesound 167917: Hard steel chain plate drop",
+    "query": "chain drop",
+    "queryIndex": 2,
+    "rank": 4,
+    "seconds": 3.3,
+    "page": "https://freesound.org/people/ani_music/sounds/167917/",
+    "url": "https://cdn.freesound.org/previews/167/167917_3008343-hq.ogg",
+    "mime": "audio/ogg",
+    "quality": "Freesound HQ preview (OGG)",
+    "licence": "cc0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "pdTemplates": [],
+    "author": "ani_music",
+    "credit": null,
+    "downloads": 2045,
+    "rating": 4.846153846153846,
+    "ratings": 13,
+    "tags": [
+      "abrupt",
+      "chain",
+      "drop",
+      "hard",
+      "metal",
+      "plate",
+      "reverb",
+      "steel"
+    ],
+    "description": "Reverberated chain-on-toned metal drop. Almost sounds like a manhole cover.",
+    "source": "freesound",
+    "target": "chain-snap",
+    "file": "freesound-167917-Hard_steel_chain_plate_drop.ogg",
+    "downloadedAt": "2026-12-14T20:16:47.542Z",
+    "sha256": "c504ab279cac92158a5bac2ddae58690057b64dcb0320d0ebfce352eb5f5ee88"
+  }
+}

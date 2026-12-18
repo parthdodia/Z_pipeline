@@ -1,14 +1,193 @@
 {
   "slug": "sekhmet-destruction",
   "niche": "gods-doomsday",
-  "title": "Ra, old, hears mankind plotting against him and sends his Eye, the ...",
+  "title": "Ra's Eye: The Doomsday Goddess",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-17T21:47:13.086Z",
+      "hash": "sha1:ea6f14855e4b136f3aa1c3bfb2018d6ca58519e9",
+      "basis": "sha1:82ae3b4aa45460434862cb7afbb028920c0b0409"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-eye.png": "approved",
+        "scene-2-old-king.png": "approved",
+        "scene-3-eye-goes-forth.png": "approved",
+        "scene-4-night-river.png": "approved",
+        "scene-5-beer-flood.png": "approved",
+        "scene-6-dawn-drink.png": "approved",
+        "scene-7-greeting.png": "approved",
+        "scene-8-festival.png": "approved"
+      },
+      "sheets": {
+        "ra": "ra-sheet-v1.png",
+        "hathor": "hathor-sheet-v1.png"
+      },
+      "wardrobes": {
+        "ra": "ra-wardrobe-v1.png",
+        "hathor": "hathor-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-eye.mp4": "approved",
+        "clip-scene-3-eye-goes-forth.mp4": "approved",
+        "clip-scene-5-beer-flood.mp4": "approved",
+        "clip-scene-7-greeting.mp4": "approved"
+      },
+      "approvedAt": "2026-12-18T00:17:30.277Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-17T22:40:47.717Z",
+      "files": [
+        "scene-1-hook-eye.png",
+        "scene-2-old-king.png",
+        "scene-3-eye-goes-forth.png",
+        "scene-4-night-river.png",
+        "scene-5-beer-flood.png",
+        "scene-6-dawn-drink.png",
+        "scene-7-greeting.png",
+        "scene-8-festival.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-18T00:17:30.277Z",
+      "files": [
+        "clip-scene-1-hook-eye.mp4",
+        "clip-scene-3-eye-goes-forth.mp4",
+        "clip-scene-5-beer-flood.mp4",
+        "clip-scene-7-greeting.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-18T03:01:37.390Z",
+      "hash": "sha1:12e3e11e245fff8ff3a6849e5a30adf14a7ff990",
+      "musicVolume": 0.1
+    }
+  },
   "history": [
     {
       "at": "2026-12-12T19:52:37.182Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:42:01.815Z",
+      "event": "Claude research run ok ($0.67), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:46:24.020Z",
+      "event": "Claude draft run ok ($0.71), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:47:13.096Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T21:47:13.418Z",
+      "event": "checking Eye, Ra, Hathor on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:47:13.601Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:48:13.314Z",
+      "event": "Claude names run ok ($0.32), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:48:13.440Z",
+      "event": "pronunciations approved by default (web check, high confidence): Eye (as written), Ra → raa",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:53:39.954Z",
+      "event": "Claude storyboard run ok ($1.20), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:54:42.683Z",
+      "event": "length measured: 52.5 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T21:54:47.289Z",
+      "event": "music: music-egyptian-score-s8327-53s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T21:54:47.300Z",
+      "event": "default egyptian tune in use: music-egyptian-score-s8327-53s-loop.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T22:00:23.272Z",
+      "event": "Claude art run ok ($2.53), claude-opus-5-5; 80 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T22:40:04.104Z",
+      "event": "Claude art run ok ($2.91), claude-opus-5-5; 161 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-17T22:40:47.718Z",
+      "event": "gate 2: scenes approved (8 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-17T22:48:41.216Z",
+      "event": "Claude art run ok ($1.10), claude-sonnet-5-5; 325 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T00:17:30.277Z",
+      "event": "gate 3: clips approved (4)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-18T00:17:31.898Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T00:21:48.390Z",
+      "event": "Claude fill run ok ($0.94), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T00:26:37.730Z",
+      "event": "music approved: music-egyptian-score-s8327-53s-loop.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-18T03:01:37.396Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
     }
-  ]
+  ],
+  "claude": {
+    "research": "7e0efaed-cdca-495f-bc17-24cd1dcf8bf1",
+    "draft": "8e7ebebb-54c9-4a40-84dc-bd65803363ce",
+    "names": "d061a2c2-6d94-4ffd-91a1-4013e5d10a56",
+    "storyboard": "dc211b37-599d-45e8-a4b7-286cdeb6fff2",
+    "art": "bf70cdee-7892-439c-ae1b-2168c549234f",
+    "fill": "36d83cc4-7aba-4a4d-b771-1353b2e818ba"
+  },
+  "music": {
+    "style": "egyptian",
+    "approved": {
+      "file": "music-egyptian-score-s8327-53s-loop.wav",
+      "approvedAt": "2026-12-18T00:26:37.730Z"
+    }
+  },
+  "credits": {
+    "spent": 566
+  }
 }
