@@ -227,6 +227,15 @@ approves anything.
    `clip-scene-<id>` as usual (Studio finds clips by that name and pairs each with its next painting from
    the plan); note the end painting in `art-notes.md`. A bad transition is redone alone (same two paintings,
    `-v2`); the others stay approved. At gate 3, show each clip with its two paintings.
+   **Quick transitions with the takes (owner, 2026-12-21; `docs/prd-quick-transitions.md` part J; niches with
+   `format.transitions`).** When the plan has quick hand-overs (storyboard `transitions`), the take write step also
+   writes `prompts/transitions.json` (sheet prompt, one clip prompt each), and a take that ends at a quick hand-over
+   holds its own last painting (no landing, no morph). The making step paints the sheet
+   (`ui/tools/transition_sheet.mjs save-sheet`, `crop`), picks a panel each (`pick`; the owner may change it at gate 3),
+   makes the end frames from the next takes' approved paintings (`end-frame`), and submits the transition clips with
+   the takes (Vivix W1 image2video, 5 s; fetched as `transition-<after>`). After Fill, Studio adds them (`apply`), then
+   re-runs the voice and the joins. Rules: `art/README.md` "Quick transitions".
+
    **Takes (camera-led; the video's `format.takes`, owner 2026-12-16; every new one-take video).** This replaces
    the clip-per-painting steps above. Read `art/README.md` "Camera-led takes" first. In short:
    - **Groups:** the plan's paintings in order, `format.takes.paintings` (2) per take; an odd last painting is a take

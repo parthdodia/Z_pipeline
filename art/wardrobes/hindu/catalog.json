@@ -254,6 +254,21 @@
         "narayana/dhoti-yellow-silk"
       ]
     },
+    "garment-kusha-grass": {
+      "folder": "clothing",
+      "files": [
+        "clothing/garment-kusha-grass.png"
+      ],
+      "description": "A rough knee-length wrap and shoulder cloth woven of dry pale-green and straw-coloured kusha grass blades, coarse and scratchy, ragged at the hem, worn by an ascetic",
+      "basis": "[S1 10.13.3] Ashvatthama on the bank, 'attired in a piece of cloth made of kusha grass'; the weave and colour are design choices",
+      "from": [
+        "video:ashvatthama-gem/cut-v1/item-01.png"
+      ],
+      "madeFor": "ashvatthama-gem",
+      "review": "approved",
+      "added": "2026-12-22",
+      "reviewedAt": "2026-12-22"
+    },
     "girdle-bark": {
       "folder": "clothing",
       "files": [

@@ -1,6 +1,6 @@
 // Names in the narration, shown on the Script card as a non-blocking review line (v3.0, 2026-12-08: no names
-// gate). After gate 1 Claude looks each name up on the web; Studio applies the high-confidence respellings and
-// records them. The owner can change any respelling by hand here, or add a name the scanner missed. Nothing waits.
+// gate). After gate 1 Claude looks each name up on the web; Studio approves every name (owner, 2026-12-21: the web
+// check's respelling, or as written when it has none) and records them. The owner can change any respelling by hand here, or add a name the scanner missed. Nothing waits.
 // Owner, 2026-11-27: names the scanner missed can be added by hand, and no sample clips are made; the
 // owner tests a name by hand (Change) only when it looks wrong.
 import { useState } from "react";
@@ -73,7 +73,7 @@ function NameRow({ n, niche, slug, reload }: { n: any; niche: string; slug: stri
         {n.entry?.from && <span className="badge plain" title={`Checked in the ${n.entry.from} niche; pronunciations are shared by every niche. Approving another respelling here sets this niche's own.`}>from {n.entry.from}</span>}
         {n.entry?.differs?.length > 0 && <span className="badge needs" title={n.entry.differs.map((d: any) => `${d.niche}: ${d.status === "as-written" ? "as written" : d.say}`).join("; ")}>other niches differ</span>}
         {done && !n.added && n.web?.confidence === "high" && (n.web.asWritten ? status === "as-written" : n.entry?.say === n.web.say) &&
-          <span className="badge plain" title="Studio approves high-confidence web suggestions by default; change it here any time">from the web check</span>}
+          <span className="badge plain" title="Studio approves the web check's suggestion by default; change it here or in the Library any time">from the web check</span>}
         <span className="right" />
         {!done && pick && ("keep" in pick
           ? <button className="primary" onClick={keep}>Approve (as written)</button>
@@ -215,8 +215,8 @@ export function NamesSection({ v, niche, slug, reload }: { v: any; niche: string
         {open.length > 0 && v.ok?.scriptOk && <div className="callout gold small">Names gate: {open.length} name{open.length === 1 ? "" : "s"} still to approve ({open.map((n: any) => n.word).join(", ")}). The storyboard plan waits for them.</div>}
         </> :
         <p className="small muted">A review line, not a gate: nothing waits on names. After you approve the script, Claude looks up each name
-          on the web and Studio applies the <strong>high-confidence</strong> respellings (in the video's history). Medium and low ones are
-          said as written until you set them. If one reads wrong, use Change to type your own respelling (or test it).
+          on the web and Studio <strong>approves every name</strong>: its respelling, or as written when the check has none (in the video's history).
+          If one sounds wrong, change it here or in Library &gt; Pronunciations (or test it).
           {open.length > 0 && v.ok?.scriptOk && <> Not set yet: {open.map((n: any) => n.word).join(", ")}.</>}</p>}
         {jobs[0] && <JobInline id={jobs[0].id} />}
         <details>

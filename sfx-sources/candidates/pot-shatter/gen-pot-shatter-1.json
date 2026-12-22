@@ -2,23 +2,23 @@
   "target": "pot-shatter",
   "kind": "shot",
   "candidate": "sfx-sources/candidates/pot-shatter/gen-pot-shatter-1.wav",
-  "seconds": 0.9,
-  "cut": "event at 0.0 s, 0.9 s long",
+  "seconds": 0.85,
+  "cut": "event at 0.3 s, 0.8 s long",
   "source": {
     "source": "elevenlabs",
-    "title": "A large clay wine jar knocked over and shattering on hard ground, pottery shards scattering, liquid splash, outdoor, no music",
-    "page": "sfx-sources/generated/2026-12-20-gandhari/pot-shatter-1.mp3",
+    "title": "A clay pot shattering on stone, one clear sound, clean start, no music",
+    "page": "sfx-sources/generated/2026-12-21-library/pot-shatter-1.mp3",
     "licence": "generated",
     "licenceName": "Own generated sound",
     "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
-    "generationId": "zr3Ri8bdMZjKfHMx8XdZ",
-    "flowId": "3rNjmCiRsMnxI68WXa54",
+    "generationId": "RJGuGKcfsj2KtnYMjHia",
+    "flowId": null,
     "model": "eleven_text_to_sound_v3",
     "plan": "Creator",
-    "prompt": "A large clay wine jar knocked over and shattering on hard ground, pottery shards scattering, liquid splash, outdoor, no music",
-    "date": "2026-12-20",
+    "prompt": "A clay pot shattering on stone, one clear sound, clean start, no music",
+    "date": "2026-12-22",
     "approvedBy": "owner",
-    "approvedAt": "2026-12-21T04:00:32+00:00",
-    "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+    "approvedAt": "2026-12-22T04:11:40+00:00",
+    "ownerSaid": "I trust your generations. They have been good till now. You just create them and store it according to the schema. I'll listen to these sounds directly in the previews. If i feel the sounds are not good, I'll let you know (owner, 2026-12-21)"
   }
 }

@@ -2,6 +2,18 @@
   "mythology": "hindu",
   "note": "Shared location library (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md). A plan's location names a place as \"hindu/<id>\". file is relative to this folder. review \"new\" until the owner approves the scenes of the video it was made for (madeFor).",
   "places": {
+    "ganga-bank": {
+      "name": "Ganga bank",
+      "file": "ganga-bank/sheet-v1.png",
+      "preview": "ganga-bank/sheet-v1-preview.jpg",
+      "description": "A broad bank of the Ganga in daylight: a wide, slow, pale-green river with a low, forested far shore; at the water's edge a gently sloping shelf of pale sand and flat grey stones, tufts of tall reed and kusha grass along the waterline, then drier sand running back to a few scattered sal and banyan trees; a narrow dusty track runs along the bank toward a darker forest edge on one side and dry grey moorland on the other. No buildings, no huts, no boats, no people or animals.",
+      "basis": "[S1 10.13.3] the bank of the river brought down by Bhagiratha (the Ganga), Vyasa sitting near the edge of the water among rishis; the text gives no layout, trees, sand or track: design choices (the forest and moors come from the curse, 10.16.2)",
+      "from": "video:ashvatthama-gem/locations/ganga-bank-sheet-v1.png",
+      "madeFor": "ashvatthama-gem",
+      "review": "approved",
+      "added": "2026-12-22",
+      "reviewedAt": "2026-12-22"
+    },
     "sal-forest-clearing": {
       "name": "Sal forest clearing",
       "file": "sal-forest-clearing/sheet-v1.png",

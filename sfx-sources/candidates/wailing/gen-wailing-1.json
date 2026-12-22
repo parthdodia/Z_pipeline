@@ -2,23 +2,23 @@
   "target": "wailing",
   "kind": "bed",
   "candidate": "sfx-sources/candidates/wailing/gen-wailing-1.wav",
-  "seconds": 8.0,
-  "cut": "loop of 8.0 s from 0.2 s",
+  "seconds": 10.0,
+  "cut": "loop of 10.0 s from 0.2 s",
   "source": {
     "source": "elevenlabs",
-    "title": "Distant women wailing and keening in grief across an open battlefield at dusk, many voices, no words, wind over the field, outdoor, no music",
-    "page": "sfx-sources/generated/2026-12-20-gandhari/wailing-1.mp3",
+    "title": "Women wailing and keening in grief, many voices, no words, seamless continuous ambience that can loop, no music",
+    "page": "sfx-sources/generated/2026-12-21-library/wailing-1.mp3",
     "licence": "generated",
     "licenceName": "Own generated sound",
     "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
-    "generationId": "es07fdZ7VjXnjm5pZ5Li",
-    "flowId": "3rNjmCiRsMnxI68WXa54",
+    "generationId": "8ohPEKPmjyMsVxc7Bd8t",
+    "flowId": null,
     "model": "eleven_text_to_sound_v3",
     "plan": "Creator",
-    "prompt": "Distant women wailing and keening in grief across an open battlefield at dusk, many voices, no words, wind over the field, outdoor, no music",
-    "date": "2026-12-20",
+    "prompt": "Women wailing and keening in grief, many voices, no words, seamless continuous ambience that can loop, no music",
+    "date": "2026-12-22",
     "approvedBy": "owner",
-    "approvedAt": "2026-12-21T04:00:32+00:00",
-    "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+    "approvedAt": "2026-12-22T04:08:55+00:00",
+    "ownerSaid": "I trust your generations. They have been good till now. You just create them and store it according to the schema. I'll listen to these sounds directly in the previews. If i feel the sounds are not good, I'll let you know (owner, 2026-12-21)"
   }
 }

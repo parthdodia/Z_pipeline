@@ -1,0 +1,24 @@
+{
+  "target": "dice-roll",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/dice-roll/gen-dice-roll-2.wav",
+  "seconds": 0.95,
+  "cut": "event at 1.1 s, 0.9 s long",
+  "source": {
+    "source": "elevenlabs",
+    "title": "Bone dice rolled and tumbling across a wooden board, one clear sound, clean start, no music",
+    "page": "sfx-sources/generated/2026-12-21-library/dice-roll-2.mp3",
+    "licence": "generated",
+    "licenceName": "Own generated sound",
+    "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+    "generationId": "BsrN81ibPdeFs1mVnm8Q",
+    "flowId": null,
+    "model": "eleven_text_to_sound_v3",
+    "plan": "Creator",
+    "prompt": "Bone dice rolled and tumbling across a wooden board, one clear sound, clean start, no music",
+    "date": "2026-12-22",
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-22T04:22:05+00:00",
+    "ownerSaid": "I trust your generations. They have been good till now. You just create them and store it according to the schema. I'll listen to these sounds directly in the previews. If i feel the sounds are not good, I'll let you know (owner, 2026-12-21)"
+  }
+}

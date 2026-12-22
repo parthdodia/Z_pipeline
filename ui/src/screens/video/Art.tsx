@@ -5,7 +5,7 @@ import { useLive, useJobsFor } from "../../live";
 import { Confirm, CopyButton, Lightbox, Markdown, Modal, type Zoom } from "../../components/ui";
 import { COST, ClaudeJobView, ClaudeRun, EditImage, GenerateArt, MakeClips, useClaudeJob } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
-import { PlanPanel } from "./Storyboard";
+import { PlanPanel, LengthLine } from "./Storyboard";
 import { BudgetBar } from "../../components/budget";
 
 // v3.0 (2026-12-08): no per-item approvals and no art-set approval. Gate 2 approves every painting in one grid
@@ -18,38 +18,44 @@ import { BudgetBar } from "../../components/budget";
 // and stops for review); the Storyboard card then fills the storyboard.
 type ArtRibbon = "characters" | "scenes" | "clips" | "resources";
 /**
- * One wardrobe item still to make (owner, 2026-12-21): its complete one-item prompt to generate it yourself, and an
- * upload for the image. Studio saves it, cuts it out of its background and files it like a piece of the combined sheet.
+ * The combined wardrobe sheet, made by hand (owner, 2026-12-22): one prompt for every item still to make, in a numbered
+ * grid; the owner generates it and uploads the one image. Studio cuts it, matches each piece to its item by its place in
+ * the grid and files them all; anything it can't place stays "to make" and the next prompt lists only those.
  */
-function WardrobeItemCell({ m, niche, slug, reload }: { m: any; niche: string; slug: string; reload: () => void }) {
+function WardrobeSheetBar({ sheet, niche, slug, reload }: { sheet: any; niche: string; slug: string; reload: () => void }) {
   const { toast } = useLive();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [last, setLast] = useState<any>(null);
+  const key = sheet.items.map((m: any) => m.label).join("|");
   const send = async (file: File | undefined) => {
     if (!file) return;
     setBusy(true);
     try {
-      const r = await upload(`/wardrobe-upload/${niche}/${slug}?item=${encodeURIComponent(m.label)}`, file);
-      toast(`Filed ${r.filed}${r.pieces > (m.pair ? 2 : 1) ? ` (the cut found ${r.pieces} shapes; kept the largest)` : ""}`, "ok");
+      const r = await upload(`/wardrobe-sheet-upload/${niche}/${slug}?key=${encodeURIComponent(key)}`, file);
+      setLast(r);
+      toast(`Filed ${r.filed.length} item${r.filed.length === 1 ? "" : "s"}${r.missing.length ? `; ${r.missing.length} still to make` : ""}`, r.missing.length ? "info" : "ok");
       reload();
     } catch (e: any) { toast(e.message, "err"); } finally { setBusy(false); }
   };
   return (
     <div className="col" style={{ gap: 6 }}>
-      <div>{m.description}{m.basis && <div className="faint">{m.basis}</div>}</div>
-      {!m.filed && m.prompt && (
-        <div className="col" style={{ gap: 4 }}>
-          <div className="row" style={{ gap: 6 }}>
-            <button className="small" onClick={() => setOpen(!open)}>{open ? "Hide prompt" : "Prompt"}</button>
-            <CopyButton text={m.prompt} label="Copy prompt" />
-            <label className="btn small" title="Upload the image you generated: Studio cuts the item out and files it" style={{ cursor: busy ? "wait" : "pointer" }}>
-              {busy ? "Uploading…" : "Upload image"}
-              <input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} style={{ display: "none" }}
-                onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; void send(f); }} />
-            </label>
-          </div>
-          {open && <pre className="small" style={{ whiteSpace: "pre-wrap", maxHeight: 260, overflow: "auto", margin: 0 }}>{m.prompt}</pre>}
-          <span className="faint">Text to image, one item{m.pair ? " (both pieces)" : ""} on a plain light background; Studio cuts it out and files it{m.ref.includes("/") ? " in the library, marked new" : " in the character's wardrobe"}.</span>
+      <div className="row" style={{ gap: 6, alignItems: "center" }}>
+        <button className="small" onClick={() => setOpen(!open)}>{open ? "Hide prompt" : "Prompt"}</button>
+        <CopyButton text={sheet.prompt} label="Copy prompt" />
+        <label className="btn small" title="Upload the one sheet you generated: Studio cuts out every item and files it" style={{ cursor: busy ? "wait" : "pointer" }}>
+          {busy ? "Uploading…" : "Upload sheet"}
+          <input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} style={{ display: "none" }}
+            onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; void send(f); }} />
+        </label>
+        <span className="faint small">{sheet.items.length} item{sheet.items.length === 1 ? "" : "s"} in a {sheet.rows} × {sheet.cols} grid, {sheet.aspect}, text to image</span>
+      </div>
+      {open && <pre className="small" style={{ whiteSpace: "pre-wrap", maxHeight: 320, overflow: "auto", margin: 0 }}>{sheet.prompt}</pre>}
+      {last && (
+        <div className="small">
+          {last.filed.length > 0 && <div>Filed: {last.filed.map((f: any) => f.label).join(", ")} <a href={media(last.contact)} target="_blank" rel="noreferrer">see the cut pieces</a></div>}
+          {last.notes?.map((t: string) => <div key={t} className="faint">{t}</div>)}
+          {last.missing.length > 0 && <div className="faint">Not placed (still to make; the prompt now lists only these): {last.missing.map((m: any) => `${m.label} (${m.why})`).join("; ")}</div>}
         </div>
       )}
     </div>
@@ -152,8 +158,18 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
   ];
   const check = (ok: boolean, label: string) => <div className="row small"><span className={`badge ${ok ? "ok" : "plain"}`}>{ok ? "✓" : "…"}</span>{label}</div>;
 
+  // the narration and its length come before any art (v3.1; owner, 2026-12-21): when art is held for them, say so
+  // here with the same controls as the Scene Planning card, instead of only an error on Generate
+  const lenHeld = !legacy && !!v.length && (!v.length.ok || (!!v.eleven && !v.eleven.matches));
   return (
     <div className="col">
+      {lenHeld && (
+        <div className="callout gold">
+          <b>Art waits for the narration.</b>{" "}
+          <span className="small">{v.eleven && !v.eleven.matches ? "Record it first: its length is measured on the take, so no credits go on paintings that would not fit." : v.length.over ? "It runs over this video's cap: trim the script first." : "Its length is measured first, so no credits go on paintings that would not fit."}</span>
+          <LengthLine v={v} niche={niche} slug={slug} />
+        </div>
+      )}
       <div className="panel">
         <div className="panel-head"><h3>Art</h3><span className="small muted">{stage.detail}</span></div>
         {artJob ? <ClaudeJobView j={artJob} /> : <p className="small faint">Each box in the tabs below has its own Generate button: it shows the credits first, then makes only that part and stops for your review.</p>}
@@ -307,6 +323,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                 <span>make it: {vw.toMake.length} item{vw.toMake.length === 1 ? "" : "s"}{vw.sheetsNeeded > 1 ? `, ${vw.sheetsNeeded} sheets` : ""} <span className="faint">({COST.wardrobe * vw.sheetsNeeded} credits)</span></span>
               </label>
             )}
+            {vw.sheet && <WardrobeSheetBar sheet={vw.sheet} niche={niche} slug={slug} reload={reload} />}
             <table className="t">
               <thead><tr><th>Item</th><th>For</th><th>Folder</th><th>What it is</th><th>Status</th></tr></thead>
               <tbody>{vw.items.map((m: any) => (
@@ -314,7 +331,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                   <td><code>{m.ref}</code>{m.pair && <span className="faint small"> (pair)</span>}</td>
                   <td className="small">{m.for ?? <span className="faint">library</span>}</td>
                   <td className="small">{m.folder}</td>
-                  <td className="small" style={{ maxWidth: 480 }}><WardrobeItemCell m={m} niche={niche} slug={slug} reload={reload} /></td>
+                  <td className="small" style={{ maxWidth: 480 }}>{m.description}{m.basis && <div className="faint">{m.basis}</div>}</td>
                   <td className="small"><span className={`badge ${m.filed ? "ok" : "needs"}`}>{m.filed ? (m.ref.includes("/") ? "in the library" : "in their wardrobe") : "to make"}</span></td>
                 </tr>
               ))}</tbody>
@@ -483,7 +500,13 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                     {row.take && row.take.ids.slice(1).map((id: string) => itemOf(id)?.approved
                       ? <img key={id} className="sb-thumb" src={media(`art/videos/${slug}/${itemOf(id).approved}`)} alt={id} title={`Also in this take: painting ${id}`} loading="lazy" />
                       : <div key={id} className="faint small">{id} (not approved)</div>)}</td>
-                  {oneTake && <td className="small">{row.nextApproved
+                  {oneTake && <td className="small">{row.take?.quick
+                    ? <div className="col" style={{ gap: 4 }} title="This take ends on its own last painting; a quick transition clip plays before the next take">
+                        <span className="badge needs">⇢ quick transition</span>
+                        <span className="faint">{row.take.quickAfter?.motion ?? `before ${row.next}`}</span>
+                        {row.nextApproved && <span className="faint">then <img className="sb-thumb" src={media(`art/videos/${slug}/${row.nextApproved}`)} alt={row.next} style={{ verticalAlign: "middle", width: 32 }} loading="lazy" /> takes over</span>}
+                      </div>
+                    : row.nextApproved
                     ? <img className="sb-thumb" src={media(`art/videos/${slug}/${row.nextApproved}`)} alt={`ends on ${row.next}`} title={`The clip ends on painting ${row.next}`} loading="lazy" />
                     : <span className="faint">{row.next ? `${row.next} (not approved)` : "no transition"}</span>}
                     {row.transition && <div><span className="badge plain">{row.transition}</span></div>}</td>}
@@ -544,8 +567,8 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                     <div className="row small" style={{ gap: 6 }} title="One take: this clip starts on the first painting and must land on the second">
                       <img className="sb-thumb" src={media(`art/videos/${slug}/${it.approved}`)} alt={`from ${it.id}`} loading="lazy" />
                       {it.take && it.take.ids.slice(1).map((id: string) => itemOf(id)?.approved ? <Fragment key={id}><span>→</span><img className="sb-thumb" src={media(`art/videos/${slug}/${itemOf(id).approved}`)} alt={id} loading="lazy" /></Fragment> : null)}
-                      <span>→</span>
-                      {it.nextApproved ? <img className="sb-thumb" src={media(`art/videos/${slug}/${it.nextApproved}`)} alt={`to ${it.next}`} loading="lazy" /> : <span className="faint">{it.next ?? "?"}</span>}
+                      <span>{it.take?.quick ? "⇢" : "→"}</span>
+                      {it.take?.quick ? <span className="badge needs" title={it.take.quickAfter?.motion ?? ""}>quick transition</span> : it.nextApproved ? <img className="sb-thumb" src={media(`art/videos/${slug}/${it.nextApproved}`)} alt={`to ${it.next}`} loading="lazy" /> : <span className="faint">{it.next ?? "?"}</span>}
                       {it.transition && <span className="badge plain">{it.transition}</span>}
                     </div>
                   ) : null;

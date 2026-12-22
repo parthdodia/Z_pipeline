@@ -16,9 +16,9 @@ import { getSettings } from "./settings.mjs";
 import { afterClaude } from "./claude.mjs";
 import { recordJob } from "./credits.mjs";
 import { requestCreditCheck } from "./openart.mjs";
-import { afterTune, archiveSuperseded, autoApproveNames, afterPlan, afterMeasure, startPlanWhenNamesDone, startPaintStep, afterAudio, startTakeStep, joinsAfterVoice } from "./edits.mjs";
+import { afterTune, archiveSuperseded, autoApproveNames, afterPlan, afterMeasure, startPlanWhenNamesDone, startPaintStep, afterAudio, startTakeStep, joinsAfterVoice, draftAfterResearch } from "./edits.mjs";
 import { ctx, setNeedsCache } from "./router.mjs";
-import { listNiches } from "./files.mjs";
+import { listNiches, exists, readJsonSafe, listDir } from "./files.mjs";
 import { slugsIn, evaluate } from "./board.mjs";
 import { updateStatus, event } from "./status.mjs";
 
@@ -153,6 +153,17 @@ function rescueRender(job) {
 // seamless joins (owner, 2026-12-21; docs/seamless-joins.md): a preview or final render re-times stale joins first
 setBeforeEnqueue((command, args, c, enq) => joinsBeforeRender(command, args, c ?? ctx, enq));
 
+/** PRD part J: a planned transition whose clip exists but whose storyboard entry has no src yet -> transitions-apply. */
+function transitionsAfterFill(job, ctx) {
+  const slug = job.args?.slug;
+  if (!slug || !exists(`art/videos/${slug}/prompts/transitions.json`)) return;
+  const sb = readJsonSafe(`storyboards/${slug}.storyboard.json`);
+  if (!sb) return;
+  const made = listDir(`art/videos/${slug}/clips`, (d) => d.isFile()).filter((f) => /^transition-.+\.mp4$/.test(f));
+  const todo = (sb.transitions ?? []).filter((t) => !t.src && made.some((f) => f === `transition-${t.after}.mp4` || f.startsWith(`transition-${t.after}-v`)));
+  if (todo.length) enqueue("transitions-apply", { slug }, ctx);
+}
+
 setOnFinish((job) => {
   // seamless joins: remember what the joins were timed for; check takes after a take run and every preview after it
   // renders; a join that pops gets the longest fade and one new render (ui/server/joins.mjs)
@@ -174,6 +185,10 @@ setOnFinish((job) => {
   if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "paintings") { try { startPaintStep(job, ctx); } catch (e) { console.error("paint step:", e.message); } }
   // two-step takes (owner, 2026-12-21): the take prompts are written; the takes start by themselves
   if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "clips") { try { startTakeStep(job, ctx); } catch (e) { console.error("take step:", e.message); } }
+  // the fact sheet chains into its check, a passing check into the script draft (owner, 2026-12-21)
+  try { draftAfterResearch(job, ctx); } catch (e) { console.error("draft after research:", e.message); }
+  // PRD part J: after Fill, transition clips made with the takes but not yet in the storyboard are added by themselves
+  if (job.command === "claude" && job.args?.stage === "fill" && job.state === "ok") { try { transitionsAfterFill(job, ctx); } catch (e) { console.error("transitions after fill:", e.message); } }
   // quick transitions (docs/prd-quick-transitions.md): once added, the voice is re-timed with their pauses; its own
   // hook then re-times the joins
   if (job.command === "transitions-apply" && job.state === "ok") { try { enqueue("voice", { slug: job.args.slug }, ctx); } catch (e) { console.error("voice after transitions:", e.message); } }

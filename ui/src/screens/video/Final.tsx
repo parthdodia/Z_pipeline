@@ -254,7 +254,8 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
           ) : (
             <div className="col">
               <YoutubePublish v={v} niche={niche} slug={slug} onResult={(url) => setUp((u) => (u.youtube ? u : { ...u, youtube: url }))} />
-              <p className="small muted">Studio uploads only when you press Publish; Instagram is still by hand. When the video is live everywhere, record it here (also fills the FinalCut index row and cleans up the preview files).</p>
+              <InstagramPublish v={v} niche={niche} slug={slug} onResult={(url) => setUp((u) => (u.instagram ? u : { ...u, instagram: url }))} />
+              <p className="small muted">Studio posts only when you press Publish. When the video is live everywhere, record it here (also fills the FinalCut index row and cleans up the preview files).</p>
               <div className="row" style={{ flexWrap: "wrap" }}>
                 <label className="field">Date<input type="date" value={up.date} onChange={(e) => setUp({ ...up, date: e.target.value })} /></label>
                 <label className="field" style={{ flex: 1, minWidth: 220 }}>YouTube URL<input value={up.youtube} onChange={(e) => setUp({ ...up, youtube: e.target.value })} placeholder="https://youtube.com/shorts/..." /></label>
@@ -312,6 +313,57 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
  * Publish to YouTube (docs/publishing-automation.md): only after the kit is approved, and only on the owner's click
  * and confirmation. The title, description, tags and file come from the approved kit on disk.
  */
+/**
+ * Post to Instagram as a Reel (docs/publishing-automation.md): only after the kit is approved, and only on the owner's
+ * click and confirmation. Posts at once (the API has no scheduling); the caption and file come from the kit on disk.
+ */
+function InstagramPublish({ v, niche, slug, onResult }: { v: any; niche: string; slug: string; onResult: (url: string) => void }) {
+  const { run, filesVersion } = useLive();
+  const jobs = useJobsFor(slug);
+  const last = jobs.find((j) => j.command === "instagram-upload");
+  const [plan, setPlan] = useState<any>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    api(`/instagram/${niche}/${slug}`).then((p) => { setPlan(p); setErr(null); if (p.result?.url) onResult(p.result.url); }, (e) => setErr(e.message));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [niche, slug, filesVersion, last?.state, v.ok.kitOk]);
+  if (err) return <div className="callout small">Instagram: {err}</div>;
+  if (!plan) return null;
+  const r = plan.result;
+  const running = last && (last.state === "queued" || last.state === "running");
+  const publish = () => {
+    const lines = [
+      `Post this Reel to Instagram @${plan.account.username ?? "?"} now?`, "",
+      `File: ${plan.file}`, `Caption: ${[...plan.caption].length} characters, ${plan.hashtags} hashtags`,
+      "Cover: the video's first frame", "", "This posts to your account straight away (Instagram has no scheduling here).",
+    ];
+    if (!window.confirm(lines.join("\n"))) return;
+    run("instagram-upload", { niche, slug, confirm: true });
+  };
+  return (
+    <div className="col" style={{ gap: 8, borderBottom: "1px solid var(--line, #333)", paddingBottom: 10 }}>
+      <strong>Instagram</strong>
+      {r ? (
+        <div className="small">
+          Posted {r.postedAt?.slice(0, 10)} to @{r.account ?? "?"}: {r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.url}</a> : `media ${r.mediaId}`}
+        </div>
+      ) : (
+        <>
+          <div className="small muted">{plan.account.connected ? <>Account: <strong>@{plan.account.username ?? "?"}</strong>{plan.account.expiresAt && <span className="faint"> · token good until {plan.account.expiresAt.slice(0, 10)}</span>}</> : "Not connected"}</div>
+          {plan.blockers.map((b: string) => <div key={b} className="small" style={{ color: "var(--gold)" }}>{b}</div>)}
+          {!plan.blockers.length && (
+            <>
+              <div className="small faint">{[...plan.caption].length} characters · {plan.hashtags} hashtags · {plan.file?.split("/").pop()} · posts now</div>
+              <div><button className="primary" disabled={!!running} onClick={publish}>Post to Instagram</button></div>
+            </>
+          )}
+        </>
+      )}
+      {last && <JobInline id={last.id} />}
+    </div>
+  );
+}
+
 function YoutubePublish({ v, niche, slug, onResult }: { v: any; niche: string; slug: string; onResult: (url: string) => void }) {
   const { run, filesVersion } = useLive();
   const jobs = useJobsFor(slug);

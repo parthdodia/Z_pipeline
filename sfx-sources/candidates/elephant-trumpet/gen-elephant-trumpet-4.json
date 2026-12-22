@@ -1,0 +1,24 @@
+{
+  "target": "elephant-trumpet",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/elephant-trumpet/gen-elephant-trumpet-4.wav",
+  "seconds": 1.25,
+  "cut": "event at 0.8 s, 1.2 s long",
+  "source": {
+    "source": "elevenlabs",
+    "title": "An elephant trumpeting loudly, one clear sound, clean start, no music",
+    "page": "sfx-sources/generated/2026-12-21-library/elephant-trumpet-4.mp3",
+    "licence": "generated",
+    "licenceName": "Own generated sound",
+    "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+    "generationId": "cTSOIZtk1RjGiWhA5Z2X",
+    "flowId": null,
+    "model": "eleven_text_to_sound_v3",
+    "plan": "Creator",
+    "prompt": "An elephant trumpeting loudly, one clear sound, clean start, no music",
+    "date": "2026-12-22",
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-22T04:06:18+00:00",
+    "ownerSaid": "I trust your generations. They have been good till now. You just create them and store it according to the schema. I'll listen to these sounds directly in the previews. If i feel the sounds are not good, I'll let you know (owner, 2026-12-21)"
+  }
+}

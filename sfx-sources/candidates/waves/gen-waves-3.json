@@ -1,0 +1,24 @@
+{
+  "target": "waves",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/waves/gen-waves-3.wav",
+  "seconds": 10.0,
+  "cut": "loop of 10.0 s from 0.2 s",
+  "source": {
+    "source": "elevenlabs",
+    "title": "Ocean waves rolling onto a beach and withdrawing, steady rhythm, outdoor, seamless continuous ambience that can loop, no music",
+    "page": "sfx-sources/generated/2026-12-21-library/waves-3.mp3",
+    "licence": "generated",
+    "licenceName": "Own generated sound",
+    "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+    "generationId": "npf9CkG65pur9GbqkPPl",
+    "flowId": null,
+    "model": "eleven_text_to_sound_v3",
+    "plan": "Creator",
+    "prompt": "Ocean waves rolling onto a beach and withdrawing, steady rhythm, outdoor, seamless continuous ambience that can loop, no music",
+    "date": "2026-12-22",
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-22T04:04:38+00:00",
+    "ownerSaid": "I trust your generations. They have been good till now. You just create them and store it according to the schema. I'll listen to these sounds directly in the previews. If i feel the sounds are not good, I'll let you know (owner, 2026-12-21)"
+  }
+}

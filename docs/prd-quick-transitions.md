@@ -1,6 +1,8 @@
 # PRD: quick transitions and shot planning (owner, 2026-12-21)
 
-**Status:** approved by the owner and built (2026-12-21). Eklavya is the pilot.
+**Status:** approved by the owner and built (2026-12-21). Eklavya is the pilot. Part J (the order for new videos)
+approved and built the same day; it replaces part A's timing (the shot plan moves into the scene plan) and the
+separate Plan / Make buttons for new videos.
 
 **Where it came from:** the owner's idea on 2026-12-21, after Eklavya's takes were approved:
 - Vivix W1 is the cheapest video model and the account has credits to spare.
@@ -154,6 +156,30 @@ Per video: the sheet (about 22) plus about 25 a transition. For 3 transitions th
 1,200 cap. Every spend goes in `docs/credits-ledger.json`.
 
 ---
+
+## J. The order for new videos (owner, 2026-12-21, after the Eklavya pilot)
+Eklavya got its transitions after its takes were made. That cost footage (takes 1-3 had been prompted to morph into
+paintings the viewer now never sees), slowed one take part to 0.6x, and added a stop outside the five gates (the
+panel pick). New videos decide the hand-overs **before any art** and make takes and transitions **together**.
+
+| Step | What happens | Waits for the owner? |
+|---|---|---|
+| 1. Script | As now; narration 45-55 s, knowing up to 4 x 2.5 s of transitions may follow (60 s in all) | **Gate 1** |
+| 2. Scene plan (automatic) | Each painting's hand-over is `continuous` or `quick` (`plan.handover`, `handoverReason`; its `transition` line is the motion). Every quick hand-over also gets a storyboard `transitions` entry (`after`, `sec`, `motion`, `reason`, no `src` yet), so the length measure and every later voice run count the pauses from the start | no |
+| 3. Sheets, then paintings | Unchanged | **Gate 2** |
+| 4. Motion prompts (one run, art model) | Writes `prompts/takes.json` and, when the plan has quick hand-overs, `prompts/transitions.json` (sheet prompt + one clip prompt each). A take that ends at a quick hand-over holds its own last painting (no landing morph, the next painting is not a reference), so it can be shorter | no |
+| 5. Motion making (one run, quick model) | Paints the sheet, crops it, sets its own panel pick for each transition, makes each transition's end frame from the next take's approved painting (takes open exactly on it), submits takes and transitions together, fetches and reviews | no |
+| 6. Clips grid | Takes and transitions in **playing order** (Take 1, Transition 1, Take 2, ...). The owner approves, re-picks a panel or remakes a clip | **Gate 3** |
+| 7. Fill, transitions, voice, joins, music | Fill as now; then the transition clips are added (`transition_sheet.mjs apply`), the voice re-run and the joins re-timed by themselves | no |
+| 8. Preview, kit | As now | **Gates 4, 5** |
+
+- The five gates stay five: Claude's panel pick is the default, overridden at gate 3.
+- In Studio the Clips card has one **Make the clips** button for both; its credit estimate includes the sheet and the
+  transition clips. The Quick transitions panel stays for re-picks, remakes and for older videos (like Eklavya) that
+  add transitions after their takes.
+- Sheet options: with 3 or fewer transitions, 2 panels each; with 4, 1 each and 2 spare alternatives.
+- If a take does not open exactly on its painting, the transition before it lands wrong too: the take check flags
+  it, and a remake covers both.
 
 ## Eklavya pilot (only the transitions; nothing else made again)
 Eklavya's script, narration (51.8 s), seven paintings and four takes are approved and stay as they are. Today its

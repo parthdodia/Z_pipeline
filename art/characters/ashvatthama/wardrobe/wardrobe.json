@@ -1,0 +1,32 @@
+{
+  "character": "ashvatthama",
+  "items": {
+    "gem-forehead": {
+      "file": "items/gem-forehead.png",
+      "kind": "jewellery",
+      "set": "shared",
+      "description": "A smooth polished oval gem about the size of a thumb's top joint, deep red-amber with a warm inner glow, shown alone with no setting, chain or band (it grows from the forehead; it is never shown on a wound)",
+      "basis": "[S1 10.11.6] 'a gem on his head, born with him'; its colour, size and shape are not stated: design choice",
+      "from": "video:ashvatthama-gem/cut-v1/item-02.png",
+      "madeFor": "ashvatthama-gem"
+    },
+    "sword-celestial-gold": {
+      "file": "items/sword-celestial-gold.png",
+      "kind": "weapons",
+      "set": "shared",
+      "description": "A massive straight double-edged sword with a broad bright blade, a gold-decked hilt and guard with fine gold inlay along the blade's spine, a round gold pommel; drawn, no scabbard",
+      "basis": "[S1 10.8.12] 'his massive and celestial sword decked with gold'; the hilt shape is a design choice",
+      "from": "video:ashvatthama-gem/cut-v1/item-03.png",
+      "madeFor": "ashvatthama-gem"
+    },
+    "shield-thousand-moons": {
+      "file": "items/shield-thousand-moons.png",
+      "kind": "weapons",
+      "set": "shared",
+      "description": "A large round bright steel shield with a raised gold rim, its face painted with many small pale crescent moons in rows, an arm strap on the back",
+      "basis": "[S1 10.8.12] 'his bright shield with a 1,000 moons'; the crescent pattern and rim are design choices",
+      "from": "video:ashvatthama-gem/cut-v1/item-04.png",
+      "madeFor": "ashvatthama-gem"
+    }
+  }
+}

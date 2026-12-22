@@ -4678,11 +4678,11 @@
       "niche": null,
       "ref": "balance-checks:2026-12-21",
       "kind": "claude",
-      "amount": 0.2263,
+      "amount": 0.3201,
       "category": "Balance checks",
-      "what": "59 OpenArt balance checks (on start, after jobs, on request)",
+      "what": "77 OpenArt balance checks (on start, after jobs, on request)",
       "source": "Studio OpenArt balance check (Haiku)",
-      "checks": 59
+      "checks": 77
     },
     {
       "date": "2026-12-21",
@@ -5013,6 +5013,177 @@
       "ref": "ek-trans-clips-mxy02",
       "amount": 75,
       "what": "Quick transitions pilot: 3 Vivix W1 image2video clips (5 s, 720p, 9:16; start = sheet panels 1, 4, 6; end = the next take first frame), transition-refused (CaveZzG3w67WFDa6nyRr), transition-dog (WokKE5FXXGpjOEcJhxW2), transition-fee (w3rEgGgXj658FVtxId5b)"
+    },
+    {
+      "date": "2026-12-21",
+      "video": null,
+      "niche": null,
+      "ref": "9c1ed9cf-8086f9",
+      "kind": "elevenlabs",
+      "amount": 1.73,
+      "credits": 9488,
+      "category": "Sound effects",
+      "what": "ElevenLabs Sound Effects v3: the whole sound library, 211 sounds x 4 versions (844 takes) from sfx-sources/library-plan.json, replacing the code-made sounds and the CC0 recordings (owner, 2026-12-21); usage 4,410 -> 13,898; takes in sfx-sources/generated/2026-12-21-library/",
+      "source": "chat"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy65ewo-dd4cbb",
+      "kind": "claude",
+      "amount": 0.94,
+      "category": "Lore research",
+      "what": "Claude: Write the fact sheet ashvatthama-gem (start), 20 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy6lghc-fb630f",
+      "kind": "claude",
+      "amount": 0.72,
+      "category": "Script drafts",
+      "what": "Claude: Draft script ashvatthama-gem (start), 30 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy6s3et-b76d71",
+      "kind": "claude",
+      "amount": 0.6,
+      "category": "names",
+      "what": "Claude: Check names on the web ashvatthama-gem (start), 20 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy6s3jm-621a60",
+      "kind": "claude",
+      "amount": 1.54,
+      "category": "Storyboards",
+      "what": "Claude: Build storyboard plan ashvatthama-gem (start), 50 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy8i3pz-2c9f47",
+      "kind": "claude",
+      "amount": 0.29,
+      "category": "Narration (ElevenLabs runs)",
+      "what": "Claude: Record the narration ashvatthama-gem (start), 12 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy8i3pz-2c9f47",
+      "kind": "elevenlabs",
+      "amount": 0.07,
+      "credits": 361,
+      "category": "Narration",
+      "what": "Saved `art/videos/ashvatthama-gem/voice/narration-cedric-take1.mp3`, 56 s long, which cost 361 credits (the generation's price, under the 398 estimate). The che",
+      "source": "Studio ElevenLabs run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": null,
+      "niche": null,
+      "ref": "balance-checks:2026-12-22",
+      "kind": "claude",
+      "amount": 0.0545,
+      "category": "Balance checks",
+      "what": "9 OpenArt balance checks (on start, after jobs, on request)",
+      "source": "Studio OpenArt balance check (Haiku)",
+      "checks": 9
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy8qvvz-fcc0fc",
+      "kind": "claude",
+      "amount": 2.46,
+      "category": "Art runs",
+      "what": "Claude: Run art ashvatthama-gem (generate sheets (4)), 58 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy8qvvz-fcc0fc",
+      "kind": "openart",
+      "amount": 80,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "Made new neutral character sheets for Ashvatthama, Bhima and Vyasa and the Ganga bank location sheet (filed in the library, marked new) for ; balance 4598 -> 4518",
+      "source": "Studio art run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy97j1w-d5e908",
+      "kind": "claude",
+      "amount": 1.73,
+      "category": "Art runs",
+      "what": "Claude: Run art ashvatthama-gem (generate sheets (1)), 37 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy97j1w-d5e908",
+      "kind": "openart",
+      "amount": 20,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "I made Narada's character sheet (`art/characters/narada/narada-sheet-v1.png`, notes in `narada-sheet.md`, `art-notes.md` updated) for 20 cre; balance 4518 -> 4498",
+      "source": "Studio art run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy9j930-20a089",
+      "kind": "claude",
+      "amount": 2.34,
+      "category": "Art runs",
+      "what": "Claude: Run art ashvatthama-gem (write painting prompts (7)), 38 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy9pjbq-e2493f",
+      "kind": "claude",
+      "amount": 1.45,
+      "category": "Art runs",
+      "what": "Claude: Run art ashvatthama-gem (paint from the prompts (7)), 57 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-22",
+      "video": "ashvatthama-gem",
+      "niche": "mahabharata",
+      "ref": "mxy9pjbq-e2493f",
+      "kind": "openart",
+      "amount": 265,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "seven paintings made (scene-1 to scene-7, plus `scenes-contact.jpg` and notes in `art-notes.md`); please check 3-grass (pit, cropped horse, ; balance 4498 -> 4233",
+      "source": "Studio art run"
     }
   ]
 }

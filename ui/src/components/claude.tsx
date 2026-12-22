@@ -23,7 +23,7 @@ export function useClaudeJob(slug: string, stage: ClaudeStage) {
 // location = a sheet of one recurring place, no people (text2image 16:9 4k); locRef = a location sheet added to a
 // painting as one more reference (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md)
 export const COST = { sheet: 20, scene1: 24, scene2: 38, clip: 70, edit: 30, wardrobe: 20, location: 20, locRef: 14 };
-type Counts = { sheets: number; scene1: number; scene2: number; clips: number; edits: number; wardrobes?: number; locations?: number; locRefs?: number };
+type Counts = { sheets: number; scene1: number; scene2: number; clips: number; edits: number; wardrobes?: number; locations?: number; locRefs?: number; transitions?: number };
 function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onConfirm: (estimate: number) => void; onClose: () => void; title: string; initial?: Partial<Counts> }) {
   const { meta } = useLive();
   const paintings = v.art?.paintings?.length ?? 0;
@@ -44,7 +44,17 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
   const cap: number | null = v.budget?.cap ?? null;
   const spent: number = v.budget?.spent ?? 0;
   const clipsLeft = plan ? plan.items.filter((i: any) => i.clip && !(i.clips ?? []).length).length : 0;
-  const start0: Required<Counts> = { wardrobes: 0, locations: 0, locRefs: 0, ...guess, ...initial } as Required<Counts>;
+  // quick transitions (PRD part J): made with the takes; a sheet plus one clip each
+  const TR = v.transitions?.cfg ?? null;
+  const trEach: number = Number(TR?.clipCredits ?? 25), trSheet: number = Number(TR?.sheetCredits ?? 22);
+  const trDefault = TR && (initial?.clips ?? 0) > 0 ? Number(v.transitions?.planned ?? 0) : 0;
+  // A button that says what it makes (initial) prices only that: counts it does not name start at 0. Before this,
+  // the plan's guess filled them in, so e.g. a character-sheet run also priced 3 location sheet references (owner,
+  // 2026-12-21). The whole-video guess is only for a run that names nothing (the full art run).
+  const ZERO: Required<Counts> = { sheets: 0, scene1: 0, scene2: 0, clips: 0, edits: 0, wardrobes: 0, locations: 0, locRefs: 0, transitions: 0 };
+  const start0: Required<Counts> = initial
+    ? { ...ZERO, transitions: trDefault, ...initial } as Required<Counts>
+    : { ...ZERO, transitions: trDefault, ...guess } as Required<Counts>;
   const trims: string[] = [];
   const wholeOf = (x: Required<Counts>, clipsN: number) => spent + x.sheets * COST.sheet + x.wardrobes * COST.wardrobe + x.scene1 * COST.scene1 + x.scene2 * COST.scene2 + x.edits * COST.edit
     + x.locations * COST.location + x.locRefs * COST.locRef + Math.max(x.clips, clipsN) * clipCost;
@@ -60,38 +70,75 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
   }
   const [n, setN] = useState<Required<Counts>>(start0);
   const estimate = n.sheets * COST.sheet + n.scene1 * COST.scene1 + n.scene2 * COST.scene2 + n.clips * clipCost + n.edits * COST.edit + n.wardrobes * COST.wardrobe
-    + n.locations * COST.location + n.locRefs * COST.locRef;
+    + n.locations * COST.location + n.locRefs * COST.locRef + (n.transitions > 0 ? trSheet + n.transitions * trEach : 0);
   const c = meta?.credits;
   // Read a fresh balance while the owner fills in the counts (the dialog updates when it lands).
   useEffect(() => { void checkCredits("art estimate"); }, []);
   const threshold = meta?.settings.creditConfirmAbove ?? 0;
   const [ack, setAck] = useState(false);
   const over = threshold > 0 && estimate > threshold;
-  const field = (k: keyof typeof n, label: string, each: number) => (
-    <label className="field">{label} ({each} each)
-      <input type="number" min={0} max={40} value={n[k]} onChange={(e) => setN({ ...n, [k]: Math.max(0, Math.min(40, +e.target.value || 0)) })} style={{ width: 110 }} />
-    </label>
+  // the lines, grouped (owner, 2026-12-21: the dialog was cramped). Lines this run makes are shown; the rest fold away.
+  type Line = { k: keyof typeof n; label: string; each: number; note?: string; extra?: number };
+  const groups: { title: string; lines: Line[] }[] = [
+    { title: "Characters and places", lines: [
+      { k: "sheets", label: "Character sheets", each: COST.sheet },
+      { k: "wardrobes", label: "Wardrobe sheets", each: COST.wardrobe },
+      ...(plan?.videoLocations ? [
+        { k: "locations" as const, label: "Location sheets", each: COST.location },
+        { k: "locRefs" as const, label: "Location sheet references", each: COST.locRef, note: `at most ${plan.videoLocations.maxRefs}` }] : []),
+    ] },
+    { title: "Paintings", lines: [
+      { k: "scene1", label: "Scene paintings, 1 reference", each: COST.scene1 },
+      { k: "scene2", label: "Scene paintings, 2+ references", each: COST.scene2 },
+    ] },
+    { title: "Motion", lines: [
+      { k: "clips", label: v.nicheInfo?.takes ? "Camera-led takes" : "AI clips", each: clipCost, note: v.nicheInfo?.takes ? `${v.nicheInfo.takes.resolution}, up to ${v.nicheInfo.takes.seconds} s` : "720p, 5 s" },
+      ...(TR ? [{ k: "transitions" as const, label: "Quick transitions", each: trEach, note: `5 s at 2x, plus one ${trSheet}-credit sheet`, extra: trSheet }] : []),
+    ] },
+    { title: "Changes", lines: [{ k: "edits", label: "Edits of existing images", each: COST.edit, note: "about" }] },
+  ];
+  const [showAll, setShowAll] = useState(false);
+  const lineCost = (l: Line) => (n[l.k] > 0 ? n[l.k] * l.each + (l.extra ?? 0) : 0);
+  const set = (k: keyof typeof n, val: number) => setN({ ...n, [k]: Math.max(0, Math.min(40, Math.round(val) || 0)) });
+  const row = (l: Line) => (
+    <tr key={l.k}>
+      <td style={{ padding: "6px 8px 6px 0" }}>{l.label}{l.note && <div className="small faint">{l.note}</div>}</td>
+      <td className="small muted" style={{ padding: "6px 8px", whiteSpace: "nowrap", textAlign: "right" }}>{l.each} each</td>
+      <td style={{ padding: "6px 8px", whiteSpace: "nowrap" }}>
+        <button className="small ghost" aria-label={`fewer ${l.label}`} onClick={() => set(l.k, n[l.k] - 1)} disabled={n[l.k] <= 0}>−</button>
+        <input type="number" min={0} max={40} value={n[l.k]} onChange={(e) => set(l.k, +e.target.value)} style={{ width: 52, textAlign: "center", margin: "0 4px" }} />
+        <button className="small ghost" aria-label={`more ${l.label}`} onClick={() => set(l.k, n[l.k] + 1)}>+</button>
+      </td>
+      <td style={{ padding: "6px 0 6px 8px", textAlign: "right", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{lineCost(l) ? <strong>{lineCost(l)}</strong> : <span className="faint">0</span>}</td>
+    </tr>
   );
+  const shown = (l: Line) => showAll || n[l.k] > 0 || start0[l.k] > 0;
+  const hidden = groups.flatMap((g) => g.lines).filter((l) => !shown(l)).length;
   return (
     <Modal title={title} onClose={onClose}>
       <div className="col">
-        <p className="small muted">Art runs spend OpenArt credits. Say how many images this run should make; Claude stops before going past the estimate.</p>
+        <p className="small muted" style={{ margin: 0 }}>Art runs spend OpenArt credits. Set how many of each this run makes; Claude stops before going past the estimate.</p>
         {plan && !initial && <p className="small muted">From the storyboard plan: {todo.length} of {plan.items.length} paintings still to paint{plan.sheetsNeeded.length ? `, new character sheets for ${plan.sheetsNeeded.join(", ")}` : ""}{plan.itemsToMake?.length ? `, wardrobe items to make: ${plan.itemsToMake.join(", ")}` : ""}{plan.videoWardrobe?.toMake?.length ? `, one wardrobe sheet for this video: ${plan.videoWardrobe.toMake.join(", ")}` : ""}{plan.videoLocations?.toMake?.length ? `, location sheets: ${plan.videoLocations.toMake.join(", ")}` : ""}.</p>}
-        <div className="row">
-          {field("sheets", "New character sheets", COST.sheet)}
-          {field("wardrobes", "Wardrobe sheets", COST.wardrobe)}
-          {plan?.videoLocations && field("locations", "Location sheets", COST.location)}
-          {plan?.videoLocations && field("locRefs", `Location sheet references (at most ${plan.videoLocations.maxRefs})`, COST.locRef)}
-          {field("scene1", "Scene paintings, 1 reference", COST.scene1)}
-          {field("scene2", "Scene paintings, 2 references", COST.scene2)}
-          {field("clips", v.nicheInfo?.takes ? `Camera-led takes, ${v.nicheInfo.takes.resolution} up to ${v.nicheInfo.takes.seconds} s` : "AI clips, 720p 5 s", clipCost)}
-          {field("edits", "Edits of existing images (about)", COST.edit)}
-        </div>
-        <div className="callout gold">
-          Estimate: <strong>{estimate} credits</strong>
-          {c?.balance != null
-            ? <> · balance {c.balance.toLocaleString()} (checked {checkedWhen(c)}{c.checking ? ", checking again…" : ""}) → about {(c.balance - estimate).toLocaleString()} left</>
-            : c?.checking ? " · reading the balance from OpenArt…" : " · balance unknown (the run reads it from OpenArt)"}
+        <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <tbody>
+            {groups.map((g) => {
+              const ls = g.lines.filter(shown);
+              if (!ls.length) return null;
+              return [
+                <tr key={`h-${g.title}`}><td colSpan={4} className="small muted" style={{ padding: "10px 0 2px", textTransform: "uppercase", letterSpacing: "0.06em", borderBottom: "1px solid var(--border)" }}>{g.title}</td></tr>,
+                ...ls.map(row),
+              ];
+            })}
+          </tbody>
+        </table>
+        {hidden > 0 && <button className="small ghost" style={{ alignSelf: "flex-start" }} onClick={() => setShowAll(true)}>+ Add something else ({hidden} more kind{hidden === 1 ? "" : "s"})</button>}
+        <div className="callout gold" style={{ display: "flex", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
+          <span>Estimate <strong style={{ fontSize: 20 }}>{estimate}</strong> credits</span>
+          <span className="small muted" style={{ marginLeft: "auto" }}>
+            {c?.balance != null
+              ? <>balance {c.balance.toLocaleString()} → about <strong>{(c.balance - estimate).toLocaleString()}</strong> left · checked {checkedWhen(c)}{c.checking ? ", checking again…" : ""}</>
+              : c?.checking ? "reading the balance from OpenArt…" : "balance unknown (the run reads it from OpenArt)"}
+          </span>
         </div>
         {c?.balance != null && estimate > c.balance && <div className="callout err">The estimate is more than the last known balance.</div>}
         {cap != null && (
@@ -104,9 +151,9 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
           </div>
         )}
         {over && <label className="row small"><input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} /> This is above your {threshold}-credit warning level; start anyway.</label>}
-        <div className="row">
-          <button className="primary" disabled={estimate <= 0 || (over && !ack) || (cap != null && spent + estimate > cap)} onClick={() => { onConfirm(estimate); onClose(); }}>Confirm and start</button>
+        <div className="row" style={{ justifyContent: "flex-end", gap: 8, marginTop: 4 }}>
           <button onClick={onClose}>Cancel</button>
+          <button className="primary" disabled={estimate <= 0 || (over && !ack) || (cap != null && spent + estimate > cap)} onClick={() => { onConfirm(estimate); onClose(); }}>Confirm and start · {estimate} credits</button>
         </div>
       </div>
     </Modal>

@@ -57,13 +57,16 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
 2. `/research <niche> <idea>`: the 1-page fact sheet (no gate) -> `ideas/<niche>/<slug>.sources.md`: the story in
    8-12 short fact lines with their [S#] sources; the sources (primary texts first, translator/year/licence); what
    survives vs what is a reconstruction; the quotable line with its citation, or "No quotable line survives in any
-   source"; a candidate hook; two lines on each character. Checked by `check-dossier`.
+   source"; a candidate hook; two lines on each character. Checked by `check-dossier`. In Studio (owner, 2026-12-21) a
+   fact sheet that passes the check starts the script draft by itself; the owner never has to read it: the Script card
+   shows its flags at gate 1 (not plainly attested, later sources, no quote, what the text never says).
 3. `/draft <niche> <idea>`: the script, written only from the fact sheet (Sources cite its [S#] ids) ->
    `ideas/<niche>/<slug>.script.md`. In story-format niches (config `format.style: "story"`: every niche today) the
    true story told straight, one paragraph per scene, no sources or questions in the voice; otherwise 10 beats. The
    hook is the first spoken line; the last line closes the loop. **Gate 1.** Then Studio looks up each unchecked name
-   on the web (`ideas/<niche>/<slug>.names.json`) and applies the high-confidence respellings; I review them on the
-   Script card's non-blocking line (and add missed names, `names-added.json`, written only by Studio).
+   on the web (`ideas/<niche>/<slug>.names.json`) and approves every name (owner, 2026-12-21: the check's respelling,
+   or as written when it has none); a name that sounds wrong I change in Library > Pronunciations or on the Script
+   card's names line (and add missed names, `names-added.json`, written only by Studio).
 4. `/storyboard <script>`: the plan, built automatically after gate 1 (no plan gate): one painting per scene
    (`visual.plan`: id, brief, figures, wear, clip brief, transition, bridge; at most `format.maxPaintings`) ->
    `storyboards/<slug>.storyboard.json`.
@@ -80,7 +83,9 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
    palette `thumbnail.palette`). Niche config `publish` rules (`titleMustInclude`, `seriesLine`) are checked by
    `scripts/publish/check_kit.mjs`; `defaultTime` pre-fills the Publish dialog. After gate 5 Studio uploads to
    YouTube only when I press **Publish** and confirm (`docs/publishing-automation.md`; a video with
-   `youtube-upload.json` is never uploaded again); Instagram by hand; Mark uploaded stays my own click.
+   `youtube-upload.json` is never uploaded again); Instagram the same way with **Post to Instagram** (owner, 2026-12-22;
+   Instagram Login, posts at once, cover = first frame; `instagram-upload.json` blocks a second post). Claude never
+   posts. Mark uploaded stays my own click.
 
 ### Art and clips (new videos; details in `art/README.md` and `docs/pipeline-flow.md` §3)
 - **Budget:** hard cap `format.budgetCredits` (1,200) per video, estimated before any art spend (sheets, wardrobe,
@@ -104,8 +109,9 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
   After fetching takes in a chat, run the take check.
 - **Quick transitions** (owner, 2026-12-21; `docs/prd-quick-transitions.md`; niche `format.transitions`, mahabharata
   only): up to 4 short background-only Vivix clips at 2x in 2.5 s narration pauses between takes, from one 6-panel sheet;
-  total at most 60 s. Clips card: Plan the transitions, pick panels, Make the clips, gate 3, Add the transitions. Rules:
-  `art/README.md` "Quick transitions".
+  total at most 60 s. New videos: the scene plan marks each hand-over continuous or quick; after gate 2 one Make the
+  clips run makes takes, sheet and transition clips together (Claude picks the panels); gate 3 shows them in playing
+  order; after Fill they are added and the voice and joins re-time by themselves. Rules: `art/README.md` "Quick transitions".
 - **Hard cuts and inserts: off in every niche** (mahabharata turned them off, owner 2026-12-21: they felt sudden; the
   rules stay in `art/README.md` for a niche that turns `format.hardCuts` / `format.inserts` back on). validate-storyboard warns past `format.maxStillSec` (4 s) with no
   visual change.
@@ -134,12 +140,13 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
   only by `validate-storyboard.mjs --plan`). `keep: true` = the owner picked that scene's picture: Fill leaves it alone.
   `textPosition` `top` (default) or `middle`; a Devanagari title or caption is set in Nirmala UI.
 - **Sound effects** (`sfx` cues on painting and clip scenes, up to 4 a scene, from `renderer/public/sfx/catalog.json`;
-  owner, 2026-12-14, widened 2026-12-20): our own library only: CC0 or public-domain recordings (Freesound, Commons),
-  or ElevenLabs sounds the owner approved by ear (`scripts/sfx/prep_generated.py <batch>`, then `scripts/sfx/adopt.py`,
-  which records prompt, generation id and plan, and refuses a generated sound without the owner's OK). Direction:
-  the library grows into a wide range of our own generated sounds; in the end only those, but the recordings stay
-  until the owner says to replace them. No new sounds made in code. Generic sounds are made from the plan before the
-  art; a sound a clip needs exactly after gate 3. Each sound is measured (`scripts/sfx/measure.py`: `gain`, `hit`).
+  owner, 2026-12-21): **only our own ElevenLabs sounds**, 4 versions of each (`<id>`, `<id>-2..4`), from
+  `sfx-sources/library-plan.json` (211 sounds; `scripts/sfx/fetch_generated.py`, then `scripts/sfx/build_library.py`).
+  The code-made sounds and the CC0 recordings are retired (files in `archive/sfx-old/`). The owner approved the
+  generations in advance and judges them in the previews; a sound they dislike is remade on their word. No sounds made
+  in code, no recordings fetched; a sound the library lacks is added to the plan and generated (4 versions).
+  `make_sfx.py --list` lists the library (one line per sound) and only rewrites the catalog. Wordless human sounds (wailing, crowds,
+  a battle cry, a gasp) are allowed where the picture or story has them; never speech (owner, 2026-12-22). Each sound is measured (`scripts/sfx/measure.py`: `gain`, `hit`).
   No repeats: variants (`wind`, `wind-2`, catalog `family`), no bed longer than its loop, no one-shot recording twice
   in a video (`scripts/sfx/vary.py <slug>`). Fill adds cues where the niche has `sfx.auto: true` (every niche); I tweak
   them in Studio's Sounds panel under the Preview card.
@@ -200,7 +207,8 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
 - **Years** are written in digits and spoken as years (`lexicon.say_years`); a number followed by a count word, or
   written with a comma, stays a number. Never spell years out in the script.
 - **Names:** fix a mispronunciation in pronunciations.json, never by respelling the script. Nothing blocks on names.
-  Claude never marks a pronunciation `approved` or `as-written` itself. A name is looked up on the web only once
+  Claude never marks a pronunciation `approved` or `as-written` itself (Studio's
+  automatic approval after the web check is the owner's own standing choice, 2026-12-21). A name is looked up on the web only once
   across all niches (`namesToLookUp`, `reuseNicheNameResearch` in ui/server/files.mjs).
 - **Only our own, licensed or royalty-free assets**; never another creator's footage, wording or branding.
 - **Never delete or overwrite rendered videos.** The one exception: when a video is marked uploaded, Studio deletes

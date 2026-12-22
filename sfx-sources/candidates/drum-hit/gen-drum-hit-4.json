@@ -1,0 +1,24 @@
+{
+  "target": "drum-hit",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/drum-hit/gen-drum-hit-4.wav",
+  "seconds": 2.35,
+  "cut": "event at 0.0 s, 2.4 s long",
+  "source": {
+    "source": "elevenlabs",
+    "title": "A single deep ceremonial drum hit, one clear sound, clean start, no music",
+    "page": "sfx-sources/generated/2026-12-21-library/drum-hit-4.mp3",
+    "licence": "generated",
+    "licenceName": "Own generated sound",
+    "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+    "generationId": "DwWFq1I3iI0OsvLwXQlq",
+    "flowId": null,
+    "model": "eleven_text_to_sound_v3",
+    "plan": "Creator",
+    "prompt": "A single deep ceremonial drum hit, one clear sound, clean start, no music",
+    "date": "2026-12-22",
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-22T04:11:59+00:00",
+    "ownerSaid": "I trust your generations. They have been good till now. You just create them and store it according to the schema. I'll listen to these sounds directly in the previews. If i feel the sounds are not good, I'll let you know (owner, 2026-12-21)"
+  }
+}

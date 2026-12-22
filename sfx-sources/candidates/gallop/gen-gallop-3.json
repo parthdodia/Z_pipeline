@@ -1,0 +1,24 @@
+{
+  "target": "gallop",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/gallop/gen-gallop-3.wav",
+  "seconds": 10.0,
+  "cut": "loop of 10.0 s from 0.2 s",
+  "source": {
+    "source": "elevenlabs",
+    "title": "A single horse galloping fast on hard ground, seamless continuous ambience that can loop, no music",
+    "page": "sfx-sources/generated/2026-12-21-library/gallop-3.mp3",
+    "licence": "generated",
+    "licenceName": "Own generated sound",
+    "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+    "generationId": "GF61b3jVonKbc6CBsGCT",
+    "flowId": null,
+    "model": "eleven_text_to_sound_v3",
+    "plan": "Creator",
+    "prompt": "A single horse galloping fast on hard ground, seamless continuous ambience that can loop, no music",
+    "date": "2026-12-22",
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-22T04:05:39+00:00",
+    "ownerSaid": "I trust your generations. They have been good till now. You just create them and store it according to the schema. I'll listen to these sounds directly in the previews. If i feel the sounds are not good, I'll let you know (owner, 2026-12-21)"
+  }
+}

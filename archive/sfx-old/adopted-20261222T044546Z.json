@@ -1,0 +1,2566 @@
+{
+  "note": "Recorded sounds in the library (scripts/sfx/adopt.py). make_sfx.py never remakes these; the catalog takes their licence from here.",
+  "sounds": {
+    "wind-howl": {
+      "loop": true,
+      "what": "Howling, whistling wind (recorded: Howling winter storm ambient sounds)",
+      "use": "storms, mountains, a cold or eerie night",
+      "tags": [
+        "weather",
+        "eerie"
+      ],
+      "candidate": "sfx-sources/candidates/wind-howl/3-freesound-505999-Howling_winter_storm_am.wav",
+      "cut": "loop of 14.0 s from 291.4 s",
+      "adoptedAt": "2026-12-14T21:18:40+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 505999: Howling winter storm ambient sounds",
+        "page": "https://freesound.org/people/DBlover/sounds/505999/",
+        "url": "https://cdn.freesound.org/previews/505/505999_7846219-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "DBlover",
+        "sha256": "918d6e8efaaae510ac111a13ea00cd9ed6513119504261118ee0c7c8ea40b885"
+      }
+    },
+    "wind": {
+      "loop": true,
+      "what": "Wind in gusts, rising and falling (recorded: mountain wind heavy strong gusts Swiss Alps.flac)",
+      "use": "outdoors, cloth or grass moving, open land",
+      "tags": [
+        "weather"
+      ],
+      "candidate": "sfx-sources/candidates/wind/2-freesound-454092-mountain_wind_heavy_str.wav",
+      "cut": "loop of 14.0 s from 78.4 s",
+      "adoptedAt": "2026-12-14T21:18:40+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 454092: mountain wind heavy strong gusts Swiss Alps.flac",
+        "page": "https://freesound.org/people/kyles/sounds/454092/",
+        "url": "https://cdn.freesound.org/previews/454/454092_612689-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "kyles",
+        "sha256": "fc059051fb0f60adb4dc42e889e6b9d33c8b242280d46d516dd2fccdd6fac4fe"
+      }
+    },
+    "fire": {
+      "loop": true,
+      "what": "A fire burning: low roar, crackles, pops (recorded: fire crackles)",
+      "use": "a hearth, a campfire, a burning hut, torches",
+      "tags": [
+        "fire"
+      ],
+      "candidate": "sfx-sources/candidates/fire/5-freesound-563766-fire_crackles.wav",
+      "cut": "loop of 12.0 s from 19.1 s",
+      "adoptedAt": "2026-12-14T21:18:40+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 563766: fire crackles",
+        "page": "https://freesound.org/people/florianreichelt/sounds/563766/",
+        "url": "https://cdn.freesound.org/previews/563/563766_6253486-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "florianreichelt",
+        "sha256": "189b273fb67e28405f491be17b23d3b6877f001151870ef2141d50cd5596cc23"
+      }
+    },
+    "fire-small": {
+      "loop": true,
+      "what": "A small flame: soft hiss and rare crackles (recorded: campfire fire small very little flame sound nice real chunky crackly texture.flac)",
+      "use": "an oil lamp, a candle, embers",
+      "tags": [
+        "fire",
+        "interior"
+      ],
+      "candidate": "sfx-sources/candidates/fire-small/4-freesound-637344-campfire_fire_small_ver.wav",
+      "cut": "loop of 12.0 s from 1.2 s",
+      "adoptedAt": "2026-12-14T21:18:41+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 637344: campfire fire small very little flame sound nice real chunky crackly texture.flac",
+        "page": "https://freesound.org/people/kyles/sounds/637344/",
+        "url": "https://cdn.freesound.org/previews/637/637344_612689-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "kyles",
+        "sha256": "a4f401c4f10f58bdba753ab7f74f550bb2f413b06ce122525b778657996b622e"
+      }
+    },
+    "gallop": {
+      "loop": true,
+      "what": "A horse galloping on soft wet ground (recorded: horse_galloping.wav)",
+      "use": "a rider or horses at speed",
+      "tags": [
+        "movement"
+      ],
+      "candidate": "sfx-sources/candidates/gallop/2-freesound-368583-horse_galloping.wav",
+      "cut": "loop of 9.0 s from 20.5 s",
+      "adoptedAt": "2026-12-14T21:18:41+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 368583: horse_galloping.wav",
+        "page": "https://freesound.org/people/telezon/sounds/368583/",
+        "url": "https://cdn.freesound.org/previews/368/368583_5492735-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "telezon",
+        "sha256": "941f2633c4bd4a971cb54bb1cb1ff7ff5e356d379069897f5bcec673e1c2adae"
+      }
+    },
+    "rumble": {
+      "loop": true,
+      "what": "Low earth rumble, a drone of dread (recorded: earth rumble.wav)",
+      "use": "an earthquake, a looming god, dread",
+      "tags": [
+        "eerie"
+      ],
+      "candidate": "sfx-sources/candidates/rumble/2-freesound-217657-earth_rumble.wav",
+      "cut": "loop of 12.0 s from 1.9 s",
+      "adoptedAt": "2026-12-14T21:18:41+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 217657: earth rumble.wav",
+        "page": "https://freesound.org/people/Reitanna/sounds/217657/",
+        "url": "https://cdn.freesound.org/previews/217/217657_950925-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Reitanna",
+        "sha256": "502471ad7c4b63f25805f2fd97e4fcc845b1b22d762435e79a9612e4bd2ce7b6"
+      }
+    },
+    "sword-clash": {
+      "loop": false,
+      "what": "Blades clashing (recorded: Epic Sword Clang 2.wav)",
+      "use": "a sword or metal weapon striking metal",
+      "tags": [
+        "weapon"
+      ],
+      "candidate": "sfx-sources/candidates/sword-clash/3-freesound-439538-Epic_Sword_Clang_2.wav",
+      "cut": "event at 0.4 s, 0.8 s long",
+      "adoptedAt": "2026-12-14T21:18:42+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 439538: Epic Sword Clang 2.wav",
+        "page": "https://freesound.org/people/ethanchase7744/sounds/439538/",
+        "url": "https://cdn.freesound.org/previews/439/439538_3928631-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "ethanchase7744",
+        "sha256": "12290109686c136fdd9548c26c7d36f34f96dabeaa20740c19ee0604ab5b9e4f"
+      }
+    },
+    "whoosh": {
+      "loop": false,
+      "what": "A soft passing whoosh (recorded: Swosh swoosh whoosh air sound, free, high quality)",
+      "use": "a fast movement past the camera, a leap",
+      "tags": [
+        "movement"
+      ],
+      "candidate": "sfx-sources/candidates/whoosh/3-freesound-60026-Swosh_swoosh_whoosh_air_.wav",
+      "cut": "event at 0.0 s, 0.5 s long",
+      "adoptedAt": "2026-12-14T21:18:42+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 60026: Swosh swoosh whoosh air sound, free, high quality",
+        "page": "https://freesound.org/people/qubodup/sounds/60026/",
+        "url": "https://cdn.freesound.org/previews/60/60026_71257-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "qubodup",
+        "sha256": "f15c8f8eb4eace330ac2c071819f2bf9d942d2a72c5084f5aa8afae301d04af0"
+      }
+    },
+    "boom": {
+      "loop": false,
+      "what": "A deep impact boom (recorded: Distant Boom.wav)",
+      "use": "a huge fall, a blow that shakes the earth, a reveal",
+      "tags": [
+        "impact"
+      ],
+      "candidate": "sfx-sources/candidates/boom/1-freesound-142598-Distant_Boom.wav",
+      "cut": "event at 6.8 s, 3.0 s long",
+      "adoptedAt": "2026-12-14T21:18:43+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 142598: Distant Boom.wav",
+        "page": "https://freesound.org/people/Henrythetrain/sounds/142598/",
+        "url": "https://cdn.freesound.org/previews/142/142598_2332249-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Henrythetrain",
+        "sha256": "83ab8a810cd109e3258d1bba2bc8cc8d615dc035c17cf4573c41a2c2e2a83169"
+      }
+    },
+    "rockslide": {
+      "loop": false,
+      "what": "A mountainside cracking and toppling: crack, boom, rocks tumbling (recorded: rockfall2a.wav)",
+      "use": "mountains toppling, a cliff or wall collapsing, an avalanche of rock",
+      "tags": [
+        "impact"
+      ],
+      "candidate": "sfx-sources/candidates/rockslide/2-freesound-389303-rockfall2a.wav",
+      "cut": "event at 10.1 s, 4.7 s long",
+      "adoptedAt": "2026-12-14T21:18:43+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 389303: rockfall2a.wav",
+        "page": "https://freesound.org/people/AlanCat/sounds/389303/",
+        "url": "https://cdn.freesound.org/previews/389/389303_5486695-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "AlanCat",
+        "sha256": "3fa6bfe658e702ab78559f0b99746b9b069721924fa4e91669779a925ab3dd66"
+      }
+    },
+    "chain-snap": {
+      "loop": false,
+      "what": "An iron chain strained until it snaps, links rattling down (recorded: chains_drop)",
+      "use": "a chain, fetter or bond breaking",
+      "tags": [
+        "impact",
+        "metal"
+      ],
+      "candidate": "sfx-sources/candidates/chain-snap/3-freesound-733599-chains_drop.wav",
+      "cut": "event at 6.1 s, 1.1 s long",
+      "adoptedAt": "2026-12-14T21:18:44+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 733599: chains_drop",
+        "page": "https://freesound.org/people/C_Sander/sounds/733599/",
+        "url": "https://cdn.freesound.org/previews/733/733599_2853872-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "C_Sander",
+        "sha256": "93e3de643f4208b8a0bbd73190f00b5e5692b4d667e3dd451889f212c67a100f"
+      }
+    },
+    "war-horn": {
+      "loop": false,
+      "what": "A great war horn blown once, ringing out (recorded: Battle_horn_1.wav)",
+      "use": "a horn blown in the picture (Heimdall's Gjallarhorn, a call to battle)",
+      "tags": [
+        "ritual",
+        "weapon"
+      ],
+      "candidate": "sfx-sources/candidates/war-horn/1-freesound-392180-Battle_horn_1.wav",
+      "cut": "event at 0.0 s, 4.5 s long",
+      "adoptedAt": "2026-12-14T21:18:44+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 392180: Battle_horn_1.wav",
+        "page": "https://freesound.org/people/kirmm/sounds/392180/",
+        "url": "https://cdn.freesound.org/previews/392/392180_4478330-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "kirmm",
+        "sha256": "5bfd694d3b3b5230e2a906854f16b1ed68f88fbb03a253839f1d95b22815f67c"
+      }
+    },
+    "waves": {
+      "loop": true,
+      "what": "Sea waves breaking and retreating (recorded: Waves Crashing Against Wall/Breakwater.wav)",
+      "use": "a sea shore",
+      "tags": [
+        "water"
+      ],
+      "candidate": "sfx-sources/candidates/waves/2-freesound-384359-Waves_Crashing_Against_.wav",
+      "cut": "loop of 12.0 s from 1.4 s",
+      "adoptedAt": "2026-12-14T22:42:33+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 384359: Waves Crashing Against Wall/Breakwater.wav",
+        "page": "https://freesound.org/people/Ali_6868/sounds/384359/",
+        "url": "https://cdn.freesound.org/previews/384/384359_984733-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Ali_6868",
+        "sha256": "4aa16672c1d9794d146e2c9f9f5be27cbdb7a978efc42ddd77194876ecf7921e"
+      }
+    },
+    "thunder": {
+      "loop": false,
+      "what": "A thunder crack and rolling rumble (recorded: 2016-10-06 Thunder Crack.wav)",
+      "use": "lightning in the picture, a god's anger",
+      "tags": [
+        "weather"
+      ],
+      "candidate": "sfx-sources/candidates/thunder/1-freesound-361772-2016-10-06_Thunder_Crac.wav",
+      "cut": "event at 8.6 s, 8.0 s long",
+      "adoptedAt": "2026-12-14T22:42:34+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 361772: 2016-10-06 Thunder Crack.wav",
+        "page": "https://freesound.org/people/kingsrow/sounds/361772/",
+        "url": "https://cdn.freesound.org/previews/361/361772_1857065-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "kingsrow",
+        "sha256": "0cc541a13daa943a76d631dc8665bfb98db0c0d58dc6e3adc5f30dbbe16c0abd"
+      }
+    },
+    "birds": {
+      "loop": true,
+      "what": "Birdsong, near and far (recorded: Birds singing, Dawn chorus)",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "candidate": "sfx-sources/candidates/birds/4-freesound-578523-Birds_singing_Dawn_chor.wav",
+      "cut": "loop of 14.0 s from 49.5 s",
+      "adoptedAt": "2026-12-14T22:42:35+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 578523: Birds singing, Dawn chorus",
+        "page": "https://freesound.org/people/SamsterBirdies/sounds/578523/",
+        "url": "https://cdn.freesound.org/previews/578/578523_5487341-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "SamsterBirdies",
+        "sha256": "562de30fca5f239e7365296f7d051e5e40b239603441baf9ea4195639fa09171"
+      }
+    },
+    "wolf-growl": {
+      "loop": false,
+      "what": "A deep animal growl (recorded: a German Shepherd's growl)",
+      "use": "",
+      "tags": [],
+      "candidate": "sfx-sources/candidates/wolf-growl/3-freesound-434049-dog_growls.wav",
+      "cut": "event at 7.1 s, 1.8 s long",
+      "adoptedAt": "2026-12-14T22:42:36+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 434049: dog growls.wav",
+        "page": "https://freesound.org/people/klangfabrik/sounds/434049/",
+        "url": "https://cdn.freesound.org/previews/434/434049_181941-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "klangfabrik",
+        "sha256": "eb3f92508c82b35a28060f9f3747139cdf43d83f9487686da063c26fa35ad54b"
+      }
+    },
+    "wind-2": {
+      "loop": true,
+      "what": "Wind in gusts, rising and falling (recorded: Wind-Gusts-late-autumn.wav)",
+      "use": "outdoors, cloth or grass moving, open land",
+      "tags": [
+        "weather"
+      ],
+      "like": "wind",
+      "candidate": "sfx-sources/candidates/wind/1-freesound-109485-Wind-Gusts-late-autumn.wav",
+      "cut": "loop of 14.0 s from 235.9 s",
+      "adoptedAt": "2026-12-15T17:56:19+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 109485: Wind-Gusts-late-autumn.wav",
+        "page": "https://freesound.org/people/BudJillett/sounds/109485/",
+        "url": "https://cdn.freesound.org/previews/109/109485_1213320-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "BudJillett",
+        "sha256": "67b408bef416872ebebe14e4c10cb61023ffa29e1d6e06abfc9cc2eb3b0db623"
+      }
+    },
+    "wind-3": {
+      "loop": true,
+      "what": "Wind in gusts, rising and falling (recorded: wind light breeze whips through grass aspen sparse corn gusts rustle.flac)",
+      "use": "outdoors, cloth or grass moving, open land",
+      "tags": [
+        "weather"
+      ],
+      "like": "wind",
+      "candidate": "sfx-sources/candidates/wind/3-freesound-454359-wind_light_breeze_whips.wav",
+      "cut": "loop of 14.0 s from 54.4 s",
+      "adoptedAt": "2026-12-15T17:56:19+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 454359: wind light breeze whips through grass aspen sparse corn gusts rustle.flac",
+        "page": "https://freesound.org/people/kyles/sounds/454359/",
+        "url": "https://cdn.freesound.org/previews/454/454359_612689-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "kyles",
+        "sha256": "3ee3df93455fa392ed01fe13573acc2676062f77843be8f8233aca73415b1c03"
+      }
+    },
+    "wind-4": {
+      "loop": true,
+      "what": "Wind in gusts, rising and falling (recorded: File:Howling wind.ogg)",
+      "use": "outdoors, cloth or grass moving, open land",
+      "tags": [
+        "weather"
+      ],
+      "like": "wind",
+      "candidate": "sfx-sources/candidates/wind/4-Howling_wind.wav",
+      "cut": "loop of 14.0 s from 43.4 s",
+      "adoptedAt": "2026-12-15T17:56:20+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Howling wind.ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Howling_wind.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "cc0",
+        "licenceName": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "pdTemplates": [],
+        "author": "Tvabutzku1234",
+        "sha256": "cc585200603027ca808ab68ab4b381d1a828c55d58f010222f5ff687929d084d"
+      }
+    },
+    "wind-howl-2": {
+      "loop": true,
+      "what": "Howling, whistling wind (recorded: Wind__Artic__Cold.wav)",
+      "use": "storms, mountains, a cold or eerie night",
+      "tags": [
+        "weather",
+        "eerie"
+      ],
+      "like": "wind-howl",
+      "candidate": "sfx-sources/candidates/wind-howl/1-freesound-117136-Wind__Artic__Cold.wav",
+      "cut": "loop of 14.0 s from 22.4 s",
+      "adoptedAt": "2026-12-15T17:56:20+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 117136: Wind__Artic__Cold.wav",
+        "page": "https://freesound.org/people/cobratronik/sounds/117136/",
+        "url": "https://cdn.freesound.org/previews/117/117136_732072-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "cobratronik",
+        "sha256": "946e112c6b52d25dfed9d7675e7632cf2425f7cab67eda045968fc28ef77e873"
+      }
+    },
+    "wind-howl-3": {
+      "loop": true,
+      "what": "Howling, whistling wind (recorded: ice storm)",
+      "use": "storms, mountains, a cold or eerie night",
+      "tags": [
+        "weather",
+        "eerie"
+      ],
+      "like": "wind-howl",
+      "candidate": "sfx-sources/candidates/wind-howl/2-freesound-420596-ice_storm.wav",
+      "cut": "loop of 14.0 s from 122.3 s",
+      "adoptedAt": "2026-12-15T17:56:21+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 420596: ice storm",
+        "page": "https://freesound.org/people/tammarpokk/sounds/420596/",
+        "url": "https://cdn.freesound.org/previews/420/420596_8167110-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "tammarpokk",
+        "sha256": "aaf442c136733c57c271888b17bd91cc31d7c62d8d7afbf2b2d1a6215270d395"
+      }
+    },
+    "wind-howl-4": {
+      "loop": true,
+      "what": "Howling, whistling wind (recorded: Howling Wind)",
+      "use": "storms, mountains, a cold or eerie night",
+      "tags": [
+        "weather",
+        "eerie"
+      ],
+      "like": "wind-howl",
+      "candidate": "sfx-sources/candidates/wind-howl/4-freesound-521736-Howling_Wind.wav",
+      "cut": "loop of 14.0 s from 17.5 s",
+      "adoptedAt": "2026-12-15T17:56:21+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 521736: Howling Wind",
+        "page": "https://freesound.org/people/Fission9/sounds/521736/",
+        "url": "https://cdn.freesound.org/previews/521/521736_9395330-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Fission9",
+        "sha256": "eac7e5086a275cd610c245b5f196a98534f3188778129b6c3f1af07b6c580393"
+      }
+    },
+    "waves-2": {
+      "loop": true,
+      "what": "Sea waves breaking and retreating (recorded: Crashing Waves into Rocks 4)",
+      "use": "a sea shore",
+      "tags": [
+        "water"
+      ],
+      "like": "waves",
+      "candidate": "sfx-sources/candidates/waves/1-freesound-376800-Crashing_Waves_into_Roc.wav",
+      "cut": "loop of 12.0 s from 22.7 s",
+      "adoptedAt": "2026-12-15T17:56:22+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 376800: Crashing Waves into Rocks 4",
+        "page": "https://freesound.org/people/amholma/sounds/376800/",
+        "url": "https://cdn.freesound.org/previews/376/376800_6128004-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "amholma",
+        "sha256": "7ffdd74a3a8a40b0910ab2aa4b790c3c6cf2854e28b5597dbd7e6872e62a3d24"
+      }
+    },
+    "waves-3": {
+      "loop": true,
+      "what": "Sea waves breaking and retreating (recorded: Waves crashing on the rocks in Veracruz)",
+      "use": "a sea shore",
+      "tags": [
+        "water"
+      ],
+      "like": "waves",
+      "candidate": "sfx-sources/candidates/waves/3-freesound-411509-Waves_crashing_on_the_r.wav",
+      "cut": "loop of 12.0 s from 296.9 s",
+      "adoptedAt": "2026-12-15T17:56:22+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 411509: Waves crashing on the rocks in Veracruz",
+        "page": "https://freesound.org/people/felix.blume/sounds/411509/",
+        "url": "https://cdn.freesound.org/previews/411/411509_1661766-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "felix.blume",
+        "sha256": "842b45405e6ce82d36192869e61db62f8015b1dd8cc9cd7d32938233598cef90"
+      }
+    },
+    "waves-4": {
+      "loop": true,
+      "what": "Sea waves breaking and retreating (recorded: File:On a pebble beach.ogg)",
+      "use": "a sea shore",
+      "tags": [
+        "water"
+      ],
+      "like": "waves",
+      "candidate": "sfx-sources/candidates/waves/4-On_a_pebble_beach.wav",
+      "cut": "loop of 12.0 s from 23.7 s",
+      "adoptedAt": "2026-12-15T17:56:23+00:00",
+      "source": {
+        "source": null,
+        "title": "File:On a pebble beach.ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:On_a_pebble_beach.ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/On_a_pebble_beach.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "pd",
+        "licenceName": "Public domain",
+        "licenceUrl": null,
+        "pdTemplates": [
+          "PD-Layout",
+          "PD-author",
+          "PD-pdsounds.org"
+        ],
+        "author": "earthcalling",
+        "sha256": "4e506141b9a285d03debdb8e0fbc9c1e30aaa29f82f8b2f368f70d5491a636b6"
+      }
+    },
+    "fire-2": {
+      "loop": true,
+      "what": "A fire burning: low roar, crackles, pops (recorded: flames sizzling of a bonfire - FIRE)",
+      "use": "a hearth, a campfire, a burning hut, torches",
+      "tags": [
+        "fire"
+      ],
+      "like": "fire",
+      "candidate": "sfx-sources/candidates/fire/3-freesound-563012-flames_sizzling_of_a_bo.wav",
+      "cut": "loop of 12.0 s from 1.6 s",
+      "adoptedAt": "2026-12-15T17:56:23+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 563012: flames sizzling of a bonfire - FIRE",
+        "page": "https://freesound.org/people/florianreichelt/sounds/563012/",
+        "url": "https://cdn.freesound.org/previews/563/563012_6253486-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "florianreichelt",
+        "sha256": "cb03d1eaffa422b98985caacac6744498c09769fdfc8ef191df236c3a45df155"
+      }
+    },
+    "fire-3": {
+      "loop": true,
+      "what": "A fire burning: low roar, crackles, pops (recorded: bonfire flames sizzling)",
+      "use": "a hearth, a campfire, a burning hut, torches",
+      "tags": [
+        "fire"
+      ],
+      "like": "fire",
+      "candidate": "sfx-sources/candidates/fire/4-freesound-563764-bonfire_flames_sizzling.wav",
+      "cut": "loop of 12.0 s from 11.4 s",
+      "adoptedAt": "2026-12-15T17:56:24+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 563764: bonfire flames sizzling",
+        "page": "https://freesound.org/people/florianreichelt/sounds/563764/",
+        "url": "https://cdn.freesound.org/previews/563/563764_6253486-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "florianreichelt",
+        "sha256": "3c28aa8592e67bfa3bde1b9b71066c5dc4cdc49ae0c0813ce8002a154c7f2667"
+      }
+    },
+    "fire-4": {
+      "loop": true,
+      "what": "A fire burning: low roar, crackles, pops (recorded: Fire_Burning_03.flac)",
+      "use": "a hearth, a campfire, a burning hut, torches",
+      "tags": [
+        "fire"
+      ],
+      "like": "fire",
+      "candidate": "sfx-sources/candidates/fire/6-freesound-624425-Fire_Burning_03.wav",
+      "cut": "loop of 12.0 s from 5.6 s",
+      "adoptedAt": "2026-12-15T17:56:24+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 624425: Fire_Burning_03.flac",
+        "page": "https://freesound.org/people/wwstudioswastaken/sounds/624425/",
+        "url": "https://cdn.freesound.org/previews/624/624425_13582756-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "wwstudioswastaken",
+        "sha256": "1dd8f20f64470458ddc16861ddbd132fff17c4f94995c46d6c188ceb6e18eee8"
+      }
+    },
+    "fire-5": {
+      "loop": true,
+      "what": "A fire burning: low roar, crackles, pops (recorded: File:Dry grass burning in open fireplace.ogg)",
+      "use": "a hearth, a campfire, a burning hut, torches",
+      "tags": [
+        "fire"
+      ],
+      "like": "fire",
+      "candidate": "sfx-sources/candidates/fire/2-Dry_grass_burning_in_open_fireplace.wav",
+      "cut": "loop of 12.0 s from 10.9 s",
+      "adoptedAt": "2026-12-15T17:56:25+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Dry grass burning in open fireplace.ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Dry_grass_burning_in_open_fireplace.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "pd",
+        "licenceName": "Public domain",
+        "licenceUrl": null,
+        "pdTemplates": [
+          "PD-Layout",
+          "PD-author",
+          "PD-pdsounds.org"
+        ],
+        "author": "ezwa",
+        "sha256": "0fb9fb4a44fe378ceffb2b80d0cf420e28404e04f5f200b7bc0205eadeebc8d4"
+      }
+    },
+    "fire-small-2": {
+      "loop": true,
+      "what": "A small flame: soft hiss and rare crackles (recorded: By a small fire)",
+      "use": "an oil lamp, a candle, embers",
+      "tags": [
+        "fire",
+        "interior"
+      ],
+      "like": "fire-small",
+      "candidate": "sfx-sources/candidates/fire-small/1-freesound-320231-By_a_small_fire.wav",
+      "cut": "loop of 12.0 s from 16.6 s",
+      "adoptedAt": "2026-12-15T17:56:25+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 320231: By a small fire",
+        "page": "https://freesound.org/people/Kukensius/sounds/320231/",
+        "url": "https://cdn.freesound.org/previews/320/320231_3658619-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Kukensius",
+        "sha256": "fd80225f9cee8b6b2133b2f2874dfa36624d5f02e2d0b1d69a241676dd8808c3"
+      }
+    },
+    "fire-small-3": {
+      "loop": true,
+      "what": "A small flame: soft hiss and rare crackles (recorded: Fireplace (light).WAV)",
+      "use": "an oil lamp, a candle, embers",
+      "tags": [
+        "fire",
+        "interior"
+      ],
+      "like": "fire-small",
+      "candidate": "sfx-sources/candidates/fire-small/2-freesound-414117-Fireplace_light_.wav",
+      "cut": "loop of 12.0 s from 26.2 s",
+      "adoptedAt": "2026-12-15T17:56:26+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 414117: Fireplace (light).WAV",
+        "page": "https://freesound.org/people/Makape/sounds/414117/",
+        "url": "https://cdn.freesound.org/previews/414/414117_4884657-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Makape",
+        "sha256": "27bc9b4c54b7e9d2a9f419f82cce53ee4b85a761db62276322214a00ffe207ee"
+      }
+    },
+    "fire-small-4": {
+      "loop": true,
+      "what": "A small flame: soft hiss and rare crackles (recorded: maple fire)",
+      "use": "an oil lamp, a candle, embers",
+      "tags": [
+        "fire",
+        "interior"
+      ],
+      "like": "fire-small",
+      "candidate": "sfx-sources/candidates/fire-small/3-freesound-519520-maple_fire.wav",
+      "cut": "loop of 12.0 s from 23.6 s",
+      "adoptedAt": "2026-12-15T17:56:26+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 519520: maple fire",
+        "page": "https://freesound.org/people/Nivatius/sounds/519520/",
+        "url": "https://cdn.freesound.org/previews/519/519520_7143328-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Nivatius",
+        "sha256": "d62b2af1bc9b95e78452c8bffcd38887b0060f1e68c9c15aa2f3235c9d5833c9"
+      }
+    },
+    "rumble-2": {
+      "loop": true,
+      "what": "Low earth rumble, a drone of dread (recorded: EARTHQUAKE OR DISTANT SPACE SHUTTLE RUMBLE.WAV)",
+      "use": "an earthquake, a looming god, dread",
+      "tags": [
+        "eerie"
+      ],
+      "like": "rumble",
+      "candidate": "sfx-sources/candidates/rumble/1-freesound-203281-EARTHQUAKE_OR_DISTANT_S.wav",
+      "cut": "loop of 12.0 s from 2.1 s",
+      "adoptedAt": "2026-12-15T17:56:27+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 203281: EARTHQUAKE OR DISTANT SPACE SHUTTLE RUMBLE.WAV",
+        "page": "https://freesound.org/people/metrostock99/sounds/203281/",
+        "url": "https://cdn.freesound.org/previews/203/203281_1256155-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "metrostock99",
+        "sha256": "23cba39473eba7c5264ca428c5544be3030b64721da0347a6e76bd182e6850ea"
+      }
+    },
+    "rumble-3": {
+      "loop": true,
+      "what": "Low earth rumble, a drone of dread (recorded: Earthquake in cave)",
+      "use": "an earthquake, a looming god, dread",
+      "tags": [
+        "eerie"
+      ],
+      "like": "rumble",
+      "candidate": "sfx-sources/candidates/rumble/4-freesound-524307-Earthquake_in_cave.wav",
+      "cut": "loop of 12.0 s from 2.5 s",
+      "adoptedAt": "2026-12-15T17:56:27+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 524307: Earthquake in cave",
+        "page": "https://freesound.org/people/Bertsz/sounds/524307/",
+        "url": "https://cdn.freesound.org/previews/524/524307_6714882-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Bertsz",
+        "sha256": "9d487c0d792a688e00e35e4e460cd751991e3edc0f4a3e07dd12323cadacafe5"
+      }
+    },
+    "rumble-4": {
+      "loop": true,
+      "what": "Low earth rumble, a drone of dread (recorded: Earthquake)",
+      "use": "an earthquake, a looming god, dread",
+      "tags": [
+        "eerie"
+      ],
+      "like": "rumble",
+      "candidate": "sfx-sources/candidates/rumble/3-freesound-353262-Earthquake.wav",
+      "cut": "loop of 12.0 s from 99.6 s",
+      "adoptedAt": "2026-12-15T17:56:28+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 353262: Earthquake",
+        "page": "https://freesound.org/people/TheSpiderWriter/sounds/353262/",
+        "url": "https://cdn.freesound.org/previews/353/353262_6098565-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "TheSpiderWriter",
+        "sha256": "db0e5eb7e4ebbaeb56ab3bd5f361591b1229c6af22fb9566ba468e3581b5c1b1"
+      }
+    },
+    "birds-2": {
+      "loop": true,
+      "what": "Birdsong, near and far (recorded: Avon dawn chorus)",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "like": "birds",
+      "candidate": "sfx-sources/candidates/birds/3-freesound-555408-Avon_dawn_chorus.wav",
+      "cut": "loop of 14.0 s from 1.1 s",
+      "adoptedAt": "2026-12-15T17:56:28+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 555408: Avon dawn chorus",
+        "page": "https://freesound.org/people/lucyridesbikes/sounds/555408/",
+        "url": "https://cdn.freesound.org/previews/555/555408_12379121-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "lucyridesbikes",
+        "sha256": "864ecb315e22d162dd77f4c4b31fb8155152ebffccad681f2f230e7a30b71939"
+      }
+    },
+    "birds-3": {
+      "loop": true,
+      "what": "Birdsong, near and far (recorded: Dawn chorus.wav)",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "like": "birds",
+      "candidate": "sfx-sources/candidates/birds/5-freesound-611453-Dawn_chorus.wav",
+      "cut": "loop of 14.0 s from 51.8 s",
+      "adoptedAt": "2026-12-15T17:56:29+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 611453: Dawn chorus.wav",
+        "page": "https://freesound.org/people/Synge101/sounds/611453/",
+        "url": "https://cdn.freesound.org/previews/611/611453_13531950-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Synge101",
+        "sha256": "06e89414a5c5899731f375ca65eabdccf06772ecad2dfb3be68ddf1be4d2d6c2"
+      }
+    },
+    "birds-4": {
+      "loop": true,
+      "what": "Birdsong, near and far (recorded: File:Waidachswald Oberschefflenz Abend 20250616 2005.ogg)",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "like": "birds",
+      "candidate": "sfx-sources/candidates/birds/7-Waidachswald_Oberschefflenz_Abend_202506.wav",
+      "cut": "loop of 14.0 s from 1.0 s",
+      "adoptedAt": "2026-12-15T17:56:29+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Waidachswald Oberschefflenz Abend 20250616 2005.ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:Waidachswald_Oberschefflenz_Abend_20250616_2005.ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Waidachswald_Oberschefflenz_Abend_20250616_2005.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "cc0",
+        "licenceName": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "pdTemplates": [],
+        "author": "Evillan",
+        "sha256": "62c3fbdec3a85d2d87e117b80a5e71ab0a3eec9ebb93bff4a3146633fc4ee7c9"
+      }
+    },
+    "birds-5": {
+      "loop": true,
+      "what": "Birdsong, near and far (recorded: File:Birds singing in garden.ogg)",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "like": "birds",
+      "candidate": "sfx-sources/candidates/birds/2-Birds_singing_in_garden.wav",
+      "cut": "loop of 14.0 s from 28.5 s",
+      "adoptedAt": "2026-12-15T17:56:30+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Birds singing in garden.ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Birds_singing_in_garden.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "pd",
+        "licenceName": "Public domain",
+        "licenceUrl": null,
+        "pdTemplates": [
+          "PD-Layout",
+          "PD-author",
+          "PD-pdsounds.org"
+        ],
+        "author": "ezwa",
+        "sha256": "c3a9cbbecb313810e6ca9a0c38743a7548749a0c18fda5659f9d5dc7060bddd8"
+      }
+    },
+    "birds-6": {
+      "loop": true,
+      "what": "Birdsong, near and far (recorded: File:Gentle breeze and birds singing.ogg)",
+      "use": "dawn or day outdoors, a forest or garden",
+      "tags": [
+        "day"
+      ],
+      "like": "birds",
+      "candidate": "sfx-sources/candidates/birds/6-Gentle_breeze_and_birds_singing.wav",
+      "cut": "loop of 14.0 s from 15.9 s",
+      "adoptedAt": "2026-12-15T17:56:30+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Gentle breeze and birds singing.ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:Gentle_breeze_and_birds_singing.ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Gentle_breeze_and_birds_singing.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "pd",
+        "licenceName": "Public domain",
+        "licenceUrl": null,
+        "pdTemplates": [
+          "PD-Layout",
+          "PD-author",
+          "PD-pdsounds.org"
+        ],
+        "author": "ezwa",
+        "sha256": "399c31051dfe42f5f5af4bb2334b16aee9263ceaf594158654fa6f06d036d483"
+      }
+    },
+    "sword-clash-2": {
+      "loop": false,
+      "what": "Blades clashing (recorded: Sword Clash.wav)",
+      "use": "a sword or metal weapon striking metal",
+      "tags": [
+        "weapon"
+      ],
+      "like": "sword-clash",
+      "candidate": "sfx-sources/candidates/sword-clash/1-freesound-275159-Sword_Clash.wav",
+      "cut": "event at 0.0 s, 0.6 s long",
+      "adoptedAt": "2026-12-15T17:56:31+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 275159: Sword Clash.wav",
+        "page": "https://freesound.org/people/Bird_man/sounds/275159/",
+        "url": "https://cdn.freesound.org/previews/275/275159_4745081-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Bird_man",
+        "sha256": "c01e56e0c1e3ea4011336011a48299fc42dad64700b78930ab9b4765236f798b"
+      }
+    },
+    "sword-clash-3": {
+      "loop": false,
+      "what": "Blades clashing (recorded: Sword_Clash (57).wav)",
+      "use": "a sword or metal weapon striking metal",
+      "tags": [
+        "weapon"
+      ],
+      "like": "sword-clash",
+      "candidate": "sfx-sources/candidates/sword-clash/2-freesound-326862-Sword_Clash_57_.wav",
+      "cut": "event at 0.0 s, 0.8 s long",
+      "adoptedAt": "2026-12-15T17:56:31+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 326862: Sword_Clash (57).wav",
+        "page": "https://freesound.org/people/JohnBuhr/sounds/326862/",
+        "url": "https://cdn.freesound.org/previews/326/326862_4077311-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "JohnBuhr",
+        "sha256": "1daff90b5a7313018c48f889fb1655f6a09556c2ee8c5c290a09fdf30da298a5"
+      }
+    },
+    "sword-clash-4": {
+      "loop": false,
+      "what": "Blades clashing (recorded: S23_Sword_Strike_3.wav)",
+      "use": "a sword or metal weapon striking metal",
+      "tags": [
+        "weapon"
+      ],
+      "like": "sword-clash",
+      "candidate": "sfx-sources/candidates/sword-clash/4-freesound-464439-S23_Sword_Strike_3.wav",
+      "cut": "event at 0.0 s, 0.8 s long",
+      "adoptedAt": "2026-12-15T17:56:32+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 464439: S23_Sword_Strike_3.wav",
+        "page": "https://freesound.org/people/kaygrum/sounds/464439/",
+        "url": "https://cdn.freesound.org/previews/464/464439_6613454-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "kaygrum",
+        "sha256": "eea344ee9c54bea77d2967a7e5c9a508a64a3acfde0b273de70ced96d173cb6f"
+      }
+    },
+    "whoosh-2": {
+      "loop": false,
+      "what": "A soft passing whoosh (recorded: 13th Whoosh Swing Sound)",
+      "use": "a fast movement past the camera, a leap",
+      "tags": [
+        "movement"
+      ],
+      "like": "whoosh",
+      "candidate": "sfx-sources/candidates/whoosh/1-freesound-60000-13th_Whoosh_Swing_Sound.wav",
+      "cut": "event at 0.1 s, 0.5 s long",
+      "adoptedAt": "2026-12-15T17:56:32+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 60000: 13th Whoosh Swing Sound",
+        "page": "https://freesound.org/people/qubodup/sounds/60000/",
+        "url": "https://cdn.freesound.org/previews/60/60000_71257-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "qubodup",
+        "sha256": "d02e505e81db32f89b0957df5c24827e1a7cc7192aa0fd85a3200432fd318f36"
+      }
+    },
+    "whoosh-3": {
+      "loop": false,
+      "what": "A soft passing whoosh (recorded: Quadruple Whoosh!!!)",
+      "use": "a fast movement past the camera, a leap",
+      "tags": [
+        "movement"
+      ],
+      "like": "whoosh",
+      "candidate": "sfx-sources/candidates/whoosh/2-freesound-60019-Quadruple_Whoosh_.wav",
+      "cut": "event at 0.8 s, 0.6 s long",
+      "adoptedAt": "2026-12-15T17:56:33+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 60019: Quadruple Whoosh!!!",
+        "page": "https://freesound.org/people/qubodup/sounds/60019/",
+        "url": "https://cdn.freesound.org/previews/60/60019_71257-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "qubodup",
+        "sha256": "3874061ba8fa58f64ed64d7ab95dc40a3c92d71e8f128f12747bffcf9f0f3819"
+      }
+    },
+    "whoosh-4": {
+      "loop": false,
+      "what": "A soft passing whoosh (recorded: Swosh / Whoosh / Air Cut)",
+      "use": "a fast movement past the camera, a leap",
+      "tags": [
+        "movement"
+      ],
+      "like": "whoosh",
+      "candidate": "sfx-sources/candidates/whoosh/4-freesound-60030-Swosh_Whoosh_Air_Cut.wav",
+      "cut": "event at 0.1 s, 0.3 s long",
+      "adoptedAt": "2026-12-15T17:56:33+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 60030: Swosh / Whoosh / Air Cut",
+        "page": "https://freesound.org/people/qubodup/sounds/60030/",
+        "url": "https://cdn.freesound.org/previews/60/60030_71257-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "qubodup",
+        "sha256": "6deaf17e0180f6f567cff30c424e301e22d75164bfee6e9d5116a1f439c4000a"
+      }
+    },
+    "boom-2": {
+      "loop": false,
+      "what": "A deep impact boom (recorded: Distant Explosion)",
+      "use": "a huge fall, a blow that shakes the earth, a reveal",
+      "tags": [
+        "impact"
+      ],
+      "like": "boom",
+      "candidate": "sfx-sources/candidates/boom/2-freesound-372086-Distant_Explosion.wav",
+      "cut": "event at 1.6 s, 2.8 s long",
+      "adoptedAt": "2026-12-15T17:56:34+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 372086: Distant Explosion",
+        "page": "https://freesound.org/people/Mr_KeybOred/sounds/372086/",
+        "url": "https://cdn.freesound.org/previews/372/372086_6417448-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Mr_KeybOred",
+        "sha256": "dbad98be6b6a60350bf21b16a9a9e5a875de37f38ab0ebb6fd366304ab3bf2be"
+      }
+    },
+    "boom-3": {
+      "loop": false,
+      "what": "A deep impact boom (recorded: Heavy Impacts)",
+      "use": "a huge fall, a blow that shakes the earth, a reveal",
+      "tags": [
+        "impact"
+      ],
+      "like": "boom",
+      "candidate": "sfx-sources/candidates/boom/3-freesound-397596-Heavy_Impacts.wav",
+      "cut": "event at 9.6 s, 0.9 s long",
+      "adoptedAt": "2026-12-15T17:56:35+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 397596: Heavy Impacts",
+        "page": "https://freesound.org/people/Nightflame/sounds/397596/",
+        "url": "https://cdn.freesound.org/previews/397/397596_3302499-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Nightflame",
+        "sha256": "f402ff9e8cae521a458a305dff89b4fdb1727031b119fa4fa69ac4e74723e8df"
+      }
+    },
+    "boom-4": {
+      "loop": false,
+      "what": "A deep impact boom (recorded: Distant Thunder 3)",
+      "use": "a huge fall, a blow that shakes the earth, a reveal",
+      "tags": [
+        "impact"
+      ],
+      "like": "boom",
+      "candidate": "sfx-sources/candidates/boom/4-freesound-581124-Distant_Thunder_3.wav",
+      "cut": "event at 0.5 s, 3.0 s long",
+      "adoptedAt": "2026-12-15T17:56:35+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 581124: Distant Thunder 3",
+        "page": "https://freesound.org/people/Fission9/sounds/581124/",
+        "url": "https://cdn.freesound.org/previews/581/581124_9395330-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Fission9",
+        "sha256": "22672aa62ae3da98ad334dcc5136c3ee2e7244e9d03068343619a7aa4c0ee436"
+      }
+    },
+    "rockslide-2": {
+      "loop": false,
+      "what": "A mountainside cracking and toppling: crack, boom, rocks tumbling (recorded: Rocks.wav)",
+      "use": "mountains toppling, a cliff or wall collapsing, an avalanche of rock",
+      "tags": [
+        "impact"
+      ],
+      "like": "rockslide",
+      "candidate": "sfx-sources/candidates/rockslide/1-freesound-336023-Rocks.wav",
+      "cut": "event at 0.8 s, 5.3 s long",
+      "adoptedAt": "2026-12-15T17:56:36+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 336023: Rocks.wav",
+        "page": "https://freesound.org/people/adamgryu/sounds/336023/",
+        "url": "https://cdn.freesound.org/previews/336/336023_4054883-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "adamgryu",
+        "sha256": "81e58e37c64a2b372a32132be4ba7921d9195f3422b4dfdecb8888c3e9fc7a4f"
+      }
+    },
+    "rockslide-3": {
+      "loop": false,
+      "what": "A mountainside cracking and toppling: crack, boom, rocks tumbling (recorded: Tumbling Rocks)",
+      "use": "mountains toppling, a cliff or wall collapsing, an avalanche of rock",
+      "tags": [
+        "impact"
+      ],
+      "like": "rockslide",
+      "candidate": "sfx-sources/candidates/rockslide/3-freesound-488660-Tumbling_Rocks.wav",
+      "cut": "event at 2.4 s, 1.4 s long",
+      "adoptedAt": "2026-12-15T17:56:37+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 488660: Tumbling Rocks",
+        "page": "https://freesound.org/people/Fission9/sounds/488660/",
+        "url": "https://cdn.freesound.org/previews/488/488660_9395330-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Fission9",
+        "sha256": "997db9d5c8b8db17502eb4fdaa3d1180fa558b5aee73da6f6e41b66173a6d4ea"
+      }
+    },
+    "rockslide-4": {
+      "loop": false,
+      "what": "A mountainside cracking and toppling: crack, boom, rocks tumbling (recorded: 20120808_064004 Cathedral Mountain rock slide, slow blocky chunks.wav)",
+      "use": "mountains toppling, a cliff or wall collapsing, an avalanche of rock",
+      "tags": [
+        "impact"
+      ],
+      "like": "rockslide",
+      "candidate": "sfx-sources/candidates/rockslide/4-freesound-500638-20120808_064004_Cathedr.wav",
+      "cut": "event at 2.6 s, 6.0 s long",
+      "adoptedAt": "2026-12-15T17:56:38+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 500638: 20120808_064004 Cathedral Mountain rock slide, slow blocky chunks.wav",
+        "page": "https://freesound.org/people/betchkal/sounds/500638/",
+        "url": "https://cdn.freesound.org/previews/500/500638_339183-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "betchkal",
+        "sha256": "149108b98a8983742e3a71fca5d3914e1f17bdf3bbfd94261d34f19196d6f359"
+      }
+    },
+    "war-horn-2": {
+      "loop": false,
+      "what": "A great war horn blown once, ringing out (recorded: Distant War Horn.wav)",
+      "use": "a horn blown in the picture (Heimdall's Gjallarhorn, a call to battle)",
+      "tags": [
+        "ritual",
+        "weapon"
+      ],
+      "like": "war-horn",
+      "candidate": "sfx-sources/candidates/war-horn/2-freesound-512490-Distant_War_Horn.wav",
+      "cut": "event at 3.8 s, 2.5 s long",
+      "adoptedAt": "2026-12-15T17:56:39+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 512490: Distant War Horn.wav",
+        "page": "https://freesound.org/people/DeVern/sounds/512490/",
+        "url": "https://cdn.freesound.org/previews/512/512490_2866779-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "DeVern",
+        "sha256": "48408971ec92e0cda05a9a563ee6a75032799127f2a03e773f21bb0718a75f7c"
+      }
+    },
+    "war-horn-3": {
+      "loop": false,
+      "what": "A great war horn blown once, ringing out (recorded: war horn.wav)",
+      "use": "a horn blown in the picture (Heimdall's Gjallarhorn, a call to battle)",
+      "tags": [
+        "ritual",
+        "weapon"
+      ],
+      "like": "war-horn",
+      "candidate": "sfx-sources/candidates/war-horn/3-freesound-539956-war_horn.wav",
+      "cut": "event at 0.3 s, 4.0 s long",
+      "adoptedAt": "2026-12-15T17:56:40+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 539956: war horn.wav",
+        "page": "https://freesound.org/people/adharca/sounds/539956/",
+        "url": "https://cdn.freesound.org/previews/539/539956_4366671-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "adharca",
+        "sha256": "e76273177711ef19c757c65bffed895db3f76e8b5ca7562a170cde7ab42e6a35"
+      }
+    },
+    "war-horn-4": {
+      "loop": false,
+      "what": "A great war horn blown once, ringing out (recorded: Viking Horn in D.wav)",
+      "use": "a horn blown in the picture (Heimdall's Gjallarhorn, a call to battle)",
+      "tags": [
+        "ritual",
+        "weapon"
+      ],
+      "like": "war-horn",
+      "candidate": "sfx-sources/candidates/war-horn/4-freesound-704440-Viking_Horn_in_D.wav",
+      "cut": "event at 5.0 s, 5.0 s long",
+      "adoptedAt": "2026-12-15T17:56:41+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 704440: Viking Horn in D.wav",
+        "page": "https://freesound.org/people/roemergruft/sounds/704440/",
+        "url": "https://cdn.freesound.org/previews/704/704440_3121495-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "roemergruft",
+        "sha256": "f5aa0f26d300d324626ed916b465d2ac281da6b087a5b642d238ceb2270b3c42"
+      }
+    },
+    "gallop-2": {
+      "loop": true,
+      "what": "A horse galloping on soft wet ground (recorded: Maxheadroom's Galloping Horse (39 sec. loop))",
+      "use": "a rider or horses at speed",
+      "tags": [
+        "movement"
+      ],
+      "like": "gallop",
+      "candidate": "sfx-sources/candidates/gallop/1-freesound-274898-Maxheadroom_s_Galloping.wav",
+      "cut": "loop of 9.0 s from 4.6 s",
+      "adoptedAt": "2026-12-15T17:56:42+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 274898: Maxheadroom's Galloping Horse (39 sec. loop)",
+        "page": "https://freesound.org/people/Podsburgh/sounds/274898/",
+        "url": "https://cdn.freesound.org/previews/274/274898_4869300-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Podsburgh",
+        "sha256": "d8e6a07ec5f1e9fecbcf2eb17dc66c87ca5b8b8aa6454a0e094ffb716bf7e168"
+      }
+    },
+    "gallop-3": {
+      "loop": true,
+      "what": "A horse galloping on soft wet ground (recorded: a_herd_of_horses.wav)",
+      "use": "a rider or horses at speed",
+      "tags": [
+        "movement"
+      ],
+      "like": "gallop",
+      "candidate": "sfx-sources/candidates/gallop/3-freesound-547967-a_herd_of_horses.wav",
+      "cut": "loop of 9.0 s from 7.5 s",
+      "adoptedAt": "2026-12-15T17:56:43+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 547967: a_herd_of_horses.wav",
+        "page": "https://freesound.org/people/gurek/sounds/547967/",
+        "url": "https://cdn.freesound.org/previews/547/547967_969948-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "gurek",
+        "sha256": "88ababe6cf1d9b0849b6288e8799aa6242f15e932083ee16dc245d4682f5204b"
+      }
+    },
+    "gallop-4": {
+      "loop": true,
+      "what": "A horse galloping on soft wet ground (recorded: Horse Galloping.mp3)",
+      "use": "a rider or horses at speed",
+      "tags": [
+        "movement"
+      ],
+      "like": "gallop",
+      "candidate": "sfx-sources/candidates/gallop/4-freesound-619067-Horse_Galloping.wav",
+      "cut": "loop of 9.0 s from 12.7 s",
+      "adoptedAt": "2026-12-15T17:56:44+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 619067: Horse Galloping.mp3",
+        "page": "https://freesound.org/people/mrrap4food/sounds/619067/",
+        "url": "https://cdn.freesound.org/previews/619/619067_781461-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "mrrap4food",
+        "sha256": "b3fff5861023ca025c4e3d70f141ff0c0c7c2596b138ecbb5fd57a91b4990bd3"
+      }
+    },
+    "gallop-5": {
+      "loop": true,
+      "what": "A horse galloping on soft wet ground (recorded: File:Six Horses Galloping By.ogg)",
+      "use": "a rider or horses at speed",
+      "tags": [
+        "movement"
+      ],
+      "like": "gallop",
+      "candidate": "sfx-sources/candidates/gallop/5-Six_Horses_Galloping_By.wav",
+      "cut": "loop of 9.0 s from 13.1 s",
+      "adoptedAt": "2026-12-15T17:56:44+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Six Horses Galloping By.ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Six_Horses_Galloping_By.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "cc0",
+        "licenceName": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "pdTemplates": [],
+        "author": "Freesound Community https://pixabay.com/users/freesound_community-46691455/ Bruno Auzet https://pixabay.com/sound-effects/nature-6-horses-gallopwav-14467/",
+        "sha256": "e3f8272ee999aff5d54b8fe7f0cc58ca5d4e0468244a3200edee50453882fa1f"
+      }
+    },
+    "thunder-2": {
+      "loop": false,
+      "what": "A thunder crack and rolling rumble (recorded: Thunderclap)",
+      "use": "lightning in the picture, a god's anger",
+      "tags": [
+        "weather"
+      ],
+      "like": "thunder",
+      "candidate": "sfx-sources/candidates/thunder/2-freesound-534023-Thunderclap.wav",
+      "cut": "event at 2.1 s, 8.0 s long",
+      "adoptedAt": "2026-12-15T17:56:45+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 534023: Thunderclap",
+        "page": "https://freesound.org/people/Fission9/sounds/534023/",
+        "url": "https://cdn.freesound.org/previews/534/534023_9395330-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Fission9",
+        "sha256": "dc51be848c14328a99936097690e4aaf10fa55a180a672d126496a231c125ad4"
+      }
+    },
+    "thunder-3": {
+      "loop": false,
+      "what": "A thunder crack and rolling rumble (recorded: Closeup Thunder Strike 01)",
+      "use": "lightning in the picture, a god's anger",
+      "tags": [
+        "weather"
+      ],
+      "like": "thunder",
+      "candidate": "sfx-sources/candidates/thunder/3-freesound-840628-Closeup_Thunder_Strike_.wav",
+      "cut": "event at 0.6 s, 8.0 s long",
+      "adoptedAt": "2026-12-15T17:56:46+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 840628: Closeup Thunder Strike 01",
+        "page": "https://freesound.org/people/loganzsound/sounds/840628/",
+        "url": "https://cdn.freesound.org/previews/840/840628_16682330-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "loganzsound",
+        "sha256": "4bed0569715ac2e982ef3724c0bfb55ba1aa45a8c1d28179f98aa0c990f30893"
+      }
+    },
+    "rain-2": {
+      "loop": true,
+      "what": "Steady rain: hiss, ticks on leaves and ground, drops (recorded: File:Light Rain Distant Thunder July 5th 2016.wav)",
+      "use": "rain falling in the picture",
+      "tags": [
+        "weather",
+        "night"
+      ],
+      "like": "rain",
+      "candidate": "sfx-sources/candidates/rain/1-Light_Rain_Distant_Thunder_July_5th_2016.wav",
+      "cut": "loop of 12.0 s from 56.0 s",
+      "adoptedAt": "2026-12-15T17:56:46+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Light Rain Distant Thunder July 5th 2016.wav",
+        "page": "https://commons.wikimedia.org/wiki/File:Light_Rain_Distant_Thunder_July_5th_2016.wav",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Light_Rain_Distant_Thunder_July_5th_2016.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "cc0",
+        "licenceName": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "pdTemplates": [],
+        "author": "https://freesound.org/people/kvgarlic/",
+        "sha256": "aa85a4aa26b261b8d8d9da52df3cb1c7f09aa86f5253e835ff5e15513e2451cb"
+      }
+    },
+    "rain-3": {
+      "loop": true,
+      "what": "Steady rain: hiss, ticks on leaves and ground, drops (recorded: File:Rain (1).ogg)",
+      "use": "rain falling in the picture",
+      "tags": [
+        "weather",
+        "night"
+      ],
+      "like": "rain",
+      "candidate": "sfx-sources/candidates/rain/2-Rain_1_.wav",
+      "cut": "loop of 12.0 s from 22.6 s",
+      "adoptedAt": "2026-12-15T17:56:47+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Rain (1).ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:Rain_(1).ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Rain_%281%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "pd",
+        "licenceName": "Public domain",
+        "licenceUrl": null,
+        "pdTemplates": [
+          "PD-Layout",
+          "PD-author",
+          "PD-pdsounds.org"
+        ],
+        "author": "ezwa",
+        "sha256": "31efcbe952a3989a9276774e2d7be61a2dc98fdd785a94d1435fc19cda9a84d1"
+      }
+    },
+    "rain-4": {
+      "loop": true,
+      "what": "Steady rain: hiss, ticks on leaves and ground, drops (recorded: File:Rain against the window.ogg)",
+      "use": "rain falling in the picture",
+      "tags": [
+        "weather",
+        "night"
+      ],
+      "like": "rain",
+      "candidate": "sfx-sources/candidates/rain/3-Rain_against_the_window.wav",
+      "cut": "loop of 12.0 s from 7.0 s",
+      "adoptedAt": "2026-12-15T17:56:48+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Rain against the window.ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Rain_against_the_window.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "pd",
+        "licenceName": "Public domain",
+        "licenceUrl": null,
+        "pdTemplates": [
+          "PD-Layout",
+          "PD-author",
+          "PD-pdsounds.org"
+        ],
+        "author": "cori",
+        "sha256": "85be295e9936fbf003ae5dbc0e106b77e60854ea4b19bfb7b232420f291a737e"
+      }
+    },
+    "river-2": {
+      "loop": true,
+      "what": "Flowing river with gurgles (recorded: File:363120 fractalstudios water-trickle.wav)",
+      "use": "a river or stream in the picture",
+      "tags": [
+        "water"
+      ],
+      "like": "river",
+      "candidate": "sfx-sources/candidates/river/1-363120_fractalstudios_water-trickle.wav",
+      "cut": "loop of 12.0 s from 13.6 s",
+      "adoptedAt": "2026-12-15T17:56:48+00:00",
+      "source": {
+        "source": null,
+        "title": "File:363120 fractalstudios water-trickle.wav",
+        "page": "https://commons.wikimedia.org/wiki/File:363120_fractalstudios_water-trickle.wav",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/363120_fractalstudios_water-trickle.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "cc0",
+        "licenceName": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "pdTemplates": [],
+        "author": "FractalStudios",
+        "sha256": "a431777f2d840f74fcc8a01c0a4c8f0f648095d83ad2c29f9fc9488999e39672"
+      }
+    },
+    "river-3": {
+      "loop": true,
+      "what": "Flowing river with gurgles (recorded: File:433589 jackthemurray stream-river-water-up-close.wav)",
+      "use": "a river or stream in the picture",
+      "tags": [
+        "water"
+      ],
+      "like": "river",
+      "candidate": "sfx-sources/candidates/river/2-433589_jackthemurray_stream-river-water-.wav",
+      "cut": "loop of 12.0 s from 54.3 s",
+      "adoptedAt": "2026-12-15T17:56:49+00:00",
+      "source": {
+        "source": null,
+        "title": "File:433589 jackthemurray stream-river-water-up-close.wav",
+        "page": "https://commons.wikimedia.org/wiki/File:433589_jackthemurray_stream-river-water-up-close.wav",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/433589_jackthemurray_stream-river-water-up-close.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "cc0",
+        "licenceName": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "pdTemplates": [],
+        "author": "jackthemurray",
+        "sha256": "be201d2fd0d110fc3ef5d8af060e5ac48439fd54e9f26ce6b69825182748a95b"
+      }
+    },
+    "river-4": {
+      "loop": true,
+      "what": "Flowing river with gurgles (recorded: File:Shallow small river with stony riverbed.ogg)",
+      "use": "a river or stream in the picture",
+      "tags": [
+        "water"
+      ],
+      "like": "river",
+      "candidate": "sfx-sources/candidates/river/3-Shallow_small_river_with_stony_riverbed.wav",
+      "cut": "loop of 12.0 s from 3.1 s",
+      "adoptedAt": "2026-12-15T17:56:49+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Shallow small river with stony riverbed.ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:Shallow_small_river_with_stony_riverbed.ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Shallow_small_river_with_stony_riverbed.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "pd",
+        "licenceName": "Public domain",
+        "licenceUrl": null,
+        "pdTemplates": [
+          "PD-Layout",
+          "PD-author",
+          "PD-pdsounds.org"
+        ],
+        "author": "stephan",
+        "sha256": "ee414934684667f85bba98b15c20880e0a981d93cec9582f665b005a99ba49e0"
+      }
+    },
+    "river-5": {
+      "loop": true,
+      "what": "Flowing river with gurgles (recorded: File:Vojn\u00edkov, 3. jez, st\u0159eda.ogg)",
+      "use": "a river or stream in the picture",
+      "tags": [
+        "water"
+      ],
+      "like": "river",
+      "candidate": "sfx-sources/candidates/river/4-Vojn_kov_3._jez_st_eda.wav",
+      "cut": "loop of 12.0 s from 95.2 s",
+      "adoptedAt": "2026-12-15T17:56:50+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Vojn\u00edkov, 3. jez, st\u0159eda.ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:Vojn%C3%ADkov,_3._jez,_st%C5%99eda.ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Vojn%C3%ADkov%2C_3._jez%2C_st%C5%99eda.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "pd",
+        "licenceName": "Public domain",
+        "licenceUrl": null,
+        "pdTemplates": [
+          "PD-Layout",
+          "PD-ineligible",
+          "PD-ineligible/en",
+          "PD-ineligible/layout"
+        ],
+        "author": "Juandev",
+        "sha256": "1dc5b12dff702a530377b4447f40111ece254538e072aa0a9cb1f409fad16ff7"
+      }
+    },
+    "chain-snap-2": {
+      "loop": false,
+      "what": "An iron chain strained until it snaps, links rattling down (recorded: Hard steel chain plate drop)",
+      "use": "a chain, fetter or bond breaking",
+      "tags": [
+        "impact",
+        "metal"
+      ],
+      "like": "chain-snap",
+      "candidate": "sfx-sources/candidates/chain-snap/1-freesound-167917-Hard_steel_chain_plate_.wav",
+      "cut": "event at 0.1 s, 1.8 s long",
+      "adoptedAt": "2026-12-15T17:56:50+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 167917: Hard steel chain plate drop",
+        "page": "https://freesound.org/people/ani_music/sounds/167917/",
+        "url": "https://cdn.freesound.org/previews/167/167917_3008343-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "ani_music",
+        "sha256": "c504ab279cac92158a5bac2ddae58690057b64dcb0320d0ebfce352eb5f5ee88"
+      }
+    },
+    "chain-snap-3": {
+      "loop": false,
+      "what": "An iron chain strained until it snaps, links rattling down (recorded: chains thick drop fall.flac)",
+      "use": "a chain, fetter or bond breaking",
+      "tags": [
+        "impact",
+        "metal"
+      ],
+      "like": "chain-snap",
+      "candidate": "sfx-sources/candidates/chain-snap/2-freesound-453301-chains_thick_drop_fall.wav",
+      "cut": "event at 0.8 s, 0.5 s long",
+      "adoptedAt": "2026-12-15T17:56:51+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 453301: chains thick drop fall.flac",
+        "page": "https://freesound.org/people/kyles/sounds/453301/",
+        "url": "https://cdn.freesound.org/previews/453/453301_612689-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "kyles",
+        "sha256": "15a7d72e3175660efbc4ee577f78cea72f05bd0aad79cca970a8b06eb4cf91a6"
+      }
+    },
+    "chain-snap-4": {
+      "loop": false,
+      "what": "An iron chain strained until it snaps, links rattling down (recorded: Chains - heavy)",
+      "use": "a chain, fetter or bond breaking",
+      "tags": [
+        "impact",
+        "metal"
+      ],
+      "like": "chain-snap",
+      "candidate": "sfx-sources/candidates/chain-snap/4-freesound-734608-Chains_-_heavy.wav",
+      "cut": "event at 22.6 s, 0.6 s long",
+      "adoptedAt": "2026-12-15T17:56:52+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 734608: Chains - heavy",
+        "page": "https://freesound.org/people/Vrymaa/sounds/734608/",
+        "url": "https://cdn.freesound.org/previews/734/734608_13973196-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Vrymaa",
+        "sha256": "007c2cf215c5d8c5593d77bbfccb74d034fe95a205e6b592138d296ebed5a3c8"
+      }
+    },
+    "wolf-growl-2": {
+      "loop": false,
+      "what": "A deep animal growl (recorded: Dog snarl (Self-made))",
+      "use": "",
+      "tags": [],
+      "like": "wolf-growl",
+      "candidate": "sfx-sources/candidates/wolf-growl/1-freesound-190595-Dog_snarl_Self-made_.wav",
+      "cut": "event at 2.1 s, 1.3 s long",
+      "adoptedAt": "2026-12-15T17:56:52+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 190595: Dog snarl (Self-made)",
+        "page": "https://freesound.org/people/deleted_user_3424813/sounds/190595/",
+        "url": "https://cdn.freesound.org/previews/190/190595_3424813-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "deleted_user_3424813",
+        "sha256": "65a6bc44ec8fae1f0e343652bac96ee6c568dbcba9b70ac4701dcb93a9a6bfa9"
+      }
+    },
+    "wolf-growl-3": {
+      "loop": false,
+      "what": "A deep animal growl (recorded: Beast Snarling)",
+      "use": "",
+      "tags": [],
+      "like": "wolf-growl",
+      "candidate": "sfx-sources/candidates/wolf-growl/2-freesound-342204-Beast_Snarling.wav",
+      "cut": "event at 1.4 s, 1.9 s long",
+      "adoptedAt": "2026-12-15T17:56:53+00:00",
+      "source": {
+        "source": "freesound",
+        "title": "Freesound 342204: Beast Snarling",
+        "page": "https://freesound.org/people/Christopherderp/sounds/342204/",
+        "url": "https://cdn.freesound.org/previews/342/342204_3908740-hq.ogg",
+        "quality": "Freesound HQ preview (OGG)",
+        "licence": "cc0",
+        "licenceName": "CC0 1.0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "pdTemplates": [],
+        "author": "Christopherderp",
+        "sha256": "c72dbc7e4e1202c9ee45b3c640e4561ba2c68d54ea3e21911c41c1df4b0488e3"
+      }
+    },
+    "bell-2": {
+      "loop": false,
+      "what": "A temple bell struck once (recorded: File:Striking a bell 15cm large.ogg)",
+      "use": "a temple, a ritual, a solemn moment",
+      "tags": [
+        "ritual"
+      ],
+      "like": "bell",
+      "candidate": "sfx-sources/candidates/bell/4-Striking_a_bell_15cm_large.wav",
+      "cut": "event at 0.1 s, 5.5 s long",
+      "adoptedAt": "2026-12-15T17:56:53+00:00",
+      "source": {
+        "source": null,
+        "title": "File:Striking a bell 15cm large.ogg",
+        "page": "https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Striking_a_bell_15cm_large.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "pd",
+        "licenceName": "Public domain",
+        "licenceUrl": null,
+        "pdTemplates": [
+          "PD-Layout",
+          "PD-author",
+          "PD-pdsounds.org"
+        ],
+        "author": "stephan",
+        "sha256": "0a6dbc25677ed02c36024945386c9006172bb870572ec54f25a3197989056163"
+      }
+    },
+    "bell-3": {
+      "loop": false,
+      "what": "A temple bell struck once (recorded: File:25822 heigh-hoo peace-bell-hiroshima.wav)",
+      "use": "a temple, a ritual, a solemn moment",
+      "tags": [
+        "ritual"
+      ],
+      "like": "bell",
+      "candidate": "sfx-sources/candidates/bell/1-25822_heigh-hoo_peace-bell-hiroshima.wav",
+      "cut": "event at 0.8 s, 6.2 s long",
+      "adoptedAt": "2026-12-15T17:56:54+00:00",
+      "source": {
+        "source": null,
+        "title": "File:25822 heigh-hoo peace-bell-hiroshima.wav",
+        "page": "https://commons.wikimedia.org/wiki/File:25822_heigh-hoo_peace-bell-hiroshima.wav",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/25822_heigh-hoo_peace-bell-hiroshima.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "quality": null,
+        "licence": "cc0",
+        "licenceName": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "pdTemplates": [],
+        "author": "Heigh-hoo",
+        "sha256": "5be738be21c717dfb46785ace799ef3e7f52484e3dbd1957e02f93e84c11b0ef"
+      }
+    },
+    "wailing": {
+      "loop": true,
+      "what": "distant women wailing and keening in grief over an open field, many voices, no words (generated)",
+      "use": "mourning after a battle or a death; women grieving over the fallen",
+      "tags": [
+        "grief",
+        "mourning",
+        "battlefield",
+        "voices",
+        "women",
+        "dusk",
+        "generated"
+      ],
+      "candidate": "sfx-sources/candidates/wailing/gen-wailing-1.wav",
+      "cut": "loop of 8.0 s from 0.2 s",
+      "adoptedAt": "2026-12-21T04:00:51+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "Distant women wailing and keening in grief across an open battlefield at dusk, many voices, no words, wind over the field, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/wailing-1.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "es07fdZ7VjXnjm5pZ5Li",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "Distant women wailing and keening in grief across an open battlefield at dusk, many voices, no words, wind over the field, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "vulture-cry": {
+      "loop": false,
+      "what": "a vulture's harsh rasping cry overhead (generated)",
+      "use": "a carrion bird over a battlefield or the dead; an omen",
+      "tags": [
+        "bird",
+        "vulture",
+        "battlefield",
+        "omen",
+        "sky",
+        "generated"
+      ],
+      "candidate": "sfx-sources/candidates/vulture-cry/gen-vulture-cry-1.wav",
+      "cut": "event at 0.4 s, 2.6 s long",
+      "adoptedAt": "2026-12-21T04:00:51+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "A single vulture's harsh rasping cry high overhead in an open sky, slight distance echo, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/vulture-cry-1.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "zjdANApLyQUysyWpJKZf",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "A single vulture's harsh rasping cry high overhead in an open sky, slight distance echo, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "iron-clash": {
+      "loop": false,
+      "what": "two heavy iron bars or clubs clashing, dull clang with a short ring (generated)",
+      "use": "clubs, maces or iron bars striking in a fight",
+      "tags": [
+        "metal",
+        "fight",
+        "club",
+        "mace",
+        "impact",
+        "generated"
+      ],
+      "candidate": "sfx-sources/candidates/iron-clash/gen-iron-clash-1.wav",
+      "cut": "event at 0.1 s, 0.8 s long",
+      "adoptedAt": "2026-12-21T04:00:52+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "Two heavy iron bars clash hard together in a fight, a dull metallic clang with a short ringing tail, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/iron-clash-1.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "fEfXeMrBiIBXPtIrcDYm",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "Two heavy iron bars clash hard together in a fight, a dull metallic clang with a short ringing tail, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "brawl": {
+      "loop": true,
+      "what": "a chaotic brawl: shouts and grunts with no words, scuffling feet, blows, sea behind (generated)",
+      "use": "a crowd fighting hand to hand, a melee, men killing each other in confusion",
+      "tags": [
+        "fight",
+        "crowd",
+        "melee",
+        "shouts",
+        "shore",
+        "generated"
+      ],
+      "candidate": "sfx-sources/candidates/brawl/gen-brawl-1.wav",
+      "cut": "loop of 8.0 s from 0.2 s",
+      "adoptedAt": "2026-12-21T04:00:52+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "A chaotic brawl of drunken men on a beach: angry shouts and grunts with no clear words, scuffling feet in sand, wooden and metal blows, sea breakers behind, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/brawl-1.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "2J06b1zUIoteSlP0PZNe",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "A chaotic brawl of drunken men on a beach: angry shouts and grunts with no clear words, scuffling feet in sand, wooden and metal blows, sea breakers behind, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "pot-shatter": {
+      "loop": false,
+      "what": "a large clay jar shattering on hard ground, shards and a splash (generated)",
+      "use": "a clay pot, jar or pitcher breaking; wine spilled",
+      "tags": [
+        "clay",
+        "pot",
+        "break",
+        "shatter",
+        "splash",
+        "generated"
+      ],
+      "candidate": "sfx-sources/candidates/pot-shatter/gen-pot-shatter-1.wav",
+      "cut": "event at 0.0 s, 0.9 s long",
+      "adoptedAt": "2026-12-21T04:00:53+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "A large clay wine jar knocked over and shattering on hard ground, pottery shards scattering, liquid splash, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/pot-shatter-1.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "zr3Ri8bdMZjKfHMx8XdZ",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "A large clay wine jar knocked over and shattering on hard ground, pottery shards scattering, liquid splash, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "flood-surge": {
+      "loop": true,
+      "what": "a huge flood surging through a stone city, roaring torrent, waves on walls (generated)",
+      "use": "the sea or a flood pouring over a city, walls and streets",
+      "tags": [
+        "water",
+        "flood",
+        "sea",
+        "city",
+        "torrent",
+        "destruction",
+        "generated"
+      ],
+      "candidate": "sfx-sources/candidates/flood-surge/gen-flood-surge-1.wav",
+      "cut": "loop of 8.0 s from 0.2 s",
+      "adoptedAt": "2026-12-21T04:00:53+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "A huge ocean surge flooding through a stone city: deep roaring water rushing through streets and gates, waves breaking against walls, heavy continuous torrent, distant, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/flood-surge-1.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "t3qJuaYuuJ5wJQqyiczk",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "A huge ocean surge flooding through a stone city: deep roaring water rushing through streets and gates, waves breaking against walls, heavy continuous torrent, distant, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "elephant-trumpet": {
+      "loop": false,
+      "what": "an elephant trumpeting once in alarm, mid-distance (generated)",
+      "use": "an elephant calling: war elephants, a royal procession, alarm",
+      "tags": [
+        "animal",
+        "elephant",
+        "war",
+        "procession",
+        "generated"
+      ],
+      "candidate": "sfx-sources/candidates/elephant-trumpet/gen-elephant-trumpet-1.wav",
+      "cut": "event at 1.2 s, 1.6 s long",
+      "adoptedAt": "2026-12-21T04:00:53+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "An Indian elephant trumpeting once in alarm, mid-distance, outdoors on a dusty road, natural animal call, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/elephant-trumpet-1.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "dLkA51W8Yt9E2HA1LWir",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "An Indian elephant trumpeting once in alarm, mid-distance, outdoors on a dusty road, natural animal call, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "cart-creak": {
+      "loop": true,
+      "what": "bullock carts on a dirt road: creaking wheels, slow hooves, faint bells (generated)",
+      "use": "carts or wagons on a road: an exodus, a caravan, a journey",
+      "tags": [
+        "cart",
+        "wheels",
+        "road",
+        "journey",
+        "hooves",
+        "village",
+        "generated"
+      ],
+      "candidate": "sfx-sources/candidates/cart-creak/gen-cart-creak-1.wav",
+      "cut": "loop of 8.0 s from 0.2 s",
+      "adoptedAt": "2026-12-21T04:00:54+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "Wooden bullock carts rolling on a dirt road: creaking wooden wheels and axles, slow hooves, faint cattle bells, outdoor, no voices, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/cart-creak-1.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "ZLDw2AXZxiWXIw1PlurY",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "Wooden bullock carts rolling on a dirt road: creaking wooden wheels and axles, slow hooves, faint cattle bells, outdoor, no voices, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "wailing-2": {
+      "loop": true,
+      "what": "distant women wailing and keening in grief over an open field, many voices, no words (generated)",
+      "use": "mourning after a battle or a death; women grieving over the fallen",
+      "tags": [
+        "grief",
+        "mourning",
+        "battlefield",
+        "voices",
+        "women",
+        "dusk",
+        "generated"
+      ],
+      "like": "wailing",
+      "candidate": "sfx-sources/candidates/wailing/gen-wailing-2.wav",
+      "cut": "loop of 8.0 s from 0.2 s",
+      "adoptedAt": "2026-12-21T04:01:22+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "Distant women wailing and keening in grief across an open battlefield at dusk, many voices, no words, wind over the field, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/wailing-2.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "YvWYQubZF64HtyxGKEdq",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "Distant women wailing and keening in grief across an open battlefield at dusk, many voices, no words, wind over the field, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "vulture-cry-2": {
+      "loop": false,
+      "what": "a vulture's harsh rasping cry overhead (generated)",
+      "use": "a carrion bird over a battlefield or the dead; an omen",
+      "tags": [
+        "bird",
+        "vulture",
+        "battlefield",
+        "omen",
+        "sky",
+        "generated"
+      ],
+      "like": "vulture-cry",
+      "candidate": "sfx-sources/candidates/vulture-cry/gen-vulture-cry-2.wav",
+      "cut": "event at 0.1 s, 2.9 s long",
+      "adoptedAt": "2026-12-21T04:01:22+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "A single vulture's harsh rasping cry high overhead in an open sky, slight distance echo, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/vulture-cry-2.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "YEuANnoWNYxozKYFasV5",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "A single vulture's harsh rasping cry high overhead in an open sky, slight distance echo, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "iron-clash-2": {
+      "loop": false,
+      "what": "two heavy iron bars or clubs clashing, dull clang with a short ring (generated)",
+      "use": "clubs, maces or iron bars striking in a fight",
+      "tags": [
+        "metal",
+        "fight",
+        "club",
+        "mace",
+        "impact",
+        "generated"
+      ],
+      "like": "iron-clash",
+      "candidate": "sfx-sources/candidates/iron-clash/gen-iron-clash-2.wav",
+      "cut": "event at 0.1 s, 1.1 s long",
+      "adoptedAt": "2026-12-21T04:01:22+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "Two heavy iron bars clash hard together in a fight, a dull metallic clang with a short ringing tail, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/iron-clash-2.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "UiZPCJ2RC73ovQL08QVY",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "Two heavy iron bars clash hard together in a fight, a dull metallic clang with a short ringing tail, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "brawl-2": {
+      "loop": true,
+      "what": "a chaotic brawl: shouts and grunts with no words, scuffling feet, blows, sea behind (generated)",
+      "use": "a crowd fighting hand to hand, a melee, men killing each other in confusion",
+      "tags": [
+        "fight",
+        "crowd",
+        "melee",
+        "shouts",
+        "shore",
+        "generated"
+      ],
+      "like": "brawl",
+      "candidate": "sfx-sources/candidates/brawl/gen-brawl-2.wav",
+      "cut": "loop of 8.0 s from 0.2 s",
+      "adoptedAt": "2026-12-21T04:01:23+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "A chaotic brawl of drunken men on a beach: angry shouts and grunts with no clear words, scuffling feet in sand, wooden and metal blows, sea breakers behind, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/brawl-2.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "gTFjk6hoHGn1G4bEkURp",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "A chaotic brawl of drunken men on a beach: angry shouts and grunts with no clear words, scuffling feet in sand, wooden and metal blows, sea breakers behind, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "pot-shatter-2": {
+      "loop": false,
+      "what": "a large clay jar shattering on hard ground, shards and a splash (generated)",
+      "use": "a clay pot, jar or pitcher breaking; wine spilled",
+      "tags": [
+        "clay",
+        "pot",
+        "break",
+        "shatter",
+        "splash",
+        "generated"
+      ],
+      "like": "pot-shatter",
+      "candidate": "sfx-sources/candidates/pot-shatter/gen-pot-shatter-2.wav",
+      "cut": "event at 0.3 s, 1.1 s long",
+      "adoptedAt": "2026-12-21T04:01:23+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "A large clay wine jar knocked over and shattering on hard ground, pottery shards scattering, liquid splash, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/pot-shatter-2.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "yk0M7VnSfpjBKK0704q6",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "A large clay wine jar knocked over and shattering on hard ground, pottery shards scattering, liquid splash, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "flood-surge-2": {
+      "loop": true,
+      "what": "a huge flood surging through a stone city, roaring torrent, waves on walls (generated)",
+      "use": "the sea or a flood pouring over a city, walls and streets",
+      "tags": [
+        "water",
+        "flood",
+        "sea",
+        "city",
+        "torrent",
+        "destruction",
+        "generated"
+      ],
+      "like": "flood-surge",
+      "candidate": "sfx-sources/candidates/flood-surge/gen-flood-surge-2.wav",
+      "cut": "loop of 8.0 s from 0.2 s",
+      "adoptedAt": "2026-12-21T04:01:23+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "A huge ocean surge flooding through a stone city: deep roaring water rushing through streets and gates, waves breaking against walls, heavy continuous torrent, distant, outdoor, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/flood-surge-2.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "sMjag7cbHxQuyihU4DKW",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "A huge ocean surge flooding through a stone city: deep roaring water rushing through streets and gates, waves breaking against walls, heavy continuous torrent, distant, outdoor, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "elephant-trumpet-2": {
+      "loop": false,
+      "what": "an elephant trumpeting once in alarm, mid-distance (generated)",
+      "use": "an elephant calling: war elephants, a royal procession, alarm",
+      "tags": [
+        "animal",
+        "elephant",
+        "war",
+        "procession",
+        "generated"
+      ],
+      "like": "elephant-trumpet",
+      "candidate": "sfx-sources/candidates/elephant-trumpet/gen-elephant-trumpet-2.wav",
+      "cut": "event at 1.4 s, 1.4 s long",
+      "adoptedAt": "2026-12-21T04:01:24+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "An Indian elephant trumpeting once in alarm, mid-distance, outdoors on a dusty road, natural animal call, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/elephant-trumpet-2.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "rnSU2jOKhfJZQ1SOVCxY",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "An Indian elephant trumpeting once in alarm, mid-distance, outdoors on a dusty road, natural animal call, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    },
+    "cart-creak-2": {
+      "loop": true,
+      "what": "bullock carts on a dirt road: creaking wheels, slow hooves, faint bells (generated)",
+      "use": "carts or wagons on a road: an exodus, a caravan, a journey",
+      "tags": [
+        "cart",
+        "wheels",
+        "road",
+        "journey",
+        "hooves",
+        "village",
+        "generated"
+      ],
+      "like": "cart-creak",
+      "candidate": "sfx-sources/candidates/cart-creak/gen-cart-creak-2.wav",
+      "cut": "loop of 8.0 s from 0.2 s",
+      "adoptedAt": "2026-12-21T04:01:24+00:00",
+      "source": {
+        "source": "elevenlabs",
+        "title": "Wooden bullock carts rolling on a dirt road: creaking wooden wheels and axles, slow hooves, faint cattle bells, outdoor, no voices, no music",
+        "page": "sfx-sources/generated/2026-12-20-gandhari/cart-creak-2.mp3",
+        "url": null,
+        "quality": null,
+        "licence": "generated",
+        "licenceName": "Own generated sound",
+        "licenceUrl": null,
+        "pdTemplates": null,
+        "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+        "sha256": null
+      },
+      "generated": {
+        "generationId": "CMczFS0b4aPhGQaquzOG",
+        "flowId": "3rNjmCiRsMnxI68WXa54",
+        "model": "eleven_text_to_sound_v3",
+        "plan": "Creator",
+        "prompt": "Wooden bullock carts rolling on a dirt road: creaking wooden wheels and axles, slow hooves, faint cattle bells, outdoor, no voices, no music",
+        "date": "2026-12-20",
+        "approvedBy": "owner",
+        "approvedAt": "2026-12-21T04:00:32+00:00",
+        "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+      }
+    }
+  }
+}

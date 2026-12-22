@@ -1,14 +1,160 @@
 {
   "slug": "ashvatthama-gem",
   "niche": "mahabharata",
-  "title": "Krishna does not kill Ashvatthama; the gem is torn from his forehea...",
+  "title": "Ashvatthama's Gem: The Curse Krishna Chose",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-22T04:11:05.478Z",
+      "hash": "sha1:547aa14e8ef9bef865e2b71f1bbd3b9bb14e4852",
+      "basis": "sha1:4d371ac6ce3ee2f2fc4deeac4776afe19332cb27"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-gem.png": "approved",
+        "scene-2-raid.png": "approved",
+        "scene-3-grass.png": "approved",
+        "scene-4-between.png": "approved",
+        "scene-5-gem.png": "approved",
+        "scene-6-oath.png": "approved",
+        "scene-7-walk.png": "approved"
+      },
+      "sheets": {
+        "ashvatthama": "ashvatthama-sheet-v1.png",
+        "krishna": "krishna-sheet-v2.png",
+        "bhima": "bhima-sheet-v1.png",
+        "arjuna": "arjuna-sheet-v1.png",
+        "vyasa": "vyasa-sheet-v1.png",
+        "narada": "narada-sheet-v1.png"
+      },
+      "wardrobes": {
+        "krishna": "krishna-wardrobe-v1.png"
+      }
+    },
+    "scenes": {
+      "approvedAt": "2026-12-22T05:54:42.799Z",
+      "files": [
+        "scene-1-hook-gem.png",
+        "scene-2-raid.png",
+        "scene-3-grass.png",
+        "scene-4-between.png",
+        "scene-5-gem.png",
+        "scene-6-oath.png",
+        "scene-7-walk.png"
+      ]
+    }
+  },
   "history": [
     {
       "at": "2026-12-19T21:58:30.459Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-22T03:54:37.338Z",
+      "event": "Claude research run ok ($0.94), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T04:08:55.443Z",
+      "event": "Claude draft run ok ($0.72), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T04:11:05.482Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T04:11:05.741Z",
+      "event": "checking Ashvatthama, Draupadi, Ganga, Vyasa, Parikshit on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T04:11:05.850Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T04:13:01.354Z",
+      "event": "Claude names run ok ($0.60), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T04:20:17.779Z",
+      "event": "Claude storyboard run ok ($1.54), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T04:20:17.789Z",
+      "event": "storyboard plan built; record the narration with ElevenLabs next (Scene Planning card): the length is measured on the take, and art waits for it",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T04:59:58.231Z",
+      "event": "Claude narration run ok ($0.29), claude-sonnet-5-5; 361 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T04:59:58.259Z",
+      "event": "narration recorded: art/videos/ashvatthama-gem/voice/narration-cedric-take1.json (56 s, 123 words, every word checked); measuring the length",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T05:00:03.894Z",
+      "event": "length measured: 55.5 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T05:11:03.539Z",
+      "event": "Claude art run ok ($2.46), claude-opus-5-5; 80 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T05:21:55.382Z",
+      "event": "Claude art run ok ($1.73), claude-opus-5-5; 20 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T05:33:04.318Z",
+      "event": "Claude art run ok ($2.34), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T05:33:05.275Z",
+      "event": "painting prompts written for 1-hook-gem, 2-raid, 3-grass, 4-between, 5-gem, 6-oath, 7-walk; painting them",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T05:41:12.218Z",
+      "event": "Claude art run ok ($1.45), claude-sonnet-5-5; 265 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T05:54:42.791Z",
+      "event": "wardrobe library items reviewed with the scenes: hindu/garment-kusha-grass",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T05:54:42.798Z",
+      "event": "location sheets reviewed with the scenes: hindu/ganga-bank",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T05:54:42.799Z",
+      "event": "gate 2: scenes approved (7 paintings)",
+      "by": "owner"
     }
-  ]
+  ],
+  "claude": {
+    "research": "9783d00d-8105-472f-ac13-ec64d8b85591",
+    "draft": "d32a4b3f-6024-42b3-8e27-aa103cacc81f",
+    "names": "9ad55f6b-123e-48d1-89ce-c3a39837bbb1",
+    "storyboard": "73f0b7b8-e596-4c33-adaa-d1182f54d89f",
+    "narration": "0ec4e2f3-c84b-47cd-8800-856b7c207549",
+    "art": "6cc436b7-c560-42c7-9e8a-fb9aeed4b117"
+  },
+  "credits": {
+    "spent": 365
+  }
 }

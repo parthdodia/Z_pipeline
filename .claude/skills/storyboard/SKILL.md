@@ -97,6 +97,14 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
      (20 credits; at most 12 items a sheet, so keep the list short). No second attire set and nothing the plan does
      not wear. validate-storyboard refuses a worn item that exists nowhere and is not listed. Plans built before keep
      per-character wardrobes (no `wardrobe` key); never add one to them.
+   - **`handover` and `transitions`: quick transitions (owner, 2026-12-21; `docs/prd-quick-transitions.md` parts A and J;
+     niches with `format.transitions`, mahabharata).** Every plan item gets `handover`: `continuous` (the moment carries
+     on; always the last item) or `quick` (a jump in place or time, or an action beat the source gives between two
+     scenes), with a one-line `handoverReason`. A quick hand-over ends its take; its `transition` line is the motion
+     (background only: camera, dust, leaves, light, water, a flying object; no faces in focus, no new event, cited) and
+     it needs no bridge. Each quick one also gets a storyboard-level `transitions` entry `{after, sec, motion, reason}`
+     with no `src`, so the length measure counts the pauses. At most `format.transitions.max`, never in the first 2 s or
+     after the last scene, no two alike. Rules: `art/README.md` "Quick transitions".
    - **`move` and `heroMove`: camera moves (owner, 2026-12-21; `docs/prd-camera-moves-and-locations.md`; niches with
      `format.cameraMoves`, mahabharata).** Every plan item gets a `move` chosen for what the moment means: `push` (the
      default: push, track, parallax), `low-angle-push` (power, judgement), `crane-down` (from the world down to one
@@ -404,14 +412,14 @@ scenes after a fill run anyway.
      recording twice in a video (three sword clashes = three recordings). The renderer crossfades one bed into the
      next at a cut. Check with `.venv/Scripts/python.exe -I scripts/sfx/vary.py <slug>` (exit 1 = something repeats;
      it lists the unused recordings to use instead) and fix every REPEATS line before you finish. Levels:
-     beds about 0.15-0.5, one-shots 0.4-0.7; nothing louder than the voice. **Real recordings only (owner,
-     2026-12-14):** use recorded sounds (catalog `recorded: true`); never make a sound in code. When the story needs a
-     sound the library lacks, fetch CC0 candidates from Freesound (`node scripts/sfx/fetch_freesound.mjs [--download]
-     <target>`, then `.venv/Scripts/python.exe -I scripts/sfx/prep_candidates.py`), choose the best by name, tags,
-     description and length (field recordings first; nothing tagged synthesized), and adopt it with
-     `.venv/Scripts/python.exe -I scripts/sfx/adopt.py <id> <Freesound id>`; name its Freesound page in your summary.
-     No gate waits on sounds: I tweak them in the Sounds panel under Studio's Preview card. No human voices (cries,
-     screams, speech) as effects. A kept scene (`keep: true`) keeps its cues as they are. Example:
+     beds about 0.15-0.5, one-shots 0.4-0.7; nothing louder than the voice. **Our own ElevenLabs sounds only (owner,
+     2026-12-21):** every sound in the library is generated, 4 versions each (`<id>`, `<id>-2..4`); list them with
+     `.venv/Scripts/python.exe scripts/sfx/make_sfx.py --list`. Never make a sound in code and never fetch recordings.
+     When the story needs a sound the library lacks, use the nearest one and end your summary with
+     `NEEDS A SOUND: <id>: <what it is>` (it is added to `sfx-sources/library-plan.json` and generated in a chat).
+     No gate waits on sounds: I tweak them in the Sounds panel under Studio's Preview card. Wordless human sounds are allowed (owner,
+     2026-12-22): wailing, crowds, a battle cry, a gasp, breathing, a baby crying, when the picture or the story has
+     them; never speech or any words, so they never compete with the narration. A kept scene (`keep: true`) keeps its cues as they are. Example:
      `storyboards/fimbulwinter.storyboard.json` (wind through scenes 1-6, rockslide on "topple", horn on "blow").
 4. Run `node scripts/validate-storyboard.mjs storyboards/<slug>.storyboard.json` (no `--plan`: every
    planned picture must now be filled) and fix until it passes.

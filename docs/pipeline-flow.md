@@ -52,7 +52,7 @@ gates; the whole flow for such a video (✋ owner, 🤖 automatic, 🔘 Studio b
 | 2 | Script | 🤖 `/draft` → ✋ **gate 1** | The story told straight, 45-55 s, hook, re-hook, reversal, loop |
 | 3 | Names check | 🤖 Studio | Web check of each unfamiliar name; confident respellings applied |
 | 4 | Storyboard plan | 🤖 `/storyboard` | One painting per scene: briefs, figures, wardrobe, transitions, clip briefs |
-| 5 | 🔊 **Narration take** | 🔘 Studio: **Record the narration** (Scene Planning card, length line) | The voice reads the **whole approved script in one take**; saved with its word timings in `art/videos/<slug>/voice/` (`.mp3` + `.json`, the `.json` checked word for word against the script). ~350 credits. After the names check, because a name cannot be fixed once recorded (a fix = a new take with the respelling in its text). `eleven_tool.mjs save-take` checks every word against the storyboard's narration; when it matches, Studio sets the storyboard's `audio.tts` (`engine: "elevenlabs-take"`, `take`) and measures the length. A mismatch is reported, never used. The plan does not measure on its own until the take exists |
+| 5 | 🔊 **Narration take** | 🔘 Studio: **Record the narration** (Scene Planning card, length line) | The voice reads the **whole approved script in one take**; saved with its word timings in `art/videos/<slug>/voice/` (`.mp3` + `.json`, the `.json` checked word for word against the script). ~350 credits. After the names check, because a name cannot be fixed once recorded (a fix = a new take with the respelling in its text). `eleven_tool.mjs save-take` checks every word against the storyboard's narration; when it matches, Studio sets the storyboard's `audio.tts` (`engine: "elevenlabs-take"`, `take`) and measures the length. A mismatch is reported, never used. The plan does not measure on its own until the take exists. Until the take is recorded and the length fits, the board keeps Scene Planning amber ("Next: Record the narration") and Scenes grey (waiting), and the Art card shows the same narration line at the top (owner, 2026-12-21) |
 | 6 | Length check | 🤖 `make_voice --measure` | Within 58 s; if over, raise `speed` (1.05-1.15x, a pitch-kept stretch of the take), only then Suggest trims (back to gate 1) |
 | 7 | 🔊 **Sound library top-up** | 💬 MCP → ✋ by ear | From the plan's pictures, the sounds the library lacks, 2 versions each (~50-170 credits), in `sfx-sources/generated/<date>-<slug>/` with a `manifest.json`; the owner listens; approved ones are cut and levelled (`prep_generated.py <batch>`), adopted (`adopt.py`, a second take as `<id>-2 --like <id>`) and measured (`measure.py`). Runs alongside the art. Goal (owner, 2026-12-20): a wide library of our own generated sounds, in the end only those |
 | 8 | Character and wardrobe sheets | 🤖 OpenArt | Library items first; one combined wardrobe sheet for what is new |
@@ -144,7 +144,7 @@ channel. Every Ramayana topic now goes here: the reason the text gives for a fam
 | Length | `check-script` allows 45-75 s in total; a 10-beat script (130-160 words) lands at about 48-56 s |
 | Different | its own `niche.md` with the series rules (the why must be in the text; every version named; explain, don't excuse), `script-guide.md`, backlog `ideas/ramayan/backlog.md`, `pronunciations.json` (seeded from lore's approved Hindu names) |
 | Intro and outro | no intro: the video opens on the hook. **Its own ending** (owner, 2026-11-28): 1 s after the last line, `niches/ramayan/video/outro.mp4` (from 2026-11-29: the title card, a palm-leaf manuscript with रामायण, a bow-and-arrow seal, a diya and RAMAYAN / THE WHY, animated with PixVerse V6 from the owner's painted image; 1080x1920, 5 s, made seekable; the download in `video/originals/`, the earlier code-made sun logo in `video/old/`) with the tag "This is Ramayan: The Why." (`voice/outro.wav`, bm_lewis 0.94, Ramayan = raa-MAA-yun). Just before it, the script's last beat closes the loop the hook opened (v3.0; the seven ending shapes of 2026-12-01 are retired) |
-| Names | as in every niche (v3.0): Studio applies the web check's high-confidence respellings and records them; the owner reviews them on the Script card's non-blocking line. **Pace test:** the next Ramayan script is voiced at 1.0 as a per-video setting (Sound card); the config stays 0.94 unless the owner changes it |
+| Names | as in every niche (v3.0): Studio approves every name after the web check (its respelling, or as written) and records them; the owner reviews them on the Script card's non-blocking line. **Pace test:** the next Ramayan script is voiced at 1.0 as a per-video setting (Sound card); the config stays 0.94 unless the owner changes it |
 | Sources | Valmiki as the baseline (`ramayan-griffith`, books 1-6); later tellings named. Book 7 and the Ramcharitmanas are not in the library yet |
 | Blocked words | current-politics words (`language.blockedTopics`); never the trending film's title or cast |
 | Music | **one series tune** (owner, 2026-11-28): `make_score.py --style ramayan --mode <raga>` (sitar, bansuri, santoor, strings, choir, hand drums; Yaman, Bhupali, Desh, Shivaranjani or Hamsadhwani; never Bhairav), 80 s, in `niches/ramayan/music/`; picked or generated in Library > Music; `music.perVideo: false` (no automatic tune per video) |
@@ -187,6 +187,12 @@ It writes one page, `ideas/<niche>/<slug>.sources.md`:
 Check: `node scripts/check-dossier.mjs <fact sheet>` (the six sections, every fact line cited, every source with
 an id and link, the quote word for word at its cited lines when it comes from the library, the reconstruction
 labelled, nothing uncited). Older videos keep their long dossiers; the check still reads that shape.
+
+**Auto-draft and flags (owner, 2026-12-21):** in Studio a research run that leaves a fact sheet runs this check by
+itself, and a passing check on a video with no script yet starts the draft (`draftAfterResearch`, ui/server/edits.mjs).
+A failing check stops there for the owner. At gate 1 the Script card shows the fact sheet's flags above the script:
+every "What survives" line that is not plainly attested (later sources, folk records, uncertain readings,
+reconstructions), a missing quote, what was left out, and (folded) what the text never says about each character.
 
 **The library** (`sources/README.md`; Studio: Library › Sources), 13 works:
 - Greek (Perseus): Ovid's *Metamorphoses* (More 1922), Apollodorus (Frazer 1921), Hesiod's *Theogony* and
@@ -237,8 +243,10 @@ ironic last line, then the loop); model: the Gandhari script in `niches/mahabhar
 **▶ Gate 1: script** (Status `approved`).
 
 **Names** (after gate 1, no gate): Studio's web check (Claude "names" run) suggests a respelling for each
-unchecked Hindu, Sanskrit or other non-English name, with IPA and sources, and applies the high-confidence ones
-(recorded in the video's history). The Script card shows a **non-blocking review line** per name
+unchecked Hindu, Sanskrit or other non-English name, with IPA and sources, and Studio then approves every name
+(owner, 2026-12-21; `approveAllNames`, ui/server/edits.mjs): the check's respelling, or as written when it has none,
+recorded in the video's history. Names every earlier check already covered are approved at once. A wrong one is
+fixed in Library > Pronunciations. The Script card shows a **non-blocking review line** per name
 ("Valmiki says “vaal-MEE-kee”"), editable by hand; names the scanner missed are added there
 (`ideas/<niche>/<slug>.names-added.json`, Studio writes it). Nothing waits on names; a wrong name is heard at the
 preview gate and fixed with a free re-voice. Respellings: hyphens split syllables (`RAA-vun`), CAPITALS mark the
@@ -375,10 +383,12 @@ part and stops for review:
    matched brightness, re-times stale joins before any render, and scans every preview for pops
    (`scripts/video/check_cuts.py`, Preview card), giving a popping join the longest fade and one new render.
    **Quick transitions (owner, 2026-12-21; `docs/prd-quick-transitions.md`; mahabharata, niche config
-   `format.transitions`):** after the takes, up to 4 joins between takes can become a 2.5 s narration pause filled by a
-   5 s background-only Vivix clip at 2x (storyboard `transitions`). Clips card > Quick transitions: Plan the transitions
-   (`prompts/transitions.json` + a 6-panel sheet), pick a panel each, Make the clips, gate 3, Add the transitions
-   (`ui/tools/transition_sheet.mjs apply`, then voice and joins by themselves). `make_voice.py` adds the pauses and
+   `format.transitions`):** up to 4 joins between takes can become a 2.5 s narration pause filled by a 5 s
+   background-only Vivix clip at 2x (storyboard `transitions`). New videos (PRD part J): the scene plan marks each
+   hand-over continuous or quick and lists the quick ones; after gate 2 Make the clips writes the take and transition
+   prompts, then one making run paints the sheet, picks panels and makes takes and transitions together; gate 3 shows
+   them in playing order; after Fill Studio adds them (`ui/tools/transition_sheet.mjs apply`), then voice and joins.
+   Older videos add them after their takes from the Clips card's Quick transitions panel. `make_voice.py` adds the pauses and
    writes `totalSec` to `length.json`; the music loop is cut at that total. Rules: `art/README.md` "Quick transitions".
    **Hard cuts (owner, 2026-12-19; mahabharata only, niche config `format.hardCuts`):** the reversal and payoff scenes
    each open a new take with a hard cut. The take before ends on its own painting, the next opens on its own, with no
@@ -420,8 +430,11 @@ are left alone.
   `out/<slug>-preview-sfx.wav` (like the music); after a change only that track is rendered again
   (`node scripts/render.mjs <voiced> --sfx-stem`, seconds). Saving writes both storyboards (no voice run) and clears a
   preview approval. Up to 4 `sfx` cues
-  per picture scene from the library in `renderer/public/sfx/` (33 sounds, made in code by
-  `scripts/sfx/make_sfx.py`, licence: our own work; `--list` shows them; **owner, 2026-12-14: real recordings only from now on, CC0 or public domain; widened 2026-12-20 (owner): or sounds generated with ElevenLabs Sound Effects that the owner approved by ear, with their prompt and generation id recorded (docs/prd-elevenlabs.md); no new sounds made in code; Claude picks the recording and adopts it with `scripts/sfx/adopt.py` (source and licence in `sfx-sources/adopted.json`, which make_sfx.py never overwrites), the owner tweaks after the preview; the code-made ones are replaced as recordings are adopted (12 so far, for Fimbulwinter)**); **owner, 2026-12-15: every sound is measured with librosa (`scripts/sfx/measure.py`, run by make_sfx.py when it writes the catalog): `gain` evens out loudness (LUFS) within beds and within one-shots, and a one-shot's `hit` (its lead-in before it is heard) makes the renderer start it that much early, so it lands on its word; `measure.py` alone prints the table). **Owner, 2026-12-15: variants, no repeats:** 59 more recordings adopted as variants (`wind-2`, `waves-3`, `sword-clash-4`...; catalog `family`, librosa `character`: brightness, motion, low end, words); Fill gives each scene the recording that fits it and checks with `scripts/sfx/vary.py <slug>` (no bed longer than its loop, no one-shot recording twice); the renderer crossfades a bed into the next scene's bed (equal-power fades) instead of dipping at the cut. Beds (rain, river, fire, wind, night,
+  per picture scene from the library in `renderer/public/sfx/`. **Since 2026-12-21 (owner) the library is only our own
+  ElevenLabs sounds: 211 sounds x 4 versions from `sfx-sources/library-plan.json`, made with
+  `scripts/sfx/fetch_generated.py` and filed by `scripts/sfx/build_library.py`; the code-made sounds and the
+  recordings below are retired (`archive/sfx-old/`); `make_sfx.py --list` lists the library and makes nothing.**
+  History: 33 sounds were first made in code by `scripts/sfx/make_sfx.py`; **owner, 2026-12-14: real recordings only from now on, CC0 or public domain; widened 2026-12-20 (owner): or sounds generated with ElevenLabs Sound Effects that the owner approved by ear, with their prompt and generation id recorded (docs/prd-elevenlabs.md); no new sounds made in code; Claude picks the recording and adopts it with `scripts/sfx/adopt.py` (source and licence in `sfx-sources/adopted.json`, which make_sfx.py never overwrites), the owner tweaks after the preview; the code-made ones are replaced as recordings are adopted (12 so far, for Fimbulwinter)**); **owner, 2026-12-15: every sound is measured with librosa (`scripts/sfx/measure.py`, run by make_sfx.py when it writes the catalog): `gain` evens out loudness (LUFS) within beds and within one-shots, and a one-shot's `hit` (its lead-in before it is heard) makes the renderer start it that much early, so it lands on its word; `measure.py` alone prints the table). **Owner, 2026-12-15: variants, no repeats:** 59 more recordings adopted as variants (`wind-2`, `waves-3`, `sword-clash-4`...; catalog `family`, librosa `character`: brightness, motion, low end, words); Fill gives each scene the recording that fits it and checks with `scripts/sfx/vary.py <slug>` (no bed longer than its loop, no one-shot recording twice); the renderer crossfades a bed into the next scene's bed (equal-power fades) instead of dipping at the cut. Beds (rain, river, fire, wind, night,
   birds, room-night, chariot...) loop under a scene and run on through the next scenes with the same bed;
   one-shots (arrow-release, thunder, pitcher-fill...) are cued on a narration `word`, so they follow the voice.
   The renderer (`renderer/src/sfx.tsx`) dips them under speech; `audio.sfxVolume` sets the overall level.
@@ -486,8 +499,8 @@ In the video's FinalCut folder:
 
 **▶ Gate 5: upload kit.** Claude never posts. After the kit is approved the owner uploads by hand or presses
 **Publish to YouTube** on the Final card and confirms (owner, 2026-12-17; setup and limits in
-[publishing-automation.md](publishing-automation.md)); Instagram is still by hand. Studio: **Mark uploaded** (date and
-links; the YouTube link is filled in after a Studio upload).
+[publishing-automation.md](publishing-automation.md)), and **Post to Instagram** the same way (owner, 2026-12-22; posts
+at once). Studio: **Mark uploaded** (date and links; both links are filled in after a Studio upload).
 
 **After upload (owner, 2026-12-17):** marking a video uploaded in Studio deletes its preview renders and the media
 in its renderer asset folder; only its `FinalCut/` folder, its art (`art/videos/<slug>/`, the characters) and its text

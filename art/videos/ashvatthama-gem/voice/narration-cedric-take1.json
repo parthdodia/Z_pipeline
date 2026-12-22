@@ -1,0 +1,645 @@
+{
+ "about": "One ElevenLabs take of the whole narration (owner, 2026-12-20), made by a Studio narration run and cut into scenes by scripts/voice/tts.py TakeEngine. 'text' must equal the storyboard's narration word for word.",
+ "audio": "narration-cedric-take1.mp3",
+ "text": "Krishna does not kill Ashvatthama. He curses him to wander 3,000 years.\n\nAshvatthama kills Draupadi's sons in the sleeping camp. Draupadi vows to die unless the gem he was born with is brought to her.\n\nBhima chases him to the Ganga. Ashvatthama turns a blade of grass into a celestial weapon. Arjuna answers with his own.\n\nVyasa stands between the weapons. Arjuna withdraws his. Ashvatthama cannot.\n\nGive up the gem, Vyasa says, and keep your life. The gem guards its wearer from weapons, disease and hunger. He hands it over.\n\nAshvatthama swears his weapon will fall on the unborn Parikshit.\n\nKrishna curses him: alone, speaking to no one, smelling of pus and blood. He carries every disease. His long walk begins the day",
+ "voice_id": "aeRRtStOTA4yfgjsd8Bd",
+ "voiceName": "Cedric - Soothing Midnight Storyteller",
+ "model": "eleven_v4",
+ "settings": "defaults",
+ "durationSec": 56,
+ "made": {
+  "date": "2026-12-21",
+  "via": "ElevenLabs MCP creative_generate_speech (Studio narration run)",
+  "flowId": "XMoQZ1QrNqquWQcHCOwF",
+  "generationId": "rBNUzgpAusle3rCBsQu2",
+  "credits": 361,
+  "usd": 0.07,
+  "studioJob": "mxy8i3pz-2c9f47",
+  "licence": "ElevenLabs speech, generated 2026-12-21 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+ },
+ "check": {
+  "ok": true,
+  "words": 123,
+  "scriptWords": 123,
+  "order": true,
+  "mismatches": [],
+  "at": "2026-12-22T04:59:53.517Z"
+ },
+ "words": [
+  {
+   "text": "Krishna",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "text": "does",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "text": "not",
+   "start": 0.8,
+   "end": 1.04
+  },
+  {
+   "text": "kill",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "text": "Ashvatthama.",
+   "start": 1.36,
+   "end": 2.08
+  },
+  {
+   "text": "He",
+   "start": 2.64,
+   "end": 2.8
+  },
+  {
+   "text": "curses",
+   "start": 2.88,
+   "end": 3.28
+  },
+  {
+   "text": "him",
+   "start": 3.36,
+   "end": 3.52
+  },
+  {
+   "text": "to",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "text": "wander",
+   "start": 3.76,
+   "end": 4.08
+  },
+  {
+   "text": "3,000",
+   "start": 4.16,
+   "end": 4.96
+  },
+  {
+   "text": "years.",
+   "start": 5.04,
+   "end": 5.52
+  },
+  {
+   "text": "Ashvatthama",
+   "start": 6.4,
+   "end": 7.12
+  },
+  {
+   "text": "kills",
+   "start": 7.2,
+   "end": 7.52
+  },
+  {
+   "text": "Draupadi's",
+   "start": 7.6,
+   "end": 8.16
+  },
+  {
+   "text": "sons",
+   "start": 8.36,
+   "end": 8.56
+  },
+  {
+   "text": "in",
+   "start": 8.6,
+   "end": 8.64
+  },
+  {
+   "text": "the",
+   "start": 8.72,
+   "end": 8.76
+  },
+  {
+   "text": "sleeping",
+   "start": 8.8,
+   "end": 9.2
+  },
+  {
+   "text": "camp.",
+   "start": 9.28,
+   "end": 9.92
+  },
+  {
+   "text": "Draupadi",
+   "start": 10.24,
+   "end": 10.8
+  },
+  {
+   "text": "vows",
+   "start": 10.88,
+   "end": 11.2
+  },
+  {
+   "text": "to",
+   "start": 11.28,
+   "end": 11.36
+  },
+  {
+   "text": "die",
+   "start": 11.52,
+   "end": 11.84
+  },
+  {
+   "text": "unless",
+   "start": 12,
+   "end": 12.32
+  },
+  {
+   "text": "the",
+   "start": 12.4,
+   "end": 12.48
+  },
+  {
+   "text": "gem",
+   "start": 12.56,
+   "end": 12.8
+  },
+  {
+   "text": "he",
+   "start": 12.88,
+   "end": 12.96
+  },
+  {
+   "text": "was",
+   "start": 13.04,
+   "end": 13.12
+  },
+  {
+   "text": "born",
+   "start": 13.2,
+   "end": 13.44
+  },
+  {
+   "text": "with",
+   "start": 13.56,
+   "end": 13.68
+  },
+  {
+   "text": "is",
+   "start": 13.76,
+   "end": 13.92
+  },
+  {
+   "text": "brought",
+   "start": 14,
+   "end": 14.24
+  },
+  {
+   "text": "to",
+   "start": 14.32,
+   "end": 14.4
+  },
+  {
+   "text": "her.",
+   "start": 14.52,
+   "end": 15
+  },
+  {
+   "text": "Bhima",
+   "start": 15.36,
+   "end": 15.84
+  },
+  {
+   "text": "chases",
+   "start": 15.92,
+   "end": 16.32
+  },
+  {
+   "text": "him",
+   "start": 16.4,
+   "end": 16.48
+  },
+  {
+   "text": "to",
+   "start": 16.56,
+   "end": 16.64
+  },
+  {
+   "text": "the",
+   "start": 16.68,
+   "end": 16.72
+  },
+  {
+   "text": "Ganga.",
+   "start": 16.8,
+   "end": 17.52
+  },
+  {
+   "text": "Ashvatthama",
+   "start": 17.84,
+   "end": 18.56
+  },
+  {
+   "text": "turns",
+   "start": 18.64,
+   "end": 18.92
+  },
+  {
+   "text": "a",
+   "start": 18.96,
+   "end": 19
+  },
+  {
+   "text": "blade",
+   "start": 19.04,
+   "end": 19.28
+  },
+  {
+   "text": "of",
+   "start": 19.36,
+   "end": 19.44
+  },
+  {
+   "text": "grass",
+   "start": 19.52,
+   "end": 19.92
+  },
+  {
+   "text": "into",
+   "start": 20.04,
+   "end": 20.16
+  },
+  {
+   "text": "a",
+   "start": 20.2,
+   "end": 20.24
+  },
+  {
+   "text": "celestial",
+   "start": 20.32,
+   "end": 20.96
+  },
+  {
+   "text": "weapon.",
+   "start": 21.04,
+   "end": 21.52
+  },
+  {
+   "text": "Arjuna",
+   "start": 22.08,
+   "end": 22.56
+  },
+  {
+   "text": "answers",
+   "start": 22.64,
+   "end": 23.04
+  },
+  {
+   "text": "with",
+   "start": 23.12,
+   "end": 23.28
+  },
+  {
+   "text": "his",
+   "start": 23.36,
+   "end": 23.44
+  },
+  {
+   "text": "own.",
+   "start": 23.52,
+   "end": 23.84
+  },
+  {
+   "text": "Vyasa",
+   "start": 24.4,
+   "end": 24.88
+  },
+  {
+   "text": "stands",
+   "start": 24.96,
+   "end": 25.36
+  },
+  {
+   "text": "between",
+   "start": 25.44,
+   "end": 25.76
+  },
+  {
+   "text": "the",
+   "start": 25.8,
+   "end": 25.84
+  },
+  {
+   "text": "weapons.",
+   "start": 25.92,
+   "end": 26.68
+  },
+  {
+   "text": "Arjuna",
+   "start": 26.96,
+   "end": 27.44
+  },
+  {
+   "text": "withdraws",
+   "start": 27.52,
+   "end": 28
+  },
+  {
+   "text": "his.",
+   "start": 28.08,
+   "end": 28.48
+  },
+  {
+   "text": "Ashvatthama",
+   "start": 28.96,
+   "end": 29.68
+  },
+  {
+   "text": "cannot.",
+   "start": 29.84,
+   "end": 30.76
+  },
+  {
+   "text": "Give",
+   "start": 31.2,
+   "end": 31.28
+  },
+  {
+   "text": "up",
+   "start": 31.36,
+   "end": 31.4
+  },
+  {
+   "text": "the",
+   "start": 31.44,
+   "end": 31.6
+  },
+  {
+   "text": "gem,",
+   "start": 31.84,
+   "end": 32.32
+  },
+  {
+   "text": "Vyasa",
+   "start": 32.4,
+   "end": 32.72
+  },
+  {
+   "text": "says,",
+   "start": 32.96,
+   "end": 33.4
+  },
+  {
+   "text": "and",
+   "start": 33.52,
+   "end": 33.6
+  },
+  {
+   "text": "keep",
+   "start": 33.76,
+   "end": 33.84
+  },
+  {
+   "text": "your",
+   "start": 33.92,
+   "end": 34
+  },
+  {
+   "text": "life.",
+   "start": 34.4,
+   "end": 35.04
+  },
+  {
+   "text": "The",
+   "start": 35.12,
+   "end": 35.2
+  },
+  {
+   "text": "gem",
+   "start": 35.44,
+   "end": 35.52
+  },
+  {
+   "text": "guards",
+   "start": 35.84,
+   "end": 35.92
+  },
+  {
+   "text": "its",
+   "start": 36,
+   "end": 36.08
+  },
+  {
+   "text": "wearer",
+   "start": 36.24,
+   "end": 36.52
+  },
+  {
+   "text": "from",
+   "start": 36.64,
+   "end": 36.72
+  },
+  {
+   "text": "weapons,",
+   "start": 37.2,
+   "end": 37.547
+  },
+  {
+   "text": "disease",
+   "start": 37.733,
+   "end": 38.08
+  },
+  {
+   "text": "and",
+   "start": 38.24,
+   "end": 38.28
+  },
+  {
+   "text": "hunger.",
+   "start": 38.32,
+   "end": 39.36
+  },
+  {
+   "text": "He",
+   "start": 39.52,
+   "end": 39.64
+  },
+  {
+   "text": "hands",
+   "start": 39.76,
+   "end": 39.8
+  },
+  {
+   "text": "it",
+   "start": 39.84,
+   "end": 39.92
+  },
+  {
+   "text": "over.",
+   "start": 40.24,
+   "end": 40.96
+  },
+  {
+   "text": "Ashvatthama",
+   "start": 41.2,
+   "end": 41.76
+  },
+  {
+   "text": "swears",
+   "start": 41.92,
+   "end": 42.24
+  },
+  {
+   "text": "his",
+   "start": 42.32,
+   "end": 42.4
+  },
+  {
+   "text": "weapon",
+   "start": 42.72,
+   "end": 42.84
+  },
+  {
+   "text": "will",
+   "start": 42.96,
+   "end": 43.04
+  },
+  {
+   "text": "fall",
+   "start": 43.28,
+   "end": 43.36
+  },
+  {
+   "text": "on",
+   "start": 43.44,
+   "end": 43.48
+  },
+  {
+   "text": "the",
+   "start": 43.52,
+   "end": 43.68
+  },
+  {
+   "text": "unborn",
+   "start": 43.84,
+   "end": 44.16
+  },
+  {
+   "text": "Parikshit.",
+   "start": 44.32,
+   "end": 45.36
+  },
+  {
+   "text": "Krishna",
+   "start": 45.44,
+   "end": 45.84
+  },
+  {
+   "text": "curses",
+   "start": 45.92,
+   "end": 46.32
+  },
+  {
+   "text": "him:",
+   "start": 46.48,
+   "end": 47.32
+  },
+  {
+   "text": "alone,",
+   "start": 47.6,
+   "end": 48.04
+  },
+  {
+   "text": "speaking",
+   "start": 48.16,
+   "end": 48.44
+  },
+  {
+   "text": "to",
+   "start": 48.48,
+   "end": 48.64
+  },
+  {
+   "text": "no",
+   "start": 48.8,
+   "end": 48.88
+  },
+  {
+   "text": "one,",
+   "start": 49.04,
+   "end": 49.44
+  },
+  {
+   "text": "smelling",
+   "start": 49.52,
+   "end": 49.84
+  },
+  {
+   "text": "of",
+   "start": 49.92,
+   "end": 50.08
+  },
+  {
+   "text": "pus",
+   "start": 50.4,
+   "end": 50.48
+  },
+  {
+   "text": "and",
+   "start": 50.64,
+   "end": 50.72
+  },
+  {
+   "text": "blood.",
+   "start": 51.12,
+   "end": 51.68
+  },
+  {
+   "text": "He",
+   "start": 51.84,
+   "end": 51.92
+  },
+  {
+   "text": "carries",
+   "start": 52.08,
+   "end": 52.48
+  },
+  {
+   "text": "every",
+   "start": 52.72,
+   "end": 52.8
+  },
+  {
+   "text": "disease.",
+   "start": 53.08,
+   "end": 53.92
+  },
+  {
+   "text": "His",
+   "start": 54.08,
+   "end": 54.16
+  },
+  {
+   "text": "long",
+   "start": 54.4,
+   "end": 54.48
+  },
+  {
+   "text": "walk",
+   "start": 54.72,
+   "end": 54.88
+  },
+  {
+   "text": "begins",
+   "start": 55.04,
+   "end": 55.32
+  },
+  {
+   "text": "the",
+   "start": 55.36,
+   "end": 55.44
+  },
+  {
+   "text": "day",
+   "start": 55.76,
+   "end": 56.08
+  }
+ ]
+}

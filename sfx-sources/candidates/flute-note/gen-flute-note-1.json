@@ -1,0 +1,24 @@
+{
+  "target": "flute-note",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/flute-note/gen-flute-note-1.wav",
+  "seconds": 0.6,
+  "cut": "event at 3.4 s, 0.6 s long",
+  "source": {
+    "source": "elevenlabs",
+    "title": "A single soft bamboo flute note, one clear sound, clean start, no music",
+    "page": "sfx-sources/generated/2026-12-21-library/flute-note-1.mp3",
+    "licence": "generated",
+    "licenceName": "Own generated sound",
+    "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+    "generationId": "lpYILf6pbptHe45ieo2j",
+    "flowId": null,
+    "model": "eleven_text_to_sound_v3",
+    "plan": "Creator",
+    "prompt": "A single soft bamboo flute note, one clear sound, clean start, no music",
+    "date": "2026-12-22",
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-22T04:11:15+00:00",
+    "ownerSaid": "I trust your generations. They have been good till now. You just create them and store it according to the schema. I'll listen to these sounds directly in the previews. If i feel the sounds are not good, I'll let you know (owner, 2026-12-21)"
+  }
+}

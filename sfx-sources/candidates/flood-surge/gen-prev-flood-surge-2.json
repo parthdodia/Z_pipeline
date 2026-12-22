@@ -1,0 +1,24 @@
+{
+  "target": "flood-surge",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/flood-surge/gen-flood-surge-2.wav",
+  "seconds": 8.0,
+  "cut": "loop of 8.0 s from 0.2 s",
+  "source": {
+    "source": "elevenlabs",
+    "title": "A huge ocean surge flooding through a stone city: deep roaring water rushing through streets and gates, waves breaking against walls, heavy continuous torrent, distant, outdoor, no music",
+    "page": "sfx-sources/generated/2026-12-20-gandhari/flood-surge-2.mp3",
+    "licence": "generated",
+    "licenceName": "Own generated sound",
+    "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+    "generationId": "sMjag7cbHxQuyihU4DKW",
+    "flowId": "3rNjmCiRsMnxI68WXa54",
+    "model": "eleven_text_to_sound_v3",
+    "plan": "Creator",
+    "prompt": "A huge ocean surge flooding through a stone city: deep roaring water rushing through streets and gates, waves breaking against walls, heavy continuous torrent, distant, outdoor, no music",
+    "date": "2026-12-20",
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-21T04:00:32+00:00",
+    "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+  }
+}

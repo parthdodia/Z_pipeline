@@ -1,0 +1,24 @@
+{
+  "target": "iron-clash",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/iron-clash/gen-iron-clash-2.wav",
+  "seconds": 1.05,
+  "cut": "event at 0.1 s, 1.1 s long",
+  "source": {
+    "source": "elevenlabs",
+    "title": "Two heavy iron bars clash hard together in a fight, a dull metallic clang with a short ringing tail, outdoor, no music",
+    "page": "sfx-sources/generated/2026-12-20-gandhari/iron-clash-2.mp3",
+    "licence": "generated",
+    "licenceName": "Own generated sound",
+    "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+    "generationId": "UiZPCJ2RC73ovQL08QVY",
+    "flowId": "3rNjmCiRsMnxI68WXa54",
+    "model": "eleven_text_to_sound_v3",
+    "plan": "Creator",
+    "prompt": "Two heavy iron bars clash hard together in a fight, a dull metallic clang with a short ringing tail, outdoor, no music",
+    "date": "2026-12-20",
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-21T04:00:32+00:00",
+    "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+  }
+}

@@ -501,7 +501,11 @@ function checkNamesOnWeb(n, slug, ctx) {
     if (reused.length) updateStatus(n, slug, (st) => event(st, `names already checked in this niche, reused: ${reused.join(", ")}`, "studio"));
   } catch (e) { console.error(`names reuse for ${slug}:`, e.message); }
   const todo = namesToLookUp(n, slug);
-  if (!getSettings().claudeRuns || !todo.length) return;
+  // nothing to look up (every name checked before) or no Claude runs: approve the open names now (owner, 2026-12-21)
+  if (!getSettings().claudeRuns || !todo.length) {
+    if (!readScript(n, slug)?.legacy) approveAllNames(n, slug, todo.length ? "(no web check: Claude runs are off)" : "(every name was checked before)");
+    return;
+  }
   try {
     enqueue("claude", { stage: "names", niche: n, slug, mode: "start" }, ctx);
     updateStatus(n, slug, (st) => event(st, `checking ${todo.join(", ")} on the web`, "studio"));
@@ -567,15 +571,29 @@ export function autoApproveNames(job) {
     if (open.length) updateStatus(a.niche, a.slug, (st) => event(st, `names checked on the web; waiting for the owner's approval (this niche approves no name by itself): ${open.join(", ")}`, "studio"));
     return;
   }
+  // v3.0 videos (owner, 2026-12-21): every name is approved after the web check, whatever its confidence; the owner
+  // fixes any the voice says wrong in Library > Pronunciations
+  approveAllNames(a.niche, a.slug, "after the web check");
+}
+
+/**
+ * Approve every open name of a v3.0 video (owner, 2026-12-21: "auto approve the names after name check; if I find
+ * them pronounced wrong I'll change them in the library"): the web check's respelling when it has one, otherwise the
+ * name as written. Writes only the niche's own pronunciations.json (pron-approve / pron-keep), one history line.
+ */
+export function approveAllNames(n, slug, why) {
+  const research = nameResearch(n, slug);
   const picked = [];
-  for (const p of namesToAutoApprove(nameResearch(a.niche, a.slug), openNames(a.niche, a.slug))) {
+  for (const word of openNames(n, slug)) {
+    const x = researchFor(research, word);
+    const say = typeof x?.say === "string" && x.say.trim() && x.asWritten !== true ? x.say.trim() : null;
     try {
-      if (p.keep) enqueue("pron-keep", { niche: a.niche, slug: a.slug, word: p.word });
-      else enqueue("pron-approve", { niche: a.niche, slug: a.slug, word: p.word, say: p.say });
-      picked.push(p.keep ? `${p.word} (as written)` : `${p.word} → ${p.say}`);
-    } catch (e) { console.error(`auto-approve ${p.word}:`, e.message); }
+      if (say) enqueue("pron-approve", { niche: n, slug, word, say });
+      else enqueue("pron-keep", { niche: n, slug, word });
+      picked.push(say ? `${word} → ${say}${x?.confidence && x.confidence !== "high" ? ` (${x.confidence} confidence)` : ""}` : `${word} (as written)`);
+    } catch (e) { if (!/^Already/.test(e.message)) console.error(`auto-approve ${word}:`, e.message); }
   }
-  if (picked.length) updateStatus(a.niche, a.slug, (st) => event(st, `pronunciations approved by default (web check, high confidence): ${picked.join(", ")}`, "studio"));
+  if (picked.length) updateStatus(n, slug, (st) => event(st, `names approved by default ${why} (change any in Library > Pronunciations): ${picked.join(", ")}`, "studio"));
 }
 
 /**
@@ -636,6 +654,30 @@ export function startPaintStep(job, ctx) {
  * Two-step takes (owner, 2026-12-21): when the write step (the art model) ends with take prompts, Studio starts the
  * submit step (the artQuick model) for those takes, with the credit estimate the owner confirmed.
  */
+/**
+ * The script drafts itself after the fact sheet (owner, 2026-12-21): a research run that leaves a v3.0 fact sheet
+ * starts its check; a passing check on a video with no script yet starts the draft (gate 1 is still the owner's).
+ */
+export function draftAfterResearch(job, ctx) {
+  const a = job.args ?? {};
+  if (job.state !== "ok" || !a.niche || !a.slug) return;
+  if (job.command === "claude" && a.stage === "research") {
+    if (!exists(dossierRel(a.niche, a.slug)) || exists(scriptRel(a.niche, a.slug))) return;
+    if (!readDossier(a.niche, a.slug)?.factSheet) return; // older lore dossiers keep their own approval
+    try { enqueue("check-dossier", { niche: a.niche, slug: a.slug, autoDraft: true }, ctx); } catch (e) { console.error("fact sheet check:", e.message); }
+    return;
+  }
+  if (job.command === "check-dossier" && a.autoDraft) {
+    if (exists(scriptRel(a.niche, a.slug))) return;
+    try {
+      enqueue("claude", { stage: "draft", niche: a.niche, slug: a.slug, mode: "start" }, ctx);
+      updateStatus(a.niche, a.slug, (st) => event(st, "fact sheet written and checked; drafting the script", "studio"));
+    } catch (e) {
+      updateStatus(a.niche, a.slug, (st) => event(st, `fact sheet checked, but the draft could not start: ${e.message}`, "studio"));
+    }
+  }
+}
+
 export function startTakeStep(job, ctx) {
   const a = job.args ?? {};
   if (job.command !== "claude" || a.stage !== "art" || a.mode !== "clips" || job.state !== "ok" || !a.slug) return;
@@ -646,8 +688,8 @@ export function startTakeStep(job, ctx) {
     return;
   }
   try {
-    enqueue("claude", { stage: "art", niche: a.niche, slug: a.slug, mode: "clips-submit", targets: r.names, estimate: a.estimate, confirmCredits: true, ...(a.message ? { message: a.message } : {}) }, ctx);
-    updateStatus(a.niche, a.slug, (st) => event(st, `take prompts written for ${r.names.join(", ")}${r.held.length ? `; held: ${r.held.join("; ")}` : ""}; making the takes`, "studio"));
+    enqueue("claude", { stage: "art", niche: a.niche, slug: a.slug, mode: "clips-submit", targets: [...r.names, ...(r.transitions ?? [])], estimate: a.estimate, confirmCredits: true, ...(a.message ? { message: a.message } : {}) }, ctx);
+    updateStatus(a.niche, a.slug, (st) => event(st, `take prompts written for ${r.names.join(", ")}${r.transitions?.length ? ` and ${r.transitions.length} quick transition(s)` : ""}${r.held.length ? `; held: ${r.held.join("; ")}` : ""}; making the takes`, "studio"));
   } catch (e) {
     updateStatus(a.niche, a.slug, (st) => event(st, `take prompts written, but the takes could not start: ${e.message}`, "studio"));
   }

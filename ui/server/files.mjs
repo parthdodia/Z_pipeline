@@ -11,7 +11,7 @@ import {
   videoFormat, takesOf, takeGroups, retentionOf, notesKeys, lengthCapSec, isLibraryRef, missingLibraryItems,
   wardrobeMake, makeFiled, WARDROBE_SHEET_MAX, sharedPronunciations, locationsMake, locationsOf, locationItem,
 } from "../../scripts/lib.mjs";
-import { itemPrompt } from "./itemPrompt.mjs";
+import { itemPrompt, sheetPrompt, sheetGrid } from "./itemPrompt.mjs";
 import { toRel } from "./security.mjs";
 
 export const abs = (rel) => join(ROOT, rel);
@@ -489,6 +489,24 @@ export function transitionsInfo(slug) {
     appliedCount: Object.keys(applied).length,
   };
 }
+/**
+ * The Clips grid in playing order (PRD quick transitions part J): each take, then the transition after its last
+ * scene. A clip that fits nowhere keeps its place at the end (alphabetical, as before).
+ */
+export function clipPlayOrder(slug, list) {
+  const sb = readJsonSafe(`storyboards/${slug}.storyboard.json`);
+  if (!sb?.scenes) return list;
+  const after = new Set((sb.transitions ?? []).map((t) => t.after));
+  const order = [];
+  for (const s of sb.scenes) {
+    const src = s.visual?.src ? String(s.visual.src).split("/").pop().replace(/(-v\d+)*\.mp4$/i, "") : null;
+    const pid = s.visual?.plan?.id;
+    for (const name of [src, pid ? `clip-scene-${pid}` : null]) if (name && !order.includes(name)) order.push(name);
+    if (after.has(s.id)) order.push(`transition-${s.id}`);
+  }
+  const key = (f) => { const i = order.indexOf(f.replace(/(-v\d+)*\.mp4$/i, "")); return i < 0 ? 1e6 : i; };
+  return [...list].sort((a, b) => key(a.file) - key(b.file) || a.file.localeCompare(b.file));
+}
 export function artExtras(slug) {
   const dir = artDir(slug);
   return {
@@ -816,6 +834,8 @@ export function planStatus(slug, artGate = {}) {
       animated: existsSync(join(ROOT, "art/videos", slug, "animated", `scene-${p.id}.mp4`)) ? `art/videos/${slug}/animated/scene-${p.id}.mp4` : null,
       // one take (owner, 2026-12-12): how this painting hands over to the next, and which painting its clip lands on
       transition: (sbJson?.scenes ?? []).find((s) => s.visual?.plan?.id === p.id)?.visual.plan.transition ?? null,
+      // quick transitions (PRD part J): "quick" ends this painting's take; a transition clip plays before the next take
+      handover: (sbJson?.scenes ?? []).find((s) => s.visual?.plan?.id === p.id)?.visual.plan.handover ?? null,
       next: null, nextApproved: null,
     };
   });
@@ -834,8 +854,14 @@ export function planStatus(slug, artGate = {}) {
     const byId = new Map(items.map((it) => [it.id, it]));
     for (const g of takeGroups(items, takes)) {
       const head = byId.get(g.first), land = byId.get(g.lands);
-      head.take = { ids: g.ids, lands: g.lands, name: g.name, ...(g.cut ? { cut: true } : {}) };
+      head.take = { ids: g.ids, lands: g.lands, name: g.name, ...(g.cut ? { cut: true } : {}), ...(g.quick ? { quick: true } : {}) };
       head.next = g.lands; head.nextApproved = land?.approved ?? null;
+      // a quick take ends on its own last painting; the storyboard's transition entry after it says what plays next
+      if (g.quick) {
+        const lastScenes = byId.get(g.ids.at(-1))?.scenes ?? [];
+        const t = (sbJson?.transitions ?? []).find((x) => lastScenes.includes(x.after));
+        head.take.quickAfter = t ? { after: t.after, motion: t.motion ?? null, made: !!t.src } : null;
+      }
       for (const id of g.ids.slice(1)) {
         const it = byId.get(id);
         it.inTake = g.first;
@@ -876,8 +902,15 @@ export function planStatus(slug, artGate = {}) {
     return { ...m, label: isLibraryRef(m.ref) ? m.ref : `${folder(m.for ?? "")}:${m.ref}`, filed, prompt: filed ? null : itemPrompt(m, m.for || wornBy(m), MYTH_NAME[myth] ?? null) };
   }) : [];
   const vwTodo = vwItems.filter((m) => !m.filed);
+  // one prompt for every item still to make, laid out in a numbered grid; the owner generates it and uploads the sheet (2026-12-22)
+  const vwMyth = (make ?? []).find((x) => isLibraryRef(x.ref))?.ref.split("/")[0] ?? null;
+  const vwSheet = vwTodo.length ? {
+    ...sheetGrid(vwTodo.length),
+    items: vwTodo.map((m) => ({ label: m.label, pair: !!m.pair })),
+    prompt: sheetPrompt(vwTodo.map((m) => ({ ...m, wornBy: m.for || wornBy(m) })), MYTH_NAME[vwMyth] ?? null),
+  } : null;
   const videoWardrobe = make ? {
-    dir: vwDir, items: vwItems, toMake: vwTodo.map((m) => m.label),
+    dir: vwDir, items: vwItems, toMake: vwTodo.map((m) => m.label), sheet: vwSheet,
     sheetsNeeded: Math.ceil(vwTodo.length / WARDROBE_SHEET_MAX),
     sheets: vwSheets.map((f) => ({ file: f, path: `${vwDir}/${f}`, preview: exists(`${vwDir}/${f.replace(/\.png$/, "-preview.jpg")}`) ? `${vwDir}/${f.replace(/\.png$/, "-preview.jpg")}` : `${vwDir}/${f}` })),
   } : null;

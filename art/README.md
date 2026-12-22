@@ -74,12 +74,16 @@ wardrobes above.
     `review: "approved"` when the owner approves that video's scenes (gate 2);
   - signature items go into `art/characters/<name>/wardrobe/items/` and `wardrobe.json`.
 - The two-attire-sets rule (2026-11-25) does not apply: nothing is painted that the plan does not wear.
-- **Made one at a time by the owner (2026-12-21):** the Art card's wardrobe table gives every item still to make a
-  complete one-item prompt (Copy prompt; text to image, one item on plain light parchment, the STYLE block from
-  `prompt-templates.md`) and an **Upload image** button. Studio saves the image in `art/videos/<slug>/wardrobe/uploads/`,
-  cuts it out with `cut_wardrobe.py` into the next `cut-vN` (a stray speck is dropped; a pair needs two pieces of
-  similar size) and files it with `wardrobe_library.mjs file`, exactly like a piece of the combined sheet
-  (`ui/server/wardrobeUpload.mjs`). Credits spent outside Studio are not counted in the ledger.
+- **Made by the owner as one sheet (2026-12-22; replaces one item at a time, 2026-12-21):** above the Art card's wardrobe
+  table, one **Prompt** / **Copy prompt** / **Upload sheet** bar covers every item still to make. The prompt
+  (`ui/server/itemPrompt.mjs` `sheetPrompt`; text to image, plain light parchment, the STYLE block from
+  `prompt-templates.md`) lays the items out in a numbered grid in reading order (up to 4 columns; a pair side by side in
+  one cell; long weapons laid horizontally). Studio saves the upload in `art/videos/<slug>/wardrobe/uploads/sheet-vN`,
+  cuts it with `cut_wardrobe.py` into the next `cut-vN` and matches each piece to its item by its place in the grid
+  (`wardrobeUpload.mjs` `matchSheet`: its row by height, then the row split at its widest gaps). A row whose shapes don't
+  add up is not filed; its items stay "to make" and the next prompt lists only them. Everything placed is filed in one
+  `wardrobe_library.mjs file` call, exactly like the art run's sheet (library items marked new until gate 2). An item cut
+  in several parts keeps its largest and is flagged on the card. Credits spent outside Studio are not counted in the ledger.
 
 ## Location sheets (owner, 2026-12-21; `docs/prd-camera-moves-and-locations.md` part B)
 Niches whose config has `format.locations` (mahabharata only for now; gandhari-curse was planned before and keeps
@@ -262,7 +266,14 @@ named moves, each with a job, so the camera carries the story; every move stays 
   dust, leaves, light, water move; an object may fly. No new faces, no new actions, nothing the lore lacks.
 - At most `max` (4) a video, only between takes, never after the last scene (the loop stays continuous), never in
   the first 2 s. Narration stays within the cap; with the pauses the video runs at most `retention.maxTotalSec` (60 s).
-- Flow (Clips card, Quick transitions): **Plan the transitions** (art model: `prompts/transitions.json` and one
+- **Order for new videos (PRD part J):** the scene plan marks each hand-over `continuous` or `quick` and lists the
+  quick ones in the storyboard's `transitions` (no `src`), so every length check counts the pauses. After gate 2 one
+  **Make the clips** run writes the take and transition prompts, then one making run paints the sheet, takes its own
+  panel picks, makes the end frames from the next takes' approved paintings and submits takes and transitions
+  together. Gate 3 shows them in playing order (Take 1, Transition 1, Take 2, ...); the owner re-picks a panel or
+  remakes a clip there. After Fill, Studio adds the clips and re-times the voice and the joins. A take that ends at a
+  quick hand-over holds its own last painting: no landing reference, no morph.
+- Older videos that add transitions after their takes (Clips card, Quick transitions): **Plan the transitions** (art model: `prompts/transitions.json` and one
   6-panel sheet, GPT Image 2.5 Flare 4:5 4k, cropped by `ui/tools/transition_sheet.mjs crop`) -> the owner picks a
   panel each -> **Make the clips** (start frame = the panel, end frame = the next take's first frame,
   `transition_sheet.mjs end-frame`) -> gate 3 with the takes -> **Add the transitions** (`transition_sheet.mjs apply`;

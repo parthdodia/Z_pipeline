@@ -10,7 +10,7 @@ import { buildClaude, buildIdeasRun } from "./claude.mjs";
 import { MUSIC_KEYS, MUSIC_STYLES, MUSIC_SCRIPT } from "./files.mjs";
 import { listNiches, exists, readJsonSafe, sbRel, voicedRel, scriptRel, finalFor, readScript, lengthInfo, backup } from "./files.mjs";
 import { loadStatus } from "./status.mjs";
-import { buildYoutubeUpload } from "./publish.mjs";
+import { buildYoutubeUpload, buildInstagramUpload } from "./publish.mjs";
 const THUMB_STYLES = ["cinzel-gold", "griffy-fire", "rune", "rune-doom", "epic", "carved", "doom"];
 const THUMB_PALETTES = ["gold-silver", "silver-bronze"];
 
@@ -420,6 +420,10 @@ export const COMMANDS = {
   "youtube-upload": {
     label: (a) => `Upload to YouTube: ${a.slug}`, lane: "publish", ownerOnly: true,
     build: (a, ctx) => buildYoutubeUpload(a, ctx),
+  },
+  "instagram-upload": {
+    label: (a) => `Post to Instagram: ${a.slug}`, lane: "publish", ownerOnly: true,
+    build: (a, ctx) => buildInstagramUpload(a, ctx),
   },
   studio: {
     label: () => "Remotion Studio", lane: "studio",

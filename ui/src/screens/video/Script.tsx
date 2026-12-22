@@ -97,6 +97,7 @@ function ScriptTabV3({ v, reload, niche, slug }: TabProps) {
   const ed = (k: string) => editing === k && <SectionEditor path={s.path} section={k} initial={SECTIONS.find((x) => x.key === k)!.raw(s)} onDone={() => { setEditing(null); reload(); }} />;
   return (
     <div className="col">
+    {v.dossier?.factSheet && <FactFlags text={v.dossier.text ?? ""} />}
     <div className="grid2" style={{ gridTemplateColumns: "1.4fr 1fr" }}>
       <div className="col">
         <div className="panel">
@@ -147,7 +148,7 @@ function ScriptTabV3({ v, reload, niche, slug }: TabProps) {
               ? <button disabled={!!busy} onClick={() => call("script", { action: "clear" }, "Script back to draft")}>Back to draft</button>
               : <button className="primary" disabled={!!busy} onClick={() => call("script", { action: "approve" }, "Script approved")}>{busy ? "Checking…" : "Approve script"}</button>}
           </div>
-          <p className="small faint" style={{ marginTop: 8 }}>"This story, in this order, is right." Approve runs check-script first and refuses on errors. Then, without asking: Claude looks up the names on the web (Studio applies the high-confidence respellings; review them below, nothing waits) and builds the storyboard plan. The next gate is the scenes.</p>
+          <p className="small faint" style={{ marginTop: 8 }}>"This story, in this order, is right." Approve runs check-script first and refuses on errors. Then, without asking: Claude looks up the names on the web (Studio approves every name: the web check's respelling, or as written; change any in Library &gt; Pronunciations) and builds the storyboard plan. The next gate is the scenes.</p>
         </div>
         <div className="panel">
           <div className="panel-head"><h3>Checks</h3></div>
@@ -172,6 +173,57 @@ function ScriptTabV3({ v, reload, niche, slug }: TabProps) {
       </div>
     </div>
     <NamesSection v={v} niche={niche} slug={slug} reload={reload} />
+    </div>
+  );
+}
+
+/**
+ * What in the fact sheet needs a human eye, shown at gate 1 (owner, 2026-12-21: the owner reads the script, not the
+ * fact sheet): anything that is not plainly attested, a missing quote, and what the text never says (design choices).
+ */
+function factFlagsOf(text: string) {
+  const sections: Record<string, string[]> = {};
+  let cur = "";
+  for (const line of text.split(/\r?\n/)) {
+    const h = line.match(/^##\s+(.*)$/);
+    if (h) { cur = h[1].trim().toLowerCase(); sections[cur] = []; continue; }
+    if (cur && line.trim()) sections[cur].push(line.trim());
+  }
+  const bullets = (k: string) => (sections[k] ?? []).filter((l) => /^[-*]\s|^\d+\.\s/.test(l)).map((l) => l.replace(/^[-*]\s+|^\d+\.\s+/, ""));
+  const doubt = /disput|disagree|differ|uncertain|unclear|not checked|later (telling|tradition|addition)|folk|reconstruct|interpol|varies|conflict/i;
+  const survive = bullets("what survives vs reconstruction");
+  // "None: ..." lines say what was left out (no reconstruction used): a note, not a doubt
+  const leftOut = survive.filter((l) => /^none\b/i.test(l));
+  const notPlain = survive.filter((l) => !/^none\b/i.test(l) && (!/^attested\b/i.test(l) || doubt.test(l)));
+  const elsewhere = Object.entries(sections).filter(([k]) => k !== "what survives vs reconstruction" && k !== "sources")
+    .flatMap(([, ls]) => ls).filter((l) => /\b(disput|disagree|conflict|flag)/i.test(l));
+  const quoteText = (sections["the quote"] ?? []).join(" ");
+  const noQuote = /no quotable line/i.test(quoteText) || (!quoteText && "the quote" in sections);
+  const unstated = bullets("characters").map((l) => {
+    const m = l.match(/^([^:]+):.*?not stated:\s*(.+)$/i);
+    return m ? { who: m[1].replace(/\*\*/g, "").trim(), what: m[2].trim() } : null;
+  }).filter(Boolean) as { who: string; what: string }[];
+  return { notPlain: [...new Set([...notPlain, ...elsewhere])], noQuote, unstated, leftOut };
+}
+
+function FactFlags({ text }: { text: string }) {
+  const f = factFlagsOf(text);
+  const n = f.notPlain.length + (f.noQuote ? 1 : 0);
+  return (
+    <div className={`callout small ${n ? "stale" : ""}`}>
+      <div className="row" style={{ gap: 8 }}>
+        <b>From the fact sheet:</b>
+        <span>{n ? `${n} point${n === 1 ? "" : "s"} to weigh before you approve` : "every story point is attested in the sources; nothing disputed or reconstructed"}</span>
+      </div>
+      {f.notPlain.length > 0 && <ul className="md" style={{ margin: "4px 0" }}>{f.notPlain.map((l, i) => <li key={i}>{l}</li>)}</ul>}
+      {f.noQuote && <div>No quotable line survives in any source: the script has no quote.</div>}
+      {f.leftOut.length > 0 && <div className="faint" style={{ marginTop: 4 }}>{f.leftOut.map((l, i) => <div key={i}>Left out: {l.replace(/^none:\s*/i, "")}</div>)}</div>}
+      {f.unstated.length > 0 && (
+        <details style={{ marginTop: 4 }}>
+          <summary className="faint">The text never says ({f.unstated.length}): the art fills these as design choices</summary>
+          <ul className="md" style={{ margin: "4px 0" }}>{f.unstated.map((u, i) => <li key={i}><b>{u.who}</b>: {u.what}</li>)}</ul>
+        </details>
+      )}
     </div>
   );
 }

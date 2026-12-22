@@ -1,5 +1,5 @@
 // Publish step (docs/publishing-automation.md): upload an approved video from Studio, only when the owner presses
-// Publish. Gate 5 (the kit) must be approved first; Claude runs never publish. YouTube first; Instagram later.
+// Publish. Gate 5 (the kit) must be approved first; Claude runs never publish. YouTube, and Instagram (Reels).
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, HttpError, assertSlug } from "./security.mjs";
@@ -128,4 +128,59 @@ export function buildYoutubeUpload(a, ctx) {
     cmd: NODE, argv: ["scripts/publish/youtube_upload.mjs", rel], slug, niche: n, writes: p.resultFile,
     label: `Upload to YouTube: ${slug} (${publishAt ? `scheduled ${publishAt.slice(0, 16).replace("T", " ")} UTC` : a.privacy})`,
   };
+}
+
+// ---------- Instagram (Instagram API with Instagram Login; owner, 2026-12-22) ----------
+export const IG_RESULT = "instagram-upload.json";
+
+/** Is Instagram connected? Never returns the token itself. */
+export function instagramAccount() {
+  let tok = null;
+  try { tok = JSON.parse(readFileSync(join(SECRETS, "instagram-token.json"), "utf8")); } catch { /* not connected */ }
+  const expired = !!tok?.expiresAt && Date.parse(tok.expiresAt) <= Date.now();
+  return { connected: !!tok?.access_token && !expired, expired, username: tok?.username ?? null, expiresAt: tok?.expiresAt ?? null };
+}
+
+/** What an Instagram post of this video would send, and what still stops it. */
+export function instagramPlan(n, slug, ctx) {
+  if (!listNiches().includes(n)) throw new HttpError(404, "no such niche");
+  assertSlug(slug);
+  const v = ctx.evaluate(n, slug);
+  const fin = finalFor(slug);
+  const blockers = [];
+  const account = instagramAccount();
+  if (account.expired) blockers.push("The Instagram token has expired: generate a new one in the Meta dashboard and run node scripts/publish/instagram_auth.mjs.");
+  else if (!account.connected) blockers.push("Not connected to Instagram: run node scripts/publish/instagram_auth.mjs once (docs/publishing-automation.md).");
+  if (!v.ok.kitOk) blockers.push("Approve the upload kit first (gate 5).");
+  if (v.status?.uploaded) blockers.push("This video is already marked uploaded.");
+  const latest = fin?.versions?.at(-1) ?? null;
+  if (!latest) blockers.push("No final video in the FinalCut folder.");
+  const resultRel = fin ? `${fin.folder}/${IG_RESULT}` : null;
+  const result = resultRel && exists(resultRel) ? readJsonSafe(resultRel) : null;
+  if (result) blockers.push("Already posted to Instagram.");
+  const secs = fin?.details ? parseUploadDetails(readText(fin.details)) : null;
+  if (fin?.details && !secs) blockers.push("upload-details.txt has an older layout Studio can't read; remake the kit.");
+  const caption = (secs?.find((s) => s.key === "caption")?.text ?? "").replace(/\s+$/, "");
+  const hashtags = (caption.match(/#[\p{L}\p{N}_]+/gu) ?? []).length;
+  if (secs) {
+    if (!caption) blockers.push("The kit has no Instagram caption.");
+    if ([...caption].length > 2200) blockers.push(`The caption is ${[...caption].length} characters; Instagram allows 2,200.`);
+    if (hashtags > 30) blockers.push(`The caption has ${hashtags} hashtags; Instagram allows 30.`);
+  }
+  return { account, blockers, result, file: latest?.path ?? null, resultFile: resultRel, caption, hashtags };
+}
+
+/** The fixed command's build step for an Instagram post (posts at once; the API has no scheduling). */
+export function buildInstagramUpload(a, ctx) {
+  const n = String(a.niche ?? "");
+  const slug = assertSlug(a.slug);
+  const p = instagramPlan(n, slug, ctx);
+  if (p.blockers.length) throw new HttpError(409, p.blockers[0]);
+  if (a.confirm !== true) throw new HttpError(400, "Publishing needs the owner's confirmation.");
+  // the cover is the first frame: the vertical thumbnail is the video's opening frame (the screen hook)
+  const manifest = { niche: n, slug, file: p.file, resultFile: p.resultFile, caption: p.caption, thumbOffsetMs: 0, requestedAt: new Date().toISOString() };
+  mkdirSync(join(ROOT, STATE), { recursive: true });
+  const rel = `${STATE}/${slug}-instagram.json`;
+  writeFileSync(join(ROOT, rel), JSON.stringify(manifest, null, 2) + "\n");
+  return { cmd: NODE, argv: ["scripts/publish/instagram_upload.mjs", rel], slug, niche: n, writes: p.resultFile, label: `Post to Instagram: ${slug}` };
 }

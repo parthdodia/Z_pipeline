@@ -1,0 +1,24 @@
+{
+  "target": "tiger-growl",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/tiger-growl/gen-tiger-growl-1.wav",
+  "seconds": 2.65,
+  "cut": "event at 0.3 s, 2.6 s long",
+  "source": {
+    "source": "elevenlabs",
+    "title": "A tiger snarling and growling, one clear sound, clean start, no music",
+    "page": "sfx-sources/generated/2026-12-21-library/tiger-growl-1.mp3",
+    "licence": "generated",
+    "licenceName": "Own generated sound",
+    "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+    "generationId": "F8ME5WqtChEZuttrpoPI",
+    "flowId": null,
+    "model": "eleven_text_to_sound_v3",
+    "plan": "Creator",
+    "prompt": "A tiger snarling and growling, one clear sound, clean start, no music",
+    "date": "2026-12-22",
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-22T04:07:32+00:00",
+    "ownerSaid": "I trust your generations. They have been good till now. You just create them and store it according to the schema. I'll listen to these sounds directly in the previews. If i feel the sounds are not good, I'll let you know (owner, 2026-12-21)"
+  }
+}

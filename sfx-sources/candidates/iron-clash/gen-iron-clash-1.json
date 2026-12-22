@@ -2,23 +2,23 @@
   "target": "iron-clash",
   "kind": "shot",
   "candidate": "sfx-sources/candidates/iron-clash/gen-iron-clash-1.wav",
-  "seconds": 0.85,
-  "cut": "event at 0.1 s, 0.8 s long",
+  "seconds": 0.9,
+  "cut": "event at 0.3 s, 0.9 s long",
   "source": {
     "source": "elevenlabs",
-    "title": "Two heavy iron bars clash hard together in a fight, a dull metallic clang with a short ringing tail, outdoor, no music",
-    "page": "sfx-sources/generated/2026-12-20-gandhari/iron-clash-1.mp3",
+    "title": "Heavy iron weapons clashing, one clear sound, clean start, no music",
+    "page": "sfx-sources/generated/2026-12-21-library/iron-clash-1.mp3",
     "licence": "generated",
     "licenceName": "Own generated sound",
     "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
-    "generationId": "fEfXeMrBiIBXPtIrcDYm",
-    "flowId": "3rNjmCiRsMnxI68WXa54",
+    "generationId": "swAdgpw3xUl9iL9696Sw",
+    "flowId": null,
     "model": "eleven_text_to_sound_v3",
     "plan": "Creator",
-    "prompt": "Two heavy iron bars clash hard together in a fight, a dull metallic clang with a short ringing tail, outdoor, no music",
-    "date": "2026-12-20",
+    "prompt": "Heavy iron weapons clashing, one clear sound, clean start, no music",
+    "date": "2026-12-22",
     "approvedBy": "owner",
-    "approvedAt": "2026-12-21T04:00:32+00:00",
-    "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+    "approvedAt": "2026-12-22T04:10:40+00:00",
+    "ownerSaid": "I trust your generations. They have been good till now. You just create them and store it according to the schema. I'll listen to these sounds directly in the previews. If i feel the sounds are not good, I'll let you know (owner, 2026-12-21)"
   }
 }

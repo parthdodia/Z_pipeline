@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-12-21",
+  "names": {
+    "Ashvatthama": {
+      "say": "ush-vut-TAA-maa",
+      "ipa": "/əʃ.ʋət̪.t̪ʰɑː.mɑː/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Aśvatthāman, Hindi Ashvatthāmā; Wiktionary gives Standard Hindi /əʃ.ʋət̪.t̪ʰɑː.mɑː/ and Classical Sanskrit /ɐɕ.ʋɐt̪.t̪ʰɑː.mɑn̪/ (same syllables), but Wikipedia and Britannica gave no pronunciation and the stress is my reading of the Hindi syllable weights, so only one site (Wiktionary) backs it.",
+      "sources": [
+        { "title": "Wiktionary: अश्वत्थामा (Hindi)", "url": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AE%E0%A4%BE" },
+        { "title": "Wiktionary: अश्वत्थामन् (Sanskrit)", "url": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AE%E0%A4%A8%E0%A5%8D" }
+      ]
+    },
+    "Draupadi": {
+      "say": "DROW-puh-dee",
+      "ipa": "/d̪ɾɑu̯.pɐ.d̪iː/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Draupadī ('daughter of Drupada'); Wiktionary gives Classical Sanskrit /d̪ɾɑu̯.pɐ.d̪iː/ (Marathi /d̪ɾəup.d̪i/, which drops the middle vowel), and search snippets (not opened) of NameDrop and Wikiquote also point to 'DROW-pah-dee'; Wikipedia, Britannica and Merriam-Webster gave nothing usable, and no Hindi entry was found.",
+      "sources": [
+        { "title": "Wiktionary: द्रौपदी", "url": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A5%8C%E0%A4%AA%E0%A4%A6%E0%A5%80" },
+        { "title": "Wikipedia: Draupadi (no pronunciation given)", "url": "https://en.wikipedia.org/wiki/Draupadi" }
+      ]
+    },
+    "Ganga": {
+      "say": "GUNG-gaa",
+      "ipa": "/ɡəŋ.ɡɑː/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Hindi/Sanskrit Gaṅgā, the river and its goddess; Wiktionary gives Standard Hindi /ɡəŋ.ɡɑː/ and Indian English /ɡəŋˈɡaː/ (stress on the second syllable), so the sounds agree but the stress differs and both come from one site; Wikipedia and Merriam-Webster gave no pronunciation.",
+      "sources": [
+        { "title": "Wiktionary: गंगा (Hindi)", "url": "https://en.wiktionary.org/wiki/%E0%A4%97%E0%A4%82%E0%A4%97%E0%A4%BE" },
+        { "title": "Wiktionary: Ganga (English)", "url": "https://en.wiktionary.org/wiki/Ganga" }
+      ]
+    },
+    "Vyasa": {
+      "say": "VYAAS",
+      "ipa": "/ʋjɑːs/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Vyāsa; Wiktionary gives Hindi /ʋjɑːs/ (final a silent) and Sanskrit /ʋjɑː.sɐ/, and Wikipedia's English IPA /ˈvjɑːsə/ was only seen in a page summary, so it is unconfirmed; the 'vy' glide is hard to respell and the voice may need a test.",
+      "sources": [
+        { "title": "Wiktionary: व्यास", "url": "https://en.wiktionary.org/wiki/%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B8" },
+        { "title": "Wikipedia: Vyasa", "url": "https://en.wikipedia.org/wiki/Vyasa" }
+      ]
+    },
+    "Parikshit": {
+      "say": "puh-REEK-shit",
+      "ipa": "/pə.ɾiːk.ʂɪt̪/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Parīkṣit; Wiktionary gives Standard Hindi /pə.ɾiːk.ʂɪt̪/ and Classical Sanskrit /pɐ.ɾiːk.ʂit̪/, which match syllable for syllable, but both pages are the same site and Wikipedia gave only the spelling.",
+      "sources": [
+        { "title": "Wiktionary: परीक्षित (Hindi)", "url": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%A4" },
+        { "title": "Wiktionary: परीक्षित् (Sanskrit)", "url": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%A4%E0%A5%8D" }
+      ]
+    }
+  }
+}

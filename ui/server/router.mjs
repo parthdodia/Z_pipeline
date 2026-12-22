@@ -9,7 +9,7 @@ import {
   exists, readText, readJsonSafe, listDir, listNiches, niche, readScript, ideaRel, scriptRel, pronunciations, pronunciationsAll, dossierRel, readDossier,
   pronunciationClips, paintings, clips, artExtras, charactersFor, characters, sbRel, voicedRel, reportRel, previewRel, previewMix, finalFor, sfxPanel,
   storyboardDrift, finalFolders, parseUploadDetails, readCommentOptions, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
-  nameResearch, researchFor, namesRel, handAdded, addedRel, lengthInfo, trimMessage, transitionsInfo,
+  nameResearch, researchFor, namesRel, handAdded, addedRel, lengthInfo, trimMessage, transitionsInfo, clipPlayOrder,
 } from "./files.mjs";
 import { legacyView, videoFormat, takesOf, storyboardLabelProblems, LABEL_MAX } from "../../scripts/lib.mjs";
 import { evaluate, board, needsYouTotal, COLUMNS, STAGES, GATES, uploadedVideos, frozenAfterUpload } from "./board.mjs";
@@ -19,12 +19,12 @@ import {
 } from "./jobs.mjs";
 import { saveFile, gate, setAside, markUploaded, addResult, newIdea, discardBacklog, discardVideo, makeTune, tuneStyle, editNames, setSeriesTune, setVoiceSpeed, updateStoryboardFromScript, pickComment } from "./edits.mjs";
 import { subscribe, broadcast } from "./events.mjs";
-import { wardrobeUpload } from "./wardrobeUpload.mjs";
+import { wardrobeUpload, wardrobeSheetUpload } from "./wardrobeUpload.mjs";
 import { requestCreditCheck } from "./openart.mjs";
 import { getSettings, saveSettings, getCredits, saveCredits } from "./settings.mjs";
 import { usage, spentOn, budgetFor } from "./credits.mjs";
 import { fixRecords, undoFix, proposals } from "./fixes.mjs";
-import { youtubePlan } from "./publish.mjs";
+import { youtubePlan, instagramPlan } from "./publish.mjs";
 import { thumbPreview } from "./thumbs.mjs";
 import { isEleven, takeFor, TAKES_FILE } from "./claude.mjs";
 import { joinsInfo } from "./joins.mjs";
@@ -157,7 +157,9 @@ function videoDetails(n, slug, live = false) {
     // the take prompts as written for OpenArt (owner, 2026-12-21: shown on the Clips grid), by take name
     takePrompts: (() => { const tf = readJsonSafe(TAKES_FILE(slug)); return tf?.takes ? Object.fromEntries(tf.takes.map((t) => [t.name, { prompt: t.prompt ?? null, seconds: t.seconds ?? null, references: t.references ?? [], hold: t.hold ?? null, made: tf.made ?? null }])) : null; })(),
     // quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): plan, sheet, panels, clips; null when off
-    transitions: info.cfg?.format?.transitions ? { cfg: info.cfg.format.transitions, ...(transitionsInfo(slug) ?? { items: [], panels: [], sheet: null, appliedCount: 0 }) } : null,
+    transitions: info.cfg?.format?.transitions ? { cfg: info.cfg.format.transitions, ...(transitionsInfo(slug) ?? { items: [], panels: [], sheet: null, appliedCount: 0 }),
+      // PRD part J: transitions the scene plan asked for whose clip is not made yet (priced with the takes)
+      planned: (readJsonSafe(sbRel(slug))?.transitions ?? []).filter((t) => !t.src).length } : null,
     // seamless joins (owner, 2026-12-21): the take check, the preview check and whether the joins are current
     joins: (() => { try { return joinsInfo(slug); } catch { return null; } })(),
     // ElevenLabs audio (owner, 2026-12-21): the take in use, whether it still matches the words, and the estimates
@@ -184,7 +186,7 @@ function videoDetails(n, slug, live = false) {
     namesFile: exists(namesRel(n, slug)) ? namesRel(n, slug) : null,
     art: info.painted || paintings(slug).length ? {
       paintings: paintings(slug).map((p) => ({ ...p, mtime: mtime(p.path), approved: st.gates.art?.paintings?.[p.file] === "approved", repaint: st.gates.art?.repaint?.[p.file] ?? null })),
-      clips: clips(slug).map((c) => ({ ...c, mtime: mtime(c.path), approved: st.gates.art?.clips?.[c.file] === "approved" })),
+      clips: clipPlayOrder(slug, clips(slug)).map((c) => ({ ...c, mtime: mtime(c.path), approved: st.gates.art?.clips?.[c.file] === "approved" })),
       ...artExtras(slug),
       notesText: artExtras(slug).notes ? readText(artExtras(slug).notes) : null,
       // the plan's cast (main character and anyone in two or more paintings); art-notes for videos without a plan
@@ -366,6 +368,12 @@ export async function handleApi(req, res, url, port) {
   }
   const [a, b, c, d] = parts;
   // a one-off wardrobe item the owner generated (owner, 2026-12-21): the image itself is the body, not JSON
+  // the whole combined sheet the owner generated from its one prompt (owner, 2026-12-22)
+  if (method === "POST" && a === "wardrobe-sheet-upload" && b && c) {
+    const r = await wardrobeSheetUpload(b, c, String(q.get("key") ?? ""), req);
+    broadcast("files", { paths: [r.upload, r.cut, `storyboards/${c}.storyboard.json`] });
+    return json(res, 200, r);
+  }
   if (method === "POST" && a === "wardrobe-upload" && b && c) {
     const r = await wardrobeUpload(b, c, String(q.get("item") ?? ""), req);
     broadcast("files", { paths: [r.upload, r.cut, `storyboards/${c}.storyboard.json`] });
@@ -420,6 +428,7 @@ export async function handleApi(req, res, url, port) {
     if (a === "library" && b) return json(res, 200, library(b));
     if (a === "uploaded" && !b) return json(res, 200, { videos: uploadedVideos() });
     if (a === "youtube" && b && c) return json(res, 200, youtubePlan(b, c, ctx));
+    if (a === "instagram" && b && c) return json(res, 200, instagramPlan(b, c, ctx));
     if (a === "jobs" && !b) return json(res, 200, { jobs: listJobs() });
     if (a === "jobs" && b && c === "log") return json(res, 200, { log: readLog(b) });
     if (a === "jobs" && b) { const j = getJob(b); if (!j) throw new HttpError(404, "no such job"); return json(res, 200, j); }

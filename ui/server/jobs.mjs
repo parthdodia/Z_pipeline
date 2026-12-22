@@ -307,10 +307,14 @@ export function jobsFor(slug) {
   const mine = jobs.filter((j) => j.slug === slug);
   const running = mine.some((j) => j.state === "running" || j.state === "queued");
   const claudeRunning = mine.some((j) => j.command === "claude" && (j.state === "running" || j.state === "queued"));
+  // the narration and its length (owner, 2026-12-21): the Scene Planning stage says when they are under way
+  const live = (j) => j.state === "running" || j.state === "queued";
+  const measuring = mine.some((j) => j.command === "measure" && live(j));
+  const recording = mine.some((j) => j.command === "claude" && j.args?.stage === "narration" && live(j));
   const latestByKey = new Map();
   for (const j of mine) latestByKey.set(j.command + JSON.stringify(j.args), j);
   const failed = [...latestByKey.values()].filter((j) => stillFailed(j, mine)).pop() ?? null;
-  return { running, claudeRunning, failed: failed ? { id: failed.id, label: failed.label, summary: failed.summary } : null };
+  return { running, claudeRunning, measuring, recording, failed: failed ? { id: failed.id, label: failed.label, summary: failed.summary } : null };
 }
 
 export function failedCount() {

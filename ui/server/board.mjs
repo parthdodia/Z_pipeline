@@ -4,8 +4,9 @@ import { uncheckedNames, mp4Seconds, ROOT } from "../../scripts/lib.mjs";
 import {
   storyboardGateMatches, storyboardHash, exists, listDir, readJsonSafe, readScript, niche, listNiches, paintings, clips, fileHash, mtime, finalFor, readCommentOptions,
   sbRel, voicedRel, reportRel, previewRel, storyboardSlugs, ideaRel, scriptRel, readText, planStatus, dossierRel, readDossier, isLegacyVideo,
-  previewCurrent, voicedMixHash, storyboardDrift, voiceCurrent, syncVoiced,
+  previewCurrent, voicedMixHash, storyboardDrift, voiceCurrent, syncVoiced, lengthInfo,
 } from "./files.mjs";
+import { isEleven, takeFor } from "./claude.mjs";
 import { loadStatus, saveStatus, backfill, event, now } from "./status.mjs";
 
 export const STAGES = [
@@ -158,7 +159,7 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
   const pics = paintings(slug);
   const vids = clips(slug);
   const plan = sb ? planStatus(slug, g.art) : null;
-  let sbOk = false, scenesOk = true, clipsOk = true, artOk = true, fillOk = true;
+  let sbOk = false, lenOk = true, lenWait = "", scenesOk = true, clipsOk = true, artOk = true, fillOk = true;
   if (legacy) {
     // Storyboard (the plan: scenes and planned paintings; approved before art)
     const sbGateOk = sb ? storyboardGateMatches(slug, g.storyboard?.hash) : false;
@@ -224,13 +225,29 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
       : S("todo", "No storyboard plan yet. It is built automatically after gate 1; if it did not run, build it on the Scene Planning card or with /storyboard.");
     else if (sc && !scriptOk) stages.storyboard = S("stale", "Out of date: the script is not approved (or changed). Approve the script; the plan then follows it.");
     else if (sc && storyboardDrift(n, slug)) stages.storyboard = S("stale", "The narration is from an older script (or its punctuation changed): on the Storyboard card, update the words or remake the scene plan.");
-    else { sbOk = true; stages.storyboard = S("done", `${sb.scenes?.length ?? 0} scenes planned`); }
+    else {
+      sbOk = true;
+      // the narration and its length come before any art (v3.1; owner, 2026-12-21: the card was green while art still
+      // waited on them, so the board read in the wrong order). Older videos have no length block and are unchanged.
+      const L = lengthInfo(n, slug, st.voice?.speed ?? null);
+      const J = jobsFor(slug);
+      const eleven = isEleven(n);
+      const recorded = !eleven || takeFor(slug).matches;
+      if (!L || L.ok) stages.storyboard = S("done", `${sb.scenes?.length ?? 0} scenes planned${L ? `, narration ${L.seconds.toFixed(1)} s` : ""}`);
+      else {
+        lenOk = false;
+        if (!recorded) { lenWait = "Waits for the narration (Scene Planning: Record the narration)."; stages.storyboard = J.recording ? S("todo", "Recording the narration with ElevenLabs…") : S("needs-you", `${sb.scenes?.length ?? 0} scenes planned. Next: Record the narration (ElevenLabs); its length is measured on the take, and art waits for it.`); }
+        else if (L.missing || L.stale) { lenWait = "Waits for the narration's length (Scene Planning)."; stages.storyboard = J.measuring ? S("todo", "Measuring the narration's length…") : S("needs-you", L.missing ? "Next: Measure length (Scene Planning card); art waits for it." : "The narration or the voice speed changed since the length was measured: measure it again (Scene Planning card)."); }
+        else { lenWait = `Waits for the narration to fit: ${L.seconds.toFixed(1)} s, over the ${L.cap} s cap.`; stages.storyboard = S("needs-you", `Too long for art: the narration runs ${L.seconds.toFixed(1)} s, over this video's ${L.cap} s cap. Suggest trims (Scene Planning card); the trims go back to gate 1.`); }
+      }
+    }
 
     // Scenes: GATE 2 (character sheets are a pre-step, then the planned paintings, all approved in one grid)
     if (!info.painted) stages.art = S("skipped", "This niche has no paintings");
     else if (sb && !sbUsesPaintings && !pics.length) stages.art = S("skipped", "Storyboard uses no paintings");
     else if (!sb && !pics.length) { scenesOk = false; stages.art = S("waiting", "Waits for the storyboard plan: it decides which paintings to make."); }
     else if (plan && !sbOk) { scenesOk = false; stages.art = S("waiting", `Waits for the storyboard plan to match the approved script (${plan.items.length} paintings planned).`); }
+    else if (!lenOk && !pics.length) { scenesOk = false; stages.art = S("waiting", lenWait); }
     else if (!pics.length) {
       scenesOk = false;
       stages.art = S("todo", plan ? `Make the character sheets, then the ${plan.items.length} planned paintings (estimate first; cap ${info.cfg?.format?.budgetCredits ?? "none"} credits): Art card, or /art in Claude Code.` : "No paintings yet. Run art from the Art card (Claude) or with /art in Claude Code.");
@@ -324,7 +341,7 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
 
   // Uploaded
   if (st.uploaded) stages.uploaded = S("done", `Uploaded ${st.uploaded.date}`);
-  else if (kitOk) stages.uploaded = S("needs-you", "Ready. Publish to YouTube here or upload by hand, then mark it uploaded.");
+  else if (kitOk) stages.uploaded = S("needs-you", "Ready. Publish to YouTube and Instagram here (or by hand), then mark it uploaded.");
   else stages.uploaded = S("waiting", "Not uploaded");
 
   const list = STAGES.map((s) => ({ ...s, ...stages[s.key] }));

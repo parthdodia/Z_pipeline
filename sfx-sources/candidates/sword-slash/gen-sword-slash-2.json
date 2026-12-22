@@ -1,0 +1,24 @@
+{
+  "target": "sword-slash",
+  "kind": "shot",
+  "candidate": "sfx-sources/candidates/sword-slash/gen-sword-slash-2.wav",
+  "seconds": 0.8,
+  "cut": "event at 0.0 s, 0.8 s long",
+  "source": {
+    "source": "elevenlabs",
+    "title": "A sword slashing through the air, one clear sound, clean start, no music",
+    "page": "sfx-sources/generated/2026-12-21-library/sword-slash-2.mp3",
+    "licence": "generated",
+    "licenceName": "Own generated sound",
+    "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+    "generationId": "Wb7hjwBu8dYOOZZv59Zi",
+    "flowId": null,
+    "model": "eleven_text_to_sound_v3",
+    "plan": "Creator",
+    "prompt": "A sword slashing through the air, one clear sound, clean start, no music",
+    "date": "2026-12-22",
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-22T04:08:09+00:00",
+    "ownerSaid": "I trust your generations. They have been good till now. You just create them and store it according to the schema. I'll listen to these sounds directly in the previews. If i feel the sounds are not good, I'll let you know (owner, 2026-12-21)"
+  }
+}

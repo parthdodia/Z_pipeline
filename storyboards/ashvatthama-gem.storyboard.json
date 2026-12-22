@@ -1,0 +1,431 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Ashvatthama's Gem: The Curse Krishna Chose",
+    "slug": "ashvatthama-gem",
+    "niche": "mahabharata",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": null,
+    "tts": {
+      "engine": "elevenlabs-take",
+      "voice": "aeRRtStOTA4yfgjsd8Bd",
+      "voiceName": "Cedric K (ElevenLabs)",
+      "model": "eleven_v4",
+      "speed": 1.05,
+      "lang": "en-gb",
+      "align": "whisper",
+      "take": "art/videos/ashvatthama-gem/voice/narration-cedric-take1.json"
+    }
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Krishna does not kill Ashvatthama. He curses him to wander 3,000 years.",
+      "durationSec": 5.1,
+      "source": "P1 (hook): Krishna does not kill him; he curses him to wander the earth for 3,000 years — [S1 10.16.2, 10.16.9]",
+      "visual": {
+        "type": "painting",
+        "hook": "SPARED, THEN CURSED",
+        "snap": {
+          "word": "curses",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-gem",
+          "brief": "Bronze-gold late-afternoon light on the bank of the Ganga (the text puts the curse on the bank where the sages sit, 10.13.3 and 10.16.2). The opener (a face, close): Ashvatthama's face and forehead fill the upper two-thirds of the frame in three-quarter view, eyes turned down and to the right: a lean, hard-featured man of about forty, medium olive-brown skin grey with dust, black hair in a tight topknot, a short black beard, deep-set dark eyes, a coarse pale-green kusha-grass cloth at his shoulder, exactly one head. On his forehead, set flush in unbroken skin, the gem he was born with: a smooth oval gem about the size of a thumb's top joint, deep red-amber, catching the sun; no wound, no blood, no torn skin (the text says only 'a gem on his head, born with him', 10.11.6). Behind him at the right, in soft focus, Krishna stands tall and calm: deep blue skin, clean-shaven, black topknot with an upright peacock feather, yellow silk dhoti and upper cloth, both hands empty and no weapon (he does not kill); his right hand rises slowly, palm out, in judgement (the text gives no posture for the curse). The river glints at the far left; reeds and tall grass at the edge of the frame. The middle band below the chin (dust-grey shoulder, kusha cloth and soft river) stays clear for the screen hook 'SPARED, THEN CURSED'; the bottom fifth holds only cloth, sand and grass. Fact: Krishna speaks the curse, 3,000 years of wandering, alone, speaking to no one [S1 10.16.2]; he has a gem on his head, born with him [S1 10.11.6]; the Pandavas set him free [S1 10.16.9]. Flags: the text has him make the gem over at 10.16.6, after the curse, and the script puts the handing over before it (P5); this is the hook image, the gem still on him, and painting 5 shows the offer. Design choices: his face, age and build, the gem's colour and size (the text gives neither), Krishna's pose and dress (peacock feather is later tradition, per the style sheet), the light. Object rule: nothing is held; only cloth, hair, grass, the peacock feather and river light move.",
+          "figures": [
+            "Ashvatthama",
+            "Krishna"
+          ],
+          "wear": {
+            "Ashvatthama": [
+              "gem-forehead",
+              "hindu/garment-kusha-grass"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-yellow-silk",
+              "hindu/upper-cloth-yellow-silk"
+            ]
+          },
+          "clip": true,
+          "opener": "face",
+          "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "the camera pushes into the gem on his forehead until its red-amber glint fills the whole frame",
+            "to": "Painting 2 opens close on the same gem on Ashvatthama's forehead, lit by torchlight, his face snarling large in the frame"
+          },
+          "animate": "Ashvatthama stands breathing, dust shifting on his shoulders, eyes moving right; behind him Krishna lifts his open hand slowly, cloth and feather stirring, the Ganga glinting, grass bending. The camera pushes brisk in on the gem until its red-amber glint fills the frame, then opens on the same gem on his torchlit forehead (painting 2). One continuous shot.",
+          "move": "push",
+          "location": "hindu/ganga-bank",
+          "handover": "continuous",
+          "handoverReason": "the take carries on: the gem on his forehead is the same gem in the raid that follows"
+        }
+      }
+    },
+    {
+      "id": "camp",
+      "narration": "Ashvatthama kills Draupadi's sons in the sleeping camp. Draupadi vows to die unless the gem he was born with is brought to her.",
+      "durationSec": 9.3,
+      "source": "P2 (re-hook): he enters the sleeping camp by night and cuts down Draupadi's sons; she sits in praya, a vow unto death, until the gem born with him is brought to her — [S1 10.8.3, 10.8.11-10.8.12, 10.11.4-10.11.6]",
+      "visual": {
+        "type": "painting",
+        "title": "ASHVATTHAMA",
+        "caption": "DRONA'S SON",
+        "snap": {
+          "word": "kills",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-raid",
+          "brief": "Bronze-gold night in the Pandava camp (the text has him enter 'by a spot where there was no door', 10.8.3; silk tents, cots and torches are design choices; a one-off place, no location sheet). Close and low-lit: Ashvatthama in the left foreground, his face large and lit by torchlight from the right, three-quarter view looking right: the same lean hard-featured man of about forty, medium olive-brown skin grey with dust, black topknot, short black beard, lips drawn back in a snarl; on his forehead the gem catches the torch (the match from painting 1: same smooth oval, red-amber, flush in unbroken skin). He wears a black silk battle dhoti with a ruby-red border and a studded iron belt, bare chest grey with dust (never blood: violence by its moment, not its wound). In his right hand a gold-decked celestial sword raised high; on his left arm a bright round shield painted with many pale crescent moons ('a bright shield with a thousand moons', 10.8.12). Behind him the camp: tents of dark red and indigo cloth, rows of cots with sleeping warriors in blankets, a torch in an iron stand at each tent mouth, smoke drifting. In the middle distance three young princes, Draupadi's sons, risen from their beds in white night dress with bows drawn and arrows loosed at him, faces alarmed and defiant (10.8.11; the text names Prativindhya, Sutasoma and Shatanika; their looks are design choices, young, clean-shaven, none resembling Ashvatthama). No bodies, no blood, no wound. Faces above the bottom fifth, which holds only torn bedding and earth; the top fifth stays dark tent roofs and sky for the label. Fact: Ashvatthama enters the sleeping camp by night [S1 10.8.3]; with his sword he cuts down the sons of Draupadi, Prativindhya and Sutasoma [S1 10.8.11-10.8.12]; Draupadi sits in praya, having heard he has a gem on his head, born with him [S1 10.11.4-10.11.6]. Flags: the re-hook's vow (Draupadi in praya) is not painted: the picture is the raid, with the gem visible as its thread; Dhrishtadyumna's killing is left out (fact sheet story 1). Design choices: the camp, the torches, the princes' dress and looks, the shield's moons. Object rule: the sword stays in his right hand and the shield on his left arm; only flames, smoke, sparks, cloth, hair and arrows in flight move.",
+          "figures": [
+            "Ashvatthama"
+          ],
+          "wear": {
+            "Ashvatthama": [
+              "gem-forehead",
+              "sword-celestial-gold",
+              "shield-thousand-moons",
+              "hindu/dhoti-black-battle",
+              "hindu/belt-iron-studded"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "animate": "Ashvatthama charges, sword high and shield forward, torch flames streaming; the young princes loose arrows and cry out, sleepers stir and wake, tent cloth, smoke and sparks move. The camera pulls back brisk from his face and gem, out and up over the camp until the tents lie below like a map. One continuous shot.",
+          "move": "pull-back",
+          "handover": "quick",
+          "handoverReason": "a jump in place and time: the night camp, then Bhima's chase to the Ganga (10.11.8, 10.13.3); a breath after the killing"
+        }
+      }
+    },
+    {
+      "id": "ganga",
+      "narration": "Bhima chases him to the Ganga. Ashvatthama turns a blade of grass into a celestial weapon. Arjuna answers with his own.",
+      "durationSec": 8.5,
+      "source": "P3: Bhima races after him to the bank of the Ganga; he turns a blade of grass into a celestial weapon; Arjuna answers with his own — [S1 10.11.8, 10.13.3-10.13.4, 10.14.2]",
+      "visual": {
+        "type": "painting",
+        "title": "THE GANGA",
+        "snap": {
+          "word": "turns",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-grass",
+          "brief": "Bronze-gold morning on the bank of the Ganga, the moment he looses the grass weapon (10.13.3-10.13.4). A wide, slightly high view from the bank, composed for a crane-down: the whole bank readable, with Ashvatthama in the lower middle, clear and large enough to read his face and raised arm. He has risen from his seat in the sand, grey with dust, in a kusha-grass cloth with clarified butter gleaming on his chest and arms, the gem on his forehead; his face is agitated, he thinks his hour has come (10.13.4); his left hand holds a single long blade of grass above his head, which has flared into a spear of white-gold fire, flames born in it licking upward, his right arm flung out at the intruders. At the left, Bhima's gold-adorned war car slews to a stop at the sand, two white horses rearing, a young charioteer (the text names Nakula as his charioteer, 10.11.8; no sheet) hauling the reins; Bhima, huge and broad-shouldered, stands in the car with his bow drawn and an arrow on the string, face grim ('Wait, wait!', 10.13.3), ruddy brown skin, black beard. At the far right a second gold car with a Garuda banner (10.13.1): Krishna at the reins, calm and small, and Arjuna stepping down onto the sand with his bow in hand and his eyes on the fire (10.14.2), a young prince with light-brown skin, clean-shaven, long black hair knotted half up. At the back by the water, small and still, Vyasa and a few rishis sit as they were (10.13.3). The fire of the grass weapon is the brightest thing. The top fifth stays pale morning sky for the label; the bottom fifth holds only sand and grass. Fact: Bhima, in his gold-adorned car, races after Ashvatthama's track and finds him on the bank of the Ganga, beside Vyasa, covered with dust, in kusha grass, smeared with clarified butter [S1 10.11.8, 10.13.3]; he takes a blade of grass in his left hand and makes it a celestial weapon, loosed 'For the destruction of the Pandavas' [S1 10.13.4]; Arjuna alights with his bow and answers with his own [S1 10.14.2]. Flags: the text has Bhima in a car with Nakula, not on foot; Yudhishthira also rode with Krishna (not shown). Design choices: everyone's looks and dress, the morning, the horses' colour. Object rule: the grass blade stays in his raised hand, the bows stay in their holders' hands; only flames, dust, reins, cloth and the horses move.",
+          "figures": [
+            "Ashvatthama",
+            "Bhima",
+            "Arjuna",
+            "Krishna",
+            "Vyasa"
+          ],
+          "wear": {
+            "Ashvatthama": [
+              "gem-forehead",
+              "hindu/garment-kusha-grass"
+            ],
+            "Bhima": [
+              "hindu/dhoti-rust-red",
+              "hindu/belt-iron-studded",
+              "hindu/bow-black-horn"
+            ],
+            "Arjuna": [
+              "hindu/dhoti-indigo-short",
+              "hindu/cuirass-bronze-scale",
+              "hindu/armlet-gold-plain",
+              "hindu/bow-and-quiver"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-yellow-silk",
+              "hindu/upper-cloth-yellow-silk"
+            ],
+            "Vyasa": [
+              "hindu/dhoti-ochre",
+              "hindu/deerskin-spotted",
+              "hindu/rudraksha-mala"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the flames born in the blade of grass swell until fire fills the whole frame",
+            "to": "Painting 4 opens inside the same fire, parted by two dark standing sages with a sphere of flame on either side"
+          },
+          "animate": "Ashvatthama rises, the blade of grass flaring into white-gold fire in his raised hand; Bhima's car slews to a halt, horses rearing, dust flying; Arjuna steps down, bow ready; the rishis sit still. The camera cranes down brisk from the high bank to Ashvatthama, then the flames swell and fill the frame, clearing onto two blazing spheres (painting 4). One continuous shot.",
+          "move": "crane-down",
+          "location": "hindu/ganga-bank",
+          "handover": "continuous",
+          "handoverReason": "the take carries on: the same bank, the same instant; the grass fire becomes the two blazing weapons"
+        }
+      }
+    },
+    {
+      "id": "between",
+      "narration": "Vyasa stands between the weapons. Arjuna withdraws his. Ashvatthama cannot.",
+      "durationSec": 4.3,
+      "source": "P4 (reversal): the two sages stand between the two blazing weapons; Arjuna withdraws his, Ashvatthama cannot withdraw his — [S1 10.14.3-10.14.4, 10.15.1-10.15.3]",
+      "visual": {
+        "type": "painting",
+        "title": "NARADA",
+        "caption": "BESIDE VYASA",
+        "snap": {
+          "word": "cannot",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-between",
+          "brief": "Bronze-gold, the same bank, the reversal (10.14.3-10.15.3). Seen from low: the camera near the ground at the water's edge, medium-wide, looking up at the two sages, composed for a low-angle push (the video's hero move). Centre: Vyasa and Narada stand side by side between two huge spheres of fire, each sage 'like a blazing fire' (10.14.4), their robes and hair edged in firelight, hands raised calmly. Vyasa: old, dark-complexioned, matted white hair and a long white beard, ochre dhoti, a spotted deerskin over one shoulder, rudraksha beads. Narada: lean, light-brown skin, white topknot and short white beard, ivory silk dhoti and cream silk upper cloth, crystal prayer beads; no sheet, described in full, neither resembling the other. At the left, the weapon of Ashvatthama: a sphere of roaring white-gold flame the height of the trees, undiminished, flames streaming; at the lower left Ashvatthama small and dust-grey on the sand, kusha-grass cloth, the gem on his forehead, one arm lifted toward his weapon, his face cheerless and helpless (10.15.3). At the right the weapon of Arjuna: a sphere of flame already drawing inward and dwindling to a point of light; at the lower right Arjuna, bow in his left hand, his hands joined before the sages (10.15.1), head bowed, light-brown skin, clean-shaven, long black hair half-knotted. Dust, embers and flying leaves in the air; the earth shakes (10.14.3). The sages' faces above the bottom fifth, which holds only sand and stones; the top fifth stays fire-lit sky for the label. Fact: Narada and Vyasa stand between the two blazing weapons [S1 10.14.3-10.14.4]; Arjuna joins his hands, then withdraws his weapon, which only a brahmachari can do [S1 10.15.1-10.15.2]; Ashvatthama, seeing the two sages, cannot withdraw his [S1 10.15.3]. Flags: the thunder and meteors are in the text but not in the voice; Narada does not appear in the voice. Design choices: the sages' looks, the spheres' size, the angle. Object rule: Arjuna's bow stays in his left hand; the spheres are the only weapons in the air; only flames, embers, dust, cloth and hair move.",
+          "figures": [
+            "Vyasa",
+            "Narada",
+            "Ashvatthama",
+            "Arjuna"
+          ],
+          "wear": {
+            "Vyasa": [
+              "hindu/dhoti-ochre",
+              "hindu/deerskin-spotted",
+              "hindu/rudraksha-mala"
+            ],
+            "Narada": [
+              "hindu/dhoti-ivory-silk",
+              "hindu/upper-cloth-cream-silk",
+              "hindu/crystal-beads"
+            ],
+            "Ashvatthama": [
+              "gem-forehead",
+              "hindu/garment-kusha-grass"
+            ],
+            "Arjuna": [
+              "hindu/dhoti-indigo-short",
+              "hindu/cuirass-bronze-scale",
+              "hindu/armlet-gold-plain",
+              "hindu/bow-and-quiver"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "swing",
+            "from": "Vyasa's raised right arm and open hand swing across the lens like a wipe, the dark forearm filling the whole frame, and clear",
+            "to": "Painting 5 opens with Vyasa's raised hand, palm out, large in the left foreground, Ashvatthama's bowed figure behind it"
+          },
+          "animate": "Two spheres of fire blaze either side of the sages, flames roaring, the earth shaking, dust and embers streaming. Arjuna, hands joined, draws his sphere in until it dwindles; Ashvatthama strains and his sphere stays. From low, the camera pushes up between the sages until Vyasa's raised arm swings across the lens, then clears (painting 5). One continuous shot.",
+          "move": "low-angle-push",
+          "heroMove": true,
+          "location": "hindu/ganga-bank",
+          "handover": "continuous",
+          "handoverReason": "the same instant: the sages' standing between the weapons leads straight into Vyasa's demand"
+        }
+      }
+    },
+    {
+      "id": "gem",
+      "narration": "Give up the gem, Vyasa says, and keep your life. The gem guards its wearer from weapons, disease and hunger. He hands it over.",
+      "durationSec": 9.7,
+      "source": "P5: Vyasa tells him to give up the gem and the Pandavas will grant him his life (paraphrase); he says it guards its wearer from weapons, disease and hunger, yet makes it over — [S1 10.15.5-10.15.6, 10.16.6]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "hands",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-gem",
+          "brief": "Bronze-gold afternoon, the same bank, the offer (10.15.5-10.15.6). Medium shot at eye level. At the left foreground Vyasa's raised right hand, large, palm out and open, the dark forearm and ochre sleeve-less shoulder behind it (the match from painting 4); behind the hand Vyasa himself, standing, old and dark-complexioned, matted white hair, long white beard, ochre dhoti, spotted deerskin over one shoulder, rudraksha beads, his face grave and kind, speaking to Ashvatthama. At centre-right Ashvatthama stands with head bowed, shoulders low, face grey with dust and cheerless (10.15.3), black topknot and short beard, kusha-grass cloth, the forehead in shadow under his dust-matted hair; his right arm is stretched out toward the sage, hand open and palm up, and in the palm lies the gem, the smooth red-amber oval, glinting in the low sun (painting 1's gem; 'Here is this gem. Here is myself', 10.15.6); his left hand hangs at his side. At the right edge Bhima, huge, ruddy brown skin, black beard, rust-red dhoti and iron-studded belt, his bow lowered in his left hand, jaw set, eyes on the gem (he is the one who carries it back to Draupadi, 10.16.8: not shown). Behind them the Ganga, flat and bright; high over the far bank, small and dull, the sphere of Ashvatthama's weapon still hangs, red-gold and smouldering (10.15.3: he cannot withdraw it). The gem and the open palm are readable in the middle band; faces above the bottom fifth, which holds only sand and reeds; the top fifth stays sky. Fact: Vyasa tells him to give up the gem on his head and the Pandavas will grant him his life [S1 10.15.5]; he says it guards its wearer from weapons, disease and hunger, and still says 'Here is this gem. Here is myself' [S1 10.15.6]; having made over his gem to the Pandavas he goes [S1 10.16.6]. Flags: the text puts the physical handing over at 10.16.6, after the curse; the script puts it before the oath and the curse (P5), so this painting shows the offer, and the gem in painting 1 is the gem still on him; his forehead is kept in shadow, never an open wound (the text names none). Design choices: the gem's colour and size, the poses, the light. Object rule: the gem lies in his open palm and stays there; Vyasa's hand stays raised; only cloth, hair, reeds, river light and the dull sphere's embers move.",
+          "figures": [
+            "Vyasa",
+            "Ashvatthama",
+            "Bhima"
+          ],
+          "wear": {
+            "Vyasa": [
+              "hindu/dhoti-ochre",
+              "hindu/deerskin-spotted",
+              "hindu/rudraksha-mala"
+            ],
+            "Ashvatthama": [
+              "gem-forehead",
+              "hindu/garment-kusha-grass"
+            ],
+            "Bhima": [
+              "hindu/dhoti-rust-red",
+              "hindu/belt-iron-studded",
+              "hindu/bow-black-horn"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "shape",
+            "from": "the camera pushes past Vyasa's hand into Ashvatthama's open palm until the smooth red-amber gem fills the frame as one round shape",
+            "to": "Painting 6 opens on the low sun, one round red-amber disc over the river, large in the middle of the frame between two faces"
+          },
+          "animate": "Vyasa's raised hand holds steady; Ashvatthama, head bowed, breathes hard and holds out his palm, the gem glinting; Bhima's jaw tightens; river light, reeds and the dull sphere of fire overhead flicker. The camera pushes brisk past Vyasa's hand into the gem until its red-amber curve fills the frame, then opens on the low sun (painting 6). One continuous shot.",
+          "move": "push",
+          "location": "hindu/ganga-bank",
+          "handover": "continuous",
+          "handoverReason": "the take carries on: same bank and speakers; the gem becomes the sun disc over his oath"
+        }
+      }
+    },
+    {
+      "id": "oath",
+      "narration": "Ashvatthama swears his weapon will fall on the unborn Parikshit.",
+      "durationSec": 4.3,
+      "source": "P6: when Krishna says the child will be born, he swears his weapon will fall on the unborn Parikshit — [S1 10.16.1]",
+      "visual": {
+        "type": "painting",
+        "title": "PARIKSHIT",
+        "caption": "STILL UNBORN",
+        "snap": {
+          "word": "swears",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-oath",
+          "brief": "Bronze-gold low sun over the Ganga, the oath (10.16.1). Medium close, camera low, two faces in profile facing each other across the frame with room for a short arc. At the left Ashvatthama, furious, teeth bared, black topknot and short beard, kusha-grass cloth, his forehead in shadow under dust-matted hair (no gem shown, no wound), his right arm flung out, forefinger jabbing at Krishna: 'this weapon of mine shall fall on the foetus' (10.16.1). At the right Krishna, calm, deep blue skin, clean-shaven, black topknot with an upright peacock feather, yellow silk dhoti and upper cloth, a gentle certain look ('with a cheerful heart', 10.16.1: a faint calm smile, never mocking), his left hand open and lowered. Between and behind their faces the low sun: one round red-amber disc over the river, large in the middle of the frame (the match from painting 5's gem). Small along the bank far behind, Vyasa and a few rishis still seated by the water. Faces above the bottom fifth, which holds only sand and grass; the top fifth stays sunlit sky for the label. Fact: Krishna says a son called Parikshit will still be born to Arjuna's daughter-in-law, Virata's daughter; Ashvatthama answers in wrath that his weapon will fall on the child in her womb [S1 10.16.1]. Flags: Virata's daughter does not appear; the unborn child is only named by the label; Krishna's cheerful heart is the text's, the smile's size is a design choice. Design choices: the sun disc, the poses, the framing. Object rule: nothing is held; only cloth, hair, feather, reeds and river light move.",
+          "figures": [
+            "Ashvatthama",
+            "Krishna"
+          ],
+          "wear": {
+            "Ashvatthama": [
+              "hindu/garment-kusha-grass"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-yellow-silk",
+              "hindu/upper-cloth-yellow-silk"
+            ]
+          },
+          "clip": true,
+          "transition": "doorway",
+          "bridge": {
+            "kind": "cloth",
+            "from": "Krishna lifts his hand and his yellow silk upper cloth swings across the lens, its gold weave filling the whole frame",
+            "to": "Painting 7 opens as the golden cloth clears from above onto a straight-down view of the bank at dusk, a lone figure small on a dusty track"
+          },
+          "animate": "Ashvatthama thrusts his arm and finger at Krishna, chest heaving, cloth and hair whipping; Krishna stands calm, his cloth and peacock feather stirring; the low sun burns, river light ripples, reeds sway. The camera arcs about 40 degrees around them, then Krishna lifts his hand and his yellow cloth swings across the lens and fills the frame (painting 7). One continuous shot.",
+          "move": "short-arc",
+          "location": "hindu/ganga-bank",
+          "handover": "continuous",
+          "handoverReason": "the same instant: the oath is answered at once by the curse"
+        }
+      }
+    },
+    {
+      "id": "walk",
+      "narration": "Krishna curses him: alone, speaking to no one, smelling of pus and blood. He carries every disease. His long walk begins the day",
+      "durationSec": 9.3,
+      "source": "P7 (send line, loop): Krishna curses him to wander alone, unable to speak with anyone, with the stench of pus and blood and the weight of all diseases; the walk begins the day of the curse; the loop runs into the hook — [S1 10.16.2, 10.16.6]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "disease",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-walk",
+          "brief": "Bronze-gold dusk, the bank of the Ganga and its forest edge, the payoff and the send line (10.16.2-10.16.6). Seen from overhead, straight down: a wide high view, composed for an overhead drift (fate looking down; no spiral). At the left of the frame the pale river and its sandy bank, where Krishna (small, yellow silk, deep blue skin, a peacock feather in his topknot) stands with his right hand just lowered after the curse, the Pandavas and the sages gathered in a still group beside him, tiny, none following. A narrow dusty track leads from the group across the bank, curving toward the right and out onto grey, dreary moorland at the frame's edge, where a dark forest begins (the curse: 'inaccessible forests and dreary moors shall be thy abode', 10.16.2). On the track, small and alone, Ashvatthama walks away, shoulders bowed, head down, in the dust-grey kusha-grass cloth, his long shadow stretched across the sand; no gem shown, nothing in his hands (he went 'cheerlessly' to the forest, 10.16.6). The track and the lone walker are the clearest things in the frame; the bottom fifth holds only moorland and reeds. The painting must be reachable from painting 6's sweep of golden cloth and loop into painting 1 (his face and the gem) through blown dust. Fact: Krishna curses him to wander the earth for 3,000 years, alone and unable to talk with anyone, with a stench of pus and blood and the weight of all diseases [S1 10.16.2]; having made over his gem he goes, cheerless, to the forest [S1 10.16.6]. Flags: the text shows no 'stench' or sickness in a picture, only the words; the picture shows what the text gives, the lone walk into forest and moor; the gem guarded him from disease (10.15.6) and is now not on him. Design choices: the overhead view, the dusk, the track, the moor. Object rule: nothing is held; only dust, reeds, river light, cloth and his shadow move.",
+          "figures": [
+            "Ashvatthama",
+            "Krishna"
+          ],
+          "wear": {
+            "Ashvatthama": [
+              "hindu/garment-kusha-grass"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-yellow-silk",
+              "hindu/upper-cloth-yellow-silk"
+            ]
+          },
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "grade-ash",
+          "bridge": {
+            "kind": "element",
+            "from": "dust and ash-grey grass seeds lifted by the wind off the track fill the whole frame",
+            "to": "take 1's first frame: Ashvatthama's face large in the frame, the gem on his forehead catching the late sun, Krishna soft behind him"
+          },
+          "animate": "Ashvatthama walks on along the track, shoulders bowed, cloth stirring; at the bank Krishna's hand lowers, the Pandavas and sages stand still, river light ripples, reeds bend, dust drifts. From overhead, the camera drifts brisk down as the dusk deepens, until wind-blown dust fills the frame and clears onto take 1's first frame (the loop). One continuous shot.",
+          "move": "overhead",
+          "location": "hindu/ganga-bank",
+          "handover": "continuous",
+          "handoverReason": "the loop: the last take lands on the first frame, the hook"
+        }
+      }
+    }
+  ],
+  "wardrobe": {
+    "make": [
+      {
+        "ref": "hindu/garment-kusha-grass",
+        "folder": "clothing",
+        "description": "A rough knee-length wrap and shoulder cloth woven of dry pale-green and straw-coloured kusha grass blades, coarse and scratchy, ragged at the hem, worn by an ascetic",
+        "basis": "[S1 10.13.3] Ashvatthama on the bank, 'attired in a piece of cloth made of kusha grass'; the weave and colour are design choices"
+      },
+      {
+        "ref": "gem-forehead",
+        "for": "Ashvatthama",
+        "folder": "jewellery",
+        "description": "A smooth polished oval gem about the size of a thumb's top joint, deep red-amber with a warm inner glow, shown alone with no setting, chain or band (it grows from the forehead; it is never shown on a wound)",
+        "basis": "[S1 10.11.6] 'a gem on his head, born with him'; its colour, size and shape are not stated: design choice"
+      },
+      {
+        "ref": "sword-celestial-gold",
+        "for": "Ashvatthama",
+        "folder": "weapons",
+        "description": "A massive straight double-edged sword with a broad bright blade, a gold-decked hilt and guard with fine gold inlay along the blade's spine, a round gold pommel; drawn, no scabbard",
+        "basis": "[S1 10.8.12] 'his massive and celestial sword decked with gold'; the hilt shape is a design choice"
+      },
+      {
+        "ref": "shield-thousand-moons",
+        "for": "Ashvatthama",
+        "folder": "weapons",
+        "description": "A large round bright steel shield with a raised gold rim, its face painted with many small pale crescent moons in rows, an arm strap on the back",
+        "basis": "[S1 10.8.12] 'his bright shield with a 1,000 moons'; the crescent pattern and rim are design choices"
+      }
+    ]
+  },
+  "locations": {
+    "make": [
+      {
+        "ref": "hindu/ganga-bank",
+        "name": "Ganga bank",
+        "description": "A broad bank of the Ganga in daylight: a wide, slow, pale-green river with a low, forested far shore; at the water's edge a gently sloping shelf of pale sand and flat grey stones, tufts of tall reed and kusha grass along the waterline, then drier sand running back to a few scattered sal and banyan trees; a narrow dusty track runs along the bank toward a darker forest edge on one side and dry grey moorland on the other. No buildings, no huts, no boats, no people or animals.",
+        "basis": "[S1 10.13.3] the bank of the river brought down by Bhagiratha (the Ganga), Vyasa sitting near the edge of the water among rishis; the text gives no layout, trees, sand or track: design choices (the forest and moors come from the curse, 10.16.2)"
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "after": "camp",
+      "sec": 2.5,
+      "motion": "overhead lift out of the camp: the camera rises through drifting torch smoke over the dark tents, the plain sliding away toward a pale river at dawn, a chariot's dust trail along its bank; no faces, no figure in focus",
+      "reason": "the place and time change: the sleeping camp at night, then Bhima's chase to the Ganga bank (10.11.8, 10.13.3); a breath after the killing"
+    }
+  ]
+}

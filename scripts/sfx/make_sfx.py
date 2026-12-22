@@ -1,4 +1,9 @@
-"""The sound-effects library (owner, 2026-12-09): ambience beds and one-shot sounds for the actions and movements in
+"""Since 2026-12-21 (owner) this makes NO sounds: every sound in the library is our own ElevenLabs generation
+(sfx-sources/library-plan.json, scripts/sfx/fetch_generated.py and build_library.py; sfx-sources/adopted.json), and
+running this only rewrites renderer/public/sfx/catalog.json from adopted.json. The synthesizers below are kept for the
+record; they no longer run. The original description follows.
+
+The sound-effects library (owner, 2026-12-09): ambience beds and one-shot sounds for the actions and movements in
 the pictures (rain, wind, fire, a river, a pitcher filling, a bow drawn and released, thunder...). Every sound is
 synthesized here in code (noise shaping, resonators, plucked strings, bubbles), so the library is our own work, like
 the tabla hits in make_fusion.py: no recordings, no downloads, no credits.
@@ -775,9 +780,20 @@ def main() -> None:
     ap.add_argument("--force", action="store_true", help="remake the named sounds (the old file is moved to archive/sfx-old/)")
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
-    if a.list:
-        for sid, (_, loop_sec, what, use, _t) in LIB.items():
-            print(f"{sid:14} {'bed ' + str(loop_sec) + 's' if loop_sec else 'one-shot':9} {what} | {use}")
+    if a.list:  # the whole catalog, one line per sound (family) with each version's character (owner, 2026-12-21)
+        cat = json.loads((OUT / "catalog.json").read_text(encoding="utf-8"))["sounds"]
+        fams: dict[str, list] = {}
+        for sid, e in cat.items():
+            if "do not pick" in e.get("what", ""):
+                continue
+            fams.setdefault(e.get("family") or sid, []).append((sid, e))
+        for fam, vs in sorted(fams.items(), key=lambda kv: ((kv[1][0][1].get("tags") or ["~"])[0], kv[0])):
+            e0 = dict(vs)[fam] if fam in dict(vs) else vs[0][1]
+            kind = f"bed {e0.get('seconds', 0):.0f}s" if e0.get("loop") else "one-shot"
+            ver = "; ".join(f"{sid} {'/'.join((e.get('character') or {}).get('words', [])) or '-'}" for sid, e in vs)
+            what = e0.get("what", "").replace(" (generated)", "")
+            use = f" | {e0['use']}" if e0.get("use") else ""
+            print(f"{fam:18} {kind:9} {what}{use}  [{ver}]")
         return
     rec = adopted()
     bad = [i for i in a.ids if i not in LIB and i not in rec]
@@ -792,6 +808,8 @@ def main() -> None:
     for sid in a.ids or LIB:
         if sid in rec:
             continue
+        print(f"skip {sid}: sounds are no longer made in code (owner, 2026-12-21); make it with ElevenLabs")
+        continue
         path = OUT / f"{sid}.wav"
         if path.exists():
             if not a.force:
