@@ -19,6 +19,8 @@ tools/
 .claude/settings.local.json
 .secrets/
 ui/state/
+# pipeline proposals from Studio's fix runs (docs/prd-in-app-fixes.md): applied ones are in the real files
+proposals/
 ui/dist/
 _incoming/
 .DS_Store
@@ -67,3 +69,5 @@ niches/*/video/originals/
 # GitHub release "sleipnir-reference"; unzip at the project root to restore. Text stays here.
 !storyboards/sleipnir.voiced.storyboard.json
 !storyboards/sleipnir.voice-report.md
+# Local secrets written by `elevenlabs onboard`
+/.env

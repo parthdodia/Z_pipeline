@@ -103,7 +103,7 @@ const framing = (it: Item, p: number) => {
   return { z, c };
 };
 
-const ClipLayer = ({ it, t, opacity, p }: { it: Item; t: number; opacity: number; p: number }) => {
+const ClipLayer = ({ it, t, opacity, p, bright = 1 }: { it: Item; t: number; opacity: number; p: number; bright?: number }) => {
   const { fps } = useVideoConfig();
   const srcF = (it.from + Math.min(it.len, Math.max(0, t))) * CLIP_FPS, f0 = Math.floor(srcF), blend = srcF - f0;
   const lastF = Math.floor((it.from + it.len) * CLIP_FPS);
@@ -112,7 +112,7 @@ const ClipLayer = ({ it, t, opacity, p }: { it: Item; t: number; opacity: number
   const xf = `translate(${(0.5 - c[0]) * z * 100}%, ${(0.5 - c[1]) * z * 100}%) scale(${z})`;
   const video = <OffthreadVideo src={staticFile(it.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />;
   return (
-    <AbsoluteFill style={{ opacity }}>
+    <AbsoluteFill style={{ opacity, filter: Math.abs(bright - 1) > 0.002 ? `brightness(${bright.toFixed(3)})` : undefined }}>
       <AbsoluteFill style={{ transform: xf }}>
         <Freeze frame={at(f0)}>{video}</Freeze>
         {blend > 0.02 && f0 < lastF && (
@@ -182,15 +182,20 @@ export const OneTakeTrack = ({ items, theme }: { items: Item[]; theme: Theme }) 
 // `blend` seconds (match_takes writes 0.5) while this one keeps playing under it: a superimposed hand-over.
 // Used when two scenes in a row share a clip file; videos with a clip per painting keep the OneTakeTrack above.
 
-/** A cut between takes is blended over this many frames: invisible where the frames match, a quick soften where not. */
-const CUT_BLEND = 4;
+/** A cut between takes with no `blend` of its own fades over this many seconds (owner, 2026-12-21: 4 frames popped
+ * when the joins were not re-timed; docs/seamless-joins.md). Also the threshold for the loop's fade-in. */
+const CUT_BLEND_SEC = 0.5;
+/** After the fade the incoming take's brightness (`tone`) keeps easing to its own for this long. */
+const TONE_TAIL_SEC = 0.5;
 
 type Take = {
   src: string; clipSec: number;
   /** knots: composition frames (the take's scene boundaries) and the file times shown there */
   xs: number[]; ys: number[]; ms: number[];
-  /** frames this take fades in over the one before (its first scene's `blend`, default CUT_BLEND) */
+  /** frames this take fades in over the one before (its first scene's `blend`, default CUT_BLEND_SEC; 0 at a hard cut) */
   blendF: number;
+  /** its brightness at the start of the fade (first scene's `tone`), easing to 1; 1 when unset */
+  tone: number;
 };
 
 /** Fritsch-Carlson slopes: a monotone cubic through the knots (smooth speed, never running backwards). */
@@ -217,6 +222,34 @@ const fileTime = (tk: Take, g: number) => {
   return (2 * t3 - 3 * t2 + 1) * ys[k] + (t3 - 2 * t2 + t) * h * ms[k] + (-2 * t3 + 3 * t2) * ys[k + 1] + (t3 - t2) * h * ms[k + 1];
 };
 
+/** Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): the frames each one plays over, from the
+ * voiced storyboard's `transitions` (the last `sec` of its `after` scene, the pause make_voice.py added). */
+export type TransitionItem = { S: number; E: number; src?: string; clipSec: number; rate: number; next: number };
+
+const transitionFrames = (sb: Storyboard, fps: number) => {
+  const m = new Map<string, number>();
+  for (const t of sb.transitions ?? []) if (t.after && t.sec > 0) m.set(t.after, Math.round(t.sec * fps));
+  // never after the last scene: the loop stays continuous
+  const last = sb.scenes.at(-1)?.id;
+  if (last) m.delete(last);
+  return m;
+};
+
+export const transitionSchedule = (sb: Storyboard, fps: number): TransitionItem[] => {
+  const tf = transitionFrames(sb, fps);
+  if (!tf.size) return [];
+  const out: TransitionItem[] = [];
+  let at = 0;
+  sb.scenes.forEach((s, k) => {
+    at += sceneFrames(s, fps);
+    const len = tf.get(s.id);
+    if (!len) return;
+    const t = sb.transitions!.find((x) => x.after === s.id)!;
+    out.push({ S: at - len, E: at, src: t.src, clipSec: t.clipSec ?? 5, rate: t.rate ?? 2, next: k + 1 });
+  });
+  return out;
+};
+
 export const takeSchedule = (sb: Storyboard, fps: number): Take[] | null => {
   const sc = sb.scenes;
   if (sc.length < 2) return null;
@@ -225,24 +258,47 @@ export const takeSchedule = (sb: Storyboard, fps: number): Take[] | null => {
   if (!sc.some((s, k) => k > 0 && clip(s)!.src === clip(sc[k - 1])!.src)) return null;
   const T: number[] = [0];
   sc.forEach((s) => T.push(T[T.length - 1] + sceneFrames(s, fps)));
+  // a scene followed by a quick transition: its take ends where its narration ends (the transition plays the rest)
+  const tf = transitionFrames(sb, fps);
+  const endOf = (k: number) => T[k + 1] - (tf.get(sc[k].id) ?? 0);
   const takes: Take[] = [];
   sc.forEach((s, k) => {
     const v = clip(s)!;
     const cur = takes.at(-1);
     if (cur && k > 0 && clip(sc[k - 1])!.src === v.src) {
-      cur.xs.push(T[k + 1]); cur.ys.push(v.seam!);
+      cur.xs.push(endOf(k)); cur.ys.push(v.seam!);
     } else {
-      const blendF = typeof v.blend === "number" ? Math.max(1, Math.round(v.blend * fps)) : CUT_BLEND;
-      takes.push({ src: v.src!, clipSec: v.clipSec!, xs: [T[k], T[k + 1]], ys: [Math.max(0, v.from ?? 0), v.seam!], ms: [], blendF });
+      // a hard cut (owner, 2026-12-19; niche format.hardCuts): the take switches in on its scene's first frame, no fade;
+      // after a quick transition (owner, 2026-12-21) the same: the transition landed on this take's first frame
+      const afterTransition = k > 0 && tf.has(sc[k - 1].id);
+      const blendF = (v.cut || afterTransition) && k > 0 ? 0 : Math.max(1, Math.round((typeof v.blend === "number" ? v.blend : CUT_BLEND_SEC) * fps));
+      const tone = typeof v.tone === "number" && !v.cut && !afterTransition ? Math.min(1.6, Math.max(0.6, v.tone)) : 1;
+      takes.push({ src: v.src!, clipSec: v.clipSec!, xs: [T[k], endOf(k)], ys: [Math.max(0, v.from ?? 0), v.seam!], ms: [], blendF, tone });
     }
   });
   takes.forEach((tk) => { tk.ms = monotoneSlopes(tk.xs, tk.ys); });
   return takes;
 };
 
-export const TakeTrack = ({ takes, theme }: { takes: Take[]; theme: Theme }) => {
+export const TakeTrack = ({ takes, theme, transitions = [] }: { takes: Take[]; theme: Theme; transitions?: TransitionItem[] }) => {
   const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const layers: React.ReactNode[] = [];
+  // quick transitions (owner, 2026-12-21): cut in at their start, played at their rate, landing on the next take's first
+  // frame; a transition with no clip yet shows the next take's first frame (a placeholder)
+  for (const tr of transitions) {
+    if (f < tr.S || f >= tr.E) continue;
+    if (tr.src) {
+      const t = Math.min(tr.clipSec - 0.06, ((f - tr.S) / fps) * tr.rate);
+      const it: Item = { src: tr.src, lead: "", dolly: { x: 0.5, y: 0.5 }, from: 0, len: tr.clipSec - 0.06, seam: 0, rate: 1, S: tr.S, E: tr.E, H0: 0, H1: 0, amp: 0 };
+      return <AbsoluteFill style={{ backgroundColor: theme.background, overflow: "hidden" }}><ClipLayer it={it} t={t} opacity={1} p={0} /></AbsoluteFill>;
+    }
+    const nx = takes.find((tk) => tk.xs[0] === tr.E);
+    if (nx) {
+      const it: Item = { src: nx.src, lead: "", dolly: { x: 0.5, y: 0.5 }, from: 0, len: nx.clipSec - 0.06, seam: 0, rate: 1, S: tr.S, E: tr.E, H0: 0, H1: 0, amp: 0 };
+      return <AbsoluteFill style={{ backgroundColor: theme.background, overflow: "hidden" }}><ClipLayer it={it} t={nx.ys[0]} opacity={1} p={0} /></AbsoluteFill>;
+    }
+  }
   takes.forEach((tk, k) => {
     const start = tk.xs[0], end = tk.xs[tk.xs.length - 1];
     // drawn over its own scenes, and on under the next take for the blend (not past the video's end: the loop
@@ -250,19 +306,25 @@ export const TakeTrack = ({ takes, theme }: { takes: Take[]; theme: Theme }) => 
     const until = k === takes.length - 1 ? end : end + takes[k + 1].blendF;
     if (f < start || f >= until) return;
     const t = Math.min(tk.clipSec - 0.06, Math.max(0, fileTime(tk, f)));
-    const opacity = k === 0 ? 1 : interpolate(f, [start, start + tk.blendF], [0, 1], clamp);
+    const opacity = k === 0 || tk.blendF === 0 ? 1 : interpolate(f, [start, start + tk.blendF], [0, 1], clamp);
+    // the brightness match (owner, 2026-12-21): the incoming take starts at the outgoing landing's brightness and
+    // eases to its own over the fade and half a second more (take 1 at frame 0 is always at its own)
+    const tailF = Math.round(TONE_TAIL_SEC * fps);
+    const bright = k === 0 || tk.tone === 1 ? 1 : interpolate(f, [start, start + tk.blendF + tailF], [tk.tone, 1], { ...clamp, easing: (x) => 0.5 - 0.5 * Math.cos(Math.PI * x) });
     const it: Item = { src: tk.src, lead: "", dolly: { x: 0.5, y: 0.5 }, from: 0, len: tk.clipSec - 0.06, seam: 0, rate: 1, S: start, E: end, H0: 0, H1: 0, amp: 0 };
     // takes are visited in order, so the outgoing take is drawn under the incoming one
-    layers.push(<ClipLayer key={`take-${k}`} it={it} t={t} opacity={opacity} p={0} />);
+    layers.push(<ClipLayer key={`take-${k}`} it={it} t={t} opacity={opacity} p={0} bright={bright} />);
   });
   // the loop (owner, 2026-12-17): take 1's opening frame fades in over the last take's final `blend` (take 1's first
   // scene), so the video's last frame is its first and the replay from frame 0 is seamless
   const first = takes[0], last = takes[takes.length - 1];
   const videoEnd = last.xs[last.xs.length - 1];
-  if (takes.length > 1 && first.blendF > CUT_BLEND && f >= videoEnd - first.blendF && f < videoEnd) {
+  if (takes.length > 1 && first.blendF > 4 && f >= videoEnd - first.blendF && f < videoEnd) {
     const it: Item = { src: first.src, lead: "", dolly: { x: 0.5, y: 0.5 }, from: 0, len: first.clipSec - 0.06, seam: 0, rate: 1, S: first.xs[0], E: videoEnd, H0: 0, H1: 0, amp: 0 };
     const opacity = interpolate(f, [videoEnd - first.blendF, videoEnd - 1], [0, 1], clamp);
-    layers.push(<ClipLayer key="loop-in" it={it} t={first.ys[0]} opacity={opacity} p={0} />);
+    // the loop's brightness match ends at take 1's own brightness on the last frame, which is frame 0's
+    const bright = first.tone === 1 ? 1 : interpolate(f, [videoEnd - first.blendF, videoEnd - 1], [first.tone, 1], clamp);
+    layers.push(<ClipLayer key="loop-in" it={it} t={first.ys[0]} opacity={opacity} p={0} bright={bright} />);
   }
   return <AbsoluteFill style={{ backgroundColor: theme.background, overflow: "hidden" }}>{layers}</AbsoluteFill>;
 };

@@ -4,7 +4,7 @@ import { readJsonSafe, atomicWrite, listNiches } from "./files.mjs";
 import { getCredits } from "./settings.mjs";
 
 const LEDGER = "docs/credits-ledger.json";
-const STAGE_LABEL = { research: "Lore research", draft: "Script drafts", art: "Art runs", storyboard: "Storyboards", sbsync: "Storyboard updates", labels: "Label fixes", fill: "Storyboard fills", briefs: "Clip briefs", publish: "Upload kits" };
+const STAGE_LABEL = { research: "Lore research", draft: "Script drafts", art: "Art runs", storyboard: "Storyboards", sbsync: "Storyboard updates", labels: "Label fixes", fill: "Storyboard fills", briefs: "Clip briefs", publish: "Upload kits", fix: "Fixes", narration: "Narration (ElevenLabs runs)", music: "Music (ElevenLabs runs)" };
 
 function load() {
   return readJsonSafe(LEDGER) ?? { about: "Where credits went (see Studio > Settings > Credit usage).", plans: [], entries: [] };
@@ -42,6 +42,11 @@ export function entriesForJob(job) {
     const b = c.balances ?? [];
     out.push({ ...base, kind: "openart", amount: c.creditsSpent, plan: plan(l, date), category: "Art runs",
       what: `${(job.summary ?? "Art run").slice(0, 140)}${b.length >= 2 ? `; balance ${b[0]} -> ${b[b.length - 1]}` : ""}`, source: "Studio art run" });
+  }
+  // ElevenLabs runs (owner, 2026-12-21): what the generations cost, from their own prices; amount in USD
+  if ((a.stage === "narration" || a.stage === "music") && c.elevenCredits) {
+    out.push({ ...base, kind: "elevenlabs", amount: c.elevenUsd ?? 0, credits: c.elevenCredits, category: a.stage === "music" ? "Music" : "Narration",
+      what: (job.summary ?? job.label ?? "ElevenLabs run").slice(0, 160), source: "Studio ElevenLabs run" });
   }
   return out;
 }

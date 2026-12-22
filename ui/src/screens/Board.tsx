@@ -26,7 +26,7 @@ const STRIP_SKIP = new Set(["names", "uploaded"]);
  * summary row, a column per step and picture cards with a progress strip. The niche filter is remembered.
  */
 export default function Board() {
-  const { archive, meta, setNiche } = useLive();
+  const { archive, meta, setNiche, run, toast } = useLive();
   const [params, setParams] = useSearchParams();
   const niches = meta?.niches ?? [];
   const show = params.get("n") ?? lsGet("studio.boardNiche", "all");
@@ -68,6 +68,11 @@ export default function Board() {
         <Stat n={openBacklog.length} label="ideas in the backlog" />
         <Stat n={uploaded} label="uploaded" link="/uploaded" />
         <Stat n={spent} label="credits spent on these" />
+      </div>
+      <div className="row small">
+        <button className="small" disabled={!cards.length} title="Runs every check on each video shown, each problem with the button that fixes it (free; about 30 s a video). The results show on each card and its Overview."
+          onClick={async () => { let n = 0; for (const c of cards) if (!c.archived && await run("rules", { niche: c.niche, slug: c.slug }, { quiet: true })) n++; toast(`Checking ${n} video${n === 1 ? "" : "s"} against today's rules`); }}>Check every video against today's rules</button>
+        <span className="faint">A badge on each card says what is out of step with the pipeline as it is now; open the card's Overview for the fixes.</span>
       </div>
       {!cards.length && (
         <div className="callout gold row">
@@ -146,6 +151,7 @@ function VideoCard({ c, showNiche, onDone }: { c: Card; showNiche: boolean; onDo
           {strip.map((s) => <span key={s.key} className={`seg ${s.state}`} title={`${s.label}: ${s.detail}`} />)}
         </div>
         <CardBadges c={c} />
+        {c.rules && (c.rules.errors > 0 || c.rules.warns > 0) && <span className={`badge ${c.rules.errors ? "fail" : "plain"}`} title="From Check against today's rules: open the Overview for the fixes">{c.rules.errors ? `${c.rules.errors} to fix` : `${c.rules.warns} to look at`}</span>}
         {need
           ? <div className="ask small"><strong>{need.label}:</strong> {need.detail}</div>
           : <div className="next small">{c.next}</div>}

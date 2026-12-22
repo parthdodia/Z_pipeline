@@ -1066,3 +1066,7 @@ causing the confusion for the renderer. It should be blank or be the intro/outro
    Re-voiced test: 54.4 s, 0 words to check; preview `out/experiments/kumbhakarna-pipeline-test-preview.mp4`.
 4. **Review `out/experiments/demo-v2.mp4`**: voice quality, caption timing and placement.
 5. **Idea / research stage and QA pass**: idea backlog + script guide built (7n); QA is the pre-publish checklist in `docs/pipeline-flow.md`.
+6. **To do (owner, 2026-12-21): automatic day-7 results.** No uploaded video has results logged (0 of 29), so the
+   retention rules are untested against views. Plan: Studio pulls views and average view duration through the
+   YouTube sign-in it already has for uploads, after the owner approves one more read-only scope (YouTube
+   Analytics). Details: `docs/pipeline-flow.md` §5.

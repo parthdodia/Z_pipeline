@@ -1,0 +1,88 @@
+{
+  "checkedAt": "2026-12-19",
+  "names": {
+    "Krishna": {
+      "say": "KRISH-nuh",
+      "ipa": "/ˈkrɪʃnə/",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Sanskrit Kṛṣṇa, the standard English reading is KRISH-nuh with the first syllable stressed; Wiktionary and Wikipedia both give /ˈkrɪʃnə/ (Wikipedia's Sanskrit [ˈkr̩ʂɳɐ] also stresses the first syllable). Merriam-Webster, Cambridge and Britannica could not be opened.",
+      "sources": [
+        { "title": "Wiktionary: Krishna", "url": "https://en.wiktionary.org/wiki/Krishna" },
+        { "title": "Wikipedia: Krishna", "url": "https://en.wikipedia.org/wiki/Krishna" }
+      ]
+    },
+    "Vrishnis": {
+      "say": "VRISH-neez",
+      "ipa": "/ʋr̩ʂ.ɳi/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Plural of Vṛṣṇi, the Yadava clan; only Wiktionary's Sanskrit entry (वृष्णि) gives IPA, with a syllabic r (Hindi usually says it 'ri', so VRISH-nee); no stress is marked, so first-syllable stress is assumed, and the plural -s is English. Wikipedia gives no pronunciation.",
+      "sources": [
+        { "title": "Wiktionary: वृष्णि", "url": "https://en.wiktionary.org/wiki/%E0%A4%B5%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A3%E0%A4%BF" },
+        { "title": "Wikipedia: Vrishni (spelling only, no pronunciation)", "url": "https://en.wikipedia.org/wiki/Vrishni" }
+      ]
+    },
+    "Duryodhana": {
+      "say": "door-YOH-dhun",
+      "ipa": "/d̪ʊɾ.joː.d̪ʱən/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Duryodhana; Wiktionary's Hindi IPA drops the final short a (/d̪ʊɾ.joː.d̪ʱən/), Sanskrit keeps it (/d̪uɾ.joː.d̪ʱɐ.n̪ɐ/); no source marks stress, so stress on the long 'yo' is my reading, and only one source was found.",
+      "sources": [
+        { "title": "Wiktionary: दुर्योधन", "url": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%81%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%A7%E0%A4%A8" },
+        { "title": "Wikipedia: Duryodhana (spelling only, no pronunciation)", "url": "https://en.wikipedia.org/wiki/Duryodhana" }
+      ]
+    },
+    "Gandhari": {
+      "say": "gaan-DAA-ree",
+      "ipa": "/ɡɑːn̪.d̪ʱɑː.ɾiː/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Gāndhārī, long vowels in all three syllables; only Wiktionary's Devanagari entry gives IPA and it marks no stress, so stress on the middle syllable is my reading of the long ā.",
+      "sources": [
+        { "title": "Wiktionary: गान्धारी", "url": "https://en.wiktionary.org/wiki/%E0%A4%97%E0%A4%BE%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A5%80" },
+        { "title": "Wikipedia: Gandhari (spelling only, no pronunciation)", "url": "https://en.wikipedia.org/wiki/Gandhari" }
+      ]
+    },
+    "Dwaraka": {
+      "say": "DWAAR-kaa",
+      "ipa": "/d̪ʋɑːɾ.kɑː/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Dvārakā (Krishna's city, modern Dwarka); Wiktionary gives Hindi /d̪ʋɑːɾ.kɑː/ (two syllables, DWAAR-kaa) and Sanskrit /d̪ʋɑː.ɾɐ.kɑː/ (DWAA-ruh-kaa); I used the Hindi form, no stress is marked, and only one source was found, so the owner may prefer the three-syllable form.",
+      "sources": [
+        { "title": "Wiktionary: द्वारका", "url": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A4%BE" },
+        { "title": "Wikipedia: Dwarka (audio only, no text pronunciation)", "url": "https://en.wikipedia.org/wiki/Dwarka" }
+      ]
+    },
+    "Prabhasa": {
+      "say": "pruh-BAAS",
+      "ipa": "/pɾabʱaːs/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Prabhāsa, the sacred sea-coast site (modern Prabhas Patan, Somnath); no dictionary entry for the place itself could be opened, so this is built from Wikipedia's Telugu IPA for the same name without the final a, [pɾabʱaːs], plus Wiktionary's Hindi/Sanskrit IPA for the same first two syllables (प्रभा /pɾə.bʱɑː/); a final short a is usually silent in Hindi, the stress on the long ā is my reading, and the aspirated bh is written as plain B because English respelling cannot show it.",
+      "sources": [
+        { "title": "Wikipedia: Prabhas (Telugu IPA of the same name, no final a)", "url": "https://en.wikipedia.org/wiki/Prabhas" },
+        { "title": "Wiktionary: प्रभा (IPA of the syllables pra-bhā)", "url": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AD%E0%A4%BE" },
+        { "title": "Wikipedia: Somnath temple (spelling Prabhasa, no pronunciation)", "url": "https://en.wikipedia.org/wiki/Somnath_temple" }
+      ]
+    },
+    "Wonderful": {
+      "say": "Wonderful",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (the start of the quoted line), read as written.",
+      "sources": []
+    },
+    "It": {
+      "say": "It",
+      "ipa": null,
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Ordinary English word (the loop's 'It begins when'), read as written.",
+      "sources": []
+    }
+  }
+}

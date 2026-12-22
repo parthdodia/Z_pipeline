@@ -9,7 +9,9 @@ import { createHash } from "node:crypto";
 import {
   ROOT, parseScript, loadNiche, allNames, addedNames, textHasWord, wordCount, estimateSeconds, bookendSeconds, words, planOf, itemsToMake, characterFolder, parseDossier, isLegacyScript, legacyView,
   videoFormat, takesOf, takeGroups, retentionOf, notesKeys, lengthCapSec, isLibraryRef, missingLibraryItems,
+  wardrobeMake, makeFiled, WARDROBE_SHEET_MAX, sharedPronunciations, locationsMake, locationsOf, locationItem,
 } from "../../scripts/lib.mjs";
+import { itemPrompt } from "./itemPrompt.mjs";
 import { toRel } from "./security.mjs";
 
 export const abs = (rel) => join(ROOT, rel);
@@ -199,7 +201,10 @@ export function lengthInfo(n, slug, speedOverride = null) {
   // about how many words to cut: the measured pace, plus a second of margin
   const wps = seconds && m?.words ? m.words / seconds : null;
   const trimWords = over && wps ? Math.ceil((seconds - cap + 1) * wps) : 0;
-  return { slug, seconds, words: m?.words ?? null, at: m?.at ?? null, cap, target: R.targetSec, long: N.long, missing: !m, stale, over, trimWords, ok: !!m && !stale && !over };
+  // quick transitions (docs/prd-quick-transitions.md): seconds is the narration; totalSec adds the transition pauses
+  const transitionsSec = m?.transitionsSec ?? 0;
+  const totalSec = m?.totalSec ?? seconds;
+  return { slug, seconds, transitionsSec, totalSec, words: m?.words ?? null, at: m?.at ?? null, cap, target: R.targetSec, long: N.long, missing: !m, stale, over, trimWords, ok: !!m && !stale && !over };
 }
 
 /** The Request changes message Studio sends for "Suggest trims" (a draft run; the trims come back to gate 1). */
@@ -354,14 +359,17 @@ export function endingFix(endings, chosen, narration) {
 const safe = (f, d) => { try { return f(); } catch { return d; } };
 
 // ---------- pronunciations ----------
+/** The niche's own pronunciations.json (what Library > Pronunciations edits). */
 export function pronunciations(n) {
   return readJsonSafe(`niches/${n}/pronunciations.json`)?.words ?? {};
 }
+/** What the niche's voice uses: its own entries plus every other niche's checked ones (owner, 2026-12-19). */
+export const pronunciationsAll = (n) => sharedPronunciations(n);
 export const wordSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x";
 const entryOf = (pron, w) => Object.entries(pron).find(([k]) => k.toLowerCase() === w.toLowerCase())?.[1] ?? null;
 /** Names in the script's narration that are not approved or kept as written yet. */
 export function openNames(n, slug) {
-  const pron = pronunciations(n);
+  const pron = pronunciationsAll(n);
   return (readScript(n, slug)?.names ?? []).filter((w) => !["approved", "as-written"].includes(entryOf(pron, w)?.status));
 }
 /**
@@ -384,7 +392,7 @@ export const researchFor = (research, w) => entryOf(research, w);
 /**
  * Names already checked are never looked up again (owner, 2026-12-10: editing an approved script re-ran the web
  * check on names it had already checked). A name counts as checked when this video's web check has an entry
- * for it, or another video in the same niche does (that entry is reused: reuseNicheNameResearch).
+ * for it, or another video's in any niche does (owner, 2026-12-19; that entry is reused: reuseNicheNameResearch).
  * Returns the open names (not yet approved or kept) that no web check in the niche has looked up.
  */
 export function namesToLookUp(n, slug) {
@@ -392,12 +400,16 @@ export function namesToLookUp(n, slug) {
   const others = nicheNameResearch(n, slug);
   return openNames(n, slug).filter((w) => !entryOf(mine, w) && !others.some((o) => entryOf(o.names, w)));
 }
-/** The other videos' web checks in a niche: [{ slug, checkedAt, names }]. */
+/** The other videos' web checks, in every niche (owner, 2026-12-19: shared by all niches; this niche's first):
+ * [{ niche, slug, checkedAt, names }]. */
 export function nicheNameResearch(n, exceptSlug) {
-  const dir = `ideas/${n}`;
-  return listDir(dir, isFile).filter((f) => f.endsWith(".names.json") && f !== `${exceptSlug}.names.json`).map((f) => {
-    const j = readJsonSafe(`${dir}/${f}`);
-    return { slug: f.replace(/.names.json$/, ""), checkedAt: j?.checkedAt ?? null, names: j?.names && typeof j.names === "object" ? j.names : {} };
+  const order = [n, ...listNiches().filter((x) => x !== n)];
+  return order.flatMap((niche) => {
+    const dir = `ideas/${niche}`;
+    return listDir(dir, isFile).filter((f) => f.endsWith(".names.json") && !(niche === n && f === `${exceptSlug}.names.json`)).map((f) => {
+      const j = readJsonSafe(`${dir}/${f}`);
+      return { niche, slug: f.replace(/.names.json$/, ""), checkedAt: j?.checkedAt ?? null, names: j?.names && typeof j.names === "object" ? j.names : {} };
+    });
   });
 }
 /**
@@ -415,7 +427,7 @@ export function reuseNicheNameResearch(n, slug) {
     const src = others.find((o) => entryOf(o.names, w));
     if (!src) continue;
     const e = entryOf(src.names, w);
-    names[w] = { ...e, note: `(reused from the ${src.slug} check${src.checkedAt ? `, ${src.checkedAt}` : ""}) ${e.note ?? ""}`.trim() };
+    names[w] = { ...e, note: `(reused from the ${src.niche === n ? "" : `${src.niche} `}${src.slug} check${src.checkedAt ? `, ${src.checkedAt}` : ""}) ${e.note ?? ""}`.trim() };
     copied.push(w);
   }
   if (copied.length) atomicWrite(rel, JSON.stringify({ checkedAt: data.checkedAt ?? new Date().toISOString().slice(0, 10), names }, null, 2) + "\n");
@@ -447,6 +459,35 @@ export function clips(slug) {
     const frames = `${dir}/${f.replace(/\.mp4$/i, "")}-frames.jpg`;
     return { file: f, path: `${dir}/${f}`, frames: exists(frames) ? frames : null, inAssets: exists(`renderer/public/assets/${slug}/${f}`) };
   });
+}
+/**
+ * Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): the plan in prompts/transitions.json, the newest
+ * sheet and its panels, each transition's newest clip, and what the storyboard has applied. Null before any plan.
+ */
+export function transitionsInfo(slug) {
+  const dir = artDir(slug);
+  const plan = readJsonSafe(`${dir}/prompts/transitions.json`);
+  const tdir = `${dir}/transitions`;
+  const sheets = listDir(tdir, isFile).filter((f) => /^sheet-v\d+\.(png|jpe?g|webp)$/i.test(f)).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
+  const sheet = sheets.at(-1) ?? null;
+  const pre = sheet ? sheet.replace(/\.(png|jpe?g|webp)$/i, "") : null;
+  const panels = pre ? [1, 2, 3, 4, 5, 6].map((k) => `${tdir}/${pre}-panel-${k}.png`).filter(exists) : [];
+  if (!plan && !sheet) return null;
+  const cdir = `${dir}/clips`;
+  const made = listDir(cdir, isFile).filter((f) => /^transition-.+\.mp4$/i.test(f));
+  const sb = readJsonSafe(`storyboards/${slug}.storyboard.json`);
+  const applied = Object.fromEntries((sb?.transitions ?? []).map((t) => [t.after, t.src ?? null]));
+  return {
+    made: plan?.made ?? null, sheet: sheet ? { path: `${tdir}/${sheet}`, mtime: mtime(`${tdir}/${sheet}`) } : null,
+    panels: panels.map((p) => ({ path: p, n: Number(p.match(/-panel-(\d)\.png$/)[1]), mtime: mtime(p) })),
+    items: (plan?.transitions ?? []).map((t) => {
+      const mine = made.filter((f) => f === `${t.name}.mp4` || new RegExp(`^${t.name}-v\\d+\\.mp4$`).test(f)).sort((a, b) => mtime(`${cdir}/${b}`) - mtime(`${cdir}/${a}`));
+      return { name: t.name, after: t.after, next: t.next ?? null, options: t.options ?? [], panel: t.panel ?? null, motion: t.motion ?? null, reason: t.reason ?? null,
+        sfx: t.sfx ?? null, prompt: t.prompt ?? null, endFrame: t.endFrame && exists(t.endFrame) ? t.endFrame : null, clip: mine[0] ? `${cdir}/${mine[0]}` : null,
+        applied: t.after in applied };
+    }),
+    appliedCount: Object.keys(applied).length,
+  };
 }
 export function artExtras(slug) {
   const dir = artDir(slug);
@@ -532,7 +573,8 @@ export function artReadiness(slug, gates = {}) {
     const folder = characterFolder(f);
     const c = byFolder.get(folder);
     // only the figure's own wardrobe items need a wardrobe; library items ("<mythology>/<id>", owner 2026-12-17) don't
-    const wears = plan.items.some((i) => (i.wear?.[f] ?? []).some((it) => !isLibraryRef(it)));
+    // a combined-wardrobe plan (owner, 2026-12-19) has no per-character wardrobe to make or approve
+    const wears = !plan.videoWardrobe && plan.items.some((i) => (i.wear?.[f] ?? []).some((it) => !isLibraryRef(it)));
     const sheetOk = !!c?.file && (a.sheets?.[folder] === c.file || (a.sheets?.[folder] === "approved" && /-sheet-v1\.png$/.test(c.file)));
     const wardrobeOk = !wears || (!!c?.wardrobe?.file && a.wardrobes?.[folder] === c.wardrobe.file);
     return { figure: f, folder, hasSheet: !!c?.file, sheetOk, wears, hasWardrobe: !!c?.wardrobe?.file, wardrobeOk };
@@ -553,8 +595,9 @@ export function artReadiness(slug, gates = {}) {
       // a sheet when there is none; a wardrobe when there is none, the plan's wear lacks items, or it
       // has fewer than two attire sets (an add-on sheet with the second set)
       wardrobeSets: c?.wardrobe?.sets ?? [],
-      canSheet: !c?.file, canWardrobe: !c?.wardrobe?.file || items.length > 0 || (c?.wardrobe?.sets?.length ?? 0) < 2,
-      canMake: !c?.file || !c?.wardrobe?.file || items.length > 0 || (c?.wardrobe?.sets?.length ?? 0) < 2,
+      // a combined-wardrobe plan (owner, 2026-12-19): no per-character wardrobes and no two-outfit rule
+      canSheet: !c?.file, canWardrobe: plan.videoWardrobe ? false : !c?.wardrobe?.file || items.length > 0 || (c?.wardrobe?.sets?.length ?? 0) < 2,
+      canMake: plan.videoWardrobe ? !c?.file : !c?.file || !c?.wardrobe?.file || items.length > 0 || (c?.wardrobe?.sets?.length ?? 0) < 2,
       waived: waived.has(folder),
       // the Approve column: the sheet (or approved without one) and the wardrobe (or approved without it)
       approved: (c?.file ? !!inCast?.sheetOk || (!inCast && a.sheets?.[folder] === c.file) : waived.has(folder))
@@ -566,13 +609,16 @@ export function artReadiness(slug, gates = {}) {
   const sheetsToMake = plan.sheetsNeeded.filter((f) => !waived.has(f));
   const itemsToMake = plan.itemsToMake.filter((t) => !waived.has(t.split("/")[0]));
   const wardrobeSheets = plan.wardrobeSheets.filter((f) => !waived.has(f));
-  const sheetsReady = !sheetsToMake.length && !wardrobeSheets.length && !itemsToMake.length && !sheetsUnapproved.length && !wardrobesUnapproved.length;
+  const videoWardrobe = plan.videoWardrobe;
+  const sheetsReady = !sheetsToMake.length && !wardrobeSheets.length && !itemsToMake.length && !sheetsUnapproved.length && !wardrobesUnapproved.length
+    && !(videoWardrobe?.toMake.length) && !(plan.videoLocations?.toMake.length);
+  const videoLocations = plan.videoLocations;
   const pics = paintings(slug);
   const paintingsToMake = plan.items.filter((i) => !i.files.length).map((i) => i.id);
   const paintingsToReview = pics.filter((p) => a.paintings?.[p.file] !== "approved").map((p) => p.file);
   const clipsToReview = clips(slug).filter((c) => a.clips?.[c.file] !== "approved").map((c) => c.file);
   return {
-    cast, figures, sheetsToMake, wardrobeSheets, itemsToMake, waived: [...waived],
+    cast, figures, sheetsToMake, wardrobeSheets, itemsToMake, videoWardrobe, videoLocations, waived: [...waived],
     sheetsUnapproved, wardrobesUnapproved, sheetsReady,
     paintingsToMake, paintingsToReview, paintingsReady: !paintingsToMake.length && !paintingsToReview.length && plan.items.every((i) => i.approved),
     clipsToReview, artApproved: !!a.approvedAt,
@@ -763,7 +809,8 @@ export function planStatus(slug, artGate = {}) {
     const stale = planSrcs(p.id).some((u) => (/\.mp4$/i.test(u) ? !madeClips.some((c) => c.file === u && c.approved) : !!best && u !== best.file))
       || keptSrcs(p.id).some((u) => !approvedArt(u));
     return {
-      id: p.id, brief: p.brief, figures: p.figures, wear: p.wear, animate: p.animate, setting: p.setting, clip: p.clip, scenes: p.scenes, seconds: Math.round(p.seconds * 10) / 10,
+      id: p.id, brief: p.brief, figures: p.figures, wear: p.wear, animate: p.animate, setting: p.setting, clip: p.clip, scenes: p.scenes,
+      location: p.location, move: p.move, heroMove: p.heroMove, seconds: Math.round(p.seconds * 10) / 10,
       placeholders: p.placeholders, files, approved: best?.file ?? null, clips: madeClips, used, stale,
       // a planned clip the owner replaced with an animated painting (owner, 2026-12-12): its preview render, shown with the clips
       animated: existsSync(join(ROOT, "art/videos", slug, "animated", `scene-${p.id}.mp4`)) ? `art/videos/${slug}/animated/scene-${p.id}.mp4` : null,
@@ -787,7 +834,7 @@ export function planStatus(slug, artGate = {}) {
     const byId = new Map(items.map((it) => [it.id, it]));
     for (const g of takeGroups(items, takes)) {
       const head = byId.get(g.first), land = byId.get(g.lands);
-      head.take = { ids: g.ids, lands: g.lands, name: g.name };
+      head.take = { ids: g.ids, lands: g.lands, name: g.name, ...(g.cut ? { cut: true } : {}) };
       head.next = g.lands; head.nextApproved = land?.approved ?? null;
       for (const id of g.ids.slice(1)) {
         const it = byId.get(id);
@@ -811,16 +858,68 @@ export function planStatus(slug, artGate = {}) {
   const sheetsNeeded = [...count.keys()].filter((f) => (f === main || count.get(f) >= 2) && !have.has(f));
   // Wardrobe items the plan asks for that don't exist yet; a figure with no wardrobe at all needs a new
   // wardrobe sheet, one whose wardrobe lacks some items needs an add-on sheet (20 credits each).
-  const toMake = itemsToMake(plan);
-  const wardrobeSheets = [...new Set(toMake.map((t) => t.folder))];
+  // One combined wardrobe sheet per video (owner, 2026-12-19; docs/prd-combined-wardrobe.md): a plan with
+  // wardrobe.make paints every missing item on one sheet in art/videos/<slug>/wardrobe/ (no per-character wardrobes)
+  const make = wardrobeMake(sbJson);
+  const listedOwn = new Set((make ?? []).filter((m) => !isLibraryRef(m.ref)).map((m) => `${folder(m.for ?? "")}/${m.ref}`));
+  const toMake = itemsToMake(plan).filter((t) => !listedOwn.has(`${t.folder}/${t.item}`));
+  const wardrobeSheets = make ? [] : [...new Set(toMake.map((t) => t.folder))];
+  const vwDir = `art/videos/${slug}/wardrobe`;
+  const vwVer = (f) => Number(f.match(/-v(\d+)\.png$/)?.[1] ?? 0);
+  const vwSheets = make ? listDir(vwDir, isFile).filter((f) => /-wardrobe-v\d+\.png$/.test(f)).sort((a, b) => vwVer(a) - vwVer(b)) : [];
+  // each item still to make carries a complete one-item prompt, for the owner to generate it alone and upload it (2026-12-21)
+  const wornBy = (m) => [...new Set(plan.flatMap((p) => Object.entries(p.wear ?? {}).filter(([f, w]) => w.includes(m.ref) && (isLibraryRef(m.ref) || folder(f) === folder(m.for ?? ""))).map(([f]) => f)))].join(" and ");
+  const MYTH_NAME = { hindu: "the world of the Hindu epics", greek: "Greek myth", norse: "Norse myth", egyptian: "Egyptian myth", slavic: "Slavic folklore", celtic: "Celtic myth", japanese: "Japanese myth" };
+  const vwItems = make ? make.map((m) => {
+    const filed = makeFiled(m);
+    const myth = isLibraryRef(m.ref) ? m.ref.split("/")[0] : (make.find((x) => isLibraryRef(x.ref))?.ref.split("/")[0] ?? null);
+    return { ...m, label: isLibraryRef(m.ref) ? m.ref : `${folder(m.for ?? "")}:${m.ref}`, filed, prompt: filed ? null : itemPrompt(m, m.for || wornBy(m), MYTH_NAME[myth] ?? null) };
+  }) : [];
+  const vwTodo = vwItems.filter((m) => !m.filed);
+  const videoWardrobe = make ? {
+    dir: vwDir, items: vwItems, toMake: vwTodo.map((m) => m.label),
+    sheetsNeeded: Math.ceil(vwTodo.length / WARDROBE_SHEET_MAX),
+    sheets: vwSheets.map((f) => ({ file: f, path: `${vwDir}/${f}`, preview: exists(`${vwDir}/${f.replace(/\.png$/, "-preview.jpg")}`) ? `${vwDir}/${f.replace(/\.png$/, "-preview.jpg")}` : `${vwDir}/${f}` })),
+  } : null;
+  // location sheets (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md part B): a plan with a locations object
+  // names its recurring places; the ones the library lacks are painted one sheet each before the paintings
+  const lmake = locationsMake(sbJson);
+  let videoLocations = null;
+  if (lmake) {
+    const nr = sbJson?.meta?.niche ? loadNiche(sbJson.meta.niche) : null;
+    const LO = nr && !nr.error ? locationsOf(videoFormat(nr.cfg.format, slug)) : null;
+    const dir = `art/videos/${slug}/locations`;
+    const refs = [...new Set([...lmake.map((m) => m.ref), ...plan.filter((p) => p.location).map((p) => p.location)])];
+    const locItems = refs.map((ref) => {
+      const m = lmake.find((x) => x.ref === ref);
+      const lib = locationItem(ref);
+      return {
+        ref, name: lib?.name ?? m?.name ?? ref, description: lib?.description ?? m?.description ?? "", filed: !!lib, toMake: !lib && !!m,
+        review: lib?.review ?? null, preview: lib ? `art/locations/${lib.mythology}/${lib.preview ?? lib.file}` : null,
+        usedBy: plan.filter((p) => p.location === ref).map((p) => p.id),
+      };
+    });
+    const maxRefs = LO?.maxRefs ?? 3;
+    videoLocations = {
+      dir, maxRefs, items: locItems,
+      toMake: locItems.filter((x) => x.toMake).map((x) => x.ref),
+      sheetsNeeded: locItems.filter((x) => x.toMake).length,
+      // paintings still to paint at a known place: at most maxRefs of them take its sheet as a reference (14 credits)
+      refsPlanned: Math.min(maxRefs, items.filter((i) => i.location && !i.files.length).length),
+      // sheets painted for this video (filed or waiting to be filed)
+      sheets: listDir(dir, isFile).filter((f) => /\.png$/i.test(f)).map((f) => ({ file: f, path: `${dir}/${f}` })),
+    };
+  }
   return {
     items,
     takes,
     sheetsNeeded,
+    videoLocations,
     itemsToMake: toMake.map((t) => `${t.folder}/${t.item}`),
     // wear refs to the wardrobe library that it lacks (the plan is refused until they are fixed)
-    libraryMissing: missingLibraryItems(plan).map((m) => `${m.plan}: ${m.figure} ${m.ref}`),
+    libraryMissing: missingLibraryItems(plan, make).map((m) => `${m.plan}: ${m.figure} ${m.ref}`),
     wardrobeSheets,
+    videoWardrobe,
     placeholders: items.reduce((n, i) => n + i.placeholders, 0),
     made: items.filter((i) => i.files.length).length,
     approved: items.filter((i) => i.approved).length,
@@ -1110,6 +1209,23 @@ export function setUploadSection(text, key, body) {
     lines[i] = lines[i].replace(/\(\d+ characters\)/, `(${len} characters)`);
   }
   return lines.join("\n");
+}
+
+/**
+ * The first-comment options of a kit (owner, 2026-12-17): FinalCut/<NN>-<slug>/comment-options.json, written by the
+ * publish run: { current, options: [{ id, style, text, from }], chosen?: { id, at } }. `current` is the line the kit
+ * carries now (Instagram line 3, the YouTube description's last line before its hashtags, PINNED COMMENT). Kits made
+ * before have no file and need no pick.
+ */
+export function commentOptionsRel(slug) {
+  const fin = finalFor(slug);
+  return fin ? `${fin.folder}/comment-options.json` : null;
+}
+export function readCommentOptions(slug) {
+  const rel = commentOptionsRel(slug);
+  const j = rel && exists(rel) ? readJsonSafe(rel) : null;
+  if (!j || !Array.isArray(j.options) || !j.options.length) return null;
+  return { path: rel, current: String(j.current ?? ""), options: j.options, chosen: j.chosen ?? null };
 }
 
 // ---------- misc ----------

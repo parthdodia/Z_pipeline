@@ -44,6 +44,20 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
 }
 
 export const post = <T = any>(path: string, body: unknown = {}) => api<T>(path, { method: "POST", body });
+/** Send a file as the request body (an image the owner made; owner, 2026-12-21). Same token and lock as api(). */
+export async function upload<T = any>(path: string, file: Blob, retried = false): Promise<T> {
+  if (writeLock && !AFTER_UPLOAD.test(path)) throw new ApiError(423, writeLock);
+  const r = await fetch(`/api${path}`, {
+    method: "POST", credentials: "same-origin",
+    headers: { "Content-Type": file.type || "application/octet-stream", "X-Studio-Token": token },
+    body: file,
+  });
+  let data: any = null;
+  try { data = await r.json(); } catch { /* empty */ }
+  if (r.status === 403 && data?.error === STALE_TOKEN && !retried && await refreshToken()) return upload<T>(path, file, true);
+  if (!r.ok) throw new ApiError(r.status, data?.error ?? `${r.status} ${r.statusText}`);
+  return data as T;
+}
 export const put = <T = any>(path: string, body: unknown = {}) => api<T>(path, { method: "PUT", body });
 
 /** URL for a project file served by /media (allowed folders only). */
@@ -73,6 +87,8 @@ export interface Card {
   thumb: string | null; lengthSec: number | null; lengthIsEstimate: boolean;
   ok: Record<string, boolean>;
   budget?: { spent: number; cap: number | null };
+  /** the last "Check against today's rules" (docs/prd-in-app-fixes.md) */
+  rules?: { at: string | null; errors: number; warns: number; id: string } | null;
   /** made before v3.0: keeps the rules it was made under (owner, 2026-12-08) */
   legacy?: boolean;
 }
@@ -87,7 +103,7 @@ export interface Job {
 export interface NeedsItem { niche: string; slug: string; stage: string; gate?: string | null; title: string; detail: string }
 /** v3.0: grouped by the five gates (script, scenes, clips, preview, kit), then "other" (out of date). */
 export interface NeedsYou { total: number; items: NeedsItem[]; groups?: { key: string; label: string; items: NeedsItem[] }[] }
-export type ClaudeStage = "research" | "draft" | "art" | "storyboard" | "labels" | "fill" | "briefs" | "publish";
+export type ClaudeStage = "research" | "draft" | "art" | "storyboard" | "labels" | "fill" | "briefs" | "publish" | "fix";
 export interface Settings { port: number; sound: boolean; notifications: boolean; claudeRuns: boolean; creditConfirmAbove: number; creditChecks: boolean; models: Record<string, string> }
 /** The OpenArt balance: checkedAt is when it was read; checking/error describe the latest check. */
 export interface Credits {

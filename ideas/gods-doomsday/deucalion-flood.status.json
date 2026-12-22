@@ -65,6 +65,9 @@
       "approvedAt": "2026-12-17T21:38:43.970Z",
       "hash": "sha1:0c74c474e92c524f90d310752917ff9aee58ddf3",
       "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-21T04:22:16.707Z"
     }
   },
   "history": [
@@ -237,6 +240,41 @@
       "at": "2026-12-17T21:38:43.975Z",
       "event": "preview approved (music at 0.1)",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-18T18:30:45.422Z",
+      "event": "Claude publish run ok ($0.57), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T04:18:37.504Z",
+      "event": "first comment picked: \"Which hits harder: Lycaon's feast of human flesh, or Zeus answering with a drowned world?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T04:22:16.707Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T04:22:24.657Z",
+      "event": "marked uploaded 2026-12-20",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T04:22:24.697Z",
+      "event": "cleaned up after upload: 36 files, 205 MB (previews, renderer assets)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T04:22:24.986Z",
+      "event": "marked uploaded 2026-12-20",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T04:22:24.988Z",
+      "event": "cleaned up after upload: 0 files, 0 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -245,7 +283,8 @@
     "storyboard": "825a490c-502a-4666-a4f5-991631d5a538",
     "names": "d8d2c328-eff2-493b-a3a2-0a4685db442a",
     "art": "20c1e5f5-1f5d-44fd-afca-648e223c1fc7",
-    "fill": "60d6d61f-86cd-4d22-acf6-c5cf395f6564"
+    "fill": "60d6d61f-86cd-4d22-acf6-c5cf395f6564",
+    "publish": "a32463c8-c206-40b6-a7ec-96694b49209b"
   },
   "music": {
     "style": "greek",
@@ -256,5 +295,10 @@
   },
   "credits": {
     "spent": 637
+  },
+  "uploaded": {
+    "date": "2026-12-20",
+    "youtube": "https://youtube.com/shorts/yDAP8SKQ81E",
+    "instagram": "https://www.instagram.com/p/DhMmwswOAed/"
   }
 }

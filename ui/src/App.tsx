@@ -3,11 +3,11 @@ import { NavLink, Link, Route, Routes, useNavigate } from "react-router-dom";
 import { useLive } from "./live";
 import { CreditLine } from "./components/credits";
 import Board from "./screens/Board";
-import Week from "./screens/Week";
 import VideoPage from "./screens/Video";
 import Ideas from "./screens/Ideas";
 import Library from "./screens/Library";
 import Jobs from "./screens/Jobs";
+import Proposals from "./screens/Proposals";
 import Uploaded from "./screens/Uploaded";
 import SettingsScreen from "./screens/Settings";
 
@@ -61,11 +61,11 @@ function TopBar() {
     <header className="topbar">
       <Link to="/" className="brand"><img src="/brand/logo-small.svg?v=3" alt="" width={28} height={28} />LoreScroll Studios</Link>
       <nav className="nav">
-        <NavLink to="/" end>Week</NavLink>
-        <NavLink to="/board">Board</NavLink>
+        <NavLink to="/" end>Board</NavLink>
         <NavLink to="/ideas">Ideas</NavLink>
         <NavLink to="/library">Library</NavLink>
         <NavLink to="/jobs">Jobs</NavLink>
+        <NavLink to="/proposals">Proposals</NavLink>
         <NavLink to="/uploaded">Uploaded</NavLink>
       </nav>
       <label className="row small muted" style={{ gap: 6 }}>
@@ -103,8 +103,8 @@ export default function App() {
       <TopBar />
       <main className="main">
         <Routes>
-          {/* v3.0: the week view is the home screen; the board moved to /board */}
-          <Route path="/" element={<Week />} />
+          {/* the board is the home screen (owner, 2026-12-20: the week view was removed; it is in git history if wanted again) */}
+          <Route path="/" element={<Board />} />
           <Route path="/board" element={<Board />} />
           <Route path="/video/:niche/:slug" element={<VideoPage />} />
           <Route path="/video/:niche/:slug/:tab" element={<VideoPage />} />
@@ -114,9 +114,10 @@ export default function App() {
           <Route path="/uploaded" element={<Uploaded />} />
           <Route path="/jobs" element={<Jobs />} />
           <Route path="/jobs/:id" element={<Jobs />} />
+          <Route path="/proposals" element={<Proposals />} />
           <Route path="/settings" element={<SettingsScreen />} />
           <Route path="/settings/:tab" element={<SettingsScreen />} />
-          <Route path="*" element={<div className="empty">Not found. <Link to="/">Back to the week</Link></div>} />
+          <Route path="*" element={<div className="empty">Not found. <Link to="/">Back to the board</Link></div>} />
         </Routes>
       </main>
       <Toasts />

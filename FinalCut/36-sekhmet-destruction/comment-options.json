@@ -1,0 +1,45 @@
+{
+  "current": "Would you have sent the Eye, as Nu advised, or borne the grumbling?",
+  "options": [
+    {
+      "id": 1,
+      "style": "Which would you choose?",
+      "text": "Did Ra's beer save mankind, or tame his Eye? Which would you pick?",
+      "from": "fact sheet 8, 9"
+    },
+    {
+      "id": 2,
+      "style": "Who was right?",
+      "text": "Men called Ra old, and Ra sent his Eye after them. Who was right?",
+      "from": "fact sheet 1, 4, 5"
+    },
+    {
+      "id": 3,
+      "style": "Which hits harder?",
+      "text": "Which hits harder: she found mastery sweet, or beer was enough to stop her?",
+      "from": "fact sheet 6, 8, 9"
+    },
+    {
+      "id": 4,
+      "style": "Would you have...?",
+      "text": "Would you have sent the Eye, as Nu advised, or borne the grumbling?",
+      "from": "fact sheet 1, 4"
+    },
+    {
+      "id": 5,
+      "style": "One word",
+      "text": "One word for what the Eye did on the mountain: justice or slaughter?",
+      "from": "fact sheet 4, 5, 8"
+    },
+    {
+      "id": 6,
+      "style": "A reading",
+      "text": "Is this a story of punishment, or of how a festival began? Which reading?",
+      "from": "fact sheet 1, 5, 10"
+    }
+  ],
+  "chosen": {
+    "id": 4,
+    "at": "2026-12-19T19:38:22.925Z"
+  }
+}

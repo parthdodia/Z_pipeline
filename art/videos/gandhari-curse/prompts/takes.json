@@ -1,0 +1,128 @@
+{
+  "made": "2026-12-21",
+  "note": "Owner 2026-12-21: remake under 'camera leads, the world is alive'; hard cuts and inserts off; take 4 lands on take 1's real first frame (studio-tool first-frame after take 1 is fetched).",
+  "settings": {
+    "model": "vivix-w1",
+    "mode": "element2video",
+    "resolution": "720p",
+    "aspectRatio": "9:16"
+  },
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-blindfold",
+      "file": "clips/clip-scene-1-hook-blindfold.mp4",
+      "paintings": [
+        "1-hook-blindfold",
+        "2-sons-date"
+      ],
+      "lands": "3-blame",
+      "seconds": 12,
+      "references": [
+        {
+          "image": "art/videos/gandhari-curse/scene-1-hook-blindfold.png"
+        },
+        {
+          "image": "art/videos/gandhari-curse/scene-2-sons-date.png"
+        },
+        {
+          "image": "art/videos/gandhari-curse/scene-3-blame.png"
+        }
+      ],
+      "prompt": "LORE: After the great war at Kurukshetra, Gandhari, the queen who bound her own eyes for her blind husband, walks the field of the dead with Krishna. Her hundred sons lie dead; deprived of her senses by grief, she falls to the earth and turns her wrath on him, and she will give Krishna's end a date. Krishna: deep blue skin, a single peacock feather upright in his topknot, no crown; he stands calm. Image 1 is the opening painting, Image 2 the second, Image 3 the painting the take lands on. 0-1 s, Image 1: the shot opens exactly on Image 1's pose (same head angle, same gaze) while the camera already drifts in. 1-5.9 s, Image 1: Gandhari's lifted face trembles, her lips press tight, a tear runs down her cheek below the dark indigo blindfold, her breath lifts her shoulders; her raised right arm points steadily, her left hand presses into the dust. Around her the world moves: the blindfold's loose ends and her slate-grey shawl fringe flutter, her grey-streaked hair blows across her cheek, dust streams low over the ground, smoke from distant pyres rolls across the red sky, a few birds cross it. Krishna, small and soft in the distance, breathes and turns his head slightly toward her. The camera slides brisk along her raised arm toward the hand. 5.9-6.6 s, hand-over, no cut, one continuous shot: the palm and pointing finger fill the whole frame and become the pointing hand of Image 2 with the red sun disc behind it. 6.6-10.4 s, Image 2: the camera draws back and drops low; Gandhari, risen onto one knee, speaks, her lips moving, her pointing hand trembling with anger; Krishna across the field shifts his weight, calm, his green shawl stirring; ash and smoke drift across the low red sun, banners on broken chariots snap in the wind, dust blows over the bodies. The four fallen princes are dead and stay completely still: no breathing, no head or hand movement, their armour and marigold garlands stay exactly where they lie. 10.4-11 s, hand-over, no cut, one continuous shot: a gust lifts the end of her heavy grey fringed shawl, which whips across the lens and fills the whole frame, then clears onto Image 3. 11-12 s, Image 3: the shot lands on Image 3's exact pose (Gandhari fallen on the earth propped on one arm, her fist of dust raised, Krishna standing at the right, same head angle, same gaze) while the camera keeps a slow push. Objects: the blindfold stays tied over her eyes the whole time; the shawl is worn by her and moves only with her and the wind; the fallen and their armour never move. Camera feel: smooth and weighty like a crane and dolly on a film set, brisk, it never stops moving; no shaking, no sudden zooms, no hold longer than a second. STYLE: angular, planar-shaded 2D design in flat planes like carved wood, 2 to 3 tones per surface, visible dry-brush painterly texture inside the flat planes, ragged painted edges, no outlines, warm golden key light and cool violet-indigo shadow planes. Keep the painted look of the three images all the way through. Not a 3D render, no smooth CGI shading, no glow or starburst effects. Exactly two arms per figure, faces stay on model, no morphing of faces, no new figures, no text.",
+      "result": {
+        "file": "clips/clip-scene-1-hook-blindfold-v2.mp4",
+        "history": "iq6OFmtx9IretywlGJHT",
+        "credits": 75
+      }
+    },
+    {
+      "name": "clip-scene-3-blame",
+      "file": "clips/clip-scene-3-blame.mp4",
+      "paintings": [
+        "3-blame",
+        "4-curse-wide"
+      ],
+      "lands": "5-smile",
+      "seconds": 15,
+      "references": [
+        {
+          "image": "art/videos/gandhari-curse/scene-3-blame.png"
+        },
+        {
+          "image": "art/videos/gandhari-curse/scene-4-curse-wide.png"
+        },
+        {
+          "image": "art/videos/gandhari-curse/scene-5-smile.png"
+        }
+      ],
+      "prompt": "LORE: On the field of the dead, Gandhari, fallen on the earth, blames Krishna: he had the power to stop the slaughter and chose not to. Then, by the merit of serving her husband, she curses him: in the thirty-sixth year he will slay his own kin, and perish. Krishna: deep blue skin, a single peacock feather upright in his topknot, no crown; he stays calm and unmoved; the five Pandava brothers stand behind him. Image 1 is the opening painting, Image 2 the second, Image 3 the painting the take lands on. 0-1 s, Image 1: the shot opens exactly on Image 1's pose (same head angle, same gaze) while the camera already moves. 1-5.8 s, Image 1: Gandhari's blindfolded face, lifted toward Krishna, trembles and her mouth moves in accusation; her right fist tightens and dust pours from it; her shoulders heave. Krishna breathes and looks down at her, his green shawl and hair stirring. Behind, the weeping widows rock and lift their heads, birds wheel in the violet sky, banners flap on the broken chariots, ash drifts across the setting sun. The camera pushes brisk past the fallen toward her face until the dark indigo blindfold fills the whole frame. 5.8-6.5 s, hand-over, no cut, one continuous shot: the cloth-filled frame opens again on her face, now kneeling upright in the curse (Image 2). 6.5-13.6 s, Image 2: Gandhari curses with her whole body, chest heaving, mouth wide, both arms stretched toward Krishna with palms open, hair and shawl lifting in the dusk wind. Krishna stands calm, breathing, his gaze on her. The five brothers flinch, glance at one another and lower their heads; the widows nearby cover their faces and sway; vultures circle in the blood-red sky, smoke rises from the pyres, dust blows across the ground. The camera arcs brisk a quarter-turn round her and travels on toward Krishna. 13.6-14.2 s, hand-over, no cut, one continuous shot: a gust of grey pyre smoke and dust blows across the lens and fills the whole frame, then thins onto Image 3. 14.2-15 s, Image 3: the shot lands on Image 3's exact pose (Krishna's calm face with its faint smile, his open palm, the red sun behind his head, Gandhari's blindfolded head at the lower left edge, same head angle, same gaze) while the camera keeps a slow push. Objects: the blindfold stays tied over her eyes the whole time; dust moves only from her fist and in the wind; the dead on the ground stay completely still: no breathing, no head or hand movement. Camera feel: smooth and weighty like a crane and dolly on a film set, brisk, it never stops moving; no shaking, no sudden zooms, no hold longer than a second. STYLE: angular, planar-shaded 2D design in flat planes like carved wood, 2 to 3 tones per surface, visible dry-brush painterly texture inside the flat planes, ragged painted edges, no outlines, warm golden key light and cool violet-indigo shadow planes. Keep the painted look of the three images all the way through. Not a 3D render, no smooth CGI shading, no glow or starburst effects. Exactly two arms per figure, faces stay on model, no morphing of faces, no new figures, no text.",
+      "result": {
+        "file": "clips/clip-scene-3-blame-v2.mp4",
+        "history": "zNvNLQfSXolVmvfEt54g",
+        "credits": 90
+      }
+    },
+    {
+      "name": "clip-scene-5-smile",
+      "file": "clips/clip-scene-5-smile.mp4",
+      "paintings": [
+        "5-smile",
+        "6-prabhasa"
+      ],
+      "lands": "7-iron-grass",
+      "seconds": 15,
+      "references": [
+        {
+          "image": "art/videos/gandhari-curse/scene-5-smile.png"
+        },
+        {
+          "image": "art/videos/gandhari-curse/scene-6-prabhasa.png"
+        },
+        {
+          "image": "art/videos/gandhari-curse/scene-7-iron-grass.png"
+        }
+      ],
+      "prompt": "LORE: The curse has just been spoken. With a faint smile Krishna answers Gandhari: no god or man can destroy his clan, only he can, and her curse has helped him. Thirty-six years later, on the sea-coast of Prabhasa, the drunken Yadava clansmen seize blades of grass that turn to iron bolts; son kills father, father kills son, while Krishna, who knows the hour, stands apart. Krishna: deep blue skin, a single peacock feather upright in his topknot, no crown; at Prabhasa he wears yellow silk. Image 1 is the opening painting, Image 2 the second, Image 3 the painting the take lands on. 0-1 s, Image 1: the shot opens exactly on Image 1's pose (same head angle, same gaze) while the camera already pushes in. 1-6 s, Image 1: Krishna answers, his lips moving, the faint smile held, his chest rising with breath, his eyes on Gandhari; his open palm turns slightly. Gandhari's blindfolded head at the lower left edge trembles. The five brothers behind him stand stupefied, turning to one another; his green shawl lifts in the wind, embers and ash float across the frame, smoke rolls over the red sky. The camera pushes brisk in on his smile. 6-6.6 s, hand-over, no cut, one continuous shot: the low red sun behind his head swells into a gold-white glare that fills the whole frame, then clears onto Image 2's sun disc ringed by three coloured circles over the shore. 6.6-11.4 s, Image 2: the camera cranes down from the ringed sun to the beach. Krishna stands on his rise of sand, breathing, his yellow cloth streaming, watching with grief. Below him the clansmen fight with dark iron bolts, grappling and striking (no blood); the tall grass lashes, dust blows across the sand, black breakers roll in, the clouds race. The men already fallen are dead and stay completely still. The camera sweeps brisk down the beach into the melee. 11.4-12 s, hand-over, no cut, one continuous shot: a clansman's dark iron bolt swings across the lens like a wipe, fills the whole frame and clears completely onto Image 3. 12-15 s, Image 3 (the take must end on it): Krishna alone at the centre in yellow silk raising the iron bolt high in his right fist, left hand open, the fallen clansmen around his feet, the ringed sun low over the sea; his chest heaves, his yellow cloth and the grass lash in the wind, breakers roll; the fallen stay completely still. The camera rises slowly toward him, and the last second is exactly Image 3's pose and framing. Objects: the iron bolts move only in the hands of the men who hold them; the shields and wine jars on the sand never move, slide or lift; Krishna holds nothing in Image 2. Camera feel: smooth and weighty like a crane and dolly on a film set, brisk, it never stops moving; no shaking, no sudden zooms, no hold longer than a second. STYLE: angular, planar-shaded 2D design in flat planes like carved wood, 2 to 3 tones per surface, visible dry-brush painterly texture inside the flat planes, ragged painted edges, no outlines, warm golden key light and cool violet-indigo shadow planes. Keep the painted look of the three images all the way through. Not a 3D render, no smooth CGI shading, no glow or starburst effects. Exactly two arms per figure, faces stay on model, no morphing of faces, no new figures, no text. No blood or gore.",
+      "remade": "2026-12-21: the first submission (clip-scene-5-smile-v2) ended on Image 2 and never landed on Image 3; the landing now starts at 12 s",
+      "result": {
+        "file": "clips/clip-scene-5-smile-v3.mp4",
+        "history": "7oe8TgaPGYCMJkfAZ3mT",
+        "credits": 90,
+        "earlier": {
+          "file": "clips/clip-scene-5-smile-v2.mp4",
+          "history": "4DTEjjwI3Rqk4oYk7ssZ",
+          "credits": 90,
+          "why": "ended on Image 2, no landing"
+        }
+      }
+    },
+    {
+      "name": "clip-scene-7-iron-grass",
+      "file": "clips/clip-scene-7-iron-grass.mp4",
+      "paintings": [
+        "7-iron-grass",
+        "8-sea-loop"
+      ],
+      "lands": "take 1's first frame (the loop)",
+      "seconds": 12,
+      "references": [
+        {
+          "image": "art/videos/gandhari-curse/scene-7-iron-grass.png"
+        },
+        {
+          "image": "art/videos/gandhari-curse/scene-8-sea-loop.png"
+        },
+        {
+          "firstFrameOf": "clip-scene-1-hook-blindfold",
+          "image": "art/videos/gandhari-curse/clips/clip-scene-1-hook-blindfold-v2-first.png"
+        }
+      ],
+      "prompt": "LORE: At Prabhasa, Krishna's sons fall in his sight; filled with wrath and grief he lifts the iron grass and kills the rest of his clan. After the survivors leave, the sea floods Dwaraka, still full of wealth, and the people walk faster, looking back: \"Wonderful is the course of fate!\" Gandhari, who named this ending, never sees it. Krishna: deep blue skin, a single peacock feather upright in his topknot, no crown, in yellow silk. Image 1 is the opening painting, Image 2 the second, Image 3 the frame the take lands on (the first frame of the video, so it loops). 0-1 s, Image 1: the shot opens exactly on Image 1's pose (same head angle, same gaze) while the camera already rises. 1-4.9 s, Image 1: Krishna holds the iron bolt high in his right fist, his chest heaving with grief and wrath, jaw tight, eyes on the fallen; his yellow upper cloth and the tall grass lash in the sea wind, dust and sparks blow across the sand, black breakers roll and burst behind him, gulls wheel over the water. The fallen clansmen, the young prince in the foreground among them, are dead and stay completely still: no breathing, no head or hand movement. The camera pushes brisk up past his raised bolt and on toward the wave behind him. 4.9-5.6 s, hand-over, no cut, one continuous shot: a breaking wave's white spray and foam fill the whole frame, then clear onto Image 2's breakers bursting against the towers of Dwaraka. 5.6-10.9 s, Image 2: the sea surges through the gates and streets, waves break white on the towers, which stay standing; on the road the procession hurries on: mothers clutch their children, a girl looks back over her shoulder, an old man leans on his staff, carts, oxen and camels roll with their drivers, the elephants walk with their handlers; saris, hair and dust blow in the wind. The camera sweeps back and low over the water. 10.9-11.4 s: black sea and white foam fill the whole frame. 11.4-12 s, hand-over, the loop, no cut, one continuous shot: the sea clears onto Image 3 exactly: Gandhari bowed low over the dust under her grey hood, the blindfold across her eyes, both hands on the earth, Krishna small and far behind her at the left under smoke-streaked orange sky, same pose, same framing. The take ends on that frame. Objects: the bolt stays closed in Krishna's fist; the shields and jars on the sand never move; the towers stay standing; carts and animals move only with their teams. Camera feel: smooth and weighty like a crane and dolly on a film set, brisk, it never stops moving; no shaking, no sudden zooms, no hold longer than a second. STYLE: angular, planar-shaded 2D design in flat planes like carved wood, 2 to 3 tones per surface, visible dry-brush painterly texture inside the flat planes, ragged painted edges, no outlines, warm golden key light and cool violet-indigo shadow planes. Keep the painted look of the three images all the way through. Not a 3D render, no smooth CGI shading, no glow or starburst effects. Exactly two arms per figure, faces stay on model, no morphing of faces, no new figures, no text. No blood or gore.",
+      "result": {
+        "file": "clips/clip-scene-7-iron-grass-v2.mp4",
+        "history": "KkQ94IhLBsby9PfqC06i",
+        "credits": 75
+      }
+    }
+  ]
+}

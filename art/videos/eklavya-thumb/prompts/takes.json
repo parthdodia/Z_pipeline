@@ -1,0 +1,100 @@
+{
+  "made": "2026-12-21T12:00:00Z",
+  "note": "Step 1 of the Studio take run (prompts only, no credits). Timings from the storyboard's planned seconds: hook 4.3, refused 7.0, clay 6.2, dog 6.6, pupil 8.1, fee 8.9, thumb 10.1. Every take opens exactly on its Image 1 and holds its landing for the last 2.5 s or more (docs/seamless-joins.md). Changes from the plan's animate lines, flagged: in 2-refused Eklavya stays bowed at Drona's feet and Drona keeps his face turned away (no walking out of the gate, no turning his back, no camera following a walking figure: banned move and the landing pose); in 4-dog no new arrow is loosed, the camera swings along the painted fan; in 5-drona-goes Drona finishes one stride and Eklavya stays where he stands (the painting already has him bowed with clasped hands); in 6-fee Arjuna keeps his arms folded, as painted. Take 3 covers 17.0 s of narration in a 15 s take (cap), so its parts play at about 0.73x, just outside 0.75-1.35: match_takes will show it at gate 3.",
+  "settings": {
+    "model": "vivix-w1",
+    "mode": "element2video",
+    "resolution": "720p",
+    "aspectRatio": "9:16"
+  },
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-thumb",
+      "file": "clip-scene-1-hook-thumb",
+      "paintings": [
+        "1-hook-thumb",
+        "2-refused"
+      ],
+      "lands": "3-clay",
+      "seconds": 14,
+      "references": [
+        {
+          "image": "art/videos/eklavya-thumb/scene-1-hook-thumb.png"
+        },
+        {
+          "image": "art/videos/eklavya-thumb/scene-2-refused.png"
+        },
+        {
+          "image": "art/videos/eklavya-thumb/scene-3-clay.png"
+        }
+      ],
+      "prompt": "LORE: In the forest at dusk, Drona, the princes' teacher, has come to claim his fee from Eklavya, the Nishada prince he once refused to teach: the thumb of his right hand. Eklavya kneels at a flat grey stone and looks up at him with a cheerful face and an unafflicted heart; Drona stands over him, stern, his palm open to receive. Then we go back to the day it began: in Drona's practice yard the teacher turns the young Nishada away, fearing he might in time excel all his high-born pupils, and Eklavya touches his feet with bent head. Image 1 is the opening painting, Image 2 the second, Image 3 the painting the take lands on. 0-1 s: exactly Image 1 (same framing, same distance, same pose: Drona at the left from the chest up looking down, his right hand out flat, palm up, over the stone; Eklavya kneeling behind the stone at the right, looking up at him); the camera starts moving from there. 1-3.9 s, Image 1: Eklavya breathes, blinks and keeps his calm, cheerful look up at Drona, his shoulders rising and falling; Drona breathes, his stern face unreadable, his jaw tightening, his open palm waiting. His grey-streaked hair and the fringe of his pale upper cloth stir, Eklavya's matted locks and torn bark cloth lift in the evening wind, dust drifts low over the red earth, ferns sway, motes float in the low gold light between the sal trunks. The camera pushes brisk past Eklavya's hands toward Drona's outstretched forearm. 3.9-4.4 s, hand-over, no cut, one continuous shot: Drona's forearm and open hand fill the whole frame as one horizontal bar, then the bar becomes the stiff outstretched refusing arm of Image 2 and the frame opens onto the bright morning yard. 4.4-10.9 s, Image 2: Drona stands tall with his arm held out in refusal, his face turned away, stern and decided, his chest rising with breath; Eklavya stays bent low with his head bowed, his hand at Drona's feet, his back rising with each breath, his matted locks swinging slightly. The princes in silk behind murmur, turn their heads to one another and glance at the stranger; the archer at the targets lowers his bow to look. Saffron banners flap on their poles, dust blows across the sandy yard, the fringe of Drona's upper cloth and Eklavya's ragged bark cloth flutter, clouds drift across the blue sky. The camera pushes brisk along Drona's arm toward his shoulder and the pale upper cloth hanging there. 10.9-11.5 s, hand-over, no cut, one continuous shot: a gust lifts Drona's pale fringed upper cloth across the lens so its weave fills the whole frame, then the pale weave becomes the cracked pale-clay drapery of the clay Drona and clears onto Image 3. 11.5-14 s, Image 3 (the take must end on it): the forest clearing at dawn, the clay image of Drona on its mound at the left with the flower garland and the small lamp at its feet, Eklavya at the right at full draw, same framing, same pose; Eklavya breathes and his locks and rags stir, the lamp flame flickers, mist drifts between the trunks, leaves fall; the camera drifts gently and the last second is exactly Image 3's framing and pose. Objects: in Image 1 the small iron knife lies flat on the stone in Eklavya's left hand beside his thumb and is never lifted, turned or moved; his right hand stays flat on the stone; the stone never moves; no cut, no blood, no wound. In Image 2 Eklavya's bow stays in his left hand and his quiver on his back; the straw targets stand on their stands and do not move. In Image 3 the clay image of Drona is clay, not a living man: it stays completely still, no breathing, no eye, head or hand movement; the mound and lamp bowl stay put. Camera feel: smooth and weighty like a crane and dolly on a film set, brisk, it never stops moving; no shaking, no sudden zooms, no hold longer than a second. Keep each image's own light: dusk gold in Image 1, bright morning in Image 2, dawn gold in Image 3; no darkening or flash on the landing. STYLE: angular, planar-shaded 2D design in flat planes like carved wood, 2 to 3 tones per surface, visible dry-brush painterly texture inside the flat planes, ragged painted edges, no outlines, warm golden key light and cool violet-indigo shadow planes. Keep the painted look of the three images all the way through. Not a 3D render, no smooth CGI shading, no glow or starburst effects. Exactly two arms per figure, faces stay on model, no morphing of faces, no new figures, no text. No blood or gore.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-3-clay",
+      "file": "clip-scene-3-clay",
+      "paintings": [
+        "3-clay",
+        "4-dog"
+      ],
+      "lands": "5-drona-goes",
+      "seconds": 15,
+      "references": [
+        {
+          "image": "art/videos/eklavya-thumb/scene-3-clay.png"
+        },
+        {
+          "image": "art/videos/eklavya-thumb/scene-4-dog-v2.png"
+        },
+        {
+          "image": "art/videos/eklavya-thumb/scene-5-drona-goes.png"
+        }
+      ],
+      "prompt": "LORE: Turned away by Drona, Eklavya goes into the forest, makes a clay image of Drona, worships it as his real teacher and practises before it with the most rigid regularity, until fixing, aiming and letting off the arrow become easy for him. Years later the princes go hunting, and their dog, wandering alone, finds him in the woods and barks; before it can shut its mouth he sends seven arrows into it. Soon Drona and Arjuna come looking for the unknown archer. Image 1 is the opening painting, Image 2 the second, Image 3 the painting the take lands on. 0-1 s: exactly Image 1 (same framing, same distance, same pose: the clay Drona on its mound at the left, Eklavya at full draw at the right, the clearing seen from slightly above); the camera starts moving from there. 1-5.6 s, Image 1: the camera cranes down brisk from the high view toward Eklavya before the clay image. Eklavya draws, holds and looses in a steady rhythm, the arrow flying off toward the far target, then nocks the next from his quiver and draws again, breathing deeply, his face tense and absorbed, his matted locks and ragged bark cloth stirring. The lamp flame flickers at the clay image's feet, mist drifts along the ground between the trunks, leaves fall through the slanting dawn light, a pair of birds crosses the canopy. 5.6-6.2 s, hand-over, no cut, one continuous shot: a gust tears through the sal trees and swirling leaves and dust fill the whole frame, then the swirl clears onto Image 2. 6.2-11.9 s, Image 2: the camera pushes brisk past Eklavya's shoulder along his line of sight toward the dog. Eklavya breathes, his eyes fixed on the dog, his bow arm steady, his locks lifting in the wind; the large tawny dog stands braced on its four feet with hackles up, jaws open mid-bark, its body jerking back with the bark, the seven arrows of the fan closing the last span into its open mouth along their lines; no blood, no wound. Leaves shake from the branches, dust jumps at the dog's feet, birds burst from the trees, far down the track the tiny gilded hunting cars roll slowly with their horses and the servant walks beside them. 11.9-12.4 s, hand-over, no cut, one continuous shot: the camera swings low along the fan of arrows so close that the dark shaft and white fletching of the nearest arrow sweep across the whole frame like a wipe, then clear onto Image 3. 12.4-15 s, Image 3 (the take must end on it): the forest track in afternoon light, Drona striding in at the centre with Arjuna at his shoulder, Eklavya standing bowed with clasped hands beside the clay Drona on its mound at the right, the bow lying along the bottom left, same framing, same pose; they breathe, Drona's pale cloth and Arjuna's crimson cloth stir, leaves fall, dust lifts; the camera drifts gently and the last second is exactly Image 3's framing and pose. Objects: the clay image of Drona is clay, not a living man: it stays completely still in every image, no breathing, no eye, head or hand movement; its mound, garland and lamp bowl stay put. The arrows fly only from Eklavya's bow along straight lines; the arrows pinned in the tree trunk stay where they are; the bow moves only in his hands. The dog is alive, stays braced on its feet and does not run. In Image 3 the bow lies on the earth and does not move, slide or lift. Camera feel: smooth and weighty like a crane and dolly on a film set, brisk, it never stops moving; no shaking, no sudden zooms, no hold longer than a second. Keep each image's own light: dawn gold in Image 1, green-gold forenoon in Image 2, warm afternoon in Image 3; no darkening or flash on the landing. STYLE: angular, planar-shaded 2D design in flat planes like carved wood, 2 to 3 tones per surface, visible dry-brush painterly texture inside the flat planes, ragged painted edges, no outlines, warm golden key light and cool violet-indigo shadow planes. Keep the painted look of the three images all the way through. Not a 3D render, no smooth CGI shading, no glow or starburst effects. Exactly two arms per figure, one dog with four legs, faces stay on model, no morphing of faces, no new figures, no text. No blood or gore.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-5-drona-goes",
+      "file": "clip-scene-5-drona-goes",
+      "paintings": [
+        "5-drona-goes",
+        "6-fee"
+      ],
+      "lands": "7-after",
+      "seconds": 15,
+      "references": [
+        {
+          "image": "art/videos/eklavya-thumb/scene-5-drona-goes.png"
+        },
+        {
+          "image": "art/videos/eklavya-thumb/scene-6-fee.png"
+        },
+        {
+          "image": "art/videos/eklavya-thumb/scene-7-after.png"
+        }
+      ],
+      "prompt": "LORE: Asked who he is, the unknown archer says he is a pupil of Drona. Arjuna, jealous, reminds Drona of his promise that no archer would ever equal him; Drona reflects for a moment, decides, and goes with Arjuna into the forest to the Nishada prince, who touches his feet and stands before him with clasped hands. Drona tells him that if he is really his pupil he must pay his fee; Eklavya, gladdened, answers that there is nothing he may not give his teacher, and Drona asks for the thumb of his right hand. Image 1 is the opening painting, Image 2 the second, Image 3 the painting the take lands on. 0-1 s: exactly Image 1 (same framing, same distance, same pose: Drona mid-stride at the centre, Arjuna at his shoulder at the left, Eklavya bowed with clasped hands beside the clay Drona at the right, the bow along the bottom left); the camera starts moving from there. 1-5.3 s, Image 1, the hero move: the camera drops low to the ground and pushes brisk up the track toward Drona, tilting up so his grave, resolved face rises large against the bright leaves. Drona completes his stride, his chest rising with breath, his pale upper cloth swinging; Arjuna keeps pace at his shoulder, his hand tight on his quiver strap, his jaw set, his eyes going to Eklavya; Eklavya bows his head lower over his clasped hands, breathing, his matted locks stirring. Leaves fall through the shafts of light, dust lifts around their feet, birds cross between the trunks, the canopy sways. 5.3-5.9 s, hand-over, no cut, one continuous shot: the push carries into Drona's face until his dark eyes fill the whole frame, then the frame opens onto Eklavya's upturned face in Image 2. 5.9-11.7 s, Image 2: the camera arcs brisk about 40 degrees around Drona and the kneeling Eklavya in about 3 s, stopping before the faces turn far, then pushes in brisk toward the knife low in Eklavya's hand. Eklavya answers with an open, cheerful face, his chest lifting with breath, his open hand raised toward Drona; Drona's pointing hand holds steady, his stern face looking down, breathing; Arjuna stands behind with his arms folded, his eyes moving from Drona's hand to the knife. The lamp flame flickers at the clay image's feet, leaves drift down, dust moves over the earth, the fringe of Drona's cloth and Eklavya's ragged bark cloth stir. 11.7-12.4 s, hand-over, no cut, one continuous shot: the low sun on the flat of the iron blade swells into a white flash that fills the whole frame, then clears onto Image 3 at dusk. 12.4-15 s, Image 3 (the take must end on it): Arjuna large at the right facing us, smiling, Eklavya small at the left at full draw beside the clay Drona, the arrow sagging into a line of dust, same framing, same pose; Arjuna breathes and his crimson cloth stirs, the lamp flame is low, leaves drift, dust settles; the camera drifts gently and the last second is exactly Image 3's framing and pose at its own warm dusk light. Objects: the clay image of Drona is clay, not a living man: it stays completely still, no breathing, no eye, head or hand movement; its mound and lamp bowl stay put; the arrows pinned in the trunk stay where they are. Eklavya's bow lies on the earth and does not move, slide or lift. The small iron knife stays in Eklavya's hand, held low with the blade down; it is not raised and nothing is cut; no blood, no wound. Arjuna's quiver stays on his back. Camera feel: smooth and weighty like a crane and dolly on a film set, brisk, it never stops moving; no shaking, no sudden zooms, no hold longer than a second. STYLE: angular, planar-shaded 2D design in flat planes like carved wood, 2 to 3 tones per surface, visible dry-brush painterly texture inside the flat planes, ragged painted edges, no outlines, warm golden key light and cool violet-indigo shadow planes. Keep the painted look of the three images all the way through. Not a 3D render, no smooth CGI shading, no glow or starburst effects. Exactly two arms per figure, faces stay on model, no morphing of faces, no new figures, no text. No blood or gore.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-7-after",
+      "file": "clip-scene-7-after",
+      "paintings": [
+        "7-after"
+      ],
+      "lands": "take 1's first frame (the loop)",
+      "seconds": 13,
+      "references": [
+        {
+          "image": "art/videos/eklavya-thumb/scene-7-after.png"
+        },
+        {
+          "firstFrameOf": "clip-scene-1-hook-thumb"
+        }
+      ],
+      "prompt": "LORE: Eklavya has kept his word: with a cheerful face and an unafflicted heart he cut off his thumb without ado and gave it to Drona. Now, shooting again with his remaining fingers, he finds he has lost his former lightness of hand, and Arjuna becomes happy, the fever of jealousy gone. It all started the day Drona refused him. Image 1 is the opening painting, Image 2 the frame the take lands on (the first frame of the video, so it loops). 0-1 s: exactly Image 1 (same framing, same distance, same pose: Arjuna large at the right facing us, smiling; Eklavya small at the left at full draw beside the clay Drona; the arrow sagging into a line of dust); the camera starts moving from there. 1-9.4 s, Image 1: the camera pulls back brisk from Arjuna's face, sliding left so the clearing opens and Eklavya by the clay Drona grows clearer, then pushes on toward the mound. Arjuna's face brightens and he breathes out, his shoulders dropping in relief, his long hair and crimson cloth stirring; behind him Eklavya draws slowly and looses, the arrow sagging low and falling short in a line of dust, his face quiet and steady, his locks and ragged bark cloth lifting in the wind. The lamp flame burns low at the clay image's feet, leaves drift down through the dusk light, dust blows across the clearing, the treetops sway against the orange sky. 9.4-10.4 s, hand-over, the loop, no cut, one continuous shot: wind blows dust across the clearing until it fills the whole frame, then the dust clears onto Image 2. 10.4-13 s, Image 2 (the take must end on it): exactly the video's first frame, same framing, same pose: the sal forest clearing at dusk, Drona at the left from the chest up, stern, looking down, his right hand held out flat, palm up, over a large flat grey stone; Eklavya kneeling behind the stone at the right, looking up at him with a calm, cheerful face, his right hand flat on the stone with the fingers spread, the small iron knife flat on the stone in his left hand beside his thumb. They breathe, Eklavya's locks and Drona's cloth fringe stir, dust drifts low; the camera drifts gently and the last second is exactly Image 2. Objects: the clay image of Drona is clay, not a living man: it stays completely still, no breathing, no eye, head or hand movement; its mound and lamp bowl stay put; the arrows pinned in the trunk stay where they are; arrows fly only from Eklavya's bow. In Image 2 the knife lies flat on the stone in his hand and is never lifted, turned or moved; the stone never moves; no cut, no blood, no wound. Camera feel: smooth and weighty like a crane and dolly on a film set, brisk, it never stops moving; no shaking, no sudden zooms, no hold longer than a second. Keep the warm dusk light of both images; no darkening or flash on the landing. STYLE: angular, planar-shaded 2D design in flat planes like carved wood, 2 to 3 tones per surface, visible dry-brush painterly texture inside the flat planes, ragged painted edges, no outlines, warm golden key light and cool violet-indigo shadow planes. Keep the painted look of the images all the way through. Not a 3D render, no smooth CGI shading, no glow or starburst effects. Exactly two arms per figure, faces stay on model, no morphing of faces, no new figures, no text. No blood or gore.",
+      "hold": null
+    }
+  ]
+}

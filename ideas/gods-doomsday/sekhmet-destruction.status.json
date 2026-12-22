@@ -63,6 +63,9 @@
       "approvedAt": "2026-12-18T03:01:37.390Z",
       "hash": "sha1:12e3e11e245fff8ff3a6849e5a30adf14a7ff990",
       "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-19T19:38:37.423Z"
     }
   },
   "history": [
@@ -170,6 +173,51 @@
       "at": "2026-12-18T03:01:37.396Z",
       "event": "preview approved (music at 0.1)",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-18T03:23:23.929Z",
+      "event": "check cli-mxsf9jxq (Preview): \"Check the change from the night river to the beer scene around here: do the two pictures overlap cleanly, or do two fram\"; changed: nothing",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T03:23:23.942Z",
+      "event": "Claude fix run ok ($0.39), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T03:55:48.558Z",
+      "event": "Claude publish run ok ($0.66), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T14:48:44.740Z",
+      "event": "Claude publish run ok ($0.48), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T14:51:09.770Z",
+      "event": "first comment picked: \"Is this a story of punishment, or of how a festival began? Which reading?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-19T19:38:22.940Z",
+      "event": "first comment picked: \"Would you have sent the Eye, as Nu advised, or borne the grumbling?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-19T19:38:37.423Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T04:15:30.905Z",
+      "event": "marked uploaded 2026-12-20",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T04:15:30.970Z",
+      "event": "cleaned up after upload: 34 files, 183 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -178,7 +226,8 @@
     "names": "d061a2c2-6d94-4ffd-91a1-4013e5d10a56",
     "storyboard": "dc211b37-599d-45e8-a4b7-286cdeb6fff2",
     "art": "bf70cdee-7892-439c-ae1b-2168c549234f",
-    "fill": "36d83cc4-7aba-4a4d-b771-1353b2e818ba"
+    "fill": "36d83cc4-7aba-4a4d-b771-1353b2e818ba",
+    "publish": "8de44afc-b5da-48bd-96ab-cefc152e7af0"
   },
   "music": {
     "style": "egyptian",
@@ -189,5 +238,10 @@
   },
   "credits": {
     "spent": 566
+  },
+  "uploaded": {
+    "date": "2026-12-20",
+    "youtube": "https://youtube.com/shorts/kfDGhMXieKQ",
+    "instagram": "https://www.instagram.com/reel/DhJ_vLaTgOK/"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "audio": "eleven-take1.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 70,
+  "instrumental": true,
+  "prompt": "Somber, restrained Indian cinematic underscore, instrumental, no vocals, slow tempo around 66 bpm in a minor raga mood, continuous from the very first second to the last with no silences, no fade-in a",
+  "made": {
+    "date": "2026-12-21",
+    "via": "ElevenLabs MCP creative_generate_in_flow (music, Studio music run)",
+    "flowId": "jYIliqxHQb9wdGKeczKT",
+    "generationId": "0oNDOoUnT2pSkwb4wwN8",
+    "credits": 524.9,
+    "usd": 0.1,
+    "studioJob": "mxxw7amn-0f9396"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-21 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

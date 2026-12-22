@@ -1,0 +1,51 @@
+{
+  "current": "Loki steered the blow that killed Balder, and the gods bound him with a son's entrails. Who was right?",
+  "options": [
+    {
+      "id": 1,
+      "style": "Worse fate",
+      "text": "Which is the worse fate: lying bound until Ragnarok, or standing by with the dish?",
+      "from": "fact sheet 8-12, and the poem's line on Sigyn (What survives, first bullet)"
+    },
+    {
+      "id": 2,
+      "style": "Who was right?",
+      "text": "Loki steered the blow that killed Balder, and the gods bound him with a son's entrails. Who was right?",
+      "from": "fact sheet 1, 2, 9"
+    },
+    {
+      "id": 3,
+      "style": "Braver",
+      "text": "Who was braver: Sigyn with her dish, or Thor wading in to catch the salmon?",
+      "from": "fact sheet 7, 10, 11"
+    },
+    {
+      "id": 4,
+      "style": "Which hits harder?",
+      "text": "Which hits harder: the gods copying Loki's own net, or binding him with his son's entrails?",
+      "from": "fact sheet 4, 5, 9"
+    },
+    {
+      "id": 5,
+      "style": "Team A or team B",
+      "text": "Team Loki, who invented the net, or team Kvaser, who read its ashes?",
+      "from": "fact sheet 4, 5"
+    },
+    {
+      "id": 6,
+      "style": "One word",
+      "text": "One word for the cave and its three rocks: justice or cruelty?",
+      "from": "fact sheet 8, 9"
+    },
+    {
+      "id": 7,
+      "style": "A reading",
+      "text": "Are the quakes Loki fighting his chains, or flinching from the venom? Which reading?",
+      "from": "fact sheet 10, 11 and the hook candidate"
+    }
+  ],
+  "chosen": {
+    "id": 2,
+    "at": "2026-12-18T18:35:09.588Z"
+  }
+}

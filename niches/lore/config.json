@@ -87,7 +87,9 @@
     "blockedTopics": []
   },
   "thumbnail": {
-    "style": "griffy-fire"
+    "style": "griffy-fire",
+    "byMythology": {"norse": "rune", "hindu": "epic", "egyptian": "carved", "greek": "carved", "slavic": "griffy-fire", "*": "doom"},
+    "palette": "gold-silver"
   },
   "legacyBookends": {
     "intro": {

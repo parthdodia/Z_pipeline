@@ -14,6 +14,9 @@ export type Motion = "push-in" | "pull-out" | "pan-left" | "pan-right" | "rise" 
 export type Snap = { word?: string; motion?: Motion; sec?: number };
 /** One-take niches: the painting's one punch-in, a hard cut to a closer view of `focus` on `word` (else at the scene's start). */
 export type Punch = { focus: { x: number; y: number }; zoom?: number; word?: string };
+/** Insert crop (owner, 2026-12-19; niche format.inserts): a short close-up cut from an approved painting, shown over the
+ * take from `word` for `sec` s (default 1), then back. `painting`: the plan id it is cut from (default: the scene's own). */
+export type Insert = { word: string; focus: { x: number; y: number }; zoom?: number; sec?: number; painting?: string };
 
 export type Visual =
   | { type: "text"; text: string; emphasis?: string }
@@ -92,8 +95,19 @@ export type Visual =
        * (clips/OneTake.tsx). */
       seam?: number;
       /** Continuous takes (owner, 2026-12-17, trial): on a take's first scene, seconds over which this take fades in
-       * over the one before, which keeps playing under it (a superimposed hand-over). Default: a 4-frame blend. */
+       * over the one before, which keeps playing under it (a superimposed hand-over). Default: half a second
+       * (owner, 2026-12-21; was 4 frames, which popped). match_takes.py sets 0.5-1 s by how well the frames match. */
       blend?: number;
+      /** Seamless joins (owner, 2026-12-21; docs/seamless-joins.md): on a take's first scene, its brightness at the
+       * start of its fade as a factor of its own (the outgoing take's landing over this take's opening, 0.6-1.6); it
+       * eases to 1 by the end of the fade plus half a second, so a darker or brighter landing does not pop.
+       * match_takes.py --write sets it where the two differ by 5 % or more. */
+      tone?: number;
+      /** Hard cuts (owner, 2026-12-19; niche format.hardCuts): on a take's first scene, the take switches in on this
+       * scene's first frame with no fade (match_takes.py --write sets it). */
+      cut?: boolean;
+      /** Insert crop (owner, 2026-12-19; niche format.inserts): clips/Insert.tsx. */
+      insert?: Insert;
       /** Camera-led takes (owner, 2026-12-16): this scene's part of a take that spans several scenes, as seconds
        * into the file (from: default 0; to: default the file's end). seam stays a time in the whole file. */
       from?: number;
@@ -141,6 +155,10 @@ export type CaptionWord = { text: string; start: number; end: number };
 /** A video laid over the scenes on the timeline (intro/outro branding; written by make_voice.py). */
 export type Overlay = { src: string; startSec: number; durationSec: number; volume?: number; holdLastFrame?: boolean; fadeOutSec?: number };
 
+/** A quick transition (owner, 2026-12-21; docs/prd-quick-transitions.md): a short clip played at `rate` over the
+ * pause make_voice.py adds after scene `after` (its last `sec` seconds), cut in, landing on the next take's first frame. */
+export type Transition = { after: string; sec: number; src?: string; clipSec?: number; rate?: number; panel?: string; motion?: string; reason?: string; sfx?: string };
+
 export type Storyboard = {
   version: "1.0";
   meta: { title: string; slug: string; niche?: string; fps?: number; width?: number; height?: number };
@@ -159,6 +177,7 @@ export type Storyboard = {
   };
   captions?: CaptionWord[];
   overlays?: Overlay[];
+  transitions?: Transition[];
   scenes: Scene[];
 };
 

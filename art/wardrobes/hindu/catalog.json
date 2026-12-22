@@ -741,6 +741,21 @@
         "ravana/bow-black-horn"
       ]
     },
+    "knife-iron-small": {
+      "folder": "weapons",
+      "files": [
+        "weapons/knife-iron-small.png"
+      ],
+      "description": "A small plain iron knife about a hand long: a short dark hammered-iron blade with one straight cutting edge, a plain bound wooden grip, no gold, no ornament; the kind a forest archer carries for cutting cord and arrow shafts",
+      "basis": "design choice: the text says only that he cut off his thumb [S1 1.134.14] and names no knife (fact sheet: 'the knife he uses' is not stated)",
+      "from": [
+        "video:eklavya-thumb/cut-v1/item-01.png"
+      ],
+      "madeFor": "eklavya-thumb",
+      "review": "approved",
+      "added": "2026-12-21",
+      "reviewedAt": "2026-12-21"
+    },
     "quiver-arrows": {
       "folder": "weapons",
       "files": [

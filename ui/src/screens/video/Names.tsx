@@ -70,6 +70,8 @@ function NameRow({ n, niche, slug, reload }: { n: any; niche: string; slug: stri
         {shown ? <span>says {shown}</span> : <span className="muted small">no respelling yet</span>}
         <span className={`badge ${done ? "ok" : "needs"}`}>{status}</span>
         {n.added && <span className="badge plain" title="You added this name by hand (the scanner missed it)">added by you</span>}
+        {n.entry?.from && <span className="badge plain" title={`Checked in the ${n.entry.from} niche; pronunciations are shared by every niche. Approving another respelling here sets this niche's own.`}>from {n.entry.from}</span>}
+        {n.entry?.differs?.length > 0 && <span className="badge needs" title={n.entry.differs.map((d: any) => `${d.niche}: ${d.status === "as-written" ? "as written" : d.say}`).join("; ")}>other niches differ</span>}
         {done && !n.added && n.web?.confidence === "high" && (n.web.asWritten ? status === "as-written" : n.entry?.say === n.web.say) &&
           <span className="badge plain" title="Studio approves high-confidence web suggestions by default; change it here any time">from the web check</span>}
         <span className="right" />

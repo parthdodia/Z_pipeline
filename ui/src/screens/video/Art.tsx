@@ -1,7 +1,8 @@
+import { FixBox, useStartFix, useFixJob } from "../../components/fix";
 import { Fragment, useState } from "react";
-import { media, post, put } from "../../api";
-import { useLive } from "../../live";
-import { Confirm, Lightbox, Markdown, Modal, type Zoom } from "../../components/ui";
+import { media, post, put, upload } from "../../api";
+import { useLive, useJobsFor } from "../../live";
+import { Confirm, CopyButton, Lightbox, Markdown, Modal, type Zoom } from "../../components/ui";
 import { COST, ClaudeJobView, ClaudeRun, EditImage, GenerateArt, MakeClips, useClaudeJob } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 import { PlanPanel } from "./Storyboard";
@@ -16,9 +17,54 @@ import { BudgetBar } from "../../components/budget";
 // Each box has its own Generate button (credit dialog, then a focused art run that does only that part
 // and stops for review); the Storyboard card then fills the storyboard.
 type ArtRibbon = "characters" | "scenes" | "clips" | "resources";
+/**
+ * One wardrobe item still to make (owner, 2026-12-21): its complete one-item prompt to generate it yourself, and an
+ * upload for the image. Studio saves it, cuts it out of its background and files it like a piece of the combined sheet.
+ */
+function WardrobeItemCell({ m, niche, slug, reload }: { m: any; niche: string; slug: string; reload: () => void }) {
+  const { toast } = useLive();
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const send = async (file: File | undefined) => {
+    if (!file) return;
+    setBusy(true);
+    try {
+      const r = await upload(`/wardrobe-upload/${niche}/${slug}?item=${encodeURIComponent(m.label)}`, file);
+      toast(`Filed ${r.filed}${r.pieces > (m.pair ? 2 : 1) ? ` (the cut found ${r.pieces} shapes; kept the largest)` : ""}`, "ok");
+      reload();
+    } catch (e: any) { toast(e.message, "err"); } finally { setBusy(false); }
+  };
+  return (
+    <div className="col" style={{ gap: 6 }}>
+      <div>{m.description}{m.basis && <div className="faint">{m.basis}</div>}</div>
+      {!m.filed && m.prompt && (
+        <div className="col" style={{ gap: 4 }}>
+          <div className="row" style={{ gap: 6 }}>
+            <button className="small" onClick={() => setOpen(!open)}>{open ? "Hide prompt" : "Prompt"}</button>
+            <CopyButton text={m.prompt} label="Copy prompt" />
+            <label className="btn small" title="Upload the image you generated: Studio cuts the item out and files it" style={{ cursor: busy ? "wait" : "pointer" }}>
+              {busy ? "Uploading…" : "Upload image"}
+              <input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} style={{ display: "none" }}
+                onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; void send(f); }} />
+            </label>
+          </div>
+          {open && <pre className="small" style={{ whiteSpace: "pre-wrap", maxHeight: 260, overflow: "auto", margin: 0 }}>{m.prompt}</pre>}
+          <span className="faint">Text to image, one item{m.pair ? " (both pieces)" : ""} on a plain light background; Studio cuts it out and files it{m.ref.includes("/") ? " in the library, marked new" : " in the character's wardrobe"}.</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ArtTab({ v, reload, niche, slug }: TabProps) {
   const { toast } = useLive();
   const { call, busy } = useGate(niche, slug, reload);
+  // "Check" on a painting or clip (owner, 2026-12-17): Claude compares it with its brief, the sheets and the lore, and
+  // lists what to ask for in an Edit before any credits are spent
+  const startFix = useStartFix(niche, slug);
+  const artFix = useFixJob(slug, "art");
+  const checking = !!artFix && (artFix.state === "running" || artFix.state === "queued");
+  const checkImage = (target: string) => startFix("art", { kind: "check", target, message: `Check ${target.split(":")[1]} against its plan's brief, the character sheets, the fact sheet and the art rules (art/README.md): wrong or extra figures, a supporting character that looks like the main one, props the story doesn't have there, a still scene instead of action, objects floating, style drift. For each problem, the change to ask for in an Edit.` });
   const [zoom, setZoom] = useState<Zoom>(null);
   const [aside, setAside] = useState<string | null>(null);
   const [note, setNote] = useState<{ file: string; text: string } | null>(null);
@@ -59,15 +105,21 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
 
   // ---- what each Generate button would do
   const sheetCount = r ? r.sheetsToMake.length : 0;
-  const wardrobeCount = r ? r.wardrobeSheets.length : 0;
+  // one combined wardrobe sheet per video (owner, 2026-12-19; docs/prd-combined-wardrobe.md)
+  const vw = r?.videoWardrobe ?? null;
+  // location sheets (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md)
+  const vl = r?.videoLocations ?? null;
+  const wardrobeCount = r ? r.wardrobeSheets.length + (vw?.sheetsNeeded ?? 0) : 0;
   // picks are "sheet:<folder>" and "wardrobe:<folder>"; only ones that can still be made count
-  const makeable = r?.figures ? r.figures.flatMap((f: any) => [f.canSheet ? `sheet:${f.folder}` : null, f.canWardrobe ? `wardrobe:${f.folder}` : null].filter(Boolean)) : [];
+  const makeable = [...(r?.figures ? r.figures.flatMap((f: any) => [f.canSheet ? `sheet:${f.folder}` : null, f.canWardrobe ? `wardrobe:${f.folder}` : null].filter(Boolean)) : []),
+    ...(vw?.toMake?.length ? ["wardrobe:video"] : []), ...(vl?.toMake?.length ? ["locations:video"] : [])];
   const castSel = castPick.filter((t) => makeable.includes(t));
   const toggleCast = (t: string) => setCastPick((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]));
   const selSheets = castSel.filter((t) => t.startsWith("sheet:")).length;
-  const selWardrobes = castSel.filter((t) => t.startsWith("wardrobe:")).length;
-  const selNames = [...new Set(castSel.map((t) => r?.figures?.find((f: any) => f.folder === t.split(":")[1])?.figure ?? t))];
-  const sheetsReason = planNotApproved ?? (!r ? "No storyboard plan" : sheetCount + wardrobeCount + (r.itemsToMake.length ? 1 : 0) === 0 ? "Nothing to generate: every sheet exists" : null);
+  const selWardrobes = castSel.filter((t) => t.startsWith("wardrobe:") && t !== "wardrobe:video").length + (castSel.includes("wardrobe:video") ? vw?.sheetsNeeded ?? 1 : 0);
+  const selLocations = castSel.includes("locations:video") ? vl?.sheetsNeeded ?? 0 : 0;
+  const selNames = [...new Set(castSel.map((t) => (t === "wardrobe:video" ? "this video's wardrobe" : t === "locations:video" ? "the location sheets" : r?.figures?.find((f: any) => f.folder === t.split(":")[1])?.figure ?? t)))];
+  const sheetsReason = planNotApproved ?? (!r ? "No storyboard plan" : sheetCount + wardrobeCount + (r.itemsToMake.length ? 1 : 0) + (vl?.sheetsNeeded ?? 0) === 0 ? "Nothing to generate: every sheet exists" : null);
   const toPaint = plan ? plan.items.filter((i: any) => !i.files.length) : [];
   const twoRef = toPaint.filter((i: any) => (i.figures?.length ?? 0) >= 2).length;
   // pick single paintings to make (owner, 2026-11-30), like the clips; only ones not painted yet count
@@ -76,7 +128,9 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
   const togglePaint = (id: string) => setPaintPick((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   const paintReason = planNotApproved ?? (!r ? "No storyboard plan" : !toPaint.length ? "Every planned painting is painted"
     : legacy ? (!r.sheetsReady ? `Approve the character sheets first${r.sheetsUnapproved.length ? ` (${r.sheetsUnapproved.join(", ")})` : ""}${r.wardrobesUnapproved.length ? `; wardrobes: ${r.wardrobesUnapproved.join(", ")}` : ""}${sheetCount + wardrobeCount ? "; some are not made yet" : ""}` : null)
-    : sheetCount + wardrobeCount > 0 ? "Make the character sheets first (Characters tab); they are a pre-step of gate 2, not a gate" : null);
+    : sheetCount + wardrobeCount + (vl?.sheetsNeeded ?? 0) > 0 ? "Make the character sheets first (Characters tab); they are a pre-step of gate 2, not a gate" : null);
+  // paintings at a known place: at most maxRefs of them take its sheet as one more reference (14 credits each)
+  const locRefsFor = (items: any[]) => Math.min(vl?.maxRefs ?? 0, items.filter((i: any) => i.location).length);
   // AI clips: one row per planned painting that has an approved painting
   // camera-led takes (owner, 2026-12-16): one row per take (its first painting); paintings inside a take have no row
   const takes = v.nicheInfo?.takes ?? null;
@@ -160,9 +214,9 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
           <span className="small muted">who each character is (face and body) and, for characters who change outfit, their wardrobe</span>
           {r && <div className="right row">
             <GenerateArt v={v} niche={niche} slug={slug} mode="sheets" label={`Generate selected${castSel.length ? ` (${castSel.length})` : ""}`} title={`Sheets and wardrobes for ${selNames.join(", ")}: confirm credits`}
-              initial={{ sheets: selSheets, wardrobes: selWardrobes }} targets={castSel} disabledReason={planNotApproved ?? (!castSel.length ? "Tick the characters to generate" : null)} />
+              initial={{ sheets: selSheets, wardrobes: selWardrobes, locations: selLocations }} targets={castSel} disabledReason={planNotApproved ?? (!castSel.length ? "Tick the characters to generate" : null)} />
             <GenerateArt v={v} niche={niche} slug={slug} mode="sheets" label="Generate all" title="Character sheets: confirm credits" primary={false}
-              initial={{ sheets: sheetCount, wardrobes: wardrobeCount || (r.itemsToMake.length ? 1 : 0) }} disabledReason={sheetsReason} />
+              initial={{ sheets: sheetCount, wardrobes: wardrobeCount || (r.itemsToMake.length ? 1 : 0), locations: vl?.sheetsNeeded ?? 0 }} disabledReason={sheetsReason} />
           </div>}
         </div>
         {r?.figures?.length > 0 && (
@@ -187,7 +241,12 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                         </label>}
                   </td>
                   <td className="small">
-                    {f.canWardrobe
+                    {vw ? (() => {
+                      // combined sheet: what this figure wears that the video's sheet makes; the rest is the library or theirs
+                      const mine = vw.items.filter((m: any) => (m.for && m.for.toLowerCase() === f.figure.toLowerCase()));
+                      return mine.length ? <span>{mine.map((m: any) => <span key={m.label} className={`badge ${m.filed ? "ok" : "needs"}`} style={{ marginRight: 3 }}>{m.ref}</span>)} <span className="faint">(on this video's sheet)</span></span>
+                        : <span className="faint">{f.wears || plan?.items?.some((i: any) => (i.wear?.[f.figure] ?? []).length) ? "library / own items" : "none"}</span>;
+                    })() : f.canWardrobe
                       ? <label className="row" style={{ gap: 6, flexWrap: "nowrap", cursor: "pointer" }}>
                           <input type="checkbox" checked={castSel.includes(`wardrobe:${f.folder}`)} onChange={() => toggleCast(`wardrobe:${f.folder}`)} />
                           <span>{f.itemsToMake.length ? <>{f.hasWardrobe ? "add-on" : "new"}, the plan needs: {f.itemsToMake.join(", ")}{f.hasWardrobe && f.wardrobeSets.length < 2 ? ", plus a second attire set" : ""}</>
@@ -213,6 +272,65 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
               ))}
             </tbody>
           </table>
+        )}
+        {vl && vl.items.length > 0 && (
+          <div className="col" style={{ gap: 6, marginBottom: 10 }}>
+            <strong className="small">Location sheets for this video</strong>
+            <span className="small muted">One sheet per recurring place, no people (owner, 2026-12-21). New sheets join the shared location library at once, marked new, and are reviewed when you approve the scenes (gate 2). Every painting at a place reuses its description; at most {vl.maxRefs} also take the sheet as a reference.</span>
+            {vl.toMake.length > 0 && (
+              <label className="row small" style={{ gap: 6, flexWrap: "nowrap", cursor: "pointer" }}>
+                <input type="checkbox" checked={castSel.includes("locations:video")} onChange={() => toggleCast("locations:video")} />
+                <span>make {vl.toMake.length === 1 ? "it" : "them"}: {vl.toMake.join(", ")} <span className="faint">({COST.location * vl.sheetsNeeded} credits)</span></span>
+              </label>
+            )}
+            <table className="t">
+              <thead><tr><th>Place</th><th>Paintings</th><th>What it is</th><th>Status</th></tr></thead>
+              <tbody>{vl.items.map((x: any) => (
+                <tr key={x.ref}>
+                  <td><strong className="small">{x.name}</strong><div><code className="small">{x.ref}</code></div>
+                    {x.preview && <img src={media(x.preview)} alt={x.ref} style={{ width: 160, marginTop: 4, borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(x.preview), list: vl.items.filter((y: any) => y.preview).map((y: any) => media(y.preview)) })} />}</td>
+                  <td className="small">{x.usedBy.join(", ") || <span className="faint">none</span>}</td>
+                  <td className="small" style={{ maxWidth: 420 }}>{x.description}</td>
+                  <td className="small"><span className={`badge ${x.filed ? (x.review === "new" ? "needs" : "ok") : x.toMake ? "stale" : "fail"}`}>{x.filed ? (x.review === "new" ? "in the library (new)" : "in the library") : x.toMake ? "to make" : "not listed"}</span></td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
+        {vw && (vw.items.length > 0 || vw.sheets.length > 0) && (
+          <div className="col" style={{ gap: 6, marginBottom: 10 }}>
+            <strong className="small">Wardrobe sheet for this video</strong>
+            <span className="small muted">Every new item on one sheet (owner, 2026-12-19). Library items join the library at once, marked new, and are reviewed when you approve the scenes (gate 2); signature items go to their character.</span>
+            {vw.toMake.length > 0 && (
+              <label className="row small" style={{ gap: 6, flexWrap: "nowrap", cursor: "pointer" }}>
+                <input type="checkbox" checked={castSel.includes("wardrobe:video")} onChange={() => toggleCast("wardrobe:video")} />
+                <span>make it: {vw.toMake.length} item{vw.toMake.length === 1 ? "" : "s"}{vw.sheetsNeeded > 1 ? `, ${vw.sheetsNeeded} sheets` : ""} <span className="faint">({COST.wardrobe * vw.sheetsNeeded} credits)</span></span>
+              </label>
+            )}
+            <table className="t">
+              <thead><tr><th>Item</th><th>For</th><th>Folder</th><th>What it is</th><th>Status</th></tr></thead>
+              <tbody>{vw.items.map((m: any) => (
+                <tr key={m.label}>
+                  <td><code>{m.ref}</code>{m.pair && <span className="faint small"> (pair)</span>}</td>
+                  <td className="small">{m.for ?? <span className="faint">library</span>}</td>
+                  <td className="small">{m.folder}</td>
+                  <td className="small" style={{ maxWidth: 480 }}><WardrobeItemCell m={m} niche={niche} slug={slug} reload={reload} /></td>
+                  <td className="small"><span className={`badge ${m.filed ? "ok" : "needs"}`}>{m.filed ? (m.ref.includes("/") ? "in the library" : "in their wardrobe") : "to make"}</span></td>
+                </tr>
+              ))}</tbody>
+            </table>
+            {vw.sheets.length > 0 && (
+              <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+                {vw.sheets.map((s: any) => (
+                  <div key={s.file} className="col" style={{ width: 220, gap: 2 }}>
+                    <img src={media(s.preview)} alt={s.file} style={{ aspectRatio: "16 / 9", objectFit: "cover", borderRadius: 4, cursor: "zoom-in" }}
+                      onClick={() => setZoom({ src: media(s.path), list: vw.sheets.map((x: any) => media(x.path)) })} />
+                    <span className="mono small faint">{s.file}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         )}
         {r && sheetsReason && <p className="small muted">{sheetsReason}.</p>}
         {!r && <div className="empty">{planNotApproved ?? "This video has no storyboard plan (made before plans existed)."}</div>}
@@ -278,10 +396,10 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         <PlanPanel v={v} slug={slug} plan={plan} pick={{ ids: paintSel, toggle: togglePaint }} action={<>
           {paintReason && <span className="small muted">{paintReason}</span>}
           <GenerateArt v={v} niche={niche} slug={slug} mode="paintings" label={`Generate selected${paintSel.length ? ` (${paintSel.length})` : ""}`} title={`Paintings ${paintSel.join(", ")}: confirm credits`} primary={false}
-            initial={{ scene1: paintSel.length - twoRefSel, scene2: twoRefSel }} targets={paintSel} message={paintNote.trim() || undefined}
+            initial={{ scene1: paintSel.length - twoRefSel, scene2: twoRefSel, locRefs: locRefsFor(toPaint.filter((i: any) => paintSel.includes(i.id))) }} targets={paintSel} message={paintNote.trim() || undefined}
             disabledReason={paintReason ?? (!paintSel.length ? "Tick the paintings to make" : null)} />
           <GenerateArt v={v} niche={niche} slug={slug} mode="paintings" label="Generate all" title="Scene paintings: confirm credits"
-            initial={{ scene1: toPaint.length - twoRef, scene2: twoRef }} message={paintNote.trim() || undefined} disabledReason={paintReason} />
+            initial={{ scene1: toPaint.length - twoRef, scene2: twoRef, locRefs: locRefsFor(toPaint) }} message={paintNote.trim() || undefined} disabledReason={paintReason} />
         </>}>
           {toPaint.length > 0 && (
             <label className="field small" style={{ marginBottom: 8 }}>Note for this run (optional): your decision on anything a run held back, e.g. "7-curse and 8-verse: keep the hermitage on purpose"
@@ -323,6 +441,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                     ? <button className="small" onClick={() => call("art", { action: "painting", file: p.file, value: null })}>Unapprove</button>
                     : <button className="small primary" onClick={() => call("art", { action: "painting", file: p.file, value: "approved" })}>Approve</button>)}
                   <EditImage v={v} niche={niche} slug={slug} target={`painting:${p.file}`} label={p.file} />
+                  <button className="small" disabled={checking || v.claude?.enabled === false} title="Claude checks it against its brief, the sheets and the lore before you pay for a repaint (no credits)" onClick={() => checkImage(`painting:${p.file}`)}>Check</button>
                   <button className="small" onClick={() => setNote({ file: p.file, text: p.repaint ?? "" })}>Repaint note</button>
                   <button className="small" onClick={() => setAside(p.file)}>Set aside</button>
                 </div>
@@ -372,6 +491,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                   <td className="small" style={{ maxWidth: 420 }}>
                     {row.animate ?? <em className="faint">{writingBriefs ? "Writing the brief…" : "No brief yet: use Write briefs above, or Edit brief."}</em>}
                     <div><button className="small" onClick={() => setBrief({ id: row.id, scene: row.scenes[0], text: row.animate ?? "" })}>Edit brief</button></div>
+                    <TakePrompt p={row.take ? v.takePrompts?.[row.take.name] : null} />
                   </td>
                   <td className="small">{row.made.length ? row.made.map((c: any) => <div key={c.file} className="mono">{c.file}{c.approved ? " ✓" : ""}</div>) : row.animated ? <span className="badge ok" title="Your pick: no AI clip; the painting is animated in the renderer (camera, depth, ripple). 0 credits.">Animated painting</span> : <span className="faint">none</span>}</td>
                 </tr>
@@ -405,6 +525,8 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
             </div>
           : <div className="panel-head"><h3>Scenes generated</h3><span className="small muted">{clips.length ? `${clips.length - clipsPending} of ${clips.length} approved` : "none yet"} · gate 3 approves them all together (top of this card)</span></div>}
         {!clips.length && <div className="empty">The AI clips appear here for review.</div>}
+        {clips.length > 0 && <TakeChecks v={v} slug={slug} />}
+        {!legacy && v.transitions && clips.length > 0 && <QuickTransitions v={v} niche={niche} slug={slug} />}
         <div className="paintings">
           {clips.map((c: any) => (
             <div key={c.file} className={`painting card ${c.approved ? "approved" : ""}`}>
@@ -428,6 +550,8 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                     </div>
                   ) : null;
                 })()}
+                <TakeCheckBadge v={v} file={c.file} />
+                <TakePrompt p={v.takePrompts?.[c.file.replace(/(-v\d+)*\.mp4$/i, "")]} />
                 {c.frames && <img src={media(c.frames, c.mtime)} alt={`${c.file} frames`} loading="lazy" style={{ aspectRatio: "auto", cursor: "zoom-in" }} onClick={() => setZoom({ src: media(c.frames, c.mtime), list: clips.filter((x) => x.frames).map((x) => media(x.frames, x.mtime)) })} />}
                 {!c.inAssets && <div className="callout stale small">Not in renderer/public/assets/{slug}/; fetch it with scripts/art/fetch_clip.mjs.</div>}
                 <div className="row actions">
@@ -437,6 +561,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                     : <button className="small primary" onClick={() => call("art", { action: "clip", file: c.file, value: "approved" }, `${c.file} approved`)}>Approve</button>)}
                   {!legacy && !c.approved && gate3Done && <button className="small primary" onClick={() => call("clips", { action: "clip", file: c.file }, `${c.file} approved`)}>Approve this clip</button>}
                   <EditImage v={v} niche={niche} slug={slug} target={`clip:${c.file}`} label={c.file} initial={{ clips: 1 }} />
+                  <button className="small" disabled={checking || v.claude?.enabled === false} title="Claude checks its frames against the briefs and the lore (no credits)" onClick={() => checkImage(`clip:${c.file}`)}>Check</button>
                   <button className="small" onClick={() => setAside(c.file)}>Set aside</button>
                 </div>
               </div>
@@ -500,6 +625,11 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
           onClose={() => setAside(null)}
           onYes={async () => { try { await post(`/art/${slug}/aside`, { file: aside }); toast(`Set aside: ${aside}`, "ok"); reload(); } catch (e: any) { toast(e.message, "err"); } }} />
       )}
+      <div className="panel">
+        <FixBox v={v} niche={niche} slug={slug} area="art" reload={reload}
+          hint="Claude looks at the art against its plan, the sheets and the lore, says what is wrong and writes the Edit to ask for (it can't paint: new pictures need credits, so it hands you the Edit). If a painting shows a different scene from its plan, it updates the plan."
+          placeholder="e.g. In painting 4 Hathor looks like Ra; or: take 3 cuts hard into the festival." />
+      </div>
       {note && (
         <Modal title={`Repaint note: ${note.file}`} onClose={() => setNote(null)}>
           <div className="col">
@@ -526,5 +656,119 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         </Modal>
       )}
     </div>
+  );
+}
+
+/**
+ * The full prompt a camera-led take was (or will be) made from (owner, 2026-12-21): written by the take write step
+ * into art/videos/<slug>/prompts/takes.json and submitted exactly as written.
+ */
+/** Seamless joins (owner, 2026-12-21; docs/seamless-joins.md): the take check over the Clips grid. Studio runs it after
+ * every take run; the owner can run it any time (free). A take that fails is remade only by the owner. */
+function TakeChecks({ v, slug }: { v: any; slug: string }) {
+  const { run } = useLive();
+  const tc = v.joins?.takeCheck;
+  if (!v.takePrompts) return null;
+  const bad = (tc?.takes ?? []).filter((t: any) => t.ok === false);
+  return (
+    <div className={`callout small ${tc ? (tc.ok ? "" : "stale") : ""}`} style={{ marginBottom: 8 }}>
+      <div className="row" style={{ gap: 8 }}>
+        <b>Take check:</b>
+        <span>{!tc ? "not run yet" : tc.ok ? "every take opens on its painting and lands on the next take" : `${bad.length} take${bad.length === 1 ? "" : "s"} need a remake before gate 3 (see the red notes on the clips)`}</span>
+        {tc && <span className="faint">{new Date(tc.at).toLocaleString()}</span>}
+        <button className="small right" title="Compare every take with its paintings and the next take (opening, landing, bridge, brightness). Free." onClick={() => run("take-check", { slug })}>Check takes</button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): short background-only clips between two takes,
+ * played at 2x in a pause of the narration. Plan (sheet of 6 panels) -> the owner picks a panel each -> make the clips ->
+ * approve them at gate 3 with the takes -> Add the transitions (re-times the voice and the joins).
+ */
+function QuickTransitions({ v, niche, slug }: { v: any; niche: string; slug: string }) {
+  const { run } = useLive();
+  const [ask, setAsk] = useState<null | "plan" | "clips" | "apply">(null);
+  const T = v.transitions;
+  const items: any[] = T.items ?? [];
+  const busy = useJobsForArt(slug);
+  const picked = items.filter((t) => t.panel && t.prompt);
+  const withClip = items.filter((t) => t.clip);
+  const planCost = Number(T.cfg?.sheetCredits ?? 22);
+  const clipCost = Number(T.cfg?.clipCredits ?? 25) * picked.filter((t) => !t.clip).length || Number(T.cfg?.clipCredits ?? 25) * picked.length;
+  return (
+    <div className="callout small" style={{ marginBottom: 8 }}>
+      <div className="row" style={{ gap: 8 }}>
+        <b>Quick transitions:</b>
+        <span>{!items.length ? "none planned" : `${items.length} planned · ${picked.length} picked · ${withClip.length} made · ${T.appliedCount} in the video`}</span>
+        <span className="faint">{T.cfg?.sec ?? 2.5} s each at {T.cfg?.rate ?? 2}x, at most {T.cfg?.max ?? 4}</span>
+        <div className="right row" style={{ gap: 6 }}>
+          <button className="small" disabled={busy} title={`Claude picks where a breath helps, writes the prompts and paints one 6-panel sheet (about ${planCost} credits)`} onClick={() => setAsk("plan")}>{items.length ? "Plan again" : "Plan the transitions"}</button>
+          <button className="small" disabled={busy || !picked.length} title={picked.length ? `Make ${picked.length} clip(s), about ${clipCost} credits` : "Pick a panel for each transition first"} onClick={() => setAsk("clips")}>Make the clips</button>
+          <button className="small primary" disabled={busy || !withClip.length} title="Put the made clips in the video; the voice and the joins are re-timed by themselves. Free." onClick={() => setAsk("apply")}>Add the transitions</button>
+        </div>
+      </div>
+      {T.sheet && <div className="row" style={{ gap: 6, marginTop: 6, flexWrap: "wrap" }}>
+        {T.panels.map((p: any) => <figure key={p.path} style={{ margin: 0, textAlign: "center" }}>
+          <img src={media(p.path, p.mtime)} alt={`panel ${p.n}`} style={{ width: 90, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} />
+          <figcaption className="faint">{p.n}</figcaption>
+        </figure>)}
+      </div>}
+      {items.map((t) => (
+        <div key={t.name} style={{ marginTop: 6 }}>
+          <div className="row" style={{ gap: 6 }}>
+            <b>after {t.after}</b><span>→ {t.next}</span><span className="faint">{t.motion}</span>
+            {t.applied && <span className="badge ok">in the video</span>}
+          </div>
+          {t.reason && <div className="faint">{t.reason}</div>}
+          <div className="row" style={{ gap: 4, marginTop: 2 }}>
+            <span>Panel:</span>
+            {[1, 2, 3, 4, 5, 6].filter((k) => T.panels.some((p: any) => p.n === k)).map((k) => {
+              const on = t.panel && new RegExp(`-panel-${k}\\.png$`).test(t.panel);
+              return <button key={k} className={`small ${on ? "primary" : ""}`} disabled={busy} title={t.options.includes(k) ? "One of the two options painted for this transition" : undefined}
+                onClick={() => run("transitions-pick", { slug, after: t.after, panel: k })}>{k}{t.options.includes(k) ? "*" : ""}</button>;
+            })}
+            {t.clip && <video controls muted loop preload="metadata" src={media(t.clip)} style={{ width: 90, aspectRatio: "9 / 16", background: "#000", marginLeft: 8 }} />}
+          </div>
+          {t.prompt && <details><summary className="faint">Clip prompt</summary><div style={{ whiteSpace: "pre-wrap" }}>{t.prompt}</div></details>}
+        </div>
+      ))}
+      {ask === "plan" && <Confirm text={<>Plan the quick transitions and paint one 6-panel sheet: about <b>{planCost}</b> credits (GPT Image 2.5 Flare).</>} yes="Plan"
+        onYes={() => run("claude", { stage: "art", niche, slug, mode: "transitions", confirmCredits: true, estimate: planCost })} onClose={() => setAsk(null)} />}
+      {ask === "clips" && <Confirm text={<>Make {picked.length} transition clip{picked.length === 1 ? "" : "s"} (Vivix W1, 5 s, 720p): about <b>{clipCost}</b> credits.</>} yes="Make"
+        onYes={() => run("claude", { stage: "art", niche, slug, mode: "transitions-submit", targets: picked.map((t) => t.name), confirmCredits: true, estimate: clipCost })} onClose={() => setAsk(null)} />}
+      {ask === "apply" && <Confirm text={<>Add {withClip.length} transition{withClip.length === 1 ? "" : "s"} to the video? The narration gets a {T.cfg?.sec ?? 2.5} s pause after each scene; the voice and the joins are re-timed by themselves. Approve the clips at gate 3 with the takes.</>} yes="Add"
+        onYes={() => run("transitions-apply", { slug })} onClose={() => setAsk(null)} />}
+    </div>
+  );
+}
+
+function useJobsForArt(slug: string): boolean {
+  return useJobsFor(slug).some((j: any) => (j.state === "running" || j.state === "queued") && ((j.command === "claude" && j.args?.stage === "art") || j.command === "transitions-apply" || j.command === "voice"));
+}
+
+function TakeCheckBadge({ v, file }: { v: any; file: string }) {
+  const t = (v.joins?.takeCheck?.takes ?? []).find((x: any) => x.file && String(x.file).endsWith(`/${file}`));
+  if (!t) return null;
+  return (
+    <div className={`callout small ${t.ok ? "" : "stale"}`} title={`opening ${t.opening?.score ?? "?"} · landing ${t.landing?.score ?? "?"} · bridge ${t.bridge?.score ?? "?"} · brightness step ${t.brightness?.step ?? "?"}`}>
+      <b>{t.ok ? "Take check: OK" : "Take check: needs a remake"}</b>
+      {(t.problems ?? []).map((p: string, i: number) => <div key={`p${i}`}>{p}</div>)}
+      {(t.warnings ?? []).map((p: string, i: number) => <div key={`w${i}`} className="faint">{p}</div>)}
+    </div>
+  );
+}
+
+function TakePrompt({ p }: { p: { prompt: string | null; seconds: number | null; references: any[]; hold: string | null; made: string | null } | null | undefined }) {
+  if (!p) return null;
+  const refs = p.references.map((r: any) => r.firstFrameOf ? `take 1's first frame (${r.firstFrameOf})` : String(r.image ?? r.resource ?? "?").split("/").pop()).join(", ");
+  return (
+    <details className="small" style={{ marginTop: 4 }}>
+      <summary>{p.hold ? `Held: ${p.hold}` : `Full prompt sent to OpenArt${p.seconds ? ` (${p.seconds} s)` : ""}`}</summary>
+      {refs && <div className="faint">References, in order: {refs}</div>}
+      {p.prompt && <div style={{ whiteSpace: "pre-wrap", maxHeight: 260, overflow: "auto" }}>{p.prompt}</div>}
+      {p.made && <div className="faint">Written {new Date(p.made).toLocaleString()}</div>}
+    </details>
   );
 }

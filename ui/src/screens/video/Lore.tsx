@@ -1,3 +1,4 @@
+import { FixBox } from "../../components/fix";
 import { useState } from "react";
 import { useJobsFor, useLive } from "../../live";
 import { CheckLines, FileEditor, JobInline, Markdown } from "../../components/ui";
@@ -106,6 +107,11 @@ export function LoreTab({ v, reload, niche, slug }: TabProps) {
             ))}
           </ul>
           <p className="small faint">{d.story.length} story lines, citing {d.storyCites.join(", ") || "nothing"}.</p>
+        </div>
+        <div className="panel">
+          <FixBox v={v} niche={niche} slug={slug} area="sources" reload={reload}
+            hint="Claude fixes the fact sheet from the local source library (never an invented quote) and runs its check. A changed fact sheet marks the script out of date. Undo puts it back."
+            placeholder="e.g. Line 5 cites S2 but the passage is in S3; the quote doesn't match Griffith's wording." />
         </div>
         <div className="panel">
           <RequestChanges v={v} niche={niche} slug={slug} stage="research" placeholder="e.g. Add Apollodorus's version and say which is older; check the line about the shuttle against Ovid 6.130." />

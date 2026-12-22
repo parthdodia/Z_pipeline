@@ -1,0 +1,16 @@
+{
+  "brief": "Bronze-gold dusk, wide again: Krishna's rebuke. Camera at eye level, slightly low. Krishna at left of centre, standing straight: deep blue skin, a single peacock feather upright in his topknot, the short ochre charioteer's dhoti he wore through the war, a deep-green silk shawl over one shoulder, gold armlets, no crown, exactly two arms, his right arm lowered toward Gandhari, palm down, in a firm calm gesture of 'Arise, arise' (11.26.1), face stern and level, mouth open as he speaks (no smile now). Gandhari at right of centre on her knees on the earth, blindfolded face turned up to him, hands in her lap, stunned and still, exactly two arms; same lotus-pink sari with a gold border, no jewellery. Behind them the five Pandava brothers (as in painting 4) stand slack-armed and hopeless (11.25.12). In the mid-ground at the right, among the fallen, a king in black-and-gold armour lies on his back with a gold crown fallen beside his head, eyes closed, no wound (Duryodhana, who is dead, 11.25.7; shown only as one of the fallen, never named in the picture): the weight of 'she praised his wicked acts'. Vultures high; the low red sun sits at the upper right behind the group, large. Faces above the bottom fifth, which holds only dust. Fact: 'Arise, arise, O Gandhari ... Through thy fault, this vast carnage has taken place! Thy son Duryodhana was wicked-souled, envious, and exceedingly arrogant. Applauding his wicked acts ...' [S1 11.26.1]; the text puts it right after his answer. Design choices, flagged: the gesture, the crowned body, the sun's size. Object rule: the crown and armour stay where they fell. Krishna's dress (owner, 2026-12-19): the text does not describe it on this day, so it is a design choice: the charioteer's dress, the war just ended; yellow robes are kept for his last day (16.4.7). The peacock feather is later tradition, not in the Mahabharata (the owner's signature for him: always in his topknot, never with a crown).",
+  "wear": {
+    "Gandhari": [
+      "hindu/sari-lotus-pink"
+    ],
+    "Krishna": [
+      "peacock-feather",
+      "dhoti-battle-ochre",
+      "hindu/shawl-green-silk",
+      "armlet-gold-1",
+      "armlet-gold-2"
+    ]
+  },
+  "reason": "Krishna's outfits by story moment and his peacock feather in every painting (owner, 2026-12-19)"
+}

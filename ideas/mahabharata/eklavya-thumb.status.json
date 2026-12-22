@@ -1,0 +1,320 @@
+{
+  "slug": "eklavya-thumb",
+  "niche": "mahabharata",
+  "title": "Eklavya's Thumb: The Price Drona Asked",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-21T19:19:05.278Z",
+      "hash": "sha1:112ba787487f935774b88329ebc5c3ca30470ccf",
+      "basis": "sha1:261ca5c82515a5dd7dc7a61751f5629081bd9668"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-thumb.png": "approved",
+        "scene-2-refused.png": "approved",
+        "scene-3-clay.png": "approved",
+        "scene-4-dog-v2.png": "approved",
+        "scene-5-drona-goes.png": "approved",
+        "scene-6-fee.png": "approved",
+        "scene-7-after.png": "approved"
+      },
+      "sheets": {
+        "eklavya": "eklavya-sheet-v1.png",
+        "drona": "drona-sheet-v1.png",
+        "arjuna": "arjuna-sheet-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-thumb.mp4": "approved",
+        "clip-scene-3-clay.mp4": "approved",
+        "clip-scene-5-drona-goes.mp4": "approved",
+        "clip-scene-7-after.mp4": "approved",
+        "transition-dog.mp4": "approved",
+        "transition-fee.mp4": "approved",
+        "transition-refused.mp4": "approved"
+      },
+      "approvedAt": "2026-12-22T03:35:09.396Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-21T22:26:21.366Z",
+      "files": [
+        "scene-1-hook-thumb.png",
+        "scene-2-refused.png",
+        "scene-3-clay.png",
+        "scene-4-dog-v2.png",
+        "scene-5-drona-goes.png",
+        "scene-6-fee.png",
+        "scene-7-after.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-22T03:35:09.396Z",
+      "files": [
+        "clip-scene-1-hook-thumb.mp4",
+        "clip-scene-3-clay.mp4",
+        "clip-scene-5-drona-goes.mp4",
+        "clip-scene-7-after.mp4",
+        "transition-dog.mp4",
+        "transition-fee.mp4",
+        "transition-refused.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-22T03:38:26.211Z",
+      "hash": "sha1:3064b4ef05648e0ba57f77b370033844c2b4c3ab",
+      "musicVolume": 0.1
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-19T21:58:31.419Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:10:18.091Z",
+      "event": "Claude research run ok ($0.77), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:16:51.873Z",
+      "event": "Claude draft run ok ($0.66), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:19:05.282Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T19:19:05.644Z",
+      "event": "checking Eklavya, Nishada, Drona on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:19:05.825Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:20:24.059Z",
+      "event": "Claude names run ok ($0.39), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:25:53.764Z",
+      "event": "Claude storyboard run ok ($1.16), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:25:53.775Z",
+      "event": "storyboard plan built; record the narration with ElevenLabs next (Scene Planning card): the length is measured on the take, and art waits for it",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:28:45.330Z",
+      "event": "Claude narration run ok ($0.29), claude-sonnet-5-5; 341 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:28:45.350Z",
+      "event": "narration recorded: art/videos/eklavya-thumb/voice/narration-cedric-take1.json (51.68 s, 125 words, every word checked); measuring the length",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:28:49.459Z",
+      "event": "length measured: 51.8 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:36:23.786Z",
+      "event": "Claude art run ok ($1.80), claude-opus-5-5; 60 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T20:39:40.955Z",
+      "event": "Claude art run ok ($1.10), claude-opus-5-5; 20 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T21:54:21.092Z",
+      "event": "Claude art run ok ($1.97), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T21:54:22.061Z",
+      "event": "painting prompts written for 1-hook-thumb, 2-refused, 3-clay, 4-dog, 5-drona-goes, 6-fee, 7-after; painting them",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T21:59:43.907Z",
+      "event": "Claude art run ok ($1.13), claude-sonnet-5-5; 224 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T22:01:56.000Z",
+      "event": "Claude art run ok ($1.01), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T22:01:56.824Z",
+      "event": "painting prompts written for 1-hook-thumb; painting them",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T22:04:39.074Z",
+      "event": "Claude art run ok ($0.53), claude-sonnet-5-5; 0 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T22:26:11.033Z",
+      "event": "painting set aside: scene-4-dog.png → art/videos/eklavya-thumb/old/scene-4-dog.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T22:26:21.350Z",
+      "event": "wardrobe library items reviewed with the scenes: hindu/knife-iron-small",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T22:26:21.366Z",
+      "event": "location sheets reviewed with the scenes: hindu/sal-forest-clearing",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T22:26:21.366Z",
+      "event": "gate 2: scenes approved (7 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T22:47:23.176Z",
+      "event": "Claude art run ok ($1.53), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T22:47:24.221Z",
+      "event": "take prompts written for clip-scene-1-hook-thumb, clip-scene-3-clay, clip-scene-5-drona-goes, clip-scene-7-after; making the takes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T23:07:03.765Z",
+      "event": "Claude art run ok ($1.30), claude-sonnet-5-5; 345 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T23:07:28.586Z",
+      "event": "take check: 2 take(s) need a remake before gate 3: clip-scene-3-clay (opening, landing); clip-scene-5-drona-goes (landing)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T23:07:32.212Z",
+      "event": "gate 3: clips approved (4)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T23:07:32.597Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T23:07:45.273Z",
+      "event": "gate 3: clips approved (4)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T23:11:10.166Z",
+      "event": "Claude fill run ok ($0.90), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T23:12:27.318Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T23:20:01.858Z",
+      "event": "Claude music run ok ($0.34), claude-sonnet-5-5; 1050 ElevenLabs credits (2 generations)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T23:20:01.871Z",
+      "event": "ElevenLabs music: music-eleven-take1-52s-loop.wav, music-eleven-take2-52s-loop.wav; music-eleven-take1-52s-loop.wav put in use (pick another on the Music card), run voice again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T23:20:34.585Z",
+      "event": "preview check: abrupt change inside a take at 21.67 s: look at that take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T23:22:01.238Z",
+      "event": "music: music-eleven-take2-52s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T23:22:12.430Z",
+      "event": "music approved: music-eleven-take2-52s-loop.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T23:23:05.095Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T23:28:46.325Z",
+      "event": "preview check: abrupt change inside a take at 21.67 s: look at that take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T02:23:54.322Z",
+      "event": "sounds set at the preview: scene hook: wind-3, heartbeat",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T02:25:12.105Z",
+      "event": "sounds set at the preview: scene clay: birds-4, fire-small-2",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T03:35:04.815Z",
+      "event": "gate 3: clip approved: transition-dog.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T03:35:09.203Z",
+      "event": "gate 3: clip approved: transition-fee.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T03:35:09.396Z",
+      "event": "gate 3: clip approved: transition-refused.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T03:38:26.213Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "ca9f4811-5f95-4275-9d45-3addfa27dfc8",
+    "draft": "00bc122f-885b-4425-a40b-0da0ee2e2e78",
+    "names": "85d0648c-206c-4692-9c8a-d3de1ba88752",
+    "storyboard": "aea4efba-b435-4203-a5a3-088f1f542955",
+    "narration": "566ff2b0-f51b-4fad-a3e3-5036c4526e7b",
+    "art": "e6b88196-f3d5-482a-b25f-a9f6dc02cd7c",
+    "fill": "7878aff5-117a-4b3d-a25b-e366a5eecf2b",
+    "music": "cfcb9ae8-0a9d-4e16-9a5a-7cee25f2b0bc"
+  },
+  "credits": {
+    "spent": 649
+  },
+  "music": {
+    "approved": {
+      "file": "music-eleven-take2-52s-loop.wav",
+      "approvedAt": "2026-12-21T23:22:12.430Z"
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "checkedAt": "2026-12-22T03:26:45+00:00",
+  "slug": "eklavya-thumb",
+  "limits": {
+    "opening": 0.022,
+    "landing": 0.016,
+    "bridge": 0.02,
+    "brightness": 0.1
+  },
+  "ok": false,
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-thumb",
+      "file": "art/videos/eklavya-thumb/clips/clip-scene-1-hook-thumb.mp4",
+      "problems": [],
+      "warnings": [
+        "landing: does not meet take clip-scene-3-clay's opening because that take opens off its painting (fix that take)"
+      ],
+      "opening": {
+        "score": 0.0101,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0172,
+        "at": 11.71,
+        "against": "take clip-scene-3-clay's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0754,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.004,
+        "ok": true
+      },
+      "quickAfter": true,
+      "ok": true
+    },
+    {
+      "name": "clip-scene-3-clay",
+      "file": "art/videos/eklavya-thumb/clips/clip-scene-3-clay.mp4",
+      "problems": [
+        "opening: the first second does not show painting 3-clay's pose (difference 0.031, limit 0.022)"
+      ],
+      "warnings": [
+        "landing: never reaches take clip-scene-5-drona-goes's opening in its last 4 s (best difference 0.032 at 15.0 s, limit 0.016) (not shown: a quick transition follows)"
+      ],
+      "opening": {
+        "score": 0.0309,
+        "ok": false
+      },
+      "landing": {
+        "score": 0.0318,
+        "at": 15.0,
+        "against": "take clip-scene-5-drona-goes's opening",
+        "ok": false
+      },
+      "bridge": {
+        "score": 0.043,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.03,
+        "ok": true
+      },
+      "quickAfter": true,
+      "ok": false
+    },
+    {
+      "name": "clip-scene-5-drona-goes",
+      "file": "art/videos/eklavya-thumb/clips/clip-scene-5-drona-goes.mp4",
+      "problems": [],
+      "warnings": [
+        "landing: never reaches take clip-scene-7-after's opening in its last 4 s (best difference 0.028 at 13.5 s, limit 0.016) (not shown: a quick transition follows)"
+      ],
+      "opening": {
+        "score": 0.0052,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0284,
+        "at": 13.46,
+        "against": "take clip-scene-7-after's opening",
+        "ok": false
+      },
+      "bridge": {
+        "score": 0.5025,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.012,
+        "ok": true
+      },
+      "quickAfter": true,
+      "ok": true
+    },
+    {
+      "name": "clip-scene-7-after",
+      "file": "art/videos/eklavya-thumb/clips/clip-scene-7-after.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.003,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0007,
+        "at": 13.5,
+        "against": "take clip-scene-1-hook-thumb's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0548,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.021,
+        "ok": true
+      },
+      "ok": true
+    }
+  ],
+  "transitions": [
+    {
+      "name": "transition-refused",
+      "after": "refused",
+      "file": "art/videos/eklavya-thumb/clips/transition-refused.mp4",
+      "problems": [
+        "landing: the last second does not reach the next take's first frame (difference 0.017, limit 0.016)"
+      ],
+      "warnings": [],
+      "opening": {
+        "score": 0.0011,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0174,
+        "ok": false
+      },
+      "ok": false
+    },
+    {
+      "name": "transition-dog",
+      "after": "dog",
+      "file": "art/videos/eklavya-thumb/clips/transition-dog.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0013,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0031,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-fee",
+      "after": "fee",
+      "file": "art/videos/eklavya-thumb/clips/transition-fee.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0013,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0014,
+        "ok": true
+      },
+      "ok": true
+    }
+  ]
+}

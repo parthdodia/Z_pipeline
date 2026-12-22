@@ -45,7 +45,7 @@ function PronApproveAll({ niche, entries }: { niche: string; entries: Record<str
   );
 }
 
-function PronRow({ niche, word, entry, clips }: { niche: string; word: string; entry: any; clips: any[] }) {
+function PronRow({ niche, word, entry, clips, shared = false }: { niche: string; word: string; entry: any; clips: any[]; shared?: boolean }) {
   const { run } = useLive();
   const [open, setOpen] = useState(false);
   const [say, setSay] = useState<string>(entry.say ?? "");
@@ -58,10 +58,13 @@ function PronRow({ niche, word, entry, clips }: { niche: string; word: string; e
       <tr>
         <td><strong>{word}</strong></td>
         <td className="mono">{entry.status === "as-written" ? <span className="muted">as written</span> : entry.say ?? ""}</td>
-        <td><span className={`badge ${badge}`}>{entry.status}</span></td>
+        <td><span className={`badge ${badge}`}>{entry.status}</span>
+          {entry.from && <span className="badge plain" style={{ marginLeft: 4 }}>from {entry.from}</span>}
+          {entry.differs?.length > 0 && <span className="badge needs" style={{ marginLeft: 4 }} title={entry.differs.map((d: any) => `${d.niche}: ${d.status === "as-written" ? "as written" : d.say}`).join("; ")}>
+            other niches differ</span>}</td>
         <td style={{ whiteSpace: "nowrap", textAlign: "right" }}>
           <button className="small" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Close" : "Edit"}</button>{" "}
-          {!ask
+          {shared ? null : !ask
             ? <button className="small ghost" onClick={() => setAsk(true)}>Delete</button>
             : <><span className="small muted">Delete {word}?</span> <button className="small danger" onClick={() => { run("pron-remove", { niche, word }); setAsk(false); }}>Yes</button> <button className="small" onClick={() => setAsk(false)}>No</button></>}
         </td>
@@ -117,7 +120,7 @@ function SeriesTune({ niche, s }: { niche: string; s: any }) {
       {s.tracks.length === 0 && <div className="empty">No tunes yet: generate one below.</div>}
       {s.tracks.map((t: any) => (
         <div key={t.path} className="row" style={{ marginBottom: 8, flexWrap: "wrap" }}>
-          <span style={{ width: 300 }}><strong>{t.mode ? (s.modes?.[t.mode] ?? t.mode) : t.file}</strong><br /><span className="small faint">{[t.key && `${t.key}`, t.bpm && `${t.bpm} bpm`, t.seed && `variation ${t.seed}`].filter(Boolean).join(" · ")}</span></span>
+          <span style={{ width: 300 }}><strong>{t.mode ? (s.modes?.[t.mode] ?? t.mode) : t.file}</strong><br /><span className="small faint">{[t.niche !== niche && `from ${t.niche}`, t.niche !== niche && t.style && `${t.style} style`, t.key && `${t.key}`, t.bpm && `${t.bpm} bpm`, t.seed && `variation ${t.seed}`, !t.licensed && "no licence note: can't be used"].filter(Boolean).join(" · ")}</span></span>
           <audio controls preload="none" src={media(t.path, t.mtime)} />
           {s.current === t.path
             ? <span className="badge ok">series tune</span>
@@ -165,13 +168,14 @@ function WardrobeLibrary({ data, setZoom }: { data: any; setZoom: (z: Zoom) => v
             <div className="panel-head"><h3>{f}</h3><span className="small muted">{items.length}</span></div>
             <div className="row" style={{ flexWrap: "wrap", gap: 10 }}>
               {items.map((it: any) => (
-                <div key={it.id} className="col" style={{ width: 120, gap: 2 }} title={`${it.description}${it.basis ? `\n${it.basis}` : ""}\nfrom ${it.from.join(", ")}`}>
+                <div key={it.id} className="col" style={{ width: 120, gap: 2 }} title={`${it.description}${it.basis ? `\n${it.basis}` : ""}\nfrom ${(it.from ?? []).join(", ")}`}>
                   <div className="row" style={{ gap: 2 }}>
                     {it.paths.map((p: string) => <img key={p} src={media(p)} alt={it.id} onClick={() => setZoom({ src: media(p), list })}
                       style={{ width: it.paths.length > 1 ? 58 : 120, height: 100, objectFit: "contain", background: "#d8d0c4", borderRadius: 4, cursor: "zoom-in" }} />)}
                   </div>
                   <code className="small" style={{ wordBreak: "break-all" }}>{it.id}</code>
                   {it.outfit && <span className="small faint">{it.outfit}</span>}
+                  {it.review === "new" && <span className="badge needs small" title={`Added by ${it.madeFor}'s wardrobe sheet; reviewed when that video's scenes are approved (gate 2)`}>new</span>}
                 </div>
               ))}
             </div>
@@ -182,8 +186,37 @@ function WardrobeLibrary({ data, setZoom }: { data: any; setZoom: (z: Zoom) => v
   );
 }
 
+/** The shared location library (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md): one sheet per recurring place. */
+function LocationLibrary({ data, setZoom }: { data: any; setZoom: (z: Zoom) => void }) {
+  const libs: any[] = data.locations ?? [];
+  if (!libs.length) return <div className="empty">No location sheets yet (art/locations/). A plan in a niche with location sheets lists the recurring places it needs; the art run paints them before the paintings.</div>;
+  const list = libs.flatMap((l) => l.places.map((p: any) => media(p.path)));
+  return (
+    <div className="col">
+      <p className="small muted">Shared by every niche. A plan sets a painting at a place with <code>location: "&lt;mythology&gt;/&lt;id&gt;"</code>; the painting prompt reuses its description, and up to 3 paintings a video take the sheet itself as a reference.</p>
+      {libs.map((l) => (
+        <div key={l.mythology} className="panel">
+          <div className="panel-head"><h3>{l.mythology}</h3><span className="small muted">{l.places.length}</span></div>
+          <div className="grid3">
+            {l.places.map((p: any) => (
+              <div key={p.id} className="mini-card col" style={{ gap: 4 }}>
+                <img src={media(p.preview)} alt={p.name} onClick={() => setZoom({ src: media(p.path), list })} style={{ width: "100%", borderRadius: 4, cursor: "zoom-in" }} />
+                <div className="row"><strong>{p.name}</strong>{p.review === "new" && <span className="badge needs small right" title={`Made for ${p.madeFor}; reviewed when that video's scenes are approved (gate 2)`}>new</span>}</div>
+                <code className="small">{p.ref}</code>
+                <div className="small">{p.description}</div>
+                {p.basis && <div className="small faint">Basis: {p.basis}</div>}
+                <div className="small faint">Made for {p.madeFor ?? "?"}{p.usedBy?.length ? `; used by ${p.usedBy.join(", ")}` : ""}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const TABS = [
-  { key: "characters", label: "Characters" }, { key: "wardrobes", label: "Wardrobe library" }, { key: "niches", label: "Niches" }, { key: "music", label: "Music" },
+  { key: "characters", label: "Characters" }, { key: "wardrobes", label: "Wardrobe library" }, { key: "locations", label: "Locations" }, { key: "niches", label: "Niches" }, { key: "music", label: "Music" },
   { key: "sources", label: "Sources" }, { key: "finalcut", label: "FinalCut index" }, { key: "pronunciations", label: "Pronunciations" }, { key: "tests", label: "Test renders" },
 ];
 
@@ -224,6 +257,7 @@ export default function Library() {
         </div>
       )}
       {tab === "wardrobes" && <WardrobeLibrary data={data} setZoom={setZoom} />}
+      {tab === "locations" && <LocationLibrary data={data} setZoom={setZoom} />}
       {tab === "niches" && <Niches data={data} />}
       {tab === "music" && (
         <div className="col">
@@ -279,9 +313,25 @@ export default function Library() {
           <table className="t">
             <thead><tr><th>Word</th><th>Says</th><th>Status</th><th></th></tr></thead>
             <tbody>{Object.entries(data.pronunciations).sort(([a], [b]) => a.localeCompare(b)).map(([w, e]: [string, any]) => (
-              <PronRow key={w} niche={niche} word={w} entry={e} clips={data.pronClips?.[w] ?? []} />
+              <PronRow key={w} niche={niche} word={w} entry={{ ...e, differs: data.pronShared?.[w]?.differs }} clips={data.pronClips?.[w] ?? []} />
             ))}</tbody>
           </table>
+          {(() => {
+            // pronunciations are shared by every niche (owner, 2026-12-19): names checked in another niche are used as
+            // they are; Edit approves this niche's own respelling, which then wins for this niche
+            const shared = Object.entries(data.pronShared ?? {}).filter(([, e]: [string, any]) => e.from).sort(([a], [b]) => a.localeCompare(b));
+            if (!shared.length) return null;
+            return (
+              <>
+                <h4 style={{ marginTop: 16 }}>Shared from other niches ({shared.length})</h4>
+                <p className="small muted">Checked in another niche and used by this niche's voice as they are, so they are never looked up again. This niche's own entry always wins; otherwise an approved respelling beats "as written". Edit approves a respelling for this niche only.</p>
+                <table className="t">
+                  <thead><tr><th>Word</th><th>Says</th><th>Status</th><th></th></tr></thead>
+                  <tbody>{shared.map(([w, e]: [string, any]) => <PronRow key={w} niche={niche} word={w} entry={e} clips={[]} shared />)}</tbody>
+                </table>
+              </>
+            );
+          })()}
         </div>
       )}
       {tab === "sources" && (

@@ -37,8 +37,8 @@ speed. Their Needs-you items are grouped as "Older videos"; the Week view's gate
   refused by the server (`claude.mjs` art check, `credits.mjs spentOn`). Budget bars on the Week view, board
   cards, the Art card and Overview. Prices: sheet 20, wardrobe 20, painting 24 (1 ref) / **38** (2 refs; was
   30 in v0.1), clip 70, edit 30.
-- **Week view** is the home screen (`/`, `GET /api/week`): gates to approve batched by type, the videos in
-  progress with their credits against the cap; target 4-5 videos a week. The board moved to `/board`.
+- **Home is the Board** (`/`, also `/board`). The Week view (gates batched by type, credits against the cap) was
+  removed (owner, 2026-12-20: not needed for now; `ui/src/screens/Week.tsx` and `weekView` are in git history).
 - **Board columns** (one per step again, owner 2026-12-11): Idea · Script · Scene Planning · Art · Sound & Preview · Final Kit (Uploaded leaves the board).
 - **Needs you** grouped by gate (`groups` in the needs-you payload), then "out of date / other".
 - **Video page timeline** (one card per step again, owner 2026-12-11; the grouped v3.0 cards felt cramped; the five
@@ -257,6 +257,18 @@ Shared files stay: character sheets, sources, the backlog, the credits ledger.
   fill) is copied into the voiced storyboard by `syncVoiced` when the board is evaluated (plan approved, fill
   current), keeping the voice run's durations, captions, overlays and audio; a backup is kept and the history notes
   it. The preview then shows as out of date (render it again); the voice does not.
+
+### Fixes from the cards (2026-12-17)
+Owner: "what can we do to do every fix in the app itself". Full plan and the as-built table:
+[prd-in-app-fixes.md](prd-in-app-fixes.md).
+- **Something's wrong?** on every card starts the Claude stage `fix` (`args.area`: preview, storyboard, plan, art,
+  sounds, script, sources, kit, job, pipeline; `kind`: fix or check). Tools and writable files per area come from
+  `ui/server/fixes.mjs`; the files are copied before the run (`ui/state/fix/<slug>/runs/<job>/`), and **Undo this
+  fix** puts them back. Studio's guards undo any change to the words, timings, captions or audio.
+- The run reports `Cause:`, `Changed:` and `NEEDS ...:` lines; the card shows them with buttons (Art card, Send to
+  the script, Run voice, Write a proposal) and the frames it looked at.
+- Free buttons (commands): Recheck joins, Join report, Check sound repeats, Fix render files, Check against today's
+  rules (Overview and Board), Apply / Revert / Discard a proposal (Proposals page).
 
 ### Edit in code (2026-11-29)
 The Art tab's **Edit** on a scene painting or a character sheet offers two ways: **Edit in code (free)** and
@@ -559,3 +571,21 @@ credit confirm and tracking, Claude-run buttons on Idea/Script/Art/Storyboard/Ki
 - Security: request with `Host: evil.com` → 403; `/media/../.venv/…` → 400; POST without token
   → 403; nothing listens on non-loopback interfaces (`netstat`).
 - `renderer/src/`, `scripts/`, `schema/` unchanged (compare file hashes before/after).
+
+## First comment picker (2026-12-17)
+
+The publish run writes `FinalCut/<NN>-<slug>/comment-options.json` (6-8 comment lines in at least 4 ending styles, each
+with the fact-sheet lines it comes from). The Upload kit card shows two dropdowns, **Ending style** and **Comment**;
+**Use this comment** (`POST /kit-comment/:niche/:slug {id}`, `pickComment` in ui/server/edits.mjs) swaps the line
+everywhere in upload-details.txt (Instagram line 3, the end of the YouTube description, PINNED COMMENT, the notes) and
+records the pick. **Approve kit** is refused until a line is picked. Kits made before have no options file and are
+unchanged. Studio never posts the comment; the owner posts and pins it.
+
+## Thumbnail editor (2026-12-18)
+
+Remake thumbnails on the Final card has Lettering style and Colours dropdowns and a live editor for both
+thumbnails: drag the text to move it, scroll over it or use the slider to size it (40-200%), Reset for the standard
+place. While dragging, the browser moves the text alone (`<v|w>-text.png`) over the picture; about half a second
+after the last change `POST /thumb-preview` (ui/server/thumbs.mjs) runs `make_thumbnail.py --preview` into
+`ui/state/thumbs/<slug>/<key>/` and the exact picture replaces it. Make thumbnails passes the places as
+`--v-place` / `--w-place`. The kit folder is touched only by Make thumbnails.

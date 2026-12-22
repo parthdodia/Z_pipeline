@@ -1,0 +1,823 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Why Hanuman is the symbol of devotion",
+    "slug": "hanuman-devotion",
+    "niche": "lore",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": "assets/hanuman-devotion/voice.wav",
+    "music": null,
+    "musicVolume": 0.08,
+    "tts": {
+      "engine": "kokoro",
+      "voice": "am_michael",
+      "speed": 1,
+      "lang": "en-us",
+      "align": "whisper",
+      "whisperModel": "base.en"
+    }
+  },
+  "captions": [
+    {
+      "text": "Hanuman",
+      "start": 0.0,
+      "end": 0.52
+    },
+    {
+      "text": "could",
+      "start": 0.52,
+      "end": 0.76
+    },
+    {
+      "text": "cross",
+      "start": 0.76,
+      "end": 1.06
+    },
+    {
+      "text": "an",
+      "start": 1.06,
+      "end": 1.24
+    },
+    {
+      "text": "ocean",
+      "start": 1.24,
+      "end": 1.48
+    },
+    {
+      "text": "but",
+      "start": 2.22,
+      "end": 2.28
+    },
+    {
+      "text": "his",
+      "start": 2.28,
+      "end": 2.4
+    },
+    {
+      "text": "greatest",
+      "start": 2.4,
+      "end": 2.74
+    },
+    {
+      "text": "power",
+      "start": 2.74,
+      "end": 3.3
+    },
+    {
+      "text": "was",
+      "start": 3.3,
+      "end": 3.56
+    },
+    {
+      "text": "devotion",
+      "start": 3.56,
+      "end": 3.78
+    },
+    {
+      "text": "In",
+      "start": 4.7,
+      "end": 4.98
+    },
+    {
+      "text": "the",
+      "start": 4.98,
+      "end": 5.06
+    },
+    {
+      "text": "Ramayana",
+      "start": 5.06,
+      "end": 5.74
+    },
+    {
+      "text": "he",
+      "start": 6.34,
+      "end": 6.39
+    },
+    {
+      "text": "leaps",
+      "start": 6.39,
+      "end": 6.52
+    },
+    {
+      "text": "across",
+      "start": 6.52,
+      "end": 6.96
+    },
+    {
+      "text": "the",
+      "start": 6.96,
+      "end": 7.14
+    },
+    {
+      "text": "sea",
+      "start": 7.14,
+      "end": 7.36
+    },
+    {
+      "text": "to",
+      "start": 7.36,
+      "end": 7.58
+    },
+    {
+      "text": "Lanka",
+      "start": 7.58,
+      "end": 7.8
+    },
+    {
+      "text": "to",
+      "start": 7.8,
+      "end": 8.06
+    },
+    {
+      "text": "find",
+      "start": 8.06,
+      "end": 8.32
+    },
+    {
+      "text": "Sita",
+      "start": 8.32,
+      "end": 8.7
+    },
+    {
+      "text": "carrying",
+      "start": 9.56,
+      "end": 9.61
+    },
+    {
+      "text": "nothing",
+      "start": 9.61,
+      "end": 9.9
+    },
+    {
+      "text": "but",
+      "start": 9.9,
+      "end": 10.32
+    },
+    {
+      "text": "Rama's",
+      "start": 10.32,
+      "end": 10.82
+    },
+    {
+      "text": "name",
+      "start": 10.82,
+      "end": 11.1
+    },
+    {
+      "text": "When",
+      "start": 11.8,
+      "end": 12.08
+    },
+    {
+      "text": "Lakshmana",
+      "start": 12.08,
+      "end": 12.7
+    },
+    {
+      "text": "falls",
+      "start": 12.7,
+      "end": 12.96
+    },
+    {
+      "text": "wounded",
+      "start": 12.96,
+      "end": 13.3
+    },
+    {
+      "text": "Hanuman",
+      "start": 14.12,
+      "end": 14.36
+    },
+    {
+      "text": "cannot",
+      "start": 14.36,
+      "end": 14.64
+    },
+    {
+      "text": "tell",
+      "start": 14.64,
+      "end": 15.14
+    },
+    {
+      "text": "which",
+      "start": 15.14,
+      "end": 15.38
+    },
+    {
+      "text": "herb",
+      "start": 15.38,
+      "end": 15.68
+    },
+    {
+      "text": "will",
+      "start": 15.68,
+      "end": 15.92
+    },
+    {
+      "text": "heal",
+      "start": 15.92,
+      "end": 16.18
+    },
+    {
+      "text": "him",
+      "start": 16.18,
+      "end": 16.54
+    },
+    {
+      "text": "so",
+      "start": 16.84,
+      "end": 17.16
+    },
+    {
+      "text": "he",
+      "start": 17.16,
+      "end": 17.3
+    },
+    {
+      "text": "lifts",
+      "start": 17.3,
+      "end": 17.5
+    },
+    {
+      "text": "the",
+      "start": 17.5,
+      "end": 17.8
+    },
+    {
+      "text": "whole",
+      "start": 17.8,
+      "end": 17.96
+    },
+    {
+      "text": "mountain",
+      "start": 17.96,
+      "end": 18.32
+    },
+    {
+      "text": "and",
+      "start": 18.32,
+      "end": 18.76
+    },
+    {
+      "text": "carries",
+      "start": 18.76,
+      "end": 19.06
+    },
+    {
+      "text": "it",
+      "start": 19.06,
+      "end": 19.36
+    },
+    {
+      "text": "to",
+      "start": 19.36,
+      "end": 19.5
+    },
+    {
+      "text": "the",
+      "start": 19.5,
+      "end": 19.58
+    },
+    {
+      "text": "battlefield",
+      "start": 19.58,
+      "end": 19.94
+    },
+    {
+      "text": "Asked",
+      "start": 20.8,
+      "end": 21.28
+    },
+    {
+      "text": "what",
+      "start": 21.28,
+      "end": 21.48
+    },
+    {
+      "text": "he",
+      "start": 21.48,
+      "end": 21.58
+    },
+    {
+      "text": "wants",
+      "start": 21.58,
+      "end": 21.8
+    },
+    {
+      "text": "in",
+      "start": 21.8,
+      "end": 22.04
+    },
+    {
+      "text": "return",
+      "start": 22.04,
+      "end": 22.36
+    },
+    {
+      "text": "he",
+      "start": 23.08,
+      "end": 23.16
+    },
+    {
+      "text": "asks",
+      "start": 23.16,
+      "end": 23.44
+    },
+    {
+      "text": "only",
+      "start": 23.44,
+      "end": 23.84
+    },
+    {
+      "text": "to",
+      "start": 23.84,
+      "end": 24.04
+    },
+    {
+      "text": "keep",
+      "start": 24.04,
+      "end": 24.24
+    },
+    {
+      "text": "serving",
+      "start": 24.24,
+      "end": 24.68
+    },
+    {
+      "text": "A",
+      "start": 25.433,
+      "end": 25.693
+    },
+    {
+      "text": "popular",
+      "start": 25.693,
+      "end": 26.113
+    },
+    {
+      "text": "story",
+      "start": 26.113,
+      "end": 26.553
+    },
+    {
+      "text": "says",
+      "start": 26.553,
+      "end": 26.953
+    },
+    {
+      "text": "that",
+      "start": 26.953,
+      "end": 27.193
+    },
+    {
+      "text": "when",
+      "start": 27.193,
+      "end": 27.473
+    },
+    {
+      "text": "his",
+      "start": 27.473,
+      "end": 27.613
+    },
+    {
+      "text": "love",
+      "start": 27.613,
+      "end": 27.913
+    },
+    {
+      "text": "was",
+      "start": 27.913,
+      "end": 28.113
+    },
+    {
+      "text": "doubted",
+      "start": 28.113,
+      "end": 28.433
+    },
+    {
+      "text": "he",
+      "start": 29.093,
+      "end": 29.153
+    },
+    {
+      "text": "tore",
+      "start": 29.153,
+      "end": 29.353
+    },
+    {
+      "text": "open",
+      "start": 29.353,
+      "end": 29.793
+    },
+    {
+      "text": "his",
+      "start": 29.793,
+      "end": 30.013
+    },
+    {
+      "text": "chest",
+      "start": 30.013,
+      "end": 30.333
+    },
+    {
+      "text": "and",
+      "start": 30.953,
+      "end": 31.133
+    },
+    {
+      "text": "inside",
+      "start": 31.133,
+      "end": 31.413
+    },
+    {
+      "text": "his",
+      "start": 31.413,
+      "end": 31.753
+    },
+    {
+      "text": "heart",
+      "start": 31.753,
+      "end": 32.093
+    },
+    {
+      "text": "were",
+      "start": 32.093,
+      "end": 32.313
+    },
+    {
+      "text": "Rama",
+      "start": 32.313,
+      "end": 32.673
+    },
+    {
+      "text": "and",
+      "start": 32.673,
+      "end": 32.953
+    },
+    {
+      "text": "Sita",
+      "start": 32.953,
+      "end": 33.253
+    },
+    {
+      "text": "That",
+      "start": 33.9,
+      "end": 34.26
+    },
+    {
+      "text": "is",
+      "start": 34.26,
+      "end": 34.36
+    },
+    {
+      "text": "why",
+      "start": 34.36,
+      "end": 34.56
+    },
+    {
+      "text": "Hanuman",
+      "start": 34.56,
+      "end": 35.14
+    },
+    {
+      "text": "is",
+      "start": 35.14,
+      "end": 35.4
+    },
+    {
+      "text": "called",
+      "start": 35.4,
+      "end": 35.68
+    },
+    {
+      "text": "the",
+      "start": 35.68,
+      "end": 35.86
+    },
+    {
+      "text": "perfect",
+      "start": 35.86,
+      "end": 36.2
+    },
+    {
+      "text": "devotee",
+      "start": 36.2,
+      "end": 37.0
+    },
+    {
+      "text": "His",
+      "start": 37.467,
+      "end": 37.687
+    },
+    {
+      "text": "strength",
+      "start": 37.687,
+      "end": 38.007
+    },
+    {
+      "text": "was",
+      "start": 38.007,
+      "end": 38.287
+    },
+    {
+      "text": "never",
+      "start": 38.287,
+      "end": 38.547
+    },
+    {
+      "text": "for",
+      "start": 38.547,
+      "end": 38.807
+    },
+    {
+      "text": "himself",
+      "start": 38.807,
+      "end": 39.167
+    },
+    {
+      "text": "It",
+      "start": 39.907,
+      "end": 39.967
+    },
+    {
+      "text": "was",
+      "start": 39.967,
+      "end": 40.087
+    },
+    {
+      "text": "love",
+      "start": 40.087,
+      "end": 40.387
+    },
+    {
+      "text": "turned",
+      "start": 40.387,
+      "end": 40.867
+    },
+    {
+      "text": "into",
+      "start": 40.867,
+      "end": 41.187
+    },
+    {
+      "text": "service",
+      "start": 41.187,
+      "end": 41.607
+    },
+    {
+      "text": "Today",
+      "start": 42.267,
+      "end": 42.587
+    },
+    {
+      "text": "millions",
+      "start": 42.587,
+      "end": 43.047
+    },
+    {
+      "text": "recite",
+      "start": 43.047,
+      "end": 43.487
+    },
+    {
+      "text": "the",
+      "start": 43.487,
+      "end": 43.827
+    },
+    {
+      "text": "Hanuman",
+      "start": 43.827,
+      "end": 44.267
+    },
+    {
+      "text": "Chalisa",
+      "start": 44.267,
+      "end": 44.899
+    },
+    {
+      "text": "forty",
+      "start": 45.123,
+      "end": 45.607
+    },
+    {
+      "text": "verses",
+      "start": 45.607,
+      "end": 46.027
+    },
+    {
+      "text": "in",
+      "start": 46.027,
+      "end": 46.327
+    },
+    {
+      "text": "his",
+      "start": 46.327,
+      "end": 46.427
+    },
+    {
+      "text": "praise",
+      "start": 46.427,
+      "end": 46.707
+    },
+    {
+      "text": "and",
+      "start": 47.467,
+      "end": 47.517
+    },
+    {
+      "text": "Tuesdays",
+      "start": 47.517,
+      "end": 48.067
+    },
+    {
+      "text": "and",
+      "start": 48.067,
+      "end": 48.327
+    },
+    {
+      "text": "Saturdays",
+      "start": 48.327,
+      "end": 48.727
+    },
+    {
+      "text": "are",
+      "start": 48.727,
+      "end": 49.107
+    },
+    {
+      "text": "kept",
+      "start": 49.107,
+      "end": 49.287
+    },
+    {
+      "text": "for",
+      "start": 49.287,
+      "end": 49.567
+    },
+    {
+      "text": "him",
+      "start": 49.567,
+      "end": 49.747
+    },
+    {
+      "text": "The",
+      "start": 50.267,
+      "end": 50.507
+    },
+    {
+      "text": "lesson",
+      "start": 50.507,
+      "end": 50.727
+    },
+    {
+      "text": "is",
+      "start": 50.727,
+      "end": 51.007
+    },
+    {
+      "text": "simple",
+      "start": 51.007,
+      "end": 51.387
+    },
+    {
+      "text": "Devotion",
+      "start": 51.907,
+      "end": 52.267
+    },
+    {
+      "text": "is",
+      "start": 52.267,
+      "end": 52.567
+    },
+    {
+      "text": "strength",
+      "start": 52.567,
+      "end": 52.807
+    },
+    {
+      "text": "with",
+      "start": 52.807,
+      "end": 53.147
+    },
+    {
+      "text": "a",
+      "start": 53.147,
+      "end": 53.227
+    },
+    {
+      "text": "purpose",
+      "start": 53.227,
+      "end": 53.547
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Hanuman could cross an ocean, but his greatest power was devotion.",
+      "durationSec": 4.7,
+      "visual": {
+        "type": "scene",
+        "scene": "shore",
+        "title": "Devotion"
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "In the Ramayana, he leaps across the sea to Lanka to find Sita, carrying nothing but Rama's name.",
+      "durationSec": 7.1,
+      "visual": {
+        "type": "scene",
+        "scene": "leap",
+        "title": "He leapt across the sea"
+      },
+      "source": "Valmiki Ramayana, Sundara Kanda, https://en.wikipedia.org/wiki/Sundara_Kanda"
+    },
+    {
+      "id": "s3",
+      "narration": "When Lakshmana falls wounded, Hanuman cannot tell which herb will heal him, so he lifts the whole mountain and carries it to the battlefield.",
+      "durationSec": 9.0,
+      "visual": {
+        "type": "scene",
+        "scene": "mountain",
+        "title": "He carried the whole mountain"
+      },
+      "source": "Valmiki Ramayana, Yuddha Kanda (summary), https://www.indianheritage.gov.sg/en/-/media/ihc2017/documents/ihcepicstory.pdf"
+    },
+    {
+      "id": "s4",
+      "narration": "Asked what he wants in return, he asks only to keep serving.",
+      "durationSec": 4.6333,
+      "visual": {
+        "type": "scene",
+        "scene": "temple",
+        "title": "Only to serve"
+      },
+      "source": "Valmiki Ramayana, Sundara Kanda, https://en.wikipedia.org/wiki/Sundara_Kanda"
+    },
+    {
+      "id": "s5",
+      "narration": "A popular story says that when his love was doubted, he tore open his chest, and inside his heart were Rama and Sita.",
+      "durationSec": 8.4667,
+      "visual": {
+        "type": "scene",
+        "scene": "heart",
+        "title": "Rama and Sita in his heart"
+      },
+      "source": "Popular tradition, not Valmiki — Sanskriti Magazine, https://www.sanskritimagazine.com/?p=24111"
+    },
+    {
+      "id": "s6",
+      "narration": "That is why Hanuman is called the perfect devotee.",
+      "durationSec": 3.5667,
+      "visual": {
+        "type": "scene",
+        "scene": "devotee",
+        "title": "The perfect devotee"
+      },
+      "source": "Wikipedia, Hanuman Chalisa, https://en.wikipedia.org/wiki/Hanuman_Chalisa"
+    },
+    {
+      "id": "s7",
+      "narration": "His strength was never for himself. It was love, turned into service.",
+      "durationSec": 4.8,
+      "visual": {
+        "type": "scene",
+        "scene": "service",
+        "title": "Love, turned into service"
+      }
+    },
+    {
+      "id": "s8",
+      "narration": "Today millions recite the Hanuman Chalisa, forty verses in his praise, and Tuesdays and Saturdays are kept for him.",
+      "durationSec": 8.0,
+      "visual": {
+        "type": "scene",
+        "scene": "chalisa",
+        "title": "40",
+        "caption": "verses of the Hanuman Chalisa"
+      },
+      "source": "Wikipedia, Hanuman Chalisa, https://en.wikipedia.org/wiki/Hanuman_Chalisa"
+    },
+    {
+      "id": "s9",
+      "narration": "The lesson is simple. Devotion is strength with a purpose.",
+      "durationSec": 3.9667,
+      "visual": {
+        "type": "scene",
+        "scene": "finale",
+        "title": "Strength with a purpose"
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+THE LORE SCROLL - VIDEO 34: LOKI'S BINDING (The Gods' Doomsday series)
+Video file: loki-binding-v2.mp4 (this folder; 1080x1920; 55.5 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- Length is the sum of the voiced storyboard's scene durations (55.5 s across 10 scenes, from the voice report). Check it against the upload screen. I did not open the MP4.
+- FILE: the folder holds loki-binding-v1.mp4 and loki-binding-v2.mp4. I took v2 (the latest) as the final; if you approved the preview that made v1, say so and I will change the line above.
+- Every fact below comes from the approved fact sheet (`loki-binding.sources.md`): Snorri Sturluson, The Younger Edda (Prose Edda), tr. Anderson (1880, Project Gutenberg #18947),
+  and the closing prose of the Lokasenna in the Poetic Edda, tr. Bellows (1923, Wikisource). The fact sheet is one page; I did not open the full passages for this kit,
+  so the retelling stays inside what the sheet says. The dates of the poems and of Snorri were not checked, so the kit gives none.
+- THE SONS: the kit follows Snorri only (Vale made a wolf, Narfe torn apart, Narfe's entrails bind Loki), as the script does; the other two translations differ and I did not mix them.
+  The kit tells it briefly and without detail (the fact sheet says to tell it with restraint).
+- THUMBNAILS (retention kit): the vertical one is the video's first frame, painting 1 (Loki stretched over the three rocks in the quaking cave, face in the upper half), with the
+  screen hook as "CHAINED BY|HIS OWN|*SON*" in the Norse rune-doom lettering, gold and silver. The 16:9 one is the same picture and words on the navy panel.
+  I looked at both: nothing cut off. On the vertical the words sit over his raised fist and the rocks; his face and the cracked roof stay clear.
+  Honest flag: "chained by his own son" is shorthand. Snorri has his son's entrails as the chain, and the video says so in its second line ("His chains are his son").
+- TITLE: the hook as a question in fresh words (39 characters, the point in the first ~40, what a Short shows). Alternatives: the approved series title
+  "Loki: The Doomsday Prisoner", one that matches the thumbnail's angle, and the script's second title option.
+- COMMENT CHOICE: "Loki steered the blow that killed Balder, and the gods bound him with a son's entrails. Who was right?" Both sides are on the fact sheet (stories 8-12: bound over the three rocks until
+  Ragnarok; story 10 and the poem's line: Sigyn stands by with the dish). It is the third line of the Instagram caption, the last line of the YouTube description before its
+  hashtags, and the pinned comment (pin it yourself after uploading, on YouTube and Instagram). Other options (7 in 7 ending styles, each with its fact-sheet lines) are in
+  comment-options.json; pick one in Studio's Upload kit card before approving.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll, #Doomsday, #NorseDoomsday and #AvengersDoomsday inside; the film hashtag is not in the first three). The YouTube description has
+  3, as the retention kit asks, so #AvengersDoomsday is not among them (it can never be in the first three); the film's name is in the tags. The full list is in the tags.
+- FILM LINK (owner, niche config `publish.filmLink`): one context line naming Avengers: Doomsday in the YouTube description and the Instagram caption, before the closing quote.
+  It names only Loki, who is in the fact sheet, and does not say the film is based on the myth. Please confirm Loki is in the film's announced cast before uploading; I could not check it.
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule), on the YouTube and Instagram title lines. Say if you would rather have a snake 🐍 or a flame 🔥 on both.
+- CHANNEL LINE: "| The Lore Scroll" on the YouTube title line as on the other kits. If this series goes out under its own name, change that phrase.
+- The closing quote is the fact sheet's quote (Snorri 1.15.16). The video speaks it as "Bound until Ragnarok", and its very last words ("Until then,") lead back into its first
+  line (the loop), so they are not quoted.
+- VOICE: the voice report flags "Norse" (heard "North") in the hook, and "Kvaser" (heard "K. Phaser") in scene 5. Captions show the script's words either way. Listen to those two scenes once
+  more before uploading. "Loki", "Hoder", "Balder" and "Ragnarok" are approved pronunciations; "Kvaser" is not one yet and I approved nothing.
+- MUSIC: the video's own score (Norse style, composed in code by us; the sidecar has no `credit`, so no credit line is needed).
+- KIT OPTIONS (owner; niche config `publish`): no lore description (Shorts viewers rarely open it); the Instagram caption opens on a one-line hook as a question.
+- The YouTube description and the Instagram caption are retold in fresh words from the fact sheet; `node scripts/publish/check_kit.mjs` was run on this file (result in the run summary).
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (39 characters; the hook as a question, point in the first 40)
+Why Did the Norse Blame Loki for Quakes?
+
+Alternatives
+- Loki: The Doomsday Prisoner   (the approved series title)
+- Loki's Chains Were Made From His Own Son   (matches the thumbnail's angle)
+- Sigyn and the Venom: Loki Chained Until Ragnarok   (the script's second title option)
+
+DESCRIPTION
+📜 Loki — The Doomsday Prisoner | The Lore Scroll
+
+Lore:
+Loki is remembered as the god who caused Balder's death. Yet what's often overlooked is where the old texts send him next: bound in a cave beneath a dripping snake, with the Norse reading every tremor of the ground as his struggle.
+
+Snorri's Prose Edda tells it step by step. Loki steers blind Hoder's aim, the gods' fury drives him into hiding, and he waits in a waterfall in a salmon's shape, working out how they might catch him. He knots the very first net from flax and yarn and burns it when Odin sees him from Hlidskjalf; Kvaser, the wisest of the gods, reads its ashes, and the gods weave their own. After two slips, Thor wades into mid-stream and grabs him, and Loki slides through his hand as far as the tail, which the text gives as the reason the salmon has so slim a tail. The gods carry him to a cave, raise three rocks on edge and bore a hole through each, then bind Loki across them with the entrails of his son Narfe, whom his brother Vale, turned into a wolf, has torn apart; the bonds turn to iron. Skade fastens a serpent above his face, and his wife Sigyn holds a dish under the venom. When it is full she goes to empty it, the drops reach his face, and he twists so violently that the whole earth shakes. There he stays bound until Ragnarok, when every fetter snaps.
+
+Before Avengers: Doomsday, the original doomsday: what the Norse texts say became of Loki.
+
+"There he will lie bound until Ragnarok."
+
+📜 Sources: Snorri Sturluson, The Younger Edda (Prose Edda), tr. Rasmus B. Anderson (1880); the closing prose of the Lokasenna in The Poetic Edda, tr. Henry Adams Bellows (1923).
+
+Loki steered the blow that killed Balder, and the gods bound him with a son's entrails. Who was right?
+
+#Loki #NorseMythology #TheGodsDoomsday
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Loki, Loki bound, Loki's binding, Loki and Sigyn, Loki salmon, Norse mythology, Norse doomsday, The Gods' Doomsday, Avengers Doomsday, Ragnarok, Prose Edda, Snorri Sturluson, earthquake myth, doomsday myth, end of the world myth, Norse myths, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Loki steered the blow that killed Balder, and the gods bound him with a son's entrails. Who was right?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: The Gods' Doomsday (if you keep one)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Whose agony did the Norse say makes the ground shake?
+
+📜 Loki — The Doomsday Prisoner
+
+Loki steered the blow that killed Balder, and the gods bound him with a son's entrails. Who was right?
+
+In Snorri's Prose Edda, the gods hunt Loki down after Balder's death. He takes a salmon's shape and knots the first net, the gods weave their own from its ashes, and Thor finally catches him. In a cave they bind him over three rocks with the entrails of his own son, Skade hangs a serpent above his face, and his wife Sigyn catches the venom in a dish. When it fills and she turns away to empty it, he thrashes, and the ground trembles, until Ragnarok.
+
+Before Avengers: Doomsday, the original doomsday: what the Norse texts say became of Loki.
+
+"There he will lie bound until Ragnarok."
+
+📜 Snorri's Prose Edda (Anderson tr.); Lokasenna prose, Poetic Edda (Bellows tr.).
+
+#Loki #NorseMythology #TheGodsDoomsday #Doomsday #NorseDoomsday #AvengersDoomsday #Ragnarok #TheLoreScroll

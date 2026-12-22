@@ -2,7 +2,7 @@
 import { join } from "node:path";
 import { uncheckedNames, mp4Seconds, ROOT } from "../../scripts/lib.mjs";
 import {
-  storyboardGateMatches, storyboardHash, exists, listDir, readJsonSafe, readScript, niche, listNiches, paintings, clips, fileHash, mtime, finalFor,
+  storyboardGateMatches, storyboardHash, exists, listDir, readJsonSafe, readScript, niche, listNiches, paintings, clips, fileHash, mtime, finalFor, readCommentOptions,
   sbRel, voicedRel, reportRel, previewRel, storyboardSlugs, ideaRel, scriptRel, readText, planStatus, dossierRel, readDossier, isLegacyVideo,
   previewCurrent, voicedMixHash, storyboardDrift, voiceCurrent, syncVoiced,
 } from "./files.mjs";
@@ -319,11 +319,12 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
     const changed = Math.max(...[fin.details, ...fin.thumbs].map(mtime)) > Date.parse(g.kit.approvedAt) + 2000;
     if (changed) stages.kit = S("needs-you", "Kit files changed since approval. Check and approve again.", { stale: true });
     else { kitOk = true; stages.kit = S("done", `Approved ${day(g.kit.approvedAt)}`); }
-  } else stages.kit = S("needs-you", "Gate 5: check the title, description, tags, caption and thumbnails, then approve.");
+  } else if (readCommentOptions(slug) && !readCommentOptions(slug).chosen) stages.kit = S("needs-you", "Gate 5: pick the first comment, check the title, description, tags, caption and thumbnails, then approve.");
+  else stages.kit = S("needs-you", "Gate 5: check the title, description, tags, caption and thumbnails, then approve.");
 
   // Uploaded
   if (st.uploaded) stages.uploaded = S("done", `Uploaded ${st.uploaded.date}`);
-  else if (kitOk) stages.uploaded = S("needs-you", "Ready. Upload it yourself, then mark it uploaded here.");
+  else if (kitOk) stages.uploaded = S("needs-you", "Ready. Publish to YouTube here or upload by hand, then mark it uploaded.");
   else stages.uploaded = S("waiting", "Not uploaded");
 
   const list = STAGES.map((s) => ({ ...s, ...stages[s.key] }));
@@ -420,33 +421,4 @@ export function needsYouTotal(jobsFor, failedJobs = 0) {
   const groups = [...GATES.map((x) => ({ key: x.key, label: x.label })), { key: "legacy", label: "Older videos (made before v3.0, their own steps)" }, { key: "other", label: "Out of date / other" }]
     .map((x) => ({ ...x, items: items.filter((i) => (i.gate ?? "other") === x.key) })).filter((x) => x.items.length);
   return { total: n + failedJobs, items, groups };
-}
-
-/**
- * The week view (v3.0 home screen): every video in progress across the niches, where it is, which gate waits,
- * and the credits spent against its cap; gates batched by type so the owner approves all scripts in one
- * sitting, all scene sets in one, and so on. weekOf: the Monday of the week (YYYY-MM-DD).
- */
-export function weekView(jobsFor, spentFor = () => 0) {
-  const d = new Date(); const monday = new Date(d); monday.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-  const weekOf = monday.toISOString().slice(0, 10);
-  const videos = [];
-  for (const ni of listNiches()) {
-    const cap = niche(ni).cfg?.format?.budgetCredits ?? null;
-    for (const c of board(ni, jobsFor)) {
-      if (c.archived) continue;
-      // a video made before v3.0 waits on its own steps (dossier, names, plan, art) outside the batches; preview and kit are shared
-      const waiting = c.legacy
-        ? c.stages.find((s) => s.state === "needs-you" || s.state === "stale")
-        : c.stages.find((s) => s.gate && (s.state === "needs-you" || s.state === "stale"));
-      const legacyGate = c.legacy && waiting && !["preview", "kit", "uploaded"].includes(waiting.key);
-      const uploadedThisWeek = c.column === "uploaded" && (c.uploadedDate ?? "") >= weekOf;
-      if (c.column === "uploaded" && !uploadedThisWeek) continue;
-      videos.push({ niche: ni, slug: c.slug, title: c.title, color: c.color, column: c.column, next: c.next, thumb: c.thumb,
-        gate: legacyGate ? null : waiting?.gate ?? (c.legacy && waiting ? gateOf(waiting.key) : null), gateDetail: waiting?.detail ?? null, running: c.running, failed: !!c.failed,
-        spent: spentFor(c.slug), cap, uploaded: c.column === "uploaded", legacy: !!c.legacy });
-    }
-  }
-  const batches = GATES.map((x) => ({ key: x.key, label: x.label, videos: videos.filter((v) => v.gate === x.key).map((v) => ({ niche: v.niche, slug: v.slug, title: v.title })) }));
-  return { weekOf, target: "4-5 videos a week", videos, batches, uploadedThisWeek: videos.filter((v) => v.uploaded).length };
 }

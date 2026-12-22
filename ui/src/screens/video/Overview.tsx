@@ -1,3 +1,4 @@
+import { RulesPanel, FixHistory } from "../../components/fix";
 import { useState } from "react";
 import { fmtTime } from "../../api";
 import { useJobsFor, useLive } from "../../live";
@@ -34,6 +35,8 @@ export function OverviewTab({ v, reload, niche, slug }: TabProps) {
             </Link>
           ))}
         </div>
+        {!st.uploaded && <div className="panel"><RulesPanel v={v} niche={niche} slug={slug} /></div>}
+        {(v.fixes?.length ?? 0) > 0 && <div className="panel"><FixHistory v={v} niche={niche} slug={slug} reload={reload} /></div>}
       </div>
       <div className="col">
         <div className="panel">

@@ -4,7 +4,8 @@ How a niche becomes finished vertical shorts. This is the one manual; `project-s
 of how it got here. Claude writes (in chat or from LoreScroll Studios), OpenArt (GPT Image 2.5 Flare,
 Vivix W1 camera-led takes from 2026-12-16, PixVerse V6 before; paid credits) paints and animates, and everything else is free and runs on this machine:
 Kokoro speaks, faster-whisper times the captions, Depth Anything makes depth maps, the music is made
-in code, Remotion renders.
+in code, Remotion renders. From 2026-12-20 ElevenLabs (paid credits) can give a niche its narration, music and
+missing sound effects instead (mahabharata first); see "ElevenLabs audio" below.
 
 A one-page view of this manual (private Artifact): https://claude.ai/artifact/JxcEPvBc2SqvB8RBHquQks.
 When this file changes, update that page too.
@@ -29,9 +30,52 @@ Studio app design (post-revamp): `docs/ui-app-design.md` v0.2.
   painting 1 opens close on a face, an eye or an object (`plan.opener`); the last painting's `plan.loopShift`
   brings painting 1 back at the loop with one change made in code (`renderer/src/LoopShift.tsx`).
 - **Kit (gate 5):** Instagram line 1 is the hook as a question, then the title line, then a binary comment choice;
-  YouTube title = the hook question, a `PINNED COMMENT:` line, 3 description hashtags; 5-8 hashtags elsewhere; the
+  YouTube title = the hook question, a `PINNED COMMENT:` line, 3 description hashtags; the choice line is also the
+  first comment and the YouTube description's last line before its hashtags (owner, 2026-12-17; I post and pin it); the kit run
+  writes 6-8 options in different ending styles (`comment-options.json`) and I pick one on the Upload kit card (two
+  dropdowns: ending style, then the line) before Approve kit, which stays off until I do; 5-8 hashtags elsewhere; the
   vertical thumbnail is painting 1 with the screen hook's words.
 - **Ramayan:** no outro and no "Why" hook rule for new videos (`legacyBookends`, `format.legacy`).
+
+**ElevenLabs audio (owner, 2026-12-20; `docs/prd-elevenlabs.md`).** Narration, music and missing sound effects come
+from ElevenLabs (Creator plan, 131k credits a month) through its MCP. Narration and music are **Studio buttons**
+(owner, 2026-12-21), like the art runs: the owner confirms the ElevenLabs credits, a headless Claude run (the `audio`
+model, Sonnet) starts the generation through the MCP and polls it; Studio records the finished result from the run's
+own output (`ui/state/eleven/<job id>.json`: links, word timings, prices) and `ui/tools/eleven_tool.mjs` saves from
+that record, so no timing or link is retyped. Sound effects are still made in a chat. Niches on it: **mahabharata** (voice Cedric K,
+`aeRRtStOTA4yfgjsd8Bd`, eleven_v4, 1.05x). Other niches keep Kokoro and `make_score.py` until switched. Same five
+gates; the whole flow for such a video (✋ owner, 🤖 automatic, 🔘 Studio button (a Claude run), 💬 Claude in chat, 🔊 ElevenLabs):
+
+| # | Step | Who | What happens |
+|---|---|---|---|
+| 1 | Idea → fact sheet | 🤖 `/research` | One page: the story in 8-12 sourced lines, sources, quotable line, candidate hook |
+| 2 | Script | 🤖 `/draft` → ✋ **gate 1** | The story told straight, 45-55 s, hook, re-hook, reversal, loop |
+| 3 | Names check | 🤖 Studio | Web check of each unfamiliar name; confident respellings applied |
+| 4 | Storyboard plan | 🤖 `/storyboard` | One painting per scene: briefs, figures, wardrobe, transitions, clip briefs |
+| 5 | 🔊 **Narration take** | 🔘 Studio: **Record the narration** (Scene Planning card, length line) | The voice reads the **whole approved script in one take**; saved with its word timings in `art/videos/<slug>/voice/` (`.mp3` + `.json`, the `.json` checked word for word against the script). ~350 credits. After the names check, because a name cannot be fixed once recorded (a fix = a new take with the respelling in its text). `eleven_tool.mjs save-take` checks every word against the storyboard's narration; when it matches, Studio sets the storyboard's `audio.tts` (`engine: "elevenlabs-take"`, `take`) and measures the length. A mismatch is reported, never used. The plan does not measure on its own until the take exists |
+| 6 | Length check | 🤖 `make_voice --measure` | Within 58 s; if over, raise `speed` (1.05-1.15x, a pitch-kept stretch of the take), only then Suggest trims (back to gate 1) |
+| 7 | 🔊 **Sound library top-up** | 💬 MCP → ✋ by ear | From the plan's pictures, the sounds the library lacks, 2 versions each (~50-170 credits), in `sfx-sources/generated/<date>-<slug>/` with a `manifest.json`; the owner listens; approved ones are cut and levelled (`prep_generated.py <batch>`), adopted (`adopt.py`, a second take as `<id>-2 --like <id>`) and measured (`measure.py`). Runs alongside the art. Goal (owner, 2026-12-20): a wide library of our own generated sounds, in the end only those |
+| 8 | Character and wardrobe sheets | 🤖 OpenArt | Library items first; one combined wardrobe sheet for what is new |
+| 9 | Paintings | 🤖 OpenArt → ✋ **gate 2** | All scenes in one grid |
+| 10 | Clips | 🤖 Vivix takes → ✋ **gate 3** | One take per two paintings, joins checked; a bad clip remade on its own |
+| 11 | Fill | 🤖 `/storyboard fill` | Depth, camera, seams, inserts, **sound cues** from the library (beds across scenes, one-shots on their words, no repeats) |
+| 12 | 🔊 **Made-to-measure sounds** (only if needed) | 💬 MCP → ✋ by ear | A sound sized to a clip's action where the library has none; approved ones join the library |
+| 13 | Voice stage | 🤖 `make_voice` | Cuts the take into the scenes, Whisper checks every word, captions, scene lengths. Free (reuses the take) |
+| 14 | 🔊 **Music** | 🔘 Studio: **Make the music** (Music card, after voice) + 🤖 `eleven_loop.py` | Two **70 s instrumental** takes (Music v2.5, `instrumental: true`), the prompt describing the sound and a loose arc (never second-by-second cues: they are not followed), ~1,050 credits; `eleven_loop.py --start auto` picks the best window at the video's exact length, crossfades its end into its opening (the loop) and dips 1.5-4 kHz for the voice; takes in `art/videos/<slug>/music/`, loops in the assets (`eleven_tool.mjs save-music` does both); the first loop goes in use only when the video has none of its own, the owner picks on the Music card; run the voice stage again (free). No code score is made on these niches |
+| 15 | Separate files | 🤖 | Narration and music as aligned WAVs in `art/videos/<slug>/stems/` (kept after upload) |
+| 16 | Preview | 🤖 → ✋ **gate 4** | Music level slider and Sounds panel live on the Preview card |
+| 17 | Final | 🤖 | `FinalCut/<NN>-<slug>/<slug>-vN.mp4` |
+| 18 | Upload kit | 🤖 `/publish` → ✋ **gate 5** | Title, description, tags, captions, thumbnails, comment choice |
+| 19 | Upload | ✋ (or **Publish** in Studio) | Marking uploaded cleans the preview files; art, stems and finals are kept |
+| 20 | Day-7 results | ✋ | On the Uploaded page |
+
+- **Cost a video:** about 1,400-1,600 ElevenLabs credits (narration ~350, music ~1,050, sounds 0-170): about $0.28 at the
+  MCP launch price, $0.56 at full price. Every spend gets a `kind: "elevenlabs"` entry in `docs/credits-ledger.json`
+  (Studio's runs add it themselves from the generations' prices; Credit usage shows it as ElevenLabs).
+- **A script change after step 5 needs a new take:** the voice stage refuses narration that is not in the take.
+- `/pronounce` on such a niche tests respellings with Kokoro (a take cannot say new words); listen to names at gate 4.
+- **Before the first upload with ElevenLabs audio:** confirm ElevenLabs' terms for commercial use of voice, music and
+  sound effects, and whether the description needs a credit line.
 
 **New videos only (owner, 2026-12-08).** This flow is for videos started from 2026-12-08. Videos made before
 it keep their old flow, unchanged: hook and ending options in the script (`check-script.mjs` hands those scripts to
@@ -164,6 +208,9 @@ below, the true story from the fact sheet told straight: the strangest true mome
 early, something new every few lines, no footnotes and no questions to the viewer in the voice, an ending that pays
 off the hook. One paragraph = one scene = one painting = one clip, at most 10; 130-190 words. `check-script` warns
 on footnote phrases and mid-story questions. Rules: `/draft` step 4; model: `niches/slavic/script-guide.md` section 0.
+Mahabharata (owner, 2026-12-19): told like a thriller, true to the text (short hard sentences at the turns, a gap in
+the hook, a clock in the re-hook, speech paraphrased in the characters' mouths, the prophecy paid off on screen, an
+ironic last line, then the loop); model: the Gandhari script in `niches/mahabharata/script-guide.md`.
 
 1. **Facts:** only from the fact sheet; every Sources line cites its `[S#]` ids; no new research. A
    fact the sheet lacks goes back to `/research`. (Videos made before v3.0 keep their old scripts.)
@@ -227,6 +274,11 @@ every beat.
 | `brief` | what the painting shows: who, the action, the place, camera, mood |
 | `figures` | named figures, main character first |
 | `wear` | per figure, the wardrobe items they wear in this painting (props only where the story has them): `"<mythology>/<id>"` from the wardrobe library, or a bare id from the character's own wardrobe |
+| `wardrobe.make` | (storyboard level, plans from 2026-12-19) every worn item that exists nowhere yet, for this video's one wardrobe sheet: `ref`, `for` (signature items), `folder`, `pair`, `description`, `basis` |
+| `move` | (niches with `format.cameraMoves`, 2026-12-21) the painting's camera move: push, low-angle-push, crane-down, pull-back, short-arc, overhead; a move that needs an angle has it in the brief |
+| `heroMove` | (same) true on the video's one hero move: the reversal or payoff painting, a move other than push |
+| `location` | (niches with `format.locations`, 2026-12-21) the recurring place, `"<mythology>/<id>"` from `art/locations/` |
+| `locations.make` | (storyboard level, same) the recurring places the location library lacks: `ref`, `name`, `description`, `basis`; one sheet each |
 | `clip` | this beat gets a clip (v3.0: every beat does) |
 | `animate` | one or two sentences on what the beat's AI clip shows |
 
@@ -282,7 +334,15 @@ part and stops for review:
      props, empty hands).
    - *Wardrobe sheet* (`characters/<name>/wardrobe/<name>-wardrobe-vN.png`): no person, only their
      items (garments, armour, helmets, weapons, jewellery), cut into `wardrobe/items/<id>.png` and
-     listed in `wardrobe.json` (kind, description, source or design choice).
+     listed in `wardrobe.json` (kind, description, source or design choice). Plans built before 2026-12-19 only.
+   - *This video's wardrobe sheet* (owner, 2026-12-19; plans with a storyboard `wardrobe` object;
+     `docs/prd-combined-wardrobe.md`): every item the plan's `wardrobe.make` lists, on one sheet in
+     `art/videos/<slug>/wardrobe/` (20 credits, at most 12 items), cut and filed by `wardrobe_library.mjs file`:
+     generic items into the library (marked new until gate 2), signature items into their character's wardrobe.
+   - *Location sheets* (owner, 2026-12-21; niches with `format.locations`; `docs/prd-camera-moves-and-locations.md`):
+     one per place on `locations.make`, no people, 16:9 (about 20 credits), filed into the shared library
+     `art/locations/<mythology>/` by `location_library.mjs file` (marked new until gate 2). Paintings reuse each
+     place's description in words; at most 3 a video take the sheet as a reference (about 14 credits each).
    - Supporting characters never resemble the main character (skin, face, hair, crown, jewellery,
      garment colours); their colours complement his.
 2. **Scene paintings** (exactly the planned ones, max 10).
@@ -310,6 +370,23 @@ part and stops for review:
    alone. Rules: `art/README.md` "Camera-led takes"; fill puts each take into its two scenes and plays it straight
    through (continuous takes, owner 2026-12-17), cutting into the next take where the two match, pose included
    (`scripts/art/match_takes.py --write`: whole frame and head and shoulders, scene speeds kept within 0.6-1.5x).
+   **Seamless joins (owner, 2026-12-21; `docs/seamless-joins.md`):** Studio checks every take after a take run
+   (`scripts/art/check_takes.py`, Clips grid; failed takes are remade only by the owner), fades each join 0.5-1 s with
+   matched brightness, re-times stale joins before any render, and scans every preview for pops
+   (`scripts/video/check_cuts.py`, Preview card), giving a popping join the longest fade and one new render.
+   **Quick transitions (owner, 2026-12-21; `docs/prd-quick-transitions.md`; mahabharata, niche config
+   `format.transitions`):** after the takes, up to 4 joins between takes can become a 2.5 s narration pause filled by a
+   5 s background-only Vivix clip at 2x (storyboard `transitions`). Clips card > Quick transitions: Plan the transitions
+   (`prompts/transitions.json` + a 6-panel sheet), pick a panel each, Make the clips, gate 3, Add the transitions
+   (`ui/tools/transition_sheet.mjs apply`, then voice and joins by themselves). `make_voice.py` adds the pauses and
+   writes `totalSec` to `length.json`; the music loop is cut at that total. Rules: `art/README.md` "Quick transitions".
+   **Hard cuts (owner, 2026-12-19; mahabharata only, niche config `format.hardCuts`):** the reversal and payoff scenes
+   each open a new take with a hard cut. The take before ends on its own painting, the next opens on its own, with no
+   fade (`transition: "cut"` in the plan, `cut: true` from match_takes; `art/README.md` "Camera-led takes").
+   **Insert crops and pacing (owner, 2026-12-19; mahabharata, niche config `format.inserts`, `format.maxStillSec`):**
+   fill gives 2-3 clip scenes a `visual.insert`, a ~1 s close-up cut from an approved painting on the word that names
+   it (no credits; `renderer/src/clips/Insert.tsx`; editable on the Storyboard card), and validate-storyboard warns on
+   any stretch over 4 s with no visual change (Studio's rules check lists it with a fix run).
    Every take opens and lands holding its painting's exact pose, and the joins are checked before gate 3. Each take
    is cut at its bridge's peak (the flash at its whitest, the robe across the lens) and the next take fades in over
    it for 0.5 s (superimposed, owner 2026-12-17), so the next painting never shows twice. Videos made before keep their clips per painting (`format.videoLimits[slug].takes: null`).
@@ -344,7 +421,7 @@ are left alone.
   (`node scripts/render.mjs <voiced> --sfx-stem`, seconds). Saving writes both storyboards (no voice run) and clears a
   preview approval. Up to 4 `sfx` cues
   per picture scene from the library in `renderer/public/sfx/` (33 sounds, made in code by
-  `scripts/sfx/make_sfx.py`, licence: our own work; `--list` shows them; **owner, 2026-12-14: real recordings only from now on, CC0 or public domain; no new sounds made in code; Claude picks the recording and adopts it with `scripts/sfx/adopt.py` (source and licence in `sfx-sources/adopted.json`, which make_sfx.py never overwrites), the owner tweaks after the preview; the code-made ones are replaced as recordings are adopted (12 so far, for Fimbulwinter)**); **owner, 2026-12-15: every sound is measured with librosa (`scripts/sfx/measure.py`, run by make_sfx.py when it writes the catalog): `gain` evens out loudness (LUFS) within beds and within one-shots, and a one-shot's `hit` (its lead-in before it is heard) makes the renderer start it that much early, so it lands on its word; `measure.py` alone prints the table). **Owner, 2026-12-15: variants, no repeats:** 59 more recordings adopted as variants (`wind-2`, `waves-3`, `sword-clash-4`...; catalog `family`, librosa `character`: brightness, motion, low end, words); Fill gives each scene the recording that fits it and checks with `scripts/sfx/vary.py <slug>` (no bed longer than its loop, no one-shot recording twice); the renderer crossfades a bed into the next scene's bed (equal-power fades) instead of dipping at the cut. Beds (rain, river, fire, wind, night,
+  `scripts/sfx/make_sfx.py`, licence: our own work; `--list` shows them; **owner, 2026-12-14: real recordings only from now on, CC0 or public domain; widened 2026-12-20 (owner): or sounds generated with ElevenLabs Sound Effects that the owner approved by ear, with their prompt and generation id recorded (docs/prd-elevenlabs.md); no new sounds made in code; Claude picks the recording and adopts it with `scripts/sfx/adopt.py` (source and licence in `sfx-sources/adopted.json`, which make_sfx.py never overwrites), the owner tweaks after the preview; the code-made ones are replaced as recordings are adopted (12 so far, for Fimbulwinter)**); **owner, 2026-12-15: every sound is measured with librosa (`scripts/sfx/measure.py`, run by make_sfx.py when it writes the catalog): `gain` evens out loudness (LUFS) within beds and within one-shots, and a one-shot's `hit` (its lead-in before it is heard) makes the renderer start it that much early, so it lands on its word; `measure.py` alone prints the table). **Owner, 2026-12-15: variants, no repeats:** 59 more recordings adopted as variants (`wind-2`, `waves-3`, `sword-clash-4`...; catalog `family`, librosa `character`: brightness, motion, low end, words); Fill gives each scene the recording that fits it and checks with `scripts/sfx/vary.py <slug>` (no bed longer than its loop, no one-shot recording twice); the renderer crossfades a bed into the next scene's bed (equal-power fades) instead of dipping at the cut. Beds (rain, river, fire, wind, night,
   birds, room-night, chariot...) loop under a scene and run on through the next scenes with the same bed;
   one-shots (arrow-release, thunder, pitcher-fill...) are cued on a narration `word`, so they follow the voice.
   The renderer (`renderer/src/sfx.tsx`) dips them under speech; `audio.sfxVolume` sets the overall level.
@@ -368,7 +445,9 @@ are left alone.
    - Speed: the video's own speed when one is set on the Sound card (status file `voice.speed`, passed as
      `make_voice.py --speed`; the storyboard's `audio.tts` stays the niche config's), else the config's. **Ramayan pace test:** the next Ramayan script is
      voiced at 1.0 as a per-video setting; the config stays 0.94 unless the owner changes it.
-   - Kokoro speaks each scene; approved respellings go in as exact phonemes.
+   - Kokoro speaks each scene; approved respellings go in as exact phonemes. On an ElevenLabs niche
+     (`engine: "elevenlabs-take"`, owner 2026-12-20) the scenes are cut from the video's narration take instead,
+     time-stretched by `speed`; see "ElevenLabs audio" at the top.
    - Intro and outro play their saved clips with the configured pauses; their videos are timed as
      overlays (the intro cut at its scene, the outro held to its end).
    - Scene length = 0.12 s lead-in + speech + 0.30 s tail (at least 1.2 s).
@@ -378,7 +457,8 @@ are left alone.
    - Writes `voice.wav` + one WAV per scene, `<slug>.voiced.storyboard.json`, `<slug>.voice-report.md`.
 2. **Music:** the video's own score, made by default when the storyboard plan is built (Music card:
    Regenerate, Make one to compare, pick the climax scene, pick or set the volume; no gate, heard at the preview).
-   Run voice again after a change.
+   Run voice again after a change. On an ElevenLabs niche the music is made with **Make the music** on the Music
+   card after the voice (step 14 of "ElevenLabs audio" at the top); no code score is made by default.
 3. **Preview** (half resolution): `npm run render -- ../storyboards/<slug>.voiced.storyboard.json --preview`
    from `renderer/` → `out/<slug>-preview.mp4`. Studio: Preview tab, timestamped notes.
    - **Music level, live:** a video with music gets its preview without the music, plus the music on its own
@@ -404,13 +484,20 @@ In the video's FinalCut folder:
 | `upload-details.txt` | Lore description: the whole story told fresh from the fact sheet, with the title and ~20-25 hashtags (for the long-form video or a pinned comment). YouTube: title (< ~60 characters) + 2 alternatives, a brief description based on the script in fresh words (format of `12-pandora`, `📜 Sources` line, hashtags), Tags (~15), settings (incl. Related video). Instagram: a brief caption from the script with ~15-20 hashtags, under 2,200 characters. Studio shows the three boxes with copy, edit and Rewrite (Claude, that box only) |
 | `thumbnail-vertical-1080x1920.jpg`, `thumbnail-16x9-1280x720.jpg` | `scripts/publish/make_thumbnail.py`: the painting that sells the story; 2-4 catchy words true to the video, one key word large in `*stars*`, at one fixed size on every thumbnail (too-long text is refused, not shrunk; owner 2026-12-11); the niche's `thumbnail.style` (Cinzel gold by default; slavic and lore: Griffy with a fire-gradient big word, owner 2026-12-11/12; ramayan: Cinzel gold), a thick dark outline, placed between about 55% and 79% of the height so the phone grids show it (old thumbnails move to the folder's `old/`); Studio's Kit card previews it at grid size |
 
-**▶ Gate 5: upload kit.** The owner uploads; the pipeline never posts. Studio: **Mark uploaded** (date and
-links).
+**▶ Gate 5: upload kit.** Claude never posts. After the kit is approved the owner uploads by hand or presses
+**Publish to YouTube** on the Final card and confirms (owner, 2026-12-17; setup and limits in
+[publishing-automation.md](publishing-automation.md)); Instagram is still by hand. Studio: **Mark uploaded** (date and
+links; the YouTube link is filled in after a Studio upload).
 
 **After upload (owner, 2026-12-17):** marking a video uploaded in Studio deletes its preview renders and the media
 in its renderer asset folder; only its `FinalCut/` folder, its art (`art/videos/<slug>/`, the characters) and its text
 files stay. A re-render needs the paintings and clips copied back from `art/` and the depth maps, voice and music made
 again (`archive/README.md`).
+
+**To do (owner, 2026-12-21): automatic day-7 results.** No uploaded video has results logged yet (0 of 29 on
+2026-12-21), so the retention rules have never been checked against views. Plan: Studio pulls views and average view
+duration with the YouTube sign-in it already has for uploads, after the owner approves one more read-only scope
+(YouTube Analytics). Not built yet.
 
 **Day-7 results log** (Uploaded page, by hand; no YouTube API, no new auth): about 7 days after upload, record
 YouTube views, average view duration (or viewed-vs-swiped), Instagram likes, and a **weakest beat** note (status
@@ -426,7 +513,7 @@ After upload, move `renderer/public/assets/<slug>/` to `archive/renderer-assets/
 `start-studio.bat` opens http://127.0.0.1:4000 (this PC only). It runs the same scripts as the chat
 commands, on the same files; use either.
 
-- **Home: the Week view.** "This week": the 4-5 videos in flight, one row each (gate status, cost so far vs
+- **Home: the Week view** (removed 2026-12-20, owner: not needed for now; Studio opens on the Board). "This week": the 4-5 videos in flight, one row each (gate status, cost so far vs
   the 1,200 cap), the week's total vs ~6,000, and batch-approve buttons per gate. The **Board** stays as the
   all-videos view, in six columns: Idea · Script · Scenes · Clips · Sound & Preview · Final Kit (the fact sheet
   and the storyboard plan are steps on the video page, not columns). Uploaded videos have their own page.
@@ -444,6 +531,16 @@ commands, on the same files; use either.
   total) and OpenArt credits; Settings > Credit usage reconciles everything with the OpenArt balance,
   read automatically after every job (`docs/credits-ledger.json`).
 - Writes need Studio's token; a tab opened before a restart picks up the new one by itself.
+- **Fixes without chat** (2026-12-17, [prd-in-app-fixes.md](prd-in-app-fixes.md)): every card has a **Something's
+  wrong?** box (Preview: click a time or a note's **Fix this**). A Claude fix run for that card only finds the cause,
+  changes only that card's files (copied first: **Undo this fix**), checks itself with frames from the preview and a
+  fresh render of the spot, and hands over a button for what it may not do: **needs credits** (the Art card),
+  **needs the script** (gate 1), **needs the voice**, **needs a pipeline change** (Write a proposal). Free buttons:
+  **Recheck joins** (match_takes.py --write), **Check sound repeats**, **Fix render files** (make_seekable),
+  **Check** on a painting or clip, **Fix these failures** (script checks), **Check kit**, **Diagnose** on a failed
+  job, **Check against today's rules** (Overview; on the Board for every video, with a badge per card).
+  **Proposals** (top bar): pipeline code changes a fix run wrote as copies in `proposals/`; **Apply** checks the code
+  and puts the old files back if a check fails; **Revert** undoes an applied one.
 
 ### Which Claude model where (Settings > General)
 
@@ -451,9 +548,12 @@ commands, on the same files; use either.
 |---|---|---|
 | Lore research (fact sheet) | Opus 5.5 | finds and reads the primary sources; every later step relies on it |
 | Draft script (from the fact sheet) | Sonnet 5.5 | writes from the fact sheet, no research (older videos without one: Opus) |
-| Art: sheets and paintings | Opus 5.5 | its prompts spend OpenArt credits; likeness rules need judgement |
-| Art: clips and edits | Sonnet 5.5 | submit, wait, fetch, review: mostly mechanical |
+| Art: sheets and painting prompts | Opus 5.5 | its prompts spend OpenArt credits; likeness rules need judgement. A paintings run is two steps (owner, 2026-12-21): this model writes the prompts (`art/videos/<slug>/prompts/paintings.json`), then Studio starts the next row's model to paint them |
+| Art: painting, clips and edits | Sonnet 5.5 | uploads, submits the written prompts as they are, waits, saves, reviews; clips and edits: mostly mechanical |
 | Storyboard plan, Fill, Clip briefs, Kit | Sonnet 5.5 | structured work the validator and your gates check |
+| Fixes: text (script, plan, sounds, kit, failed jobs) | Sonnet 5.5 | reads the checks and changes a few lines |
+| Fixes: pictures (preview, storyboard, art) | Opus 5.5 | looks at frames and judges what is wrong |
+| Pipeline proposals | Opus 5.5 | code changes, applied only by your button |
 
 Prices per million tokens in/out: Sonnet 5.5 $2/$10, Opus 5.5 $4/$20, Fable 5.2 $8/$40 (for hard
 one-offs in chat only). For a one-word fix, edit the field in Studio instead of asking Claude (free).
@@ -520,6 +620,14 @@ Always check with `openart_model_cost` at the exact settings first.
 - Third-party Claude skills and posting automation
 - Anything made automatically beyond the v3.0 automatic steps (fact sheet, names check, plan, fill, voice,
   music, final, kit)
+- Replacing Kokoro with a heavier open voice model (owner, 2026-12-19: "taking way too much time"). A bake-off
+  on this laptop's CPU (no NVIDIA GPU; Intel Core Ultra 7 155U, 16 GB) timed, against Kokoro at about real
+  time: Qwen3-TTS 0.6B (Apache-2.0) about 13x slower (a 50 s script ~11 minutes; some lines slow and drawn out,
+  12.4 s for 15 words) and Chatterbox (MIT, archived by Resemble AI, watermarked; needed `setuptools<81` to
+  load) about 25-45x slower (20-40 minutes a script). Not tried: Orpheus 3B (needs a 6-12 GB GPU) and Qwen's
+  1.7B voice-design model. Licences ruled out F5-TTS and XTTS-v2 (non-commercial weights). Revisit only with a
+  GPU (local or rented), and then re-test names, `--measure` lengths and Whisper timings before switching.
+  The test folder and its models were deleted after the verdict.
 
 ## Commands at a glance
 
@@ -555,6 +663,8 @@ node scripts/art/fetch_clip.mjs <video-url> <slug> clip-scene-<id>
 # music and bookends
 .venv/Scripts/python.exe scripts/music/make_score.py renderer/public/assets/<slug>/music-<style>-score-s<N>-<secs>s.wav --style norse --storyboard storyboards/<slug>.storyboard.json --climax <scene-id> --climax-scenes 3 --seed <N>
 node scripts/video/make_seekable.mjs niches/<name>/video/intro.mp4
+# ElevenLabs music take -> the video's looped score (owner, 2026-12-20)
+.venv/Scripts/python.exe scripts/music/eleven_loop.py art/videos/<slug>/music/eleven-take<N>.mp3 renderer/public/assets/<slug>/music-eleven-take<N>-<secs>s-loop.wav --storyboard storyboards/<slug>.voiced.storyboard.json --start auto --meta art/videos/<slug>/music/eleven-take<N>.json
 
 # voice, render, thumbnails
 .venv/Scripts/python.exe scripts/voice/make_voice.py storyboards/<slug>.storyboard.json [--speed 1.0]   # per-video speed
@@ -607,3 +717,34 @@ New niche `ramayan` set up 2026-11-26 (`check-niche` passes). Backlog in `ideas/
 produced by cluster (Ayodhya, Lanka, Kishkindha and Hanuman); first video planned: `kaikeyi-exile`.
 Before wave 2 (Ravana and Kailash, the ten heads, Sita's exile, the Lakshman rekha), book 7 and the
 Ramcharitmanas must be added to `sources/`.
+
+## Reference details (moved from CLAUDE.md, 2026-12-21)
+
+Kept here when CLAUDE.md was shortened (the full old text: `docs/archive/CLAUDE-full-2026-12-20.md`).
+
+- **Visual types** (`schema/storyboard.schema.json`): `figure` is a character drawn by the renderer (currently
+  `hanuman`); `scene` is a full-screen animated illustration from `renderer/src/illustrations/` (shore, leap,
+  mountain, temple, heart, devotee, service, chalisa, finale; optional `title`, `caption`); `painting` is a painted
+  scene from `art/`, copied to `renderer/public/assets/<slug>/` and brought to life in `renderer/src/paintings/`:
+  camera `motion`, depth parallax from a `.depth.png` (`scripts/art/make_depth.py`), optional `flicker`, `sweep`,
+  `ripple` (flowing motion where a mask from `scripts/art/make_mask.py` is white; its shapes in
+  `art/videos/<slug>/<name>.mask.json`), `title`, `caption`; `clip` is an approved AI clip fetched with
+  `scripts/art/fetch_clip.mjs` into `art/videos/<slug>/clips/` and the assets (`src`, `clipSec`, optional `fit`,
+  `tail`, `title`, `caption`).
+- **Sounds panel:** the preview plays the sound effects from their own track (`out/<slug>-preview-sfx.wav`);
+  `render.mjs --sfx-stem` renders only that track again after a change. Other recordings for one video are adopted as
+  variants (`war-horn-2 --like war-horn`).
+- **Music tools:** `scripts/music/make_score.py` plays its scores with the GeneralUser GS soundfont
+  (`models/soundfonts/`, licensed for commercial music) through FluidSynth (`tools/fluidsynth/v2.6.2/`). Ramayan's
+  series tunes: `make_score.py --style ramayan --mode <raga>`, kept in `niches/<niche>/music/`.
+  `scripts/music/make_ambience.py` makes lore's default track; the older `scripts/music/make_theme.py` (synthesized
+  loops) is kept for old tracks. The fusion trial (`scripts/music/make_fusion.py`) reads per-scene moods from
+  `ideas/<niche>/<slug>.moods.json` and real tabla from `models/samples/tabla-deolekar/` (CC BY 4.0; its credit
+  line goes in every description that uses it, the sidecar's `credit`, publish step 7b).
+- **Bookend voice clips** live in `niches/<name>/voice/`.
+- **Thumbnail lettering:** our own LoreScroll fonts (`fonts/`, built in code), coloured gold-silver by default or
+  silver-bronze (`thumbnail.palette`, `make_thumbnail.py --palette`).
+- **Fix runs** copy every file they may change to `ui/state/fix/<slug>/runs/` (Undo). Helpers: `ui/tools/fix_tool.mjs`
+  (where / frames / render), `ui/tools/rules_check.mjs` (today's rules, tagged with their fix),
+  `ui/tools/proposal.mjs` (applies a proposal, with checks, and puts the old files back on a failure).
+- **Status files** follow `ui/schema/status.schema.json`. Studio's own dependencies are in `ui/node_modules`.

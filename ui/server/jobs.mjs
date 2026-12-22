@@ -15,7 +15,7 @@ const STATE = "ui/state";
 const JOBS_DIR = join(ROOT, STATE, "jobs");
 mkdirSync(JOBS_DIR, { recursive: true });
 const KEEP = 100;
-const SERIAL_LANES = new Set(["render", "pron", "claude", "music"]);
+const SERIAL_LANES = new Set(["render", "pron", "claude", "music", "publish"]);
 
 /** @type {any[]} newest last */
 // Jobs still running when Studio closed: the last time Studio saved jobs.json is the best end time we
@@ -33,6 +33,10 @@ const procs = new Map(); // id -> child
 const waiters = new Map(); // id -> [resolve]
 let onFinish = () => {};
 export const setOnFinish = (f) => { onFinish = f; };
+// runs before a job is queued and may queue another first (seamless joins, owner 2026-12-21: a render re-times stale
+// joins before it; the same video's jobs run in order)
+let beforeEnqueue = () => {};
+export const setBeforeEnqueue = (f) => { beforeEnqueue = f; };
 
 const persist = () => {
   jobs = jobs.slice(-KEEP);
@@ -42,6 +46,7 @@ export const listJobs = () => jobs.map(strip).reverse();
 export const getJob = (id) => jobs.find((j) => j.id === id) ?? null;
 
 export function enqueue(command, args, ctx) {
+  try { beforeEnqueue(command, args, ctx, enqueue); } catch (e) { console.error("before enqueue:", e.message); }
   // The same job twice at once is never useful (and two music or render runs could write one file).
   const key = command + JSON.stringify(args ?? {});
   const dup = jobs.find((j) => (j.state === "queued" || j.state === "running") && j.command + JSON.stringify(j.args ?? {}) === key);
@@ -51,7 +56,7 @@ export function enqueue(command, args, ctx) {
     id: `${Date.now().toString(36)}-${randomBytes(3).toString("hex")}`,
     command, args, label: b.label, lane: b.lane, niche: b.niche ?? args.niche ?? null, slug: b.slug ?? args.slug ?? null,
     state: "queued", createdAt: new Date().toISOString(), startedAt: null, endedAt: null, exitCode: null,
-    progress: null, summary: null, results: { ok: [], warn: [], error: [] }, outputs: [], dismissed: false, writes: b.writes ?? null,
+    progress: null, summary: null, results: { ok: [], warn: [], error: [] }, outputs: [], dismissed: false, writes: b.writes ?? null, fix: b.fix ?? null,
     cmdline: b.display ?? [b.cmd === process.execPath ? "node" : b.cmd.includes(".venv") ? ".venv\\Scripts\\python.exe" : b.cmd, ...b.argv].join(" "),
   };
   job._spawn = b;
@@ -129,7 +134,7 @@ function start(j) {
   appendFileSync(log, `$ ${j.cmdline}\n(cwd ${b.cwd})\n\n`);
   // work that must see the files as they are when the job starts, not when it was queued (Fill's keep snapshot)
   if (b.onStart) {
-    try { b.onStart(); } catch (e) {
+    try { b.onStart(j); } catch (e) {
       appendFileSync(log, `Could not start: ${e.message}\n`);
       finish(j, "failed", null, `Could not start: ${e.message}`);
       return;
@@ -196,7 +201,7 @@ function handleLine(j, log, rawLine, stream) {
   if ((m = line.match(/(Rendered|Rendering|Encoded|Encoding|Stitch|frames?)[^\d]*(\d+)\s*\/\s*(\d+)/i))) {
     const a = +m[2], b = +m[3];
     if (b > 0 && a <= b) j.progress = { pct: Math.round((a / b) * 100), what: m[1] };
-  } else if ((m = line.match(/(\d{1,3})%/)) && j.lane === "render") {
+  } else if ((m = line.match(/(\d{1,3})%/)) && (j.lane === "render" || j.lane === "publish")) {
     const pct = +m[1];
     if (pct <= 100) j.progress = { pct, what: line.slice(0, 40) };
   }

@@ -41,6 +41,38 @@ def load(niche: str | None) -> dict[str, dict]:
     return words
 
 
+def niches() -> list[str]:
+    """Every niche folder (not _template)."""
+    return sorted(d.name for d in (ROOT / "niches").iterdir() if d.is_dir() and not d.name.startswith("_"))
+
+
+def load_shared(niche: str | None) -> dict[str, dict]:
+    """The niche's own entries plus every other niche's checked ones (owner, 2026-12-19: pronunciations are shared by
+    all niches, so a name checked anywhere is never checked again). The niche's own entry always wins. Among other
+    niches an approved respelling beats "as written", then the first niche in alphabetical order. A borrowed entry
+    carries "from": <niche>. Only reading: save() writes the niche's own file, never the borrowed entries."""
+    own = load(niche)
+    out = dict(own)
+    have = {k.lower() for k in own}
+    picked: dict[str, tuple[str, str, dict]] = {}
+    for other in niches():
+        if other == niche:
+            continue
+        try:
+            words = load(other)
+        except SystemExit:
+            continue
+        for k, e in words.items():
+            if e.get("status") not in CHECKED or k.lower() in have:
+                continue
+            cur = picked.get(k.lower())
+            if cur is None or (cur[2]["status"] != "approved" and e["status"] == "approved"):
+                picked[k.lower()] = (k, other, e)
+    for k, other, e in picked.values():
+        out[k] = {**e, "from": other}
+    return out
+
+
 def names_in(text: str) -> list[str]:
     """Proper names in narration: capitalised words inside a sentence, plus any word that is
     capitalised everywhere it appears (catches names that open sentences). Possessives dropped."""

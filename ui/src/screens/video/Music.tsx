@@ -6,6 +6,7 @@ import { media, post, put } from "../../api";
 import { useJobsFor, useLive } from "../../live";
 import { JobInline } from "../../components/ui";
 import { useGate } from "../Video";
+import { ElevenRun } from "../../components/claude";
 
 const name = (p: string | null | undefined) => (p ? p.split("/").pop() : "");
 const label = (m: any, key: string | null) => m.styles.find((s: any) => s.key === key)?.label ?? key ?? "?";
@@ -59,6 +60,14 @@ export function MusicPanel({ v, niche, slug, reload }: { v: any; niche: string; 
         <span className="small muted">a score for this video in the style of its mythology, its climax on the story's key action, under the voice</span>
         {usingOwn && <span className={`badge ${approved ? "ok" : "plain"} right`}>{approved ? "approved" : "not approved yet"}</span>}
       </div>
+      {/* ElevenLabs niches (owner, 2026-12-21): two ElevenLabs takes, each looped at the video's length, listed below */}
+      {v.eleven && (
+        <div className="callout small col" style={{ gap: 6 }}>
+          <span>This niche's music comes from ElevenLabs: two 70-second takes, each looped at the video's exact length; they appear in the list below to pick from.</span>
+          <ElevenRun v={v} niche={niche} slug={slug} stage="music" label="Make the music (ElevenLabs)" primary={!usingOwn}
+            disabledReason={!v.eleven.matches ? "Record the narration first (Scene Planning card)" : !v.eleven.voiced ? "Run voice first: the loop is cut to the voiced length" : null} />
+        </div>
+      )}
       {!m.nicheHasMusic && <div className="callout small">This niche has no background music in its config, so no score is made by default. You can still make one here.</div>}
       <div className="grid2">
         <div className="col">

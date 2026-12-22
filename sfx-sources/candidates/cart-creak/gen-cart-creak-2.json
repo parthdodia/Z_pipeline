@@ -1,0 +1,24 @@
+{
+  "target": "cart-creak",
+  "kind": "bed",
+  "candidate": "sfx-sources/candidates/cart-creak/gen-cart-creak-2.wav",
+  "seconds": 8.0,
+  "cut": "loop of 8.0 s from 0.2 s",
+  "source": {
+    "source": "elevenlabs",
+    "title": "Wooden bullock carts rolling on a dirt road: creaking wooden wheels and axles, slow hooves, faint cattle bells, outdoor, no voices, no music",
+    "page": "sfx-sources/generated/2026-12-20-gandhari/cart-creak-2.mp3",
+    "licence": "generated",
+    "licenceName": "Own generated sound",
+    "author": "ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan",
+    "generationId": "CMczFS0b4aPhGQaquzOG",
+    "flowId": "3rNjmCiRsMnxI68WXa54",
+    "model": "eleven_text_to_sound_v3",
+    "plan": "Creator",
+    "prompt": "Wooden bullock carts rolling on a dirt road: creaking wooden wheels and axles, slow hooves, faint cattle bells, outdoor, no voices, no music",
+    "date": "2026-12-20",
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-21T04:00:32+00:00",
+    "ownerSaid": "keep all the generated sounds in our library (owner, 2026-12-20)"
+  }
+}

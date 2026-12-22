@@ -1,14 +1,84 @@
 {
   "slug": "iron-age",
   "niche": "gods-doomsday",
-  "title": "Hesiod's five races of men, and his warning that Zeus will destroy ...",
+  "title": "Hesiod: The Doomsday Prophecy",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-18T20:09:18.895Z",
+      "hash": "sha1:abe527426ed636781c0e7efbfe8efad0648b7bf4",
+      "basis": "sha1:c4c62615d8067cef0bcc60682211468093155265"
+    }
+  },
   "history": [
     {
       "at": "2026-12-12T19:52:36.858Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-18T19:23:10.700Z",
+      "event": "Claude research run ok ($0.69), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T19:26:31.926Z",
+      "event": "Claude draft run ok ($0.67), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T20:09:18.901Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-18T20:09:19.103Z",
+      "event": "checking Zeus on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T20:09:19.273Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T20:10:01.517Z",
+      "event": "Claude names run ok ($0.27), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T20:10:01.709Z",
+      "event": "pronunciations approved by default (web check, high confidence): Zeus (as written)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T20:14:17.665Z",
+      "event": "Claude storyboard run ok ($0.97), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T20:15:15.805Z",
+      "event": "length measured: 53.0 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T20:15:20.427Z",
+      "event": "music: music-greek-score-s6107-53s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-18T20:15:20.431Z",
+      "event": "default greek tune in use: music-greek-score-s6107-53s-loop.wav",
+      "by": "studio"
     }
-  ]
+  ],
+  "claude": {
+    "research": "0139d6e0-6c3f-4f17-8d40-6ce7f6f00bf7",
+    "draft": "6dcc2bdb-856d-437d-8513-f02cea1fd5e9",
+    "names": "e331d9e8-135f-4254-9998-305118063f0f",
+    "storyboard": "526d26cd-ad52-49b1-be9d-959ac9f79bfd"
+  },
+  "music": {
+    "style": "greek"
+  }
 }

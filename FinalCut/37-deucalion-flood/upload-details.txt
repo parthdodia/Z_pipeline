@@ -1,0 +1,100 @@
+THE LORE SCROLL - VIDEO 37: ZEUS: THE DOOMSDAY FLOOD (The Gods' Doomsday series)
+Video file: deucalion-flood-v1.mp4 (this folder; 1080x1920; 57.5 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- Length is the sum of the voiced storyboard's scene durations (57.5 s, from the voice report). Check it against the upload screen. I did not open the MP4.
+- Every fact below comes from the approved fact sheet (`deucalion-flood.sources.md`), one version only: Ovid's, Metamorphoses book 1, tr. Brookes More (1922),
+  so the survivors are the two alone and they reach Parnassus by boat. Apollodorus (the chest, the nine days, Prometheus) is not used, as in the video. The
+  fact sheet is one page; I did not open the full passages for this kit, so the retelling stays inside what the sheet says.
+- NAMES: Ovid writes Jove and Neptune; the video and this kit say Zeus (the niche's naming choice, which the fact sheet allows). Poseidon is not named.
+- THUMBNAILS (retention kit): the vertical one is the video's first frame, painting 1 (a hand raising a cracked bone against the storm over a drowned
+  temple), with the screen hook "DROWNED|WORLD, STONE|*PEOPLE*" in the Greek carved lettering, gold and silver. The 16:9 one is the same picture and words on
+  the navy panel. Honest flag: on the vertical the words sit over the drowned temple's roof, which is mostly hidden; the bone, the hand and the lightning stay
+  clear. The words are the approved screen hook, so I kept them rather than shift the picture.
+- TITLE: the hook as a question in fresh words (44 characters, the point in the first ~40, what a Short shows). It is true to the text: the answer is
+  "their great mother's", the Earth's. The approved series title "Zeus: The Doomsday Flood" is the first alternative if you prefer it.
+- COMMENT CHOICE: "Which hits harder: Lycaon's feast of human flesh, or Zeus answering with a drowned world?" Both sides are on the fact sheet (story 12:
+  Deucalion reads the riddle as the stones of Mother Earth; characters: Pyrrha is the first to refuse, fearing to wrong her mother's bones). It is the
+  third line of the Instagram caption, the last line of the YouTube description before its hashtags, and the pinned comment (pin it yourself after
+  uploading, on YouTube and Instagram). Other options (7 in 7 ending styles, each with its fact-sheet lines) are in comment-options.json; pick one in
+  Studio's Upload kit card before approving.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll, #Doomsday, #GreekDoomsday and #TheGodsDoomsday inside). The YouTube description has 3, as the retention kit
+  asks; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule), on the YouTube and Instagram title lines. Say if you would rather have a
+  wave 🌊 or a bone 🦴 on both.
+- CHANNEL LINE: "| The Lore Scroll" on the YouTube title line as on the other kits. If this series goes out under its own name, change that phrase.
+- FILM LINK: none. This is a Greek episode and not in the niche's `filmLink.episodes` (Norse episodes only), so the kit never names the film.
+- The closing quote is the fact sheet's quote (Ovid, Metamorphoses 1.498-1.499, tr. More), and the video speaks it, in Themis's reply.
+- VOICE: the voice report flags two words to listen to before uploading. Scene 3: "Lycaon" heard as "like Aeon". Scene 5: "Zeus" heard as "Zoo" (probably
+  a Whisper reading, not the voice). Captions show the script's words either way. "Lycaon" has no pronunciation entry yet (names.json and the niche's
+  pronunciations.json do not list it); I did not approve or add anything, you can in Studio. Pyrrha, Deucalion, Parnassus and Themis are approved.
+- MUSIC: the video's own score (Greek style, composed in code by us; the sidecar has no `credit`, so no credit line is needed).
+- KIT OPTIONS (owner; niche config `publish`): no lore description (Shorts viewers rarely open it); the Instagram caption opens on a one-line hook.
+- The YouTube description and the Instagram caption are retold in fresh words from the fact sheet; `node scripts/publish/check_kit.mjs` was run on
+  this file (result in the run summary).
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (44 characters; the hook as a question, point in the first 40)
+Whose Bones Did the Flood's Survivors Throw?
+
+Alternatives
+- Zeus: The Doomsday Flood   (the approved series title)
+- Why Did the Greeks Say a New Mankind Came From Stones?   (the script's third title option)
+- How Does a Drowned World Get Stone People?   (matches the thumbnail's angle)
+
+DESCRIPTION
+📜 Zeus — The Doomsday Flood | The Lore Scroll
+
+Lore:
+The Greek flood is remembered as a god's punishment, so it is easy to miss that Ovid ends it with a riddle rather than a rescue. Yet what's often overlooked is how the world gets refilled afterwards: not by a birth, but by a handful of thrown stones.
+
+In Ovid's telling, the king of the gods walks among men in disguise and is fed a murdered hostage's flesh by the Arcadian tyrant Lycaon. He swears by the Styx to wipe out the whole mortal race, puts his thunderbolts away for fear of setting the universe's axle alight, and lets rain and rivers finish the job until the earth is a sea without a shore. Only a good man, Deucalion, and his god-fearing wife Pyrrha are left, drifting to a peak of Parnassus in a small boat; the god spots the pair and calls off the storm. In Themis's cold, mossy temple they beg to know how mankind can be raised again, and her reply is to veil their heads and fling their mother's bones over their shoulders as they walk away. Pyrrha balks, afraid of wronging those bones, but Deucalion reasons that the mother is Earth herself and her bones are stones, which soften into men and women once they land.
+
+"cast behind you as you go, the bones of your great mother." (Themis, in Ovid)
+
+📜 Sources: Ovid, Metamorphoses, book 1, tr. Brookes More (1922).
+
+Which hits harder: Lycaon's feast of human flesh, or Zeus answering with a drowned world?
+
+#GreekMythology #Zeus #TheGodsDoomsday
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Deucalion's flood, Deucalion and Pyrrha, Greek flood myth, Zeus flood, Greek mythology, Greek doomsday, Ovid Metamorphoses, Themis, Parnassus, stones into people, Greek myth explained, The Gods' Doomsday, Doomsday, doomsday myth, end of the world myth, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Which hits harder: Lycaon's feast of human flesh, or Zeus answering with a drowned world?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: The Gods' Doomsday (if you keep one)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Why would a goddess order the last two people alive to toss bones over their shoulders?
+
+📜 Zeus — The Doomsday Flood
+
+Which hits harder: Lycaon's feast of human flesh, or Zeus answering with a drowned world?
+
+In Ovid's Greek flood, a god in disguise is served human flesh, swears to end every mortal, and lets the rivers swallow the land. Two innocents, Deucalion and Pyrrha, wash up on Parnassus in a small boat, and the storm is called off. Themis's riddle sends them off to fling their mother's bones over their shoulders, and Deucalion works out that she means Earth and its stones. The stones they cast soften into men and women.
+
+"cast behind you as you go, the bones of your great mother." (Ovid, tr. More)
+
+📜 Ovid, Metamorphoses 1 (More, 1922).
+
+#GreekMythology #TheGodsDoomsday #Doomsday #GreekDoomsday #Zeus #Deucalion #FloodMyth #TheLoreScroll

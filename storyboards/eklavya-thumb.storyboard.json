@@ -1,0 +1,595 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Eklavya's Thumb: The Price Drona Asked",
+    "slug": "eklavya-thumb",
+    "niche": "mahabharata",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/eklavya-thumb/music-eleven-take2-59s-loop.wav",
+    "tts": {
+      "engine": "elevenlabs-take",
+      "voice": "aeRRtStOTA4yfgjsd8Bd",
+      "voiceName": "Cedric K (ElevenLabs)",
+      "model": "eleven_v4",
+      "speed": 1.05,
+      "lang": "en-gb",
+      "align": "whisper",
+      "take": "art/videos/eklavya-thumb/voice/narration-cedric-take1.json"
+    },
+    "musicLoop": true,
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Drona refuses to teach Eklavya. Then he demands his thumb.",
+      "durationSec": 4.3,
+      "source": "P1 (hook): he refuses him as a pupil in archery; then asks for the thumb of his right hand as the fee — [S1 1.134.8, 1.134.13]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/eklavya-thumb/clip-scene-1-hook-thumb.mp4",
+        "clipSec": 14.375,
+        "fit": "stretch",
+        "endSrc": "assets/eklavya-thumb/scene-2-refused.png",
+        "lead": {
+          "src": "assets/eklavya-thumb/scene-1-hook-thumb.png",
+          "depth": "assets/eklavya-thumb/scene-1-hook-thumb.depth.png",
+          "dolly": {
+            "x": 0.55,
+            "y": 0.54
+          }
+        },
+        "seam": 7.2,
+        "sfx": [
+          {
+            "sound": "wind-3",
+            "volume": 0.18
+          },
+          {
+            "sound": "heartbeat",
+            "word": "demands",
+            "volume": 1.5
+          }
+        ],
+        "hook": "THE PRICE WAS A THUMB",
+        "snap": {
+          "word": "demands",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-thumb",
+          "brief": "Bronze-gold dusk in the sal forest clearing, the opener (an object: the hand and the knife on the stone, with Drona's open palm beside them). Medium shot at kneeling height. At the left, standing and in full view from the chest up, Drona looks down, stern and unreadable: a lean teacher of about sixty, warm pale-brown skin, grey-streaked hair, short grey beard, cream dhoti with a dark border, undyed upper cloth over his left shoulder, a white sacred thread across his chest, exactly two arms; his right hand is held out flat, palm up, over the stone, waiting to receive. At the right, Eklavya kneels behind a large flat grey stone, looking up at Drona with a calm, cheerful face (1.134.14: 'with a cheerful face and an unafflicted heart'; never a broad smile): dark of hue, matted locks tied up, earth on his arms, a ragged ash-grey bark upper cloth, exactly two arms. HANDS AND OBJECTS: his right hand lies flat on the stone, fingers spread, the thumb out; his left hand holds a small plain iron knife (short dark blade, bound wooden grip) flat on the stone just beside the thumb, the blade pointing toward it; the skin unbroken: the instant before, never the cut, no blood, no wound; Drona's left hand is out of sight at his side; nothing else is in the picture. Behind them tall grey sal trunks, ferns and red earth in low dusk light. The stone fills the middle band of the frame, clear for the screen hook 'THE PRICE WAS A THUMB'; the bottom fifth holds only stone, earth and ferns. Fact: Drona asks for the thumb of his right hand as the fee [S1 1.134.13]; Eklavya, with a cheerful face, cuts it off and gives it to Drona [S1 1.134.14]. The hook's first half (the refusal, 1.134.8) is painting 2, which this take opens into. Design choices, flagged: the knife (the text names none), the stone, the dusk, the poses, everyone's looks; Eklavya's 'black' dress and 'rags' (1.134.9, 1.134.12) stand in as torn ash-grey bark cloth. Object rule: the knife stays flat on the stone in his hand and is never lifted; only hair, cloth ends, leaf shadows and dust stir. Painted on Nano Banana 2, so its finish is smoother than paintings 2-7.",
+          "figures": [
+            "Eklavya",
+            "Drona"
+          ],
+          "wear": {
+            "Eklavya": [
+              "hindu/wrap-bark-torn",
+              "hindu/upper-cloth-bark-torn",
+              "hindu/knife-iron-small"
+            ],
+            "Drona": [
+              "hindu/dhoti-cream-cotton",
+              "hindu/upper-cloth-undyed",
+              "hindu/sacred-thread"
+            ]
+          },
+          "clip": true,
+          "opener": "object",
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "shape",
+            "from": "the camera pushes onto Drona's outstretched forearm and open palm until the arm fills the frame as one horizontal bar",
+            "to": "Painting 2 opens on Drona's stiff outstretched arm and flat palm, held out horizontally across the frame in refusal"
+          },
+          "animate": "Eklavya kneels at the stone breathing, cheerful eyes up at Drona, the knife flat on the stone in his left hand by the thumb, never lifted; Drona looks down, stern, open palm waiting; locks, cloth and dust stir in dusk light. The camera pushes brisk past the knife onto Drona's outstretched forearm until it fills the frame as one bar, then opens on his refusing arm (painting 2). One continuous shot.",
+          "move": "push",
+          "location": "hindu/sal-forest-clearing"
+        },
+        "blend": 0.5,
+        "tone": 1.095
+      }
+    },
+    {
+      "id": "refused",
+      "narration": "A Nishada prince is turned away: he might outshine the high-born pupils. Seven arrows will decide it.",
+      "durationSec": 7,
+      "source": "P2 (re-hook): Ekalavya, son of the Nishada king, refused as a pupil because he might in time excel all the high-born pupils; the seven arrows come next in the story — [S1 1.134.7-1.134.8]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/eklavya-thumb/clip-scene-1-hook-thumb.mp4",
+        "clipSec": 14.375,
+        "fit": "stretch",
+        "endSrc": "assets/eklavya-thumb/scene-3-clay.png",
+        "lead": {
+          "src": "assets/eklavya-thumb/scene-2-refused.png",
+          "depth": "assets/eklavya-thumb/scene-2-refused.depth.png",
+          "dolly": {
+            "x": 0.3,
+            "y": 0.25
+          }
+        },
+        "seam": 11.46,
+        "sfx": [
+          {
+            "sound": "birds-2",
+            "volume": 0.2
+          },
+          {
+            "sound": "whoosh-2",
+            "word": "turned",
+            "volume": 0.4
+          }
+        ],
+        "title": "EKLAVYA",
+        "caption": "NISHADA PRINCE",
+        "snap": {
+          "word": "outshine",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-refused",
+          "brief": "Bronze-gold morning on Drona's practice yard (the text gives no place for the school, only that kings and princes flocked to Drona, 1.134.7: an open sandy yard, a columned timber verandah, straw targets and weapon racks, design choices). Medium-wide, camera slightly low. At the left of centre Drona stands in three-quarter profile, face turned stiffly away, stern and decided but not cruel; his right arm is stretched out horizontally at shoulder height across the frame, palm flat and turned out in refusal (the match from painting 1); lean teacher, grey-streaked topknot and short grey beard, warm pale-brown skin, cream dhoti, undyed upper cloth, white sacred thread, exactly two arms. At the right foreground Eklavya is bent low with his head bowed, touching Drona's feet (1.134.8, 'touching Drona's feet with bent head'): dark of hue, body smeared with earth, matted locks, torn ash-grey bark wrap and ragged upper cloth, an ash-wood bow in his left hand and an indigo quiver at his back, exactly two arms; his bowed face is shown in profile above the bottom fifth. Behind Drona, small in the middle distance, a dozen high-born pupils (described in full, no sheets: young men with light warm-brown skin in silk dhotis of saffron, green and crimson, gold armlets and plain gold circlets, bows in hand, some at the straw targets, others turned to look at the stranger; none resembles Eklavya or Drona; Arjuna is not singled out here) with proud, curious faces. The top fifth stays clear sky for the label. Fact: Ekalavya, son of Hiranyadhanus king of the Nishadas, came among those who flocked to Drona; Drona accepted him not as a pupil in archery, seeing that he was a Nishada who might in time excel all his high-born pupils; Ekalavya touched his feet and went to the forest [S1 1.134.7-1.134.8]. The re-hook's seven arrows are painting 4. Design choices, flagged: the yard, the princes' looks and dress, Drona's looks and the gesture. No caste commentary: the reason is the text's own and appears only in the narration. Object rule: bow and quiver stay on Eklavya; only cloth, hair, dust and banners move.",
+          "figures": [
+            "Drona",
+            "Eklavya"
+          ],
+          "wear": {
+            "Drona": [
+              "hindu/dhoti-cream-cotton",
+              "hindu/upper-cloth-undyed",
+              "hindu/sacred-thread"
+            ],
+            "Eklavya": [
+              "hindu/wrap-bark-torn",
+              "hindu/upper-cloth-bark-torn",
+              "hindu/bow-ash-wood",
+              "hindu/quiver-indigo"
+            ]
+          },
+          "clip": true,
+          "transition": "doorway",
+          "bridge": {
+            "kind": "cloth",
+            "from": "Drona turns away and his undyed upper cloth swings across the lens, its pale weave filling the whole frame",
+            "to": "Painting 3 opens on the cracked pale-clay drapery of the clay Drona, large in the left foreground of a forest clearing"
+          },
+          "animate": "Drona holds the refusing arm out, then turns his back; Eklavya, bowed at his feet, rises and walks out through the yard gate, the princes murmur and glance after him, dust, banners and straw targets stir. The camera follows brisk through the gate as Drona's pale upper cloth swings across the lens and fills the frame, then clears onto the clay Drona in the forest (painting 3). One continuous shot.",
+          "move": "push"
+        },
+        "from": 7.2
+      }
+    },
+    {
+      "id": "clay",
+      "narration": "In the forest he makes a clay Drona, worships it as his teacher, and practises.",
+      "durationSec": 6.2,
+      "source": "P3: in the forest he makes a clay image of Drona, worships it as his real preceptor and practises before it with the most rigid regularity — [S1 1.134.8]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/eklavya-thumb/clip-scene-3-clay.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/eklavya-thumb/scene-4-dog-v2.png",
+        "lead": {
+          "src": "assets/eklavya-thumb/scene-3-clay.png",
+          "depth": "assets/eklavya-thumb/scene-3-clay.depth.png",
+          "dolly": {
+            "x": 0.58,
+            "y": 0.45
+          }
+        },
+        "seam": 6.4,
+        "sfx": [
+          {
+            "sound": "birds-4",
+            "volume": 0.22
+          },
+          {
+            "sound": "fire-small-2",
+            "volume": 0.15
+          }
+        ],
+        "snap": {
+          "word": "practises",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-clay",
+          "brief": "Bronze-gold dawn deep in a sal forest clearing, the clay Drona (the text gives no setting but 'the forest', 1.134.8; the trees and the dawn are design choices). Seen from high above at first: a wide, high view down into the clearing from the edge of the canopy, composed for a crane-down, with the clay Drona and Eklavya clear and readable in the lower middle. In the left foreground the clay image of Drona stands on a low packed-earth mound: sun-baked pale grey-brown clay, cracked at the folds, modelled roughly in the likeness of the real Drona (a lean teacher, topknot, short beard, a cord across the chest as the sacred thread, a raised right hand in the teaching gesture), life-size or a little taller (the size is a design choice, not in the text); it is clay, not a living man, with no eyes of its own, only shadowed sockets. At its feet a garland of wild forest flowers and a small clay oil lamp with a steady flame (worship: design choices, the text says only that he worshipped it). At the right of centre Eklavya stands planted and square, bow at full draw, aiming at a small bundle of leaves tied to a branch far off: dark of hue, body smeared with earth, matted locks, torn ash-grey bark wrap and ragged upper cloth, an ash-wood bow, an indigo quiver at his back, exactly two arms, his face tense and absorbed above the bottom fifth. On the big tree trunk beside the target stands a long, orderly column of arrows pinned in neat rows, years of the 'most rigid regularity'. Slanting dawn light through the trunks, mist along the ground. The clay image's pale drapery fold is large at the left edge (the match from painting 2). The bottom fifth holds only earth and fallen leaves. Fact: the Nishada prince made a clay image of Drona, worshipped it as his real preceptor and practised weapons before it with the most rigid regularity; fixing, aiming and letting off became very easy for him [S1 1.134.8]. Design choices, flagged: the lamp, the garland, the size and pose of the clay image, the bundle target, the column of arrows. Object rule: the clay image and the mound stay still; the lamp flame, leaves, mist and the bowstring move; no weapon floats.",
+          "figures": [
+            "Eklavya",
+            "Drona"
+          ],
+          "wear": {
+            "Eklavya": [
+              "hindu/wrap-bark-torn",
+              "hindu/upper-cloth-bark-torn",
+              "hindu/bow-ash-wood",
+              "hindu/quiver-indigo"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "a gust of wind tears through the sal trees and fills the whole frame with swirling leaves and dust",
+            "to": "Painting 4 opens in the same swirl of leaves hanging in the air before a barking dog in a clearing"
+          },
+          "animate": "Eklavya draws, holds and looses in a steady rhythm, locks and rags stirring; the lamp flickers at the clay Drona's feet, mist drifts, leaves fall, birds cross the dawn. The camera cranes down brisk from the high, wide view to Eklavya before the clay image, then a gust fills the frame with leaves and dust and clears onto a barking dog in a clearing (painting 4). One continuous shot.",
+          "move": "crane-down",
+          "location": "hindu/sal-forest-clearing"
+        }
+      }
+    },
+    {
+      "id": "dog",
+      "narration": "A dog finds him and barks. Seven arrows hit it before it can shut its mouth.",
+      "durationSec": 6.6,
+      "source": "P4: the princes' dog comes on him in the woods and barks; before it can shut its mouth he sends seven arrows into it — [S1 1.134.9-1.134.10]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/eklavya-thumb/clip-scene-3-clay.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/eklavya-thumb/scene-5-drona-goes.png",
+        "lead": {
+          "src": "assets/eklavya-thumb/scene-4-dog-v2.png",
+          "depth": "assets/eklavya-thumb/scene-4-dog-v2.depth.png",
+          "dolly": {
+            "x": 0.82,
+            "y": 0.5
+          }
+        },
+        "seam": 12.375,
+        "sfx": [
+          {
+            "sound": "birds-5",
+            "volume": 0.18
+          },
+          {
+            "sound": "arrow-release",
+            "word": "Seven",
+            "volume": 0.5
+          },
+          {
+            "sound": "arrow-hit",
+            "word": "hit",
+            "volume": 0.4
+          }
+        ],
+        "snap": {
+          "word": "hit",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-dog",
+          "brief": "Bronze-gold forenoon, the same forest, a clearing with the princes' hunt far behind. Camera low behind Eklavya's right shoulder and bow, looking at the dog about ten paces away (1.134.9: the dog wandering alone came upon him and began to bark aloud). At the left Eklavya at full draw, seen from behind and in profile: dark of hue, body smeared with earth, matted locks, torn ash-grey bark wrap and ragged upper cloth, an ash-wood bow, an indigo quiver on his back, exactly two arms, face intent above the bottom fifth. Seven arrows fly from his bow in a tight fan, shafts and white fletching sharp, all converging on the dog's open mouth: the instant before they land, no blood, no wound shown (1.134.10: 'sent seven arrows into its mouth, before it could shut it'). At the right the dog: a large tawny hunting dog with a white chest and a plain leather collar, ears flat, hackles raised, forelegs braced, jaws wide open mid-bark, one dog only, four legs. Far behind in the soft-focus green, the princes' gilded hunting cars (chariots) on a forest track, tiny, and a servant on foot (1.134.9). Fact: the princes went hunting with Drona's leave and a servant followed with a dog; the dog, wandering alone, came on the Nishada prince of dark hue, body besmeared with filth, dressed in black, matted locks, and began to bark; he sent seven arrows into its mouth before it could shut it [S1 1.134.9-1.134.10]. Flag: the text says only that the dog came back to the princes pierced with arrows (1.134.10), not that it dies; the picture stops before the hit. Design choices, flagged: the dog's breed and coat, the camera, the fan of arrows. Object rule: the arrows fly only from his bow along their lines; the dog stays braced on its feet; leaves, dust and the bowstring move.",
+          "figures": [
+            "Eklavya"
+          ],
+          "wear": {
+            "Eklavya": [
+              "hindu/wrap-bark-torn",
+              "hindu/upper-cloth-bark-torn",
+              "hindu/bow-ash-wood",
+              "hindu/quiver-indigo"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "swing",
+            "from": "the lead arrow of the volley swings across the lens like a wipe, its dark shaft and white fletching filling the frame, and clears",
+            "to": "Painting 5 opens in the same forest with Eklavya's strung ash-wood bow lying along the foreground and Drona and Arjuna striding into the clearing"
+          },
+          "animate": "The dog barks, hackles up; Eklavya looses and the seven arrows streak in a tight fan toward its open mouth, leaves shaking from the branches, dust jumping, birds bursting from the trees. The camera sweeps brisk along the flight until the lead arrow swings across the lens like a wipe and clears onto Drona and Arjuna entering the clearing (painting 5). One continuous shot.",
+          "move": "push",
+          "location": "hindu/sal-forest-clearing"
+        },
+        "from": 6.4
+      }
+    },
+    {
+      "id": "pupil",
+      "narration": "He says he is Drona's pupil. Arjuna reminds Drona of a promise: no archer his equal. Drona goes to him.",
+      "durationSec": 8.1,
+      "source": "P5 (reversal): asked who he is he answers he is a pupil of Drona; Arjuna reminds Drona of his promise that no pupil would equal him; Drona reflects, decides and goes to the Nishada prince — [S1 1.134.6, 1.134.10-1.134.12]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/eklavya-thumb/clip-scene-5-drona-goes.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/eklavya-thumb/scene-6-fee.png",
+        "lead": {
+          "src": "assets/eklavya-thumb/scene-5-drona-goes.png",
+          "depth": "assets/eklavya-thumb/scene-5-drona-goes.depth.png",
+          "dolly": {
+            "x": 0.4,
+            "y": 0.2
+          }
+        },
+        "seam": 6.5,
+        "sfx": [
+          {
+            "sound": "wind-2",
+            "volume": 0.15
+          },
+          {
+            "sound": "footsteps",
+            "word": "goes",
+            "volume": 0.3
+          }
+        ],
+        "title": "ARJUNA",
+        "caption": "DRONA'S FAVOURITE PUPIL",
+        "snap": {
+          "word": "goes",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-drona-goes",
+          "brief": "Bronze-gold afternoon in the forest clearing, the reversal: the refuser comes to the refused (1.134.12). Seen from low: the camera near the ground, medium-wide, looking up the forest track at Drona as he comes into the clearing, composed for a low-angle push (the video's hero move). Centre: Drona striding forward with purpose, face grave and resolved (he 'reflected for a moment' and resolved, 1.134.12): lean teacher, grey-streaked topknot and short grey beard, warm pale-brown skin, cream dhoti, undyed upper cloth, white sacred thread, exactly two arms. At his shoulder a half step behind, Arjuna: a young prince, warm light-brown skin, clean-shaven, long black hair knotted half up, indigo silk dhoti, crimson royal upper cloth with gold stripes, plain gold armlets, a dark-brown quiver at his shoulder, exactly two arms, jaw tight, eyes fixed ahead on Eklavya (jealous and tense; the text gives his thought only, 1.134.11). At the far end, a few steps in front of the mound, Eklavya has come forward to meet them and stands with head bowed and hands clasped in reverence, dark of hue, matted locks, torn ash-grey bark wrap and ragged upper cloth, exactly two arms (1.134.12: he touched his feet, prostrated, and stood with clasped hands). Behind him on its mound the clay Drona faces the living Drona across the clearing, the two in the same pose: this is the picture's point, two Dronas, one of clay. His ash-wood bow lies along the foreground at the left edge (the match from painting 4). A column of arrows pins the tree trunk beside the mound. Drona's face and the clay image above the bottom fifth, which holds only earth and leaves; the top fifth stays clear for the label. Fact: Arjuna, in private, reminds Drona that he had said, clasping him, that no pupil of his should equal him [S1 1.134.11, 1.134.6]; Drona reflects for a moment, takes Arjuna and goes to the Nishada prince, who is clad in rags, bow in hand, shooting [S1 1.134.12]. Flags: the text has the pupils tell Drona in the city and Arjuna speak to him in private; the picture is the arrival, the moment the script ends on. Arjuna's looks are design choices; he has no sheet yet. Object rule: the bow lies on the ground; only cloth, hair, leaves and dust move.",
+          "figures": [
+            "Drona",
+            "Arjuna",
+            "Eklavya"
+          ],
+          "wear": {
+            "Drona": [
+              "hindu/dhoti-cream-cotton",
+              "hindu/upper-cloth-undyed",
+              "hindu/sacred-thread"
+            ],
+            "Arjuna": [
+              "hindu/dhoti-indigo-silk",
+              "hindu/royal-upper-cloth",
+              "hindu/armlet-gold-plain",
+              "hindu/quiver-arrows"
+            ],
+            "Eklavya": [
+              "hindu/wrap-bark-torn",
+              "hindu/upper-cloth-bark-torn",
+              "hindu/bow-ash-wood"
+            ]
+          },
+          "clip": true,
+          "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "the camera pushes into Drona's grave face until his dark eyes fill the whole frame",
+            "to": "Painting 6 opens on Eklavya's upturned cheerful face, large in the frame, Drona's stern face above him"
+          },
+          "animate": "Drona strides on, cloth swinging; Arjuna keeps pace, hand tight on his quiver strap; Eklavya steps forward and bows, hands clasped, the clay Drona silent behind him; leaves fall, dust lifts, birds cross. From low, the camera pushes brisk up the track toward Drona, his grave face rising large, until his eyes fill the frame, then opens on Eklavya's upturned face (painting 6). One continuous shot.",
+          "move": "low-angle-push",
+          "heroMove": true,
+          "location": "hindu/sal-forest-clearing"
+        }
+      }
+    },
+    {
+      "id": "fee",
+      "narration": "If you are my pupil, Drona says, pay my fee. Nothing is too much, Eklavya answers. Drona asks for his right thumb.",
+      "durationSec": 8.9,
+      "source": "P6: if he is really his pupil he must pay the fee; Eklavya answers there is nothing he may not give his preceptor; Drona asks for the thumb of his right hand (paraphrase, no quotation marks) — [S1 1.134.13]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/eklavya-thumb/clip-scene-5-drona-goes.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/eklavya-thumb/scene-7-after.png",
+        "lead": {
+          "src": "assets/eklavya-thumb/scene-6-fee.png",
+          "depth": "assets/eklavya-thumb/scene-6-fee.depth.png",
+          "dolly": {
+            "x": 0.4,
+            "y": 0.42
+          }
+        },
+        "seam": 14.992,
+        "sfx": [
+          {
+            "sound": "fire-small-3",
+            "volume": 0.15
+          },
+          {
+            "sound": "wind-4",
+            "volume": 0.14
+          },
+          {
+            "sound": "bell-2",
+            "word": "thumb",
+            "volume": 0.35
+          }
+        ],
+        "title": "THE FEE",
+        "snap": {
+          "word": "thumb",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-fee",
+          "brief": "Bronze-gold late afternoon, the same clearing, the fee. Camera low, medium close, Drona and the kneeling Eklavya facing each other with room around them for a short arc. Eklavya kneels in the left foreground, his upturned face large and open, eyes bright, 'very much gratified' (1.134.13), cheerful and unafraid, hands lifted toward Drona; dark of hue, matted locks, torn ash-grey bark wrap and ragged upper cloth, exactly two arms; his right hand is open, palm up, resting on his knee; in his left hand, held low, a small plain iron knife drawn from his waist, its blade turned down, the flat of the blade catching the low sun (the knife is a design choice; the blade stays down, no cut is shown). His ash-wood bow lies on the earth beside him. Standing over him at the right, Drona, lean teacher with grey-streaked topknot and short grey beard, cream dhoti, undyed upper cloth, white sacred thread, exactly two arms, his right arm stretched out and the forefinger pointing at Eklavya's right hand; his face stern, unreadable, looking down (the text gives no expression). Half a step behind Drona's shoulder, Arjuna, tight-lipped and watchful, indigo silk dhoti, crimson royal upper cloth, plain gold armlets, a quiver at his shoulder, exactly two arms. Behind them the clay Drona on its mound, a lamp burning at its feet, and the column of arrows in the trunk. Faces above the bottom fifth, which holds only earth and the bow's tip; the top fifth stays clear for the label. Fact: Drona says that if he is really his pupil he must give him his fees; Ekalavya, very much gratified, answers that there is nothing he may not give his preceptor; Drona asks for the thumb of his right hand [S1 1.134.13]. Flag: the knife already in his hand is the picture's design choice, to set up the cut; the text has him cut only after the request (1.134.14). Design choices, flagged: the pose, the framing, the knife. Object rule: the knife and bow stay where they are held or lie; only cloth, hair, leaves, lamp flame and dust move.",
+          "figures": [
+            "Eklavya",
+            "Drona",
+            "Arjuna"
+          ],
+          "wear": {
+            "Eklavya": [
+              "hindu/wrap-bark-torn",
+              "hindu/upper-cloth-bark-torn",
+              "hindu/bow-ash-wood",
+              "hindu/knife-iron-small"
+            ],
+            "Drona": [
+              "hindu/dhoti-cream-cotton",
+              "hindu/upper-cloth-undyed",
+              "hindu/sacred-thread"
+            ],
+            "Arjuna": [
+              "hindu/dhoti-indigo-silk",
+              "hindu/royal-upper-cloth",
+              "hindu/armlet-gold-plain",
+              "hindu/quiver-arrows"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the low sun on the iron blade swells into a flash of white that fills the whole frame",
+            "to": "Painting 7 opens as the white flash clears onto Arjuna's happy face, large in the foreground at dusk"
+          },
+          "animate": "Eklavya answers with open face, chest lifting; Drona's pointing hand holds, his face stern; Arjuna's eyes go from the hand to the knife; the lamp flame, leaves and dust stir. The camera arcs about 40 degrees around Drona and the kneeling Eklavya, then pushes brisk in on the blade until the low sun flares into a white flash, then clears onto Arjuna's face at dusk (painting 7). One continuous shot.",
+          "move": "short-arc",
+          "location": "hindu/sal-forest-clearing"
+        },
+        "from": 6.5
+      }
+    },
+    {
+      "id": "thumb",
+      "narration": "Eklavya cuts it off without ado, his face cheerful. His hand loses its lightness. Arjuna is happy, his jealousy gone. It all starts the day",
+      "durationSec": 10.1,
+      "source": "P7 (payoff, send line, loop): he cuts off the thumb without ado with a cheerful face; shooting again he has lost his lightness of hand; Arjuna becomes happy, the fever of jealousy gone; the loop runs into the hook — [S1 1.134.14, 1.134.8]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/eklavya-thumb/clip-scene-7-after.mp4",
+        "clipSec": 13.542,
+        "fit": "stretch",
+        "endSrc": "assets/eklavya-thumb/scene-1-hook-thumb.png",
+        "lead": {
+          "src": "assets/eklavya-thumb/scene-7-after.png",
+          "depth": "assets/eklavya-thumb/scene-7-after.depth.png",
+          "dolly": {
+            "x": 0.8,
+            "y": 0.28
+          }
+        },
+        "seam": 11.75,
+        "sfx": [
+          {
+            "sound": "wind-howl-3",
+            "volume": 0.2
+          },
+          {
+            "sound": "fire-small-4",
+            "volume": 0.12
+          },
+          {
+            "sound": "whoosh-3",
+            "word": "gone",
+            "volume": 0.4
+          }
+        ],
+        "snap": {
+          "word": "gone",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-after",
+          "brief": "Bronze-gold dusk in the same clearing, the payoff and the send line, after the cut (shown only by what follows, never the wound: the text itself shows none, 1.134.14). Camera at eye level, medium-wide, composed for a pull-back: Arjuna's face close and large, the consequence clear behind him. Large in the right foreground, Arjuna faces us, his face open and happy, relief written on it, the jealousy gone (1.134.14: 'Arjuna became happy, the fever of jealousy having left him'); young prince, warm light-brown skin, clean-shaven, long black hair knotted half up, indigo silk dhoti, crimson royal upper cloth, plain gold armlets, a quiver at his shoulder, exactly two arms; his face sits above the bottom fifth. In the middle ground at the left, small beside the mound with the clay Drona, Eklavya stands shooting again with his remaining fingers (1.134.14): seen from the left side, his right hand drawing the string hidden behind the bow arm and his shoulder so no hand is shown; his draw is slower, the arrow loosed sagging low and falling short of the target, trailing a line of dust (he 'had lost his former lightness of hand'); dark of hue, matted locks, torn ash-grey bark wrap and ragged upper cloth, an ash-wood bow, an indigo quiver, exactly two arms, his face quiet and steady, not bitter. The clay Drona on its mound beside him, its lamp burning low. Dusk light, long shadows, a column of arrows in the trunk. The painting must be reachable from painting 6's flash and be able to loop into painting 1 (the hand and the knife on grey stone) through blown dust. Fact: with a cheerful face Ekalavya cut off his thumb without ado and gave it to Drona; shooting again with his remaining fingers he found he had lost his former lightness of hand; at this Arjuna became happy [S1 1.134.14]. Flag: the text does not say what Drona does next or what the others feel; Arjuna's happiness is the text's, Eklavya's quiet is a design choice. Design choices, flagged: the dusk, the sagging arrow, the camera, Eklavya's calm. Object rule: the mound and clay image stay put; only cloth, hair, dust, leaves, lamp flame and the arrow in flight move.",
+          "figures": [
+            "Arjuna",
+            "Eklavya"
+          ],
+          "wear": {
+            "Arjuna": [
+              "hindu/dhoti-indigo-silk",
+              "hindu/royal-upper-cloth",
+              "hindu/armlet-gold-plain",
+              "hindu/quiver-arrows"
+            ],
+            "Eklavya": [
+              "hindu/wrap-bark-torn",
+              "hindu/upper-cloth-bark-torn",
+              "hindu/bow-ash-wood",
+              "hindu/quiver-indigo"
+            ]
+          },
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "grade-ash",
+          "bridge": {
+            "kind": "element",
+            "from": "dust blown across the clearing by the wind and the falling arrow fills the whole frame",
+            "to": "take 1's first frame: Eklavya's right hand flat on the grey stone, the knife edge at the base of his thumb, Drona's open palm beside it"
+          },
+          "animate": "Arjuna's face brightens, he breathes out; behind him Eklavya draws slowly and looses, the arrow sagging short in a line of dust; the lamp flame is low, leaves and cloth stir. The camera pulls back brisk from Arjuna's face until Eklavya stands small by the clay Drona, then pushes toward the mound until blown dust fills the frame and clears onto take 1's first frame (the loop). One continuous shot.",
+          "move": "pull-back",
+          "location": "hindu/sal-forest-clearing"
+        }
+      }
+    }
+  ],
+  "wardrobe": {
+    "make": [
+      {
+        "ref": "hindu/knife-iron-small",
+        "folder": "weapons",
+        "description": "A small plain iron knife about a hand long: a short dark hammered-iron blade with one straight cutting edge, a plain bound wooden grip, no gold, no ornament; the kind a forest archer carries for cutting cord and arrow shafts",
+        "basis": "design choice: the text says only that he cut off his thumb [S1 1.134.14] and names no knife (fact sheet: 'the knife he uses' is not stated)"
+      }
+    ]
+  },
+  "locations": {
+    "make": [
+      {
+        "ref": "hindu/sal-forest-clearing",
+        "name": "Sal forest clearing",
+        "description": "A clearing deep in a forest of tall, straight, grey-barked sal trees: an open patch of packed red-brown earth with scattered grey stones and low ferns, ringed by the trunks; broad sal leaves overhead and leaf litter underfoot; a narrow dirt track entering between the trunks on one side; soft dappled daylight. No hut, no shrine, no mound, no people or animals.",
+        "basis": "The forest where Ekalavya goes to practise [S1 1.134.8] and where the princes' dog finds him in the woods [S1 1.134.9]. The text names no trees, layout or light: the sal trees, the clearing, the stones and the track are design choices (the plan's briefs); the clay Drona's mound belongs to the paintings, not the sheet."
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "after": "refused",
+      "sec": 2.5,
+      "rate": 2,
+      "src": "assets/eklavya-thumb/transition-refused.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/eklavya-thumb/transitions/sheet-v1-panel-1.png",
+      "motion": "overhead lift out of Drona's yard, over the canopy, dropping into the dawn forest",
+      "reason": "the place changes: refused at the palace, he goes into the forest alone (1.134.8)",
+      "sfx": "whoosh"
+    },
+    {
+      "after": "dog",
+      "sec": 2.5,
+      "rate": 2,
+      "src": "assets/eklavya-thumb/transition-dog.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/eklavya-thumb/transitions/sheet-v1-panel-4.png",
+      "motion": "ground level along the path: the dog's dust trail racing back toward the princes",
+      "reason": "the dog runs back to the princes, who come looking for the archer (1.134.10)",
+      "sfx": "whoosh-4"
+    },
+    {
+      "after": "fee",
+      "sec": 2.5,
+      "rate": 2,
+      "src": "assets/eklavya-thumb/transition-fee.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/eklavya-thumb/transitions/sheet-v1-panel-6.png",
+      "motion": "the knife at rest on the empty stone from overhead, leaves falling, dusk light passing",
+      "reason": "a breath before the payoff: Drona has asked for the right thumb; time passes, the deed is never shown"
+    }
+  ]
+}

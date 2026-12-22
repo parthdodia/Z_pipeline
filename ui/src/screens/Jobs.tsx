@@ -2,11 +2,13 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import { post, fmtTime } from "../api";
 import { useLive } from "../live";
 import { CheckLines, JobLog, JobState, Progress } from "../components/ui";
+import { ClaudeJobView } from "../components/claude";
+import { SeekableButton } from "../components/fix";
 
 export default function Jobs() {
   const { id } = useParams();
   const nav = useNavigate();
-  const { jobs, toast } = useLive();
+  const { jobs, toast, run } = useLive();
   const list = Object.values(jobs).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   // plain /jobs (the Jobs tab): the job going on now, else the newest one (owner, 2026-11-30)
   const sel = id ? jobs[id] : list.find((j) => j.state === "running") ?? list[0];
@@ -41,6 +43,23 @@ export default function Jobs() {
               {sel.state === "failed" && !sel.dismissed && <button onClick={() => act("dismiss", sel.id)}>Dismiss</button>}
             </span>
           </div>
+          {sel.state === "failed" && (() => {
+            // Diagnose (docs/prd-in-app-fixes.md): Claude reads the log and says why it failed and which button fixes it
+            const diag = list.find((d) => d.command === "claude" && d.args?.stage === "fix" && d.args?.area === "job" && d.args?.job === sel.id);
+            const isRender = ["preview", "final", "sfx-stem"].includes(sel.command);
+            return (
+              <div className="callout small" style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 10 }}>
+                <div className="row">
+                  {sel.slug && sel.niche && !(sel.command === "claude" && sel.args?.stage === "fix")
+                    ? <button className="primary small" disabled={!!diag && (diag.state === "running" || diag.state === "queued")} onClick={() => run("claude", { stage: "fix", area: "job", niche: sel.niche, slug: sel.slug, job: sel.id })}>Diagnose (Claude)</button>
+                    : <span className="faint">Diagnose works on a video's jobs.</span>}
+                  {isRender && sel.slug && <SeekableButton slug={sel.slug} />}
+                  <span className="faint">Claude reads the log, says why it failed and which button fixes it.{isRender ? " Fix render files is for \"No frame found at position\"." : ""}</span>
+                </div>
+                {diag && <ClaudeJobView j={diag} />}
+              </div>
+            );
+          })()}
           <div className="kv small" style={{ marginBottom: 10 }}>
             <div>Command</div><div className="mono">{sel.cmdline}</div>
             <div>Video</div><div>{sel.slug && sel.niche ? <Link to={`/video/${sel.niche}/${sel.slug}`}>{sel.niche}/{sel.slug}</Link> : "–"}</div>

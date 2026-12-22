@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-21",
+  "names": {
+    "Eklavya": {
+      "say": "AYK-luv-yuh",
+      "ipa": "/eːk.ləʋ.jᵊ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit/Hindi name (Ekalavya, एकलव्य); Wiktionary gives the Standard Hindi IPA /eːk.ləʋ.jᵊ/ (the Sanskrit entry /eː.kɐ.l̪ɐʋ.jɐ/ keeps the middle 'a'), with a long 'ay' first syllable and no stress mark; one namedrop page gives an English-style ek-LAV-ya, which differs in stress and first vowel and is a weak source, so only one good source supports this.",
+      "sources": [
+        {"title": "Wiktionary: एकलव्य (Hindi and Sanskrit IPA)", "url": "https://en.wiktionary.org/wiki/%E0%A4%8F%E0%A4%95%E0%A4%B2%E0%A4%B5%E0%A5%8D%E0%A4%AF"},
+        {"title": "namedrop.io: how to pronounce Eklavya (English-style ek-LAV-ya, no IPA)", "url": "https://pronounce.namedrop.io/how-to-pronounce-eklavya/"},
+        {"title": "Wikipedia: Ekalavya (spelling only, no pronunciation given)", "url": "https://en.wikipedia.org/wiki/Ekalavya"}
+      ]
+    },
+    "Nishada": {
+      "say": "ni-SHAAD",
+      "ipa": "/nɪ.ʂɑːd̪/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Niṣāda (निषाद), the forest tribe; Wiktionary's Hindi IPA /nɪ.ʂɑːd̪/ drops the final 'a' (Sanskrit /n̪i.ʂɑː.d̪ɐ/ keeps it) and Wikipedia's page on the same word as a musical note gives [nɪʂäːd̪ɐ], so the syllables and the long 'aa' agree but both pages are about other senses of the word and differ on the final vowel.",
+      "sources": [
+        {"title": "Wiktionary: निषाद (Hindi and Sanskrit IPA)", "url": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A4%BF%E0%A4%B7%E0%A4%BE%E0%A4%A6"},
+        {"title": "Wikipedia: Nishada (svara) (Sanskrit IPA for the same word)", "url": "https://en.wikipedia.org/wiki/Nishada_(svara)"}
+      ]
+    },
+    "Drona": {
+      "say": "DROHN",
+      "ipa": "/d̪ɾoːɳ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit/Hindi Droṇa (द्रोण); Wiktionary gives the Hindi IPA /d̪ɾoːɳ/ with the final 'a' silent (Classical Sanskrit /d̪ɾoː.ɳɐ/ would be DROH-nuh), so the Hindi reading is used per the project rule, from one good source only.",
+      "sources": [
+        {"title": "Wiktionary: द्रोण (Hindi and Sanskrit IPA)", "url": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%A3"},
+        {"title": "Wikipedia: Drona (spelling only, no pronunciation given)", "url": "https://en.wikipedia.org/wiki/Drona"}
+      ]
+    }
+  }
+}

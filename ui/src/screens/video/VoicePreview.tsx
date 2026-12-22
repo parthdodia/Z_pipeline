@@ -6,6 +6,7 @@ import { RequestChanges } from "../../components/claude";
 import { MusicPanel } from "./Music";
 import { SoundsPanel, SfxLevel, type SfxData } from "./Sounds";
 import { useGate, type TabProps } from "../Video";
+import { FixBox, JoinsButtons, SoundRepeats, SeekableButton, type FixPrefill } from "../../components/fix";
 
 /**
  * v3.0: the voice speed for this video only (e.g. the Ramayan pace test at 1.0 while the niche's config stays at
@@ -128,6 +129,9 @@ export function PreviewTab({ v, reload, niche, slug }: TabProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [note, setNote] = useState("");
+  const [fixPrefill, setFixPrefill] = useState<FixPrefill | null>(null);
+  const fixRef = useRef<HTMLDivElement>(null);
+  const fixNote = (n: { t: number; text: string }) => { setFixPrefill({ key: Date.now(), text: n.text, at: n.t }); fixRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); };
   const mix = v.preview.mix as null | { stem: string; stemMtime: number; stemLevel: number; maxLevel: number; level: number; approvedLevel: number | null };
   const [level, setLevel] = useState<number>(mix?.level ?? 0.08);
   useEffect(() => { if (mix) setLevel(mix.level); }, [mix?.level, mix?.stemMtime]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -194,10 +198,27 @@ export function PreviewTab({ v, reload, niche, slug }: TabProps) {
           </div>
           <div className="col" style={{ marginTop: 10 }}>
             {lastPreview && <JobInline id={lastPreview.id} />}
+            {lastPreview?.state === "failed" && /no frame found/i.test(lastPreview.summary ?? "") && <div className="row small">The render could not read a video frame: <SeekableButton slug={slug} /> then render again (or close other programs to free memory).</div>}
             {lastFinal && <JobInline id={lastFinal.id} />}
           </div>
         </div>
+        <div className="panel" ref={fixRef}>
+          <FixBox v={v} niche={niche} slug={slug} area="preview" reload={reload} prefill={fixPrefill}
+            getTime={() => ref.current?.currentTime ?? null}
+            placeholder="e.g. At the change to the beer scene the two pictures don't line up; or: the end doesn't loop back to the first picture." />
+          <hr />
+          <JoinsButtons v={v} slug={slug} />
+        </div>
         {sfx && v.preview.path && <SoundsPanel sfx={sfx} slug={slug} video={ref} call={call} busy={busy} approved={!!v.ok.previewOk} />}
+        {sfx && v.preview.path && (
+          <div className="panel">
+            <FixBox v={v} niche={niche} slug={slug} area="sounds" reload={reload} title="A sound is wrong?" getTime={() => ref.current?.currentTime ?? null}
+              hint="Claude changes only the sound cues (which recording, its word, timing and level); Undo puts them back."
+              placeholder="e.g. The horn comes in late on 'slays'; or: the river sound doesn't fit the beer scene." />
+            <hr />
+            <SoundRepeats v={v} slug={slug} />
+          </div>
+        )}
         <div className="panel">
           <div className="panel-head"><h3>Notes</h3><span className="small muted">timestamped, kept with the video</span>{notes.length > 0 && <span className="right"><CopyButton text={notesText} label="Copy notes for Claude" /></span>}</div>
           <div className="row">
@@ -211,6 +232,7 @@ export function PreviewTab({ v, reload, niche, slug }: TabProps) {
               <div key={i} className="row small">
                 <button className="small" onClick={() => seek(n.t)}>{n.t.toFixed(1)} s</button>
                 <span style={{ flex: 1 }}>{n.text}</span>
+                <button className="small" onClick={() => fixNote(n)} title="Put this note in the Something's wrong box">Fix this</button>
                 <button className="small ghost" onClick={() => call("preview", { action: "note-remove", index: i })} aria-label="Remove note">✕</button>
               </div>
             ))}

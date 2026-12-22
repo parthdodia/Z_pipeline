@@ -1,0 +1,15 @@
+{
+  "discardedAt": "2026-12-20T02:08:21.281Z",
+  "niche": "lore",
+  "slug": "hanuman-devotion",
+  "by": "owner (Studio board)",
+  "restore": "Move each file or folder under this folder back to the same path in the project (manifest.moved).",
+  "moved": [
+    "ideas/lore/hanuman-devotion.md",
+    "ideas/lore/hanuman-devotion.script.md",
+    "ideas/lore/hanuman-devotion.status.json",
+    "storyboards/hanuman-devotion.storyboard.json",
+    "storyboards/hanuman-devotion.voice-report.md",
+    "storyboards/hanuman-devotion.voiced.storyboard.json"
+  ]
+}

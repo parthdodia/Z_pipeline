@@ -6,7 +6,7 @@ import { CreditLine } from "../components/credits";
 import type { Credits } from "../api";
 
 interface Entry {
-  date: string; kind: "openart" | "claude"; amount: number; plan?: string | null; video: string | null; niche?: string | null;
+  date: string; kind: "openart" | "claude" | "elevenlabs"; amount: number; credits?: number; plan?: string | null; video: string | null; niche?: string | null;
   experiment?: string; category: string; what: string; source: string; ref?: string;
 }
 interface Usage {
@@ -141,9 +141,9 @@ export default function CreditUsage() {
               <tr key={(e.ref ?? "") + e.kind + i}>
                 <td className="nowrap small">{e.date}</td>
                 <td className="small">{forOf(e)}</td>
-                <td className="small"><span className={`badge ${e.kind === "openart" ? "plain" : "run"}`}>{e.kind === "openart" ? "OpenArt" : "Claude"}</span> {e.category}</td>
+                <td className="small"><span className={`badge ${e.kind === "openart" ? "plain" : e.kind === "elevenlabs" ? "ok" : "run"}`}>{e.kind === "openart" ? "OpenArt" : e.kind === "elevenlabs" ? "ElevenLabs" : "Claude"}</span> {e.category}</td>
                 <td className="small" style={{ maxWidth: 420 }}>{e.what}</td>
-                <td className="small nowrap" style={{ textAlign: "right" }}>{e.kind === "openart" ? fmtCredits(e.amount) : fmtUsd(e.amount)}</td>
+                <td className="small nowrap" style={{ textAlign: "right" }}>{e.kind === "openart" ? fmtCredits(e.amount) : e.kind === "elevenlabs" ? `${(e.credits ?? 0).toLocaleString()} cr · ${fmtUsd(e.amount)}` : fmtUsd(e.amount)}</td>
                 <td className="small faint">{e.source}{e.plan ? ` · ${e.plan}` : ""}</td>
               </tr>
             ))}

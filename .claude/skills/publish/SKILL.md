@@ -29,6 +29,13 @@ the myth to it without claiming the film is based on it (e.g. "Before Avengers: 
 how the Norse texts say Thor, Odin and Loki meet their end."; name only gods the fact sheet has); add
 `filmLink.hashtag` after the main hashtags (never in the first three) and the film's name to the tags. Other
 episodes never name the film. Every episode of the niche gets `#Doomsday` and its mythology's doomsday hashtag.
+`"titleMustInclude"` (mahabharata, owner 2026-12-19; `docs/prd-mahabharata-niche.md` E1): the YouTube title (and
+each alternative) holds these words for search; `"{mainCharacter}"` is the first name in the fact sheet's
+`## Characters`. Keep the v3.1 shape, the hook as a question, and add the words after a bar: "Why Did Gandhari Curse
+Krishna? | Mahabharata". `"seriesLine"` (mahabharata, E2): put it word for word on its own line as the closing line
+of the YouTube description (just before the choice line and the hashtags) and of the Instagram caption (just before
+its hashtags); never in the title, the thumbnail or the narration. `check_kit.mjs` (step 8) refuses a kit that breaks
+either rule. `"defaultTime"` (E3) needs nothing in the kit: Studio's Publish dialog pre-fills that time.
 
 **The retention kit (pipeline v3.1, owner 2026-12-16; `docs/prd-retention-v3.1.md`).** For new videos (the script has
 a `## Screen hook`); older videos keep the rules below unchanged. Where these differ from the steps below, these win:
@@ -41,6 +48,25 @@ a `## Screen hook`); older videos keep the rules below unchanged. Where these di
   which is what shows on a Short), with the alternatives below it. The YOUTUBE section gets a
   `PINNED COMMENT:` line with the same choice line (I pin it after uploading). The YouTube description carries
   **3 hashtags**; the full list goes in the tags.
+- **The first comment (owner, 2026-12-17)** is that same choice line, word for word, in three places: the Instagram
+  caption's line 3, the **last line of the YouTube description before its hashtags**, and the `PINNED COMMENT:` line.
+  Its shape: the story's own two-way dilemma, both sides from the fact sheet (two choices a character faced, two
+  readings the text allows, or two characters "who was right?"), at most ~15 words, ending "which would you
+  pick?" / "who was right?" / "which would you choose?". No yes/no, no "like and subscribe", no begging for
+  comments, no claim the text doesn't make. I post and pin it myself after uploading, on YouTube and Instagram;
+  Claude and Studio never post comments.
+- **Comment options (owner, 2026-12-17): I pick the comment in Studio before approving the kit.** Write
+  `FinalCut/<NN>-<slug>/comment-options.json` with **6-8 options in at least 4 different ending styles**, every side
+  from the fact sheet, each with the fact-sheet lines it comes from:
+  ```json
+  { "current": "<the text of option 1, exactly as the kit carries it>",
+    "options": [ { "id": 1, "style": "Which would you choose?", "text": "...", "from": "fact sheet 7-10, 12" } ] }
+  ```
+  Ending styles to vary across: `Which would you choose?`, `Who was right?`, `Worse fate`, `Braver`,
+  `Which hits harder?`, `Team A or team B`, `One word`, `Would you have...?`, `A reading` (two readings the text
+  allows, e.g. "Ending or beginning?"). Put option 1's text in the kit's three places (and the notes' COMMENT CHOICE),
+  word for word, so Studio can swap it when I pick another. Never write `chosen`: only my pick in Studio sets it.
+  When remaking a kit, write the file afresh (no `chosen`), so I pick again.
 - **Hashtags 5-8** in the Instagram caption and the lore description (they classify; they don't spread the
   reel). The required ones count inside the 8: `#TheLoreScroll`, and in gods-doomsday `#Doomsday`, the
   mythology's doomsday hashtag and `filmLink.hashtag` for its episodes.
@@ -171,6 +197,16 @@ summary so the owner can change it.
      gradient with a warm glow, cream lines, dark outline and drop shadow; 16:9 text on a dark warm panel
      fading into the painting. Vertical 260 / 106 / 88 px, 16:9 200 / 76 / 66: Griffy is wide, so the
      starred word holds about 6 letters (FACE, SKULL, BABY); other lines about 13.
+   - **LoreScroll fonts (owner, 2026-12-17; gods-doomsday and lore):** our own fonts (`fonts/build_fonts.py`,
+     copies in `renderer/public/fonts/lorescroll`), picked by the video's mythology through config
+     `thumbnail.byMythology` (the script reads it from the storyboard's score name, `music-<mythology>-...`; `--mythology`
+     overrides): `rune` (Norse), `rune-doom` (Norse in gods-doomsday), `epic` (Indian; its headline bar's line ends are
+     added automatically), `carved` (Egyptian, Greek), `doom` (any other); lore's Slavic stories keep `griffy-fire`.
+     Colours: `gold-silver` (gold starred word, silver lines, blue glow, navy panel; the default) or `silver-bronze`
+     (silver starred word, bronze-gold lines, warm glow); config `thumbnail.palette`, or `--palette` for one video
+     (gold-silver stands out on fiery or golden paintings, silver-bronze on snow, stone and interiors). 16:9: the
+     panel layout. Fixed sizes, about 6 letters in the starred word and 13 per line (epic a little fewer); the
+     printed `style:` line says which font, palette and mythology were used.
 7b. **Music credit (CC BY samples; owner, 2026-11-30).** Read the sidecar `.json` of the video's music
    (`renderer/public/assets/<slug>/<audio.music>.json`). When it has a `credit` (e.g. the tabla samples:
    `Tabla samples: "Tabla strokes dataset" by Subodh Deolekar (Zenodo, DOI 10.5281/zenodo.4327350), CC BY 4.0.`),

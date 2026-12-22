@@ -9,7 +9,8 @@ import { SceneView } from "./scenes/SceneView";
 import { Captions } from "./Captions";
 import { Painting, type PaintingVisual } from "./paintings/Painting";
 import { Clip, type ClipVisual } from "./clips/Clip";
-import { OneTakeTrack, oneTakeSchedule, TakeTrack, takeSchedule } from "./clips/OneTake";
+import { OneTakeTrack, oneTakeSchedule, TakeTrack, takeSchedule, transitionSchedule } from "./clips/OneTake";
+import { InsertTrack, insertSchedule } from "./clips/Insert";
 import { SceneTitle } from "./paintings/Painting";
 import { HOOK_TEXT_SEC, HookText } from "./HookText";
 import { LoopShiftLayer } from "./LoopShift";
@@ -172,6 +173,10 @@ export const Video = (sb: Storyboard) => {
   const oneTake = useMemo(() => oneTakeSchedule(sb, fps), [sb, fps]);
   // Owner, 2026-12-17: camera-led takes play continuously and cut on matching frames (clips/OneTake.tsx TakeTrack)
   const takes = useMemo(() => takeSchedule(sb, fps), [sb, fps]);
+  // Owner, 2026-12-21: quick transitions between takes, played at 2x over the pause after their scene (docs/prd-quick-transitions.md)
+  const transitions = useMemo(() => transitionSchedule(sb, fps), [sb, fps]);
+  // Owner, 2026-12-19: insert crops over the picture (clips/Insert.tsx; niche format.inserts)
+  const inserts = useMemo(() => insertSchedule(sb, fps), [sb, fps]);
   // v3.1 (owner, 2026-12-16): the screen hook on the first spoken scene, the loop shift on the last painting, and a
   // loop score (audio.musicLoop) played without fades; storyboards without them render as before
   const firstSpoken = sb.scenes.findIndex((s) => !s.clip);
@@ -192,7 +197,8 @@ export const Video = (sb: Storyboard) => {
       }}
     >
       <style>{FONT_FACES}</style>
-      {takes ? <TakeTrack takes={takes} theme={sb.theme} /> : oneTake && <OneTakeTrack items={oneTake} theme={sb.theme} />}
+      {takes ? <TakeTrack takes={takes} theme={sb.theme} transitions={transitions} /> : oneTake && <OneTakeTrack items={oneTake} theme={sb.theme} />}
+      {inserts.length > 0 && <InsertTrack items={inserts} theme={sb.theme} />}
       {oneTake && sb.scenes.map((scene, i) => {
         const frames = sceneFrames(scene, fps);
         const from = sb.scenes.slice(0, i).reduce((a, sc) => a + sceneFrames(sc, fps), 0);

@@ -1,0 +1,51 @@
+{
+  "current": "Which hits harder: Lycaon's feast of human flesh, or Zeus answering with a drowned world?",
+  "options": [
+    {
+      "id": 1,
+      "style": "Who was right?",
+      "text": "Pyrrha refused to throw her mother's bones; Deucalion read them as stones. Who was right?",
+      "from": "fact sheet 12; characters (Pyrrha)"
+    },
+    {
+      "id": 2,
+      "style": "Worse fate",
+      "text": "Worse fate: swept away by the flood, or spared by the waves and left to starve?",
+      "from": "fact sheet 6, 7"
+    },
+    {
+      "id": 3,
+      "style": "Would you have...?",
+      "text": "Would you have thrown the bones as Themis said, or refused like Pyrrha?",
+      "from": "fact sheet 12; characters (Pyrrha)"
+    },
+    {
+      "id": 4,
+      "style": "A reading",
+      "text": "Did the flood end mankind, or begin a new one? Which reading?",
+      "from": "fact sheet 3, 4, 12"
+    },
+    {
+      "id": 5,
+      "style": "Which hits harder?",
+      "text": "Which hits harder: Lycaon's feast of human flesh, or Zeus answering with a drowned world?",
+      "from": "fact sheet 2, 3, 6"
+    },
+    {
+      "id": 6,
+      "style": "One word",
+      "text": "Zeus swore to destroy every mortal over one house's crime: just or too far?",
+      "from": "fact sheet 2, 3"
+    },
+    {
+      "id": 7,
+      "style": "Which would you choose?",
+      "text": "Wipe out the whole mortal race, or spare the two innocents? Which would you choose?",
+      "from": "fact sheet 3, 10"
+    }
+  ],
+  "chosen": {
+    "id": 5,
+    "at": "2026-12-21T04:18:37.490Z"
+  }
+}

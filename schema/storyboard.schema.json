@@ -146,6 +146,18 @@
             },
             "whisperModel": {
               "type": "string"
+            },
+            "voiceName": {
+              "type": "string",
+              "description": "A readable name for the voice (an ElevenLabs voice id says nothing)."
+            },
+            "model": {
+              "type": "string",
+              "description": "The TTS model the voice was made with (ElevenLabs, e.g. eleven_v4)."
+            },
+            "take": {
+              "type": "string",
+              "description": "engine elevenlabs-take: the take's .json (project-relative), one recorded narration cut into the scenes (scripts/voice/tts.py TakeEngine; docs/prd-elevenlabs.md)."
             }
           }
         }
@@ -173,6 +185,156 @@
           "end": {
             "type": "number",
             "minimum": 0
+          }
+        }
+      }
+    },
+    "wardrobe": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One combined wardrobe sheet per video (owner, 2026-12-19; docs/prd-combined-wardrobe.md). Written by the storyboard plan; a plan without it (made before) keeps per-character wardrobes.",
+      "properties": {
+        "make": {
+          "type": "array",
+          "description": "Every worn item no library or character wardrobe has yet, painted together on art/videos/<slug>/wardrobe/ and filed by ui/tools/wardrobe_library.mjs file.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ref",
+              "folder",
+              "description"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string",
+                "description": "\"<mythology>/<id>\": a new item for the shared library; a bare kebab-case id: a signature item of the figure in `for`."
+              },
+              "for": {
+                "type": "string",
+                "description": "The figure it is made for (required for a signature item)."
+              },
+              "folder": {
+                "enum": [
+                  "clothing",
+                  "armour",
+                  "weapons",
+                  "jewellery",
+                  "headwear",
+                  "footwear",
+                  "props",
+                  "tack"
+                ]
+              },
+              "pair": {
+                "type": "boolean",
+                "description": "Two matching pieces (sandals, bracers); library items only."
+              },
+              "description": {
+                "type": "string",
+                "description": "What to paint: material, colour, shape."
+              },
+              "basis": {
+                "type": "string",
+                "description": "The fact-sheet line ([S#]) or \"design choice\"."
+              }
+            }
+          }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md; niches with format.transitions): short Vivix clips cut in after a scene and played at 2x, landing on the next take's first frame. The voice step adds a pause of sec after the scene named in after (the words never change); the renderer ends the take before at that scene's narration end with no fade, plays the transition over the pause and starts the next take on its own first frame. Never after the last scene (the loop stays continuous).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "after",
+          "sec"
+        ],
+        "properties": {
+          "after": {
+            "type": "string",
+            "description": "The scene id the transition follows (its narration ends, then the transition plays)."
+          },
+          "sec": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "Seconds on screen (2.5: a 5 s clip at 2x)."
+          },
+          "src": {
+            "type": "string",
+            "description": "The transition clip, assets/<slug>/transition-<after>.mp4 (without it, a placeholder: the pause shows the next take's first frame)."
+          },
+          "clipSec": {
+            "type": "number",
+            "description": "The clip file's length in seconds."
+          },
+          "rate": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3,
+            "description": "Playback speed (2)."
+          },
+          "panel": {
+            "type": "string",
+            "description": "The cropped sheet panel it starts from, art/videos/<slug>/transitions/panel-N.png."
+          },
+          "motion": {
+            "type": "string",
+            "maxLength": 400,
+            "description": "What moves: background motion only, no figure in focus (an arrow in flight, an overhead lift over the canopy)."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Why this hand-over is quick (a jump in place or time, an action beat) and its source line."
+          },
+          "sfx": {
+            "type": "string",
+            "description": "The whoosh or sweep from the sfx catalog played on the cut."
+          }
+        }
+      }
+    },
+    "locations": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Location sheets (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md; niches with format.locations). make: the recurring places this plan uses that the location library lacks; the art run paints one sheet each (no people, 16:9: a wide view, a low view, a high view, a materials strip; about 20 credits) and files it with location_library.mjs file. A plan with a locations object (even {make: []}) uses location sheets.",
+      "properties": {
+        "make": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ref",
+              "name",
+              "description",
+              "basis"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z]+/[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "name": {
+                "type": "string",
+                "description": "The place as viewers know it (Hastinapura assembly hall)."
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 1200,
+                "description": "What to paint: layout, architecture or land, materials, colours; neutral daylight, normal state, no people."
+              },
+              "basis": {
+                "type": "string",
+                "description": "The fact-sheet lines or source passages behind each feature, or \"design choice\"."
+              }
+            }
           }
         }
       }
@@ -229,8 +391,18 @@
           "narration",
           "durationSec"
         ],
-        "if": { "not": { "required": ["clip"] } },
-        "then": { "required": ["visual"] },
+        "if": {
+          "not": {
+            "required": [
+              "clip"
+            ]
+          }
+        },
+        "then": {
+          "required": [
+            "visual"
+          ]
+        },
         "$comment": "Intro/outro scenes (clip) have no visual: the bookend video plays over them (owner, 2026-11-26).",
         "additionalProperties": false,
         "properties": {
@@ -593,21 +765,43 @@
                     "punch": {
                       "type": "object",
                       "additionalProperties": false,
-                      "required": ["focus"],
+                      "required": [
+                        "focus"
+                      ],
                       "description": "One-take niches (format.camera; owner, 2026-12-12): the painting's second framing, at most one. A hard cut to a closer view of focus, on word (or at the scene's start). Belongs to the scene where the cut happens.",
                       "properties": {
                         "focus": {
                           "type": "object",
-                          "required": ["x", "y"],
+                          "required": [
+                            "x",
+                            "y"
+                          ],
                           "additionalProperties": false,
                           "description": "What the punch-in shows, 0..1 across and down the painting (an eye, a hand, an object).",
                           "properties": {
-                            "x": { "type": "number", "minimum": 0, "maximum": 1 },
-                            "y": { "type": "number", "minimum": 0, "maximum": 1 }
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
                           }
                         },
-                        "zoom": { "type": "number", "minimum": 1.2, "maximum": 2.5, "description": "How much closer than the wide framing (default 1.6)." },
-                        "word": { "type": "string", "minLength": 1, "description": "Cut on this word of the scene's narration (first occurrence, case and punctuation ignored); without it, at the scene's start." }
+                        "zoom": {
+                          "type": "number",
+                          "minimum": 1.2,
+                          "maximum": 2.5,
+                          "description": "How much closer than the wide framing (default 1.6)."
+                        },
+                        "word": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "Cut on this word of the scene's narration (first occurrence, case and punctuation ignored); without it, at the scene's start."
+                        }
                       }
                     },
                     "plan": {
@@ -666,20 +860,46 @@
                     "lead": {
                       "type": "object",
                       "additionalProperties": false,
-                      "required": ["src"],
+                      "required": [
+                        "src"
+                      ],
                       "description": "One-take niches (owner, 2026-12-13): the clip's own start painting. When the clip is too short for its run (it would play below 0.5x, or below 0.8x with a dolly), the run opens on this painting, held live (depth parallax, the snaps), and the clip plays in the run's last part at 0.8x, landing on endSrc as the next scene starts. Unused when the clip fits. Set by /storyboard fill on every one-take clip.",
                       "properties": {
-                        "src": { "type": "string", "pattern": "\\.png$", "description": "The clip's start painting (assets/<slug>/scene-<id>.png)." },
-                        "depth": { "type": "string", "pattern": "\\.depth\\.png$", "description": "Its depth map (make_depth.py)." },
+                        "src": {
+                          "type": "string",
+                          "pattern": "\\.png$",
+                          "description": "The clip's start painting (assets/<slug>/scene-<id>.png)."
+                        },
+                        "depth": {
+                          "type": "string",
+                          "pattern": "\\.depth\\.png$",
+                          "description": "Its depth map (make_depth.py)."
+                        },
                         "dolly": {
                           "type": "object",
                           "additionalProperties": false,
-                          "required": ["x", "y"],
+                          "required": [
+                            "x",
+                            "y"
+                          ],
                           "description": "Owner, 2026-12-13: the hold is a slow one-way push toward this point of the painting (x, y from 0 to 1 across and down) with depth parallax, eased back out while the clip plays; with it the lead is used whenever the clip would play below 0.8x, and the clip eases in and out with frame blending. Fill sets it on every one-take clip: the brief's subject, or where the transition goes (an eye for push-eye, a gap for doorway).",
                           "properties": {
-                            "x": { "type": "number", "minimum": 0, "maximum": 1 },
-                            "y": { "type": "number", "minimum": 0, "maximum": 1 },
-                            "zoom": { "type": "number", "minimum": 1, "maximum": 1.25, "description": "Zoom at the hand-over (default 1.14; above about 1.2 the painting goes soft)." }
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "zoom": {
+                              "type": "number",
+                              "minimum": 1,
+                              "maximum": 1.25,
+                              "description": "Zoom at the hand-over (default 1.14; above about 1.2 the painting goes soft)."
+                            }
                           }
                         }
                       }
@@ -688,7 +908,71 @@
                       "type": "number",
                       "minimum": 0,
                       "maximum": 2,
-                      "description": "Continuous takes (owner, 2026-12-17, trial): on a take's first scene, seconds over which the take fades in over the one before, which keeps playing under it (a superimposed hand-over); on take 1, its opening frame fades in over the video's last seconds (the loop, owner 2026-12-17). Default: a 4-frame blend (renderer/src/clips/OneTake.tsx TakeTrack)."
+                      "description": "Continuous takes (owner, 2026-12-17, trial): on a take's first scene, seconds over which the take fades in over the one before, which keeps playing under it (a superimposed hand-over); on take 1, its opening frame fades in over the video's last seconds (the loop, owner 2026-12-17). Default: half a second (owner, 2026-12-21; renderer/src/clips/OneTake.tsx TakeTrack); match_takes.py sets 0.5-1 s by how well the two frames match."
+                    },
+                    "tone": {
+                      "type": "number",
+                      "minimum": 0.6,
+                      "maximum": 1.6,
+                      "description": "Seamless joins (owner, 2026-12-21; docs/seamless-joins.md): on a take's first scene, its brightness at the start of its fade as a factor of its own (the outgoing take's landing over this take's opening); it eases to 1 by the end of the fade plus half a second. Written by scripts/art/match_takes.py --write where the two differ by 5 % or more."
+                    },
+                    "insert": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "word",
+                        "focus"
+                      ],
+                      "description": "Insert crop (owner, 2026-12-19; docs/prd-mahabharata-niche.md section C; only in a niche whose config has format.inserts): a short close-up of an eye, a hand or an object, cut from an approved painting (no new art, no credits), shown over the take from `word` for `sec` seconds with a slow push and depth parallax, then cut back to the take, which keeps playing underneath. Never in the video's first 2 s and never across a seam, a cut or the loop (it ends inside its scene). /storyboard fill picks 2-3; the owner moves or removes them in Studio.",
+                      "properties": {
+                        "word": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "The insert cuts in on this word of the scene's narration (first occurrence, case and punctuation ignored): the eye, hand or object it shows."
+                        },
+                        "focus": {
+                          "type": "object",
+                          "required": [
+                            "x",
+                            "y"
+                          ],
+                          "additionalProperties": false,
+                          "description": "The centre of the crop, 0..1 across and down the painting.",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          }
+                        },
+                        "zoom": {
+                          "type": "number",
+                          "minimum": 1.5,
+                          "maximum": 4,
+                          "description": "How much closer than the wide framing (default 2.2)."
+                        },
+                        "sec": {
+                          "type": "number",
+                          "minimum": 0.6,
+                          "maximum": 1.5,
+                          "description": "How long it shows (default 1)."
+                        },
+                        "painting": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "The plan id of the painting it is cut from (default: this scene's own painting); its file and depth map come from that scene's lead (or picture)."
+                        }
+                      }
+                    },
+                    "cut": {
+                      "type": "boolean",
+                      "description": "Hard cuts (owner, 2026-12-19; docs/prd-mahabharata-niche.md section B; only in a niche whose config has format.hardCuts): on a take's first scene, the take before ends on this scene's first frame and this one starts on its own painting with no fade (no blend). Written by scripts/art/match_takes.py --write where the painting before has plan transition \"cut\"; never on take 1 (the loop)."
                     },
                     "seam": {
                       "type": "number",
@@ -711,12 +995,32 @@
                     "tail": {
                       "type": "object",
                       "additionalProperties": false,
-                      "required": ["src"],
+                      "required": [
+                        "src"
+                      ],
                       "description": "Owner, 2026-12-10: the clip's last frame as a still (scripts/art/clip_tail.mjs), which takes over when the clip has played and is animated like a painting (depth parallax and camera), so a scene longer than its clip keeps moving instead of freezing.",
                       "properties": {
-                        "src": { "type": "string", "pattern": "\\.png$", "description": "The last frame (assets/<slug>/<clip>-last.png)." },
-                        "depth": { "type": "string", "pattern": "\\.depth\\.png$", "description": "Its depth map (make_depth.py)." },
-                        "motion": { "enum": ["push-in", "pull-out", "pan-left", "pan-right", "rise", "fall"], "description": "Camera move over the tail (default push-in)." }
+                        "src": {
+                          "type": "string",
+                          "pattern": "\\.png$",
+                          "description": "The last frame (assets/<slug>/<clip>-last.png)."
+                        },
+                        "depth": {
+                          "type": "string",
+                          "pattern": "\\.depth\\.png$",
+                          "description": "Its depth map (make_depth.py)."
+                        },
+                        "motion": {
+                          "enum": [
+                            "push-in",
+                            "pull-out",
+                            "pan-left",
+                            "pan-right",
+                            "rise",
+                            "fall"
+                          ],
+                          "description": "Camera move over the tail (default push-in)."
+                        }
                       }
                     },
                     "title": {
@@ -778,9 +1082,28 @@
       "additionalProperties": false,
       "description": "One-take niches (format.camera; owner, 2026-12-12): the camera holds, makes one fast move starting on word, then holds. On a painting it moves the camera; on a clip it is a light push over the clip's own motion.",
       "properties": {
-        "word": { "type": "string", "minLength": 1, "description": "Start the move on this word of the scene's narration (first occurrence, case and punctuation ignored), an action word (\"snaps\", \"swallows\"). Without it, 1 s into the scene." },
-        "motion": { "enum": ["push-in", "pull-out", "pan-left", "pan-right", "rise", "fall"], "description": "The move (paintings; default: the visual's motion, else push-in). Clips always push in." },
-        "sec": { "type": "number", "minimum": 0.3, "maximum": 1.5, "description": "How long the fast move takes (default 0.6)." }
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Start the move on this word of the scene's narration (first occurrence, case and punctuation ignored), an action word (\"snaps\", \"swallows\"). Without it, 1 s into the scene."
+        },
+        "motion": {
+          "enum": [
+            "push-in",
+            "pull-out",
+            "pan-left",
+            "pan-right",
+            "rise",
+            "fall"
+          ],
+          "description": "The move (paintings; default: the visual's motion, else push-in). Clips always push in."
+        },
+        "sec": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 1.5,
+          "description": "How long the fast move takes (default 0.6)."
+        }
       }
     },
     "sfx": {
@@ -789,7 +1112,9 @@
       "description": "Sound effects for what moves or sounds in this picture (owner, 2026-12-09): sounds from the library in renderer/public/sfx/catalog.json (scripts/sfx/make_sfx.py). A bed (a loop: rain, fire, a river) plays under the scene, and continues without a break into the next scenes that have the same bed; a one-shot (an arrow released, thunder) plays once at its moment. Only sounds of things in the picture or its source; mixed under the voice (renderer/src/sfx.tsx).",
       "items": {
         "type": "object",
-        "required": ["sound"],
+        "required": [
+          "sound"
+        ],
         "additionalProperties": false,
         "properties": {
           "sound": {
@@ -863,35 +1188,106 @@
           }
         },
         "transition": {
-          "enum": ["push-eye", "pull-out", "doorway", "match-cut", "cut", "loop"],
-          "description": "One-take niches (format.camera; owner, 2026-12-12): how this painting's clip hands over to the next painting. push-eye: into an eye or a detail that opens onto the next scene; pull-out: back to reveal the scale; doorway: through a threshold (a door, a cave mouth, a crack in the ice); match-cut: the same shape becomes a new thing (snow to ash, a link to a chain); cut: a plain join where nothing else fits; loop: the last painting back to the first (only the last plan item, and it must be it)."
+          "enum": [
+            "push-eye",
+            "pull-out",
+            "doorway",
+            "match-cut",
+            "cut",
+            "loop"
+          ],
+          "description": "One-take niches (format.camera; owner, 2026-12-12): how this painting's clip hands over to the next painting. push-eye: into an eye or a detail that opens onto the next scene; pull-out: back to reveal the scale; doorway: through a threshold (a door, a cave mouth, a crack in the ice); match-cut: the same shape becomes a new thing (snow to ash, a link to a chain); cut: a plain join where nothing else fits (in camera-led takes only where the niche config has format.hardCuts, owner 2026-12-19: the painting before the reversal or payoff scene; its take ends there and the next take starts on its own painting); loop: the last painting back to the first (only the last plan item, and it must be it)."
         },
         "bridge": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["kind", "from", "to"],
+          "required": [
+            "kind",
+            "from",
+            "to"
+          ],
           "description": "One-take niches (owner, 2026-12-15; fall-of-dwarka clips 3 and 5): the bridge frame of this painting's transition. Near the end of its clip one thing fills the whole frame (from), and the next painting opens on the matching thing large in frame (to), so the change hides inside it instead of jumping. Not for cut or loop-less cuts. Neighbouring transitions use different kinds.",
           "properties": {
             "kind": {
-              "enum": ["face", "swing", "element", "cloth", "shape"],
+              "enum": [
+                "face",
+                "swing",
+                "element",
+                "cloth",
+                "shape"
+              ],
               "description": "face: push into a face or an eye until it fills the frame, and a new face appears (the next character); swing: a weapon, arm, staff or wing swings across the lens like a wipe and clears onto the next picture; element: a flame, smoke, a wave, snow or a flash of light fills the frame; cloth: a cloak, robe or banner sweeps across the lens; shape: the object fills the frame and becomes the same shape in the next picture (a blade becomes a blade of grass)."
             },
-            "from": { "type": "string", "minLength": 3, "maxLength": 160, "description": "What fills the frame at the end of this painting's clip, and what moves it there (the sage's face as the camera pushes in; Satyaki's raised blade as the camera slides along it)." },
-            "to": { "type": "string", "minLength": 3, "maxLength": 160, "description": "What the next painting opens on, large in frame, matching it (Krishna's calm face; a blade of grass in a clenched fist). The next painting's brief must show it." }
+            "from": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 160,
+              "description": "What fills the frame at the end of this painting's clip, and what moves it there (the sage's face as the camera pushes in; Satyaki's raised blade as the camera slides along it)."
+            },
+            "to": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 160,
+              "description": "What the next painting opens on, large in frame, matching it (Krishna's calm face; a blade of grass in a clenched fist). The next painting's brief must show it."
+            }
           }
         },
         "opener": {
-          "enum": ["face", "eye", "object"],
+          "enum": [
+            "face",
+            "eye",
+            "object"
+          ],
           "description": "Pipeline v3.1 (owner, 2026-12-16): the first plan item only. Its painting opens close on a face, an eye or an impossible object, so the first frame stops the scroll and works as the cover. The brief names that subject."
         },
         "loopShift": {
-          "enum": ["grade-night", "grade-ash", "grade-red", "flicker-off", "flicker-on", "darken"],
+          "enum": [
+            "grade-night",
+            "grade-ash",
+            "grade-red",
+            "flicker-off",
+            "flicker-on",
+            "darken"
+          ],
           "description": "Pipeline v3.1 (owner, 2026-12-16): the last plan item only (the loop). The same opening painting comes back with one change made in code, no credits: a colour grade (night, ash-grey, a red cast), a fire's flicker going out or coming on, or a darkening (renderer/src/LoopShift.tsx). It must rest on the story's outcome. The renderer applies it while the last clip lands and eases it off in the last frames, so the replay starts clean."
         },
         "animate": {
           "type": "string",
           "maxLength": 400,
           "description": "What moves in a 5 s AI image-to-video clip of this painting, in one or two sentences; only actions the source supports at that moment. Shown on the Art tab's AI clips table; not covered by the storyboard approval, so it can be edited any time."
+        },
+        "move": {
+          "enum": [
+            "push",
+            "low-angle-push",
+            "crane-down",
+            "pull-back",
+            "short-arc",
+            "overhead"
+          ],
+          "description": "The painting's main camera move, from the six named moves (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md; niches with format.cameraMoves): push (default: push, track, parallax), low-angle-push (power, judgement), crane-down (from the world down to one person), pull-back (from a close object to its consequence), short-arc (30-45 degrees, a two-person confrontation), overhead (fate looking down; held or slowly descending, never a spiral). A move that needs an angle has it composed in the brief."
+        },
+        "heroMove": {
+          "type": "boolean",
+          "description": "The video's one hero move (niches with format.cameraMoves): at most one painting, on the reversal or payoff scene, with a move other than push. Its take gives it the move in full; no extra credits."
+        },
+        "location": {
+          "type": "string",
+          "pattern": "^[a-z]+/[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "A recurring place from the location library, \"<mythology>/<id>\" (art/locations/<mythology>/catalog.json, owner 2026-12-21; niches with format.locations). Must exist or be listed in the storyboard's locations.make. The painting prompt reuses its description in words; at most format.locations.maxRefs paintings a video also take its sheet as a reference."
+        },
+        "handover": {
+          "type": "string",
+          "enum": [
+            "continuous",
+            "quick"
+          ],
+          "description": "The hand-over from this painting to the next (owner, 2026-12-21; docs/prd-quick-transitions.md; niches with format.transitions): continuous (a take morphing through its bridge) or quick (a 2.5 s transition cut in; listed in the storyboard's transitions). Written by the shot plan after gate 2."
+        },
+        "handoverReason": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "One line: why this hand-over is continuous or quick."
         }
       }
     }

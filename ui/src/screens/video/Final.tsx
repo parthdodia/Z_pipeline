@@ -1,5 +1,7 @@
-import { useState } from "react";
-import { media, post, put, today } from "../../api";
+import { FixBox } from "../../components/fix";
+import { ThumbEditor, type Place } from "../../components/thumbEditor";
+import { useEffect, useState } from "react";
+import { api, media, post, put, today } from "../../api";
 import { useLive, useJobsFor } from "../../live";
 import { CopyButton, JobInline } from "../../components/ui";
 import { ClaudeRun, RequestChanges } from "../../components/claude";
@@ -34,6 +36,16 @@ function GridPreview({ src }: { src: string }) {
 // Character limits of the upload screens (YouTube title 100, description 5,000; Instagram caption 2,200).
 const LIMITS: Record<string, number> = { title: 100, description: 5000, lore: 5000, caption: 2200 };
 const SUB_LABEL: Record<string, string> = { lore: "", title: "Title", description: "Description", tags: "Tags (the separate Tags box under “Show more”)", caption: "Caption" };
+
+// Thumbnail lettering and colours (owner, 2026-12-18): scripts/publish/make_thumbnail.py STYLES and PALETTES.
+// "" = the niche config default for the video (thumbnail.byMythology / style / palette).
+const THUMB_STYLES: [string, string][] = [
+  ["", "Default for this video"],
+  ["rune", "Norse rune"], ["rune-doom", "Norse rune, doom"], ["epic", "Indian epic"], ["carved", "Carved (Egyptian, Greek)"],
+  ["doom", "Doom"], ["griffy-fire", "Griffy fire (Slavic)"], ["cinzel-gold", "Cinzel gold (Ramayan)"],
+];
+const THUMB_PALETTES: [string, string][] = [["", "Default for this niche"], ["gold-silver", "Gold and silver"], ["silver-bronze", "Silver and bronze"]];
+const FIXED_COLOURS = ["griffy-fire", "cinzel-gold"];
 
 function DetailSection({ path, sec, onSaved }: { path: string; sec: any; onSaved: () => void }) {
   const { toast } = useLive();
@@ -103,6 +115,53 @@ function KitGroup({ g, secs, v, niche, slug, path, onSaved }: { g: typeof GROUPS
   );
 }
 
+/**
+ * The first comment (owner, 2026-12-17): the kit run writes 6-8 options in different shapes (comment-options.json);
+ * the owner picks the ending style, then the line, before approving the kit. Picking writes the line into the kit
+ * (Instagram line 3, the YouTube description's last line before its hashtags, PINNED COMMENT).
+ */
+function CommentPicker({ c, niche, slug, onSaved }: { c: any; niche: string; slug: string; onSaved: () => void }) {
+  const { toast } = useLive();
+  const styles: string[] = [...new Set<string>(c.options.map((o: any) => String(o.style ?? "other")))];
+  const curOpt = c.options.find((o: any) => String(o.id) === String(c.chosen?.id ?? "")) ?? c.options.find((o: any) => o.text === c.current) ?? c.options[0];
+  const [style, setStyle] = useState<string>(String(curOpt?.style ?? styles[0]));
+  const inStyle = c.options.filter((o: any) => String(o.style ?? "other") === style);
+  const [id, setId] = useState<string>(String(inStyle.includes(curOpt) ? curOpt.id : inStyle[0]?.id ?? ""));
+  const opt = c.options.find((o: any) => String(o.id) === id);
+  const [saving, setSaving] = useState(false);
+  return (
+    <div className="col" style={{ gap: 6 }}>
+      <div className="row small">
+        <strong>First comment</strong>
+        {c.chosen ? <span className="muted">picked {String(c.chosen.at).slice(0, 10)}</span> : <span style={{ color: "var(--gold)" }}>pick one before approving the kit</span>}
+      </div>
+      <div className="row" style={{ flexWrap: "wrap" }}>
+        <label className="field">Ending style
+          <select value={style} onChange={(e) => { const s = e.target.value; setStyle(s); setId(String(c.options.find((o: any) => String(o.style ?? "other") === s)?.id ?? "")); }}>
+            {styles.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </label>
+        <label className="field" style={{ flex: 1, minWidth: 260 }}>Comment
+          <select value={id} onChange={(e) => setId(e.target.value)}>
+            {inStyle.map((o: any) => <option key={o.id} value={String(o.id)}>{o.text}</option>)}
+          </select>
+        </label>
+      </div>
+      {opt && <div className="small"><span>{opt.text}</span>{opt.from && <span className="faint"> · from {opt.from}</span>}</div>}
+      <div className="row">
+        <button className="primary" disabled={!opt || saving || (!!c.chosen && opt.text === c.current)} onClick={async () => {
+          setSaving(true);
+          try { await post(`/kit-comment/${niche}/${slug}`, { id: opt.id }); toast("Comment set in the kit", "ok"); onSaved(); }
+          catch (e: any) { toast(e.message, "err"); }
+          finally { setSaving(false); }
+        }}>{c.chosen ? "Use this comment instead" : "Use this comment"}</button>
+        <CopyButton text={c.current} />
+        <span className="small faint">Goes into Instagram line 3, the end of the YouTube description and the pinned comment. You post and pin it yourself.</span>
+      </div>
+    </div>
+  );
+}
+
 export function FinalTab({ v, reload, niche, slug }: TabProps) {
   const { run, toast } = useLive();
   const { call, busy } = useGate(niche, slug, reload);
@@ -112,9 +171,14 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
   // starts from the current thumbnails: the last Make thumbnails run, else the kit's THUMBNAIL note
   const lastThumbArgs = useJobsFor(slug).find((j) => j.command === "thumbs")?.args;
   const [th, setTh] = useState({
-    painting: lastThumbArgs?.painting ?? v.final?.thumbNow?.painting ?? v.paintingChoices[0] ?? "",
-    lines: lastThumbArgs?.lines ?? v.final?.thumbNow?.lines ?? "",
+    // the last run's choices, else what the pipeline picks (owner, 2026-12-18: start with something, change it later)
+    painting: lastThumbArgs?.painting || v.final?.thumbNow?.painting || v.paintingChoices[0] || "",
+    lines: lastThumbArgs?.lines || v.final?.thumbNow?.lines || "",
     name: lastThumbArgs?.name ?? "",
+    style: lastThumbArgs?.style || v.final?.thumbNow?.style || "",
+    palette: lastThumbArgs?.palette || v.final?.thumbNow?.palette || "",
+    v: (lastThumbArgs?.v ?? null) as Place | null,
+    w: (lastThumbArgs?.w ?? null) as Place | null,
   });
   const [up, setUp] = useState({ date: today(), youtube: "", instagram: "" });
   const kitStage = v.stages.find((s: any) => s.key === "kit");
@@ -156,9 +220,23 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
                 </select>
               </label>
               <label className="field">Lines (| between lines, *stars* for the big word): 2-4 famous words people know and search for<input value={th.lines} onChange={(e) => setTh({ ...th, lines: e.target.value })} placeholder="PANDORA'S|*BOX*" /></label>
+              <div className="row" style={{ flexWrap: "wrap" }}>
+                <label className="field">Lettering style
+                  <select value={th.style} onChange={(e) => setTh({ ...th, style: e.target.value })}>
+                    {THUMB_STYLES.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                  </select>
+                </label>
+                <label className="field">Colours
+                  <select value={th.palette} disabled={FIXED_COLOURS.includes(th.style)} onChange={(e) => setTh({ ...th, palette: e.target.value })}>
+                    {THUMB_PALETTES.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                  </select>
+                </label>
+              </div>
+              {FIXED_COLOURS.includes(th.style) && <span className="small faint">This style has its own colours.</span>}
               <label className="field">Name label (optional)<input value={th.name} onChange={(e) => setTh({ ...th, name: e.target.value })} placeholder="only if the name is not in the text" /></label>
-              {th.painting && <img src={media(th.painting)} alt="" style={{ width: 120, borderRadius: 6 }} />}
-              <button className="primary" disabled={!f || !th.painting || !th.lines.trim()} onClick={() => run("thumbs", { slug, ...th })}>Make thumbnails</button>
+              {f && <ThumbEditor inputs={{ slug, painting: th.painting, lines: th.lines, name: th.name, style: th.style, palette: FIXED_COLOURS.includes(th.style) ? "" : th.palette }}
+                v={th.v} w={th.w} onChange={(which, p) => setTh((s) => ({ ...s, [which]: p }))} />}
+              <button className="primary" disabled={!f || !th.painting || !th.lines.trim()} onClick={() => run("thumbs", { slug, ...th, palette: FIXED_COLOURS.includes(th.style) ? "" : th.palette })}>Make thumbnails</button>
               {!th.lines.trim() && <span className="small" style={{ color: "var(--gold)" }}>Type the thumbnail text in Lines to make them.</span>}
               <span className="small faint">Makes new thumbnails in the FinalCut folder (the current ones move to its old/ folder); the kit approval is cleared because the files change.</span>
               {lastThumbs && <JobInline id={lastThumbs.id} />}
@@ -175,7 +253,8 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
             </div>
           ) : (
             <div className="col">
-              <p className="small muted">You upload by hand; Studio never posts. Afterwards, record it here (also fills the FinalCut index row).</p>
+              <YoutubePublish v={v} niche={niche} slug={slug} onResult={(url) => setUp((u) => (u.youtube ? u : { ...u, youtube: url }))} />
+              <p className="small muted">Studio uploads only when you press Publish; Instagram is still by hand. When the video is live everywhere, record it here (also fills the FinalCut index row and cleans up the preview files).</p>
               <div className="row" style={{ flexWrap: "wrap" }}>
                 <label className="field">Date<input type="date" value={up.date} onChange={(e) => setUp({ ...up, date: e.target.value })} /></label>
                 <label className="field" style={{ flex: 1, minWidth: 220 }}>YouTube URL<input value={up.youtube} onChange={(e) => setUp({ ...up, youtube: e.target.value })} placeholder="https://youtube.com/shorts/..." /></label>
@@ -197,12 +276,22 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
             <span className="right row">
               {v.ok.kitOk
                 ? <button disabled={!!busy} onClick={() => call("kit", { action: "clear" }, "Kit approval cleared")}>Clear approval</button>
-                : <button className="primary" disabled={!!busy || !f?.details || (f?.thumbs?.length ?? 0) < 2} onClick={() => call("kit", { action: "approve" }, "Kit approved")}>Approve kit</button>}
+                : <button className="primary" disabled={!!busy || !f?.details || (f?.thumbs?.length ?? 0) < 2 || (!!f?.comment && !f.comment.chosen)}
+                    title={f?.comment && !f.comment.chosen ? "Pick the first comment first" : undefined}
+                    onClick={() => call("kit", { action: "approve" }, "Kit approved")}>Approve kit</button>}
             </span>
           </div>
           <ClaudeRun v={v} niche={niche} slug={slug} stage="publish" label={f?.details ? "Remake kit" : "Make kit"} chat={`/publish storyboards/${slug}.voiced.storyboard.json`} disabledReason={versions.length ? null : "Render the final first"} />
           {f?.details && <><hr /><RequestChanges v={v} niche={niche} slug={slug} stage="publish" placeholder="e.g. Shorter title; thumbnail text THE BROTHER|*AWAKE*|ALL ALONG." /></>}
         </div>
+        {f?.details && (
+          <div className="panel">
+            <FixBox v={v} niche={niche} slug={slug} area="kit" reload={reload}
+              check={{ label: "Check kit", message: "Check the upload kit: every fact in the descriptions against the fact sheet, the title as the hook question, 5-8 hashtags, the Instagram binary comment choice, the pinned comment, the credits line, and nothing copied from the script's wording." }}
+              hint="Claude fixes the upload texts from the fact sheet and runs the kit check; thumbnails are remade with Remake thumbnails. Undo puts the old text back."
+              placeholder="e.g. The description says 'seven days' but the fact sheet says seven thousand jars; too many hashtags." />
+          </div>
+        )}
         {f?.details?.sections && !f.details.sections.some((s: any) => s.group === "lore") && (
           <div className="callout small">This kit has no lore description box yet (kits made before 2026-11-26). Remake the kit, or use Request changes, to add one.</div>
         )}
@@ -211,6 +300,7 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
           return secs.length ? <KitGroup key={g.key} g={g} secs={secs} v={v} niche={niche} slug={slug} path={f.details.path} onSaved={reload} /> : null;
         })}
         {f?.details && !f.details.sections && <div className="panel"><pre className="small">{f.details.text}</pre></div>}
+        {f?.comment && !v.status.uploaded && <div className="panel"><CommentPicker key={`${f.comment.current}|${f.comment.chosen?.at ?? ""}`} c={f.comment} niche={niche} slug={slug} onSaved={reload} /></div>}
         {v.status.uploaded && <Results v={v} niche={niche} slug={slug} reload={reload} />}
       </div>
     </div>
@@ -218,6 +308,84 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
 }
 
 /** Numbers the owner copies from YouTube Studio / Instagram Insights, about 7 days after upload. */
+/**
+ * Publish to YouTube (docs/publishing-automation.md): only after the kit is approved, and only on the owner's click
+ * and confirmation. The title, description, tags and file come from the approved kit on disk.
+ */
+function YoutubePublish({ v, niche, slug, onResult }: { v: any; niche: string; slug: string; onResult: (url: string) => void }) {
+  const { run, filesVersion } = useLive();
+  const jobs = useJobsFor(slug);
+  const last = jobs.find((j) => j.command === "youtube-upload");
+  const [plan, setPlan] = useState<any>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [opt, setOpt] = useState({ privacy: "public", schedule: "", synthetic: true });
+  // the niche's default publish time (owner, 2026-12-19; config publish.defaultTime): pre-filled once, as local time for
+  // the datetime box; the owner can change or clear it, and a cleared box stays clear
+  const [prefilled, setPrefilled] = useState(false);
+  useEffect(() => {
+    api(`/youtube/${niche}/${slug}`).then((p) => {
+      setPlan(p); setErr(null); if (p.result?.url) onResult(p.result.url);
+      if (p.suggestedAt && !prefilled) {
+        const d = new Date(p.suggestedAt), pad = (x: number) => String(x).padStart(2, "0");
+        setOpt((o) => (o.schedule ? o : { ...o, schedule: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}` }));
+        setPrefilled(true);
+      }
+    }, (e) => setErr(e.message));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [niche, slug, filesVersion, last?.state, v.ok.kitOk]);
+  if (err) return <div className="callout small">YouTube: {err}</div>;
+  if (!plan) return null;
+  const r = plan.result;
+  const running = last && (last.state === "queued" || last.state === "running");
+  const privacy = opt.schedule ? "private" : opt.privacy;
+  const publish = () => {
+    const when = opt.schedule ? new Date(opt.schedule) : null;
+    const lines = [
+      `Upload to YouTube channel "${plan.account.channel?.title ?? "?"}"?`, "",
+      `File: ${plan.file}`, `Title: ${plan.title}`, `Tags: ${plan.tags.length}`,
+      when ? `Scheduled: ${when.toLocaleString()} (private until then)` : `Visibility: ${privacy}`,
+      `Altered or synthetic content: ${opt.synthetic ? "yes" : "no"}`, "", "This posts to your channel.",
+    ];
+    if (!window.confirm(lines.join("\n"))) return;
+    run("youtube-upload", { niche, slug, privacy, publishAt: when ? when.toISOString() : null, synthetic: opt.synthetic, confirm: true });
+  };
+  return (
+    <div className="col" style={{ gap: 8, borderBottom: "1px solid var(--line, #333)", paddingBottom: 10 }}>
+      <strong>YouTube</strong>
+      {r ? (
+        <div className="small">
+          Uploaded {r.uploadedAt?.slice(0, 10)} to {r.channel?.title ?? "the channel"}: <a href={r.url} target="_blank" rel="noopener noreferrer">{r.url}</a>
+          {r.privacyReported && r.privacyReported !== r.privacyRequested && <div style={{ color: "var(--gold)" }}>YouTube set it to {r.privacyReported}, not {r.privacyRequested}: change it in YouTube Studio (the API project is not audited yet).</div>}
+          <div className="faint">Pin the kit's comment yourself in YouTube Studio.</div>
+        </div>
+      ) : (
+        <>
+          <div className="small muted">{plan.account.connected ? <>Channel: <strong>{plan.account.channel?.title ?? "?"}</strong></> : "Not connected"}</div>
+          {plan.blockers.map((b: string) => <div key={b} className="small" style={{ color: "var(--gold)" }}>{b}</div>)}
+          {!plan.blockers.length && (
+            <>
+              <div className="small"><strong>{plan.title}</strong> <span className="faint">· {plan.tags.length} tags · {plan.file?.split("/").pop()}</span></div>
+              {plan.droppedTags?.length > 0 && <div className="small faint">Over YouTube's 500-character tag limit, left out: {plan.droppedTags.join(", ")}</div>}
+              <div className="row" style={{ flexWrap: "wrap", alignItems: "flex-end" }}>
+                <label className="field">Visibility
+                  <select value={privacy} disabled={!!opt.schedule} onChange={(e) => setOpt({ ...opt, privacy: e.target.value })}>
+                    <option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option>
+                  </select>
+                </label>
+                <label className="field">Schedule (optional{plan.suggestedLabel ? `; the niche's default is ${plan.suggestedLabel}` : ""})<input type="datetime-local" value={opt.schedule} onChange={(e) => setOpt({ ...opt, schedule: e.target.value })} /></label>
+                {opt.schedule && <button className="small" onClick={() => setOpt({ ...opt, schedule: "" })}>No schedule</button>}
+                <label className="small"><input type="checkbox" checked={opt.synthetic} onChange={(e) => setOpt({ ...opt, synthetic: e.target.checked })} /> Altered or synthetic content</label>
+              </div>
+              <div><button className="primary" disabled={!!running} onClick={publish}>Publish to YouTube</button></div>
+            </>
+          )}
+        </>
+      )}
+      {last && <JobInline id={last.id} />}
+    </div>
+  );
+}
+
 function Results({ v, niche, slug, reload }: { v: any; niche: string; slug: string; reload: () => void }) {
   const { toast } = useLive();
   const blank = { date: today(), platform: "youtube", views: "", avgViewPct: "", likes: "", comments: "", subsGained: "", notes: "" };

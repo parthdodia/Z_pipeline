@@ -6,22 +6,28 @@ import {
   HttpError, safePath, toRel, assertSlug, checkWrite,
 } from "./security.mjs";
 import {
-  exists, readText, readJsonSafe, listDir, listNiches, niche, readScript, ideaRel, scriptRel, pronunciations, dossierRel, readDossier,
+  exists, readText, readJsonSafe, listDir, listNiches, niche, readScript, ideaRel, scriptRel, pronunciations, pronunciationsAll, dossierRel, readDossier,
   pronunciationClips, paintings, clips, artExtras, charactersFor, characters, sbRel, voicedRel, reportRel, previewRel, previewMix, finalFor, sfxPanel,
-  storyboardDrift, finalFolders, parseUploadDetails, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
-  nameResearch, researchFor, namesRel, handAdded, addedRel, lengthInfo, trimMessage,
+  storyboardDrift, finalFolders, parseUploadDetails, readCommentOptions, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
+  nameResearch, researchFor, namesRel, handAdded, addedRel, lengthInfo, trimMessage, transitionsInfo,
 } from "./files.mjs";
 import { legacyView, videoFormat, takesOf, storyboardLabelProblems, LABEL_MAX } from "../../scripts/lib.mjs";
-import { evaluate, board, needsYouTotal, COLUMNS, STAGES, GATES, uploadedVideos, frozenAfterUpload, weekView } from "./board.mjs";
+import { evaluate, board, needsYouTotal, COLUMNS, STAGES, GATES, uploadedVideos, frozenAfterUpload } from "./board.mjs";
 import { slugsIn } from "./board.mjs";
 import {
   enqueue, listJobs, getJob, cancel, retry, dismiss, readLog, jobsFor, failedCount, lastRun, runningCount, musicPending,
 } from "./jobs.mjs";
-import { saveFile, gate, setAside, markUploaded, addResult, newIdea, discardBacklog, discardVideo, makeTune, tuneStyle, editNames, setSeriesTune, setVoiceSpeed, updateStoryboardFromScript } from "./edits.mjs";
+import { saveFile, gate, setAside, markUploaded, addResult, newIdea, discardBacklog, discardVideo, makeTune, tuneStyle, editNames, setSeriesTune, setVoiceSpeed, updateStoryboardFromScript, pickComment } from "./edits.mjs";
 import { subscribe, broadcast } from "./events.mjs";
+import { wardrobeUpload } from "./wardrobeUpload.mjs";
 import { requestCreditCheck } from "./openart.mjs";
 import { getSettings, saveSettings, getCredits, saveCredits } from "./settings.mjs";
 import { usage, spentOn, budgetFor } from "./credits.mjs";
+import { fixRecords, undoFix, proposals } from "./fixes.mjs";
+import { youtubePlan } from "./publish.mjs";
+import { thumbPreview } from "./thumbs.mjs";
+import { isEleven, takeFor, TAKES_FILE } from "./claude.mjs";
+import { joinsInfo } from "./joins.mjs";
 
 // The Needs-you total across every niche evaluates every video (the slowest thing Studio does). index.mjs keeps it
 // current (refreshed on file changes and job events, pushed to the page as "needs"); requests reuse that copy.
@@ -63,6 +69,46 @@ const testedSays = (n, w) => [...new Set(listJobs().filter((j) => j.command === 
 
 const MOTIONS = ["push-in", "pull-out", "pan-left", "pan-right", "rise", "fall"];
 
+/** The screen hook as thumbnail lines: capitals, the last word big (when short), the rest in lines of up to 13. */
+function hookLines(hook) {
+  const words = String(hook).toUpperCase().replace(/[.!?]+$/, "").split(/\s+/).filter(Boolean);
+  if (!words.length) return null;
+  const big = words.length > 1 && words[words.length - 1].length <= 8 ? words.pop() : null;
+  const rows = [];
+  for (const w of words) {
+    if (rows.length && (rows[rows.length - 1] + " " + w).length <= 13) rows[rows.length - 1] += " " + w;
+    else rows.push(w);
+  }
+  return [...rows, ...(big ? [`*${big}*`] : [])].join("|");
+}
+
+/**
+ * What the thumbnails start from in Studio (owner, 2026-12-18: "the name the pipeline decides, I can change it"):
+ * the words and painting from the kit's THUMBNAIL note (either wording: 'Text "A|*B*"' or 'screen hook "A|*B*"',
+ * 'scene 4' or 'painting 1'), else the script's ## Screen hook and painting 1; and the style and colours
+ * make_thumbnail.py would pick (config thumbnail.byMythology by the video's mythology, else thumbnail.style;
+ * thumbnail.palette, else gold-silver).
+ */
+function thumbDefaults(n, slug, details, cfg, sb, voiced) {
+  const note = (String(details ?? "").match(/THUMBNAILS?\b[^:]*:([\s\S]*?)(?:\n- [A-Z]|$)/) ?? [])[1] ?? "";
+  let lines = (note.match(/"([^"]*\|[^"]*)"/) ?? [])[1] ?? null;
+  if (!lines) {
+    const sc = exists(scriptRel(n, slug)) ? readText(scriptRel(n, slug)) : "";
+    const hook = (sc.match(/^## Screen hook\s*\r?\n+([^\r\n#]+)/m) ?? [])[1];
+    if (hook) lines = hookLines(hook.trim());
+  }
+  const all = paintings(slug).map((p) => p.path);
+  const num = (note.match(/(?:scene|painting)\s+(\d+)/i) ?? [])[1] ?? "1";
+  const painting = all.find((p) => new RegExp(`/scene-${num}-`).test(p)) ?? null;
+  const th = cfg?.thumbnail ?? {};
+  let myth = readJsonSafe(`${finalFor(slug)?.folder}/video.json`)?.mythology ?? null;
+  if (!myth) myth = (String(voiced?.audio?.music ?? sb?.audio?.music ?? "").match(/music-([a-z]+)-/) ?? [])[1] ?? null;
+  const by = th.byMythology ?? {};
+  const style = (myth && by[myth]) || by["*"] || th.style || "cinzel-gold";
+  const palette = th.palette ?? "gold-silver";
+  return { lines, painting, style, palette, mythology: myth };
+}
+
 function videoDetails(n, slug, live = false) {
   if (!listNiches().includes(n)) throw new HttpError(404, "no such niche");
   assertSlug(slug);
@@ -74,7 +120,7 @@ function videoDetails(n, slug, live = false) {
   const cfgV = v.legacy ? legacyView(info.cfg) : info.cfg;
   const st = v.status;
   const sc = exists(scriptRel(n, slug)) ? readScript(n, slug) : null;
-  const pron = pronunciations(n);
+  const pron = pronunciationsAll(n);   // shared by every niche (owner, 2026-12-19)
   const entryFor = (w) => Object.entries(pron).find(([k]) => k.toLowerCase() === w.toLowerCase())?.[1] ?? null;
   const sb = readJsonSafe(sbRel(slug));
   const voiced = readJsonSafe(voicedRel(slug));
@@ -93,6 +139,8 @@ function videoDetails(n, slug, live = false) {
       camera: videoFormat(info.cfg?.format, slug)?.camera ?? "drift",
       // camera-led takes (owner, 2026-12-16): one long take per two paintings; null = a clip per painting
       takes: v.legacy ? null : takesOf(videoFormat(info.cfg?.format, slug)),
+      // insert crops (owner, 2026-12-19; niche format.inserts): editable on clip scenes; null = not used in this niche
+      inserts: v.legacy ? null : videoFormat(info.cfg?.format, slug)?.inserts ?? null,
       // v3.0: no names gate; Studio applies the web check's high-confidence respellings in every niche
       // v3.0 videos always get the high-confidence respellings; videos made before v3.0 keep the niche's old choice
       namesAutoApprove: v.legacy ? info.cfg?.names?.autoApprove !== false : true,
@@ -106,6 +154,15 @@ function videoDetails(n, slug, live = false) {
     // v3.0: OpenArt credits spent on this video against the niche's hard cap
     // videos made before v3.0 have no credit cap (owner, 2026-12-08); their spend is still shown
     budget: budgetFor(n, slug, v.legacy ? null : info.cfg?.format?.budgetCredits ?? null),
+    // the take prompts as written for OpenArt (owner, 2026-12-21: shown on the Clips grid), by take name
+    takePrompts: (() => { const tf = readJsonSafe(TAKES_FILE(slug)); return tf?.takes ? Object.fromEntries(tf.takes.map((t) => [t.name, { prompt: t.prompt ?? null, seconds: t.seconds ?? null, references: t.references ?? [], hold: t.hold ?? null, made: tf.made ?? null }])) : null; })(),
+    // quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): plan, sheet, panels, clips; null when off
+    transitions: info.cfg?.format?.transitions ? { cfg: info.cfg.format.transitions, ...(transitionsInfo(slug) ?? { items: [], panels: [], sheet: null, appliedCount: 0 }) } : null,
+    // seamless joins (owner, 2026-12-21): the take check, the preview check and whether the joins are current
+    joins: (() => { try { return joinsInfo(slug); } catch { return null; } })(),
+    // ElevenLabs audio (owner, 2026-12-21): the take in use, whether it still matches the words, and the estimates
+    eleven: isEleven(n) ? (() => { const t = takeFor(slug); return { ...t, voiced: exists(voicedRel(slug)), voiceName: info.cfg?.tts?.voiceName ?? null,
+      narrationEstimate: Math.max(50, Math.ceil(t.chars * 0.55)), musicEstimate: 1050 }; })() : null,
     // v3.0: the per-video voice speed (Sound card); null = the niche's config speed
     voiceSettings: { speed: st.voice?.speed ?? null, configSpeed: info.cfg?.tts?.speed ?? null, voice: info.cfg?.tts?.voice ?? null },
     // v3.1 (owner, 2026-12-16): the measured spoken length against the cap; art waits for it. null for older videos
@@ -183,15 +240,11 @@ function videoDetails(n, slug, live = false) {
     final: fin ? {
       folder: fin.folder, versions: fin.versions, thumbs: fin.thumbs.map((t) => ({ path: t, mtime: mtime(t) })),
       details: details ? { path: fin.details, text: details, sections: parseUploadDetails(details) } : null,
+      // the first-comment options the owner picks from before approving the kit (owner, 2026-12-17)
+      comment: readCommentOptions(slug),
       // what the current thumbnails say and show, from the kit's THUMBNAIL note ("scene 1 ... Text "A|*B*""),
       // so "Remake thumbnails" starts from them (owner, 2026-12-12)
-      thumbNow: (() => {
-        const note = (String(details ?? "").match(/THUMBNAIL:([\s\S]*?)(?:\n- [A-Z]|$)/) ?? [])[1] ?? "";
-        const lines = (note.match(/Text\s+"([^"]+)"/) ?? [])[1] ?? null;
-        const scene = (note.match(/scene\s+(\d+)/i) ?? [])[1] ?? null;
-        const painting = scene ? paintings(slug).map((p) => p.path).find((p) => new RegExp(`/scene-${scene}-`).test(p)) ?? null : null;
-        return { lines, painting };
-      })(),
+      thumbNow: thumbDefaults(n, slug, details, info.cfg, sb, voiced),
     } : null,
     music: {
       nicheDefault: info.cfg?.music ? { file: info.cfg.music.file, volume: info.cfg.music.volume ?? 0.08, license: info.cfg.music.license ?? null } : null,
@@ -213,7 +266,10 @@ function videoDetails(n, slug, live = false) {
     lastRuns: {
       "check-dossier": last("check-dossier"), "check-script": last("check-script"), validate: last("validate"), voice: last("voice"),
       preview: last("preview"), final: last("final"), "pron-scan": last("pron-scan"), thumbs: last("thumbs"), depth: last("depth"),
+      joins: last("joins"), "sfx-vary": last("sfx-vary"), seekable: last("seekable"), rules: last("rules"),
     },
+    // fix runs from the cards (docs/prd-in-app-fixes.md): what each changed, its escalations, Undo
+    fixes: fixRecords(slug),
   };
 }
 
@@ -237,6 +293,27 @@ function library(n) {
       const cat = readJsonSafe(`art/wardrobes/${m}/catalog.json`);
       return cat ? { mythology: m, items: Object.entries(cat.items ?? {}).map(([id, it]) => ({ id, ref: `${m}/${id}`, ...it, paths: it.files.map((f) => `art/wardrobes/${m}/${f}`) })) } : null;
     }).filter(Boolean),
+    // the shared location library (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md): one sheet per recurring
+    // place, art/locations/<mythology>/catalog.json, with the videos whose plans are set there
+    locations: (() => {
+      const myths = exists("art/locations") ? listDir("art/locations", (d) => d.isDirectory()) : [];
+      if (!myths.length) return [];
+      const usedBy = new Map();
+      for (const f of listDir("storyboards", (d) => d.isFile()).filter((x) => /\.storyboard\.json$/.test(x) && !x.includes(".voiced."))) {
+        const sb = readJsonSafe(`storyboards/${f}`);
+        for (const s of sb?.scenes ?? []) {
+          const ref = s.visual?.plan?.location;
+          if (!ref) continue;
+          const set = usedBy.get(ref) ?? new Set();
+          set.add(sb.meta?.slug ?? f.replace(/\.storyboard\.json$/, ""));
+          usedBy.set(ref, set);
+        }
+      }
+      return myths.map((m) => {
+        const cat = readJsonSafe(`art/locations/${m}/catalog.json`);
+        return cat ? { mythology: m, places: Object.entries(cat.places ?? {}).map(([id, p]) => ({ id, ref: `${m}/${id}`, ...p, path: `art/locations/${m}/${p.file}`, preview: `art/locations/${m}/${p.preview ?? p.file}`, usedBy: [...(usedBy.get(`${m}/${id}`) ?? [])] })) } : null;
+      }).filter(Boolean);
+    })(),
     music: nicheMusicTracks(),
     videoMusic: videoMusicTracks(),
     niches: listNiches().map((x) => {
@@ -249,17 +326,20 @@ function library(n) {
     }),
     finalCut: { folders: finalFolders(), index: idx ? { headers: idx.headers, rows: idx.rows } : null },
     pronunciations: pronunciations(n),
+    // what the voice uses besides the niche's own: other niches' checked names, and where niches disagree
+    pronShared: pronunciationsAll(n),
     // each word's test clips (out/pronunciation/<niche>/<word>/), for Edit in Library > Pronunciations
     pronClips: Object.fromEntries(Object.keys(pronunciations(n)).map((w) => [w, pronunciationClips(n, w)])),
     // the niche's series tune and the tunes it can pick from (Library > Music; owner, 2026-11-28)
     seriesTune: (() => {
       const m = niche(n).cfg?.music;
       if (!m?.style || !MUSIC_STYLES[m.style]?.modes) return null;
-      const tracks = listDir(`niches/${n}/music`, (d) => d.isFile()).filter((f) => /\.wav$/i.test(f)).map((f) => {
-        const path = `niches/${n}/music/${f}`;
+      // every niche's tunes can be picked (owner, 2026-12-19: the Library is shared by all niches); this niche's first
+      const tracks = [n, ...listNiches().filter((x) => x !== n)].flatMap((tn) => listDir(`niches/${tn}/music`, (d) => d.isFile()).filter((f) => /\.wav$/i.test(f)).map((f) => {
+        const path = `niches/${tn}/music/${f}`;
         const side = readJsonSafe(path.replace(/\.wav$/i, ".json"));
-        return { path, file: f, mode: side?.mode ?? null, key: side?.key ?? null, bpm: side?.bpm ?? null, seconds: side?.seconds ?? null, seed: side?.seed ?? null, mtime: mtime(path) };
-      }).sort((x, y) => y.mtime - x.mtime);
+        return { path, file: f, niche: tn, mode: side?.mode ?? null, style: side?.style ?? null, licensed: !!side?.license, key: side?.key ?? null, bpm: side?.bpm ?? null, seconds: side?.seconds ?? null, seed: side?.seed ?? null, mtime: mtime(path) };
+      })).sort((x, y) => Number(y.niche === n) - Number(x.niche === n) || y.mtime - x.mtime);
       return { style: m.style, label: MUSIC_STYLES[m.style].label, modes: MUSIC_STYLES[m.style].modes, current: m.file, perVideo: m.perVideo !== false, tracks };
     })(),
     testRenders: testRenders(),
@@ -285,6 +365,12 @@ export async function handleApi(req, res, url, port) {
     if (bad) throw new HttpError(403, `write refused: ${bad}`);
   }
   const [a, b, c, d] = parts;
+  // a one-off wardrobe item the owner generated (owner, 2026-12-21): the image itself is the body, not JSON
+  if (method === "POST" && a === "wardrobe-upload" && b && c) {
+    const r = await wardrobeUpload(b, c, String(q.get("item") ?? ""), req);
+    broadcast("files", { paths: [r.upload, r.cut, `storyboards/${c}.storyboard.json`] });
+    return json(res, 200, r);
+  }
   const body = method === "POST" || method === "PUT" ? await readBody(req) : null;
 
   if (method === "GET") {
@@ -304,7 +390,12 @@ export async function handleApi(req, res, url, port) {
       for (const x of names) {
         const cap = niche(x).cfg?.format?.budgetCredits ?? null;
         // v3.0: each card carries its credits spent against the cap (budget bar)
-        cards.push(...board(x, jobsFor).map((c) => ({ ...c, budget: { spent: spentOn(c.slug), cap: c.legacy ? null : cap } })));
+        cards.push(...board(x, jobsFor).map((c) => {
+          // the last "Check against today's rules" (Board: Check every video)
+          const r = lastRun("rules", c.slug);
+          const rules = r ? { at: r.endedAt, errors: r.results?.error?.length ?? 0, warns: r.results?.warn?.length ?? 0, id: r.id } : null;
+          return { ...c, budget: { spent: spentOn(c.slug), cap: c.legacy ? null : cap }, rules };
+        }));
         backlogCards.push(...backlog(x).cards.map((c) => ({ ...c, niche: x })));
       }
       return json(res, 200, { niche: n, cards, backlog: backlogCards, needsYou: needsNow(), running: runningCount() });
@@ -312,19 +403,30 @@ export async function handleApi(req, res, url, port) {
     if (a === "video" && b && c) return json(res, 200, videoDetails(b, c, q.get("live") === "1"));
     if (a === "backlog" && b) {
       if (!listNiches().includes(b)) throw new HttpError(404, "no such niche");
-      const ideas = slugsIn(b).filter((s) => exists(ideaRel(b, s))).map((s) => ({ slug: s, path: ideaRel(b, s), text: readText(ideaRel(b, s)), hasScript: exists(scriptRel(b, s)) }));
+      // title (first heading), topic, series episode and whether work has begun, for the "Create next" list
+      const ideas = slugsIn(b).filter((s) => exists(ideaRel(b, s))).map((s) => {
+        const text = readText(ideaRel(b, s));
+        const line = (re) => text.match(re)?.[1]?.trim() ?? null;
+        const ep = line(/^-\s*Series:.*?\bepisode\s+(\d+)/im);
+        const rank = line(/^-\s*Rank:\s*(\d+)/im);
+        return {
+          slug: s, path: ideaRel(b, s), text, hasScript: exists(scriptRel(b, s)), hasSources: exists(dossierRel(b, s)),
+          title: line(/^#\s+(.+)$/m), topic: line(/^-\s*Topic:\s*(.+)$/im), episode: ep ? +ep : null, rank: rank ? +rank : null,
+          archived: readJsonSafe(`ideas/${b}/${s}.status.json`)?.archived === true,
+        };
+      });
       return json(res, 200, { ...backlog(b), worksheet: worksheet(b), ideas });
     }
     if (a === "library" && b) return json(res, 200, library(b));
     if (a === "uploaded" && !b) return json(res, 200, { videos: uploadedVideos() });
-    // v3.0 home: the week view (every video in progress, batched by the gate it waits at, credits vs cap)
-    if (a === "week" && !b) return json(res, 200, weekView(jobsFor, spentOn));
+    if (a === "youtube" && b && c) return json(res, 200, youtubePlan(b, c, ctx));
     if (a === "jobs" && !b) return json(res, 200, { jobs: listJobs() });
     if (a === "jobs" && b && c === "log") return json(res, 200, { log: readLog(b) });
     if (a === "jobs" && b) { const j = getJob(b); if (!j) throw new HttpError(404, "no such job"); return json(res, 200, j); }
     if (a === "file") return json(res, 200, readFileApi(q.get("path") ?? ""));
     if (a === "settings") return json(res, 200, getSettings());
     if (a === "credits") return json(res, 200, usage());
+    if (a === "proposals" && !b) return json(res, 200, { proposals: proposals() });
   }
   if (method === "PUT" && a === "file") return json(res, 200, await saveFile(body, ctx));
   if (method === "POST") {
@@ -342,9 +444,12 @@ export async function handleApi(req, res, url, port) {
       return json(res, 200, { id: j.id });
     }
     if (a === "uploaded" && b && c) return json(res, 200, markUploaded(b, c, body, ctx));
+    if (a === "thumb-preview" && !b) return json(res, 200, await thumbPreview(body));
+    if (a === "kit-comment" && b && c) { const r = pickComment(b, c, body); broadcast("files", { paths: [finalFor(c)?.details].filter(Boolean) }); return json(res, 200, r); }
     if (a === "results" && b && c) return json(res, 200, addResult(b, c, body, ctx));
     if (a === "voice-speed" && b && c) { const r = setVoiceSpeed(b, c, body); broadcast("files", { paths: [] }); return json(res, 200, r); }
     if (a === "storyboard-from-script" && b && c) { const r = updateStoryboardFromScript(b, c, body, ctx); broadcast("files", { paths: [`storyboards/${c}.storyboard.json`] }); return json(res, 200, r); }
+    if (a === "fix-undo" && b && c) { const r = undoFix(b, assertSlug(c), body?.job); broadcast("files", { paths: r.restored }); return json(res, 200, r); }
     if (a === "jobs" && !b) {
       if (!body?.command) throw new HttpError(400, "command required");
       const j = enqueue(String(body.command), body.args ?? {}, ctx);
@@ -361,7 +466,7 @@ export async function handleApi(req, res, url, port) {
 }
 
 // ---------- media (range-served, allowed folders only) ----------
-const MEDIA_ROOTS = ["FinalCut", "out", "art", "renderer/public/assets", "archive/renderer-assets", "renderer/public/sfx", "sfx-sources/candidates"];
+const MEDIA_ROOTS = ["ui/state/fix", "ui/state/thumbs", "FinalCut", "out", "art", "renderer/public/assets", "archive/renderer-assets", "renderer/public/sfx", "sfx-sources/candidates"];
 const MEDIA_TYPES = {
   ".mp4": "video/mp4", ".wav": "audio/wav", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".png": "image/png",
   ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",

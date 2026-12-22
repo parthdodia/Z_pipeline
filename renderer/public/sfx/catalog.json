@@ -2246,6 +2246,490 @@
       ],
       "license": "CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en): recording by Heigh-hoo, https://commons.wikimedia.org/wiki/File:25822_heigh-hoo_peace-bell-hiroshima.wav",
       "recorded": true
+    },
+    "wailing": {
+      "file": "sfx/wailing.wav",
+      "loop": true,
+      "seconds": 8.0,
+      "family": "wailing",
+      "loudness": -22.1,
+      "gain": 0.955,
+      "character": {
+        "brightness": 1947,
+        "motion": 1.8,
+        "low": 0.06,
+        "words": [
+          "mid",
+          "shifting"
+        ]
+      },
+      "what": "distant women wailing and keening in grief over an open field, many voices, no words (generated)",
+      "use": "mourning after a battle or a death; women grieving over the fallen",
+      "tags": [
+        "grief",
+        "mourning",
+        "battlefield",
+        "voices",
+        "women",
+        "dusk",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation es07fdZ7VjXnjm5pZ5Li, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "vulture-cry": {
+      "file": "sfx/vulture-cry.wav",
+      "loop": false,
+      "seconds": 2.6,
+      "family": "vulture-cry",
+      "loudness": -14.1,
+      "gain": 0.759,
+      "hit": 0.0,
+      "character": {
+        "brightness": 3048,
+        "motion": 2.7,
+        "low": 0.02,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "a vulture's harsh rasping cry overhead (generated)",
+      "use": "a carrion bird over a battlefield or the dead; an omen",
+      "tags": [
+        "bird",
+        "vulture",
+        "battlefield",
+        "omen",
+        "sky",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation zjdANApLyQUysyWpJKZf, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "iron-clash": {
+      "file": "sfx/iron-clash.wav",
+      "loop": false,
+      "seconds": 0.85,
+      "family": "iron-clash",
+      "loudness": -22.5,
+      "gain": 1.995,
+      "hit": 0.064,
+      "character": {
+        "brightness": 2852,
+        "motion": 0.0,
+        "low": 0.0,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "two heavy iron bars or clubs clashing, dull clang with a short ring (generated)",
+      "use": "clubs, maces or iron bars striking in a fight",
+      "tags": [
+        "metal",
+        "fight",
+        "club",
+        "mace",
+        "impact",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation fEfXeMrBiIBXPtIrcDYm, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "brawl": {
+      "file": "sfx/brawl.wav",
+      "loop": true,
+      "seconds": 8.0,
+      "family": "brawl",
+      "loudness": -22.1,
+      "gain": 0.955,
+      "character": {
+        "brightness": 2469,
+        "motion": 4.0,
+        "low": 0.04,
+        "words": [
+          "mid",
+          "surging"
+        ]
+      },
+      "what": "a chaotic brawl: shouts and grunts with no words, scuffling feet, blows, sea behind (generated)",
+      "use": "a crowd fighting hand to hand, a melee, men killing each other in confusion",
+      "tags": [
+        "fight",
+        "crowd",
+        "melee",
+        "shouts",
+        "shore",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation 2J06b1zUIoteSlP0PZNe, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "pot-shatter": {
+      "file": "sfx/pot-shatter.wav",
+      "loop": false,
+      "seconds": 0.9,
+      "family": "pot-shatter",
+      "loudness": -29.0,
+      "gain": 2.0,
+      "hit": 0.091,
+      "character": {
+        "brightness": 7229,
+        "motion": 0.0,
+        "low": 0.01,
+        "words": [
+          "bright"
+        ]
+      },
+      "what": "a large clay jar shattering on hard ground, shards and a splash (generated)",
+      "use": "a clay pot, jar or pitcher breaking; wine spilled",
+      "tags": [
+        "clay",
+        "pot",
+        "break",
+        "shatter",
+        "splash",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation zr3Ri8bdMZjKfHMx8XdZ, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "flood-surge": {
+      "file": "sfx/flood-surge.wav",
+      "loop": true,
+      "seconds": 8.0,
+      "family": "flood-surge",
+      "loudness": -22.3,
+      "gain": 0.977,
+      "character": {
+        "brightness": 2757,
+        "motion": 2.2,
+        "low": 0.17,
+        "words": [
+          "mid",
+          "shifting"
+        ]
+      },
+      "what": "a huge flood surging through a stone city, roaring torrent, waves on walls (generated)",
+      "use": "the sea or a flood pouring over a city, walls and streets",
+      "tags": [
+        "water",
+        "flood",
+        "sea",
+        "city",
+        "torrent",
+        "destruction",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation t3qJuaYuuJ5wJQqyiczk, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "elephant-trumpet": {
+      "file": "sfx/elephant-trumpet.wav",
+      "loop": false,
+      "seconds": 1.6,
+      "family": "elephant-trumpet",
+      "loudness": -13.9,
+      "gain": 0.741,
+      "hit": 0.0,
+      "character": {
+        "brightness": 1772,
+        "motion": 13.5,
+        "low": 0.0,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "an elephant trumpeting once in alarm, mid-distance (generated)",
+      "use": "an elephant calling: war elephants, a royal procession, alarm",
+      "tags": [
+        "animal",
+        "elephant",
+        "war",
+        "procession",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation dLkA51W8Yt9E2HA1LWir, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "cart-creak": {
+      "file": "sfx/cart-creak.wav",
+      "loop": true,
+      "seconds": 8.0,
+      "family": "cart-creak",
+      "loudness": -21.9,
+      "gain": 0.933,
+      "character": {
+        "brightness": 2306,
+        "motion": 3.6,
+        "low": 0.17,
+        "words": [
+          "mid",
+          "surging"
+        ]
+      },
+      "what": "bullock carts on a dirt road: creaking wheels, slow hooves, faint bells (generated)",
+      "use": "carts or wagons on a road: an exodus, a caravan, a journey",
+      "tags": [
+        "cart",
+        "wheels",
+        "road",
+        "journey",
+        "hooves",
+        "village",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation ZLDw2AXZxiWXIw1PlurY, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "wailing-2": {
+      "file": "sfx/wailing-2.wav",
+      "loop": true,
+      "seconds": 8.0,
+      "family": "wailing",
+      "loudness": -22.3,
+      "gain": 0.977,
+      "character": {
+        "brightness": 1852,
+        "motion": 3.2,
+        "low": 0.02,
+        "words": [
+          "mid",
+          "surging"
+        ]
+      },
+      "what": "distant women wailing and keening in grief over an open field, many voices, no words (generated)",
+      "use": "mourning after a battle or a death; women grieving over the fallen",
+      "tags": [
+        "grief",
+        "mourning",
+        "battlefield",
+        "voices",
+        "women",
+        "dusk",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation YvWYQubZF64HtyxGKEdq, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "vulture-cry-2": {
+      "file": "sfx/vulture-cry-2.wav",
+      "loop": false,
+      "seconds": 2.9,
+      "family": "vulture-cry",
+      "loudness": -14.5,
+      "gain": 0.794,
+      "hit": 0.043,
+      "character": {
+        "brightness": 3181,
+        "motion": 8.9,
+        "low": 0.0,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "a vulture's harsh rasping cry overhead (generated)",
+      "use": "a carrion bird over a battlefield or the dead; an omen",
+      "tags": [
+        "bird",
+        "vulture",
+        "battlefield",
+        "omen",
+        "sky",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation YEuANnoWNYxozKYFasV5, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "iron-clash-2": {
+      "file": "sfx/iron-clash-2.wav",
+      "loop": false,
+      "seconds": 1.05,
+      "family": "iron-clash",
+      "loudness": -21.3,
+      "gain": 1.738,
+      "hit": 0.043,
+      "character": {
+        "brightness": 4226,
+        "motion": 11.9,
+        "low": 0.0,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "two heavy iron bars or clubs clashing, dull clang with a short ring (generated)",
+      "use": "clubs, maces or iron bars striking in a fight",
+      "tags": [
+        "metal",
+        "fight",
+        "club",
+        "mace",
+        "impact",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation UiZPCJ2RC73ovQL08QVY, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "brawl-2": {
+      "file": "sfx/brawl-2.wav",
+      "loop": true,
+      "seconds": 8.0,
+      "family": "brawl",
+      "loudness": -22.0,
+      "gain": 0.944,
+      "character": {
+        "brightness": 2316,
+        "motion": 2.9,
+        "low": 0.01,
+        "words": [
+          "mid",
+          "shifting"
+        ]
+      },
+      "what": "a chaotic brawl: shouts and grunts with no words, scuffling feet, blows, sea behind (generated)",
+      "use": "a crowd fighting hand to hand, a melee, men killing each other in confusion",
+      "tags": [
+        "fight",
+        "crowd",
+        "melee",
+        "shouts",
+        "shore",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation gTFjk6hoHGn1G4bEkURp, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "pot-shatter-2": {
+      "file": "sfx/pot-shatter-2.wav",
+      "loop": false,
+      "seconds": 1.1,
+      "family": "pot-shatter",
+      "loudness": -27.3,
+      "gain": 2.0,
+      "hit": 0.0,
+      "character": {
+        "brightness": 5643,
+        "motion": 4.2,
+        "low": 0.1,
+        "words": [
+          "bright"
+        ]
+      },
+      "what": "a large clay jar shattering on hard ground, shards and a splash (generated)",
+      "use": "a clay pot, jar or pitcher breaking; wine spilled",
+      "tags": [
+        "clay",
+        "pot",
+        "break",
+        "shatter",
+        "splash",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation yk0M7VnSfpjBKK0704q6, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "flood-surge-2": {
+      "file": "sfx/flood-surge-2.wav",
+      "loop": true,
+      "seconds": 8.0,
+      "family": "flood-surge",
+      "loudness": -22.0,
+      "gain": 0.944,
+      "character": {
+        "brightness": 3084,
+        "motion": 1.5,
+        "low": 0.1,
+        "words": [
+          "mid",
+          "shifting"
+        ]
+      },
+      "what": "a huge flood surging through a stone city, roaring torrent, waves on walls (generated)",
+      "use": "the sea or a flood pouring over a city, walls and streets",
+      "tags": [
+        "water",
+        "flood",
+        "sea",
+        "city",
+        "torrent",
+        "destruction",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation sMjag7cbHxQuyihU4DKW, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "elephant-trumpet-2": {
+      "file": "sfx/elephant-trumpet-2.wav",
+      "loop": false,
+      "seconds": 1.4,
+      "family": "elephant-trumpet",
+      "loudness": -14.1,
+      "gain": 0.759,
+      "hit": 0.0,
+      "character": {
+        "brightness": 1908,
+        "motion": 10.7,
+        "low": 0.0,
+        "words": [
+          "mid"
+        ]
+      },
+      "what": "an elephant trumpeting once in alarm, mid-distance (generated)",
+      "use": "an elephant calling: war elephants, a royal procession, alarm",
+      "tags": [
+        "animal",
+        "elephant",
+        "war",
+        "procession",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation rnSU2jOKhfJZQ1SOVCxY, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
+    },
+    "cart-creak-2": {
+      "file": "sfx/cart-creak-2.wav",
+      "loop": true,
+      "seconds": 8.0,
+      "family": "cart-creak",
+      "loudness": -22.9,
+      "gain": 1.047,
+      "character": {
+        "brightness": 1117,
+        "motion": 5.6,
+        "low": 0.12,
+        "words": [
+          "dark",
+          "surging"
+        ]
+      },
+      "what": "bullock carts on a dirt road: creaking wheels, slow hooves, faint bells (generated)",
+      "use": "carts or wagons on a road: an exodus, a caravan, a journey",
+      "tags": [
+        "cart",
+        "wheels",
+        "road",
+        "journey",
+        "hooves",
+        "village",
+        "generated"
+      ],
+      "license": "Own generated sound: ElevenLabs Sound Effects (eleven_text_to_sound_v3), Creator plan, generation CMczFS0b4aPhGQaquzOG, approved by the owner 2026-12-21",
+      "recorded": true,
+      "generated": true
     }
   }
 }

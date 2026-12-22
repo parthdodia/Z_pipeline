@@ -1,0 +1,264 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Hesiod: The Doomsday Prophecy",
+    "slug": "iron-age",
+    "niche": "gods-doomsday",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0d0b0a",
+    "text": "#ece4d8",
+    "accent": "#e0662a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f2b544",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/iron-age/music-greek-score-s6107-53s-loop.wav",
+    "tts": {
+      "engine": "kokoro",
+      "voice": "af_nicole",
+      "speed": 1.1,
+      "lang": "en-us",
+      "align": "whisper"
+    },
+    "musicLoop": true,
+    "musicVolume": 0.1
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Babies are born with grey hair. Hesiod warns that Zeus will end us then.",
+      "durationSec": 6.8,
+      "source": "P1 (hook): the sign of the end is babies born with grey hair on their temples; Hesiod warns that Zeus will destroy this race of men when it comes — [S1 174-175, 180]",
+      "visual": {
+        "type": "painting",
+        "hook": "The prophet is among the doomed",
+        "title": "HESIOD",
+        "caption": "A GREEK POET",
+        "snap": {
+          "word": "end",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-newborn",
+          "brief": "The doom's sign at full strength, and the cover frame: the opener is a FACE. Camera very close on a newborn's face, filling the upper two thirds of the frame: a tiny wrinkled infant, eyes wide open and wet, grey-blue and unnaturally steady, brow furrowed like an old man's, and on both temples and the crown a fine down of SILVER-GREY hair, thin as frost: the sign Hesiod names. The newborn is swaddled to the chin in a coarse white linen cloth (the cloth that the loop's last bridge sweeps back across the lens) and cradled in the rough, work-reddened hands of a woman who is out of frame above: exactly two hands, five fingers each, entering from the bottom corners, nothing else of her shown. Behind the head, out of focus: the dark doorway of a low stone-and-thatch hut, one weak ember-orange hearth glow, and beyond it a near-black storm sky split by a single bone-white fork of lightning (Zeus's storm: he is not shown in person). Rain-wet dark stone, ash-grey light on the infant's skin, ember-orange only as a thin line along the doorway edge. The face and its eyes sit in the upper middle of the frame, clear of the bottom fifth, which holds only white linen and shadow. Fact: 'Zeus will destroy this race of mortal men also when they come to have grey hair on the temples at their birth' [S1 180]; Hesiod speaks as a man of the iron race [S1 174-175]. Design choices, flagged: the newborn's look, the hut, the woman's hands, the lightning (the text gives only the sign). Prophecy stays prophecy: the picture shows the sign Hesiod names, not an event in our world. Object rule: the swaddle stays wrapped; only breath, a blink, drifting rain and the flicker of the lightning move.",
+          "figures": [],
+          "clip": true,
+          "opener": "face",
+          "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "the newborn's wide grey eye fills the frame as the camera pushes in until the dark pupil is all there is",
+            "to": "the face of Aidos, a white-veiled goddess, turned back over her shoulder, her wet grey eyes looking down, large across the upper middle of the frame"
+          },
+          "animate": "Take 1, painting 1: the camera holds close on the infant's face in the same pose for the first second; the newborn only blinks and breathes, rain and lightning flicker behind. Then the camera pushes into the wide grey eye until the pupil fills the frame and a goddess's face turned back over her shoulder opens out of it (painting 2), no cut, one continuous shot."
+        }
+      }
+    },
+    {
+      "id": "goddesses",
+      "narration": "It ends with two goddesses in white leaving earth. It begins with a golden race, free of grief.",
+      "durationSec": 8.6,
+      "source": "P2 (re-hook): Aidos and Nemesis, wrapped in white robes, leave the wide-pathed earth to join the deathless gods; the gods first made a golden race that lived free from toil and grief — [S1 105-125, 200]",
+      "visual": {
+        "type": "painting",
+        "title": "AIDOS · NEMESIS",
+        "caption": "THE LAST TO LEAVE",
+        "snap": {
+          "word": "leaving",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-goddesses-leave",
+          "brief": "The leaving, with the beginning behind it. Camera looks up from a dark plain at two goddesses rising away from the earth, one above the other along a slanting line toward the upper right. Aidos (the match from the eye push: her face large across the upper middle of the frame, turned back over her shoulder, wet grey eyes looking down at the earth she is leaving, a young woman with a pale, grave, tender face and long straight dark-brown hair under a thin white veil) wears a long pleated cream-white chiton and draws a white veil about her; Nemesis, a little higher and further off, in a plain heavy white wool himation wrapped about her whole body (a taller, sterner woman with a strong straight face and hair bound up in a plain white wrap) rises with her head held high, looking up toward the gods, not back; both with 'sweet forms wrapped in white robes', bare feet leaving the ground, white cloth streaming below them, exactly two arms each. Their white is the only bright thing on the dark ash plain below: wide, bare, grey, with a few small stooped human figures and a cold hearth. Far behind and below them, on the horizon, a thin band of warm molten-gold light over a green, sunlit meadow where tiny golden-lit figures sit at a feast under no yoke of labour (the golden race at the beginning, a long way back), the one warm thing in the picture. The pale sky above them is bone-white, the white light the next bridge swells from. Faces above the bottom fifth, which holds only dark plain and mist. Fact: Aidos and Nemesis, 'with their sweet forms wrapped in white robes', go 'from the wide-pathed earth' to join the deathless gods and bitter sorrows are left for men [S1 200]; the gods made a first race, golden, who lived like gods, free from toil and grief [S1 105-120]. Design choices, flagged: both goddesses' faces, hair and build (not stated), the golden meadow as a distant band, the stooped human figures. Prophecy stays prophecy: told as what Hesiod foresees. Object rule: the cloth trails behind them with the wind; nobody stands on the plain's edge; only cloth, veil, hair and drifting ash move.",
+          "figures": [
+            "Aidos",
+            "Nemesis"
+          ],
+          "wear": {
+            "Aidos": [
+              "greek/chiton-cream-linen"
+            ],
+            "Nemesis": [
+              "himation-white-wool"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the white light of the sky they climb into swells until the whole frame is white",
+            "to": "a cold stone altar with its libation bowl overturned, large in the middle of the frame, lit by one bone-white flash"
+          },
+          "animate": "Take 1, painting 2: the camera lands on the goddesses and cranes up with them, brisk; they hardly move (veil and white cloth trailing, Aidos's wet eyes), the ash plain below drifts; same pose in the last second before the hand-over. Then the pale sky swells until the whole frame is white, which opens onto a cold altar with an overturned bowl (painting 3), no cut."
+        }
+      }
+    },
+    {
+      "id": "races",
+      "narration": "Silver men refuse the gods; Zeus puts them away. Their own hands destroy the bronze men.",
+      "durationSec": 7.7,
+      "source": "P3: the silver race will not sacrifice to or honour the gods and Zeus, angry, puts them away; the bronze men are destroyed by their own hands — [S1 125-155]",
+      "visual": {
+        "type": "painting",
+        "title": "SILVER AND BRONZE",
+        "caption": "THE SECOND AND THIRD RACES",
+        "snap": {
+          "word": "destroy",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-silver-bronze",
+          "brief": "Two ends in one frozen moment, at night. A cold stone altar of the gods stands in the lower middle of the frame (the match from the white flash: its libation bowl overturned and rolled on its side, the altar fire dead and grey, lit by one bone-white fork of lightning that cracks the black sky). Around it the SILVER race (design choice: men of full grown strength with pale, silvery, faintly shining skin and long straight silver-white hair, fine-featured and foolish, bare-chested in short grey kilts) turn their backs on the altar and jostle and shove one another, one man's foot on the fallen bowl, a smaller man knocked to the ground: sinning, wronging one another, 'nor would they serve the immortals, nor sacrifice'. The earth under their feet has begun to split in a black crack that runs from the altar across the ground, and the nearest silver men are already sinking waist-deep into it (Zeus, angry, 'put them away'); the lightning is his anger, he is not shown in person. Across the crack on the right the BRONZE race, huge, terrible and strong, in full bronze armour and bronze helmets with a round bronze shield each, locked in killing one another with bronze spears and swords on bare black ground (design choice for their look; the text gives bronze arms, houses and tools and 'arms which grew from their shoulders', here shown as mighty broad shoulders): the nearest bronze warrior swings his round bronze shield up to strike another, the shield large in the upper middle of the right half (the shape the next bridge fills the frame with). No iron anywhere. Every figure has exactly two arms. Faces and the shield above the bottom fifth, which holds only dark ground and the crack's edge. Fact: the silver race 'could not keep from sinning and from wronging one another, nor would they serve the immortals, nor sacrifice on the holy altars'; Zeus 'was angry and put them away' [S1 125-140]; the bronze men 'were destroyed by their own hands' [S1 150-155]. Design choices, flagged: the looks of both races, the altar, the crack as the way Zeus 'puts them away', both races in one picture (the script tells them in one paragraph). Restraint: no gore, silhouettes, steel and shadow. Object rule: the altar and the fallen bowl stay where they are; only the shoving men, the sinking men, the swung shield, dust and lightning move.",
+          "figures": [],
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "shape",
+            "from": "a round bronze shield swung up in a bronze warrior's fist fills the whole frame",
+            "to": "the round golden sun low over the shore of Ocean, the same circle, large in the middle of the frame"
+          },
+          "animate": "Take 2, painting 3: the camera arcs brisk and low from the altar toward the bronze warriors; the men hardly move (the shove, the sinking, one swinging shield), dust and lightning flicker; same pose in the first second. Then the swinging shield fills the whole frame, a round bronze disc, which becomes a round golden sun low over a bright sea shore (painting 4), no cut."
+        }
+      }
+    },
+    {
+      "id": "heroes",
+      "narration": "Heroes come next, nobler. Zeus gives some the islands of the blessed.",
+      "durationSec": 5.9,
+      "source": "P4 (the reversal): the fourth race is nobler and more righteous, the hero-men; to some of them Zeus gives a home at the ends of the earth, in the islands of the blessed — [S1 155-173]",
+      "visual": {
+        "type": "painting",
+        "title": "THE HEROES",
+        "caption": "THE ISLANDS OF THE BLESSED",
+        "snap": {
+          "word": "gives",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-heroes-isles",
+          "brief": "The reversal: the one bright thing in the story. Warm gold at dusk on a green island shore at the ends of the earth, beside a calm, deep-swirling sea (Ocean). The round golden sun hangs low and large over the water in the upper middle of the frame (the match from the shield bridge: the same circle). Below it on the grass above the beach stand the hero-men, a god-like race, tall, upright and calm, in plain bronze-bright greaves and short white tunics, laying down their spears and shields on the grass, helmets off, faces lifted, weary and healed, a dozen of them in a loose line (design choice for their look and their number; the text gives only 'a god-like race of hero-men'); they are the lucky 'others', the ones war did not take (the war dead are not shown). Around them fruit trees heavy with honey-sweet golden fruit and ripe grain, fields of it behind. A broad shaft of warm light breaks through a parted storm cloud high in the sky above the sun and falls on them: Zeus's gift, his hand never shown. Exactly two arms each. Faces above the bottom fifth, which holds only grass, fruit-laden branches and the edge of the sand. Fact: the fourth race 'nobler and more righteous, a god-like race of hero-men who are called demi-gods'; war destroyed a part of them at Thebes and at Troy, but to the others Zeus 'gave a living and an abode apart from men' at the ends of earth, where they live 'untouched by sorrow in the islands of the blessed along the shore of deep-swirling Ocean' and the earth bears honey-sweet fruit thrice a year [S1 155-173]. Design choices, flagged: the heroes' look, their number, the laid-down weapons (the text gives none), the shaft of light. Object rule: spears and shields lie where they are laid; only grass, branches, sea swell and the shaft of light move.",
+          "figures": [],
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "a great wave of Ocean rises and fills the whole frame with white spray",
+            "to": "Zeus's storm-grey face and raised right hand in a heavy cloud ceiling, large across the upper half of the frame"
+          },
+          "animate": "Take 2, painting 4: the camera lands on the shore and tracks right to left past the heroes, who hardly move (a breath, a lowered spear, a head lifting), the sea swell and branches stir, the shaft of light holds; same pose in the last second. Then a great wave of Ocean rises and fills the frame with white spray, which clears onto a heavy cloud ceiling and Zeus's stern face (painting 5), no cut."
+        }
+      }
+    },
+    {
+      "id": "iron",
+      "narration": "Zeus makes a fifth race, of iron: men who never rest from sorrow.",
+      "durationSec": 6.4,
+      "source": "P5: Zeus makes a fifth race, a race of iron, men who never rest from labour and sorrow by day or from perishing by night — [S1 169c-169d, 174-175]",
+      "visual": {
+        "type": "painting",
+        "title": "ZEUS",
+        "caption": "SON OF CRONOS",
+        "snap": {
+          "word": "makes",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-iron-race",
+          "brief": "The fifth race at its labour, under its maker. In the upper half of the frame Zeus fills a bank of heavy storm cloud at colossal scale, head and shoulders in three-quarter view, as on his sheet (reddish-bronze skin, wild storm-grey and silver hair and beard, heavy brows, no crown, one dark-iron arm band, deep storm-blue himation); his face is turned down toward the earth, grave and severe, his right hand raised palm-down over the plain as if setting something down, the thunderbolt hanging dimmed and low in his left (the match from the wave bridge: his storm-grey face and raised hand large in the cloud ceiling). Below him a vast grey plain of broken rock under a smoke-brown dusk, and on it the IRON race (design choice for their look: gaunt, soot-grey, rough-bearded men and women in coarse dark undyed wool, no gold, no bronze) at their work, none resting: men bent double hauling a sled of black stone by ropes over their shoulders, a woman carrying a heavy water jar and a child, a man swinging a dark iron pick at rock, a long dark line of them, tiny at the horizon, all in the same stoop. Dark iron tools only (picks, hoes, a sickle): the first age with 'black iron'. Their faces are tired and grey, 'never rest from labor and sorrow by day, and from perishing by night'; a thin ember-orange line of dusk on the far horizon is the only warmth. Exactly two arms each. Zeus's face and the first workers above the bottom fifth, which holds only broken rock and dust. Fact: Zeus (son of Cronos, 'the Father') 'made yet another' race [S1 155]; 'now truly is a race of iron, and men never rest from labor and sorrow by day, and from perishing by night' [S1 174-175]. Design choices, flagged: Zeus's gesture and scale (the text gives no method of making), the iron men's look, the plain, the tools. Version: Hesiod's own five races, not Ovid's four ages. Object rule: the sled stays on the ground and moves only as the men haul it; the pick moves in the man's hands; the thunderbolt stays dimmed in Zeus's hand; only dust, smoke, cloud and the haulers move.",
+          "figures": [
+            "Zeus"
+          ],
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "a gust of grey ash and grit blown across the plain fills the whole frame",
+            "to": "Hesiod's weathered face and one raised open hand, large across the upper middle of the frame, grey dust on his skin"
+          },
+          "animate": "Take 3, painting 5: the camera cranes down from Zeus's face in the cloud toward the plain, brisk; Zeus is almost still (his lips, his dimmed bolt), the line of workers inches forward, dust and smoke drift; same pose in the first second. Then a gust of grey ash sweeps across the plain and fills the whole frame, which clears onto a weathered poet's face and raised hand (painting 6), no cut."
+        }
+      }
+    },
+    {
+      "id": "poet",
+      "narration": "Hesiod is one of them. He wishes he had died before, or been born after.",
+      "durationSec": 7.3,
+      "source": "P6 (send line): Hesiod speaks as a man of the iron race and wishes he had died before or been born after — [S1 174-175]",
+      "visual": {
+        "type": "painting",
+        "title": "THE IRON RACE",
+        "caption": "HESIOD'S OWN RACE",
+        "snap": {
+          "word": "wishes",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-hesiod-wish",
+          "brief": "The poet counts himself among the doomed. Camera low and close on Hesiod (the match from the ash bridge: his weathered face and raised open hand large across the upper middle of the frame). He stands in the stony field at dusk with grey dust on his skin, a lean sun-weathered man of about fifty with a long thin face, deep lines at the eyes and brow, straight chestnut-brown hair tied at the nape and a short stubbled beard, dark brown eyes (no grey in his hair: the grey hair is the sign, not his), wrung out by labour. He has stopped digging: his left hand grips the haft of a plain iron mattock, its dark iron head on the ground at his feet; his right hand is raised open toward the heavy sky, his head thrown back, his mouth open on the wish, tears or sweat on his face, the whole body of a man asking that it had been otherwise. Behind him, small and out of focus, other iron-race men and women bent at the same labour in the dusk, none looking up. Smoke-brown dusk, a cold bone-white rim light on his face from a gap in the cloud, ember-orange only as a thin line at the horizon. Exactly two arms. His face and raised hand above the bottom fifth, which holds only stony ground and the mattock's haft. Fact: 'would that I were not among the men of the fifth generation, but either had died before or been born afterwards' [S1 174-175]; Hesiod is the speaker, a man of the iron race. Design choices, flagged: Hesiod's looks and age (not stated; his date is not on the fact sheet and is not given), the mattock and the field (the text gives only 'labor and sorrow'). Object rule: the mattock rests with its head on the ground in his left hand; it does not swing or float; only his raised hand, breath, hair, dust and the far workers move.",
+          "figures": [
+            "Hesiod"
+          ],
+          "wear": {
+            "Hesiod": [
+              "greek/tunic-coarse-grey-brown",
+              "greek/belt-leather"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "swing",
+            "from": "the dark iron head of Hesiod's mattock swings across the lens like a wipe, then clears",
+            "to": "a plain dark iron knife in a brother's clenched fist, large in the upper middle of the frame"
+          },
+          "animate": "Take 3, painting 6: the camera pushes in on Hesiod's face and raised hand, brisk, which hardly move (lips on the wish, a breath, his hair, drifting dust); same pose in the last second. Then the mattock's dark iron head swings across the lens like a wipe and clears onto a brother's fist holding an iron knife in a firelit doorway (painting 7), no cut."
+        }
+      }
+    },
+    {
+      "id": "sign",
+      "narration": "Brother will not be dear to brother. The goddesses leave. No help against evil remains. The sign is this:",
+      "durationSec": 9.1,
+      "source": "P7 (payoff and loop): brother will not be dear to brother; Aidos and Nemesis leave the earth and there will be no help against evil; the sign runs into the hook — [S1 180, 200]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "leave",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-brothers-sign",
+          "brief": "The last help goes, and the sign comes round. Night in a low stone doorway of a poor house, lit only by the ember-orange of a dying hearth inside. In the foreground, face to face in the doorway, two brothers (design choice: two lean men of about thirty in coarse dark wool, alike in build and brow but not twins, one with a short black beard, one clean-shaven with a scar across the brow) who 'will not be dear' to each other: the bearded one's clenched fist holds a plain dark iron knife raised at his waist (the match from the swing bridge: the knife and fist large in the upper middle of the left half), the other has his open hand up between them and his other hand on the back of a stool, both mouths open in a hard word, nobody struck yet (restraint: the moment before). Beyond them, out in the black sky above the house roof, the two goddesses of the second painting, much smaller now and far away, rising out of the dark into the bone-white cloud: Aidos in her pleated cream-white chiton and veil, Nemesis in her heavy white wool himation, white cloth trailing, the last bright thing in the picture, already leaving; the sky behind them is darker and emptier than in painting 2, and below them the earth shows no hearth but this one. A long white robe-end trails down toward the lens from the highest goddess (the cloth the loop's last bridge sweeps across the lens). Exactly two arms each. Faces and the knife above the bottom fifth, which holds only the threshold stone and shadow. Fact: 'nor will brother be dear to brother as aforetime' [S1 180]; Aidos and Nemesis 'will go from the wide-pathed earth and forsake mankind', 'and there will be no help against evil' [S1 200]. Design choices, flagged: the brothers' looks, the doorway, the knife (the text names only the broken bond), the goddesses seen small and far, that this picture holds both lines. Prophecy stays prophecy: told as Hesiod's foreseeing. Object rule: the knife stays in his fist and does not rise or fly; only the hearth's glow, the trailing cloth, drifting ash and the speakers' mouths move. This is the picture the video loops back from; the next opener is the newborn's face.",
+          "figures": [
+            "Aidos",
+            "Nemesis"
+          ],
+          "wear": {
+            "Aidos": [
+              "greek/chiton-cream-linen"
+            ],
+            "Nemesis": [
+              "himation-white-wool"
+            ]
+          },
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "darken",
+          "bridge": {
+            "kind": "cloth",
+            "from": "the long white trailing robe of the leaving goddess sweeps across the lens edge to edge, then clears",
+            "to": "the white linen swaddling cloth, large across the whole frame, folding away from a newborn's temple where fine silver-grey hair shows"
+          },
+          "animate": "Take 4, painting 7 (a take of its own): the camera tracks brisk along the threshold from the knife up toward the sky, the brothers almost still, the goddesses rising smaller in the dark; same pose in the first second. Only in the last second a white robe-end sweeps across the lens edge to edge and clears onto the newborn's face: painting 1 (the loop), ending on the white."
+        }
+      }
+    }
+  ]
+}

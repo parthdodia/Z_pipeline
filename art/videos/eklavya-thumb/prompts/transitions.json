@@ -1,0 +1,92 @@
+{
+  "made": "2026-12-21T18:00:00Z",
+  "note": "Eklavya pilot of the quick transitions (docs/prd-quick-transitions.md, approved 2026-12-21). Only the three joins between takes; the hand-overs inside each take and the loop stay continuous. Facts: Ganguli 1.134.8 (he goes into the forest), 1.134.9 (the princes set out in their cars; the dog wanders alone), 1.134.10 (the dog, pierced, came back to the Pandavas). Flag: the text never names the blade Eklavya uses (1.134.14 'cutting off without ado his right thumb'); the knife on the stone is a design choice, already in the approved painting 6.",
+  "settings": {
+    "sheet": {
+      "model": "GPT Image 2.5 Flare",
+      "mode": "image2image",
+      "aspectRatio": "4:5",
+      "resolution": "4k",
+      "quality": "medium",
+      "format": "png"
+    },
+    "clip": {
+      "model": "vivix-w1",
+      "mode": "image2video",
+      "seconds": 5,
+      "resolution": "720p",
+      "aspectRatio": "9:16"
+    }
+  },
+  "sheet": {
+    "prompt": "One image: a storyboard sheet of SIX tall vertical 9:16 panels in a 3-column by 2-row grid, separated by thin solid black gutters, no text, no numbers, no borders other than the black gutters. Each panel is a finished painting in exactly the style of the reference images: warm hand-painted ancient Indian epic illustration, rich ochre, red-earth and forest-green palette, soft golden light, visible brushwork. NO people's faces in any panel; no hands, no blood, no wounds.\nPanel 1 (top left): looking straight down from high above at a sunlit sandy training yard beside a pillared palace with red pennants, archery targets at the edge, a few tiny figures far below seen only as small shapes; the camera is rising.\nPanel 2 (top middle): a high view over the palace rooftops and red pennants at the edge of the frame, beyond them a vast dark-green forest canopy under a golden dawn sky with mist lying in the treetops.\nPanel 3 (top right): a low ground-level view straight along a red-earth forest path between tall trees, a cloud of dust and fallen leaves hanging in the air, far down the path a small tawny dog running away from the viewer, sunbeams slanting through the trees.\nPanel 4 (bottom left): a very low view just above a red-earth forest path, fresh paw prints and scattered fallen leaves in the dust, dust drifting in shafts of sunlight, the path leading away into the forest.\nPanel 5 (bottom middle): looking straight down at a flat grey stone on the forest floor, a small plain bronze knife lying still on it, dry leaves scattered on the stone and the red earth around it, warm late-afternoon light.\nPanel 6 (bottom right): a low side view of the same flat grey stone with the small bronze knife lying still on it, the forest behind glowing amber at sunset, a few leaves drifting down through the light.",
+    "references": [
+      {
+        "image": "art/videos/eklavya-thumb/scene-2-refused.png"
+      },
+      {
+        "image": "art/videos/eklavya-thumb/scene-3-clay.png"
+      },
+      {
+        "image": "art/videos/eklavya-thumb/scene-4-dog-v2.png"
+      },
+      {
+        "image": "art/videos/eklavya-thumb/scene-5-drona-goes.png"
+      },
+      {
+        "image": "art/videos/eklavya-thumb/scene-6-fee.png"
+      },
+      {
+        "image": "art/videos/eklavya-thumb/scene-7-after.png"
+      }
+    ],
+    "file": "art/videos/eklavya-thumb/transitions/sheet-v1.png"
+  },
+  "transitions": [
+    {
+      "name": "transition-refused",
+      "after": "refused",
+      "next": "clay",
+      "options": [
+        1,
+        2
+      ],
+      "panel": "art/videos/eklavya-thumb/transitions/sheet-v1-panel-1.png",
+      "endFrame": "art/videos/eklavya-thumb/transitions/end-refused.png",
+      "motion": "overhead lift out of Drona's yard, over the canopy, dropping into the dawn forest",
+      "reason": "the place changes: refused at the palace, he goes into the forest alone (1.134.8)",
+      "sfx": "whoosh",
+      "prompt": "Drona has refused to teach the Nishada prince Eklavya, who touches his feet with bent head and goes away into the forest; there he will make a clay image of Drona and practise before it. The camera rises fast from high above the sandy palace training yard, sweeps forward over the palace rooftops and red pennants, races over the dark-green forest canopy in golden dawn light with mist in the treetops, then dives down through the leaves into a forest clearing and settles exactly on the final frame: the clay image of Drona on its stone at the left, the young archer drawing his bow on the red-earth path. The camera never stops moving until it lands. Pennants and leaves stir in the wind, mist drifts, birds may rise from the canopy. No new people, no faces close up; the clay image stays still on its stone, the bow and arrows stay where they are painted. Keep the painted look of the frames."
+    },
+    {
+      "name": "transition-dog",
+      "after": "dog",
+      "next": "pupil",
+      "options": [
+        3,
+        4
+      ],
+      "panel": "art/videos/eklavya-thumb/transitions/sheet-v1-panel-4.png",
+      "endFrame": "art/videos/eklavya-thumb/transitions/end-dog.png",
+      "motion": "ground level along the path: the dog's dust trail racing back toward the princes",
+      "reason": "the dog runs back to the princes, who come looking for the archer (1.134.10)",
+      "sfx": "whoosh-4",
+      "prompt": "The hunting dog of the Kuru and Pandava princes has barked at Eklavya, and seven of his arrows have filled its mouth before it could shut it. The dog runs back to the princes, who are filled with wonder and set out to find the unknown archer. The camera races low along the red-earth forest path just above the ground, over the fresh paw prints and through the dust and fallen leaves the running dog has kicked up, then rushes forward between the tall trees and rises to land exactly on the final frame: Arjuna and Drona walking toward the viewer on the forest path. The camera never stops moving until it lands. Dust hangs and drifts in the sunbeams, leaves tumble along the path, branches sway. No new people; no faces close up; nothing floats on its own. Keep the painted look of the frames."
+    },
+    {
+      "name": "transition-fee",
+      "after": "fee",
+      "next": "thumb",
+      "options": [
+        5,
+        6
+      ],
+      "panel": "art/videos/eklavya-thumb/transitions/sheet-v1-panel-6.png",
+      "endFrame": "art/videos/eklavya-thumb/transitions/end-fee.png",
+      "motion": "the knife at rest on the empty stone from overhead, leaves falling, dusk light passing",
+      "reason": "a breath before the payoff: Drona has asked for the right thumb; time passes, the deed is never shown",
+      "sfx": null,
+      "prompt": "Drona has asked Eklavya for his right thumb as his teacher's fee, and Eklavya, gratified, has said that nothing is too much. The small bronze knife lies still on the flat grey stone on the forest floor; it does not move at all, nobody touches it. Dry leaves drift down and settle around it, the warm light slides across the stone and turns from gold to deep amber as the sun sets. The camera glides down and around the stone, then rises past the trees and lands exactly on the final frame: Arjuna standing in the dusk forest, smiling. The camera never stops moving until it lands. No hands, no thumb, no blood, no wound, no new people. Keep the painted look of the frames."
+    }
+  ]
+}

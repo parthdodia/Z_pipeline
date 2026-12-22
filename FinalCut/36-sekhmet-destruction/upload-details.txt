@@ -1,0 +1,105 @@
+THE LORE SCROLL - VIDEO 36: RA'S EYE (The Gods' Doomsday series)
+Video file: sekhmet-destruction-v1.mp4 (this folder; 1080x1920; 52.5 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- Length is the sum of the voiced storyboard's scene durations (52.5 s, from the voice report). Check it against the upload screen. I did not open the MP4.
+- Every fact below comes from the approved fact sheet (`sekhmet-destruction.sources.md`), one source only: "The Legend of the Destruction of Mankind",
+  E. A. Wallis Budge, Legends of the Gods: The Egyptian Texts (1912), 3.1.1-3.1.14, Project Gutenberg #9411. The fact sheet is one page; I did not open the
+  full passages for this kit, so the retelling stays inside what the sheet says.
+- NAMES: the kit follows Budge and the video: the goddess is "she" and "the goddess", and Hathor is named only where the text names her (the Eye goes out
+  "in the form of Hathor"; the festival of Hathor). The kit never says Hathor, Sekhet and Amit are one goddess (the fact sheet says Budge does not), and the
+  words red or ochre are not used (the text never gives the beer's colour).
+- TAGS - YOUR CALL: the tags include "Sekhmet" because it is the name people search for and the backlog's working title, but it is not Budge's spelling and
+  is not in the fact sheet. Delete it from the Tags box if you want the kit to stay strictly with the text. It is not in the title or either description.
+- THUMBNAILS (retention kit): the vertical one is the video's first frame, painting 1 (the burning Eye over a raised hand and the Nile valley), with the
+  screen hook "DOOMSDAY,|STOPPED BY|*BEER*" in the Egyptian carved lettering, gold and silver. The 16:9 one is the same picture and words on the navy panel.
+  Honest flag: on the vertical the words sit over the fingers of the raised hand, so the fingertips peek out behind the first line; the Eye, the hand's
+  wrist and the burning sky stay clear. The words are the approved screen hook, so I kept them rather than shift the picture.
+- TITLE: the hook as a question in fresh words (38 characters, the point in the first ~40, what a Short shows). The approved series title
+  "Ra's Eye: The Doomsday Goddess" is the first alternative if you prefer it.
+- COMMENT CHOICE: "Would you have sent the Eye, as Nu advised, or borne the grumbling?" Both sides are on the fact sheet (story 8: Ra says he must protect men
+  and women against her; story 9: the goddess drinks, is calmed and gives them no more attention). It is the third line of the Instagram caption, the last
+  line of the YouTube description before its hashtags, and the pinned comment (pin it yourself after uploading, on YouTube and Instagram).
+  Other options (6 in 6 ending styles, each with its fact-sheet lines) are in comment-options.json; pick one in Studio's Upload kit card before approving.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll, #Doomsday, #EgyptianDoomsday and #TheGodsDoomsday inside). The YouTube description has 3, as the retention kit
+  asks; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule), on the YouTube and Instagram title lines. Say if you would rather have the
+  eye 👁 or a flame 🔥 on both.
+- CHANNEL LINE: "| The Lore Scroll" on the YouTube title line as on the other kits. If this series goes out under its own name, change that phrase.
+- FILM LINK: none. Ra's Eye is an Egyptian episode and not in the niche's `filmLink.episodes` (Norse episodes only), so the kit never names the film.
+- The closing quote is the fact sheet's quote (Budge 3.1.8), Ra's own words over the beer. It is in the script's Quote section but is not spoken in the
+  video; the video's last words ("It begins when") lead back into its first line (the loop), so they are not quoted.
+- VOICE: the voice report flags words to listen to before uploading. Scene 3: "Nu" heard as "New" and "Hathor's" as "Hather's". Scene 5: "Maidservants"
+  heard as "made servants" and "mandrakes" as "mandrix". Scene 8: "Hathor's" again as "Hather's". Scene 2: "seven thousand" heard as "7,000" (probably a
+  Whisper reading, not the voice). Captions show the script's words either way. "Hathor" and "Nu" are not yet approved pronunciations (names.json has
+  "hath-or" at medium confidence); I did not approve anything, you can in Studio. "Ra" ("raa") is approved.
+- MUSIC: the video's own score (Egyptian style, composed in code by us; the sidecar has no `credit`, so no credit line is needed).
+- KIT OPTIONS (owner; niche config `publish`): no lore description (Shorts viewers rarely open it); the Instagram caption opens on a one-line hook.
+- The YouTube description and the Instagram caption are retold in fresh words from the fact sheet; `node scripts/publish/check_kit.mjs` was run on
+  this file (result in the run summary).
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (38 characters; the hook as a question, point in the first 40)
+What Could Stop the Sun God's Own Eye?
+
+Alternatives
+- Ra's Eye: The Doomsday Goddess   (the approved series title)
+- Why Did the Sun God Flood the Meadows With Beer?   (the script's third title option)
+- How Did Beer Stop a Doomsday Goddess?   (matches the thumbnail's angle)
+
+DESCRIPTION
+📜 Ra's Eye — The Doomsday Goddess | The Lore Scroll
+
+Lore:
+Ra is remembered as the self-created king of gods and men, so it is startling that an Egyptian text has him turn his power on his own subjects. Yet what's often overlooked is how the story ends: not with a last battle, but with a brewing, and a festival whose beer the text traces back to it.
+
+The old king hears his people grumbling that his bones have turned to silver, his limbs to gold and his hair to lapis-lazuli. He calls his Eye and the gods into a secret council, and Nu advises him to let the Eye loose on those who spoke against him, who have already fled to the mountains. She goes out in the form of Hathor and kills them there. When Ra summons her home, she tells him the mastery over men was sweet, and by night she wades through their blood. So Ra has runners fetch mandrakes from Abu, and his maidservants brew beer from them with some of the dead's blood, seven thousand vessels in all. Under cover of darkness it is poured over the fields where she did her killing, until the meadows of the Four Heavens lie flooded. At dawn she finds it, is delighted, drinks until she is drunk and loses all interest in men and women. Ra welcomes her with "Come in peace" and decrees that sleep-giving beer be made for her at each sacred season, which is how the text accounts for the beer at the festival of Hathor.
+
+"It is good, it is good, nevertheless I must protect men and women against her." (Ra, over the beer; Budge 3.1.8)
+
+📜 Sources: "The Legend of the Destruction of Mankind", in E. A. Wallis Budge, Legends of the Gods: The Egyptian Texts (1912).
+
+Would you have sent the Eye, as Nu advised, or borne the grumbling?
+
+#EgyptianMythology #Ra #TheGodsDoomsday
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Ra's Eye, Eye of Ra, Ra and Hathor, Destruction of Mankind, Sekhmet, Egyptian mythology, Egyptian doomsday, Ancient Egypt, Legends of the Gods, The Gods' Doomsday, Doomsday, doomsday myth, end of the world myth, festival of Hathor, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Would you have sent the Eye, as Nu advised, or borne the grumbling?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: The Gods' Doomsday (if you keep one)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+How do you stop a goddess when the sun god himself unleashed her on humanity?
+
+📜 Ra's Eye — The Doomsday Goddess
+
+Would you have sent the Eye, as Nu advised, or borne the grumbling?
+
+In an Egyptian text, an aging Ra answers his people's grumbling by sending his Eye against them, and the goddess who goes out will not stop when he calls. So the maidservants brew beer from mandrakes and some of the victims' blood, seven thousand vessels in all, and Ra has it poured across the meadows by night. At dawn she drinks, grows drunk and loses interest in mankind, and Ra welcomes her in peace. That, the text says, is how beer came to belong to Hathor's festival.
+
+"It is good, it is good, nevertheless I must protect men and women against her." (Budge 3.1.8)
+
+📜 Budge, Legends of the Gods (1912).
+
+#EgyptianMythology #TheGodsDoomsday #Doomsday #EgyptianDoomsday #Ra #Hathor #AncientEgypt #TheLoreScroll

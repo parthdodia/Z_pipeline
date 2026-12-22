@@ -80,6 +80,9 @@
       "approvedAt": "2026-12-17T17:15:44.787Z",
       "hash": "sha1:787e1b91424718a311e923b522776d9c683fba69",
       "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-19T19:16:33.042Z"
     }
   },
   "history": [
@@ -247,6 +250,41 @@
       "at": "2026-12-17T17:15:44.789Z",
       "event": "preview approved (music at 0.1)",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-18T18:28:49.167Z",
+      "event": "Claude publish run ok ($0.78), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-18T18:35:09.594Z",
+      "event": "first comment picked: \"Loki steered the blow that killed Balder, and the gods bound him with a son's entrails. Who was right?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-19T19:16:33.049Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-19T19:16:44.851Z",
+      "event": "marked uploaded 2026-12-18",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-19T19:16:44.913Z",
+      "event": "cleaned up after upload: 47 files, 214 MB (previews, renderer assets)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-19T19:16:47.246Z",
+      "event": "marked uploaded 2026-12-18",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-19T19:16:47.248Z",
+      "event": "cleaned up after upload: 0 files, 0 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -255,7 +293,8 @@
     "names": "1a03d5c9-39da-45b8-a835-57683757f25d",
     "storyboard": "9799c4ca-1d9d-42da-9118-8a7589b975bd",
     "art": "e1ad4b2d-839a-40d6-bac7-efe88565351b",
-    "fill": "e6794ffd-056f-448d-a510-5c6bc54b349a"
+    "fill": "e6794ffd-056f-448d-a510-5c6bc54b349a",
+    "publish": "86d843cc-b5b9-4cff-86d4-3df92fad9182"
   },
   "music": {
     "style": "norse",
@@ -266,5 +305,10 @@
   },
   "credits": {
     "spent": 960
+  },
+  "uploaded": {
+    "date": "2026-12-18",
+    "youtube": "https://youtube.com/shorts/yRIgFOt3dEw",
+    "instagram": "https://www.instagram.com/p/DhHbA9qzRP0/"
   }
 }

@@ -67,6 +67,9 @@
       "approvedAt": "2026-12-17T16:39:14.869Z",
       "hash": "sha1:85b174a918f4e5e26c4bbd4531409df4b8d0d264",
       "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-18T03:06:57.182Z"
     }
   },
   "history": [
@@ -314,6 +317,21 @@
       "at": "2026-12-18T03:03:37.264Z",
       "event": "Claude publish run ok ($0.65), claude-sonnet-5-5",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-18T03:06:57.182Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-18T03:09:29.372Z",
+      "event": "marked uploaded 2026-12-17",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-18T03:09:29.436Z",
+      "event": "cleaned up after upload: 40 files, 249 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -334,5 +352,10 @@
   },
   "credits": {
     "spent": 666
+  },
+  "uploaded": {
+    "date": "2026-12-17",
+    "youtube": "https://youtube.com/shorts/-K8sHPtYmdE",
+    "instagram": "https://www.instagram.com/thelorescroll/"
   }
 }

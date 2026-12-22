@@ -69,6 +69,7 @@ average % viewed. Only the kit differs:
 |---|---|
 | E1 | YouTube title = the hook question (about 40 characters show on a Short), with the title alternatives below it. |
 | E2 | A new `PINNED COMMENT` line in the YOUTUBE section of `upload-details.txt`: the same binary choice line as D2. |
+| E2b | (owner, 2026-12-17) The same choice line also ends the YouTube description, just before its 3 hashtags, so it is the first comment, in the Instagram caption (line 3) and in both descriptions. Posted and pinned by hand. |
 | E3 | YouTube hashtags: 3, in the description (the same 5-8 rule as D3 for the full list in tags). |
 
 **Out of scope (owner, 2026-12-16):** Studio UI improvements (retention timeline, seam check, phone preview, hook

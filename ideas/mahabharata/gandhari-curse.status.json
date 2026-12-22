@@ -1,0 +1,385 @@
+{
+  "slug": "gandhari-curse",
+  "niche": "mahabharata",
+  "title": "Gandhari's Curse: The Mother Who Cursed Krishna",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-20T02:04:12.732Z",
+      "hash": "sha1:f8dbe162c54737e8d19a497c73893913ba40bec1",
+      "basis": "sha1:9e24ae5da51480edaaf55ceb590128a8b861745a"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-blindfold.png": "approved",
+        "scene-2-sons-date.png": "approved",
+        "scene-3-blame.png": "approved",
+        "scene-4-curse-wide.png": "approved",
+        "scene-5-smile.png": "approved",
+        "scene-6-prabhasa.png": "approved",
+        "scene-7-iron-grass.png": "approved",
+        "scene-8-sea-loop.png": "approved"
+      },
+      "sheets": {
+        "gandhari": "gandhari-sheet-v1.png",
+        "krishna": "krishna-sheet-v2.png"
+      },
+      "wardrobes": {
+        "gandhari": "gandhari-wardrobe-v1.png",
+        "krishna": "krishna-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-blindfold-v2.mp4": "approved",
+        "clip-scene-3-blame-v2.mp4": "approved",
+        "clip-scene-5-smile-v3.mp4": "approved",
+        "clip-scene-7-iron-grass-v2.mp4": "approved"
+      }
+    },
+    "scenes": {
+      "approvedAt": "2026-12-21T04:36:19.241Z",
+      "files": [
+        "scene-1-hook-blindfold.png",
+        "scene-2-sons-date.png",
+        "scene-3-blame.png",
+        "scene-4-curse-wide.png",
+        "scene-5-smile.png",
+        "scene-6-prabhasa.png",
+        "scene-7-iron-grass.png",
+        "scene-8-sea-loop.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-21T15:26:38.402Z",
+      "files": [
+        "clip-scene-1-hook-blindfold-v2.mp4",
+        "clip-scene-1-hook-blindfold.mp4",
+        "clip-scene-3-blame-v2.mp4",
+        "clip-scene-3-blame.mp4",
+        "clip-scene-5-smile-v2.mp4",
+        "clip-scene-5-smile-v3.mp4",
+        "clip-scene-5-smile.mp4",
+        "clip-scene-7-iron-grass-v2.mp4",
+        "clip-scene-7-iron-grass.mp4",
+        "clip-scene-8-sea-loop.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-21T19:17:29.227Z",
+      "hash": "sha1:49fd6fd8df05a939436e73ce20d61a3b72853131",
+      "musicVolume": 0.28
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-19T21:58:29.907Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-19T22:12:23.903Z",
+      "event": "Claude research run ok ($1.02), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-19T22:21:43.689Z",
+      "event": "Claude draft run ok ($0.88), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-19T22:22:59.985Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-19T22:23:00.133Z",
+      "event": "checking Krishna, Vrishnis, Duryodhana, Gandhari, Dwaraka, Wonderful, It on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-19T22:23:00.223Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-19T22:24:19.919Z",
+      "event": "Claude names run ok ($0.50), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-19T22:24:20.051Z",
+      "event": "pronunciations approved by default (web check, high confidence): Krishna → KRISH-nuh, Wonderful (as written), It (as written)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-19T22:30:28.590Z",
+      "event": "Claude storyboard run ok ($1.47), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-19T22:31:42.600Z",
+      "event": "length measured: 54.4 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-19T22:31:54.732Z",
+      "event": "music: music-hindu-score-s8358-54s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-19T22:31:54.740Z",
+      "event": "default hindu tune in use: music-hindu-score-s8358-54s-loop.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-19T23:18:40.867Z",
+      "event": "Claude art run ok ($2.20), claude-opus-5-5; 40 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-20T02:04:12.740Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-20T02:04:13.051Z",
+      "event": "checking Prabhasa on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-20T02:04:13.250Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-20T02:05:50.912Z",
+      "event": "Claude names run ok ($0.38), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-20T02:09:32.333Z",
+      "event": "Claude storyboard run ok ($1.06), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-20T02:11:16.102Z",
+      "event": "length measured: 49.4 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-20T02:11:25.452Z",
+      "event": "music: music-hindu-score-s6140-49s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-20T02:11:25.463Z",
+      "event": "default hindu tune in use: music-hindu-score-s6140-49s-loop.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T04:29:20.417Z",
+      "event": "Claude art run ok ($1.83), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T04:29:21.384Z",
+      "event": "painting prompts written for 1-hook-blindfold, 2-sons-date, 3-blame, 4-curse-wide, 5-smile, 6-prabhasa, 7-iron-grass, 8-sea-loop; painting them",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T04:36:19.241Z",
+      "event": "gate 2: scenes approved (8 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T04:36:34.655Z",
+      "event": "Claude art run ok ($1.14), claude-sonnet-5-5; 195 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T04:48:21.788Z",
+      "event": "Claude art run ok ($1.30), claude-sonnet-5-5; 5624 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T04:48:29.118Z",
+      "event": "gate 3: clips approved (5)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T04:54:09.796Z",
+      "event": "OpenArt spend corrected: the clips run cost 340 credits, not 5624 (a balance misread from the credit ledger); this video's art total is 575 (40 sheets + 195 paintings + 340 takes)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T04:59:09.094Z",
+      "event": "fix mxwt12eo-f98c1e (Storyboard): \"/storyboard fill\"; cause: the fill step never ran after gate 3, so every scene still shows a planned placeholder instead of its approved painting or clip.; changed: nothing",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T04:59:09.110Z",
+      "event": "Claude fix run ok ($0.75), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T05:05:55.087Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T05:07:14.025Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T05:07:30.722Z",
+      "event": "Claude fill run ok ($1.12), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T15:09:35.051Z",
+      "event": "takes remade in chat under the new take rules (4 takes + 1 retry, 420 OpenArt credits; spent now 995 of 1,200); the clips wait for gate 3",
+      "by": "claude (chat)"
+    },
+    {
+      "at": "2026-12-21T15:26:38.402Z",
+      "event": "gate 3: clips approved (10)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T15:26:38.882Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T15:28:13.402Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T15:29:38.905Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T15:29:41.141Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T15:30:01.803Z",
+      "event": "Claude fill run ok ($0.89), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T15:30:02.188Z",
+      "event": "AI clip set aside: clip-scene-1-hook-blindfold.mp4 → art/videos/gandhari-curse/clips/old/clip-scene-1-hook-blindfold.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T15:30:02.211Z",
+      "event": "AI clip set aside: clip-scene-3-blame.mp4 → art/videos/gandhari-curse/clips/old/clip-scene-3-blame.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T15:30:02.222Z",
+      "event": "AI clip set aside: clip-scene-5-smile.mp4 → art/videos/gandhari-curse/clips/old/clip-scene-5-smile.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T15:30:02.232Z",
+      "event": "AI clip set aside: clip-scene-5-smile-v2.mp4 → art/videos/gandhari-curse/clips/old/clip-scene-5-smile-v2.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T15:30:02.240Z",
+      "event": "AI clip set aside: clip-scene-7-iron-grass.mp4 → art/videos/gandhari-curse/clips/old/clip-scene-7-iron-grass.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T15:30:02.248Z",
+      "event": "AI clip set aside: clip-scene-8-sea-loop.mp4 → art/videos/gandhari-curse/clips/old/clip-scene-8-sea-loop.mp4",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T17:12:28.935Z",
+      "event": "preview check: longest fade set for the join(s) at 55.53 s; joins re-timed and the preview rendered again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T17:12:28.995Z",
+      "event": "joins re-timed before the render: the clips, the voice or the join overrides changed since they were last timed",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T17:13:02.585Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T17:13:49.527Z",
+      "event": "storyboard visuals edited (prabhasa); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T17:13:49.831Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T17:14:03.909Z",
+      "event": "storyboard visuals edited (sons); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T17:14:04.212Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T17:20:21.136Z",
+      "event": "preview check: still abrupt at 55.6 s (clip-scene-7-iron-grass-v2 into clip-scene-1-hook-blindfold-v2) with the longest fade: remake the take that lands there",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:15:36.031Z",
+      "event": "preview check: still abrupt at 55.6 s (clip-scene-7-iron-grass-v2 into clip-scene-1-hook-blindfold-v2) with the longest fade: remake the take that lands there",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T19:17:25.074Z",
+      "event": "music level 0.1 → 0.28 (set at the preview; the final uses it)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T19:17:29.230Z",
+      "event": "preview approved (music at 0.28)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-21T23:12:35.901Z",
+      "event": "Claude publish run ok ($0.93), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-21T23:13:54.491Z",
+      "event": "first comment picked: \"Worse fate: a hundred sons lost in war, or a whole clan killing itself by its own hand?\"",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "50db2635-cc80-4cde-a34d-01edf0dd2896",
+    "draft": "aa78f70a-51cd-436f-9851-e74228c18cd5",
+    "names": "189f8847-29e9-435c-a603-d504e49012a5",
+    "storyboard": "6e18aae8-9e39-42b7-bcf3-563e2f86ec06",
+    "art": "c42969f4-a46f-4750-942e-96f2de491463",
+    "fill": "017d8dfc-0cb8-4ab5-8004-863fd7c5f7fc",
+    "publish": "aeff1ad9-01e2-4b7f-9089-3f02cafddfe5"
+  },
+  "music": {
+    "style": "hindu"
+  },
+  "credits": {
+    "spent": 995
+  }
+}

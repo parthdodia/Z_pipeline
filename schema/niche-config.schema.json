@@ -124,17 +124,145 @@
           "minimum": 1,
           "description": "v3.0: hard cap of OpenArt credits per video (sheets + wardrobes + paintings + clips). Estimated before any spend; a run that would go over is refused."
         },
+        "inserts": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Insert crops (owner, 2026-12-19; docs/prd-mahabharata-niche.md section C; mahabharata): /storyboard fill gives min-max scenes a visual.insert (a short close-up cut from an approved painting, no credits), each shown about `sec` seconds. Without it a storyboard may not have inserts.",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "sec": {
+              "type": "number",
+              "minimum": 0.6,
+              "maximum": 1.5,
+              "description": "Default length of one insert (1)."
+            }
+          }
+        },
+        "maxStillSec": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Pacing check (owner, 2026-12-19; docs/prd-mahabharata-niche.md section D; mahabharata 4): validate-storyboard warns (never refuses) on any stretch of a voiced storyboard longer than this with no visual change (a seam, a hard cut, an insert in or out, a snap, a punch-in, a label appearing, a one-shot sound)."
+        },
+        "hardCuts": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "reversal",
+              "payoff"
+            ]
+          },
+          "uniqueItems": true,
+          "maxItems": 2,
+          "description": "Hard cuts in camera-led takes (owner, 2026-12-19; docs/prd-mahabharata-niche.md section B; mahabharata). The scenes named here (the script's Reversal paragraph, the payoff) each start a new take on its own painting with a hard cut: the painting before them has plan transition \"cut\", its take ends there, and the next take does not fade in. Every other join keeps its bridge; the loop is never a cut. Without it a camera-led take never cuts (owner, 2026-12-16)."
+        },
+        "transitions": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md; mahabharata): after gate 2 a shot plan makes each hand-over continuous or quick; quick ones are 5 s Vivix image2video clips (a cropped panel of one 6-panel transition sheet as the start frame, the next take's first frame as the end frame) played at 2x as a pause between scenes, cut in. The words never change.",
+          "properties": {
+            "max": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4,
+              "description": "At most this many a video (4)."
+            },
+            "sec": {
+              "type": "number",
+              "description": "Seconds each plays on screen (2.5)."
+            },
+            "rate": {
+              "type": "number",
+              "description": "Playback speed (2)."
+            },
+            "clipCredits": {
+              "type": "number",
+              "description": "Credits for one 5 s clip, for the estimate (25)."
+            },
+            "sheetCredits": {
+              "type": "number",
+              "description": "Credits for the 6-panel sheet, for the estimate (22)."
+            }
+          }
+        },
+        "cameraMoves": {
+          "type": "boolean",
+          "description": "Camera move vocabulary (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md part A; mahabharata): every plan item names its move (plan.move: push, low-angle-push, crane-down, pull-back, short-arc, overhead), a move that needs an angle has it composed in the brief, one heroMove a video on the reversal or payoff painting, and the skip list (360 or backward orbits, FPV or drone fly-throughs, spirals, pendulum swings, vertical arcs, tracking a walking figure, lip movement) never goes in a clip brief or take prompt. validate-storyboard warns."
+        },
+        "locations": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Location sheets (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md part B; mahabharata): recurring places from the shared library art/locations/<mythology>/ (plan.location), new ones listed in the storyboard's locations.make and painted one sheet each by the art run.",
+          "properties": {
+            "maxRefs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6,
+              "description": "At most this many paintings a video take a location sheet as a reference (about 14 credits each); the rest reuse its description in words (3)."
+            },
+            "sheetCredits": {
+              "type": "number",
+              "description": "Credits for one location sheet, for the estimate (20)."
+            },
+            "refCredits": {
+              "type": "number",
+              "description": "Credits one extra reference adds to a painting, for the estimate (14)."
+            },
+            "recurring": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z]+/[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "description": "The niche's recurring places (\"<mythology>/<id>\"), worth a sheet even when one painting of a video uses them; described in the style sheet's Recurring places."
+            }
+          }
+        },
         "takes": {
           "type": "object",
           "additionalProperties": false,
           "description": "Camera-led takes (owner, 2026-12-16; one-take videos only): instead of one 5 s clip per painting, one long AI take covers 'paintings' paintings in a row, with those paintings (and the one it lands on) as references, and lands on the first painting of the next take; the last take lands on painting 1 (the loop). The camera does the moving, the figures hardly move. Named after its first painting (clip-scene-<id>.mp4). Videos made before keep their clips per painting through videoLimits (takes: null).",
           "properties": {
-            "model": { "type": "string", "description": "OpenArt model id (vivix-w1)." },
-            "mode": { "enum": ["element2video", "image2video"], "description": "element2video: the paintings as Image 1..n references (the default; keeps the painted look)." },
-            "resolution": { "type": "string" },
-            "paintings": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Paintings (scenes) per take (2)." },
-            "seconds": { "type": "integer", "minimum": 5, "maximum": 15, "description": "Length of a full take (15)." },
-            "credits": { "type": "integer", "minimum": 1, "description": "Price of a full take, for the estimate (90 at 720p 15 s); quoted again with openart_model_cost before spending." }
+            "model": {
+              "type": "string",
+              "description": "OpenArt model id (vivix-w1)."
+            },
+            "mode": {
+              "enum": [
+                "element2video",
+                "image2video"
+              ],
+              "description": "element2video: the paintings as Image 1..n references (the default; keeps the painted look)."
+            },
+            "resolution": {
+              "type": "string"
+            },
+            "paintings": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4,
+              "description": "Paintings (scenes) per take (2)."
+            },
+            "seconds": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 15,
+              "description": "Length of a full take (15)."
+            },
+            "credits": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Price of a full take, for the estimate (90 at 720p 15 s); quoted again with openart_model_cost before spending."
+            }
           }
         },
         "maxClips": {
@@ -170,32 +298,99 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "minSec": { "type": "number" },
-              "maxSec": { "type": "number" },
-              "wordsMin": { "type": "integer" },
-              "wordsMax": { "type": "integer" },
-              "camera": { "enum": ["drift", "one-take"] },
-              "takes": { "type": "null", "description": "Made before camera-led takes (owner, 2026-12-16): its clips stay one per painting." },
-              "retention": { "type": "null", "description": "Made before the retention rules (pipeline v3.1, owner 2026-12-16): no re-hook, reversal, send line, screen hook or measured-length block." },
-              "note": { "type": "string" }
+              "minSec": {
+                "type": "number"
+              },
+              "maxSec": {
+                "type": "number"
+              },
+              "wordsMin": {
+                "type": "integer"
+              },
+              "wordsMax": {
+                "type": "integer"
+              },
+              "camera": {
+                "enum": [
+                  "drift",
+                  "one-take"
+                ]
+              },
+              "takes": {
+                "type": "null",
+                "description": "Made before camera-led takes (owner, 2026-12-16): its clips stay one per painting."
+              },
+              "retention": {
+                "type": "null",
+                "description": "Made before the retention rules (pipeline v3.1, owner 2026-12-16): no re-hook, reversal, send line, screen hook or measured-length block."
+              },
+              "note": {
+                "type": "string"
+              },
+              "cameraMoves": {
+                "type": "null",
+                "description": "Planned before the camera move vocabulary (owner, 2026-12-21)."
+              },
+              "locations": {
+                "type": "null",
+                "description": "Planned before location sheets (owner, 2026-12-21)."
+              },
+              "transitions": {
+                "type": "null",
+                "description": "Made before quick transitions (owner, 2026-12-21)."
+              }
             }
           }
         },
         "retention": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["targetSec"],
+          "required": [
+            "targetSec"
+          ],
           "description": "Pipeline v3.1, the retention rules (owner, 2026-12-16; docs/prd-retention-v3.1.md), for scripts drafted from then on: a hook of at most maxHookWords, a re-hook in paragraph 2, a named reversal, a send line, a screen hook, present tense, and a measured length (make_voice.py --measure) of at most targetSec + 5 before any art spend. A script with 'Cut: long' in its Notes (approved at gate 1) uses longCut. Videos made before keep their rules through videoLimits[slug].retention: null (or format.legacy).",
           "properties": {
-            "targetSec": { "type": "number", "minimum": 20, "description": "The length the video aims at; art is refused when the measured voice runs over targetSec + 5 (the long cut: longCut.maxSec)." },
-            "maxHookWords": { "type": "integer", "minimum": 4, "description": "The first sentence (the spoken hook) in words, at most." },
-            "toleranceSec": { "type": "number", "minimum": 0, "maximum": 10, "description": "Owner, 2026-12-16: how many seconds the measured (and voiced) length may run past its cap (targetSec + 5, or longCut.maxSec) before art is refused. The script word band and estimate stay the writing target." },
+            "targetSec": {
+              "type": "number",
+              "minimum": 20,
+              "description": "The length the video aims at; art is refused when the measured voice runs over targetSec + 5 (the long cut: longCut.maxSec)."
+            },
+            "maxHookWords": {
+              "type": "integer",
+              "minimum": 4,
+              "description": "The first sentence (the spoken hook) in words, at most."
+            },
+            "toleranceSec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "description": "Owner, 2026-12-16: how many seconds the measured (and voiced) length may run past its cap (targetSec + 5, or longCut.maxSec) before art is refused. The script word band and estimate stay the writing target."
+            },
+            "transitionsMaxSec": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): the seconds of transitions a video may add on top of its narration (7.5). The narration keeps its own cap."
+            },
+            "maxTotalSec": {
+              "type": "number",
+              "description": "The whole video, narration plus transitions, at most (60)."
+            },
             "longCut": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["maxSec", "wordsMax"],
+              "required": [
+                "maxSec",
+                "wordsMax"
+              ],
               "description": "The 55-60 s cut, only for a story with a genuine second reversal, chosen in the script's Notes ('Cut: long') and approved at gate 1.",
-              "properties": { "maxSec": { "type": "number" }, "wordsMax": { "type": "integer" } }
+              "properties": {
+                "maxSec": {
+                  "type": "number"
+                },
+                "wordsMax": {
+                  "type": "integer"
+                }
+              }
             }
           }
         },
@@ -235,17 +430,68 @@
       "additionalProperties": false,
       "description": "Upload kit options (owner, 2026-12-14; /publish). loreDescription false: no LORE DESCRIPTION box (the long whole-story retelling; Shorts viewers rarely open the description). instagramHook true: the Instagram caption opens on a one-line hook in fresh words (only that line shows before 'more'), then the title line.",
       "properties": {
-        "loreDescription": { "type": "boolean" },
-        "instagramHook": { "type": "boolean" },
+        "loreDescription": {
+          "type": "boolean"
+        },
+        "instagramHook": {
+          "type": "boolean"
+        },
         "filmLink": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["name", "hashtag", "episodes"],
+          "required": [
+            "name",
+            "hashtag",
+            "episodes"
+          ],
           "description": "Owner, 2026-12-14 (gods-doomsday): the related film named in the kit of these episodes only (slugs whose myth the film draws on): one context line in the YouTube description and Instagram caption, never claiming the film is based on the myth, the hashtag after the main ones, the name in the tags. Never in narration, on-screen text, titles or thumbnails.",
           "properties": {
-            "name": { "type": "string" },
-            "hashtag": { "type": "string", "pattern": "^#\\w+$" },
-            "episodes": { "type": "array", "items": { "type": "string" } }
+            "name": {
+              "type": "string"
+            },
+            "hashtag": {
+              "type": "string",
+              "pattern": "^#\\w+$"
+            },
+            "episodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "titleMustInclude": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Searchable titles (owner, 2026-12-19; docs/prd-mahabharata-niche.md E1; mahabharata): words the YouTube title must contain, checked by scripts/publish/check_kit.mjs. \"{mainCharacter}\" stands for the video's main character: the first character the fact sheet's characters section names."
+        },
+        "seriesLine": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The series line (owner, 2026-12-19; E2; mahabharata): the closing line of the YouTube description (before the comment choice line and hashtags) and of the Instagram caption (before its hashtags), word for word. Never spoken, never on the thumbnail."
+        },
+        "defaultTime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tz",
+            "time"
+          ],
+          "description": "Default publish time (owner, 2026-12-19; E3; mahabharata 09:00 America/New_York = 7:30 pm IST): the Final card's Publish to YouTube dialog pre-fills the next such slot as the scheduled time (uploaded private, YouTube publishes it then). The owner can change or clear it before confirming.",
+          "properties": {
+            "tz": {
+              "type": "string",
+              "description": "IANA time zone, e.g. America/New_York."
+            },
+            "time": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+              "description": "HH:MM, 24-hour, in tz."
+            }
           }
         }
       }
@@ -312,6 +558,14 @@
         },
         "whisperModel": {
           "type": "string"
+        },
+        "voiceName": {
+          "type": "string",
+          "description": "A readable name for the voice (an ElevenLabs voice id says nothing)."
+        },
+        "model": {
+          "type": "string",
+          "description": "The TTS model the voice was made with (ElevenLabs, e.g. eleven_v4)."
         }
       }
     },
@@ -534,8 +788,12 @@
       "additionalProperties": false,
       "description": "Sound effects for this niche's videos (owner, 2026-12-14). auto: Fill adds sfx cues to every picture scene by default (real CC0 or public-domain recordings from renderer/public/sfx/; missing sounds are fetched from Freesound and adopted with scripts/sfx/adopt.py), and the owner tweaks them in the Sounds panel under the Preview card. Without it (or auto false): cues only when the owner asks.",
       "properties": {
-        "auto": { "type": "boolean" },
-        "note": { "type": "string" }
+        "auto": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
       }
     },
     "thumbnail": {
@@ -546,9 +804,36 @@
         "style": {
           "enum": [
             "cinzel-gold",
-            "griffy-fire"
+            "griffy-fire",
+            "rune",
+            "rune-doom",
+            "epic",
+            "carved",
+            "doom"
           ],
-          "description": "cinzel-gold: Cinzel, white-to-yellow big word, gold lines. griffy-fire: Griffy, fire-gradient big word with a glow, cream lines, 16:9 text on a dark panel."
+          "description": "cinzel-gold: Cinzel, white-to-yellow big word, gold lines. griffy-fire: Griffy, fire-gradient big word with a glow, cream lines, 16:9 text on a dark panel. rune, rune-doom, epic, carved, doom: the LoreScroll fonts (owner, 2026-12-17), coloured by thumbnail.palette."
+        },
+        "byMythology": {
+          "type": "object",
+          "description": "The style per video mythology (owner, 2026-12-17), from the storyboard's score name (music-<mythology>-...) or video.json 'mythology'; '*' for any other. Overrides style when it matches.",
+          "additionalProperties": {
+            "enum": [
+              "cinzel-gold",
+              "griffy-fire",
+              "rune",
+              "rune-doom",
+              "epic",
+              "carved",
+              "doom"
+            ]
+          }
+        },
+        "palette": {
+          "enum": [
+            "gold-silver",
+            "silver-bronze"
+          ],
+          "description": "The LoreScroll fonts' colours (owner, 2026-12-17): gold-silver (gold word, silver lines, blue glow, navy panel; the default) or silver-bronze (silver word, bronze-gold lines, warm glow)."
         }
       }
     },

@@ -123,6 +123,14 @@ the references."
 > <OTHER> (second sheet, applies ONLY to him): <full description>. — For a figure WITHOUT a sheet,
 > describe them in full instead, contrasting with the main character.
 >
+> HANDS AND OBJECTS (owner, 2026-12-21): <for every figure, where EACH of his hands is and what it
+> holds, e.g. "his left hand grips the bow at arm's length; his right hand is back beside his right cheek
+> after the release, attached to his own bent right arm">. <Every countable thing as a numeral and a word,
+> where it is and that the number is exact, e.g. "exactly 7 (seven) arrows, no more and no fewer">. <Every
+> key prop: where it rests or who holds it>. Nothing else is in the picture: no extra hands, arms, legs or
+> heads, no hand without its own visible arm and body, no hand of anyone outside the frame, no figures,
+> animals, weapons or objects beyond those named here; nothing duplicated, floating or cut off mid-body.
+>
 > SCENE: <place, time, architecture (say "ancient South Indian temple architecture" for Indian
 > settings, or the model drifts to Gothic or East Asian)>. <Camera position; who is where; the
 > action of this beat; mood and light>.

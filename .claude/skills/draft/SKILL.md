@@ -14,6 +14,8 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
 2. Read `niches/$0/niche.md`, `niches/$0/style-sheet.md` and `niches/$0/config.json`, and
    `niches/$0/script-guide.md` when the niche has one: follow its 10-beat format (section 2, with the
    Maricha worked example), worksheet and checklist (the ramayan series adds the fixed tag in the voice step).
+   A story-format niche's guide may instead set the voice (mahabharata, owner 2026-12-19: tell it like a thriller,
+   true to the text, with the Gandhari script as the model); follow it on top of steps 4 and 5.
    If the idea is a file path, read it. Otherwise save it as `ideas/$0/<slug>.md`
    (topic, who it's for, the one point to remember). Pick a short lowercase-hyphen slug.
 3. **Facts.** When the video has a fact sheet (`ideas/$0/<slug>.sources.md`, written by `/research`; no gate,

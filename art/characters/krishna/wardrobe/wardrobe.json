@@ -6,23 +6,121 @@
   "sets": {
     "court": "court dress of Dwaraka in bright yellow silk and gold: dhoti-yellow-silk, upper-cloth-yellow-silk, crown-gold-peacock, garland-jasmine",
     "battle": "charioteer's battle dress in ochre and dark bronze: dhoti-battle-ochre, cuirass-bronze-scale, helmet-bronze, whip-charioteer",
-    "shared": "conch, discus-iron, mace-bronze, bow-sarnga, necklace-gold-ruby, armlet-gold-1, armlet-gold-2"
+    "shared": "conch, discus-iron, mace-bronze, bow-sarnga, necklace-gold-ruby, armlet-gold-1, armlet-gold-2, peacock-feather"
   },
   "items": {
-    "dhoti-yellow-silk": { "file": "items/dhoti-yellow-silk.png", "kind": "garment", "set": "court", "description": "Ankle-length dhoti of bright saffron-yellow silk with deep front pleats and a broad woven gold border at the hem", "basis": "'clad in yellow robes' [S1 16.8.5]; the cut and border are a design choice" },
-    "upper-cloth-yellow-silk": { "file": "items/upper-cloth-yellow-silk.png", "kind": "garment", "set": "court", "description": "Long upper cloth of the same yellow silk, narrow gold border, small gold bell tassels at both ends, hanging in a folded drape", "basis": "'clad in yellow robes' [S1 16.8.5]; the upper cloth's look is a design choice" },
-    "crown-gold-peacock": { "file": "items/crown-gold-peacock.png", "kind": "jewellery", "set": "court", "description": "Tall tiered pointed gold crown in ancient South Indian style, set with sapphires, one peacock feather at its front", "basis": "design choice (the peacock feather follows later tradition, not the Mausala Parva; the text gives no crown); the plan paints him without a crown in 4, 7 and 8" },
-    "garland-jasmine": { "file": "items/garland-jasmine.png", "kind": "jewellery", "set": "court", "description": "Long knee-length garland of white jasmine with clusters of deep-red flowers and a red tassel at the bottom", "basis": "design choice; not in the text" },
-    "dhoti-battle-ochre": { "file": "items/dhoti-battle-ochre.png", "kind": "garment", "set": "battle", "description": "Short battle dhoti of deep turmeric-ochre cotton tucked tight for riding, dark-brown border (reads like knee-length shorts)", "basis": "design choice for Krishna the charioteer: 'he who used to stalk in advance of my car' [S1 16.8.6]; the yellow-ochre keeps his yellow robes [S1 16.8.5]" },
-    "cuirass-bronze-scale": { "file": "items/cuirass-bronze-scale.png", "kind": "armour", "set": "battle", "description": "Sleeveless cuirass of overlapping dark-bronze scales on a deep indigo quilted lining, leather shoulder straps with bronze bosses", "basis": "design choice; the Vrishnis' armour is named among the omens [S1 16.3.1], Krishna's own armour is not described" },
-    "helmet-bronze": { "file": "items/helmet-bronze.png", "kind": "helmet", "set": "battle", "description": "Close rounded dark-bronze helmet with a gold band, side bosses, cheek and neck guards and a small gold spike finial, no horns", "basis": "design choice; not in the text" },
-    "whip-charioteer": { "file": "items/whip-charioteer.png", "kind": "prop", "set": "battle", "description": "Charioteer's whip: carved dark-wood handle bound in gold wire, a long braided leather lash in loose coils", "basis": "design choice for the charioteer [S1 16.8.6]; his car and its four horses [S1 16.3.1-16.3.2]" },
-    "conch": { "file": "items/conch.png", "kind": "prop", "set": "shared", "description": "Large white spiral conch shell, polished, with a gold band at its mouth", "basis": "'wielding the conch' [S1 16.8.5]; its look is a design choice" },
-    "discus-iron": { "file": "items/discus-iron.png", "kind": "weapon", "set": "shared", "description": "Round war discus of dark iron with spoked inner ring, sharp radiating teeth round the rim and a gleaming pale adamant hub", "basis": "'the discus of Krishna, given by Agni, made of iron and having its nave composed of hardest adamant' [S1 16.3.1]; 'wielding ... the discus' [S1 16.8.5]. Lore: it rises into the sky by itself before Prabhasa [S1 16.3.1]" },
-    "mace-bronze": { "file": "items/mace-bronze.png", "kind": "weapon", "set": "shared", "description": "Heavy war mace of dark bronze, ribbed round head with a small spike, gold-bound grip", "basis": "'wielding ... the mace' [S1 16.8.5]; its look is a design choice" },
-    "necklace-gold-ruby": { "file": "items/necklace-gold-ruby.png", "kind": "jewellery", "set": "shared", "description": "Necklace of square gold plaques embossed with lotuses, one deep-red ruby drop pendant", "basis": "design choice; not in the text" },
-    "armlet-gold-1": { "file": "items/armlet-gold-1.png", "kind": "jewellery", "set": "shared", "description": "Broad gold armlet with leaf relief and a sapphire at the front (left arm)", "basis": "design choice; not in the text" },
-    "armlet-gold-2": { "file": "items/armlet-gold-2.png", "kind": "jewellery", "set": "shared", "description": "The matching gold armlet with a sapphire (right arm)", "basis": "design choice; not in the text" },
-    "bow-sarnga": { "file": "items/bow-sarnga.png", "kind": "weapon", "set": "shared", "description": "Tall recurved war bow of dark horn and wood, strung, gold-bound grip and gold tips (thin at this scale)", "basis": "'the wielder of Sarnga' [S1 16.8.4]; the bow's look is a design choice" }
+    "dhoti-yellow-silk": {
+      "file": "items/dhoti-yellow-silk.png",
+      "kind": "garment",
+      "set": "court",
+      "description": "Ankle-length dhoti of bright saffron-yellow silk with deep front pleats and a broad woven gold border at the hem",
+      "basis": "'clad in yellow robes' [S1 16.8.5]; the cut and border are a design choice"
+    },
+    "upper-cloth-yellow-silk": {
+      "file": "items/upper-cloth-yellow-silk.png",
+      "kind": "garment",
+      "set": "court",
+      "description": "Long upper cloth of the same yellow silk, narrow gold border, small gold bell tassels at both ends, hanging in a folded drape",
+      "basis": "'clad in yellow robes' [S1 16.8.5]; the upper cloth's look is a design choice"
+    },
+    "crown-gold-peacock": {
+      "file": "items/crown-gold-peacock.png",
+      "kind": "jewellery",
+      "set": "court",
+      "description": "Tall tiered pointed gold crown in ancient South Indian style, set with sapphires, one peacock feather at its front",
+      "basis": "design choice (the peacock feather follows later tradition, not the Mausala Parva; the text gives no crown); the plan paints him without a crown in 4, 7 and 8"
+    },
+    "garland-jasmine": {
+      "file": "items/garland-jasmine.png",
+      "kind": "jewellery",
+      "set": "court",
+      "description": "Long knee-length garland of white jasmine with clusters of deep-red flowers and a red tassel at the bottom",
+      "basis": "design choice; not in the text"
+    },
+    "dhoti-battle-ochre": {
+      "file": "items/dhoti-battle-ochre.png",
+      "kind": "garment",
+      "set": "battle",
+      "description": "Short battle dhoti of deep turmeric-ochre cotton tucked tight for riding, dark-brown border (reads like knee-length shorts)",
+      "basis": "design choice for Krishna the charioteer: 'he who used to stalk in advance of my car' [S1 16.8.6]; the yellow-ochre keeps his yellow robes [S1 16.8.5]"
+    },
+    "cuirass-bronze-scale": {
+      "file": "items/cuirass-bronze-scale.png",
+      "kind": "armour",
+      "set": "battle",
+      "description": "Sleeveless cuirass of overlapping dark-bronze scales on a deep indigo quilted lining, leather shoulder straps with bronze bosses",
+      "basis": "design choice; the Vrishnis' armour is named among the omens [S1 16.3.1], Krishna's own armour is not described"
+    },
+    "helmet-bronze": {
+      "file": "items/helmet-bronze.png",
+      "kind": "helmet",
+      "set": "battle",
+      "description": "Close rounded dark-bronze helmet with a gold band, side bosses, cheek and neck guards and a small gold spike finial, no horns",
+      "basis": "design choice; not in the text"
+    },
+    "whip-charioteer": {
+      "file": "items/whip-charioteer.png",
+      "kind": "prop",
+      "set": "battle",
+      "description": "Charioteer's whip: carved dark-wood handle bound in gold wire, a long braided leather lash in loose coils",
+      "basis": "design choice for the charioteer [S1 16.8.6]; his car and its four horses [S1 16.3.1-16.3.2]"
+    },
+    "conch": {
+      "file": "items/conch.png",
+      "kind": "prop",
+      "set": "shared",
+      "description": "Large white spiral conch shell, polished, with a gold band at its mouth",
+      "basis": "'wielding the conch' [S1 16.8.5]; its look is a design choice"
+    },
+    "discus-iron": {
+      "file": "items/discus-iron.png",
+      "kind": "weapon",
+      "set": "shared",
+      "description": "Round war discus of dark iron with spoked inner ring, sharp radiating teeth round the rim and a gleaming pale adamant hub",
+      "basis": "'the discus of Krishna, given by Agni, made of iron and having its nave composed of hardest adamant' [S1 16.3.1]; 'wielding ... the discus' [S1 16.8.5]. Lore: it rises into the sky by itself before Prabhasa [S1 16.3.1]"
+    },
+    "mace-bronze": {
+      "file": "items/mace-bronze.png",
+      "kind": "weapon",
+      "set": "shared",
+      "description": "Heavy war mace of dark bronze, ribbed round head with a small spike, gold-bound grip",
+      "basis": "'wielding ... the mace' [S1 16.8.5]; its look is a design choice"
+    },
+    "necklace-gold-ruby": {
+      "file": "items/necklace-gold-ruby.png",
+      "kind": "jewellery",
+      "set": "shared",
+      "description": "Necklace of square gold plaques embossed with lotuses, one deep-red ruby drop pendant",
+      "basis": "design choice; not in the text"
+    },
+    "armlet-gold-1": {
+      "file": "items/armlet-gold-1.png",
+      "kind": "jewellery",
+      "set": "shared",
+      "description": "Broad gold armlet with leaf relief and a sapphire at the front (left arm)",
+      "basis": "design choice; not in the text"
+    },
+    "armlet-gold-2": {
+      "file": "items/armlet-gold-2.png",
+      "kind": "jewellery",
+      "set": "shared",
+      "description": "The matching gold armlet with a sapphire (right arm)",
+      "basis": "design choice; not in the text"
+    },
+    "bow-sarnga": {
+      "file": "items/bow-sarnga.png",
+      "kind": "weapon",
+      "set": "shared",
+      "description": "Tall recurved war bow of dark horn and wood, strung, gold-bound grip and gold tips (thin at this scale)",
+      "basis": "'the wielder of Sarnga' [S1 16.8.4]; the bow's look is a design choice"
+    },
+    "peacock-feather": {
+      "file": "items/peacock-feather.png",
+      "kind": "headwear",
+      "set": "shared",
+      "description": "A single peacock tail feather, its deep-blue eye ringed in turquoise, green and gold, on a thin gold quill bound with a small gold ferrule and a green bead; worn upright in his topknot",
+      "basis": "the owner's own artwork (2026-12-19; original on black with a glow: peacock-feather-source.png, cut to a transparent PNG by its fine detail: cut-v2/item-01-clean.png; the wardrobe cutter's plain cut, cut-v2/item-01.png, kept the glow and is not used). Krishna's signature in every painting, never with a crown (niches/mahabharata/style-sheet.md); later tradition, not in the Mahabharata",
+      "madeFor": "signature item"
+    }
   }
 }

@@ -9,20 +9,23 @@ import { HttpError, assertSlug, assertWord, assertSay, safePath, toRel } from ".
 import {
   abs, exists, readText, readJsonSafe, saveWithBackup, backup, atomicWrite, setSection, setTitle, scriptHash, readScript, hookFix, endingFix,
   scriptRel, ideaRel, sbRel, voicedRel, previewRel, previewMix, previewCurrent, voicedMixHash, fileHash, mtime, listNiches, listDir, paintings, clips, artDir,
-  setUploadSection, parseUploadDetails, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax, openNames, namesToLookUp, reuseNicheNameResearch, storyboardDrift, nameResearch, researchFor, handAdded, addedRel, artReadiness, isLegacyVideo,
+  setUploadSection, parseUploadDetails, readCommentOptions, finalFolders, finalFor, parseTables, backlog, worksheet, storyboardHash, storyboardGateMatches, detectMythology, niche, planStatus, dossierRel, readDossier, autoClimax, openNames, namesToLookUp, reuseNicheNameResearch, storyboardDrift, nameResearch, researchFor, handAdded, addedRel, artReadiness, isLegacyVideo,
   DISCARDED_HEADING, sfxLibrary, lengthInfo,
 } from "./files.mjs";
 import { loadStatus, saveStatus, updateStatus, blank, event, now, statusRel } from "./status.mjs";
 import { evaluate } from "./board.mjs";
 import * as boardMod from "./board.mjs";
 import { enqueue, runAndWait, musicPending } from "./jobs.mjs";
+import { promptsReady, takesReady, isEleven, takeFor } from "./claude.mjs";
 
 const SCRIPT_SECTIONS = { title: "Title", titles: "Titles", hooks: "Hooks", "chosen hook": "Chosen hook", endings: "Endings", "chosen ending": "Chosen ending", narration: "Narration", quote: "Quote", sources: "Sources", notes: "Notes" };
 const VISUAL_FIELDS = new Set(["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "clipSec", "brief", "animate", "keep",
   // one take (format.camera "one-take"; owner, 2026-12-12): the plan's transition, the snap, the punch-in, the end painting
   "transition", "snap", "punch", "endSrc",
   // the seam (owner, 2026-12-14): seconds into a one-take clip where it turns into the next painting
-  "seam"]);
+  "seam",
+  // insert crops (owner, 2026-12-19; niche format.inserts): a short close-up from an approved painting on a word
+  "insert"]);
 const TRANSITIONS = new Set(["push-eye", "pull-out", "doorway", "match-cut", "cut", "loop"]);
 // the picture settings: an owner edit to any of them marks the scene "keep", so Fill leaves it (owner, 2026-11-27)
 const PICTURE_FIELDS = ["type", "src", "depth", "motion", "focus", "parallax", "flicker", "sweep", "fit"];
@@ -447,12 +450,14 @@ async function saveUpload(folder, body) {
 }
 
 // ---------- series tune (Library > Music; owner, 2026-11-28) ----------
-/** Make one of the niche's own tunes (niches/<n>/music/*.wav) its series tune: config music.file, through the checks. */
+/** Make a tune its series tune: config music.file, through the checks. Any niche's tune (niches/<any>/music/*.wav)
+ * can be picked (owner, 2026-12-19: the Library is shared by all niches); it stays in its own folder. */
 export async function setSeriesTune(n, body) {
   nicheOk(n);
   const file = String(body?.file ?? "");
-  const ok = file.startsWith(`niches/${n}/music/`) && /^[\w.-]+\.wav$/.test(file.split("/").pop()) && file.split("/").length === 4;
-  if (!ok || !exists(file)) throw new HttpError(400, `not a tune in niches/${n}/music/`);
+  const parts = file.split("/");
+  const ok = parts.length === 4 && parts[0] === "niches" && listNiches().includes(parts[1]) && parts[2] === "music" && /^[\w.-]+\.wav$/.test(parts[3]);
+  if (!ok || !exists(file)) throw new HttpError(400, "not a tune in niches/<niche>/music/");
   const cfg = readJsonSafe(`niches/${n}/config.json`);
   if (!cfg?.music) throw new HttpError(409, `niche ${n} has no music settings`);
   const side = readJsonSafe(file.replace(/\.wav$/, ".json"));
@@ -588,7 +593,7 @@ export function startPlanWhenNamesDone(job, ctx) {
   try {
     enqueue("claude", { stage: "storyboard", niche: a.niche, slug: a.slug, mode: "start" }, ctx);
     updateStatus(a.niche, a.slug, (st) => event(st, "every name approved; building the storyboard plan", "studio"));
-  } catch (e) { if (!/^Already/.test(e.message)) console.error(`storyboard plan for ${a.slug}:`, e.message); }
+  } catch (e) { if (!/^Already/.test(e.message)) autoFailed(a.niche, a.slug, "the storyboard plan", e); }
 }
 
 /**
@@ -600,7 +605,126 @@ function startPlan(n, slug, ctx) {
   try {
     enqueue("claude", { stage: "storyboard", niche: n, slug, mode: "start" }, ctx);
     updateStatus(n, slug, (st) => event(st, "script approved; building the storyboard plan", "studio"));
-  } catch (e) { if (!/^Already/.test(e.message)) console.error(`storyboard plan for ${slug}:`, e.message); }
+  } catch (e) { if (!/^Already/.test(e.message)) autoFailed(n, slug, "the storyboard plan", e); }
+}
+
+/**
+ * Two-step paintings (owner, 2026-12-21): when the write step (Opus) ends with prompts, Studio starts the paint step
+ * (the artQuick model) for the paintings it wrote, with the credit estimate the owner confirmed for the Generate click.
+ */
+export function startPaintStep(job, ctx) {
+  const a = job.args ?? {};
+  if (job.command !== "claude" || a.stage !== "art" || a.mode !== "paintings" || job.state !== "ok" || !a.slug) return;
+  const r = promptsReady(job);
+  if (!r) {
+    updateStatus(a.niche, a.slug, (st) => event(st, "the painting prompt step ended without a usable prompts file; nothing was painted (run Generate again)", "studio"));
+    return;
+  }
+  if (!r.ids.length) {
+    updateStatus(a.niche, a.slug, (st) => event(st, `painting prompts written, all held: ${r.held.join("; ") || "none"}; nothing to paint`, "studio"));
+    return;
+  }
+  try {
+    enqueue("claude", { stage: "art", niche: a.niche, slug: a.slug, mode: "paintings-submit", targets: r.ids, estimate: a.estimate, confirmCredits: true, ...(a.message ? { message: a.message } : {}) }, ctx);
+    updateStatus(a.niche, a.slug, (st) => event(st, `painting prompts written for ${r.ids.join(", ")}${r.held.length ? `; held: ${r.held.join("; ")}` : ""}; painting them`, "studio"));
+  } catch (e) {
+    updateStatus(a.niche, a.slug, (st) => event(st, `painting prompts written, but the paint step could not start: ${e.message}`, "studio"));
+  }
+}
+
+/**
+ * Two-step takes (owner, 2026-12-21): when the write step (the art model) ends with take prompts, Studio starts the
+ * submit step (the artQuick model) for those takes, with the credit estimate the owner confirmed.
+ */
+export function startTakeStep(job, ctx) {
+  const a = job.args ?? {};
+  if (job.command !== "claude" || a.stage !== "art" || a.mode !== "clips" || job.state !== "ok" || !a.slug) return;
+  const r = takesReady(job);
+  if (!r) return; // a clips run of a niche without takes (or one that wrote no prompts file): nothing to chain
+  if (!r.names.length) {
+    updateStatus(a.niche, a.slug, (st) => event(st, `take prompts written, all held: ${r.held.join("; ") || "none"}; nothing to make`, "studio"));
+    return;
+  }
+  try {
+    enqueue("claude", { stage: "art", niche: a.niche, slug: a.slug, mode: "clips-submit", targets: r.names, estimate: a.estimate, confirmCredits: true, ...(a.message ? { message: a.message } : {}) }, ctx);
+    updateStatus(a.niche, a.slug, (st) => event(st, `take prompts written for ${r.names.join(", ")}${r.held.length ? `; held: ${r.held.join("; ")}` : ""}; making the takes`, "studio"));
+  } catch (e) {
+    updateStatus(a.niche, a.slug, (st) => event(st, `take prompts written, but the takes could not start: ${e.message}`, "studio"));
+  }
+}
+
+/**
+ * Joins are checked every time (owner, 2026-12-21): after a voice run of a video with camera-led takes whose scenes
+ * are all filled clips, match_takes.py --write (Recheck joins) runs by itself; its report shows on the Preview card.
+ */
+export function joinsAfterVoice(job, ctx) {
+  // after a voice run, and after a Fill run on a video that is already voiced (owner, 2026-12-21: new takes filled in
+  // without a new voice run kept the old 4-frame joins, an abrupt pop at every hand-over)
+  const fill = job.command === "claude" && job.args?.stage === "fill";
+  if ((job.command !== "voice" && !fill) || job.state !== "ok") return;
+  const slug = job.args?.slug ?? job.slug;
+  if (fill && !exists(voicedRel(slug))) return;
+  const sb = slug ? readJsonSafe(sbRel(slug)) : null;
+  const n = sb?.meta?.niche;
+  if (!n || !lengthInfo(n, slug)) return; // older videos keep their joins as they are
+  const vis = (sb.scenes ?? []).filter((s) => s.visual);
+  if (!vis.length || vis.some((s) => s.visual.type !== "clip" || !s.visual.src)) return;
+  const fmt = niche(n)?.cfg?.format;
+  if (!fmt?.takes) return;
+  try { enqueue("joins", { slug, write: true }, ctx); } catch (e) { autoFailed(n, slug, "the joins check", e); }
+}
+
+/**
+ * ElevenLabs runs (owner, 2026-12-21). Narration: the take the run saved (checked word for word by eleven_tool) becomes
+ * the storyboard's audio.tts.take, then the length is measured on it. Music: the loops it made are listed on the Music
+ * card; the first one is put in use only when the video has no music of its own yet (the owner picks among them).
+ */
+export function afterAudio(job, ctx) {
+  const a = job.args ?? {};
+  if (job.command !== "claude" || !["narration", "music"].includes(a.stage) || !a.slug || !a.niche) return;
+  const since = job.startedAt ? Date.parse(job.startedAt) - 1000 : 0;
+  if (a.stage === "narration") {
+    const dir = `art/videos/${a.slug}/voice`;
+    const takes = listDir(dir, (d) => d.isFile() && /^narration-.+-take\d+\.json$/.test(d.name))
+      .map((f) => ({ rel: `${dir}/${f}`, t: readJsonSafe(`${dir}/${f}`), m: mtime(`${dir}/${f}`) }))
+      .filter((x) => x.m >= since && x.t?.made?.studioJob === job.id).sort((x, y) => y.m - x.m);
+    const good = takes.find((x) => x.t.check?.ok);
+    if (!good) {
+      updateStatus(a.niche, a.slug, (st) => event(st, takes.length ? `the narration take ${takes[0].rel} does not match the narration word for word; Studio did not use it` : "the narration run saved no take", "studio"));
+      return;
+    }
+    const sb = readJsonSafe(sbRel(a.slug));
+    if (!sb) return;
+    const tts = niche(a.niche)?.cfg?.tts ?? {};
+    sb.audio = { ...(sb.audio ?? {}), tts: { ...tts, ...(sb.audio?.tts ?? {}), engine: "elevenlabs-take", take: good.rel } };
+    backup(sbRel(a.slug));
+    atomicWrite(sbRel(a.slug), JSON.stringify(sb, null, 2) + "\n");
+    updateStatus(a.niche, a.slug, (st) => event(st, `narration recorded: ${good.rel} (${good.t.durationSec ?? "?"} s, ${good.t.words?.length ?? "?"} words, every word checked); measuring the length`, "studio"));
+    startMeasure(a.niche, a.slug, ctx);
+    return;
+  }
+  const dir = `renderer/public/assets/${a.slug}`;
+  const loops = listDir(dir, (d) => d.isFile() && /^music-eleven-take\d+-\d+s-loop\.wav$/.test(d.name)).filter((f) => mtime(`${dir}/${f}`) >= since).sort();
+  if (!loops.length) { updateStatus(a.niche, a.slug, (st) => event(st, "the music run made no loop", "studio")); return; }
+  const sb = readJsonSafe(sbRel(a.slug));
+  const inUse = sb?.audio?.music ?? "";
+  const applied = sb && !inUse.startsWith(`assets/${a.slug}/music-`);
+  if (applied) {
+    sb.audio = { ...(sb.audio ?? {}), music: `assets/${a.slug}/${loops[0]}`, musicLoop: true };
+    backup(sbRel(a.slug));
+    atomicWrite(sbRel(a.slug), JSON.stringify(sb, null, 2) + "\n");
+  }
+  updateStatus(a.niche, a.slug, (st) => event(st, `ElevenLabs music: ${loops.join(", ")}${applied ? `; ${loops[0]} put in use (pick another on the Music card), run voice again` : "; pick one on the Music card"}`, "studio"));
+}
+
+/**
+ * An automatic run that could not start says why in the video's history (it used to go only to the console: Gandhari's
+ * fill, 2026-12-21, was refused because Studio needed a restart, and the card just showed "to do").
+ */
+function autoFailed(n, slug, what, e) {
+  if (/^Already/.test(e.message)) return;
+  console.error(`${what} for ${slug}:`, e.message);
+  try { updateStatus(n, slug, (st) => event(st, `${what} could not start by itself: ${e.message}`, "studio")); } catch { /* ignore */ }
 }
 
 /** v3.0: fill runs automatically after gate 3 when planned pictures remain or newer approved art is due. */
@@ -611,7 +735,7 @@ export function startFill(n, slug, ctx) {
   try {
     enqueue("claude", { stage: "fill", niche: n, slug, mode: "start" }, ctx);
     updateStatus(n, slug, (st) => event(st, "clips approved; filling the storyboard", "studio"));
-  } catch (e) { if (!/^Already/.test(e.message)) console.error(`fill for ${slug}:`, e.message); }
+  } catch (e) { if (!/^Already/.test(e.message)) autoFailed(n, slug, "fill", e); }
 }
 
 /**
@@ -620,7 +744,9 @@ export function startFill(n, slug, ctx) {
  */
 export function startMeasure(n, slug, ctx) {
   if (!exists(sbRel(slug)) || !lengthInfo(n, slug)) return;
-  try { enqueue("measure", { slug }, ctx); } catch (e) { if (!/^Already/.test(e.message)) console.error(`measure ${slug}:`, e.message); }
+  // an ElevenLabs niche measures on its take: none yet, or the words changed since it was made (a new take is needed)
+  if (isEleven(n) && !takeFor(slug).matches) return;
+  try { enqueue("measure", { slug }, ctx); } catch (e) { if (!/^Already/.test(e.message)) autoFailed(n, slug, "the length measurement", e); }
 }
 
 /**
@@ -636,6 +762,8 @@ export function afterMeasure(job) {
   const L = n ? lengthInfo(n, a.slug) : null;
   if (!L?.seconds) return;
   updateStatus(n, a.slug, (st) => event(st, `length measured: ${L.seconds.toFixed(1)} s (cap ${L.cap} s${L.over ? ", over: trim the script before art" : ""})`, "studio"));
+  // ElevenLabs niches (owner, 2026-12-21): the music is two ElevenLabs takes made after the voice (Music card), not a code score
+  if (isEleven(n)) return;
   const inUse = sb.audio?.music ?? "";
   const own = inUse.startsWith(`assets/${a.slug}/music-`);
   const side = own ? readJsonSafe(`renderer/public/${inUse.replace(/\.\w+$/, ".json")}`) : null;
@@ -656,6 +784,12 @@ export function afterPlan(job) {
   if (readScript(a.niche, a.slug)?.legacy) return;
   // v3.1: measure the spoken length now, before any art spend; the default score (a loop at that exact length)
   // is made when the measurement ends (afterMeasure)
+  // ElevenLabs narration (owner, 2026-12-21): the length is measured on the take, so it waits for Record the narration
+  if (isEleven(a.niche)) {
+    if (takeFor(a.slug).matches) startMeasure(a.niche, a.slug);
+    else updateStatus(a.niche, a.slug, (st) => event(st, "storyboard plan built; record the narration with ElevenLabs next (Scene Planning card): the length is measured on the take, and art waits for it", "studio"));
+    return;
+  }
   if (lengthInfo(a.niche, a.slug)) { startMeasure(a.niche, a.slug); return; }
   const inUse = readJsonSafe(sbRel(a.slug))?.audio?.music ?? "";
   if (!inUse.startsWith(`assets/${a.slug}/music-`)) {
@@ -930,6 +1064,35 @@ export async function gate(n, slug, which, body, ctx) {
       if (sheet) { a.sheets ??= {}; a.sheets[name] = sheet; }
       if (wardrobe) { a.wardrobes ??= {}; a.wardrobes[name] = wardrobe; }
     }
+    // library items this video's combined wardrobe sheet added (owner, 2026-12-19): joined the library at once,
+    // marked "new"; the owner has now seen them in use, so they are reviewed
+    const reviewed = [];
+    for (const m of plan?.videoWardrobe?.items ?? []) {
+      if (!m.filed || !m.ref.includes("/")) continue;
+      const [myth, id] = m.ref.split("/");
+      const catRel = `art/wardrobes/${myth}/catalog.json`;
+      const cat = readJsonSafe(catRel);
+      const it = cat?.items?.[id];
+      if (!it || it.review !== "new" || it.madeFor !== slug) continue;
+      it.review = "approved"; it.reviewedAt = now().slice(0, 10);
+      atomicWrite(catRel, JSON.stringify(cat, null, 2) + "\n");
+      reviewed.push(m.ref);
+    }
+    if (reviewed.length) event(st, `wardrobe library items reviewed with the scenes: ${reviewed.join(", ")}`);
+    // location sheets this video added (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md): same rule
+    const placesReviewed = [];
+    for (const x of plan?.videoLocations?.items ?? []) {
+      if (!x.filed) continue;
+      const [myth, id] = x.ref.split("/");
+      const catRel = `art/locations/${myth}/catalog.json`;
+      const cat = readJsonSafe(catRel);
+      const p = cat?.places?.[id];
+      if (!p || p.review !== "new" || p.madeFor !== slug) continue;
+      p.review = "approved"; p.reviewedAt = now().slice(0, 10);
+      atomicWrite(catRel, JSON.stringify(cat, null, 2) + "\n");
+      placesReviewed.push(x.ref);
+    }
+    if (placesReviewed.length) event(st, `location sheets reviewed with the scenes: ${placesReviewed.join(", ")}`);
     st.gates.scenes = { approvedAt: now(), files: pics.map((p) => p.file) };
     event(st, `gate 2: scenes approved (${pics.length} paintings)`);
     const saved = saveStatus(st);
@@ -1031,6 +1194,8 @@ export async function gate(n, slug, which, body, ctx) {
     const fin = finalFor(slug);
     if (!fin?.details || fin.thumbs.length < 2) fail("The kit needs upload-details.txt and both thumbnails.");
     if (!v.ok.finalOk) fail("The final is missing or out of date.");
+    const co = readCommentOptions(slug);
+    if (co && !co.chosen) fail("Pick the first comment on the Upload kit card first.");
     st.gates.kit = { approvedAt: now() };
     event(st, "kit approved");
     return saveStatus(st);
@@ -1184,6 +1349,37 @@ export function archiveSuperseded(slug, sinceMs) {
 
 // ---------- uploaded ----------
 const URL_RE = { youtube: /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/\S+$/, instagram: /^https:\/\/(www\.)?instagram\.com\/\S+$/ };
+/**
+ * The owner picks the first comment from the kit's options (owner, 2026-12-17). The picked line replaces the kit's
+ * current one everywhere in upload-details.txt (Instagram line 3, the YouTube description's last line before its
+ * hashtags, PINNED COMMENT, the notes), so the kit approval clears with the file change. Only a listed option is
+ * taken: the options were checked against the fact sheet by the kit run.
+ */
+export function pickComment(n, slug, body) {
+  nicheOk(n); assertSlug(slug);
+  const st0 = loadStatus(n, slug);
+  if (st0?.uploaded) throw new HttpError(409, "This video is already uploaded; change the comment on YouTube and Instagram directly.");
+  const co = readCommentOptions(slug);
+  if (!co) throw new HttpError(409, "This kit has no comment options (remake the kit to get them).");
+  const opt = co.options.find((o) => String(o.id) === String(body?.id ?? ""));
+  if (!opt) throw new HttpError(400, "unknown comment option");
+  const kitRel = finalFor(slug).details;
+  const text = readText(kitRel);
+  const next = String(opt.text).trim();
+  let count = 0;
+  if (co.current && next !== co.current) {
+    count = text.split(co.current).length - 1;
+    if (!count) throw new HttpError(409, "The kit's comment line was changed by hand, so Studio cannot find it to swap. Put the line back, or remake the kit.");
+    saveWithBackup(kitRel, text.split(co.current).join(next));
+  }
+  const j = readJsonSafe(co.path);
+  j.current = next;
+  j.chosen = { id: opt.id, at: now() };
+  saveWithBackup(co.path, JSON.stringify(j, null, 2) + "\n");
+  updateStatus(n, slug, (st) => event(st, `first comment picked: "${next}"`));
+  return { current: next, replaced: count };
+}
+
 export function markUploaded(n, slug, body, ctx) {
   nicheOk(n); assertSlug(slug);
   const date = String(body?.date ?? "");

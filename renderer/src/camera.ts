@@ -52,7 +52,7 @@ export function snapPulse(runF: number, runFrames: number, snaps: RunSnap[]): nu
 const norm = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
 
 /** Seconds after the scene's start where `word` is first spoken (captions), or null if it is not found. */
-function wordAt(sb: Storyboard, word: string, start: number, end: number): number | null {
+export function wordAt(sb: Storyboard, word: string, start: number, end: number): number | null {
   const want = norm(word);
   const w = (sb.captions ?? []).find((c) => c.start >= start - 0.05 && c.start < end && norm(c.text) === want);
   return w ? Math.max(0, w.start - start) : null;

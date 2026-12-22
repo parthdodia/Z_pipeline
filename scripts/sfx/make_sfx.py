@@ -759,8 +759,10 @@ def entry(sid: str, path: Path) -> dict:
         return {"file": f"sfx/{sid}.wav", "loop": rec["loop"], "seconds": round(info.frames / info.samplerate, 3),
                 "family": rec.get("like") or sid, **measure(path, rec["loop"]),
                 "what": rec["what"], "use": rec.get("use", ""), "tags": rec.get("tags", []),
-                "license": f"{s.get('licenceName')} ({s.get('licenceUrl') or 'public domain'}): recording by {s.get('author')}, {s.get('page')}",
-                "recorded": True}
+                "license": (f"Own generated sound: {s.get('author')}, generation {rec['generated'].get('generationId')}, approved by the owner {str(rec['generated'].get('approvedAt') or '')[:10]}"
+                            if s.get("licence") == "generated" else
+                            f"{s.get('licenceName')} ({s.get('licenceUrl') or 'public domain'}): recording by {s.get('author')}, {s.get('page')}"),
+                "recorded": True, **({"generated": True} if s.get("licence") == "generated" else {})}
     _, loop_sec, what, use, tags = LIB[sid]
     return {"file": f"sfx/{sid}.wav", "loop": bool(loop_sec), "seconds": round(info.frames / info.samplerate, 3),
             "family": sid, **measure(path, bool(loop_sec)),

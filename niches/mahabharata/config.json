@@ -1,0 +1,164 @@
+{
+  "name": "mahabharata",
+  "names": {
+    "autoApprove": false
+  },
+  "format": {
+    "minSec": 40,
+    "maxSec": 55,
+    "wordsPerSecond": 2.6,
+    "style": "story",
+    "beats": 10,
+    "wordsMin": 104,
+    "wordsMax": 126,
+    "retention": {
+      "targetSec": 50,
+      "maxHookWords": 12,
+      "toleranceSec": 3,
+      "longCut": {
+        "maxSec": 60,
+        "wordsMax": 138
+      },
+      "transitionsMaxSec": 7.5,
+      "maxTotalSec": 60
+    },
+    "maxHookWords": 12,
+    "maxOnScreenWords": 8,
+    "maxSentenceWords": 22,
+    "visualTypes": [
+      "text",
+      "stat",
+      "painting",
+      "clip"
+    ],
+    "maxPaintings": 10,
+    "maxClips": 10,
+    "camera": "one-take",
+    "budgetCredits": 1200,
+    "maxStillSec": 4,
+    "transitions": {
+      "max": 4,
+      "sec": 2.5,
+      "rate": 2,
+      "clipCredits": 25,
+      "sheetCredits": 22
+    },
+    "cameraMoves": true,
+    "locations": {
+      "maxRefs": 3,
+      "sheetCredits": 20,
+      "refCredits": 14,
+      "recurring": [
+        "hindu/hastinapura-sabha",
+        "hindu/kurukshetra",
+        "hindu/dwaraka",
+        "hindu/forest-hermitage",
+        "hindu/prabhasa"
+      ]
+    },
+    "takes": {
+      "model": "vivix-w1",
+      "mode": "element2video",
+      "resolution": "720p",
+      "paintings": 2,
+      "seconds": 15,
+      "credits": 90
+    },
+    "videoLimits": {
+      "gandhari-curse": {
+        "cameraMoves": null,
+        "locations": null,
+        "note": "Planned and rendered before the camera move vocabulary and location sheets (owner, 2026-12-21).",
+        "transitions": null
+      }
+    }
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "tts": {
+    "engine": "elevenlabs-take",
+    "voice": "aeRRtStOTA4yfgjsd8Bd",
+    "voiceName": "Cedric K (ElevenLabs)",
+    "model": "eleven_v4",
+    "speed": 1.05,
+    "lang": "en-gb",
+    "align": "whisper"
+  },
+  "accuracy": {
+    "sourcesRequired": true,
+    "acceptableSources": "Vyasa's Mahabharata is the baseline, in Kisari Mohan Ganguli's translation (1883-96, public domain; the local library, id mahabharata-ganguli). Other published translations (M. N. Dutt, critical-edition summaries from the BORI edition) only to flag where they disagree, named when used. Later tellings (Puranas, regional versions, folk tradition) are named in the script and never presented as Vyasa. Encyclopedias and university or museum pages for context. TV serials, films, blogs, fan wikis and AI summaries never count as a source."
+  },
+  "language": {
+    "bannedPhrases": [
+      "in today's video",
+      "let's dive in",
+      "game-changer",
+      "unlock the secrets",
+      "you won't believe",
+      "delve",
+      "in this fast-paced world",
+      "smash that like button",
+      "myth busted",
+      "debunk",
+      "ancient secret",
+      "the real story",
+      "fake",
+      "dark truth",
+      "nobody tells you",
+      "hidden secret",
+      "the lesson here",
+      "this teaches us",
+      "karma will"
+    ],
+    "blockedTopics": [
+      "Babri",
+      "Ram Mandir",
+      "BJP",
+      "Congress",
+      "election",
+      "Hindutva",
+      "caste system today",
+      "reservation",
+      "B.R. Chopra",
+      "Star Plus",
+      "archaeological proof",
+      "carbon dating"
+    ]
+  },
+  "publish": {
+    "titleMustInclude": [
+      "Mahabharata",
+      "{mainCharacter}"
+    ],
+    "seriesLine": "One curse. One choice. Kurukshetra was decided long before the war.",
+    "defaultTime": {
+      "tz": "America/New_York",
+      "time": "09:00"
+    }
+  },
+  "thumbnail": {
+    "style": "epic",
+    "byMythology": {
+      "hindu": "epic",
+      "*": "epic"
+    },
+    "palette": "gold-silver"
+  },
+  "sfx": {
+    "auto": true,
+    "note": "Owner, 2026-12-14: sound effects in every video from now on (real CC0 recordings, added by Fill); the owner tweaks them in the Sounds panel under the Preview card."
+  },
+  "music": {
+    "file": "niches/lore/music/lore-ambience.wav",
+    "volume": 0.1,
+    "license": "own: synthesized by scripts/music/make_ambience.py (tanpura drone, pad, temple bells), 2026-11-22 (shared with the lore niche; a placeholder: every video gets its own looped score in the hindu style, owner 2026-12-19)",
+    "style": "hindu",
+    "perVideo": true
+  }
+}

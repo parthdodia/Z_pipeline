@@ -1,0 +1,135 @@
+THE LORE SCROLL - VIDEO 38: GANDHARI'S CURSE (Mahabharata: Curses and Choices)
+Video file: gandhari-curse-v1.mp4 (this folder; 1080x1920; 55.7 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- Length is the sum of the voiced storyboard's scene durations (55.7 s, from the voice report). Check it against the upload screen. I did not open the MP4.
+- Every fact below comes from the approved fact sheet (`gandhari-curse.sources.md`), one text only: Vyasa, Mahabharata, tr. Kisari Mohan Ganguli (1896),
+  Project Gutenberg #15474 (Adi Parva 110, Stri Parva 25-26, Asramavasika Parva 37, Mausala Parva 1-7). The fact sheet is one page; I did not open the full
+  passages for this kit, so the retelling stays inside what the sheet says. Later and folk tellings (Gandhari's "gaze" included) are not used, as in the video.
+- THE HONEST FRAMING: the text gives more than one cause for the Yadavas' end (the grass turns to iron "due to the curse denounced by Brahmanas", and Krishna's
+  death also fulfils a word of Durvasas). The kit never says her curse caused it; the lore description says so in a closing note. Krishna's rebuke of her
+  (11.26.1) is not in the video, but the lore description includes it, because the whole story is its job.
+- TITLE: the hook as a question, with "Gandhari" and "Mahabharata" as the niche rule asks (45 characters, the point in the first ~40, what a Short shows).
+  Alternatives below; the third matches the thumbnail's angle.
+- THUMBNAILS (retention kit): the vertical one is the video's first frame, painting 1 (Gandhari's blindfold and pointing hand, Krishna small behind her), with the
+  screen hook "SHE CURSED|*A GOD*" in the epic lettering, gold and silver. The 16:9 one is the same picture and words on the navy panel. Both checked by eye: the
+  blindfold, face, hand and Krishna stay clear; the words sit over her shawl and the dust. No series name on them.
+- COMMENT CHOICE: "Worse fate: a hundred sons lost in war, or a whole clan killing itself by its own hand?" Both sides are in the video and on the fact sheet (stories 5 and 6). It is the third
+  line of the Instagram caption, the last line of the YouTube description before its hashtags, and the pinned comment (pin it yourself after uploading, on
+  YouTube and Instagram). Seven options in seven ending styles, each with its fact-sheet lines, are in comment-options.json; pick one in Studio's Upload kit
+  card before approving. Option 6 ("Who was right?") uses Krishna's rebuke, which the video leaves out.
+- SERIES LINE (niche config `publish.seriesLine`): word for word on its own line, last line of the YouTube description before the choice line, and just before the
+  hashtags in the Instagram caption. Never in the title or thumbnail.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll inside), the lore description 8, the YouTube description 3, as the retention kit asks; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule), on all three title lines. Say if you would rather have another.
+- CHANNEL LINE: "| The Lore Scroll" on the title lines as on the other kits.
+- The closing quote is the fact sheet's quote (Stri Parva 11.25.12, Ganguli), Krishna's words to her, not the video's last line (the video ends mid-sentence to
+  loop into its first line, so that line is not quoted). It is not in the narration.
+- VOICE: the voice report flags two words. Scene 6: the script says "kinsmen seize", heard "kinsman sees". Scene 8: "Dwaraka", heard "Dwarka" (the report says
+  Prabhasa and Dwaraka were not checked for pronunciation; I approved nothing). Captions show the script's words either way. Listen to scenes 6 and 8 before uploading.
+- MUSIC: the ElevenLabs loop `music-eleven-take3-56s-loop` (generated 2026-12-20, Creator plan). Its sidecar has no CC BY `credit`, so there is no credit line.
+  The sidecar's licence note says to confirm ElevenLabs' Music Terms for commercial use before uploading: that check is yours.
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+LORE DESCRIPTION
+==================================================================
+
+Why Did Gandhari Curse Krishna? | Mahabharata
+
+📜 Gandhari — The Mother Who Cursed Krishna | The Lore Scroll
+
+Gandhari is usually remembered as the queen who lost every one of her sons in the war and turned on the god standing beside her. Yet what's often overlooked is that the epic gives her curse a clock, and that Krishna's answer to it is the strangest moment of the scene: he smiles.
+
+THE BLINDFOLD
+Her story starts long before Kurukshetra. When Gandhari hears that she is to marry Dhritarashtra, who is blind, she ties cloth over her own eyes, out of love and respect for the man she will wed.
+
+ON THE FIELD OF THE DEAD
+After the war she walks the battlefield beside Krishna, pointing out the fallen and their weeping wives, and tells him that her sons have been reduced to ashes. Grief takes her senses and she drops to the earth. Filled with rage and sorrow, she lays every fault at the feet of Keshava, which is Krishna. Her charge is that he had followers, a vast army, a gift for persuasion and the power to bring about peace, and yet he stayed deliberately indifferent while the slaughter went on.
+
+THE CURSE
+Then she speaks the curse, staking the credit she has stored up through her patient service to her husband. Krishna, she says, will turn killer against his own kin, and thirty-six years from that day he will die in the wilderness by a wretched death, while the women of his house weep just as the Bharata women weep now.
+
+THE SMILE
+Krishna replies with a faint smile. None but he, he says, can wipe out the Vrishnis, and he is already bringing it about; men, gods and Danavas are unable to kill them, so the Yadavas will fall by one another's hands. By cursing him, he tells her, she has aided him in that task. The Pandavas, listening, are stunned and give up all hope of living. Then Krishna tells her to rise: this carnage came about through her own fault, he says, because she praised the wicked acts of her son Duryodhana.
+
+THE THIRTY-SIXTH YEAR
+Years later Gandhari lives as an ascetic in the forest with Dhritarashtra and Kunti. The three sit motionless, facing east, and a forest fire overtakes them; she dies before the promised year arrives. When it does, omens fill the sky, and Krishna understands that her words are about to come true and sets about making them true. The Yadavas go with their wives, wine and meat to Prabhasa on the sea coast. There, drunk, they fall upon one another, and every blade of Eraka grass a man grabs becomes an iron bolt: sons kill fathers and fathers kill sons. When his own son is slain before his eyes, Krishna picks up the grass himself, and on seeing his sons and kinsmen lying dead he destroys the Vrishnis and the Andhakas. Later, alone in the forest and remembering Gandhari's words, he lies down in yoga; the hunter Jara takes him for a deer and pierces his heel, and Krishna rises to heaven as Narayana, the Creator and Destroyer of all. Once the survivors have left, the ocean floods Dwaraka, still full of wealth, and the people hurry on, saying "Wonderful is the course of fate!"
+
+Retelling note: the text gives more than one cause for the Yadavas' end. The Mausala Parva says the grass turned to iron through a curse the Brahmanas had pronounced, and Krishna's death also fulfils a word of Durvasas, so Gandhari's curse is one thread among several. This retelling follows Ganguli's translation only; later and folk tellings of her story are left out.
+
+"In uttering this curse, O thou of excellent vows, thou hast aided me in the accomplishment of that task." (Krishna to Gandhari, Stri Parva 11.25.12, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Book 1 (Adi Parva) section 110, Book 11 (Stri Parva) sections 25-26, Book 15 (Asramavasika Parva) section 37 and Book 16 (Mausala Parva) sections 1-7, tr. Kisari Mohan Ganguli (1896, public domain), Project Gutenberg.
+
+#Mahabharata #Gandhari #Krishna #Dwaraka #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (45 characters; the hook as a question, point in the first 40; the niche rule adds "Mahabharata" and the main character's name)
+Why Did Gandhari Curse Krishna? | Mahabharata
+
+Alternatives
+- Why Did Krishna Smile at Gandhari's Curse? | Mahabharata   (the script's third title option, with the rule's words)
+- Gandhari: The Mother Who Cursed Krishna | Mahabharata   (the script's own title)
+- Gandhari Cursed a God. He Smiled. | Mahabharata   (matches the thumbnail's angle)
+
+DESCRIPTION
+📜 Gandhari — The Mother Who Cursed Krishna | The Lore Scroll
+
+Lore:
+Gandhari is remembered as the queen who lost every son in the war and rounded on the god beside her. Yet what's often overlooked is how Krishna meets her curse: with a faint smile, and the remark that she has just made his work easier.
+
+After the war she faces Krishna among the dead and accuses him of standing aside when he had the strength to bring peace. Then, on the strength of the merit she earned serving her blind husband, she sets his end thirty-six years away: he will destroy his own kinsmen and die. Krishna says that only he can end his clan and that her words have aided him. When the year comes, a drunken quarrel at Prabhasa turns blades of grass into iron bolts, the Yadavas cut each other down, and Krishna himself finishes the clan. Afterwards the sea floods Dwaraka. Gandhari had died in a forest fire years before, so she never learns how it ends.
+
+"In uttering this curse, O thou of excellent vows, thou hast aided me in the accomplishment of that task." (Krishna to Gandhari, Stri Parva 11.25.12, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Stri Parva 25-26 and Mausala Parva 1-7, tr. Kisari Mohan Ganguli (1896).
+
+One curse. One choice. Kurukshetra was decided long before the war.
+
+Worse fate: a hundred sons lost in war, or a whole clan killing itself by its own hand?
+
+#Mahabharata #Gandhari #Krishna
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Gandhari, Gandhari's curse, Gandhari curse Krishna, Krishna, Mahabharata, Mahabharata stories, Stri Parva, Mausala Parva, Fall of Dwarka, Yadavas, Hindu mythology, Indian epics, Vyasa Mahabharata, Mahabharata curses and choices, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Worse fate: a hundred sons lost in war, or a whole clan killing itself by its own hand?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: Mahabharata: Curses and Choices (paste the series line into the playlist description)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+- Publish time: Studio's Publish dialog pre-fills 9:00 ET
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Why did Krishna smile when a grieving mother cursed him?
+
+📜 Gandhari — The Mother Who Cursed Krishna
+
+Worse fate: a hundred sons lost in war, or a whole clan killing itself by its own hand?
+
+On the field of the dead, Gandhari blames Krishna for a war he had the power to stop and sets his end thirty-six years away. He tells her that her curse has aided him. When the year arrives, a drunken fight at Prabhasa turns grass to iron and the Yadavas destroy one another, and the sea floods Dwaraka. She had died in a forest fire long before.
+
+"In uttering this curse, O thou of excellent vows, thou hast aided me in the accomplishment of that task." (Krishna to Gandhari, Stri Parva 11.25.12, tr. Ganguli)
+
+📜 Mahabharata, Stri Parva 25-26 and Mausala Parva 1-7 (Ganguli tr.).
+
+One curse. One choice. Kurukshetra was decided long before the war.
+
+#Mahabharata #Gandhari #Krishna #Dwaraka #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll

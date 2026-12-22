@@ -1,8 +1,9 @@
+import { FixBox, JoinsButtons } from "../../components/fix";
 import { useState, type ReactNode } from "react";
 import { media, put, post, fmtSec } from "../../api";
 import { useLive, useJobsFor } from "../../live";
 import { CheckLines, JobInline, Modal } from "../../components/ui";
-import { ClaudeJobView, ClaudeRun, RequestChanges, useClaudeJob } from "../../components/claude";
+import { ClaudeJobView, ClaudeRun, ElevenRun, RequestChanges, useClaudeJob } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 
 /** A label's length against its one-row limit (owner, 2026-12-12); a Sanskrit verse has its own setting. */
@@ -32,7 +33,7 @@ function VisualEditor({ v, scene, onClose, reload, nav }: { v: any; scene: any; 
   /** The changes to save, or null when nothing changed. */
   const changes = () => {
     const patch: any = {};
-    for (const k of ["type", "src", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "keep", "snap", "punch"]) {
+    for (const k of ["type", "src", "motion", "focus", "parallax", "flicker", "sweep", "title", "caption", "textPosition", "text", "fit", "keep", "snap", "punch", "insert"]) {
       const a = JSON.stringify(scene.visual[k] ?? null), b = JSON.stringify(vis[k] ?? null);
       if (a !== b) patch[k] = vis[k] === undefined || vis[k] === "" || vis[k] === false && (k === "flicker" || k === "sweep") ? null : vis[k];
     }
@@ -172,6 +173,20 @@ function VisualEditor({ v, scene, onClose, reload, nav }: { v: any; scene: any; 
               </>}
             </div>
           )}
+          {isClip && v.nicheInfo?.inserts && (
+            <div className="row">
+              {/* insert crops (owner, 2026-12-19; niche format.inserts): a short close-up cut from a painting, on a word */}
+              <label className="field">Insert on word<input value={vis.insert?.word ?? ""} placeholder="(none)" onChange={(e) => set("insert", e.target.value ? { focus: vis.insert?.focus ?? { x: 0.5, y: 0.4 }, ...(vis.insert ?? {}), word: e.target.value } : null)} style={{ width: 120 }} /></label>
+              {vis.insert && <>
+                <label className="field">x<input type="number" min={0} max={1} step={0.01} value={vis.insert.focus.x} onChange={(e) => set("insert", { ...vis.insert, focus: { ...vis.insert.focus, x: +e.target.value } })} style={{ width: 70 }} /></label>
+                <label className="field">y<input type="number" min={0} max={1} step={0.01} value={vis.insert.focus.y} onChange={(e) => set("insert", { ...vis.insert, focus: { ...vis.insert.focus, y: +e.target.value } })} style={{ width: 70 }} /></label>
+                <label className="field">zoom<input type="number" min={1.5} max={4} step={0.1} value={vis.insert.zoom ?? 2.2} onChange={(e) => set("insert", { ...vis.insert, zoom: +e.target.value })} style={{ width: 70 }} /></label>
+                <label className="field">seconds<input type="number" min={0.6} max={1.5} step={0.1} value={vis.insert.sec ?? v.nicheInfo.inserts.sec ?? 1} onChange={(e) => set("insert", { ...vis.insert, sec: +e.target.value })} style={{ width: 70 }} /></label>
+                <label className="field">from painting<input value={vis.insert.painting ?? ""} placeholder="(this scene's)" onChange={(e) => set("insert", { ...vis.insert, painting: e.target.value || undefined })} style={{ width: 130 }} /></label>
+                <button className="small" onClick={() => set("insert", null)}>No insert</button>
+              </>}
+            </div>
+          )}
           {vis.type === "text" && <label className="field">On-screen text<input value={vis.text ?? ""} onChange={(e) => set("text", e.target.value)} /></label>}
         </div>
         <label className="field">Source for this scene's claim<textarea rows={3} value={source} onChange={(e) => setSource(e.target.value)} /></label>
@@ -206,6 +221,9 @@ export function LengthLine({ v, niche, slug }: { v: any; niche: string; slug: st
   // the trims are written: the script now differs from the storyboard (gate 1, then Update the words, then measure)
   const trimmed = !!v.storyboard?.drift;
   const tone = L.missing || L.stale ? "plain" : L.over ? "needs" : "ok";
+  // ElevenLabs niches (owner, 2026-12-21): the length is measured on the narration take, so it is recorded first
+  const E = v.eleven;
+  const needTake = !!E && !E.matches;
   const text = L.missing ? "Not measured yet"
     : `${fmtSec(L.seconds)} measured${L.stale ? " (out of date: the words or the voice speed changed)" : ""}`;
   return (
@@ -214,7 +232,19 @@ export function LengthLine({ v, niche, slug }: { v: any; niche: string; slug: st
       <span>{text} · cap {L.cap} s{L.long ? " (long cut)" : ` (target ${L.target} s)`}</span>
       {L.over && !L.stale && <span className="small" style={{ color: "var(--bad, #e07a6a)" }}>about {L.trimWords} words too long: art waits until it fits</span>}
       {(L.missing || L.stale) && <span className="small muted">art waits for the measurement</span>}
-      <button className="small" onClick={() => run("measure", { slug })}>{L.missing ? "Measure length" : "Measure again"}</button>
+      {!needTake && <button className="small" onClick={() => run("measure", { slug })}>{L.missing ? "Measure length" : "Measure again"}</button>}
+      {E && (
+        <div className="col" style={{ gap: 4, flexBasis: "100%" }}>
+          {E.take && <div className="row small" style={{ gap: 6 }}>
+            <span className={`badge ${E.matches ? "ok" : "stale"}`}>Narration take</span>
+            <span className="mono">{E.take.split("/").pop()}</span>{E.durationSec ? <span>{fmtSec(E.durationSec)}</span> : null}
+            {!E.matches && <span className="muted">the words changed since it was recorded: record a new take</span>}
+            <audio controls preload="none" src={media(E.take.replace(/\.json$/, ".mp3"))} style={{ height: 28 }} />
+          </div>}
+          {needTake && <ElevenRun v={v} niche={niche} slug={slug} stage="narration" label={E.take ? "Record a new take (ElevenLabs)" : "Record the narration (ElevenLabs)"}
+            disabledReason={!v.ok?.scriptOk ? "Approve the script first (gate 1)" : v.storyboard?.drift ? "Update the words first" : null} />}
+        </div>
+      )}
       {L.over && !L.stale && L.trimMessage && !trimming && !trimmed && (
         <button className="small primary" title="A Claude run shortens the script and measures it with the real voice until it fits; the shorter script comes back to you at gate 1 (Script card), then Update the words"
           onClick={() => run("claude", { stage: "draft", niche, slug, mode: "resume", message: L.trimMessage })}>Suggest trims (Claude)</button>
@@ -252,12 +282,18 @@ export function PlanPanel({ v, slug, plan, action, pick, children }: {
               {pick && <td>{!i.files.length
                 ? <input type="checkbox" checked={pick.ids.includes(i.id)} onChange={() => pick.toggle(i.id)} aria-label={`Paint ${i.id}`} />
                 : <span className="faint small" title="Already painted: use Edit on Scenes painted to change it">✓</span>}</td>}
-              <td><code>{i.id}</code></td>
-              <td className="small" style={{ maxWidth: 380 }}>{i.brief}{i.setting && <div className="faint">{i.setting}</div>}</td>
+              <td><code>{i.id}</code>
+                {/* camera move and place (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md) */}
+                {i.move && <div><span className={`badge small ${i.heroMove ? "needs" : "plain"}`} title={i.heroMove ? "The video's hero move" : "Camera move"} style={{ whiteSpace: "nowrap" }}>{i.heroMove ? "★ " : ""}{i.move}</span></div>}
+                {i.location && <div><span className={`badge small ${(plan.videoLocations?.toMake ?? []).includes(i.location) ? "stale" : "ok"}`} title="Location sheet" style={{ whiteSpace: "nowrap" }}>{i.location}</span></div>}
+              </td>
+              <td className="small" style={{ minWidth: 420, width: "50%" }}>{i.brief}{i.setting && <div className="faint">{i.setting}</div>}</td>
               <td className="small">{(i.figures ?? []).join(", ")}</td>
-              <td className="small">{Object.entries(i.wear ?? {}).map(([f, items]: [string, any]) => (
-                <div key={f}><strong>{f}:</strong> {(items as string[]).map((it) => <span key={it} title={it.includes("/") ? `from the ${it.split("/")[0]} wardrobe library (art/wardrobes/)` : `${f}'s own wardrobe item`}
-                  className={`badge ${(plan.libraryMissing ?? []).some((t: string) => t.endsWith(` ${it}`)) || (plan.itemsToMake ?? []).some((t: string) => t.endsWith(`/${it}`) && !it.includes("/")) ? "needs" : it.includes("/") ? "ok" : "plain"}`} style={{ marginRight: 3 }}>{it}</span>)}</div>
+              <td className="small" style={{ width: "1%" }}>{Object.entries(i.wear ?? {}).map(([f, items]: [string, any]) => (
+                // one item per row (owner, 2026-12-19), so the column stays narrow and the brief gets the room
+                <div key={f} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 2, marginBottom: 6 }}><strong>{f}:</strong>{(items as string[]).map((it) => <span key={it} title={it.includes("/") ? `from the ${it.split("/")[0]} wardrobe library (art/wardrobes/)` : `${f}'s own wardrobe item`}
+                  className={`badge ${(plan.libraryMissing ?? []).some((t: string) => t.endsWith(` ${it}`)) || (plan.itemsToMake ?? []).some((t: string) => t.endsWith(`/${it}`) && !it.includes("/"))
+                    || (plan.videoWardrobe?.items ?? []).some((m: any) => !m.filed && m.ref === it) ? "needs" : it.includes("/") ? "ok" : "plain"}`} style={{ whiteSpace: "nowrap" }}>{it}</span>)}</div>
               ))}</td>
               <td className="small mono">{i.scenes.join(", ")}</td>
               <td className="small nowrap">{fmtSec(i.seconds)}</td>
@@ -268,6 +304,8 @@ export function PlanPanel({ v, slug, plan, action, pick, children }: {
       </table>
       {plan.sheetsNeeded.length > 0 && <p className="small muted">New character sheets the art run will need: {plan.sheetsNeeded.join(", ")}.</p>}
       {plan.itemsToMake?.length > 0 && <p className="small muted">Wardrobe items the art run will make (highlighted): {plan.itemsToMake.join(", ")}.</p>}
+      {plan.videoLocations?.toMake?.length > 0 && <p className="small muted">New location sheets for this video (highlighted; they join the shared location library, marked new): {plan.videoLocations.toMake.join(", ")}.</p>}
+      {plan.videoWardrobe?.toMake?.length > 0 && <p className="small muted">New wardrobe items for this video's one wardrobe sheet (highlighted; library items join the library, marked new): {plan.videoWardrobe.toMake.join(", ")}.</p>}
       {plan.libraryMissing?.length > 0 && <p className="small" style={{ color: "var(--bad, #e07a6a)" }}>Not in the wardrobe library (fix the plan's wear before art): {plan.libraryMissing.join("; ")}.</p>}
     </div>
   );
@@ -381,7 +419,11 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
                 disabledReason={!v.ok.sbOk ? "Approve the storyboard plan first (Scene Planning)" : !v.ok.artOk ? "Approve the art set first (Art)" : null} />
             </> : <>
             <p className="small muted">Fill runs automatically after gate 3: it puts the approved paintings and clips into the storyboard, copies them to the video's assets, makes the depth maps and sets each scene's camera move. Then Sound is next.</p>
-            {fillJob && <ClaudeJobView j={fillJob} />}
+            {/* when the automatic start did not happen (or newer art is due), the owner can start it here (2026-12-21) */}
+            {fillStage?.state !== "done"
+              ? <ClaudeRun v={v} niche={niche} slug={slug} stage="fill" label="Fill storyboard" chat={`/storyboard fill ${scriptPath}`}
+                  disabledReason={!v.ok.sbOk ? "The storyboard plan does not match the approved script" : !v.ok.artOk ? "Approve the scenes and the clips first (gates 2 and 3)" : null} />
+              : fillJob && <ClaudeJobView j={fillJob} />}
             </>}
           </div>
         )}
@@ -441,7 +483,7 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
                     : <div className="sb-thumb" />}</td>
                   <td><code>{s.id}</code>{s.clip && <div><span className="badge plain">{s.clip} clip</span></div>}{(planned || vis.keep || !clipOk) && <div>{planned && <span className="badge needs" title={vis.plan?.brief}>planned</span>}{vis.keep && <span className="badge ok" title="Your pick: Fill storyboard leaves this scene">kept</span>}{!clipOk && <span className="badge stale">clip not approved</span>}</div>}</td>
                   <td style={{ maxWidth: 360 }}>{s.narration || <em className="faint">(silent)</em>}{s.source && <div className="small faint" title={s.source}>source ✓</div>}</td>
-                  {filled && <td className="small">{vis.type === "clip" ? <>{vis.fit ?? "slow"}{vis.clipSec != null && <div className="faint">{fmtSec(vis.clipSec)} clip</div>}</> : vis.motion ?? (vis.type === "painting" ? "push-in" : "")}{vis.focus && <div className="faint">({vis.focus.x}, {vis.focus.y})</div>}{vis.parallax != null && <div className="faint">parallax {vis.parallax}</div>}{vis.snap && <div className="faint">snap{vis.snap.word ? ` “${vis.snap.word}”` : ""}</div>}{vis.punch && <div className="faint">punch-in{vis.punch.word ? ` “${vis.punch.word}”` : ""}</div>}{vis.endSrc && <div className="faint">→ {String(vis.endSrc).split("/").pop()}</div>}</td>}
+                  {filled && <td className="small">{vis.type === "clip" ? <>{vis.fit ?? "slow"}{vis.clipSec != null && <div className="faint">{fmtSec(vis.clipSec)} clip</div>}</> : vis.motion ?? (vis.type === "painting" ? "push-in" : "")}{vis.focus && <div className="faint">({vis.focus.x}, {vis.focus.y})</div>}{vis.parallax != null && <div className="faint">parallax {vis.parallax}</div>}{vis.snap && <div className="faint">snap{vis.snap.word ? ` “${vis.snap.word}”` : ""}</div>}{vis.punch && <div className="faint">punch-in{vis.punch.word ? ` “${vis.punch.word}”` : ""}</div>}{vis.insert && <div className="faint">insert “{vis.insert.word}”</div>}{vis.endSrc && <div className="faint">→ {String(vis.endSrc).split("/").pop()}</div>}</td>}
                   <td className="small">{vis.title && <div><strong>{vis.title}</strong></div>}{vis.caption && <div className="muted">{vis.caption}</div>}{vis.text && <div>{vis.text}</div>}{vis.textPosition === "middle" && (vis.title || vis.caption) && <span className="badge plain">middle</span>}</td>
                   <td className="small nowrap">{fmtSec(s.durationSec)}</td>
                   <td><button className="small" onClick={() => setEdit(s.id)}>Edit</button></td>
@@ -450,6 +492,15 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
             })}
           </tbody>
         </table>
+      </div>
+      <div className="panel">
+        <FixBox v={v} niche={niche} slug={slug} area={fill ? "storyboard" : "plan"} reload={reload}
+          scenes={sb.scenes.filter((x: any) => !x.clip).map((x: any) => x.id)}
+          hint={fill
+            ? "Claude finds the cause and fixes the pictures' settings (camera, joins, labels, sounds) in the storyboard; never the words or timings. Undo puts it back."
+            : "Claude fixes the paintings' plans (brief, figures, wear, transitions); never the words. Undo puts it back."}
+          placeholder={fill ? "e.g. Scene dawn's camera pushes the wrong way; the label on peace covers her face." : "e.g. Paintings 3 and 5 both hand over with an eye push; Hathor should wear the library's broad collar."} />
+        {fill && <><hr /><JoinsButtons v={v} slug={slug} /></>}
       </div>
       {!fill && (
         <div className="panel">

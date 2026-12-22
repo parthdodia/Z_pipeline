@@ -9,16 +9,18 @@ import { HttpError, checkHost, TOKEN, TOKEN_COOKIE } from "./security.mjs";
 import { handleApi, serveMedia } from "./router.mjs";
 import { startWatcher } from "./watcher.mjs";
 import { broadcast, clientCount } from "./events.mjs";
-import { setOnFinish, jobsFor, failedCount, readLog, markRecovered } from "./jobs.mjs";
+import { setOnFinish, setBeforeEnqueue, enqueue, jobsFor, failedCount, readLog, markRecovered } from "./jobs.mjs";
+import { joinsBeforeRender, markJoined, checkAfterTakes, afterTakeCheck, checkAfterPreview, afterCutCheck } from "./joins.mjs";
 import { needsYouTotal } from "./board.mjs";
 import { getSettings } from "./settings.mjs";
 import { afterClaude } from "./claude.mjs";
 import { recordJob } from "./credits.mjs";
 import { requestCreditCheck } from "./openart.mjs";
-import { afterTune, archiveSuperseded, autoApproveNames, afterPlan, afterMeasure, startPlanWhenNamesDone } from "./edits.mjs";
+import { afterTune, archiveSuperseded, autoApproveNames, afterPlan, afterMeasure, startPlanWhenNamesDone, startPaintStep, afterAudio, startTakeStep, joinsAfterVoice } from "./edits.mjs";
 import { ctx, setNeedsCache } from "./router.mjs";
 import { listNiches } from "./files.mjs";
 import { slugsIn, evaluate } from "./board.mjs";
+import { updateStatus, event } from "./status.mjs";
 
 const args = process.argv.slice(2);
 const PORT = Number(args.find((a) => a.startsWith("--port="))?.slice(7)) || getSettings().port || 4000;
@@ -148,7 +150,15 @@ function rescueRender(job) {
   return true;
 }
 
+// seamless joins (owner, 2026-12-21; docs/seamless-joins.md): a preview or final render re-times stale joins first
+setBeforeEnqueue((command, args, c, enq) => joinsBeforeRender(command, args, c ?? ctx, enq));
+
 setOnFinish((job) => {
+  // seamless joins: remember what the joins were timed for; check takes after a take run and every preview after it
+  // renders; a join that pops gets the longest fade and one new render (ui/server/joins.mjs)
+  for (const step of [() => markJoined(job), () => checkAfterTakes(job, ctx, enqueue), () => afterTakeCheck(job), () => checkAfterPreview(job, ctx, enqueue), () => afterCutCheck(job, ctx, enqueue)]) {
+    try { step(); } catch (e) { console.error("seamless joins:", e.message); }
+  }
   if ((job.command === "preview" || job.command === "final") && job.state === "failed" && rescueRender(job)) return;
   if (job.command === "music" && job.state === "ok") { try { afterTune(job); } catch (e) { console.error("after tune:", e.message); } }
   // v3.1: after a length measurement, the default loop score at that length
@@ -160,11 +170,30 @@ setOnFinish((job) => {
   if (job.command === "claude" && job.args?.stage === "names") { try { autoApproveNames(job); } catch (e) { console.error("auto-approve names:", e.message); } }
   // v3.0: the storyboard plan has no gate; when its run ends the default score is made (no names gate either)
   if (job.command === "claude" && job.args?.stage === "storyboard") { try { afterPlan(job); } catch (e) { console.error("after plan:", e.message); } }
+  // two-step paintings (owner, 2026-12-21): the prompts are written; the paint step starts by itself
+  if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "paintings") { try { startPaintStep(job, ctx); } catch (e) { console.error("paint step:", e.message); } }
+  // two-step takes (owner, 2026-12-21): the take prompts are written; the takes start by themselves
+  if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "clips") { try { startTakeStep(job, ctx); } catch (e) { console.error("take step:", e.message); } }
+  // quick transitions (docs/prd-quick-transitions.md): once added, the voice is re-timed with their pauses; its own
+  // hook then re-times the joins
+  if (job.command === "transitions-apply" && job.state === "ok") { try { enqueue("voice", { slug: job.args.slug }, ctx); } catch (e) { console.error("voice after transitions:", e.message); } }
+  // joins are checked after every voice run of a video with camera-led takes (owner, 2026-12-21)
+  if (job.command === "voice" || (job.command === "claude" && job.args?.stage === "fill")) { try { joinsAfterVoice(job, ctx); } catch (e) { console.error("joins after voice:", e.message); } }
+  // ElevenLabs runs (owner, 2026-12-21): the take becomes the narration and is measured; the music loops are listed
+  if (job.command === "claude" && (job.args?.stage === "narration" || job.args?.stage === "music") && job.state === "ok") { try { afterAudio(job, ctx); } catch (e) { console.error("after audio:", e.message); } }
   // videos made before v3.0 keep their names gate: the plan starts when the last name is approved
   if (job.command === "pron-approve" || job.command === "pron-keep") { try { startPlanWhenNamesDone(job, ctx); } catch (e) { console.error("names gate:", e.message); } }
   // an art edit replaces images with new versions: the earlier versions go to old/ so only the newest shows
   if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "edit" && job.startedAt) {
     try { archiveSuperseded(job.args.slug, Date.parse(job.startedAt)); } catch (e) { console.error("archive after edit:", e.message); }
+  }
+  // instant fixes that change a video's files go in its history (docs/prd-in-app-fixes.md)
+  if (job.state === "ok" && job.slug && job.niche && ((job.command === "joins" && job.args?.write) || job.command === "seekable")) {
+    try {
+      updateStatus(job.niche, job.slug, (st) => event(st, job.command === "joins"
+        ? "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again"
+        : "video files given a keyframe on every frame (Fix render files; originals kept in originals/)", "owner"));
+    } catch (e) { console.error("fix history:", e.message); }
   }
   broadcast("files", { paths: [], reason: `job ${job.id}` });
   const ok = job.state === "ok";

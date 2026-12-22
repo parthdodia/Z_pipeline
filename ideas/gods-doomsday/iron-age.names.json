@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-18",
+  "names": {
+    "Zeus": {
+      "say": "zoos",
+      "ipa": "/zus/",
+      "asWritten": true,
+      "confidence": "high",
+      "note": "Greek king of the gods; English says it as one syllable rhyming with 'news' (General American /zus/, British /zjuːs/), and an ordinary English reading of the spelling gives this (Wiktionary and Wikipedia agree; neither page gives a native Greek pronunciation).",
+      "sources": [
+        {"title": "Wiktionary: Zeus (English pronunciation)", "url": "https://en.wiktionary.org/wiki/Zeus"},
+        {"title": "Wikipedia: Zeus", "url": "https://en.wikipedia.org/wiki/Zeus"}
+      ]
+    }
+  }
+}

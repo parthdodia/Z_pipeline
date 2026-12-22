@@ -83,6 +83,39 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
      not exist is refused by validate-storyboard. Props and armour only where
      the story and its source have them at that moment (a weapon only in the scene that uses it).
      A figure left out of `wear` uses their character sheet as it is. Same id = same wear.
+   - **`wardrobe.make`: one combined wardrobe sheet per video (owner, 2026-12-19; `docs/prd-combined-wardrobe.md`;
+     every plan built from now on).** Write a storyboard-level `"wardrobe": {"make": [...]}`, even when empty
+     (`{"make": []}`): it is what tells the pipeline this video uses the combined sheet. Search the library first and
+     take a close match (an existing maroon dhoti when the script only says "a dhoti"); an item is new only when the
+     fact sheet names something specific the library lacks, or when it is a signature item (Krishna's discus). List
+     every worn item that exists nowhere yet, once:
+     `{"ref": "<mythology>/<new-id>", "folder": "clothing", "description": "...", "basis": "[S3] ... / design choice"}`
+     for a new generic item (it joins the library, marked new; `"pair": true` for sandals, bracers, anklets), or
+     `{"ref": "<new-id>", "for": "Krishna", "folder": "weapons", "description": "...", "basis": "..."}` for a
+     signature item (it goes to that character's own wardrobe; `wear` names it as a bare id). `folder` is one of
+     clothing, armour, weapons, jewellery, headwear, footwear, props, tack. The art run paints them all on one sheet
+     (20 credits; at most 12 items a sheet, so keep the list short). No second attire set and nothing the plan does
+     not wear. validate-storyboard refuses a worn item that exists nowhere and is not listed. Plans built before keep
+     per-character wardrobes (no `wardrobe` key); never add one to them.
+   - **`move` and `heroMove`: camera moves (owner, 2026-12-21; `docs/prd-camera-moves-and-locations.md`; niches with
+     `format.cameraMoves`, mahabharata).** Every plan item gets a `move` chosen for what the moment means: `push` (the
+     default: push, track, parallax), `low-angle-push` (power, judgement), `crane-down` (from the world down to one
+     person), `pull-back` (from a close object out to its consequence), `short-arc` (30-45 degrees, a two-person
+     confrontation), `overhead` (fate looking down; never a spiral). A move that needs an angle has it **composed in the
+     brief** in plain words ("seen from low", "seen from overhead", a wide or high view to come down from): a low-angle
+     move on an eye-level painting is only a zoom. Exactly one item has `"heroMove": true`, on the reversal painting
+     (Notes `Reversal: ¶N`) or the payoff (the last two scenes), with a move other than `push`; it costs nothing extra.
+     Never put a skip-list move in `animate`: 360 or backward orbits, FPV or drone, spirals, pendulum swings, vertical
+     arcs, tracking a walking figure, lip movement. Rules: `art/README.md` "Camera moves".
+   - **`location` and `locations.make`: location sheets (owner, 2026-12-21; niches with `format.locations`,
+     mahabharata).** A painting set at a recurring place names it: `"location": "<mythology>/<id>"`, from the location
+     library first (`node ui/tools/location_library.mjs find <mythology> [words]`; close matches count). Write a
+     storyboard-level `"locations": {"make": [...]}`, even when empty: a place the library lacks is listed there
+     (`{"ref": "hindu/<id>", "name": "...", "description": "...", "basis": "[S2] ... / design choice"}`) only when it is on
+     the niche's recurring list (config `format.locations.recurring`, style sheet "Recurring places") or used by two or
+     more paintings; a one-off place stays as words in `setting`. The description is the place in neutral daylight,
+     normal state, no people (layout, architecture or land, materials, colours), from the fact sheet where it says
+     anything; `setting` keeps the time, weather and what has happened there. Rules: `art/README.md` "Location sheets".
    - `title`/`caption`: **context labels (owner, 2026-11-30; reworked 2026-12-11).** A label is a one-row
      "chapter tag": the renderer shows it in 60 px gold capitals with a thin gold rule (caption 40 px under
      it) for about 3 seconds, then fades it out so the picture is clear for the rest of the scene.
@@ -161,7 +194,12 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
        (through a door, a cave mouth, a crack in the ice), `match-cut` (the same shape becomes a new thing:
        snow to ash, a chain link to Fenrir's chain), `cut` (only where nothing else fits; **never in a video with
        camera-led takes**, owner 2026-12-16: every hand-over there is one continuous camera move that morphs into the
-       next painting). The **last**
+       next painting). **Except hard cuts (owner, 2026-12-19; niches whose config has `format.hardCuts`: mahabharata):**
+       give `transition: "cut"` (no bridge) to the painting just before the reversal scene (the script's
+       `Reversal: ¶N` paragraph) and to the one just before the payoff scene, and to no other. Each of those scenes then
+       starts a new take (a take may hold one painting), which ends on its own painting with no morph, and the next
+       opens on its own painting at full composition. Plan the paintings so each cut is a jolt the story earns: a
+       new face, a new place, the truth revealed. Never the last painting (the loop). The **last**
        painting is `loop` (its clip lands back on painting 1), and only it. For the loop, painting 1 is
        designed to be reachable from the last painting too.
      - **`plan.bridge`: the bridge frame (owner, 2026-12-15).** Every transition except `cut` passes through a
@@ -330,6 +368,21 @@ scenes after a fill run anyway.
      outside 0.6-1.5x once voiced) by moving the middle seam a little, never past the moment the second painting
      shows. A "poor match" (the take never quite landed) is played to its end and blended over 4 frames: name it in
      the summary, a redo of that take is the real fix.
+     **Hard cuts (owner, 2026-12-19; niche config `format.hardCuts`):** where the plan has `transition: "cut"`,
+     match_takes ends that take on its own painting and gives the next take's first scene `cut: true` (no `blend`);
+     check its frame sheet: the outgoing take must not show the next painting before the cut.
+     **Insert crops (owner, 2026-12-19; niche config `format.inserts`, mahabharata; `docs/prd-mahabharata-niche.md` C):**
+     give `format.inserts.min`-`max` clip scenes a `visual.insert`: `{ "word", "focus": {x, y}, "zoom" (1.5-4,
+     default 2.2), "sec" (0.6-1.5, default `format.inserts.sec`), "painting" (a plan id; default the scene's own) }`.
+     It's a ~1 s close-up of an eye, a hand or an object, cut from an approved painting on the word that names it, then
+     back to the take (renderer `clips/Insert.tsx`; no credits). Pick words the story leans on (the blindfold, the
+     knife, the thumb), set `focus` by looking at the painting, never in the first 2 s, never on a scene's first
+     0.3 s or running into its last 0.3 s (the seam, a cut, the loop), at most one per scene, never on the hook or climax
+     line's own scene unless it is that line's object.
+     **Pacing (owner, 2026-12-19; niche config `format.maxStillSec`):** once voiced, validate-storyboard warns on any
+     stretch longer than `maxStillSec` with no visual change (a seam, a cut, an insert, a snap, a punch-in, a label, a
+     one-shot sound). Close a gap first with a `snap` on an action word, or an insert within the limits above; list any
+     gap left in the summary (a warning, never a blocker).
      Keep the plan's `snap` cues; for a `punch`, set its `focus` from looking at the painting (what the
      brief says the punch-in shows) and keep its word. A painting whose clip the budget dropped stays a
      painting with its snap. The validator checks endSrc, the loop, the stretch range (or, with seams, that each scene has room for

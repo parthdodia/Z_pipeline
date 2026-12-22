@@ -1,3 +1,4 @@
+import { FixBox, useStartFix } from "../../components/fix";
 import { useState } from "react";
 import { put, fmtSec } from "../../api";
 import { useLive, useJobsFor } from "../../live";
@@ -87,6 +88,9 @@ function ScriptTabV3({ v, reload, niche, slug }: TabProps) {
   const stage = v.stages.find((x: any) => x.key === "script");
   const lastCheck = jobs.find((j) => j.command === "check-script");
   const savedCheck = v.lastRuns["check-script"];
+  const startFix = useStartFix(niche, slug);
+  // the latest check's errors, for "Fix these failures" (a fix run on the script; it goes back to gate 1)
+  const checkErrors: string[] = (lastCheck?.results ?? savedCheck?.results)?.error ?? [];
   const lim = v.nicheInfo.limits;
   const tooLong = lim && (s.estimateSec > lim.maxSec || s.estimateSec < lim.minSec);
   const editBtn = (k: string) => editing !== k && <button className="small right" onClick={() => setEditing(k)}>Edit</button>;
@@ -148,6 +152,17 @@ function ScriptTabV3({ v, reload, niche, slug }: TabProps) {
         <div className="panel">
           <div className="panel-head"><h3>Checks</h3></div>
           {lastCheck ? <JobInline id={lastCheck.id} /> : savedCheck ? <CheckLines results={savedCheck.results} /> : <div className="empty">Not run from Studio yet.</div>}
+          {checkErrors.length > 0 && (
+            <div className="row" style={{ marginTop: 8 }}>
+              <button className="primary" disabled={v.claude?.enabled === false} onClick={() => startFix("script", { message: `Fix these check-script failures, changing as little as possible:\n${checkErrors.map((e) => `- ${e}`).join("\n")}` })}>Fix these failures (Claude)</button>
+              <span className="small faint">Claude changes only what the checks flag, from the fact sheet; the script comes back to you at gate 1.</span>
+            </div>
+          )}
+        </div>
+        <div className="panel">
+          <FixBox v={v} niche={niche} slug={slug} area="script" reload={reload}
+            hint="Claude fixes the script from the fact sheet (no new facts) and runs the checks; it comes back to you at gate 1. Undo puts the old script back."
+            placeholder="e.g. Paragraph 4 says 'night' but the fact sheet says dawn; the send line repeats the hook." />
         </div>
         <div className="panel">
           <RequestChanges v={v} niche={niche} slug={slug} stage="draft" placeholder="e.g. Make the hook sharper; beat 6 needs the evidence line from [S2]; the last line should answer the hook." />

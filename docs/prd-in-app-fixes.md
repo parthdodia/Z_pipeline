@@ -1,6 +1,7 @@
 # Fixes inside Studio: plan
 
-Status: **plan, not built** (2026-12-17). Waiting for the owner's OK and answers to the questions at the end.
+Status: **built** (2026-12-17, owner: "proceed with implementing the plan"); all five phases. Where everything is,
+and what was settled for the four questions, is at the end ("As built").
 
 ## The goal
 
@@ -121,9 +122,51 @@ Built from what actually went wrong (project-history, "The hurdles, by theme").
 
 Phases 1 and 2 are a good first build. Phase 5 is the largest and riskiest, so it comes last.
 
-## Questions for the owner
+## Questions for the owner (settled by default when the owner said proceed; change any in Settings or ask)
 1. **Fix run model:** Sonnet by default and Opus for picture problems, or Opus for every fix run?
 2. **Credits:** should the escalation button for regenerating a take or painting spend credits in one click (with
    the cost shown), or always open the normal Generate dialog?
 3. **Pipeline proposals (phase 5):** build them, or keep code changes in chat?
 4. **After a fix:** should Studio re-render the preview by itself, or wait for you to press Make preview?
+
+## As built (2026-12-17)
+
+**The four questions, as built:**
+1. Fix runs use **Sonnet** for text cards (script, fact sheet, plan, sounds, kit, failed jobs) and **Opus** for
+   picture cards (preview, storyboard, art) and for pipeline proposals. Settings > Models: Fixes: text, Fixes:
+   pictures, Pipeline proposals.
+2. **Credits never in one click:** a "needs credits" result links to the Art card with the change to ask for (Copy),
+   and the normal Generate or Edit dialog shows the cost.
+3. **Pipeline proposals are built** (phase 5): nothing changes until Apply.
+4. **No automatic re-render:** a fix that changed the storyboard shows a Render preview button.
+
+**Where it lives:**
+
+| Piece | File |
+|---|---|
+| Fix runs: areas, their tools and files, the prompt, snapshot, guards, Undo, proposals list | `ui/server/fixes.mjs` (the `fix` stage in `ui/server/claude.mjs`) |
+| What is on screen at a time; preview frames; fresh frames of the storyboard as it is now (syncs the voiced storyboard first) | `ui/tools/fix_tool.mjs` (images in `ui/state/fix/<slug>/`) |
+| Check against today's rules (tags: length, script, words, labels, joins, speed, retake, sounds, names, voice, plan, storyboard, preview) | `ui/tools/rules_check.mjs` (skips uploaded videos) |
+| Proposals: stage, diff, apply (checks; old files back on a failure), revert, discard | `ui/tools/proposal.mjs`, folder `proposals/<id>/` (not in git) |
+| Instant buttons | commands `joins`, `sfx-vary`, `seekable`, `rules`, `proposal` (`ui/server/commands.mjs`) |
+| The box, the report (cause, changed files, frames, needs buttons, Undo), the rules panel, the fix history | `ui/src/components/fix.tsx` |
+| Proposals page | `ui/src/screens/Proposals.tsx` (top bar: Proposals) |
+
+**On the cards:** Preview (box with the player's time, **Fix this** on each note, Recheck joins, Fix render files
+after a "No frame found" failure; a sounds box with Check sound repeats), Scene Planning (plan box), Storyboard
+(box, Recheck joins), Art (box; **Check** on every painting and clip), Script (box; **Fix these failures**), Fact
+sheet (box), Final Kit (box; **Check kit**), Overview (**Check against today's rules**, the fix history with Undo),
+Jobs (**Diagnose** on a failed job; Fix render files on a failed render), Board (**Check every video against
+today's rules**, a badge per card).
+
+**Guards (Studio, after every fix run):** a storyboard whose scenes, words, timings, captions or audio changed is put
+back whole; a sounds fix keeps only the sfx cues; a plan fix keeps only the plans; a script that changed goes back to
+draft (gate 1). The run's tools cannot write the voiced storyboard, status files, pronunciations or code, and have
+no OpenArt tools. Every fix goes in the video's history and the credit ledger ("Fixes").
+
+**Tested (2026-12-17):** refusals of bad requests; snapshot, a picture change and Undo (file back byte for byte); the
+words guard; every new command builds; proposals applied and reverted byte for byte, and a broken code change
+refused with the old file back; one real headless check run on sekhmet-destruction at 25 s (Sonnet, $0.39, 9 turns):
+it found the scene, pulled preview frames, rendered the join fresh, ran match_takes, and reported the join clean and
+already on today's timing.
+

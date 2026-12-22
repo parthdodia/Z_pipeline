@@ -1,0 +1,581 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Gandhari's Curse: The Mother Who Cursed Krishna",
+    "slug": "gandhari-curse",
+    "niche": "mahabharata",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/gandhari-curse/music-eleven-take3-56s-loop.wav",
+    "tts": {
+      "engine": "elevenlabs-take",
+      "voice": "aeRRtStOTA4yfgjsd8Bd",
+      "voiceName": "Cedric K (ElevenLabs)",
+      "model": "eleven_v4",
+      "speed": 1.05,
+      "lang": "en-gb",
+      "align": "whisper",
+      "take": "art/videos/gandhari-curse/voice/narration-cedric-take1.json"
+    },
+    "musicLoop": true,
+    "musicVolume": 0.28
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "A blindfolded mother curses Krishna. Thirty-six years later, his city drowns.",
+      "durationSec": 4.7,
+      "source": "P1 (hook): she blindfolds herself and curses Krishna; the thirty-sixth year; the ocean floods Dwaraka — [S1 1.110.4, 11.25.11, 16.7.10]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/gandhari-curse/clip-scene-1-hook-blindfold-v2.mp4",
+        "clipSec": 12.209,
+        "fit": "stretch",
+        "endSrc": "assets/gandhari-curse/scene-2-sons-date.png",
+        "lead": {
+          "src": "assets/gandhari-curse/scene-1-hook-blindfold.png",
+          "depth": "assets/gandhari-curse/scene-1-hook-blindfold.depth.png",
+          "dolly": {
+            "x": 0.55,
+            "y": 0.37
+          }
+        },
+        "seam": 5.8,
+        "sfx": [
+          {
+            "sound": "wind-4",
+            "volume": 0.2
+          },
+          {
+            "sound": "boom-3",
+            "word": "drowns",
+            "volume": 0.4
+          }
+        ],
+        "hook": "SHE CURSED A GOD",
+        "snap": {
+          "word": "drowns",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-blindfold",
+          "brief": "Bronze-gold dusk on the field of the dead, the opener (an object: the blindfold): an extreme close-up on Gandhari's blindfold, filling the upper two thirds of the frame. A broad strip of dark indigo cloth wound twice round her head over her eyes, its weave and the knot at her left temple in sharp detail (it must hold at 3x zoom for an insert crop), the cloth darkened under one edge where tears run down her cheeks. Gandhari: a woman in middle years, warm light-brown skin, long black hair with a few grey strands pinned low under the end of a heavy slate-grey wool shawl, plain ash-grey mourning sari and bodice, no jewellery, chin raised, mouth set hard, exactly two arms: her right arm flung up and out toward the upper left of the frame, forefinger pointing, the hand large in the frame's upper left (painting 2 opens on this hand); her left hand pressed flat on the dust at the lower right (she has fallen to the earth, 11.25.9). Behind her, small and soft-focus in the middle distance at the left where her finger points, Krishna stands calm: deep blue skin, clean-shaven, black topknot, a single peacock feather upright in his topknot, the short ochre charioteer's dhoti he wore through the war, a deep-green silk shawl over one shoulder, gold armlets, no crown, exactly two arms hanging at his sides, a faint smile on his face (11.25.12; the hook promises the curse first, and the smile comes in the reversal, so keep it very faint here). A low red sun, smoke and the dark shapes of the battlefield behind; a few vultures far in the sky. Her eyes are covered, so the screen hook 'SHE CURSED A GOD' sits clear over the cloth in the middle of the frame. All faces and hands sit above the bottom fifth, which holds only dust and cloth. Fact: Gandhari blindfolded her own eyes from love and respect for her husband [S1 1.110.4]; on the field she falls to the earth, ascribes every fault to Keshava and curses him [S1 11.25.9-11.25.11]. The hook's second half (the drowned city, 16.7.10) is carried by painting 8, which loops back here. Design choices, flagged: the blindfold's colour and tie, everyone's looks and dress, the pointing hand. Object rule: the blindfold stays tied over her eyes; only cloth ends, hair, shawl and dust stir in the wind. Krishna's dress (owner, 2026-12-19): the text does not describe it on this day, so it is a design choice: the charioteer's dress, the war just ended; yellow robes are kept for his last day (16.4.7). The peacock feather is later tradition, not in the Mahabharata (the owner's signature for him: always in his topknot, never with a crown).",
+          "figures": [
+            "Gandhari",
+            "Krishna"
+          ],
+          "wear": {
+            "Gandhari": [
+              "sari-ash-grey",
+              "bodice-ash-grey",
+              "shawl-slate-wool"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-battle-ochre",
+              "hindu/shawl-green-silk",
+              "hindu/armlet-gold-sapphire"
+            ]
+          },
+          "clip": true,
+          "opener": "object",
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "shape",
+            "from": "Gandhari's raised hand, as the camera slides along her arm until the palm and pointing finger fill the frame",
+            "to": "Painting 2 opens on the same raised hand, finger pointing, large in the frame, a red sun disc behind it"
+          },
+          "animate": "Gandhari's lifted face trembles, a tear runs, her breath lifts her shoulders, the blindfold ends, shawl fringe and hair stir in the wind, dust and smoke drift; Krishna behind in soft focus breathes, a faint smile. The camera slides brisk along her raised arm until the hand fills the frame and becomes the pointing hand of painting 2. One continuous shot."
+        },
+        "blend": 1
+      }
+    },
+    {
+      "id": "sons",
+      "narration": "Her hundred sons lie dead. She will give Krishna's end a date.",
+      "durationSec": 5.1,
+      "source": "P2 (re-hook): her sons consumed into ashes; he shall perish in the thirty-sixth year — [S1 11.25.8, 11.25.11]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/gandhari-curse/clip-scene-1-hook-blindfold-v2.mp4",
+        "clipSec": 12.209,
+        "fit": "stretch",
+        "endSrc": "assets/gandhari-curse/scene-3-blame.png",
+        "lead": {
+          "src": "assets/gandhari-curse/scene-2-sons-date.png",
+          "depth": "assets/gandhari-curse/scene-2-sons-date.depth.png",
+          "dolly": {
+            "x": 0.57,
+            "y": 0.25
+          }
+        },
+        "seam": 9.382,
+        "sfx": [
+          {
+            "sound": "wind-howl-4",
+            "volume": 0.18
+          },
+          {
+            "sound": "bell-2",
+            "word": "date",
+            "volume": 0.35
+          }
+        ],
+        "title": "GANDHARI",
+        "snap": {
+          "word": "date",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-sons-date",
+          "brief": "Bronze-gold dusk, the dead sons and the curse's deadline. Medium-close, camera low and a little behind Gandhari's right shoulder, looking past her raised hand across the field. Gandhari has risen onto one knee on the earth, her body leaning toward Krishna, face in three-quarter profile with the dark indigo blindfold across her eyes, mouth open mid-sentence, her right arm stretched forward, forefinger pointing straight at him, the hand large in the frame's upper left (the match from painting 1), exactly two arms; the same ash-grey mourning sari and bodice, the heavy slate-grey wool shawl on her shoulders its fringed end lifting in the wind (painting 3 opens on it), no jewellery. In the foreground, low across the dust, a row of fallen young princes in gold armour, gold armlets and garlands, eyes closed, no wounds, no blood (they stand for the hundred sons she names, 11.25.8; nobody named). Ahead of her, small in the middle distance, Krishna stands calm: deep blue skin, a single peacock feather upright in his topknot, the short ochre charioteer's dhoti he wore through the war, a deep-green silk shawl over one shoulder, gold armlets, no crown, exactly two arms at his sides. Behind the pointing hand a low red sun sits on the horizon as a flat disc, ash and smoke drifting across it (the sun stands for time running down: design choice). Her face and hand above the bottom fifth, which holds only dust and armour; the top fifth stays clear sky and smoke for the label. Fact: 'my sons have been consumed into ashes' [S1 11.25.8]; 'In the thirty-sixth year from this ... thou shalt ... perish' [S1 11.25.11]. Design choices, flagged: the pose (the text has her fall to the earth first, 11.25.9; here she has risen onto one knee to speak), the sun as a sign of time, the dusk, the princes standing for the hundred sons. Object rule: the fallen and their armour stay where they lie; only ash, smoke, cloth ends and hair move. Krishna's dress (owner, 2026-12-19): the text does not describe it on this day, so it is a design choice: the charioteer's dress, the war just ended. The peacock feather is later tradition, not in the Mahabharata (the owner's signature for him: always in his topknot, never with a crown).",
+          "figures": [
+            "Gandhari",
+            "Krishna"
+          ],
+          "wear": {
+            "Gandhari": [
+              "sari-ash-grey",
+              "bodice-ash-grey",
+              "shawl-slate-wool"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-battle-ochre",
+              "hindu/shawl-green-silk",
+              "hindu/armlet-gold-sapphire"
+            ]
+          },
+          "clip": true,
+          "transition": "doorway",
+          "bridge": {
+            "kind": "cloth",
+            "from": "Gandhari's heavy slate-grey shawl, lifted by a gust, sweeps across the lens and fills the whole frame",
+            "to": "Painting 3 opens low on the earth with the same grey fringed cloth large at the left edge, Gandhari fallen beneath it"
+          },
+          "animate": "Her lips move as she speaks; the hand stays pointing, the red sun low behind it, ash and smoke drifting, the fallen princes still. The camera pulls back and drops low as the shawl's fringed end whips across the lens and fills the frame, then clears onto Gandhari fallen on the earth (painting 3). One continuous shot."
+        },
+        "from": 5.8
+      }
+    },
+    {
+      "id": "blame",
+      "narration": "You could have stopped this, she tells him. You had the power. You chose not to.",
+      "durationSec": 6.6,
+      "source": "P3: she accuses him: he was competent to prevent the slaughter, with a vast force, eloquence and the power to make peace, yet deliberately indifferent (paraphrase, no quotation marks) — [S1 11.25.10]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/gandhari-curse/clip-scene-3-blame-v2.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/gandhari-curse/scene-4-curse-wide.png",
+        "lead": {
+          "src": "assets/gandhari-curse/scene-3-blame.png",
+          "depth": "assets/gandhari-curse/scene-3-blame.depth.png",
+          "dolly": {
+            "x": 0.41,
+            "y": 0.48
+          }
+        },
+        "seam": 7.05,
+        "sfx": [
+          {
+            "sound": "wind-3",
+            "volume": 0.18
+          },
+          {
+            "sound": "wailing",
+            "volume": 0.2
+          }
+        ],
+        "snap": {
+          "word": "chose",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-blame",
+          "brief": "Bronze-gold dusk, the accusation. Camera low across the earth, a medium two-shot. Gandhari has fallen on the ground where grief has taken her (11.25.9): propped on one arm in the middle ground, her other fist clutching a fistful of dust held up at the lower left (it must hold at 3x zoom for an insert crop), her blindfolded face lifted and turned toward Krishna, mouth open in wrath and sorrow, exactly two arms; the same ash-grey mourning sari and bodice and the heavy slate-grey wool shawl, its fringed end large at the left edge (the match from painting 2), no jewellery. At the right Krishna stands calm and still, facing us in three-quarter view and looking down at her: deep blue skin, a single peacock feather upright in his topknot, the short ochre charioteer's dhoti he wore through the war, a deep-green silk shawl over one shoulder, gold armlets, no crown, exactly two arms hanging at his sides, no kneeling (none is recorded), his face grave and unreadable. Behind them kneel and sit weeping widows in torn white and ochre saris, ornaments displaced, hair loose, bending over their dead (11.25.1-11.25.3; described in full, no sheets: warm brown skin, no grey, no blue, exactly two arms each). Birds wheel in an ash-violet sky, a low red sun. Faces above the bottom fifth, which holds only dust and cloth; her blindfolded face sits large in the upper middle so painting 4 can open on it. Fact: 'thou wert competent to prevent the slaughter ... thou hadst the power (for bringing about peace) ... deliberately ... indifferent' [S1 11.25.10]; she falls to the earth and ascribes every fault to Keshava [S1 11.25.9]. Design choices, flagged: the looks and dress of every figure, the pose. The text has them walking the field together (11.25.1); the picture is the moment she falls and accuses him. Object rule: the dust moves only in her fist and the wind; the widows, birds and cloth move, the fallen stay still. Krishna's dress (owner, 2026-12-19): the text does not describe it on this day, so it is a design choice: the charioteer's dress, the war just ended. The peacock feather is later tradition, not in the Mahabharata (the owner's signature for him: always in his topknot, never with a crown).",
+          "figures": [
+            "Gandhari",
+            "Krishna"
+          ],
+          "wear": {
+            "Gandhari": [
+              "sari-ash-grey",
+              "bodice-ash-grey",
+              "shawl-slate-wool"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-battle-ochre",
+              "hindu/shawl-green-silk",
+              "hindu/armlet-gold-sapphire"
+            ]
+          },
+          "clip": true,
+          "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "the camera pushes into Gandhari's blindfolded face until the dark indigo cloth fills the whole frame",
+            "to": "Painting 4 opens on her face again, kneeling upright and mouth wide in the curse, the cloth a dark band across it"
+          },
+          "animate": "Gandhari's lifted face trembles, her fist of dust tightens and the dust trickles; the widows rock slowly, birds wheel, ash drifts, Krishna stays still. The camera pushes brisk past the fallen to her blindfolded face until the dark cloth fills the frame, then opens on her face again, now upright in the curse (painting 4). One continuous shot."
+        },
+        "blend": 0.73
+      }
+    },
+    {
+      "id": "curse",
+      "narration": "By the merit of serving her husband, she curses him: in the thirty-sixth year, he will slay his own kin, and perish.",
+      "durationSec": 8.9,
+      "source": "P4: by the merit of waiting dutifully on her husband she curses him: he shall slay his own kinsmen and, in the thirty-sixth year, perish — [S1 11.25.11]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/gandhari-curse/clip-scene-3-blame-v2.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/gandhari-curse/scene-5-smile.png",
+        "lead": {
+          "src": "assets/gandhari-curse/scene-4-curse-wide.png",
+          "depth": "assets/gandhari-curse/scene-4-curse-wide.depth.png",
+          "dolly": {
+            "x": 0.45,
+            "y": 0.4
+          }
+        },
+        "seam": 12.922,
+        "sfx": [
+          {
+            "sound": "wind-2",
+            "volume": 0.2
+          },
+          {
+            "sound": "rumble-3",
+            "volume": 0.2
+          },
+          {
+            "sound": "vulture-cry",
+            "word": "perish",
+            "volume": 0.4
+          }
+        ],
+        "snap": {
+          "word": "slay",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-curse-wide",
+          "brief": "Bronze-gold dusk, the curse itself, a wide composition; the take carries on into the reversal through a gust of pyre smoke. Camera at eye level, a few steps back. Foreground centre-left: Gandhari kneels upright on the earth, back straight, face lifted, dark indigo blindfold, mouth wide in the curse, both arms stretched toward Krishna with palms open (she curses 'by the little merit I have acquired through waiting dutifully on my husband', 11.25.11), exactly two arms; the same ash-grey mourning sari and bodice and slate-grey wool shawl, no jewellery. Facing her at the right of centre stands Krishna, calm and unmoved: deep blue skin, a single peacock feather upright in his topknot, the short ochre charioteer's dhoti he wore through the war, a deep-green silk shawl over one shoulder, gold armlets, no crown, exactly two arms hanging at his sides; no kneeling (none is recorded). Behind him in a loose line stand the five Pandava brothers (not individually identified; the fact sheet gives no looks): five men with warm brown skin in plain white mourning wraps, bare shoulders, some bearded, hair loose in grief, faces stricken, hands slack, exactly two arms each (they stand silent through the curse; the text has them stupefied when Krishna answers, 11.25.12). Round them the fallen and weeping widows, smaller, and vultures circling in a blood-red and violet sky. Faces above the bottom fifth, which holds only dust. Fact: 'thou shalt be the slayer of thy own kinsmen! In the thirty-sixth year from this ... thou shalt ... perish' [S1 11.25.11]; the 'disgusting means in the wilderness' and the weeping Yadava women are left out, as in the script. Design choices, flagged: composition, the five brothers' looks and their line, the posture. Object rule: the fallen stay where they lie; only hair, cloth, vultures and dust move. Krishna's dress (owner, 2026-12-19): the text does not describe it on this day, so it is a design choice: the charioteer's dress, the war just ended. The peacock feather is later tradition, not in the Mahabharata (the owner's signature for him: always in his topknot, never with a crown).",
+          "figures": [
+            "Gandhari",
+            "Krishna"
+          ],
+          "wear": {
+            "Gandhari": [
+              "sari-ash-grey",
+              "bodice-ash-grey",
+              "shawl-slate-wool"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-battle-ochre",
+              "hindu/shawl-green-silk",
+              "hindu/armlet-gold-sapphire"
+            ]
+          },
+          "clip": true,
+          "transition": "doorway",
+          "animate": "Gandhari curses, chest heaving, hair and shawl lifting in the wind; Krishna breathes, calm; the five brothers flinch and glance at one another; widows rock, vultures circle, smoke drifts. The camera arcs a quarter-turn round her and on toward Krishna as a gust of pyre smoke fills the frame, then thins onto his smiling face (painting 5). One continuous shot.",
+          "bridge": {
+            "kind": "element",
+            "from": "a gust of grey pyre smoke and dust blows across the lens and fills the whole frame",
+            "to": "Painting 5 opens on Krishna's calm smiling face as the smoke thins, the red sun behind his head"
+          }
+        },
+        "from": 7.05
+      }
+    },
+    {
+      "id": "smile",
+      "narration": "Krishna smiles. No god or man can destroy his clan, he says. Only he can. Her curse has helped him.",
+      "durationSec": 8.1,
+      "source": "P5 (reversal): Krishna answers with a faint smile; none but he can exterminate the Vrishnis, they cannot be slain by men, gods or Danavas; her curse has aided him — [S1 11.25.12]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/gandhari-curse/clip-scene-5-smile-v3.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/gandhari-curse/scene-6-prabhasa.png",
+        "lead": {
+          "src": "assets/gandhari-curse/scene-5-smile.png",
+          "depth": "assets/gandhari-curse/scene-5-smile.depth.png",
+          "dolly": {
+            "x": 0.6,
+            "y": 0.32
+          }
+        },
+        "seam": 6.2,
+        "sfx": [
+          {
+            "sound": "rumble-2",
+            "volume": 0.25
+          },
+          {
+            "sound": "whoosh-3",
+            "word": "helped",
+            "volume": 0.35
+          }
+        ],
+        "title": "THE VRISHNIS",
+        "caption": "KRISHNA'S OWN CLAN",
+        "snap": {
+          "word": "helped",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-smile",
+          "brief": "Bronze-gold dusk, the reversal: a close, tight shot on Krishna's face. Krishna fills the middle two thirds: deep blue skin, long lotus-shaped eyes calm, black topknot with a single peacock feather upright in it (large and sharp in this close shot), a faint smile at one corner of his mouth ('with a faint smile', 11.25.12: faint and grave, never cruel or gloating), looking down and to the left toward Gandhari; his deep-green silk shawl lies over his left shoulder, gold armlets on his upper arms, the ochre charioteer's dhoti below the frame and lifts in the wind; exactly two arms, one hand visible at the lower right, raised a little, palm up, as he speaks. In the lower left foreground, large and out of focus at the frame edge, Gandhari's blindfolded face turned up to him, the dark cloth and a tear catching the sun, the slate-grey shawl over her hair. Over his shoulder, blurred, the five Pandava brothers (white mourning wraps, warm brown skin) going slack and grey with shock (11.25.12). The low red sun behind his head rims his topknot and the feather and is the one large bright disc in the frame (painting 6 opens on a sun). The top fifth stays clear for the label; his lips and eyes sit above the bottom fifth, which holds only cloth and dust. Fact: with a faint smile Vasudeva says none but he can exterminate the Vrishnis, that he is endeavouring to bring it about, and 'thou hast aided me in the accomplishment of that task'; the Vrishnis cannot be slain by others, human beings or gods or Danavas, so the Yadavas shall fall by one another's hand [S1 11.25.12]. Design choices, flagged: face, framing, the raised palm. The text has Krishna rebuke Gandhari right after (11.26.1); the script leaves it out. Object rule: the cloth lifts only in the wind; no weapon. Krishna's dress (owner, 2026-12-19): the text does not describe it on this day, so it is a design choice: the charioteer's dress, the war just ended. The peacock feather is later tradition, not in the Mahabharata (the owner's signature for him: always in his topknot, never with a crown).",
+          "figures": [
+            "Krishna",
+            "Gandhari"
+          ],
+          "wear": {
+            "Gandhari": [
+              "sari-ash-grey",
+              "bodice-ash-grey",
+              "shawl-slate-wool"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-battle-ochre",
+              "hindu/shawl-green-silk",
+              "hindu/armlet-gold-sapphire"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the low red sun behind his head swells into a glare that fills the whole frame",
+            "to": "Painting 6 opens on a sun disc ringed by three coloured circles with black ragged edges, large in a dust-covered sky over the shore"
+          },
+          "animate": "Krishna answers, the faint smile held, chest rising with breath; Gandhari's blindfolded face at the edge trembles; the brothers glance at each other, stupefied; the shawl lifts, smoke and embers drift. As the smoke thins the camera pushes in on the smile, then the red sun swells to a glare that clears onto a ringed sun over a shore (painting 6). One continuous shot."
+        },
+        "blend": 0.5,
+        "tone": 1.077
+      }
+    },
+    {
+      "id": "prabhasa",
+      "narration": "At Prabhasa, drunk, his kinsmen seize grass that turns to iron. Son kills father. Father kills son.",
+      "durationSec": 7,
+      "source": "P6: at Prabhasa on the sea-coast, drunk, the Yadavas seize Eraka grass that becomes iron bolts; son kills sire and sire kills son — [S1 16.3.3, 16.3.10]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/gandhari-curse/clip-scene-5-smile-v3.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/gandhari-curse/scene-7-iron-grass.png",
+        "lead": {
+          "src": "assets/gandhari-curse/scene-6-prabhasa.png",
+          "depth": "assets/gandhari-curse/scene-6-prabhasa.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "seam": 11.542,
+        "sfx": [
+          {
+            "sound": "waves-2",
+            "volume": 0.25
+          },
+          {
+            "sound": "brawl",
+            "volume": 0.3
+          },
+          {
+            "sound": "iron-clash",
+            "word": "iron",
+            "volume": 0.45
+          }
+        ],
+        "title": "36 YEARS LATER",
+        "snap": {
+          "word": "iron",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-prabhasa",
+          "brief": "Bronze ash, the thirty-sixth year at the sea-coast of Prabhasa, under a dust-covered sky: the sun's disc, shorn of splendour, ringed by three coloured circles with black ragged edges, large over the shore (the omens of the year, 16.1.2, seen in the Kuru land; used here as the sky over the shore: design choice). Camera low and wide on the beach among tall grass. Left foreground, on a rise of sand, Krishna stands apart, perfectly still and upright: deep blue skin, a single peacock feather upright in his topknot, yellow silk dhoti and upper cloth, gold armlets, no crown, exactly two arms hanging empty, looking at the shore with a calm, grave face, 'knowing the character of the hour', unmoved (16.3.8, 16.3.11). Below him across the shore the clansmen in crimson-and-old-gold clan tunics, drunk and furious, fall on one another, swinging dark iron bolts that were grass in their fists, pierced shields on the ground, wine jars and eating pots overturned, a grey-bearded man and a younger man face to face with bolts raised (16.3.10: son killed sire and sire killed son); nobody runs; no wounds, no gore (restraint); exactly two arms per man (described in full, no sheets; nobody resembles Krishna, no blue skin, no yellow silk). A black sea behind with pale breakers. Right foreground, a clansman's fist swinging a dark iron bolt large and sharp, ready to sweep across the lens (the bridge into painting 7). Krishna's face and the sun above the bottom fifth, which holds only grass and dark sand. Fact: the thirty-sixth year and its omens [S1 16.1.2]; the Yadavas go with their wives, wine and meat to Prabhasa on the sea-coast [S1 16.3.3]; drunk, they fall on one another, every blade of Eraka grass an iron bolt, son kills sire [S1 16.3.10]. Flag: the text has the quarrel start over Satyaki and Kritavarma and Krishna's son slain first (16.3.8-16.3.9); the script says only that the kinsmen seize the grass, so the picture shows the melee itself. Design choices, flagged: the ringed sun as the sky, the clan palette, Krishna's rise of sand. Object rule: standing bolts and jars stay put; only the men's bolts in their hands, grass, dust and breakers move. Krishna's dress (owner, 2026-12-19): thirty-six years later, yellow silk, the 'yellow robes' Jara sees at his death (16.4.7); the other pieces are design choices. The peacock feather is later tradition, not in the Mahabharata (the owner's signature for him: always in his topknot, never with a crown).",
+          "figures": [
+            "Krishna"
+          ],
+          "wear": {
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-yellow-silk",
+              "hindu/upper-cloth-yellow-silk",
+              "hindu/armlet-gold-sapphire"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "swing",
+            "from": "a clansman's dark iron bolt swings across the lens like a wipe and clears the frame",
+            "to": "Painting 7 opens on a dark iron bolt, large in Krishna's raised fist"
+          },
+          "animate": "Krishna stands perfectly still on the rise; below him the clansmen swing iron bolts and fall on one another, grass lashing, dust drifting under the ringed sun, breakers rolling. The camera sweeps brisk down the beach until a clansman's iron bolt swings across the lens like a wipe and clears onto Krishna's raised fist (painting 7). One continuous shot."
+        },
+        "from": 6.2
+      }
+    },
+    {
+      "id": "iron",
+      "narration": "His sons fall. Krishna lifts the iron grass and kills the rest.",
+      "durationSec": 5.1,
+      "source": "P7 (send line): his sons are slain in his sight; he takes up the grass, an iron bolt, and exterminates the Vrishnis and the Andhakas — [S1 16.3.9-16.3.11]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/gandhari-curse/clip-scene-7-iron-grass-v2.mp4",
+        "clipSec": 12.209,
+        "fit": "stretch",
+        "endSrc": "assets/gandhari-curse/scene-8-sea-loop.png",
+        "lead": {
+          "src": "assets/gandhari-curse/scene-7-iron-grass.png",
+          "depth": "assets/gandhari-curse/scene-7-iron-grass.depth.png",
+          "dolly": {
+            "x": 0.55,
+            "y": 0.45
+          }
+        },
+        "seam": 5.8,
+        "sfx": [
+          {
+            "sound": "waves-4",
+            "volume": 0.25
+          },
+          {
+            "sound": "iron-clash-2",
+            "word": "lifts",
+            "volume": 0.45
+          },
+          {
+            "sound": "boom-2",
+            "word": "kills",
+            "volume": 0.35
+          }
+        ],
+        "snap": {
+          "word": "kills",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-iron-grass",
+          "brief": "Bronze ash at the same shore, a little later: the send line. Camera low at the foot of the sand rise, looking up. Krishna stands alone and upright at the centre, the only man on his feet, deep blue skin, a single peacock feather upright in his topknot, yellow silk dhoti and upper cloth, gold armlets, no crown, exactly two arms: his right arm raised high, fist closed round a long dark iron bolt, the grass blade turned to iron (16.3.11: 'the slayer of Madhu stood, raising a bolt of iron formed of a blade of grass'), the bolt large and sharp against the sky; his left hand open at his side. His face is stern and grieving, never snarling or cruel, eyes on the fallen (16.3.11: beholding his sons and kinsmen slain, he was filled with rage). Around his feet and down the sand the clansmen lie fallen in crimson-and-old-gold clan tunics, still, eyes closed, no wounds, no blood, a young prince in the foreground among them (his sons, 16.3.9, 16.3.11; nobody named); exactly two arms per man (described in full, no sheets; nobody resembles Krishna). Broken shields and overturned wine jars on the sand, tall grass bent flat, a black sea behind with pale breakers, the ringed sun low and dull. The strike itself is not shown: only the raised bolt and the stillness after (violence by its moment, not its wound; he is painted with dignity). Krishna's face and the bolt above the bottom fifth, which holds only sand and grass. Fact: Krishna took up a handful of Eraka grass in wrath after his son and Satyaki were slain; it became an iron bolt [S1 16.3.9]; seeing Samva, Charudeshna, Pradyumna and Aniruddha dead, he exterminated the Vrishnis and the Andhakas [S1 16.3.11]. Flag: the text says he first stood 'unmoved' (16.3.8) and then acted; the script compresses this to one sentence. Design choices, flagged: the low camera, the sand rise, the fallen in a ring round him. Object rule: the iron bolt moves only in his hand; nothing else floats or slides. Krishna's dress (owner, 2026-12-19): the same yellow silk as painting 6 (one continuous event), the 'yellow robes' Jara sees at his death (16.4.7). The peacock feather is later tradition, not in the Mahabharata (the owner's signature for him: always in his topknot, never with a crown).",
+          "figures": [
+            "Krishna"
+          ],
+          "wear": {
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-yellow-silk",
+              "hindu/upper-cloth-yellow-silk",
+              "hindu/armlet-gold-sapphire"
+            ]
+          },
+          "clip": true,
+          "transition": "push-eye",
+          "animate": "Krishna holds the iron bolt high, chest heaving with grief and wrath; his yellow cloth and the tall grass lash in the wind, dust and sparks drift, breakers roll, gulls wheel; the fallen stay completely still. The camera pushes up past the bolt and on into the wave behind him until spray fills the frame and clears onto the flooding city (painting 8). One continuous shot.",
+          "bridge": {
+            "kind": "element",
+            "from": "the camera pushes past Krishna into the breaking wave behind him until white spray and foam fill the whole frame",
+            "to": "Painting 8 opens on white breakers bursting against the towers of Dwaraka as the sea floods the city"
+          }
+        },
+        "blend": 0.5
+      }
+    },
+    {
+      "id": "sea",
+      "narration": "The sea takes Dwaraka. Gandhari never sees it. She named this ending the day",
+      "durationSec": 5.8,
+      "source": "P8 (payoff, loop): the ocean floods Dwaraka; Gandhari dies in the forest fire years before the thirty-sixth year; she foretold it in her curse — [S1 16.7.10, 15.37.9, 11.25.11]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/gandhari-curse/clip-scene-7-iron-grass-v2.mp4",
+        "clipSec": 12.209,
+        "fit": "stretch",
+        "endSrc": "assets/gandhari-curse/scene-1-hook-blindfold.png",
+        "lead": {
+          "src": "assets/gandhari-curse/scene-8-sea-loop.png",
+          "depth": "assets/gandhari-curse/scene-8-sea-loop.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.3
+          }
+        },
+        "seam": 10.875,
+        "sfx": [
+          {
+            "sound": "flood-surge",
+            "volume": 0.35
+          },
+          {
+            "sound": "cart-creak",
+            "volume": 0.2
+          },
+          {
+            "sound": "elephant-trumpet",
+            "word": "Dwaraka",
+            "volume": 0.4
+          }
+        ],
+        "snap": {
+          "word": "takes",
+          "motion": "pull-out"
+        },
+        "plan": {
+          "id": "8-sea-loop",
+          "brief": "Bronze ash at dusk on a dusty road, the payoff, opening on the breakers bursting over the city. Camera ahead of a long procession, looking back toward the city. Foreground: survivors streaming along the road, women in white and ochre saris with loosened hair, children carried or running, old men on sticks, bullock carts, mules and camels loaded with goods, and behind them elephants as big as hills (16.7.8), everyone looking back over their shoulders with awe on their faces and walking faster and faster (described in full, no sheets, exactly two arms each; nobody resembles Gandhari or Krishna: no grey, no blue skin, no yellow silk). Far behind them Dwaraka, white towers and gold domes still glittering with wealth, the black ocean surging through its gates and streets, white-capped waves breaking against the walls, towers half drowned (16.7.10: the ocean flooded Dwaraka, which still teemed with wealth of every kind). The dark water and white foam fill the lower horizon so that the sea matches the loop into painting 1's dark indigo cloth. Faces and the city above the bottom fifth, which holds only road and dust. Fact: after all the people had set out, the ocean flooded Dwaraka; the inhabitants walked faster and faster, saying 'Wonderful is the course of fate!' [S1 16.7.10]. Gandhari is not in the picture: the script says she never sees it (she died in the forest fire years earlier, 15.37.9), so the empty road and the drowned city carry the line. Flags: the text has Arjuna lead the procession (16.7.8-16.7.9); the script does not name him, so he is left out. fall-of-dwarka (gods-doomsday) painted this moment; the owner may reuse it. Design choices: the composition, the people, the dusk. Object rule: carts and animals move only with their teams; the towers stay standing as the water rises round them.",
+          "figures": [],
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "grade-night",
+          "bridge": {
+            "kind": "element",
+            "from": "the camera sweeps low over the surging sea until black water and white foam fill the whole frame",
+            "to": "take 1's first frame: Gandhari's blindfolded face lifted, her pointing hand raised, Krishna small behind"
+          },
+          "animate": "The sea surges through the streets, waves break on the towers; the procession quickens and looks back, mothers clutch children, an old man leans on his staff, carts and camels roll with their teams, dust and cloth blow. The camera sweeps back low over the water until black sea fills the frame, then clears onto take 1's first frame (the loop) in the last second. One continuous shot."
+        },
+        "from": 5.8
+      }
+    }
+  ],
+  "wardrobe": {
+    "make": [
+      {
+        "ref": "peacock-feather",
+        "for": "Krishna",
+        "folder": "headwear",
+        "description": "A single peacock tail feather, about a forearm long, its vivid blue-green-bronze eye at the top, standing upright, the quill bound into a small plain gold clasp that ties into a topknot",
+        "basis": "design choice (owner, 2026-12-19): Krishna's signature, worn in every painting; later tradition (the Vrindavan Krishna of the Bhagavata Purana and temple iconography), not in the Mahabharata, where the only peacock feathers are on arrows (Ganguli 7.136.2). Never with a crown"
+      }
+    ]
+  }
+}

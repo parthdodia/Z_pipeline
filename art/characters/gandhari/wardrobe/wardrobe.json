@@ -1,0 +1,24 @@
+{
+  "character": "gandhari",
+  "sheet": "gandhari-wardrobe-v1.png",
+  "made": "2026-12-19, GPT Image 2.5 Flare text2image 16:9 4k medium, 20 credits, OpenArt Personal Project / gandhari-curse, history 1JetY1cnTr8HzRsi9EjY, resource DbNuGpMCg2ockOoEfoRo",
+  "cut": "ui/tools/cut_wardrobe.py -> cut-v1/ (11 pieces, all named; item-04, the veil, carries a small sliver of the grey shawl at its bottom-left corner), named copies in items/",
+  "sets": {
+    "court": "queen of the Kurus at court in plum-wine silk and gold: sari-plum-silk, bodice-plum-silk, veil-rose-gauze, diadem-gold-garnet",
+    "mourning": "mourning dress after the war in plain charcoal-ash-grey and slate: sari-ash-grey, bodice-ash-grey, shawl-slate-wool",
+    "shared": "blindfold-indigo, earring-gold-1, earring-gold-2, necklace-gold-garnet"
+  },
+  "items": {
+    "sari-plum-silk": { "file": "items/sari-plum-silk.png", "kind": "garment", "set": "court", "description": "Full-length sari of deep plum-wine silk scattered with small gold dots, broad woven gold temple border at the hem and along the hanging end, front pleats", "basis": "design choice (the text gives no dress for Gandhari); plum keeps her apart from Krishna's yellow and from the lotus-pink library sari the plan uses" },
+    "bodice-plum-silk": { "file": "items/bodice-plum-silk.png", "kind": "garment", "set": "court", "description": "Short-sleeved fitted bodice of the same plum-wine silk with patterned gold trim at the neck and sleeves", "basis": "design choice" },
+    "veil-rose-gauze": { "file": "items/veil-rose-gauze.png", "kind": "garment", "set": "court", "description": "Long sheer veil of pale rose-ivory gauze with tiny gold dots and a thin gold edge, hanging in a soft fold (the cut carries a small sliver of the grey shawl at its bottom-left corner)", "basis": "design choice" },
+    "diadem-gold-garnet": { "file": "items/diadem-gold-garnet.png", "kind": "jewellery", "set": "court", "description": "Slim open gold queen's diadem rising to a low peak at the front, set with deep-red garnets, a fringe of small pearls along its lower edge", "basis": "design choice for the queen of Dhritarashtra [S1 1.110.4]; no crown is described" },
+    "sari-ash-grey": { "file": "items/sari-ash-grey.png", "kind": "garment", "set": "mourning", "description": "Full-length sari of plain coarse charcoal-ash-grey cotton with a thin black border and a fringed, slightly frayed hem, front pleats", "basis": "design choice for her grief after the war, 'my sons have been consumed into ashes' [S1 11.25.8]; the plan keeps her in hindu/sari-lotus-pink for this video" },
+    "bodice-ash-grey": { "file": "items/bodice-ash-grey.png", "kind": "garment", "set": "mourning", "description": "Plain short-sleeved bodice of the same charcoal-ash-grey cotton, no trim", "basis": "design choice" },
+    "shawl-slate-wool": { "file": "items/shawl-slate-wool.png", "kind": "garment", "set": "mourning", "description": "Large heavy shawl of dark slate-grey wool with a knotted fringe at both ends, draped", "basis": "design choice (a nod to her northern homeland Gandhara, daughter of Suvala [S1 1.110.4]; not in the text)" },
+    "blindfold-indigo": { "file": "items/blindfold-indigo.png", "kind": "prop", "set": "shared", "description": "Her blindfold: a broad strip of dark indigo woven cotton, laid in a loop with a flat knot and two short hanging ends", "basis": "she blindfolds her own eyes from love and respect for her husband [S1 1.110.4]; the colour and tie are a design choice (from the plan). It is also painted on her neutral sheet, so kit cards need not add it" },
+    "earring-gold-1": { "file": "items/earring-gold-1.png", "kind": "jewellery", "set": "shared", "description": "Gold bell-shaped drop earring (jhumka) with an oval garnet stud at the top and a fringe of tiny gold beads (left ear)", "basis": "design choice; the plan paints her without jewellery in this video (mourning)" },
+    "earring-gold-2": { "file": "items/earring-gold-2.png", "kind": "jewellery", "set": "shared", "description": "The matching gold bell-shaped drop earring with a garnet (right ear)", "basis": "design choice" },
+    "necklace-gold-garnet": { "file": "items/necklace-gold-garnet.png", "kind": "jewellery", "set": "shared", "description": "Collar necklace of linked oval gold plaques, each set with one deep-red garnet, laid in an open curve", "basis": "design choice; not in the text" }
+  }
+}

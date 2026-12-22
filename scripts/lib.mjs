@@ -1,5 +1,5 @@
 // Shared helpers for the check scripts. No dependencies beyond ajv (from renderer/).
-import { readFileSync, existsSync, statSync } from "node:fs";
+import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { resolve, dirname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -190,12 +190,50 @@ export function allNames(text, niche, slug) {
   return found;
 }
 
+/**
+ * Pronunciations are shared by every niche (owner, 2026-12-19; the same rule as scripts/voice/lexicon.py load_shared):
+ * the niche's own entries, plus every other niche's checked ones ("approved" or "as-written"). The niche's own entry
+ * always wins; among other niches an approved respelling beats "as written", then the first niche alphabetically.
+ * A borrowed entry carries `from`. `differs` lists the other niches that say a name another way (for the Library).
+ */
+const PRON_CHECKED = ["approved", "as-written"];
+export const pronunciationNiches = () => readdirSync(join(ROOT, "niches"), { withFileTypes: true })
+  .filter((d) => d.isDirectory() && !d.name.startsWith("_")).map((d) => d.name).sort();
+function ownPronunciations(niche) {
+  const p = join(ROOT, "niches", niche, "pronunciations.json");
+  try { return existsSync(p) ? (readJson(p).words ?? {}) : {}; } catch { return {}; }
+}
+export function sharedPronunciations(niche) {
+  const own = ownPronunciations(niche);
+  const out = { ...own };
+  const have = new Set(Object.keys(own).map((k) => k.toLowerCase()));
+  const picked = new Map();
+  const all = new Map();   // lower word -> [{ niche, key, e }] of every niche's checked entries
+  for (const other of pronunciationNiches()) {
+    for (const [k, e] of Object.entries(other === niche ? own : ownPronunciations(other))) {
+      if (!PRON_CHECKED.includes(e?.status)) continue;
+      const lk = k.toLowerCase();
+      if (!all.has(lk)) all.set(lk, []);
+      all.get(lk).push({ niche: other, key: k, e });
+      if (other === niche || have.has(lk)) continue;
+      const cur = picked.get(lk);
+      if (!cur || (cur.e.status !== "approved" && e.status === "approved")) picked.set(lk, { niche: other, key: k, e });
+    }
+  }
+  for (const { niche: from, key, e } of picked.values()) out[key] = { ...e, from };
+  const sayOf = (e) => (e.status === "as-written" ? "(as written)" : String(e.say ?? "").toLowerCase());
+  for (const [key, e] of Object.entries(out)) {
+    const others = (all.get(key.toLowerCase()) ?? []).filter((x) => x.niche !== (e.from ?? niche) && sayOf(x.e) !== sayOf(e));
+    if (others.length) out[key] = { ...e, differs: others.map((x) => ({ niche: x.niche, say: x.e.say ?? null, status: x.e.status })) };
+  }
+  return out;
+}
+
 // Names the owner has not checked yet (no "approved" or "as-written" entry in the niche's
 // pronunciations.json). Check them with /pronounce before the voice step. With a slug, the
 // names the owner added by hand for that video count too.
 export function uncheckedNames(text, niche, slug = null) {
-  const p = join(ROOT, "niches", niche, "pronunciations.json");
-  const words = existsSync(p) ? (readJson(p).words ?? {}) : {};
+  const words = sharedPronunciations(niche);
   const done = new Set(Object.entries(words).filter(([, e]) => ["approved", "as-written"].includes(e?.status)).map(([k]) => k.toLowerCase()));
   return allNames(text, niche, slug).filter((n) => !done.has(n.toLowerCase()));
 }
@@ -313,7 +351,7 @@ export function planOf(sb) {
     let e = map.get(p.id);
     const figures = p.figures ?? [];
     if (!e) {
-      e = { id: p.id, brief: p.brief, figures, wear: p.wear ?? {}, animate: p.animate ?? null, setting: p.setting ?? null, clip: false, scenes: [], seconds: 0, runs: [], placeholders: 0, srcs: [], conflicts: [] };
+      e = { id: p.id, brief: p.brief, figures, wear: p.wear ?? {}, animate: p.animate ?? null, setting: p.setting ?? null, transition: p.transition ?? null, location: p.location ?? null, move: p.move ?? null, heroMove: p.heroMove === true, clipBrief: p.animate, handover: p.handover ?? null, clip: false, scenes: [], seconds: 0, runs: [], placeholders: 0, srcs: [], conflicts: [] };
       map.set(p.id, e);
     } else if (e.brief !== p.brief || JSON.stringify(e.figures) !== JSON.stringify(figures) || JSON.stringify(e.wear) !== JSON.stringify(p.wear ?? {})) e.conflicts.push(s.id);
     if (p.clip) e.clip = true;
@@ -333,23 +371,37 @@ export function planOf(sb) {
  */
 export function takesOf(F) {
   if (F?.camera !== "one-take" || !F?.takes) return null;
-  return { model: "vivix-w1", mode: "element2video", resolution: "720p", paintings: 2, seconds: 15, credits: 90, ...F.takes };
+  // hard cuts (owner, 2026-12-19; docs/prd-mahabharata-niche.md section B): only niches with format.hardCuts
+  const hardCuts = Array.isArray(F.hardCuts) && F.hardCuts.length ? F.hardCuts : null;
+  return { model: "vivix-w1", mode: "element2video", resolution: "720p", paintings: 2, seconds: 15, credits: 90, ...F.takes, hardCuts };
 }
 
 /**
  * The plan's paintings grouped into takes, in order: each take covers `paintings` plan ids (the last one may
  * cover fewer) and lands on the first painting of the next take (the last take on painting 1: the loop).
- * The take's clip is named after its first painting: clip-scene-<first id>.mp4.
+ * The take's clip is named after its first painting: clip-scene-<first id>.mp4. With hard cuts (T.hardCuts) a take
+ * also ends after a painting whose transition is "cut" (`cut: true`): it ends on its own painting, with no landing.
  */
 export function takeGroups(plan, T) {
   if (!T || !plan?.length) return [];
   const per = Math.max(1, T.paintings ?? 2);
   const out = [];
-  for (let i = 0; i < plan.length; i += per) out.push({ ids: plan.slice(i, i + per).map((p) => p.id) });
+  // hard cuts (owner, 2026-12-19; niche format.hardCuts): a painting with transition "cut" ends its take, so the next
+  // painting (the reversal or payoff scene) starts a new one; without hardCuts the takes are fixed runs of `per`
+  let cur = null;
+  plan.forEach((p, i) => {
+    if (!cur || cur.ids.length >= per) out.push((cur = { ids: [] }));
+    cur.ids.push(p.id);
+    if (T.hardCuts && p.transition === "cut" && i < plan.length - 1) { cur.cut = true; cur = null; }
+    // quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): a painting handed over "quick" ends its take;
+    // the transition clip plays between it and the next take
+    else if (p.handover === "quick" && i < plan.length - 1 && cur) { cur.quick = true; cur = null; }
+  });
   out.forEach((g, k) => {
     g.first = g.ids[0];
     g.lands = (out[k + 1] ?? out[0]).ids[0];
     g.loop = k === out.length - 1;
+    g.cut = !!g.cut && !g.loop;
     g.name = `clip-scene-${g.first}`;
   });
   return out;
@@ -409,11 +461,177 @@ export function libraryItem(ref) {
   const it = libraryCatalog(m)?.items?.[id];
   return it ? { ref, mythology: m, id, ...it, paths: it.files.map((f) => `art/wardrobes/${m}/${f}`) } : null;
 }
-/** Library refs in a plan's wear that are not in the library: [{ plan, figure, ref }]. */
-export function missingLibraryItems(plan) {
+/** Library refs in a plan's wear that are not in the library: [{ plan, figure, ref }]. Refs the video's combined
+ * wardrobe sheet will make (`make`, the storyboard's wardrobe.make) are not missing. */
+export function missingLibraryItems(plan, make = null) {
+  const listed = new Set((make ?? []).map((m) => m.ref));
   const out = [];
   for (const p of plan) for (const [figure, items] of Object.entries(p.wear ?? {}))
-    for (const ref of items) if (isLibraryRef(ref) && !libraryItem(ref)) out.push({ plan: p.id, figure, ref });
+    for (const ref of items) if (isLibraryRef(ref) && !libraryItem(ref) && !listed.has(ref)) out.push({ plan: p.id, figure, ref });
+  return out;
+}
+
+/**
+ * One combined wardrobe sheet per video (owner, 2026-12-19; docs/prd-combined-wardrobe.md). A plan with a
+ * storyboard-level `wardrobe` object lists every item no library or character wardrobe has yet in wardrobe.make:
+ * { ref: "<mythology>/<id>" (a new library item) or "<id>" (a signature item of `for`), for, folder, pair,
+ * description, basis }. All of them are painted on one sheet (at most WARDROBE_SHEET_MAX items; more make a second)
+ * and filed by `wardrobe_library.mjs file`. Returns the list, or null for a plan made before (per-character wardrobes).
+ */
+export const WARDROBE_SHEET_MAX = 12;
+export const LIBRARY_FOLDERS = ["clothing", "armour", "weapons", "jewellery", "headwear", "footwear", "props", "tack"];
+export const wardrobeMake = (sb) => (sb && typeof sb.wardrobe === "object" && sb.wardrobe ? (Array.isArray(sb.wardrobe.make) ? sb.wardrobe.make : []) : null);
+/** Is a make entry filed yet (in the library, or in its figure's own wardrobe)? */
+export function makeFiled(m) {
+  if (isLibraryRef(m.ref)) return !!libraryItem(m.ref);
+  return !!(m.for && wardrobeOf(m.for)?.items?.[m.ref]);
+}
+/** The make entries still to paint and file. */
+export const makeToDo = (make) => (make ?? []).filter((m) => !makeFiled(m));
+/** Problems with a combined-wardrobe plan: { errors, warnings }. */
+export function makeProblems(plan, make) {
+  const errors = [], warnings = [];
+  if (!make) return { errors, warnings };
+  const seen = new Set();
+  for (const m of make) {
+    const ref = String(m?.ref ?? "");
+    const name = ref || "(no ref)";
+    if (!ref || !(isLibraryRef(ref) || /^[a-z0-9]+(-[a-z0-9]+)*$/.test(ref))) errors.push(`wardrobe.make ${name}: ref must be "<mythology>/<id>" (library) or a kebab-case id (a signature item)`);
+    if (seen.has(`${m?.for ?? ""}|${ref}`)) errors.push(`wardrobe.make ${name}: listed twice`);
+    seen.add(`${m?.for ?? ""}|${ref}`);
+    if (!String(m?.description ?? "").trim()) errors.push(`wardrobe.make ${name}: no description (the sheet is painted from it)`);
+    if (!LIBRARY_FOLDERS.includes(m?.folder)) errors.push(`wardrobe.make ${name}: folder must be one of ${LIBRARY_FOLDERS.join(", ")}`);
+    if (!isLibraryRef(ref) && !m?.for) errors.push(`wardrobe.make ${name}: a signature item needs "for" (the figure it belongs to)`);
+    if (!isLibraryRef(ref) && m?.pair) errors.push(`wardrobe.make ${name}: only library items are pairs (name a signature pair as two ids)`);
+    const used = plan.some((p) => Object.entries(p.wear ?? {}).some(([f, items]) => items.includes(ref) && (isLibraryRef(ref) || characterFolder(f) === characterFolder(m?.for ?? ""))));
+    if (ref && !used) warnings.push(`wardrobe.make ${name}: no painting's wear uses it`);
+  }
+  // every worn item must exist somewhere or be on the list
+  const listedLib = new Set(make.filter((m) => isLibraryRef(m.ref)).map((m) => m.ref));
+  const listedOwn = new Set(make.filter((m) => !isLibraryRef(m.ref)).map((m) => `${characterFolder(m.for ?? "")}/${m.ref}`));
+  const told = new Set();
+  for (const p of plan) for (const [figure, items] of Object.entries(p.wear ?? {})) for (const it of items) {
+    if (isLibraryRef(it)) continue; // a library ref that exists nowhere is missingLibraryItems' error
+    const key = `${characterFolder(figure)}/${it}`;
+    if (wardrobeOf(figure)?.items?.[it] || listedOwn.has(key) || told.has(key)) continue;
+    told.add(key);
+    errors.push(`painting ${p.id}: ${figure} wears "${it}", which ${figure} has no wardrobe item for and wardrobe.make does not list (add it to wardrobe.make with for "${figure}", or pick a library item)`);
+  }
+  const todo = makeToDo(make).length;
+  if (todo > WARDROBE_SHEET_MAX) warnings.push(`wardrobe.make: ${todo} items to make, more than ${WARDROBE_SHEET_MAX} on one sheet: the art run makes ${Math.ceil(todo / WARDROBE_SHEET_MAX)} sheets (20 credits each); check the library again for close matches`);
+  void listedLib;
+  return { errors, warnings };
+}
+
+// ---------- camera moves and location sheets (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md) ----------
+// Both are niche format flags (mahabharata only for now): format.cameraMoves and format.locations. A video made before
+// keeps them off through format.videoLimits[slug] (cameraMoves: null, locations: null).
+/** The six named moves (A1). "push" is today's default (push, track, parallax); the other five can be the hero move. */
+export const CAMERA_MOVES = ["push", "low-angle-push", "crane-down", "pull-back", "short-arc", "overhead"];
+export const HERO_MOVES = CAMERA_MOVES.filter((m) => m !== "push");
+export const cameraMovesOf = (F) => !!F?.cameraMoves;
+/** The video's location settings ({ maxRefs, sheetCredits, refCredits, recurring }) or null. */
+export const locationsOf = (F) => (F?.locations ? { maxRefs: 3, sheetCredits: 20, refCredits: 14, recurring: [], ...F.locations } : null);
+// moves never written in a clip brief or take prompt (A2); "quarter-orbit" (the allowed arc) is not one
+const SKIP_MOVES = [
+  [/\b360\b|full (orbit|circle)|backward orbit|orbits? (all the way )?around/i, "a 360 or backward orbit"],
+  [/\bfpv\b|\bdrone\b|fly-?through/i, "an FPV or drone fly-through"],
+  [/\bspiral/i, "a spiral"],
+  [/\bpendulum/i, "a pendulum swing"],
+  [/vertical arc/i, "a vertical arc"],
+  [/(walk|walking|walks|strides?|striding) (alongside|beside|with the camera)|tracks? (him|her|them) (as|while) (he|she|they) (walks?|runs?)/i, "tracking a walking figure"],
+  [/\b(lips?|mouths?) (move|moving|speak|speaking)|lip[- ]sync|(he|she|they) (says|speaks|shouts) /i, "lip movement or speech"],
+];
+/** Skip-list moves a text names: [label]. */
+export const skipMoves = (text) => SKIP_MOVES.filter(([re]) => re.test(String(text ?? ""))).map(([, label]) => label);
+// the angle a move needs in its painting's brief (A3)
+const ANGLE_NEEDS = {
+  "low-angle-push": [/\blow\b|from below|looking up|low[- ]angle|worm'?s[- ]eye/i, "seen from low"],
+  overhead: [/overhead|from (high )?above|high above|top[- ]down|bird'?s[- ]eye|looking down/i, "seen from overhead"],
+  "crane-down": [/from (high )?above|high (up|view|angle)|overhead|wide|vast|whole (field|hall|city|court)/i, "a wide or high view to come down from"],
+};
+/**
+ * Camera-move problems in a new plan (warnings only, A5). plan = planOf(sb). heroAllowed = the plan ids the hero move
+ * may sit on (the reversal and payoff scenes' paintings), or null when they can't be told.
+ */
+export function cameraMoveProblems(plan, heroAllowed) {
+  const warnings = [], errors = [];
+  for (const p of plan) {
+    if (!p.move) warnings.push(`painting ${p.id}: no camera move (plan.move: ${CAMERA_MOVES.join(", ")})`);
+    else if (!CAMERA_MOVES.includes(p.move)) errors.push(`painting ${p.id}: move "${p.move}" is not one of ${CAMERA_MOVES.join(", ")}`);
+    const need = ANGLE_NEEDS[p.move];
+    if (need && !need[0].test(p.brief ?? "")) warnings.push(`painting ${p.id}: move ${p.move} but the brief doesn't compose it (${need[1]}); a ${p.move} on an eye-level painting is just a zoom`);
+    for (const s of skipMoves(p.clipBrief)) warnings.push(`painting ${p.id}: the clip brief asks for ${s}, which is on the skip list`);
+  }
+  const heroes = plan.filter((p) => p.heroMove);
+  if (!heroes.length) warnings.push("no hero move: give the reversal or payoff painting heroMove: true and one of " + HERO_MOVES.join(", "));
+  if (heroes.length > 1) warnings.push(`${heroes.length} hero moves (paintings ${heroes.map((p) => p.id).join(", ")}); at most one a video`);
+  for (const h of heroes) {
+    if (!HERO_MOVES.includes(h.move)) warnings.push(`painting ${h.id}: the hero move needs one of ${HERO_MOVES.join(", ")} (it has ${h.move ?? "none"})`);
+    if (heroAllowed && !heroAllowed.includes(h.id)) warnings.push(`painting ${h.id}: the hero move is not on the reversal or payoff painting (${heroAllowed.join(", ")})`);
+  }
+  for (let i = 2; i < plan.length; i++) {
+    const m = plan[i].move;
+    if (m && m !== "push" && plan[i - 1].move === m && plan[i - 2].move === m) warnings.push(`paintings ${plan[i - 2].id}, ${plan[i - 1].id}, ${plan[i].id}: the same move (${m}) three in a row`);
+  }
+  return { errors, warnings };
+}
+
+/** Location library refs look like wardrobe refs: "<mythology>/<id>". */
+export const isLocationRef = (ref) => /^[a-z]+\/[a-z0-9]+(-[a-z0-9]+)*$/.test(String(ref ?? ""));
+const locCatalogs = new Map();
+/** art/locations/<mythology>/catalog.json ({ mythology, note, places: { id: { name, file, description, basis, ... } } }). */
+export function locationCatalog(mythology) {
+  const f = join(ROOT, "art", "locations", mythology, "catalog.json");
+  const t = existsSync(f) ? statSync(f).mtimeMs : 0;
+  const hit = locCatalogs.get(mythology);
+  if (hit && hit.t === t) return hit.cat;
+  let cat = null;
+  try { cat = t ? JSON.parse(readFileSync(f, "utf8")) : null; } catch { cat = null; }
+  locCatalogs.set(mythology, { t, cat });
+  return cat;
+}
+/** One place in the library, with its sheet's path, or null. */
+export function locationItem(ref) {
+  if (!isLocationRef(ref)) return null;
+  const [m, id] = ref.split("/");
+  const it = locationCatalog(m)?.places?.[id];
+  return it ? { ref, mythology: m, id, ...it, path: `art/locations/${m}/${it.file}` } : null;
+}
+/** The storyboard's locations.make list ([] when the plan has a locations object without one), or null. */
+export const locationsMake = (sb) => (sb && typeof sb.locations === "object" && sb.locations ? (Array.isArray(sb.locations.make) ? sb.locations.make : []) : null);
+/** The make entries not in the library yet. */
+export const locationsToDo = (make) => (make ?? []).filter((m) => !locationItem(m.ref));
+/** Location problems in a new plan (B8): { errors, warnings }. LO = locationsOf(F). */
+export function locationProblems(plan, make, LO) {
+  const errors = [], warnings = [];
+  if (!LO) return { errors, warnings };
+  const list = make ?? [];
+  const listed = new Set();
+  for (const m of list) {
+    const name = m?.ref || "(no ref)";
+    if (!isLocationRef(m?.ref)) errors.push(`locations.make ${name}: ref must be "<mythology>/<id>"`);
+    if (listed.has(m?.ref)) errors.push(`locations.make ${name}: listed twice`);
+    listed.add(m?.ref);
+    if (!String(m?.name ?? "").trim()) errors.push(`locations.make ${name}: no name`);
+    if (!String(m?.description ?? "").trim()) errors.push(`locations.make ${name}: no description (the sheet is painted from it)`);
+    if (!String(m?.basis ?? "").trim()) errors.push(`locations.make ${name}: no basis (the fact-sheet lines or source behind it, or "design choice")`);
+    if (m?.ref && !plan.some((p) => p.location === m.ref)) warnings.push(`locations.make ${name}: no painting is set there`);
+  }
+  const uses = new Map();
+  for (const p of plan) {
+    if (!p.location) continue;
+    if (!isLocationRef(p.location)) { errors.push(`painting ${p.id}: location "${p.location}" must be "<mythology>/<id>"`); continue; }
+    uses.set(p.location, (uses.get(p.location) ?? 0) + 1);
+    if (!locationItem(p.location) && !listed.has(p.location)) errors.push(`painting ${p.id}: location ${p.location} is not in the location library (node ui/tools/location_library.mjs find ${p.location.split("/")[0]}) and locations.make does not list it`);
+  }
+  for (const [ref, n] of uses) if (n < 2 && listed.has(ref) && !locationItem(ref) && !(LO.recurring ?? []).includes(ref)) warnings.push(`location ${ref}: a new sheet for one painting, and not on the niche's recurring places; keep it as words in the plan's setting instead`);
+  return { errors, warnings };
+}
+/** Location sheet references in a paintings prompt file (B5): [{ id, location }]. */
+export function locationRefsIn(promptsFile) {
+  const out = [];
+  for (const p of promptsFile?.paintings ?? []) for (const r of p.references ?? []) if (r?.location) out.push({ id: p.id, location: r.location });
   return out;
 }
 

@@ -1,0 +1,26 @@
+{
+  "words": {
+    "Drona": {
+      "say": "DROHN",
+      "status": "approved"
+    },
+    "Eklavya": {
+      "say": "AYK-luv-yuh",
+      "status": "approved"
+    },
+    "It": {
+      "status": "as-written"
+    },
+    "Krishna": {
+      "say": "KRISH-nuh",
+      "status": "approved"
+    },
+    "Nishada": {
+      "say": "ni-SHAAD",
+      "status": "approved"
+    },
+    "Wonderful": {
+      "status": "as-written"
+    }
+  }
+}

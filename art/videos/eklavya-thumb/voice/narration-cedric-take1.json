@@ -1,0 +1,655 @@
+{
+ "about": "One ElevenLabs take of the whole narration (owner, 2026-12-20), made by a Studio narration run and cut into scenes by scripts/voice/tts.py TakeEngine. 'text' must equal the storyboard's narration word for word.",
+ "audio": "narration-cedric-take1.mp3",
+ "text": "Drona refuses to teach Eklavya. Then he demands his thumb.\n\nA Nishada prince is turned away: he might outshine the high-born pupils. Seven arrows will decide it.\n\nIn the forest he makes a clay Drona, worships it as his teacher, and practises.\n\nA dog finds him and barks. Seven arrows hit it before it can shut its mouth.\n\nHe says he is Drona's pupil. Arjuna reminds Drona of a promise: no archer his equal. Drona goes to him.\n\nIf you are my pupil, Drona says, pay my fee. Nothing is too much, Eklavya answers. Drona asks for his right thumb.\n\nEklavya cuts it off without ado, his face cheerful. His hand loses its lightness. Arjuna is happy, his jealousy gone. It all starts the day",
+ "voice_id": "aeRRtStOTA4yfgjsd8Bd",
+ "voiceName": "Cedric - Soothing Midnight Storyteller",
+ "model": "eleven_v4",
+ "settings": "defaults",
+ "durationSec": 51.68,
+ "made": {
+  "date": "2026-12-21",
+  "via": "ElevenLabs MCP creative_generate_speech (Studio narration run)",
+  "flowId": "F8fr5zajR1EgrwE6MR4u",
+  "generationId": "xd7AbiCKL3z4nwWpvWwC",
+  "credits": 341,
+  "usd": 0.06,
+  "studioJob": "mxxo3m7t-b6a298",
+  "licence": "ElevenLabs speech, generated 2026-12-21 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+ },
+ "check": {
+  "ok": true,
+  "words": 125,
+  "scriptWords": 125,
+  "order": true,
+  "mismatches": [],
+  "at": "2026-12-21T19:28:41.377Z"
+ },
+ "words": [
+  {
+   "text": "Drona",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "refuses",
+   "start": 0.48,
+   "end": 1.2
+  },
+  {
+   "text": "to",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "teach",
+   "start": 1.4,
+   "end": 1.6
+  },
+  {
+   "text": "Eklavya.",
+   "start": 1.68,
+   "end": 2.32
+  },
+  {
+   "text": "Then",
+   "start": 2.96,
+   "end": 3.2
+  },
+  {
+   "text": "he",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "text": "demands",
+   "start": 3.44,
+   "end": 3.76
+  },
+  {
+   "text": "his",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "text": "thumb.",
+   "start": 4,
+   "end": 4.4
+  },
+  {
+   "text": "A",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "text": "Nishada",
+   "start": 5,
+   "end": 5.44
+  },
+  {
+   "text": "prince",
+   "start": 5.52,
+   "end": 5.84
+  },
+  {
+   "text": "is",
+   "start": 5.92,
+   "end": 6.08
+  },
+  {
+   "text": "turned",
+   "start": 6.2,
+   "end": 6.32
+  },
+  {
+   "text": "away:",
+   "start": 6.4,
+   "end": 7.2
+  },
+  {
+   "text": "he",
+   "start": 7.28,
+   "end": 7.36
+  },
+  {
+   "text": "might",
+   "start": 7.44,
+   "end": 7.6
+  },
+  {
+   "text": "outshine",
+   "start": 7.68,
+   "end": 8.24
+  },
+  {
+   "text": "the",
+   "start": 8.28,
+   "end": 8.32
+  },
+  {
+   "text": "high-born",
+   "start": 8.4,
+   "end": 8.8
+  },
+  {
+   "text": "pupils.",
+   "start": 8.88,
+   "end": 9.68
+  },
+  {
+   "text": "Seven",
+   "start": 10,
+   "end": 10.32
+  },
+  {
+   "text": "arrows",
+   "start": 10.4,
+   "end": 10.72
+  },
+  {
+   "text": "will",
+   "start": 10.8,
+   "end": 10.88
+  },
+  {
+   "text": "decide",
+   "start": 11,
+   "end": 11.28
+  },
+  {
+   "text": "it.",
+   "start": 11.36,
+   "end": 11.52
+  },
+  {
+   "text": "In",
+   "start": 12.08,
+   "end": 12.16
+  },
+  {
+   "text": "the",
+   "start": 12.24,
+   "end": 12.32
+  },
+  {
+   "text": "forest",
+   "start": 12.4,
+   "end": 12.8
+  },
+  {
+   "text": "he",
+   "start": 12.96,
+   "end": 13.12
+  },
+  {
+   "text": "makes",
+   "start": 13.24,
+   "end": 13.36
+  },
+  {
+   "text": "a",
+   "start": 13.44,
+   "end": 13.52
+  },
+  {
+   "text": "clay",
+   "start": 13.6,
+   "end": 13.84
+  },
+  {
+   "text": "Drona,",
+   "start": 13.88,
+   "end": 14.64
+  },
+  {
+   "text": "worships",
+   "start": 14.72,
+   "end": 15.12
+  },
+  {
+   "text": "it",
+   "start": 15.2,
+   "end": 15.28
+  },
+  {
+   "text": "as",
+   "start": 15.36,
+   "end": 15.44
+  },
+  {
+   "text": "his",
+   "start": 15.52,
+   "end": 15.6
+  },
+  {
+   "text": "teacher,",
+   "start": 15.68,
+   "end": 16.32
+  },
+  {
+   "text": "and",
+   "start": 16.4,
+   "end": 16.48
+  },
+  {
+   "text": "practises.",
+   "start": 16.56,
+   "end": 17.48
+  },
+  {
+   "text": "A",
+   "start": 17.76,
+   "end": 17.84
+  },
+  {
+   "text": "dog",
+   "start": 18,
+   "end": 18.24
+  },
+  {
+   "text": "finds",
+   "start": 18.32,
+   "end": 18.6
+  },
+  {
+   "text": "him",
+   "start": 18.64,
+   "end": 18.8
+  },
+  {
+   "text": "and",
+   "start": 18.92,
+   "end": 19.04
+  },
+  {
+   "text": "barks.",
+   "start": 19.08,
+   "end": 19.6
+  },
+  {
+   "text": "Seven",
+   "start": 20.08,
+   "end": 20.32
+  },
+  {
+   "text": "arrows",
+   "start": 20.4,
+   "end": 20.72
+  },
+  {
+   "text": "hit",
+   "start": 20.8,
+   "end": 20.96
+  },
+  {
+   "text": "it",
+   "start": 21.04,
+   "end": 21.12
+  },
+  {
+   "text": "before",
+   "start": 21.2,
+   "end": 21.44
+  },
+  {
+   "text": "it",
+   "start": 21.48,
+   "end": 21.52
+  },
+  {
+   "text": "can",
+   "start": 21.6,
+   "end": 21.76
+  },
+  {
+   "text": "shut",
+   "start": 21.84,
+   "end": 22
+  },
+  {
+   "text": "its",
+   "start": 22.08,
+   "end": 22.16
+  },
+  {
+   "text": "mouth.",
+   "start": 22.24,
+   "end": 22.8
+  },
+  {
+   "text": "He",
+   "start": 23.04,
+   "end": 23.2
+  },
+  {
+   "text": "says",
+   "start": 23.28,
+   "end": 23.52
+  },
+  {
+   "text": "he",
+   "start": 23.68,
+   "end": 23.76
+  },
+  {
+   "text": "is",
+   "start": 23.84,
+   "end": 23.92
+  },
+  {
+   "text": "Drona's",
+   "start": 23.96,
+   "end": 24.4
+  },
+  {
+   "text": "pupil.",
+   "start": 24.44,
+   "end": 24.88
+  },
+  {
+   "text": "Arjuna",
+   "start": 25.36,
+   "end": 25.76
+  },
+  {
+   "text": "reminds",
+   "start": 25.84,
+   "end": 26.24
+  },
+  {
+   "text": "Drona",
+   "start": 26.32,
+   "end": 26.64
+  },
+  {
+   "text": "of",
+   "start": 26.72,
+   "end": 26.8
+  },
+  {
+   "text": "a",
+   "start": 26.84,
+   "end": 26.88
+  },
+  {
+   "text": "promise:",
+   "start": 26.96,
+   "end": 27.92
+  },
+  {
+   "text": "no",
+   "start": 28.08,
+   "end": 28.32
+  },
+  {
+   "text": "archer",
+   "start": 28.4,
+   "end": 28.8
+  },
+  {
+   "text": "his",
+   "start": 28.88,
+   "end": 29.04
+  },
+  {
+   "text": "equal.",
+   "start": 29.12,
+   "end": 29.8
+  },
+  {
+   "text": "Drona",
+   "start": 30.08,
+   "end": 30.48
+  },
+  {
+   "text": "goes",
+   "start": 30.56,
+   "end": 30.72
+  },
+  {
+   "text": "to",
+   "start": 30.8,
+   "end": 30.88
+  },
+  {
+   "text": "him.",
+   "start": 31,
+   "end": 31.4
+  },
+  {
+   "text": "If",
+   "start": 31.68,
+   "end": 31.84
+  },
+  {
+   "text": "you",
+   "start": 31.88,
+   "end": 31.92
+  },
+  {
+   "text": "are",
+   "start": 32,
+   "end": 32.08
+  },
+  {
+   "text": "my",
+   "start": 32.2,
+   "end": 32.32
+  },
+  {
+   "text": "pupil,",
+   "start": 32.36,
+   "end": 33.04
+  },
+  {
+   "text": "Drona",
+   "start": 33.08,
+   "end": 33.36
+  },
+  {
+   "text": "says,",
+   "start": 33.44,
+   "end": 33.76
+  },
+  {
+   "text": "pay",
+   "start": 34.16,
+   "end": 34.32
+  },
+  {
+   "text": "my",
+   "start": 34.44,
+   "end": 34.56
+  },
+  {
+   "text": "fee.",
+   "start": 34.68,
+   "end": 35.36
+  },
+  {
+   "text": "Nothing",
+   "start": 35.44,
+   "end": 35.76
+  },
+  {
+   "text": "is",
+   "start": 35.84,
+   "end": 35.92
+  },
+  {
+   "text": "too",
+   "start": 36,
+   "end": 36.08
+  },
+  {
+   "text": "much,",
+   "start": 36.16,
+   "end": 36.64
+  },
+  {
+   "text": "Eklavya",
+   "start": 36.72,
+   "end": 37.2
+  },
+  {
+   "text": "answers.",
+   "start": 37.44,
+   "end": 37.76
+  },
+  {
+   "text": "Drona",
+   "start": 38.24,
+   "end": 38.64
+  },
+  {
+   "text": "asks",
+   "start": 38.72,
+   "end": 39.04
+  },
+  {
+   "text": "for",
+   "start": 39.12,
+   "end": 39.2
+  },
+  {
+   "text": "his",
+   "start": 39.28,
+   "end": 39.36
+  },
+  {
+   "text": "right",
+   "start": 39.44,
+   "end": 39.68
+  },
+  {
+   "text": "thumb.",
+   "start": 39.76,
+   "end": 40.56
+  },
+  {
+   "text": "Eklavya",
+   "start": 40.64,
+   "end": 41.2
+  },
+  {
+   "text": "cuts",
+   "start": 41.28,
+   "end": 41.44
+  },
+  {
+   "text": "it",
+   "start": 41.52,
+   "end": 41.6
+  },
+  {
+   "text": "off",
+   "start": 41.68,
+   "end": 41.84
+  },
+  {
+   "text": "without",
+   "start": 42,
+   "end": 42.16
+  },
+  {
+   "text": "ado,",
+   "start": 42.24,
+   "end": 42.88
+  },
+  {
+   "text": "his",
+   "start": 43,
+   "end": 43.12
+  },
+  {
+   "text": "face",
+   "start": 43.2,
+   "end": 43.52
+  },
+  {
+   "text": "cheerful.",
+   "start": 43.6,
+   "end": 44.48
+  },
+  {
+   "text": "His",
+   "start": 44.56,
+   "end": 44.72
+  },
+  {
+   "text": "hand",
+   "start": 44.8,
+   "end": 45.2
+  },
+  {
+   "text": "loses",
+   "start": 45.36,
+   "end": 45.68
+  },
+  {
+   "text": "its",
+   "start": 45.76,
+   "end": 45.92
+  },
+  {
+   "text": "lightness.",
+   "start": 46,
+   "end": 46.76
+  },
+  {
+   "text": "Arjuna",
+   "start": 47.04,
+   "end": 47.44
+  },
+  {
+   "text": "is",
+   "start": 47.52,
+   "end": 47.68
+  },
+  {
+   "text": "happy,",
+   "start": 47.76,
+   "end": 48.48
+  },
+  {
+   "text": "his",
+   "start": 48.6,
+   "end": 48.72
+  },
+  {
+   "text": "jealousy",
+   "start": 48.8,
+   "end": 49.2
+  },
+  {
+   "text": "gone.",
+   "start": 49.36,
+   "end": 50.16
+  },
+  {
+   "text": "It",
+   "start": 50.24,
+   "end": 50.32
+  },
+  {
+   "text": "all",
+   "start": 50.4,
+   "end": 50.56
+  },
+  {
+   "text": "starts",
+   "start": 50.76,
+   "end": 50.96
+  },
+  {
+   "text": "the",
+   "start": 51.04,
+   "end": 51.12
+  },
+  {
+   "text": "day",
+   "start": 51.24,
+   "end": 51.76
+  }
+ ]
+}

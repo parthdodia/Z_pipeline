@@ -69,9 +69,35 @@ approves anything.
    - **Wardrobe library first (owner, 2026-12-17):** a plan item `"<mythology>/<id>"` comes from the shared library
      `art/wardrobes/<mythology>/` (`catalog.json`; `node ui/tools/wardrobe_library.mjs find <mythology> [words]`). It
      needs no wardrobe sheet and costs nothing. A character dressed only from the library gets a neutral sheet and no
-     wardrobe of their own. Never copy, cut or remake library items in a run; adding an item to the library is the
-     owner's call (`wardrobe_library.mjs add`).
-   - **Wardrobe sheet** (what they wear; no person): when the plan's `wear` names own items (bare ids) the
+     wardrobe of their own. Never copy, cut or remake library items in a run; the only way new items join the
+     library is this video's combined sheet (next point) or the owner's `wardrobe_library.mjs add`.
+   - **One combined wardrobe sheet per video (owner, 2026-12-19; `docs/prd-combined-wardrobe.md`):** when the
+     storyboard has `wardrobe.make`, paint every item on it that is not filed yet, and nothing else, on ONE sheet
+     (template 1b: items only, no person, each alone on plain parchment with wide gaps; a pair side by side;
+     text2image 16:9 4k, 20 credits; at most 12 items a sheet, a second sheet for the rest). No per-character wardrobe
+     sheets and no second attire set. Save it with `node ui/tools/studio-tool.mjs save-image <slug>
+     <slug>-wardrobe-vN.png <url> --sub wardrobe` (into `art/videos/<slug>/wardrobe/`), cut it
+     (`.venv/Scripts/python.exe ui/tools/cut_wardrobe.py art/videos/<slug>/wardrobe/<slug>-wardrobe-vN.png
+     art/videos/<slug>/wardrobe/cut-vN`), look at `items-contact.jpg`, and file every good piece:
+     `node ui/tools/wardrobe_library.mjs file <slug> cut-vN 01=<mythology>/<id> 02+03=<mythology>/<id> 04=<character>:<id>`.
+     Library items join the library at once, marked `review: "new"` (Studio marks them reviewed when the owner
+     approves gate 2); signature items go into that character's own wardrobe. A piece that came out wrong is not
+     filed: say so and remake or edit the sheet. The rest of this step (per-character wardrobe sheets, two attire
+     sets) is only for plans without `wardrobe` (built before 2026-12-19).
+   - **Location sheets (owner, 2026-12-21; niches with `format.locations`; `art/README.md` "Location sheets"):** for
+     each place on the storyboard's `locations.make` not filed yet, one sheet after the character and wardrobe sheets:
+     16:9 text2image 4k (about 20 credits), no people or animals, a wide view across the top half, a low and a high view
+     below, a strip of materials; neutral daylight, normal state, no text. Save with `node ui/tools/studio-tool.mjs
+     save-image <slug> <id>-sheet-vN.png <url> --sub locations`, look at it, file it with `node
+     ui/tools/location_library.mjs file <slug> <mythology>/<id> art/videos/<slug>/locations/<id>-sheet-vN.png`. In the
+     paintings, every painting at a known place copies its description in words; at most `format.locations.maxRefs`
+     (3) take the sheet as one more reference (`{"location", "image"}` after the figures), only where the place is large
+     in frame.
+   - **Camera moves (owner, 2026-12-21; niches with `format.cameraMoves`; `art/README.md` "Camera moves"):** paint each
+     painting for its plan `move` as its brief says (low-angle-push from low, overhead from straight above, crane-down
+     a wide high view); in the takes, write each painting's move for its timed part and give the `heroMove` painting
+     its move in full. Never a skip-list move.
+   - **Wardrobe sheet** (plans built before 2026-12-19 only; what they wear; no person): when the plan's `wear` names own items (bare ids) the
      character's `wardrobe/wardrobe.json` lacks (the plan validator lists them as "wardrobe items to
      make"), or when the owner asks for one. Template 1b, text2image 16:9 4k (20 credits): the
      missing items, plus a few more that suit the character and the sources. Own items are what identifies
@@ -94,7 +120,12 @@ approves anything.
      a bad sheet is fixed by editing it; there is no separate sheet approval).
 5. **OpenArt place.** Personal Project; a folder named `<slug>` for this video (create it if it
    doesn't exist). Pass the project and folder on every generation.
-6. **Scene paintings.** Template 2, image2image, **one reference per figure**:
+6. **Scene paintings.** Template 2, image2image, **one reference per figure**. In Studio this is two runs (owner,
+   2026-12-21): the art model writes every prompt into `art/videos/<slug>/prompts/paintings.json`, then a cheaper
+   model uploads the references, submits exactly those prompts, saves and reviews. Fewest steps either way: all kit
+   cards in one call (`node ui/tools/studio-tool.mjs kit-cards <slug> <plan ids>`; one card serves every painting with
+   the same sheet and items, uploaded once), `file-info` and `upload` for several files in one call, and
+   `save-images <slug> <file>=<url> ...` for every finished painting:
    - **The opener (pipeline v3.1, owner 2026-12-16; new videos only):** when the first plan item has `opener`
      (`face`, `eye` or `object`), painting 1 is composed close on that subject, large and sharp in the upper-middle
      of the frame, readable at phone size: it is the video's first frame and its cover, with the screen hook over
@@ -118,7 +149,10 @@ approves anything.
    check the brief against the cited verse and its neighbours (`scripts/sources/show.mjs`) before
    writing the prompt; paint the event in action, not a figure thinking about it; if the brief
    shows a still or reflective moment where the text has action, tell me before spending credits.
-   State heads and arms per figure ("exactly ten heads, exactly two arms"). Submit in rounds of at most 4. Save each as
+   State heads and arms per figure ("exactly ten heads, exactly two arms"). Add the HANDS AND OBJECTS block
+   (template 2; owner, 2026-12-21): where each figure's every hand is and what it holds, every countable thing as an
+   exact number, where each key prop rests, and "nothing else" (no extra or stray hands, limbs, figures or objects).
+   When reviewing, count hands, limbs and the counted things against the prompt. Submit in rounds of at most 4. Save each as
    `art/videos/<slug>/scene-<plan id>.png` (e.g. `scene-5-jar.png`); make `scenes-contact.jpg`; log prompts, history IDs,
    costs and verdicts in `art-notes.md`.
 7. **Review.** Look at every painting yourself: likeness to the sheets, characters kept apart,
@@ -199,6 +233,22 @@ approves anything.
      of its own. Each take lands on the next take's first painting, the last on painting 1 (the loop). Studio's plan
      status lists them (`take`: ids, lands, name). Name the file after the take's first painting:
      `clip-scene-<first id>` (a retry `-v2`).
+   - **The loop (owner, 2026-12-21):** the last take lands on **take 1's real first frame**, cut with
+     `node ui/tools/studio-tool.mjs first-frame <slug> <take 1 clip>` (wait for take 1 when it is remade in the same
+     run), never on an invented close-up.
+   - **Seamless joins (owner, 2026-12-21; `docs/seamless-joins.md`, read part 1 before writing prompts):** 0-1 s is
+     exactly Image 1 (same framing, distance and pose); the bridge ends about 3 s before the end and the last 2.5-3 s
+     hold the landing image's framing and pose; keep the images' light. After fetching, run
+     `.venv/Scripts/python.exe -I scripts/art/check_takes.py <slug>` and report each FAIL to the owner (never remake on
+     your own; Studio runs the check itself after a Studio take run).
+   - **In Studio, two steps (owner, 2026-12-21):** the art model writes every take prompt into
+     `art/videos/<slug>/prompts/takes.json`, a second run submits exactly those. In chat, write the same file first.
+   - **Hard cuts (no niche uses them now; mahabharata turned them off 2026-12-21. The rule as it was, niche config
+     `format.hardCuts`):** a painting with plan
+     `transition: "cut"` ends its take (so a take may hold one painting), and Studio's take shows `cut: true`. That
+     take has **no landing**: no landing painting among the references, no morph, the camera settling on its own last
+     painting ("the shot ends on this painting; no transition"). The take after a cut opens on its own first painting
+     at full composition ("opens directly on Image 1, no transition in"). Every other take lands as below.
    - **Model:** `vivix-w1`, **element2video**, 720p, 9:16, `visualReferences` = the take's paintings, then the one
      it lands on, as `Image 1`, `Image 2`, `Image 3` (`{type: "image", id: <resource id>, url: <its OpenArt URL>,
      label: "Image N"}`; the URL from `openart_creation_get` on the painting's history). Quote the price first.
@@ -207,8 +257,11 @@ approves anything.
      seconds = that total rounded up, at most `format.takes.seconds` (15). Too long a take for its scenes fails the
      fill check (a part can only speed up to 1.2x).
    - **Prompt:** the lore at that moment (as above), then per timed part: the **camera move** (push-in, crane, arc,
-     tracking, parallax drift, rack focus; **brisk**: an arc is a quarter-orbit in about 3 s), the figures **almost
-     still** (only what the story needs: lips as he speaks, a trembling blade), the objects' behaviour, and the
+     tracking, parallax drift, rack focus; **brisk**: an arc is a quarter-orbit in about 3 s), **the world alive**
+     (owner, 2026-12-21; `art/README.md` "Camera leads, the world is alive"): everyone alive breathes, blinks and
+     moves a little, the people around react, at least three things in the surroundings keep moving, the camera never
+     stops (no hold over about a second, no frozen ending); never "almost still" about a living figure; the dead stay
+     completely still. Then the objects' behaviour, and the
      **hand-over: one continuous camera move through the plan's bridge that subtly morphs into the next painting,
      "no cut, one continuous shot"** (owner: never a hard cut). Then "smooth, weighty, like a crane and dolly on a
      film set", the paintings' STYLE block, "not a 3D render, no smooth CGI shading, no glow or starburst effects",
@@ -221,7 +274,7 @@ approves anything.
      The full prompt goes in `art-notes.md`.
    - **Fetch:** `node scripts/art/fetch_clip.mjs <url> <slug> clip-scene-<first id>` (accepts up to 15 s; removes
      the soundtrack and keeps the download with it in `clips/originals/`). Review the frames: the camera moves,
-     **no hard cut at a hand-over**, figures on model and nearly still, the painted 2D look kept to the end, nothing
+     **no hard cut at a hand-over**, figures on model and alive (nobody frozen, the surroundings moving, no frozen hold), the painted 2D look kept to the end, nothing
      floating apart (a blade leaving its hilt). A bad take is redone alone (`-v2`); the others stay approved.
    - **Joins, before gate 3:** `.venv/Scripts/python.exe scripts/art/match_takes.py storyboards/<slug>.storyboard.json`
      (no `--write`). It prints each cut with its score and each scene's speed. Show the owner, next to the clips: a

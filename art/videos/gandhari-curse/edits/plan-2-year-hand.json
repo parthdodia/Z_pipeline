@@ -1,0 +1,16 @@
+{
+  "brief": "Bronze-gold dusk, the curse's deadline. Medium-close, camera low and a little behind Gandhari's right shoulder, looking past her raised hand across the field. Gandhari kneels on the earth, risen onto one knee, her body leaning toward Krishna, face in three-quarter profile with the dark indigo blindfold across her eyes, mouth open mid-sentence, her right arm stretched forward, forefinger pointing straight at him, the hand large in the frame's upper left (the match from painting 1), exactly two arms; same lotus-pink sari with a gold border, no jewellery. Ahead of her, small in the middle distance, Krishna stands calm: deep blue skin, a single peacock feather upright in his topknot, the short ochre charioteer's dhoti he wore through the war, a deep-green silk shawl over one shoulder, gold armlets, no crown, exactly two arms at his sides. Behind the pointing hand a low red sun sits on the horizon as a flat disc, ash and smoke drifting across it (the sun stands for time running down: design choice). The field of the dead in dark silhouette, fallen standards, no wounds, no gore. Her face and hand above the bottom fifth, which holds only dust. The top fifth stays clear sky and smoke for the label. Fact: 'In the thirty-sixth year from this, thou shalt ... perish ... in the wilderness' [S1 11.25.11]. Design choices, flagged: the pose (the text has her fall to the earth first, 11.25.9; here she has risen onto one knee to speak), the sun as a sign of time, the dusk. Object rule: the sun stays on the horizon; only ash, smoke, cloth ends and hair move. Krishna's dress (owner, 2026-12-19): the text does not describe it on this day, so it is a design choice: the charioteer's dress, the war just ended; yellow robes are kept for his last day (16.4.7). The peacock feather is later tradition, not in the Mahabharata (the owner's signature for him: always in his topknot, never with a crown).",
+  "wear": {
+    "Gandhari": [
+      "hindu/sari-lotus-pink"
+    ],
+    "Krishna": [
+      "peacock-feather",
+      "dhoti-battle-ochre",
+      "hindu/shawl-green-silk",
+      "armlet-gold-1",
+      "armlet-gold-2"
+    ]
+  },
+  "reason": "Krishna's outfits by story moment and his peacock feather in every painting (owner, 2026-12-19)"
+}

@@ -9,8 +9,9 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import {
   ROOT, schemaErrors, loadNiche, legacyView, videoFormat, isLegacyStoryboard, parseScript, isLegacyScript, words, wordCount, findPhrases, hasClaim, uncheckedNames, report, seekProblem, mp4Seconds,
-  planOf, itemsToMake, missingLibraryItems, parseDossier, takesOf, takeGroups, transitionLook,
+  planOf, itemsToMake, missingLibraryItems, wardrobeMake, makeProblems, makeToDo, parseDossier, takesOf, takeGroups, transitionLook,
   storyboardLabelProblems, retentionOf, notesKeys, hookTextProblems, normalizeForQuote,
+  cameraMovesOf, cameraMoveProblems, locationsOf, locationsMake, locationProblems, locationRefsIn, locationsToDo,
 } from "./lib.mjs";
 
 const args = process.argv.slice(2);
@@ -104,6 +105,10 @@ for (const o of sb.overlays ?? []) {
 }
 
 const total = sb.scenes.reduce((n, s) => n + s.durationSec, 0);
+// quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): the pause after their scene is not narration
+const transPause = new Map((sb.transitions ?? []).filter((t) => t.after && t.sec > 0).map((t) => [t.after, t.sec]));
+const transSec = [...transPause.values()].reduce((a, b) => a + b, 0);
+const narrSec = (s) => s.durationSec - (transPause.get(s.id) ?? 0);
 
 // ---------- planned pictures (visual.plan) ----------
 const plan = planOf(sb);
@@ -132,7 +137,10 @@ if (sb.meta.niche) {
 } else warnings.push("meta.niche not set; niche rules not checked");
 
 // wardrobe library refs ("<mythology>/<id>", owner 2026-12-17) must name an item in art/wardrobes/<mythology>/catalog.json
-for (const m of missingLibraryItems(plan)) errors.push(`painting ${m.plan}: wear gives ${m.figure} "${m.ref}", which is not in the wardrobe library (node ui/tools/wardrobe_library.mjs find ${m.ref.split("/")[0]}); pick a library item, or name it as ${m.figure}'s own item (a bare id) for the art run to make`);
+// one combined wardrobe sheet per video (owner, 2026-12-19; docs/prd-combined-wardrobe.md): plans with wardrobe.make
+const make = wardrobeMake(sb);
+{ const mp = makeProblems(plan, make); errors.push(...mp.errors); warnings.push(...mp.warnings); }
+for (const m of missingLibraryItems(plan, make)) errors.push(`painting ${m.plan}: wear gives ${m.figure} "${m.ref}", which is not in the wardrobe library (node ui/tools/wardrobe_library.mjs find ${m.ref.split("/")[0]}); pick a library item, or name it as ${m.figure}'s own item (a bare id) for the art run to make`);
 
 if (planMode) {
   if (!plan.length) warnings.push("--plan: this storyboard plans no pictures (no visual has a plan)");
@@ -183,7 +191,12 @@ if (planMode) {
       if (TK) {
         const groups = takeGroups(plan, TK);
         if (F.maxClips != null && groups.length > F.maxClips) warnings.push(`${groups.length} takes planned; niche ${sb.meta.niche} allows at most ${F.maxClips} clips (format.maxClips)`);
-        plan.forEach((p) => { if (tr(p.id) === "cut") warnings.push(`painting ${p.id}: transition "cut"; in a camera-led take every hand-over is one continuous camera move that morphs into the next painting (owner, 2026-12-16)`); });
+        // hard cuts (owner, 2026-12-19; docs/prd-mahabharata-niche.md section B): only where the niche config has
+        // format.hardCuts, at most one per named moment (the reversal, the payoff); anywhere else a take never cuts
+        const cuts = plan.filter((p) => tr(p.id) === "cut");
+        if (TK.hardCuts) {
+          if (cuts.length > TK.hardCuts.length) errors.push(`${cuts.length} hard cuts (paintings ${cuts.map((p) => p.id).join(", ")}); this niche allows ${TK.hardCuts.length} (format.hardCuts: ${TK.hardCuts.join(", ")}): give the others a bridge`);
+        } else cuts.forEach((p) => warnings.push(`painting ${p.id}: transition "cut"; in a camera-led take every hand-over is one continuous camera move that morphs into the next painting (owner, 2026-12-16)`));
         // filled: the scenes of a take's later paintings continue its file (same src, from > 0)
         if (!planMode) for (const g of groups) {
           const firstScene = pics.find((s) => s.visual.plan?.id === g.first);
@@ -278,11 +291,19 @@ if (planMode) {
             const v = s.visual, prev = sb.scenes[k - 1]?.visual;
             const a = k > 0 && prev?.src === v.src ? prev.seam : Math.max(0, v.from ?? 0), b = v.seam;
             if (v.blend !== undefined && k > 0 && sb.scenes[k - 1].visual?.src === v.src) warnings.push(`scene ${s.id}: "blend" only works on a take's first scene (it fades that take in over the one before; on take 1, over the end of the video: the loop)`);
+            if (v.cut) {
+              // a hard cut (owner, 2026-12-19): a take's first scene (not take 1: the loop never cuts), after a painting
+              // whose plan transition is "cut", in a niche with format.hardCuts
+              if (!takesOf(F)?.hardCuts) errors.push(`scene ${s.id}: "cut" (a hard cut) only works in a niche whose config has format.hardCuts`);
+              else if (k === 0 || prev?.src === v.src) errors.push(`scene ${s.id}: "cut" only works on a take's first scene, never on take 1 (the loop)`);
+              else if (prev?.plan?.transition !== "cut") warnings.push(`scene ${s.id}: a hard cut, but the painting before (${prev?.plan?.id ?? "?"}) has transition "${prev?.plan?.transition ?? "none"}", not "cut"; run match_takes.py --write again`);
+              if (v.blend !== undefined) warnings.push(`scene ${s.id}: "blend" is ignored on a hard cut (no fade)`);
+            }
             if (v.to !== undefined) warnings.push(`scene ${s.id}: "to" is not used by continuous takes (the last scene's seam is the cut; scripts/art/match_takes.py --write)`);
             if (v.clipSec && b > v.clipSec - 0.04) errors.push(`scene ${s.id}: seam ${b}s is past the end of its clip (${v.clipSec}s)`);
             if (!(b > a + 0.3)) { errors.push(`scene ${s.id}: its part of the take runs ${a}s-${b}s; the seam must come after where it starts`); return; }
-            const r = (b - a) / s.durationSec;
-            if (r < 0.6 || r > 1.5) (voiced ? errors : warnings).push(`scene ${s.id}: its part of the take (${a}-${b}s) plays at ${r.toFixed(2)}x in ${s.durationSec.toFixed(1)}s; keep it within 0.6-1.5x (move the take's middle seam, or match_takes.py)`);
+            const r = (b - a) / narrSec(s);
+            if (r < 0.6 || r > 1.5) (voiced ? errors : warnings).push(`scene ${s.id}: its part of the take (${a}-${b}s) plays at ${r.toFixed(2)}x in ${narrSec(s).toFixed(1)}s; keep it within 0.6-1.5x (move the take's middle seam, or match_takes.py)`);
             else if (r < 0.75 || r > 1.35) warnings.push(`scene ${s.id}: its part of the take plays at ${r.toFixed(2)}x (comfortable: 0.75-1.35x)`);
           });
         }
@@ -364,6 +385,74 @@ if (cfg) {
   for (const k of ["engine", "voice", "speed", "lang"])
     if (cfg.tts[k] !== undefined && tts[k] !== cfg.tts[k])
       errors.push(`audio.tts.${k} is ${JSON.stringify(tts[k])} but niche ${cfg.name} says ${JSON.stringify(cfg.tts[k])}`);
+}
+
+// ---------- insert crops and pacing (owner, 2026-12-19; docs/prd-mahabharata-niche.md sections C and D) ----------
+// Inserts: only where the niche config has format.inserts; min-max per video; the word in its scene; the painting known;
+// once voiced, inside its scene (never across a seam, a hard cut or the loop) and never in the video's first 2 s.
+// Pacing (format.maxStillSec): once voiced, warn on any stretch with no visual change (never an error).
+{
+  const IN = F.inserts ?? null;
+  const nwp = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
+  const caps = sb.captions ?? [];
+  const voicedSb = caps.length > 0;
+  const starts = [];
+  { let t0 = 0; for (const s of sb.scenes) { starts.push(t0); t0 += s.durationSec || 0; } }
+  // seconds into the video where `word` is first spoken in scene i (captions), or null
+  const wordTime = (i, word) => {
+    const a = starts[i], b = a + (sb.scenes[i].durationSec || 0);
+    const c = caps.find((x) => x.start >= a - 0.05 && x.start < b && nwp(x.text) === nwp(word));
+    return c ? c.start : null;
+  };
+  const withInsert = sb.scenes.map((s, i) => [s, i]).filter(([s]) => s.visual?.insert);
+  if (withInsert.length && !IN) errors.push(`scenes ${withInsert.map(([s]) => s.id).join(", ")}: an insert crop (visual.insert) only works in a niche whose config has format.inserts`);
+  if (IN) {
+    if (IN.max != null && withInsert.length > IN.max) errors.push(`${withInsert.length} insert crops; niche ${sb.meta.niche} allows at most ${IN.max} (format.inserts.max)`);
+    if (!planMode && plan.length && !plan.some((p) => p.placeholders) && IN.min && withInsert.length < IN.min) warnings.push(`${withInsert.length} insert crops; the niche asks for ${IN.min}-${IN.max ?? IN.min} (close-ups of an eye, a hand or an object, on the word that names it; /storyboard fill)`);
+    const ids = new Set(sb.scenes.map((s) => s.visual?.plan?.id).filter(Boolean));
+    for (const [s, i] of withInsert) {
+      const v = s.visual, ins = v.insert;
+      if (v.type !== "clip") errors.push(`scene ${s.id}: an insert crop goes on a clip scene (camera-led takes)`);
+      if (!(s.narration ?? "").split(/\s+/).some((x) => nwp(x) === nwp(ins.word))) errors.push(`scene ${s.id}: insert word "${ins.word}" is not a word of this scene's narration`);
+      if (ins.painting && !ids.has(ins.painting)) errors.push(`scene ${s.id}: insert painting "${ins.painting}" is not a plan id of this storyboard`);
+      const own = ins.painting ? sb.scenes.find((x) => x.visual?.plan?.id === ins.painting)?.visual : v;
+      if (!(own?.lead?.src || (own?.type === "painting" && own?.src))) errors.push(`scene ${s.id}: the insert's painting has no file yet (a clip's lead or a painting's src); /storyboard fill sets it`);
+      if (ins.focus && (ins.focus.x < 0 || ins.focus.x > 1 || ins.focus.y < 0 || ins.focus.y > 1)) errors.push(`scene ${s.id}: insert focus must be 0..1 across and down the painting`);
+      if (voicedSb) {
+        const at = wordTime(i, ins.word);
+        if (at === null) { warnings.push(`scene ${s.id}: insert word "${ins.word}" not found in the captions; the insert won't show`); continue; }
+        const len = ins.sec ?? IN.sec ?? 1, end = starts[i] + (s.durationSec || 0);
+        if (at < 2) errors.push(`scene ${s.id}: the insert starts at ${at.toFixed(2)}s, inside the video's first 2 s (the hook and the screen hook stay clean)`);
+        if (at - starts[i] < 0.3) warnings.push(`scene ${s.id}: the insert starts ${(at - starts[i]).toFixed(2)}s into its scene, on top of the cut or seam; pick a later word`);
+        if (at + len > end - 0.3) warnings.push(`scene ${s.id}: the insert (${at.toFixed(2)}-${(at + len).toFixed(2)}s) runs into the scene's last 0.3 s (the seam, a cut or the loop); the renderer shortens it to ${Math.max(0, end - 0.3 - at).toFixed(2)}s`);
+      }
+    }
+  }
+  const STILL = F.maxStillSec;
+  if (STILL && voicedSb && !planMode) {
+    // every moment the picture visibly changes
+    const ev = [0];
+    let lib = {};
+    try { const c = JSON.parse(readFileSync(join(pub, "sfx/catalog.json"), "utf8")); lib = c.sounds ?? c; } catch { lib = {}; }
+    sb.scenes.forEach((s, i) => {
+      const v = s.visual ?? {};
+      ev.push(starts[i]); // a seam, a hard cut or a new picture
+      // a quick transition: cut in where its pause starts, and it moves the whole time (owner, 2026-12-21)
+      if (transPause.has(s.id)) { const e = starts[i] + (s.durationSec || 0); for (let x = e - transPause.get(s.id); x < e; x += 1) ev.push(x); }
+      if (v.hook) ev.push(3.2);
+      if (v.title || v.caption) ev.push(starts[i] + (v.hook ? 3.2 : 0.2));
+      for (const key of ["snap", "punch"]) if (v[key]) { const w = v[key].word ? wordTime(i, v[key].word) : null; ev.push(w ?? starts[i] + (key === "snap" ? 1 : 0)); }
+      if (v.insert) { const w = wordTime(i, v.insert.word); if (w !== null) ev.push(w, w + (v.insert.sec ?? F.inserts?.sec ?? 1)); }
+      for (const cue of v.sfx ?? []) if (cue.word && lib[cue.sound] && !lib[cue.sound].loop) { const w = wordTime(i, cue.word); if (w !== null) ev.push(w); }
+    });
+    ev.push(total);
+    const pts = [...new Set(ev.map((x) => Math.round(x * 100) / 100))].sort((a, b) => a - b);
+    for (let k = 1; k < pts.length; k++) {
+      if (pts[k] - pts[k - 1] <= STILL) continue;
+      const i = starts.findLastIndex((x) => x <= pts[k - 1] + 0.01);
+      warnings.push(`pacing: nothing changes on screen for ${(pts[k] - pts[k - 1]).toFixed(1)}s (${pts[k - 1].toFixed(1)}-${pts[k].toFixed(1)}s, scene ${sb.scenes[Math.max(0, i)].id}); the niche wants a change at least every ${STILL}s (a snap, an insert, a label or a sound hit)`);
+    }
+  }
 }
 
 // ---------- intro / outro clips ----------
@@ -486,7 +575,12 @@ if (R) {
   const N = notesKeys(sc?.notes);
   const maxSec = (N.long && R.longCut ? R.longCut.maxSec : F.maxSec) + (R.toleranceSec ?? 0);
   const voiced = /\.voiced\.storyboard\.json$/i.test(file);
-  if (total > maxSec) (voiced && !planMode ? errors : warnings).push(`total length ${total.toFixed(1)}s is over ${maxSec}s (${N.long ? "the long cut" : `the 45-55 s target${R.toleranceSec ? ` + ${R.toleranceSec} s tolerance` : ""}`}); trim the script (gate 1) or the pauses`);
+  // quick transitions: the narration keeps its cap; the transitions add at most transitionsMaxSec, the whole at most maxTotalSec
+  if (transSec) {
+    if (R.transitionsMaxSec != null && transSec > R.transitionsMaxSec + 0.01) errors.push(`quick transitions add ${transSec.toFixed(1)}s; at most ${R.transitionsMaxSec}s`);
+    if (R.maxTotalSec != null && total > R.maxTotalSec + 0.05) (voiced && !planMode ? errors : warnings).push(`the whole video runs ${total.toFixed(1)}s (narration ${(total - transSec).toFixed(1)}s + transitions ${transSec.toFixed(1)}s); at most ${R.maxTotalSec}s: drop a transition`);
+  }
+  if (total - transSec > maxSec) (voiced && !planMode ? errors : warnings).push(`${transSec ? "the narration" : "total length"} ${(total - transSec).toFixed(1)}s is over ${maxSec}s (${N.long ? "the long cut" : `the 45-55 s target${R.toleranceSec ? ` + ${R.toleranceSec} s tolerance` : ""}`}); trim the script (gate 1) or the pauses`);
   const spoken = sb.scenes.filter((s) => !s.clip);
   const first = spoken[0];
   const hooked = sb.scenes.filter((s) => s.visual?.hook);
@@ -506,9 +600,100 @@ if (R) {
   }
   if (firstPlan && !firstPlan.opener) warnings.push(`painting ${firstPlan.id}: no opener (face, eye or object): the first frame should open close on something that stops the scroll`);
   if (lastPlan && lastPlan.id !== firstPlan?.id && !lastPlan.loopShift && F.camera === "one-take") warnings.push(`painting ${lastPlan.id}: no loopShift: the loop back to the first painting should come back with one change (grade, flicker, ripple, darken)`);
+  // hard cuts at the named moments (owner, 2026-12-19; niche format.hardCuts): the reversal scene (Notes
+  // "Reversal: ¶N", one paragraph per scene) starts a take after a "cut"; the payoff cut comes after the reversal
+  const HC = takesOf(F)?.hardCuts;
+  if (HC && planned.length) {
+    const order = [...new Set(planned.map((s) => s.visual.plan.id))];
+    const trOf = (id) => planned.find((s) => s.visual.plan.id === id)?.visual.plan.transition;
+    const cutInto = order.filter((id, i) => i > 0 && trOf(order[i - 1]) === "cut");
+    const revScene = N.reversalAt ? spoken[N.reversalAt - 1] : null;
+    const revId = revScene?.visual?.plan?.id;
+    if (HC.includes("reversal")) {
+      if (!N.reversalAt) warnings.push("hard cuts: the script names no 'Reversal: ¶N', so the reversal cut can't be checked");
+      else if (revId && !cutInto.includes(revId)) warnings.push(`hard cuts: the reversal (paragraph ${N.reversalAt}, scene ${revScene.id}, painting ${revId}) doesn't start with a cut; give the painting before it transition "cut"`);
+    }
+    if (HC.includes("payoff")) {
+      const after = cutInto.filter((id) => !revId || order.indexOf(id) > order.indexOf(revId));
+      if (!after.length) warnings.push("hard cuts: no cut at the payoff (a painting after the reversal opened by a \"cut\" from the one before)");
+    }
+  }
 }
 
-const toMake = planMode ? itemsToMake(plan) : [];
-const makeNote = toMake.length ? `, ${toMake.length} wardrobe items to make (${toMake.map((t) => `${t.folder}/${t.item}`).join(", ")})` : "";
-const planNote = plan.length ? `, ${plan.length} planned paintings${planMode ? ` (${plan.filter((p) => p.placeholders).length} not made yet${makeNote})` : ""}` : "";
+const toMake = planMode ? (make ? makeToDo(make).map((m) => ({ folder: m.for && !m.ref.includes("/") ? m.for : "sheet", item: m.ref })) : itemsToMake(plan)) : [];
+const makeNote = toMake.length ? `, ${toMake.length} wardrobe items to make${make ? " on this video's wardrobe sheet" : ""} (${toMake.map((t) => (t.item.includes("/") ? t.item : `${t.folder}/${t.item}`)).join(", ")})` : "";
+let planNote = plan.length ? `, ${plan.length} planned paintings${planMode ? ` (${plan.filter((p) => p.placeholders).length} not made yet${makeNote})` : ""}` : "";
+// camera moves and location sheets (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md; niche format flags)
+if (cameraMovesOf(F) && plan.length) {
+  // the hero move belongs on the reversal painting (Notes "Reversal: ¶N", one paragraph per scene) or the payoff (the
+  // last two spoken scenes, where the send line sits)
+  const scx = scriptPath && existsSync(scriptPath) ? parseScript(scriptPath) : null;
+  const NK = notesKeys(scx?.notes);
+  const spokenSc = sb.scenes.filter((s) => !s.clip && s.visual?.plan);
+  const at = (i) => spokenSc[i]?.visual?.plan?.id;
+  const allowed = [NK.reversalAt ? at(NK.reversalAt - 1) : null, at(spokenSc.length - 2), at(spokenSc.length - 1)].filter(Boolean);
+  const cm = cameraMoveProblems(plan, allowed.length ? [...new Set(allowed)] : null);
+  errors.push(...cm.errors); warnings.push(...cm.warnings.map((w) => `camera: ${w}`));
+}
+const LO = locationsOf(F);
+if (LO && plan.length) {
+  const lmake = locationsMake(sb);
+  if (lmake === null && planMode) warnings.push("locations: this niche uses location sheets, but the plan has no locations object (write locations: { make: [] } when no new place is needed)");
+  const lp = locationProblems(plan, lmake, LO);
+  errors.push(...lp.errors); warnings.push(...lp.warnings);
+  const pf = join(ROOT, "art", "videos", sb.meta.slug ?? "", "prompts", "paintings.json");
+  if (existsSync(pf)) {
+    let refs = [];
+    try { refs = locationRefsIn(JSON.parse(readFileSync(pf, "utf8"))); } catch { warnings.push("prompts/paintings.json is not valid JSON; location references not counted"); }
+    if (refs.length > LO.maxRefs) errors.push(`prompts/paintings.json: ${refs.length} location sheet references (${refs.map((r) => r.id).join(", ")}); at most ${LO.maxRefs} a video: keep the place in words for the rest`);
+  }
+  const todo = locationsToDo(lmake);
+  if (todo.length) planNote += `, ${todo.length} location sheet${todo.length > 1 ? "s" : ""} to make (${todo.map((m) => m.ref).join(", ")})`;
+}
+// quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md; niche format.transitions)
+if (sb.transitions?.length) {
+  const TR = F.transitions;
+  if (!TR) errors.push("transitions: this niche has no format.transitions (quick transitions are off)");
+  else {
+    if (sb.transitions.length > (TR.max ?? 4)) errors.push(`transitions: ${sb.transitions.length}; at most ${TR.max ?? 4} a video`);
+    const ids = sb.scenes.map((s) => s.id);
+    let t0 = 0;
+    const startOf = new Map();
+    for (const s of sb.scenes) { t0 += s.durationSec; startOf.set(s.id, t0 - (transPause.get(s.id) ?? 0)); }
+    const seen = new Set();
+    let prevMotion = null;
+    for (const t of sb.transitions) {
+      if (!ids.includes(t.after)) { errors.push(`transition after "${t.after}": no such scene`); continue; }
+      if (seen.has(t.after)) errors.push(`transition after "${t.after}": listed twice`);
+      seen.add(t.after);
+      if (t.after === ids.at(-1)) errors.push(`transition after "${t.after}": never after the last scene (the loop stays continuous)`);
+      if ((startOf.get(t.after) ?? 0) < 2) errors.push(`transition after "${t.after}": never in the first 2 s (the hook)`);
+      const i = ids.indexOf(t.after), nx = sb.scenes[i + 1];
+      const sa = sb.scenes[i]?.visual?.src, sn = nx?.visual?.src;
+      if (sa && sn && sa === sn) errors.push(`transition after "${t.after}": it falls inside a take (${sa}); quick transitions go between takes`);
+      if (t.src && !existsSync(join(pub, t.src))) errors.push(`transition after "${t.after}": missing clip renderer/public/${t.src}`);
+      if (!t.src && !planMode) warnings.push(`transition after "${t.after}": no clip yet (the pause shows the next take's first frame)`);
+      if (Math.abs(t.sec - (TR.sec ?? 2.5)) > 0.01) warnings.push(`transition after "${t.after}": ${t.sec}s on screen; the niche plays them for ${TR.sec ?? 2.5}s`);
+      const mo = String(t.motion ?? "").toLowerCase().split(/\W+/).filter((w) => w.length > 3).slice(0, 4).join(" ");
+      if (mo && prevMotion && mo === prevMotion) warnings.push(`transition after "${t.after}": looks like the one before (${mo}); no two transitions in a row alike`);
+      prevMotion = mo || prevMotion;
+    }
+    const voicedFile = /\.voiced\.storyboard\.json$/i.test(file);
+    if (voicedFile && !planMode) {
+      // the voice step adds the pause: a scene before a transition must be at least that long after its last word
+      for (const t of sb.transitions) {
+        const s = sb.scenes.find((x) => x.id === t.after);
+        if (!s) continue;
+        const end = (startOf.get(t.after) ?? 0) + t.sec;
+        const lastWord = caps.filter((w) => w.start < end).at(-1);
+        if (lastWord && lastWord.end > (startOf.get(t.after) ?? 0) + 0.05) errors.push(`transition after "${t.after}": words are still spoken in its pause; run the voice step again (it adds the pause)`);
+      }
+    }
+    planNote += `, ${sb.transitions.length} quick transition${sb.transitions.length > 1 ? "s" : ""} (+${transSec.toFixed(1)}s)`;
+  }
+}
+for (const p of plan.filter((p) => p.handover === "quick")) {
+  const lastScene = p.scenes.at(-1);
+  if (!(sb.transitions ?? []).some((t) => t.after === lastScene)) warnings.push(`painting ${p.id}: its hand-over is "quick" but no transition follows its last scene (${lastScene})`);
+}
 report("storyboard", errors, warnings, `${sb.meta.slug}: ${sb.scenes.length} scenes, ${total.toFixed(1)}s${planNote}`);

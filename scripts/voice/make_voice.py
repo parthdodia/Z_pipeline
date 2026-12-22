@@ -24,6 +24,8 @@ Niche extras (both optional, both from niches/<niche>/):
 
 Options:
     --voice af_heart --speed 1.0 --lang en-us   override audio.tts in the storyboard
+    (engine "elevenlabs-take": a narration made in one take elsewhere, cut into the scenes; audio.tts.take names
+     its .json; speed time-stretches it. scripts/voice/tts.py TakeEngine, docs/prd-elevenlabs.md)
     --align whisper|estimate                     estimate = no Whisper, timings by word length
     --whisper-model base.en                      tiny.en / base.en / small.en / base / small ...
     --list-voices                                print Kokoro voice names and exit
@@ -99,14 +101,23 @@ def narration_hash(sb: dict) -> str:
     return "sha1:" + hashlib.sha1(text.encode("utf-8")).hexdigest()
 
 
-def write_length(sb: dict, slug: str, seconds: float, words: int, cfg: dict) -> None:
-    """--measure (pipeline v3.1): the spoken length with the scene pauses, before any art spend."""
+def transition_pauses(sb: dict) -> dict:
+    """Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): {scene id: seconds} of pause after the
+    scene, where a transition plays. Never after the last scene (the loop stays continuous)."""
+    last = sb["scenes"][-1]["id"] if sb.get("scenes") else None
+    return {t["after"]: float(t.get("sec") or 0) for t in sb.get("transitions") or [] if t.get("after") and t["after"] != last and t.get("sec")}
+
+
+def write_length(sb: dict, slug: str, seconds: float, words: int, cfg: dict, transitions_sec: float = 0.0) -> None:
+    """--measure (pipeline v3.1): the spoken length with the scene pauses, before any art spend. seconds is the
+    narration alone; transitionsSec the quick transitions' pauses on top (the whole video is their sum)."""
     from datetime import datetime, timezone
 
     out = ROOT / "storyboards" / f"{slug}.length.json"
     data = {
         "slug": slug,
-        "seconds": round(seconds, 2),
+        "seconds": round(seconds - transitions_sec, 2),
+        **({"transitionsSec": round(transitions_sec, 2), "totalSec": round(seconds, 2)} if transitions_sec else {}),
         "words": words,
         "narrationHash": narration_hash(sb),
         "speed": cfg["speed"],
@@ -114,6 +125,9 @@ def write_length(sb: dict, slug: str, seconds: float, words: int, cfg: dict) -> 
         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    if transitions_sec:
+        print(f"Quick transitions add {transitions_sec:.1f}s: {seconds:.1f}s in all")
+    seconds -= transitions_sec
     print(f"Measured {seconds:.1f}s ({words} words at {cfg['speed']}x) -> {out.relative_to(ROOT).as_posix()}")
 
 
@@ -158,7 +172,7 @@ def main() -> None:
         cfg["whisperModel"] = args.whisper_model
 
     print(f"Voice: {cfg['engine']} / {cfg['voice']} @ {cfg['speed']}x ({cfg['lang']})")
-    engine = get_engine(cfg["engine"])
+    engine = get_engine(cfg["engine"], cfg)
 
     whisper = None
     align_note = "Whisper word timings, corrected against the script"
@@ -189,7 +203,8 @@ def main() -> None:
         bookends = ncfg.get("bookends") or ncfg.get("legacyBookends") or {}
         music_cfg = ncfg.get("music", {})
 
-    entries = lexicon.load(niche)
+    # pronunciations are shared by every niche (owner, 2026-12-19): the niche's own entry wins, then any other niche's
+    entries = lexicon.load_shared(niche)
     all_text = " ".join(s["narration"] for s in sb["scenes"] if not s.get("clip"))
     pron_used: list[str] = []
     years_used: list[str] = []
@@ -213,6 +228,8 @@ def main() -> None:
     sr_all = None
     cursor = 0.0
     voiced = copy.deepcopy(sb)
+    pauses = transition_pauses(sb)
+    pauses_total = 0.0
 
     for scene, vscene in zip(sb["scenes"], voiced["scenes"]):
         text = scene["narration"].strip()
@@ -263,7 +280,9 @@ def main() -> None:
             # captions keep the digits, and the years are trusted when Whisper hears them in words
             say, years = lexicon.say_years(text)
             years_used += [y for y in years if y not in years_used]
-            if hasattr(engine, "phonemize"):   # respellings become exact phonemes (one stress per word)
+            if getattr(engine, "plain_text", False):   # a finished take (elevenlabs-take): cut, not spoken again
+                audio, sr = engine.synthesize(say, cfg["voice"], cfg["speed"], cfg["lang"])
+            elif hasattr(engine, "phonemize"):   # respellings become exact phonemes (one stress per word)
                 ph, used = lexicon.apply_phonemes(say, entries, lambda t: engine.phonemize(t, cfg["lang"]))
                 if ph:
                     audio, sr = engine.synthesize(ph, cfg["voice"], cfg["speed"], cfg["lang"], phonemes=True)
@@ -275,7 +294,7 @@ def main() -> None:
             pron_used += [w for w in used if w not in pron_used]
             year_words = years + [t for y in years for t in y.replace("–", " ").replace("-", " ").split()]
         else:
-            audio, sr = np.zeros(0, dtype=np.float32), 24000
+            audio, sr = np.zeros(0, dtype=np.float32), getattr(engine, "sr", 24000)
         if sr_all is None:
             sr_all = sr
         elif sr != sr_all:
@@ -283,6 +302,10 @@ def main() -> None:
 
         speech_len = len(audio) / sr
         frames = max(math.ceil((lead_s + speech_len + tail_s) * fps), math.ceil(min_s * fps))
+        # a quick transition after this scene: its pause, in whole frames, after the line (no words, no captions)
+        pause_frames = round(pauses.get(scene["id"], 0.0) * fps)
+        frames += pause_frames
+        pauses_total += pause_frames / fps
         scene_sec = frames / fps
         clip = np.zeros(round(scene_sec * sr), dtype=np.float32)
         lead = round(lead_s * sr)
@@ -316,6 +339,8 @@ def main() -> None:
         old = scene["durationSec"]
         vscene["durationSec"] = round(scene_sec, 4)
         extra = [f"{kind} clip"] if kind else []
+        if pause_frames:
+            extra.append(f"+{pause_frames / fps:.2f}s quick transition after it")
         if pending_overlay:
             extra.append(f'{kind} video {pending_overlay["durationSec"]:.2f}s')
         if not show_captions:
@@ -334,7 +359,7 @@ def main() -> None:
         cursor += scene_sec
 
     if measure:
-        write_length(sb, slug, cursor, spoken_words, cfg)
+        write_length(sb, slug, cursor, spoken_words, cfg, pauses_total)
         return
 
     voice = np.concatenate(clips) if clips else np.zeros(1, dtype=np.float32)
@@ -344,7 +369,7 @@ def main() -> None:
 
     voiced.setdefault("audio", {})
     voiced["audio"]["voice"] = f"assets/{slug}/voice.wav"
-    voiced["audio"]["tts"] = {k: cfg[k] for k in ("engine", "voice", "speed", "lang", "align", "whisperModel") if k in cfg}
+    voiced["audio"]["tts"] = {k: cfg[k] for k in ("engine", "voice", "voiceName", "model", "take", "speed", "lang", "align", "whisperModel") if k in cfg}
     voiced["captions"] = captions
     music_note = "none"
     own_music = (sb.get("audio") or {}).get("music")
@@ -375,14 +400,15 @@ def main() -> None:
         "",
         f"- Voice: {cfg['engine']} / {cfg['voice']} @ {cfg['speed']}x ({cfg['lang']})",
         f"- Captions: {align_note}",
-        f"- Total length: {cursor:.1f}s across {len(sb['scenes'])} scenes",
+        f"- Total length: {cursor:.1f}s across {len(sb['scenes'])} scenes"
+        + (f" (narration {cursor - pauses_total:.1f}s + quick transitions {pauses_total:.1f}s)" if pauses_total else ""),
         f"- Speaking rate: {spoken_words / spoken_secs:.2f} words/sec"
         + (f" (niche config says {sb_wps}; update format.wordsPerSecond for closer estimates)" if sb_wps and abs(sb_wps - spoken_words / spoken_secs) > 0.25 else "") if spoken_secs else "- Speaking rate: n/a",
         f"- Words to check: {total_notes}"
         + (f" (plus {total_minor} minor: a small difference in an ordinary word, almost always Whisper mishearing)" if total_minor else "")
         if whisper is not None else "- Words to check: not checked (no Whisper). Listen to the whole voice before publishing.",
         "- Pronunciations: "
-        + ("; ".join(f'{w} → "{entries[w]["say"]}"' for w in pron_used) + f" (approved, niches/{niche}/pronunciations.json)" if pron_used else "none used"),
+        + ("; ".join(f'{w} → "{entries[w]["say"]}"' + (f' (from {entries[w]["from"]})' if entries[w].get("from") else "") for w in pron_used) + f" (approved; niches/{niche}/pronunciations.json, then the other niches')" if pron_used else "none used"),
         *[f'- NOT USED, still testing: {w} → "{entries[w]["say"]}". Pick it with /pronounce {w}' for w in pron_testing],
         "- Years read as years: " + ("; ".join(f'{y} → "{lexicon.say_years(y)[0]}"' for y in years_used) if years_used else "none"),
         f"- Names not checked for pronunciation: {', '.join(names_todo)} (run /pronounce)" if names_todo else "- Names: all checked",

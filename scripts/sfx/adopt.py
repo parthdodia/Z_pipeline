@@ -12,6 +12,10 @@ catalog: an adopted sound is never remade in code and its catalog entry carries 
 (not in make_sfx.py's list) needs --kind bed|shot and --what "...", or --like <id> to take them from another sound:
 Studio's Sounds panel adopts another recording for one video that way (war-horn-2 --like war-horn), so the other
 videos keep theirs. The catalog is rewritten at the end (make_sfx.py).
+
+Generated sounds (owner, 2026-12-20): an ElevenLabs take prepared by prep_generated.py (licence "generated") is
+accepted only when its candidate records the owner's approval (approvedBy: owner); its prompt, generation id, model
+and plan go into the registry with it.
 """
 from __future__ import annotations
 
@@ -77,7 +81,10 @@ def main() -> None:
     cand = find(a.id, a.ref)
     info = json.loads(cand.with_suffix(".json").read_text(encoding="utf-8"))
     src = info["source"]
-    if src.get("licence") not in OK_LICENCES:
+    generated = src.get("licence") == "generated"
+    if generated and src.get("approvedBy") != "owner":
+        sys.exit(f"Refused: {cand.name} is a generated sound the owner has not approved by ear (manifest approved: true).")
+    if not generated and src.get("licence") not in OK_LICENCES:
         sys.exit(f"Refused: {cand.name} is licensed {src.get('licenceName')!r}; only CC0 or public domain go into the library.")
     cat_path = LIB / "catalog.json"
     sounds = json.loads(cat_path.read_text(encoding="utf-8"))["sounds"] if cat_path.exists() else {}
@@ -100,12 +107,15 @@ def main() -> None:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         shutil.move(str(dest), str(arch / f"{a.id}-{stamp}.wav"))
     shutil.copy2(cand, dest)
-    what = a.what or f"{(old or {}).get('what', a.id).split(' (recorded')[0]} (recorded: {src.get('title', '').split(': ', 1)[-1]})"
+    base_what = (old or {}).get('what', a.id).split(' (recorded')[0].split(' (generated')[0]
+    what = a.what or (f"{base_what} (generated)" if generated else f"{base_what} (recorded: {src.get('title', '').split(': ', 1)[-1]})")
     reg["sounds"][a.id] = {
         "loop": kind == "bed", "what": what, "use": (old or {}).get("use", ""), "tags": (old or {}).get("tags", []),
         **({"like": sfx_family(a.like)} if a.like else {}),
         "candidate": info["candidate"], "cut": info["cut"], "adoptedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": {k: src.get(k) for k in ("source", "title", "page", "url", "quality", "licence", "licenceName", "licenceUrl", "pdTemplates", "author", "sha256")},
+        **({"generated": {k: src.get(k) for k in ("generationId", "flowId", "model", "plan", "prompt", "date", "approvedBy", "approvedAt", "ownerSaid")}}
+           if generated else {}),
     }
     REG.write_text(json.dumps(reg, indent=2) + "\n", encoding="utf-8")
     print(f"adopted {a.id} <- {cand.relative_to(ROOT)} ({src.get('licenceName')}, by {src.get('author')}); {sf.info(str(dest)).duration:.1f} s")

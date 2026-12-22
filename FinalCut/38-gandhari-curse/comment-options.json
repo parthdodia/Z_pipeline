@@ -1,0 +1,51 @@
+{
+  "current": "Worse fate: a hundred sons lost in war, or a whole clan killing itself by its own hand?",
+  "options": [
+    {
+      "id": 1,
+      "style": "Which hits harder?",
+      "text": "Which hits harder: Gandhari's curse, or Krishna's smile?",
+      "from": "fact sheet 5, 6"
+    },
+    {
+      "id": 2,
+      "style": "Braver",
+      "text": "Braver: cursing a god to his face, or smiling when you hear the curse?",
+      "from": "fact sheet 5, 6"
+    },
+    {
+      "id": 3,
+      "style": "Worse fate",
+      "text": "Worse fate: a hundred sons lost in war, or a whole clan killing itself by its own hand?",
+      "from": "fact sheet 2, 10"
+    },
+    {
+      "id": 4,
+      "style": "A reading",
+      "text": "Did her curse seal his clan's end, or only help along what he was already bringing about? Which reading?",
+      "from": "fact sheet 6, 9; what survives (more than one cause)"
+    },
+    {
+      "id": 5,
+      "style": "Would you have...?",
+      "text": "Would you have blamed Krishna on that field, or turned your grief somewhere else?",
+      "from": "fact sheet 3, 4"
+    },
+    {
+      "id": 6,
+      "style": "Who was right?",
+      "text": "Gandhari blamed Krishna for the war; Krishna blamed her. Who was right?",
+      "from": "fact sheet 4, 7"
+    },
+    {
+      "id": 7,
+      "style": "Which would you choose?",
+      "text": "Use every power you have to stop a war, or stand aside as she says Krishna did? Which would you choose?",
+      "from": "fact sheet 4"
+    }
+  ],
+  "chosen": {
+    "id": 3,
+    "at": "2026-12-21T23:13:54.485Z"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "checkedAt": "2026-12-21T16:25:18+00:00",
+  "slug": "gandhari-curse",
+  "limits": {
+    "opening": 0.022,
+    "landing": 0.016,
+    "bridge": 0.02,
+    "brightness": 0.1
+  },
+  "ok": false,
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-blindfold",
+      "file": "art/videos/gandhari-curse/clips/clip-scene-1-hook-blindfold-v2.mp4",
+      "problems": [
+        "opening: the first second does not show painting 1-hook-blindfold's pose (difference 0.039, limit 0.022)"
+      ],
+      "warnings": [
+        "landing: does not meet take clip-scene-3-blame's opening because that take opens off its painting (fix that take)"
+      ],
+      "opening": {
+        "score": 0.0391,
+        "ok": false
+      },
+      "landing": {
+        "score": 0.0294,
+        "at": 10.17,
+        "against": "take clip-scene-3-blame's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0539,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.037,
+        "ok": true
+      },
+      "ok": false
+    },
+    {
+      "name": "clip-scene-3-blame",
+      "file": "art/videos/gandhari-curse/clips/clip-scene-3-blame-v2.mp4",
+      "problems": [
+        "opening: the first second does not show painting 3-blame's pose (difference 0.032, limit 0.022)"
+      ],
+      "warnings": [],
+      "opening": {
+        "score": 0.0325,
+        "ok": false
+      },
+      "landing": {
+        "score": 0.0011,
+        "at": 14.62,
+        "against": "take clip-scene-5-smile's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0419,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.021,
+        "ok": true
+      },
+      "ok": false
+    },
+    {
+      "name": "clip-scene-5-smile",
+      "file": "art/videos/gandhari-curse/clips/clip-scene-5-smile-v3.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0027,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.002,
+        "at": 15.0,
+        "against": "take clip-scene-7-iron-grass's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.1037,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.018,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-7-iron-grass",
+      "file": "art/videos/gandhari-curse/clips/clip-scene-7-iron-grass-v2.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0041,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0002,
+        "at": 12.17,
+        "against": "take clip-scene-1-hook-blindfold's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0734,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.007,
+        "ok": true
+      },
+      "ok": true
+    }
+  ]
+}

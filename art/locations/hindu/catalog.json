@@ -1,0 +1,18 @@
+{
+  "mythology": "hindu",
+  "note": "Shared location library (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md). A plan's location names a place as \"hindu/<id>\". file is relative to this folder. review \"new\" until the owner approves the scenes of the video it was made for (madeFor).",
+  "places": {
+    "sal-forest-clearing": {
+      "name": "Sal forest clearing",
+      "file": "sal-forest-clearing/sheet-v1.png",
+      "preview": "sal-forest-clearing/sheet-v1-preview.jpg",
+      "description": "A clearing deep in a forest of tall, straight, grey-barked sal trees: an open patch of packed red-brown earth with scattered grey stones and low ferns, ringed by the trunks; broad sal leaves overhead and leaf litter underfoot; a narrow dirt track entering between the trunks on one side; soft dappled daylight. No hut, no shrine, no mound, no people or animals.",
+      "basis": "The forest where Ekalavya goes to practise [S1 1.134.8] and where the princes' dog finds him in the woods [S1 1.134.9]. The text names no trees, layout or light: the sal trees, the clearing, the stones and the track are design choices (the plan's briefs); the clay Drona's mound belongs to the paintings, not the sheet.",
+      "from": "video:eklavya-thumb/locations/sal-forest-clearing-sheet-v1.png",
+      "madeFor": "eklavya-thumb",
+      "review": "approved",
+      "added": "2026-12-21",
+      "reviewedAt": "2026-12-21"
+    }
+  }
+}

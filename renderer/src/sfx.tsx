@@ -83,6 +83,21 @@ export function sfxPlan(sb: Storyboard, fps: number, total: number) {
     // a bed missing from this scene ends its run
     for (const [id, b] of open) if (!here.has(id) && b.lastScene !== i) open.delete(id);
   });
+  // quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): their whoosh lands on the cut in, where the
+  // pause after their scene starts
+  let at0 = 0;
+  sb.scenes.forEach((scene) => {
+    at0 += sceneFrames(scene, fps);
+    const tr = (sb.transitions ?? []).find((x) => x.after === scene.id);
+    const e = tr?.sfx ? SOUNDS[tr.sfx] : undefined;
+    if (!tr || !e || e.loop) return;
+    const at = at0 - Math.round(tr.sec * fps);
+    const early = Math.round((e.hit ?? 0) * fps);
+    const start = Math.max(0, at - early);
+    const trim = early - (at - start);
+    const len = Math.ceil(e.seconds * fps) + 2 - trim;
+    shots.push({ sound: tr.sfx!, from: start, frames: Math.max(1, Math.min(len, total - start)), vol: SHOT_VOLUME * (e.gain ?? 1), key: `transition-${scene.id}`, trim });
+  });
   // crossfade a bed into the next scene when that scene has a bed of its own (a bed with nothing after it fades
   // out inside its scene, so a sound never outlasts its picture alone)
   for (const b of beds) {

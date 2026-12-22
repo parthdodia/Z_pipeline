@@ -1,0 +1,18 @@
+{
+  "audio": "eleven-take4.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 70,
+  "instrumental": true,
+  "prompt": "Dark, suspenseful Indian cinematic underscore, instrumental, no vocals, slow tempo around 70 bpm in a minor raga mood, continuous from the very first second to the last with no silences, no fade-in and no fade-out. A constant low tanpura drone and soft pulsing tabla run throughout; a breathy bansuri melody and a plucked sitar motif trade phrases over slow strings. The tension builds gradually through the middle with a low cello ostinato and heavier tabla and dhol, reaches a restrained, ominous peak around two thirds of the way in, then eases back to the opening texture of drone, bansuri and tabla at the same level as the start. Steady loudness overall, warm low end and a restrained midrange so it sits under a narrator.",
+  "made": {
+    "date": "2026-12-20",
+    "via": "ElevenLabs MCP creative_generate_in_flow (music)",
+    "flowId": "3rNjmCiRsMnxI68WXa54",
+    "generationId": "lbxJTdQkch7JoTSQvZ2w",
+    "songId": "pjS2POCPr4GJYAWczksh",
+    "credits": 525,
+    "usd": 0.0954,
+    "plan": "Creator"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-20 on the Creator plan (commercial use on Starter and above per ElevenLabs' pricing page; confirm the Music Terms before upload)."
+}

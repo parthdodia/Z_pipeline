@@ -5,7 +5,8 @@ import { useData, useLive } from "../live";
 import { FileEditor, Modal } from "../components/ui";
 import { ClaudeJobView } from "../components/claude";
 
-interface BacklogData { path: string | null; cards: BacklogCard[]; groups: string[]; worksheet: string | null; ideas: { slug: string; path: string; text: string; hasScript: boolean }[] }
+interface BacklogData { path: string | null; cards: BacklogCard[]; groups: string[]; worksheet: string | null; ideas: IdeaFile[] }
+interface IdeaFile { slug: string; path: string; text: string; hasScript: boolean; hasSources: boolean; title: string | null; topic: string | null; episode: number | null; rank: number | null; archived: boolean }
 
 /**
  * Discard a backlog idea (not started yet): the row leaves the backlog and its topic goes on the
@@ -111,6 +112,64 @@ function StartForm({ niche, card, worksheet, onClose }: { niche: string; card: B
   );
 }
 
+type NextRow = { key: string; title: string; desc: string; tag: string | null; idea?: IdeaFile; card?: BacklogCard };
+
+/**
+ * The ideas not started yet, best first (owner, 2026-12-21): idea files with no fact sheet or script, by their
+ * `- Rank: N` line, then their series episode (the posting order the owner set), then name; then the backlog's
+ * open rows in the file's order. Create starts the fact sheet run for an idea file, or the start form for a
+ * backlog row.
+ */
+function CreateNext({ niche, ideas, cards, onStart }: { niche: string; ideas: IdeaFile[]; cards: BacklogCard[]; onStart: (c: BacklogCard) => void }) {
+  const { run, meta, toast } = useLive();
+  const nav = useNavigate();
+  const claudeOn = meta?.settings.claudeRuns !== false;
+  const big = 1e9;
+  const rows: NextRow[] = [
+    ...ideas.filter((i) => !i.hasSources && !i.hasScript && !i.archived)
+      .sort((a, b) => (a.rank ?? big) - (b.rank ?? big) || (a.episode ?? big) - (b.episode ?? big) || a.slug.localeCompare(b.slug))
+      .map((i) => ({ key: i.slug, title: i.title ?? i.slug, desc: i.topic ?? '', tag: i.episode ? `Episode ${i.episode}` : 'Idea file', idea: i })),
+    ...cards.filter((c) => !c.started)
+      .map((c) => ({ key: `b${c.line}`, title: c.topic, desc: c.reason || c.everyoneKnows || c.hook, tag: c.group, card: c })),
+  ];
+  const create = async (r: NextRow) => {
+    if (r.card) return onStart(r.card);
+    const slug = r.idea!.slug;
+    if (claudeOn) {
+      try { await run('claude', { stage: 'research', niche, slug, mode: 'start' }); toast(`Writing the fact sheet: ${r.title}`, 'ok'); }
+      catch (e: any) { toast(e.message, 'err'); return; }
+    }
+    nav(`/video/${niche}/${slug}/sources`);
+  };
+  return (
+    <div className="panel">
+      <div className="panel-head"><h3>Create next</h3><span className="small faint">best first; started videos are on the board</span></div>
+      {!rows.length && <div className="empty">Nothing waiting. Add a new idea, or get more ideas in the backlog below.</div>}
+      {!!rows.length && (
+        <table className="t">
+          <thead><tr><th style={{ width: '1%' }}>#</th><th style={{ width: '30%' }}>Title</th><th>Description</th><th style={{ width: '1%' }}></th></tr></thead>
+          <tbody>
+            {rows.map((r, k) => (
+              <tr key={r.key}>
+                <td className="faint">{k + 1}</td>
+                <td>
+                  {r.idea ? <Link to={`/video/${niche}/${r.idea.slug}/idea`}><strong>{r.title}</strong></Link> : <strong>{r.title}</strong>}
+                  {r.tag && <div className="small faint">{r.tag}</div>}
+                </td>
+                <td className="small">{r.desc}</td>
+                <td style={{ whiteSpace: 'nowrap' }}>
+                  <button className={k === 0 ? 'primary' : ''} title={r.card ? 'Write the idea file from this backlog row' : claudeOn ? 'Start the fact sheet run (Claude) and open the video' : 'Claude runs are off (Settings): opens the video'}
+                    onClick={() => create(r)}>Create</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
 export default function Ideas() {
   const { niche } = useLive();
   const [params, setParams] = useSearchParams();
@@ -139,6 +198,7 @@ export default function Ideas() {
         <h2 style={{ margin: 0 }}>Ideas: {niche}</h2>
         <button className="primary right" onClick={() => setForm({ card: null })}>New idea</button>
       </div>
+      <CreateNext niche={niche} ideas={data.ideas} cards={data.cards} onStart={(c) => setForm({ card: c })} />
       <div className="panel">
         <div className="panel-head"><h3>Idea files</h3></div>
         {!data.ideas.length && <div className="empty">No idea files yet.</div>}

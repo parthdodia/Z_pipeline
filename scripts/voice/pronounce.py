@@ -83,13 +83,18 @@ def make_clips(niche: str, word: str, says: list[str], line: str | None, play: b
     from tts import get_engine
 
     cfg = niche_tts(niche)
+    if cfg["engine"] != "kokoro":
+        # a recorded take (elevenlabs-take) cannot say new words: test respellings with Kokoro instead
+        print(f'Note: {niche} narrates with "{cfg["engine"]}"; testing with Kokoro (the respelling, not the final voice).')
+        cfg = {**cfg, "engine": "kokoro", "voice": "bm_lewis" if cfg.get("lang", "").startswith("en-gb") else "af_heart",
+               "speed": 1.0, "lang": cfg.get("lang") if cfg.get("lang") in ("en-gb", "en-us") else "en-us"}
     engine = get_engine(cfg["engine"])
     ph = lambda t: engine.phonemize(t, cfg["lang"])  # noqa: E731
 
     def speak(text_or_ph: str, is_ph: bool) -> tuple[np.ndarray, int]:
         return engine.synthesize(text_or_ph, cfg["voice"], cfg["speed"], cfg["lang"], phonemes=is_ph)
 
-    others = {k: v for k, v in lexicon.load(niche).items() if k.lower() != word.lower()}
+    others = {k: v for k, v in lexicon.load_shared(niche).items() if k.lower() != word.lower()}
     line = (line or find_line(niche, word)) if (sentence or line) else None
     out = ROOT / "out" / "pronunciation" / niche / slug(word)
     out.mkdir(parents=True, exist_ok=True)
@@ -214,10 +219,12 @@ def main() -> None:
             ap.error("scan needs a script or storyboard path")
         text = narration_of(Path(a.rest[0]).resolve())
         names = lexicon.names_in(text)
+        shared = lexicon.load_shared(a.niche)   # every niche's checked names count (owner, 2026-12-19)
         for n in names:
-            e = next((v for k, v in entries.items() if k.lower() == n.lower()), None)
-            print(f"  {n:18s} {describe(e) if e else 'NOT CHECKED'}")
-        todo = lexicon.unchecked(text, entries)
+            e = next((v for k, v in shared.items() if k.lower() == n.lower()), None)
+            where = f" (from {e['from']})" if e and e.get("from") else ""
+            print(f"  {n:18s} {describe(e) + where if e else 'NOT CHECKED'}")
+        todo = lexicon.unchecked(text, shared)
         print(f"\n{len(names) - len(todo)} of {len(names)} names checked." + (f" To check: {', '.join(todo)}" if todo else ""))
 
 

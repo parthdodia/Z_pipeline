@@ -5,9 +5,13 @@
 // folder's video.json (ideas/<niche>/<slug>.script.md). Refuses any run of 5 or more words in a row that is also in
 // the narration, except in the quoted closing line (the video's message, quoted on purpose) and quoted source
 // lines. Exit 1 when a section copies the script.
+// Niche kit rules (owner, 2026-12-19; docs/prd-mahabharata-niche.md E1-E2; niche config publish): titleMustInclude
+// (words the YouTube title must hold; "{mainCharacter}" = the first name in the fact sheet's ## Characters) and
+// seriesLine (word for word as the closing line of the YouTube description, before the choice line and hashtags, and
+// of the Instagram caption, before its hashtags).
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { parseScript } from "../lib.mjs";
+import { parseScript, parseDossier } from "../lib.mjs";
 
 const RUN = 5;
 const file = process.argv[2];
@@ -65,5 +69,44 @@ for (const [name, text] of Object.entries(parts)) {
     console.log(`ERROR ${name}: ${hits.length} sentence(s) reuse the script's phrasing (${RUN}+ words in a row); retell them in fresh words:`);
     for (const h of hits) console.log(`      - ${h.length > 160 ? h.slice(0, 157) + "..." : h}`);
   } else console.log(`OK    ${name}: no ${RUN}-word run from the script`);
+}
+// ---------- niche kit rules ----------
+const ncfg = (() => { try { return JSON.parse(readFileSync(join(ROOT, "niches", meta.niche, "config.json"), "utf8")); } catch { return {}; } })();
+const PUB = ncfg.publish ?? {};
+const low = (s) => String(s).toLowerCase().replace(/[‘’]/g, "'");
+if (PUB.titleMustInclude?.length) {
+  const m = kit.match(/\nTITLE\b[^\n]*\n+([^\n]+)/);
+  const ytTitle = m ? m[1].trim() : null;
+  if (!ytTitle) { bad++; console.log("ERROR YouTube title: no TITLE section found"); }
+  else {
+    const missing = [];
+    for (const want of PUB.titleMustInclude) {
+      if (want === "{mainCharacter}") {
+        const sheet = join(ROOT, "ideas", meta.niche, `${meta.slug}.sources.md`);
+        const first = existsSync(sheet) ? (parseDossier(sheet).characters ?? [])[0] : null;
+        // "Gandhari: ..." or "Maricha (in his prime): ..." or "The Eye / Hathor / Sekhet: ..." (any of those names)
+        const names = first ? first.replace(/^[-*]\s*/, "").split(":")[0].replace(/\([^)]*\)/g, "").split("/").map((x) => x.trim()).filter(Boolean) : [];
+        if (!names.length) missing.push("the main character (no ## Characters in the fact sheet)");
+        else if (!names.some((nm) => low(ytTitle).includes(low(nm)))) missing.push(`the main character (${names.join(" or ")})`);
+      } else if (!low(ytTitle).includes(low(want))) missing.push(`"${want}"`);
+    }
+    if (missing.length) { bad++; console.log(`ERROR YouTube title "${ytTitle}" lacks ${missing.join(" and ")} (niche config publish.titleMustInclude: searchable titles)`); }
+    else console.log(`OK    YouTube title: has ${PUB.titleMustInclude.map((w) => (w === "{mainCharacter}" ? "the main character" : `"${w}"`)).join(" and ")}`);
+  }
+}
+if (PUB.seriesLine) {
+  const tail = (text, extra) => {
+    // after the series line: only hashtag lines (and, in the YouTube description, the one choice line)
+    const ls = (text ?? "").split("\n").map((l) => l.trim());
+    const i = ls.findIndex((l) => l === PUB.seriesLine.trim());
+    if (i < 0) return "missing";
+    const after = ls.slice(i + 1).filter(Boolean);
+    return after.filter((l) => !/^#/.test(l)).length <= extra ? "ok" : "not last";
+  };
+  for (const [name, text, extra, where] of [["YouTube description", parts["YouTube description"], 1, "before the choice line and the hashtags"], ["Instagram caption", parts["Instagram caption"], 0, "before the hashtags"]]) {
+    const r = tail(text, extra);
+    if (r === "ok") console.log(`OK    ${name}: closes with the series line`);
+    else { bad++; console.log(`ERROR ${name}: ${r === "missing" ? "the series line is missing" : "the series line is not the closing line"}; put "${PUB.seriesLine}" on its own line ${where} (niche config publish.seriesLine)`); }
+  }
 }
 process.exit(bad ? 1 : 0);

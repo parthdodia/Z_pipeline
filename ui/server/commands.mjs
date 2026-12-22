@@ -8,12 +8,52 @@ import {
 } from "./security.mjs";
 import { buildClaude, buildIdeasRun } from "./claude.mjs";
 import { MUSIC_KEYS, MUSIC_STYLES, MUSIC_SCRIPT } from "./files.mjs";
-import { listNiches, exists, readJsonSafe, sbRel, voicedRel, scriptRel, finalFor, readScript, lengthInfo } from "./files.mjs";
+import { listNiches, exists, readJsonSafe, sbRel, voicedRel, scriptRel, finalFor, readScript, lengthInfo, backup } from "./files.mjs";
 import { loadStatus } from "./status.mjs";
+import { buildYoutubeUpload } from "./publish.mjs";
+const THUMB_STYLES = ["cinzel-gold", "griffy-fire", "rune", "rune-doom", "epic", "carved", "doom"];
+const THUMB_PALETTES = ["gold-silver", "silver-bronze"];
+
+export function thumbArgv(a) {
+  assertSlug(a.slug);
+  const fin = finalFor(a.slug);
+  if (!fin) throw new HttpError(409, "No FinalCut folder for this video yet (render the final first)");
+  const painting = toRel(safePath(String(a.painting ?? ""), [`art/videos/${a.slug}`, `renderer/public/assets/${a.slug}`]));
+  if (!exists(painting) || !/\.(png|jpe?g|webp)$/i.test(painting) || /\.depth\.png$/i.test(painting)) throw new HttpError(400, "pick a painting");
+  const lines = String(a.lines ?? "").trim();
+  if (!lines || lines.length > 120 || /[\r\n\0]/.test(lines)) throw new HttpError(400, "thumbnail lines: one line, up to 120 characters, | between lines");
+  const argv = ["scripts/publish/make_thumbnail.py", painting, fin.folder, "--lines", lines];
+  const name = String(a.name ?? "").trim();
+  if (name) {
+    if (name.length > 40 || /[\r\n\0]/.test(name)) throw new HttpError(400, "bad name label");
+    argv.push("--name", name);
+  }
+  // lettering style and colours (owner, 2026-12-18); empty = the niche config default for the video
+  const style = String(a.style ?? "");
+  if (style) {
+    if (!THUMB_STYLES.includes(style)) throw new HttpError(400, "unknown thumbnail style");
+    argv.push("--style", style);
+  }
+  const palette = String(a.palette ?? "");
+  if (palette) {
+    if (!THUMB_PALETTES.includes(palette)) throw new HttpError(400, "unknown colour scheme");
+    argv.push("--palette", palette);
+  }
+  // the text's place and size per thumbnail (owner, 2026-12-18, set by dragging in Studio): [x, y, size]
+  for (const [k, flag] of [["v", "--v-place"], ["w", "--w-place"]]) {
+    const p = a[k];
+    if (p == null || p === "") continue;
+    if (!Array.isArray(p) || p.length !== 3 || !p.every((x) => typeof x === "number" && Number.isFinite(x))) throw new HttpError(400, `bad ${flag}`);
+    const [x, y, s] = p;
+    if (x < 0 || x > 1 || y < 0 || y > 1 || s < 0.4 || s > 2) throw new HttpError(400, `${flag}: x and y from 0 to 1, size from 0.4 to 2`);
+    argv.push(flag, [x, y, s].map((n) => n.toFixed(4)).join(","));
+  }
+  return { argv, fin };
+}
 
 const NODE = process.execPath;
 const PY = join(ROOT, ".venv", "Scripts", "python.exe");
-const python = () => {
+export const python = () => {
   if (!existsSync(PY)) throw new HttpError(409, "Python venv not found at .venv\\Scripts\\python.exe (see README: First run)");
   return PY;
 };
@@ -176,6 +216,102 @@ export const COMMANDS = {
       return { cmd: python(), argv: ["-I", "scripts/sfx/adopt.py", as, cand, "--like", base], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
     },
   },
+  // ---- instant fixes (owner, 2026-12-17; docs/prd-in-app-fixes.md): plain script runs, no Claude, no credits ----
+  // Recheck joins: today's join rule for camera-led takes (match_takes.py --write: cut before the bridge peak, the
+  // fade, the loop); without write, a report only. Writes both storyboards (visual timing only).
+  joins: {
+    label: (a) => `${a.write ? "Recheck joins" : "Join report"} ${a.slug}`, lane: "render",
+    build: (a) => {
+      assertSlug(a.slug);
+      if (!exists(sbRel(a.slug))) throw new HttpError(404, "storyboard not found");
+      if (!exists(voicedRel(a.slug))) throw new HttpError(409, "Run voice first: the joins are timed on the voice.");
+      const sb = readJsonSafe(sbRel(a.slug));
+      if ((sb?.scenes ?? []).some((s) => s.visual && (s.visual.type !== "clip" || !s.visual.src))) throw new HttpError(409, "Every scene must be a filled clip (after Fill) before the joins can be timed.");
+      if (a.write) for (const f of [sbRel(a.slug), voicedRel(a.slug)]) backup(f);
+      return { cmd: python(), argv: ["scripts/art/match_takes.py", sbRel(a.slug), ...(a.write ? ["--write"] : [])], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
+    },
+  },
+  // Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): pick a sheet panel as a transition's start
+  // frame, and apply the made transition clips to both storyboards (then Studio re-times the voice and the joins)
+  "transitions-pick": {
+    label: (a) => `Pick panel ${a.panel} for the transition after ${a.after} (${a.slug})`, lane: "check",
+    build: (a) => {
+      assertSlug(a.slug);
+      if (!/^[a-z0-9-]+$/.test(String(a.after ?? ""))) throw new HttpError(400, "after: a scene id");
+      const n = Number(a.panel);
+      if (!Number.isInteger(n) || n < 1 || n > 6) throw new HttpError(400, "panel: 1 to 6");
+      if (!exists(`art/videos/${a.slug}/prompts/transitions.json`)) throw new HttpError(409, "No transition plan yet (Plan the transitions first)");
+      return { cmd: NODE, argv: ["ui/tools/transition_sheet.mjs", "pick", a.slug, String(a.after), String(n)], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
+    },
+  },
+  "transitions-apply": {
+    label: (a) => `Add the quick transitions to ${a.slug}`, lane: "render",
+    build: (a) => {
+      assertSlug(a.slug);
+      if (!exists(`art/videos/${a.slug}/prompts/transitions.json`)) throw new HttpError(409, "No transition plan yet");
+      for (const f of [sbRel(a.slug), voicedRel(a.slug)]) if (exists(f)) backup(f);
+      return { cmd: NODE, argv: ["ui/tools/transition_sheet.mjs", "apply", a.slug], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
+    },
+  },
+  // Seamless joins (owner, 2026-12-21; docs/seamless-joins.md): check every take against its paintings and the next
+  // take (opening, landing, bridge, brightness) -> art/videos/<slug>/clips/take-check.json; read-only otherwise
+  "take-check": {
+    label: (a) => `Check takes ${a.slug}`, lane: "render",
+    build: (a) => {
+      assertSlug(a.slug);
+      if (!exists(`art/videos/${a.slug}/prompts/takes.json`)) throw new HttpError(409, "No take list (art/videos/<slug>/prompts/takes.json) to check against");
+      return { cmd: python(), argv: ["-I", "scripts/art/check_takes.py", a.slug], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
+    },
+  },
+  // ... and the rendered preview for abrupt changes -> out/<slug>-preview-cuts.json; read-only otherwise
+  "cut-check": {
+    label: (a) => `Check the preview for abrupt cuts ${a.slug}`, lane: "render",
+    build: (a) => {
+      assertSlug(a.slug);
+      if (!exists(`out/${a.slug}-preview.mp4`)) throw new HttpError(409, "No preview render to check");
+      return { cmd: python(), argv: ["-I", "scripts/video/check_cuts.py", a.slug], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
+    },
+  },
+  // Check sound repeats: no recording twice, no bed past its loop (vary.py; read-only)
+  "sfx-vary": {
+    label: (a) => `Check sound repeats ${a.slug}`, lane: "check",
+    build: (a) => {
+      assertSlug(a.slug);
+      if (!exists(voicedRel(a.slug))) throw new HttpError(409, "Run voice first");
+      return { cmd: python(), argv: ["scripts/sfx/vary.py", voicedRel(a.slug)], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
+    },
+  },
+  // Fix render files: every video the storyboard plays gets a keyframe on every frame ("No frame found at position");
+  // make_seekable.mjs skips files that already have one and keeps each original in originals/
+  seekable: {
+    label: (a) => `Fix render files ${a.slug}`, lane: "render",
+    build: (a) => {
+      assertSlug(a.slug);
+      const sb = readJsonSafe(voicedRel(a.slug)) ?? readJsonSafe(sbRel(a.slug));
+      if (!sb) throw new HttpError(404, "storyboard not found");
+      const vids = [...new Set([...(sb.scenes ?? []).map((s) => s.visual?.type === "clip" ? s.visual.src : null), ...(sb.overlays ?? []).map((o) => o.src)]
+        .filter((p) => typeof p === "string" && /\.mp4$/i.test(p)).map((p) => `renderer/public/${p}`).filter((p) => exists(p)))];
+      if (!vids.length) throw new HttpError(409, "This storyboard plays no video files.");
+      return { cmd: NODE, argv: ["scripts/video/make_seekable.mjs", ...vids], slug: a.slug, niche: sb.meta?.niche ?? null };
+    },
+  },
+  // Check against today's rules: every check, each problem tagged with the fix that solves it (read-only)
+  rules: {
+    label: (a) => `Check against today's rules ${a.slug}`, lane: "check",
+    build: (a) => {
+      assertNiche(a.niche); assertSlug(a.slug);
+      return { cmd: NODE, argv: ["ui/tools/rules_check.mjs", a.niche, a.slug], niche: a.niche, slug: a.slug };
+    },
+  },
+  // A pipeline proposal (a fix run's new copies of pipeline files): the owner applies, reverts or discards it
+  proposal: {
+    label: (a) => `${{ apply: "Apply", revert: "Revert", discard: "Discard" }[a.action] ?? a.action} proposal ${a.id}`, lane: "check", ownerOnly: true,
+    build: (a) => {
+      if (!["apply", "revert", "discard"].includes(a.action)) throw new HttpError(400, "action: apply, revert or discard");
+      if (typeof a.id !== "string" || !/^p-[\w-]{4,60}$/.test(a.id) || !exists(`proposals/${a.id}`)) throw new HttpError(404, "no such proposal");
+      return { cmd: NODE, argv: ["ui/tools/proposal.mjs", a.action, a.id], slug: a.slug ? assertSlug(a.slug) : null, niche: a.niche ?? null };
+    },
+  },
   final: {
     label: (a) => `Render final ${a.slug}`, lane: "render",
     build: (a, ctx) => {
@@ -201,21 +337,10 @@ export const COMMANDS = {
     },
   },
   thumbs: {
+    // the styles and palettes of scripts/publish/make_thumbnail.py (STYLES, PALETTES)
     label: (a) => `Thumbnails for ${a.slug}`, lane: "check",
     build: (a) => {
-      assertSlug(a.slug);
-      const fin = finalFor(a.slug);
-      if (!fin) throw new HttpError(409, "No FinalCut folder for this video yet (render the final first)");
-      const painting = toRel(safePath(String(a.painting ?? ""), [`art/videos/${a.slug}`, `renderer/public/assets/${a.slug}`]));
-      if (!exists(painting) || !/\.(png|jpe?g|webp)$/i.test(painting) || /\.depth\.png$/i.test(painting)) throw new HttpError(400, "pick a painting");
-      const lines = String(a.lines ?? "").trim();
-      if (!lines || lines.length > 120 || /[\r\n\0]/.test(lines)) throw new HttpError(400, "thumbnail lines: one line, up to 120 characters, | between lines");
-      const argv = ["scripts/publish/make_thumbnail.py", painting, fin.folder, "--lines", lines];
-      const name = String(a.name ?? "").trim();
-      if (name) {
-        if (name.length > 40 || /[\r\n\0]/.test(name)) throw new HttpError(400, "bad name label");
-        argv.push("--name", name);
-      }
+      const { argv, fin } = thumbArgv(a);
       return { cmd: python(), argv, slug: a.slug, niche: fin.meta.niche ?? null };
     },
   },
@@ -247,7 +372,7 @@ export const COMMANDS = {
       const vn = nicheOfStoryboard(a.slug);
       const L = vn ? lengthInfo(vn, a.slug) : null;
       const loop = !!(L && !L.missing && L.seconds);
-      const seconds = loop ? Math.round(L.seconds) : Math.round((sb?.scenes ?? []).reduce((t, s) => t + Number(s.durationSec ?? 0), 0) + 6);
+      const seconds = loop ? Math.round(L.totalSec ?? L.seconds) : Math.round((sb?.scenes ?? []).reduce((t, s) => t + Number(s.durationSec ?? 0), 0) + 6);
       const climax = a.climax ? String(a.climax) : null;
       if (climax && !ids.includes(climax)) throw new HttpError(400, `no scene ${climax} in the storyboard`);
       const span = Number(a.climaxScenes ?? 2);
@@ -255,7 +380,8 @@ export const COMMANDS = {
       const out = `renderer/public/assets/${a.slug}/music-${style}-score-s${seed}-${seconds}s${loop ? "-loop" : ""}.wav`;
       if (exists(out)) throw new HttpError(409, "That tune already exists (same style and variation). Regenerate for another one.");
       const argv = [MUSIC_SCRIPT, out, "--style", style, "--seed", String(seed), "--storyboard", sbRel(a.slug)];
-      if (loop) argv.push("--loop", "--seconds", String(L.seconds));
+      // the loop covers the whole video: narration plus any quick-transition pauses
+      if (loop) argv.push("--loop", "--seconds", String(L.totalSec ?? L.seconds));
       if (climax) argv.push("--climax", climax, "--climax-scenes", String(span));
       // the UI's keys are pitches like "D3" or "Bb2"; the score takes a note name
       if (key !== "auto") argv.push("--key", key.replace(/\d/g, "").replace(/^([A-G])b$/, (_, n) => ({ D: "C#", E: "D#", G: "F#", A: "G#", B: "A#" })[n] ?? n));
@@ -288,6 +414,12 @@ export const COMMANDS = {
       assertNiche(a.niche); assertWord(a.word);
       return { cmd: python(), argv: ["scripts/voice/pronounce.py", a.niche, "remove", a.word], niche: a.niche };
     },
+  },
+  // Publish (docs/publishing-automation.md): only after gate 5 and the owner's Publish click (confirm: true);
+  // the texts and the file come from the approved kit on disk, never from the request
+  "youtube-upload": {
+    label: (a) => `Upload to YouTube: ${a.slug}`, lane: "publish", ownerOnly: true,
+    build: (a, ctx) => buildYoutubeUpload(a, ctx),
   },
   studio: {
     label: () => "Remotion Studio", lane: "studio",

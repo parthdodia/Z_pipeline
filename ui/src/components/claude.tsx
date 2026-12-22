@@ -6,10 +6,10 @@ import { useJobsFor, useLive } from "../live";
 import { CopyButton, JobLog, JobState, Modal, Progress } from "./ui";
 import { BudgetBar } from "./budget";
 
-export type ClaudeStage = "research" | "draft" | "names" | "art" | "storyboard" | "sbsync" | "labels" | "fill" | "briefs" | "publish";
+export type ClaudeStage = "research" | "draft" | "names" | "art" | "storyboard" | "sbsync" | "labels" | "fill" | "briefs" | "publish" | "narration" | "music";
 /** The board stage each Claude run belongs to. */
-const BOARD_STAGE: Record<ClaudeStage, string> = { research: "sources", draft: "script", names: "names", art: "art", storyboard: "storyboard", sbsync: "storyboard", labels: "fill", fill: "fill", briefs: "art", publish: "kit" };
-const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Write the fact sheet", draft: "Draft script", names: "Check names on the web", art: "Run art", storyboard: "Build storyboard plan", sbsync: "Update scene plan from script", labels: "Shorten labels", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit" };
+const BOARD_STAGE: Record<ClaudeStage, string> = { research: "sources", draft: "script", names: "names", art: "art", storyboard: "storyboard", sbsync: "storyboard", labels: "fill", fill: "fill", briefs: "art", publish: "kit", narration: "storyboard", music: "voice" };
+const STAGE_LABEL: Record<ClaudeStage, string> = { research: "Write the fact sheet", draft: "Draft script", names: "Check names on the web", art: "Run art", storyboard: "Build storyboard plan", sbsync: "Update scene plan from script", labels: "Shorten labels", fill: "Fill storyboard", briefs: "Write clip briefs", publish: "Make kit", narration: "Record the narration", music: "Make the music" };
 
 /** Latest Claude job for this video and stage. */
 export function useClaudeJob(slug: string, stage: ClaudeStage) {
@@ -20,8 +20,10 @@ export function useClaudeJob(slug: string, stage: ClaudeStage) {
 // clip = PixVerse V6 image-to-video, 720p, 5 s, no audio (checked 2026-11-24)
 // edit = a new version of an existing image made from it (image2image); Claude checks the exact price first
 // wardrobe = a sheet of a character's items, no person (text2image 16:9 4k); scenes with kit cards cost about the same as with sheets
-export const COST = { sheet: 20, scene1: 24, scene2: 38, clip: 70, edit: 30, wardrobe: 20 };
-type Counts = { sheets: number; scene1: number; scene2: number; clips: number; edits: number; wardrobes?: number };
+// location = a sheet of one recurring place, no people (text2image 16:9 4k); locRef = a location sheet added to a
+// painting as one more reference (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md)
+export const COST = { sheet: 20, scene1: 24, scene2: 38, clip: 70, edit: 30, wardrobe: 20, location: 20, locRef: 14 };
+type Counts = { sheets: number; scene1: number; scene2: number; clips: number; edits: number; wardrobes?: number; locations?: number; locRefs?: number };
 function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onConfirm: (estimate: number) => void; onClose: () => void; title: string; initial?: Partial<Counts> }) {
   const { meta } = useLive();
   const paintings = v.art?.paintings?.length ?? 0;
@@ -33,20 +35,23 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
   const todo = plan ? plan.items.filter((i: any) => !i.files.length) : [];
   const two = todo.filter((i: any) => (i.figures?.length ?? 0) >= 2).length;
   const guess: Counts = plan
-    ? { sheets: plan.sheetsNeeded.length, scene1: todo.length - two, scene2: two, clips: 0, edits: 0, wardrobes: plan.wardrobeSheets?.length ?? 0 }
-    : { sheets: v.art?.characters?.length ? 0 : 1, scene1: paintings ? 0 : 10, scene2: 0, clips: 0, edits: 0, wardrobes: 0 };
+    ? { sheets: plan.sheetsNeeded.length, scene1: todo.length - two, scene2: two, clips: 0, edits: 0, wardrobes: (plan.wardrobeSheets?.length ?? 0) + (plan.videoWardrobe?.sheetsNeeded ?? 0),
+        locations: plan.videoLocations?.sheetsNeeded ?? 0, locRefs: plan.videoLocations?.refsPlanned ?? 0 }
+    : { sheets: v.art?.characters?.length ? 0 : 1, scene1: paintings ? 0 : 10, scene2: 0, clips: 0, edits: 0, wardrobes: 0, locations: 0, locRefs: 0 };
   // v3.0 budget (2026-12-08): the whole video is estimated before any art spend (sheets + wardrobes + paintings +
   // clips, one per beat). Over the cap it trims without asking: (1) cheaper paintings (fewer references, 38 -> 24),
   // (2) then 9 clips; (3) only then it stops and asks the owner. A run that would pass the cap is refused.
   const cap: number | null = v.budget?.cap ?? null;
   const spent: number = v.budget?.spent ?? 0;
   const clipsLeft = plan ? plan.items.filter((i: any) => i.clip && !(i.clips ?? []).length).length : 0;
-  const start0: Required<Counts> = { wardrobes: 0, ...guess, ...initial } as Required<Counts>;
+  const start0: Required<Counts> = { wardrobes: 0, locations: 0, locRefs: 0, ...guess, ...initial } as Required<Counts>;
   const trims: string[] = [];
   const wholeOf = (x: Required<Counts>, clipsN: number) => spent + x.sheets * COST.sheet + x.wardrobes * COST.wardrobe + x.scene1 * COST.scene1 + x.scene2 * COST.scene2 + x.edits * COST.edit
-    + Math.max(x.clips, clipsN) * clipCost;
+    + x.locations * COST.location + x.locRefs * COST.locRef + Math.max(x.clips, clipsN) * clipCost;
   let clipsPlanned = initial?.clips != null ? 0 : clipsLeft;
   if (cap != null && plan) {
+    // location sheet references go first (owner, 2026-12-21): the place stays in the prompt in words
+    if (wholeOf(start0, clipsPlanned) > cap && start0.locRefs > 0) { trims.push(`${start0.locRefs} location sheet reference${start0.locRefs === 1 ? "" : "s"} (the places stay in words)`); start0.locRefs = 0; }
     if (wholeOf(start0, clipsPlanned) > cap && start0.scene2 > 0) { trims.push(`${start0.scene2} painting${start0.scene2 === 1 ? "" : "s"} with fewer references (38 -> 24 credits)`); start0.scene1 += start0.scene2; start0.scene2 = 0; }
     if (wholeOf(start0, clipsPlanned) > cap) {
       if (start0.clips >= 10) { start0.clips = 9; trims.push("9 clips instead of 10"); }
@@ -54,7 +59,8 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
     }
   }
   const [n, setN] = useState<Required<Counts>>(start0);
-  const estimate = n.sheets * COST.sheet + n.scene1 * COST.scene1 + n.scene2 * COST.scene2 + n.clips * clipCost + n.edits * COST.edit + n.wardrobes * COST.wardrobe;
+  const estimate = n.sheets * COST.sheet + n.scene1 * COST.scene1 + n.scene2 * COST.scene2 + n.clips * clipCost + n.edits * COST.edit + n.wardrobes * COST.wardrobe
+    + n.locations * COST.location + n.locRefs * COST.locRef;
   const c = meta?.credits;
   // Read a fresh balance while the owner fills in the counts (the dialog updates when it lands).
   useEffect(() => { void checkCredits("art estimate"); }, []);
@@ -70,10 +76,12 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
     <Modal title={title} onClose={onClose}>
       <div className="col">
         <p className="small muted">Art runs spend OpenArt credits. Say how many images this run should make; Claude stops before going past the estimate.</p>
-        {plan && !initial && <p className="small muted">From the storyboard plan: {todo.length} of {plan.items.length} paintings still to paint{plan.sheetsNeeded.length ? `, new character sheets for ${plan.sheetsNeeded.join(", ")}` : ""}{plan.itemsToMake?.length ? `, wardrobe items to make: ${plan.itemsToMake.join(", ")}` : ""}.</p>}
+        {plan && !initial && <p className="small muted">From the storyboard plan: {todo.length} of {plan.items.length} paintings still to paint{plan.sheetsNeeded.length ? `, new character sheets for ${plan.sheetsNeeded.join(", ")}` : ""}{plan.itemsToMake?.length ? `, wardrobe items to make: ${plan.itemsToMake.join(", ")}` : ""}{plan.videoWardrobe?.toMake?.length ? `, one wardrobe sheet for this video: ${plan.videoWardrobe.toMake.join(", ")}` : ""}{plan.videoLocations?.toMake?.length ? `, location sheets: ${plan.videoLocations.toMake.join(", ")}` : ""}.</p>}
         <div className="row">
           {field("sheets", "New character sheets", COST.sheet)}
           {field("wardrobes", "Wardrobe sheets", COST.wardrobe)}
+          {plan?.videoLocations && field("locations", "Location sheets", COST.location)}
+          {plan?.videoLocations && field("locRefs", `Location sheet references (at most ${plan.videoLocations.maxRefs})`, COST.locRef)}
           {field("scene1", "Scene paintings, 1 reference", COST.scene1)}
           {field("scene2", "Scene paintings, 2 references", COST.scene2)}
           {field("clips", v.nicheInfo?.takes ? `Camera-led takes, ${v.nicheInfo.takes.resolution} up to ${v.nicheInfo.takes.seconds} s` : "AI clips, 720p 5 s", clipCost)}
@@ -282,5 +290,46 @@ export function ContinueArt({ v, niche, slug }: { v: any; niche: string; slug: s
       <button onClick={() => setConfirm(true)}>Continue: paint the scenes (Claude)</button>
       {confirm && <CreditConfirm v={v} title="Paint scenes: confirm credits" onClose={() => setConfirm(false)} onConfirm={(estimate) => run("claude", { stage: "art", niche, slug, mode: "resume", message: msg, confirmCredits: true, estimate })} />}
     </>
+  );
+}
+
+/**
+ * ElevenLabs audio (owner, 2026-12-21; docs/prd-elevenlabs.md): Record the narration (one take of the whole narration)
+ * or Make the music (two 70 s takes, each looped at the video's length). Like the art Generate buttons: the owner
+ * confirms the ElevenLabs credits, then a Claude run uses the ElevenLabs MCP; Studio saves and checks the result.
+ */
+export function ElevenRun({ v, niche, slug, stage, label, primary = true, disabledReason }: {
+  v: any; niche: string; slug: string; stage: "narration" | "music"; label: string; primary?: boolean; disabledReason?: string | null;
+}) {
+  const { run } = useLive();
+  const [open, setOpen] = useState(false);
+  const job = useClaudeJob(slug, stage);
+  const e = v.eleven;
+  if (!e) return null;
+  const estimate: number = stage === "narration" ? e.narrationEstimate : e.musicEstimate;
+  const busy = job?.state === "running" || job?.state === "queued";
+  const reason = v.claude?.enabled === false ? "Claude runs are off (Settings)" : busy ? "This run is going" : disabledReason ?? null;
+  return (
+    <div className="col" style={{ gap: 6 }}>
+      <div className="row">
+        <button className={primary ? "primary" : ""} disabled={!!reason} title={reason ?? undefined} onClick={() => setOpen(true)}>{label}</button>
+        {disabledReason && <span className="small muted">{disabledReason}</span>}
+      </div>
+      {job && <ClaudeJobView j={job} />}
+      {open && (
+        <Modal title={`${label}: confirm ElevenLabs credits`} onClose={() => setOpen(false)}>
+          <div className="col">
+            <p className="small muted">{stage === "narration"
+              ? `One take of the whole narration${e.voiceName ? ` in ${e.voiceName}` : ""} (${e.chars} characters). Studio checks every word against the script, sets it as this video's narration and measures the length. A take cannot be fixed afterwards: a changed word or name needs a new take.`
+              : "Two 70-second instrumental takes from one prompt Claude writes from the script; each is looped at the video's exact length and listed on the Music card, where you pick one."}</p>
+            <div className="callout gold">Estimate: <strong>about {estimate.toLocaleString()} ElevenLabs credits</strong>. Claude checks the account first and stops if it has fewer.</div>
+            <div className="row">
+              <button className="primary" onClick={() => { run("claude", { stage, niche, slug, mode: "start", confirmCredits: true, estimate }); setOpen(false); }}>Confirm and start</button>
+              <button onClick={() => setOpen(false)}>Cancel</button>
+            </div>
+          </div>
+        </Modal>
+      )}
+    </div>
   );
 }

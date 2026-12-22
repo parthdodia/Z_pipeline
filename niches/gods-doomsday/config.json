@@ -100,7 +100,9 @@
     }
   },
   "thumbnail": {
-    "style": "griffy-fire"
+    "style": "griffy-fire",
+    "byMythology": {"norse": "rune-doom", "hindu": "epic", "egyptian": "carved", "greek": "carved", "*": "doom"},
+    "palette": "gold-silver"
   },
   "sfx": {
     "auto": true,

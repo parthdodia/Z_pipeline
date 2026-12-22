@@ -29,13 +29,17 @@ const STAGE_MODELS: [string, string, string][] = [
   ["draftLore", "Draft script (from the lore)", "recommended Sonnet: writes from the approved dossier, no research"],
   ["draft", "Draft script (older videos, no dossier)", "recommended Opus: researches facts and sources itself"],
   ["names", "Names on the web", "recommended Sonnet: looks up how each name is said, after the script is approved"],
-  ["art", "Art: sheets and paintings", "recommended Opus: its prompts spend OpenArt credits"],
-  ["artQuick", "Art: clips and edits", "recommended Sonnet: submit, wait, fetch, review; half Opus's price"],
+  ["art", "Art: sheets and painting prompts", "recommended Opus: its prompts spend OpenArt credits (paintings: it writes the prompts, then the next model paints them)"],
+  ["artQuick", "Art: painting, clips and edits", "recommended Sonnet: submits the written prompts, waits, saves, reviews; clips and edits; half Opus's price"],
+  ["audio", "ElevenLabs: narration and music", "recommended Sonnet: starts one ElevenLabs take, waits, saves it; writes the music prompt from the script"],
   ["storyboard", "Storyboard plan", "recommended Sonnet: copies the script, plans the paintings; the validator checks it"],
   ["fill", "Fill storyboard", "recommended Sonnet: puts the approved paintings in and sets the camera"],
   ["briefs", "Clip briefs", "recommended Sonnet: short motion briefs for the AI clips table (runs on its own when briefs are missing)"],
   ["publish", "Make kit", "recommended Sonnet: texts from the approved script"],
   ["ideas", "Get more ideas (backlog)", "recommended Sonnet: new backlog rows for one group, each checked in the source library"],
+  ["fix", "Fixes: text (script, plan, sounds, kit, failed jobs)", "recommended Sonnet: the Something's wrong box on those cards; reads the checks and changes a few lines"],
+  ["fixVisual", "Fixes: pictures (preview, storyboard, art)", "recommended Opus: it has to look at frames and judge what is wrong"],
+  ["pipeline", "Pipeline proposals", "recommended Opus: proposes changes to the pipeline's code, applied only by your button"],
 ];
 
 function GeneralSettings() {
