@@ -1,0 +1,17 @@
+{
+  "audio": "eleven-take1.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 70,
+  "instrumental": true,
+  "prompt": "Slow, restrained, brooding Indian cinematic instrumental, no vocals, around 66 bpm in a minor raga mood, a tragic story of a hidden lie and a fate that comes due. A low tanpura drone, a soft frame-dru",
+  "made": {
+    "date": "2026-12-22",
+    "via": "ElevenLabs MCP creative_generate_in_flow (music, Studio music run)",
+    "flowId": "yXNto2Bqe40HW3aFd4RX",
+    "generationId": "Eseer6yzf9KEmnuPuSba",
+    "credits": 524.9,
+    "usd": 0.1,
+    "studioJob": "mxzgdabw-682946"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-22 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

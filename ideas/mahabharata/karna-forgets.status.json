@@ -1,14 +1,360 @@
 {
   "slug": "karna-forgets",
   "niche": "mahabharata",
-  "title": "At the end Karna's chariot wheel sticks and he cannot recall the we...",
+  "title": "Karna's Curses: The Weapon He Forgot",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-22T20:49:05.391Z",
+      "hash": "sha1:26bdd9e2390a1f69c452114e1b146c0b8aa687e6",
+      "basis": "sha1:4421e8b476c948f707fe1e03e3fcfd1905c7b0d5"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-wheel.png": "approved",
+        "scene-2-last-fight.png": "approved",
+        "scene-3-lie.png": "approved",
+        "scene-4-cow.png": "approved",
+        "scene-5-worm.png": "approved",
+        "scene-6-curse.png": "approved",
+        "scene-7-heave.png": "approved",
+        "scene-8-swallow.png": "approved"
+      },
+      "sheets": {
+        "karna": "karna-sheet-v1.png",
+        "arjuna": "arjuna-sheet-v1.png",
+        "krishna": "krishna-sheet-v2.png",
+        "parashurama": "parashurama-sheet-v1.png"
+      },
+      "wardrobes": {
+        "krishna": "krishna-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-wheel.mp4": "approved",
+        "clip-scene-2-last-fight.mp4": "approved",
+        "clip-scene-3-lie.mp4": "approved",
+        "clip-scene-4-cow.mp4": "approved",
+        "clip-scene-5-worm.mp4": "approved",
+        "clip-scene-6-curse.mp4": "approved",
+        "clip-scene-7-heave.mp4": "approved",
+        "clip-scene-8-swallow.mp4": "approved",
+        "transition-cow.mp4": "approved",
+        "transition-curse.mp4": "approved",
+        "transition-heave.mp4": "approved"
+      },
+      "approvedAt": "2026-12-22T22:39:11.093Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-22T22:02:48.575Z",
+      "files": [
+        "scene-1-hook-wheel.png",
+        "scene-2-last-fight.png",
+        "scene-3-lie.png",
+        "scene-4-cow.png",
+        "scene-5-worm.png",
+        "scene-6-curse.png",
+        "scene-7-heave.png",
+        "scene-8-swallow.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-22T22:39:11.093Z",
+      "files": [
+        "clip-scene-1-hook-wheel.mp4",
+        "clip-scene-2-last-fight.mp4",
+        "clip-scene-3-lie.mp4",
+        "clip-scene-4-cow.mp4",
+        "clip-scene-5-worm.mp4",
+        "clip-scene-6-curse.mp4",
+        "clip-scene-7-heave.mp4",
+        "clip-scene-8-swallow.mp4",
+        "transition-cow.mp4",
+        "transition-curse.mp4",
+        "transition-heave.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-23T17:24:20.197Z",
+      "hash": "sha1:46e08c61783f6fc80547d3fced39a654838fafdc",
+      "musicVolume": 0.18
+    }
+  },
   "history": [
     {
       "at": "2026-12-19T21:58:32.294Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-22T20:00:41.177Z",
+      "event": "Claude research run ok ($1.03), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T20:00:49.960Z",
+      "event": "fact sheet written and checked; drafting the script",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T20:06:20.516Z",
+      "event": "Claude draft run ok ($1.01), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T20:49:05.405Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T20:49:06.220Z",
+      "event": "checking Karna, Parashurama, Brahmana, Suta on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T20:49:06.611Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T20:50:39.806Z",
+      "event": "Claude names run ok ($0.44), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T20:50:40.028Z",
+      "event": "names approved by default after the web check (change any in Library > Pronunciations): Karna → KUR-nuh (medium confidence), Parashurama → pur-shoo-RAAM (medium confidence), Brahmana → BRAA-mun (medium confidence), Suta → SOO-tuh (medium confidence)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T20:56:23.886Z",
+      "event": "Claude storyboard run ok ($1.16), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T20:56:23.902Z",
+      "event": "storyboard plan built; record the narration with ElevenLabs next (Scene Planning card): the length is measured on the take, and art waits for it",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T21:01:54.321Z",
+      "event": "Claude narration run ok ($0.30), claude-sonnet-5-5; 359 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T21:01:54.356Z",
+      "event": "narration recorded: art/videos/karna-forgets/voice/narration-cedric-take1.json (55.92 s, 126 words, every word checked); measuring the length",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T21:02:04.635Z",
+      "event": "length measured: 53.8 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T21:18:30.847Z",
+      "event": "Claude art run ok ($2.15), claude-opus-5-5; 80 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T21:33:30.075Z",
+      "event": "Claude art run ok ($2.22), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T21:33:32.310Z",
+      "event": "painting prompts written for 1-hook-wheel, 2-last-fight, 3-lie, 4-cow, 5-worm, 6-curse, 7-heave, 8-swallow; painting them",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T21:42:13.833Z",
+      "event": "Claude art run ok ($1.47), claude-sonnet-5-5; 254 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T22:02:48.574Z",
+      "event": "location sheets reviewed with the scenes: hindu/kurukshetra, hindu/mahendra-hermitage",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T22:02:48.575Z",
+      "event": "gate 2: scenes approved (8 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T22:07:08.657Z",
+      "event": "the art run updated the storyboard plan to match a repainted painting (the owner sees it at gate 2)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T22:07:08.673Z",
+      "event": "Claude art run ok ($1.80), claude-opus-5-5; 26 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T22:07:29.739Z",
+      "event": "length measured: 53.8 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T22:18:48.133Z",
+      "event": "Claude art run ok ($1.51), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T22:18:49.761Z",
+      "event": "take prompts written for clip-scene-1-hook-wheel, clip-scene-2-last-fight, clip-scene-3-lie, clip-scene-4-cow, clip-scene-5-worm, clip-scene-6-curse, clip-scene-7-heave, clip-scene-8-swallow and 3 quick transition(s); making the takes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T22:37:15.671Z",
+      "event": "Claude art run ok ($2.05), claude-sonnet-5-5; 365 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T22:38:43.316Z",
+      "event": "take check: every take opens on its painting and lands on the next take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T22:39:11.093Z",
+      "event": "gate 3: clips approved (11)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T22:39:11.994Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T22:45:38.256Z",
+      "event": "Claude fill run ok ($1.32), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T01:25:23.675Z",
+      "event": "music: music-hindu-score-s9774-54s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T01:25:23.684Z",
+      "event": "new hindu tune in use: music-hindu-score-s9774-54s-loop.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T01:28:08.275Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T01:29:35.166Z",
+      "event": "Claude music run ok ($0.41), claude-sonnet-5-5; 1050 ElevenLabs credits (2 generations)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T01:29:35.174Z",
+      "event": "ElevenLabs music: music-eleven-take1-54s-loop.wav, music-eleven-take2-54s-loop.wav; pick one on the Music card",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T01:37:03.537Z",
+      "event": "preview check: longest fade set for the join(s) at 14.97 s, 53.7 s; joins re-timed and the preview rendered again; abrupt change inside a take at 43.83 s: look at that take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T01:37:03.577Z",
+      "event": "joins re-timed before the render: the clips, the voice or the join overrides changed since they were last timed",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T01:37:56.073Z",
+      "event": "music approved: music-hindu-score-s9774-54s-loop.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T01:38:11.259Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T01:38:39.680Z",
+      "event": "music: music-eleven-take1-54s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T01:45:52.615Z",
+      "event": "preview check: still abrupt at 53.7 s (clip-scene-8-swallow into clip-scene-1-hook-wheel) with the longest fade: remake the take that lands there; abrupt change inside a take at 43.83 s: look at that take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T01:47:14.045Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T02:09:49.080Z",
+      "event": "storyboard visuals edited (lie); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T02:09:49.344Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T02:10:07.275Z",
+      "event": "storyboard visuals edited (heave); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T02:10:07.490Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T06:19:41.455Z",
+      "event": "preview check: still abrupt at 53.7 s (clip-scene-8-swallow into clip-scene-1-hook-wheel) with the longest fade: remake the take that lands there; abrupt change inside a take at 43.83 s: look at that take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T14:19:27.951Z",
+      "event": "preview check: still abrupt at 53.7 s (clip-scene-8-swallow into clip-scene-1-hook-wheel) with the longest fade: remake the take that lands there; abrupt change inside a take at 43.83 s: look at that take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T17:19:49.762Z",
+      "event": "sounds set at the preview: scene cow: waves-3",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T17:24:09.689Z",
+      "event": "music level 0.1 → 0.18 (set at the preview; the final uses it)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T17:24:20.200Z",
+      "event": "preview approved (music at 0.18)",
+      "by": "owner"
     }
-  ]
+  ],
+  "claude": {
+    "research": "740a9379-5caf-4236-a86b-66b4293b920f",
+    "draft": "7a2dc06b-a6ad-4c53-ae15-d3e663c6b8c5",
+    "names": "8401e3aa-b7c7-46a1-af6a-c06a1869e6ad",
+    "storyboard": "e8e5abbf-cffc-49fd-adb3-28536022b214",
+    "narration": "954f8d0f-ccaa-4212-a669-9f492b80dce6",
+    "art": "cc2d8d64-79aa-467e-a8e1-6d1b730b0090",
+    "fill": "3325a2b4-fa28-413b-a89d-12cc586c0efd",
+    "music": "ebc8d915-1db4-4d24-bbc8-b7134f17861b"
+  },
+  "credits": {
+    "spent": 725
+  },
+  "music": {
+    "style": "hindu",
+    "approved": {
+      "file": "music-hindu-score-s9774-54s-loop.wav",
+      "approvedAt": "2026-12-23T01:37:56.073Z"
+    }
+  }
 }

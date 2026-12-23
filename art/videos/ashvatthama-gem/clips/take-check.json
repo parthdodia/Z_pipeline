@@ -1,0 +1,290 @@
+{
+  "checkedAt": "2026-12-22T17:03:25+00:00",
+  "slug": "ashvatthama-gem",
+  "limits": {
+    "opening": 0.022,
+    "landing": 0.016,
+    "bridge": 0.02,
+    "brightness": 0.1
+  },
+  "ok": true,
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-gem",
+      "file": "art/videos/ashvatthama-gem/clips/clip-scene-1-hook-gem.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0011,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0017,
+        "at": 4.54,
+        "against": "its end frame sheet-v2-panel-1.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.072,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.018,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-2-raid",
+      "file": "art/videos/ashvatthama-gem/clips/clip-scene-2-raid.mp4",
+      "problems": [],
+      "warnings": [
+        "bridge: no frame clearly fills the frame before the landing (peak 0.020); the join falls back to a matched cut"
+      ],
+      "opening": {
+        "score": 0.0013,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0012,
+        "at": 8.58,
+        "against": "its end frame sheet-v1-panel-1.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0197,
+        "ok": false
+      },
+      "brightness": {
+        "step": 0.031,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-3-grass",
+      "file": "art/videos/ashvatthama-gem/clips/clip-scene-3-grass.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0014,
+        "at": 7.83,
+        "against": "its end frame sheet-v2-panel-3.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0491,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.015,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-4-between",
+      "file": "art/videos/ashvatthama-gem/clips/clip-scene-4-between.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.001,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0011,
+        "at": 5.62,
+        "against": "its end frame sheet-v1-panel-3.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0435,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.001,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-5-gem",
+      "file": "art/videos/ashvatthama-gem/clips/clip-scene-5-gem.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0011,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0128,
+        "at": 10.0,
+        "against": "its end frame sheet-v2-panel-5.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0667,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.028,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-6-oath",
+      "file": "art/videos/ashvatthama-gem/clips/clip-scene-6-oath.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0008,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0009,
+        "at": 6.46,
+        "against": "its end frame sheet-v1-panel-5.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.18,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.02,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-7-walk",
+      "file": "art/videos/ashvatthama-gem/clips/clip-scene-7-walk.mp4",
+      "problems": [],
+      "warnings": [
+        "bridge: no frame clearly fills the frame before the landing (peak 0.019); the join falls back to a matched cut"
+      ],
+      "opening": {
+        "score": 0.001,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0008,
+        "at": 10.33,
+        "against": "take clip-scene-1-hook-gem's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0185,
+        "ok": false
+      },
+      "brightness": {
+        "step": 0.011,
+        "ok": true
+      },
+      "ok": true
+    }
+  ],
+  "transitions": [
+    {
+      "name": "transition-hook",
+      "after": "hook",
+      "file": "art/videos/ashvatthama-gem/clips/transition-hook.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0013,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0014,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-camp",
+      "after": "camp",
+      "file": "art/videos/ashvatthama-gem/clips/transition-camp.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0026,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-ganga",
+      "after": "ganga",
+      "file": "art/videos/ashvatthama-gem/clips/transition-ganga.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0016,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-between",
+      "after": "between",
+      "file": "art/videos/ashvatthama-gem/clips/transition-between.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0013,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-gem",
+      "after": "gem",
+      "file": "art/videos/ashvatthama-gem/clips/transition-gem.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.001,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0016,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-oath",
+      "after": "oath",
+      "file": "art/videos/ashvatthama-gem/clips/transition-oath.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0008,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0026,
+        "ok": true
+      },
+      "ok": true
+    }
+  ]
+}

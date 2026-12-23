@@ -1,0 +1,9 @@
+{
+  "sheet": "art/characters/bhima/bhima-sheet-v1.png",
+  "items": [
+    "hindu/dhoti-rust-red",
+    "hindu/cuirass-iron-riveted",
+    "hindu/belt-iron-studded",
+    "mace-iron-gada"
+  ]
+}

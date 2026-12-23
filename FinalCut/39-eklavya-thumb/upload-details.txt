@@ -1,0 +1,138 @@
+THE LORE SCROLL - VIDEO 39: EKLAVYA'S THUMB (Mahabharata)
+Video file: eklavya-thumb-v1.mp4 (this folder; 1080x1920; 59.3 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- Length is the sum of the voiced storyboard's scene durations (59.3 s: narration 51.8 s plus 7.5 s of quick transitions, from the voice report). Check it against the upload screen. I did not open the MP4.
+- Every fact below comes from the approved fact sheet (`eklavya-thumb.sources.md`), one text only: Vyasa, Mahabharata, Book 1 (Adi Parva) section 134, tr. Kisari Mohan Ganguli (1896),
+  Project Gutenberg #15474. The fact sheet is one page; I did not open the full passage for this kit, so the retelling stays inside what the sheet says. The later claim that
+  Eklavya is reborn as Dhrishtadyumna is not used, as in the video. The text never shows the wound, so neither does the kit.
+- TITLE: the hook as a question, with "Ekalavya" and "Mahabharata" as the niche rule asks (55 characters, the point in the first ~40). The rule takes the main character's name from the
+  fact sheet, which spells it "Ekalavya" (as Ganguli does), so the title uses that spelling while the video, the thumbnail and the descriptions use the script's "Eklavya"; the tags carry both.
+  Alternatives below; the second matches the thumbnail's angle. Your call if you would rather title it "Eklavya" (the check would then need the fact sheet's spelling changed).
+- THUMBNAILS (retention kit): the vertical one is the video's first frame, painting 1 (Drona's open palm, Eklavya's hand and the knife on the stone), with the screen hook
+  "THE PRICE|WAS A|*THUMB*" in the epic lettering, gold and silver. The 16:9 one is the same picture and words on the navy panel. Checked by eye: on the vertical one both faces, both
+  hands and the knife stay clear and the words sit on the stone. On the 16:9 one the navy panel covers most of Drona (only his beard and chin show at the top and his open palm
+  at the bottom); Eklavya, the knife and the hand are clear. No series name on either.
+- COMMENT CHOICE: "Braver: training alone before a clay teacher, or handing over the thumb he asked for?" Both sides are in the video and on the fact sheet (stories 3, 8 and 9). It is the third
+  line of the Instagram caption, the last line of the YouTube description before its hashtags, and the pinned comment (pin it yourself after uploading, on YouTube and Instagram).
+  Eight options in eight ending styles, each with its fact-sheet lines, are in comment-options.json; pick one in Studio's Upload kit card before approving.
+- SERIES LINE (niche config `publish.seriesLine`): "One curse. One choice. Kurukshetra was decided long before the war." It is word for word on its own line, last line of the YouTube
+  description before the choice line, and just before the hashtags in the Instagram caption, because the kit check requires it. It does not fit this story well (there is no curse in it).
+  Your call: change the niche's `seriesLine` if you want a line that suits the whole series.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll inside), the lore description 8, the YouTube description 3, as the retention kit asks; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule), on all three title lines. Say if you would rather have another.
+- CHANNEL LINE: "| The Lore Scroll" on the title lines as on the other kits.
+- The closing quote is the fact sheet's quote (Adi Parva 1.134.13, Ganguli), Drona's words to Eklavya. The video tells it unquoted and ends mid-sentence to loop into its first line,
+  so that last line is not quoted.
+- VOICE: the voice report says "Names: all checked" and uses no respellings, but flags words to hear: scene 1 "Eklavya" (heard "eclovia"), scene 2 "A Nishada" (heard "Anishada"), scene 3 "clay Drona"
+  (heard "clade runner"), scene 6 "Eklavya" (heard "Eclavya"), scene 7 "ado" (heard "a do"). Whisper may be the one mishearing; captions show the script's words either way. I approved nothing.
+  Listen to those scenes before uploading.
+- MUSIC: the ElevenLabs loop `music-eleven-take2-59s-loop` (generated 2026-12-21, paid plan). Its sidecar has no CC BY `credit`, so there is no credit line.
+  The sidecar's licence note says to confirm ElevenLabs' Music Terms for commercial use before uploading: that check is yours.
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+LORE DESCRIPTION
+==================================================================
+
+Why Did Drona Ask Ekalavya for His Thumb? | Mahabharata
+
+📜 Eklavya — The Price Drona Asked | The Lore Scroll
+
+Eklavya is usually remembered as the archer who gave up his thumb out of devotion to his teacher. Yet what's often overlooked is the order of events in the epic: the man who named that fee had first sent him away, and he named it only after the rejected pupil had left the royal princes ashamed of their own marksmanship.
+
+THE REFUSAL
+Kings and princes crowd around Drona to learn the use of arms, and among them comes Ekalavya, son of Hiranyadhanus, the king of the Nishadas. Drona will not take him as a pupil in archery. The text gives the reason plainly: Ekalavya is a Nishada, and in time he might surpass every one of Drona's high-born students. Ekalavya touches his feet with his head bowed and walks into the forest.
+
+THE CLAY TEACHER
+Back among the trees he shapes an image of Drona out of clay and honours it as his true preceptor. Before it he practises with unbroken regularity, until fixing, aiming and loosing an arrow come easily to him.
+
+THE DOG
+Some time later the princes are out hunting, and their dog finds Ekalavya in the woods and starts to bark. Before the animal can close its mouth, he puts seven arrows into it. The dog runs back to the princes, who are ashamed of their own skill and praise the unknown archer. They find him still shooting without pause. Asked who he is, he answers that he is the son of Hiranyadhanus, and a pupil of Drona.
+
+THE PROMISE
+Arjuna has been thinking of nothing but Ekalavya. He had been promised by Drona, on a night when the teacher heard him practising his bow, that no archer in the world would ever be his equal. Now he reminds Drona of it in private and asks how a pupil of Drona's can be better than he is. Drona thinks for a moment, makes up his mind, and goes with Arjuna to the Nishada prince, who touches his feet, prostrates himself, and stands with his hands clasped as a pupil.
+
+THE FEE
+Drona says that if Ekalavya is truly his pupil, he owes him a fee. Ekalavya, very gratified, answers that there is nothing he may not give his preceptor. Drona asks for the thumb of his right hand. Devoted to truth and wishing to keep his promise, Ekalavya cuts the thumb off with a cheerful face and an unafflicted heart, and hands it over. The text does not describe the wound.
+
+AFTER
+When he shoots again with the fingers he has left, the old lightness of his hand is gone. Arjuna, at this, becomes happy: the fever of his jealousy has passed. The next lines of the epic have Arjuna outdistance every pupil and become the foremost of car-warriors, his fame spreading to the edge of the sea.
+
+Retelling note: the passage is short and gives no more than this. Drona's reason for the refusal is the text's own; the narrator calls his demand "cruel words"; the claim that Ekalavya is later reborn as Dhrishtadyumna is a later tradition and is not used. This retelling follows Ganguli's translation of Adi Parva section 134 only.
+
+"O Ekalavya, if thou art really intent on making me a gift, I should like then to have the thumb of thy right hand." (Drona to Ekalavya, Adi Parva 1.134.13, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Book 1 (Adi Parva) section 134, tr. Kisari Mohan Ganguli (1896, public domain), Project Gutenberg.
+
+#Mahabharata #Eklavya #Drona #Arjuna #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (55 characters; the hook as a question, point in the first 40; the niche rule adds "Mahabharata" and the main character's name, spelled as the fact sheet has it)
+Why Did Drona Ask Ekalavya for His Thumb? | Mahabharata
+
+Alternatives
+- Drona Refused Ekalavya, Then Took His Thumb | Mahabharata   (the hook, in other words)
+- Ekalavya: The Price Was a Thumb | Mahabharata   (matches the thumbnail's angle)
+- Ekalavya: The Prince Who Gave His Thumb | Mahabharata   (the script's second title option)
+
+DESCRIPTION
+📜 Eklavya — The Price Drona Asked | The Lore Scroll
+
+Lore:
+Eklavya is remembered as the archer who gave his thumb to his teacher. Yet what's often overlooked is that the teacher had turned him away first, and came asking for a fee only after the rejected pupil had left the princes ashamed of their own marksmanship.
+
+Drona will not take Eklavya, a Nishada king's son, because in time he might surpass the high-born students. In the forest Eklavya shapes a clay image of Drona and trains before it. When the princes' dog barks at him, he puts seven arrows into its mouth, and Arjuna, remembering Drona's promise that no archer would equal him, asks how a pupil of Drona's can be better. Drona walks into the forest, says that a true pupil owes a fee, and asks for the thumb of Eklavya's right hand. Eklavya gives it with a cheerful face. The hand that shot so easily has lost its old lightness, and Arjuna's jealousy fades.
+
+"O Ekalavya, if thou art really intent on making me a gift, I should like then to have the thumb of thy right hand." (Drona to Ekalavya, Adi Parva 1.134.13, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Adi Parva 134, tr. Kisari Mohan Ganguli (1896).
+
+One curse. One choice. Kurukshetra was decided long before the war.
+
+Braver: training alone before a clay teacher, or handing over the thumb he asked for?
+
+#Mahabharata #Eklavya #Drona
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Eklavya, Ekalavya, Eklavya's thumb, Eklavya and Drona, Drona, Arjuna, Mahabharata, Mahabharata stories, Adi Parva, Nishada prince, Hindu mythology, Indian epics, Vyasa Mahabharata, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Braver: training alone before a clay teacher, or handing over the thumb he asked for?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: your call (the series line talks of curses; this story has none)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+- Publish time: Studio's Publish dialog pre-fills 9:00 ET
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Why would a teacher who sent a prince away later ask him for his thumb?
+
+📜 Eklavya — The Price Drona Asked
+
+Braver: training alone before a clay teacher, or handing over the thumb he asked for?
+
+Drona turns away a Nishada king's son, because in time he might surpass the high-born students. Alone in the forest, Eklavya trains before a clay image of Drona until he can put seven arrows into a barking dog's mouth. Arjuna reminds Drona of his promise, and Drona comes to the forest to say that a true pupil owes a fee. The fee is the thumb of Eklavya's right hand. He gives it, his hand loses its old lightness, and Arjuna's jealousy fades.
+
+"O Ekalavya, if thou art really intent on making me a gift, I should like then to have the thumb of thy right hand." (Drona to Ekalavya, Adi Parva 1.134.13, tr. Ganguli)
+
+📜 Mahabharata, Adi Parva 134 (Ganguli tr.).
+
+One curse. One choice. Kurukshetra was decided long before the war.
+
+#Mahabharata #Eklavya #Drona #Arjuna #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll

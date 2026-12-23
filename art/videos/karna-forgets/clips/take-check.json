@@ -1,0 +1,263 @@
+{
+  "checkedAt": "2026-12-22T22:38:43+00:00",
+  "slug": "karna-forgets",
+  "limits": {
+    "opening": 0.022,
+    "landing": 0.016,
+    "bridge": 0.02,
+    "brightness": 0.1
+  },
+  "ok": true,
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-wheel",
+      "file": "art/videos/karna-forgets/clips/clip-scene-1-hook-wheel.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0011,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0012,
+        "at": 7.17,
+        "against": "take clip-scene-2-last-fight's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0769,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.006,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-2-last-fight",
+      "file": "art/videos/karna-forgets/clips/clip-scene-2-last-fight.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.001,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0017,
+        "at": 6.33,
+        "against": "take clip-scene-3-lie's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.1973,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.005,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-3-lie",
+      "file": "art/videos/karna-forgets/clips/clip-scene-3-lie.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0011,
+        "at": 7.17,
+        "against": "take clip-scene-4-cow's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0936,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.008,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-4-cow",
+      "file": "art/videos/karna-forgets/clips/clip-scene-4-cow.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0006,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0008,
+        "at": 5.0,
+        "against": "its end frame sheet-v1-panel-1.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0383,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.008,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-5-worm",
+      "file": "art/videos/karna-forgets/clips/clip-scene-5-worm.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0021,
+        "at": 7.92,
+        "against": "take clip-scene-6-curse's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.1234,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.002,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-6-curse",
+      "file": "art/videos/karna-forgets/clips/clip-scene-6-curse.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0008,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0032,
+        "at": 11.42,
+        "against": "its end frame sheet-v1-panel-2.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.3057,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.006,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-7-heave",
+      "file": "art/videos/karna-forgets/clips/clip-scene-7-heave.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0009,
+        "at": 4.67,
+        "against": "its end frame sheet-v1-panel-3.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0271,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.015,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-8-swallow",
+      "file": "art/videos/karna-forgets/clips/clip-scene-8-swallow.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0003,
+        "at": 9.17,
+        "against": "take clip-scene-1-hook-wheel's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0645,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.0,
+        "ok": true
+      },
+      "ok": true
+    }
+  ],
+  "transitions": [
+    {
+      "name": "transition-cow",
+      "after": "cow",
+      "file": "art/videos/karna-forgets/clips/transition-cow.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0007,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0008,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-curse",
+      "after": "curse",
+      "file": "art/videos/karna-forgets/clips/transition-curse.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.001,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0018,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-heave",
+      "after": "heave",
+      "file": "art/videos/karna-forgets/clips/transition-heave.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0008,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0018,
+        "ok": true
+      },
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "made": "2026-12-23T17:33:00Z",
+  "board": true,
+  "settings": {
+    "sheet": {
+      "model": "gpt-image-2-5-flare",
+      "mode": "image2image",
+      "aspectRatio": "4:5",
+      "resolution": "4k",
+      "quality": "medium"
+    },
+    "clip": {
+      "model": "vivix-w1",
+      "mode": "image2video",
+      "seconds": 5,
+      "resolution": "720p",
+      "aspectRatio": "9:16"
+    }
+  },
+  "sheet": {
+    "prompt": "One image: a storyboard sheet of six tall 9:16 panels arranged in a grid of 3 columns by 2 rows, separated by thin solid black gutters, with a thin black border; no text, no numbers, no labels, no captions anywhere. Every panel is painted in the exact style of the paintings in Image 1 (a contact sheet of this video's seven paintings): a richly painted Indian epic illustration of the battlefield of Kurukshetra, bronze-gold afternoon light, warm painterly brushwork with crisp angular strokes, soft dust haze, the same palette and texture. No faces in focus, no hands, no blood, no wounds, no bodies, no weapons held by anyone. Any figure at all is tiny, distant and blurred.\n\nPanel 1 (top left): the opening blur of a fast whip-pan along the Pandava battle line of the second painting in Image 1: tall white banners on poles and rows of distant spearmen in white smeared horizontally into streaks of white, gold and ochre, dust and smoke streaking with them, one long streak of yellow silk across the near edge; the sky a hazy bronze-gold.\nPanel 2 (top middle): seen from high above the dusty plain of the third painting in Image 1, the camera just lifting: far below in a cloud of kicked-up dust the small grey bulk of a fallen war elephant under a red-and-gold war cloth, the trampled plain stretching away, and far off on a low rise near the horizon one tiny golden chariot catching the sun; a warm bronze-gold sky, not blue.\nPanel 3 (top right): low over the dusty field of the fourth painting in Image 1, in golden light: a volley of thin arrows with pale kanka feathers streaking across the frame from right to left, long motion streaks behind them, the dry ground and grass tufts blurred beneath, the edge of a gilded chariot wheel soft and blurred at the right, dust drifting.\nPanel 4 (bottom left): a low view through thick grey-gold battle smoke and settling dust over the churned earth of the fifth painting in Image 1: deep wheel ruts and one fallen arrow in the foreground, the smoke parting ahead onto the faint gilded shape of a chariot standing still in the haze.\nPanel 5 (bottom middle): high over the silent battlefield of the sixth painting in Image 1: a round pale sun low over the dusty plain, the bronze-gold light beginning to drain to a cold grey at the top of the sky, dust settling, a few banners hanging limp on poles, distant chariots and spearmen tiny and blurred.\nPanel 6 (bottom right): another view of the arrows' flight: seen from just behind and above a volley of thin pale-feathered arrows flying away from the camera low over the dusty plain, motion streaks behind them, toward a far line of white banners and a tiny chariot in the haze, golden light.\n\nReading order is left to right, top row then bottom row. Keep each panel a complete, clean painting edge to edge inside its gutters.",
+    "references": [
+      {
+        "image": "art/videos/drona-half-truth/scenes-contact.jpg"
+      }
+    ],
+    "file": "art/videos/drona-half-truth/transitions/sheet-v1.png",
+    "historyId": "0YYwxYXFjg3jcSqe0W01"
+  },
+  "transitions": [
+    {
+      "name": "transition-plan",
+      "after": "plan",
+      "next": "elephant",
+      "kind": "whip-pan",
+      "options": [
+        1
+      ],
+      "panel": "art/videos/drona-half-truth/transitions/sheet-v1-panel-1.png",
+      "endFrame": "art/videos/drona-half-truth/transitions/end-plan.png",
+      "motion": "a fast whip-pan along the dusty Pandava line, rows of spears and banners streaking past, to a clearing in the dust where a huge grey war elephant stands among the ranks; no faces, no figure in focus",
+      "reason": "a jump to an action beat the source gives: Bhima slays the elephant named Ashvatthama (7.191.4)",
+      "sfx": "whoosh",
+      "prompt": "On the field of Kurukshetra, Drona cannot be beaten by force, so Krishna has urged a plan: tell him his son Ashvatthama is slain and he will stop fighting; Yudhishthira, known for his truth, accepts it only with great difficulty. Now the plan is set in motion, and Bhima goes to kill an elephant that bears the son's name. The shot opens in the blur of a fast whip-pan along the Pandava battle line, white banners and rows of distant spearmen smeared into streaks of white, gold and ochre. The camera never stops: it whips sideways at speed along the line, dust streaming, the blur tightening as it slows, and it ends exactly on the next painting: a wide golden plain, at the centre the huge bearded Bhima in a rust-red dhoti and iron-studded belt lifting a spiked iron mace high over his head with both arms, mouth open in a shout, a vast grey war elephant under a red-and-gold war cloth sunk in the dust at his feet, Pandava footmen and a horseman watching at the left, a small golden car on a rise far at the right. No face comes into focus until the very end, no wounds, no blood; nobody new appears; only dust, banners and the blur move, and nothing floats on its own."
+    },
+    {
+      "name": "transition-elephant",
+      "after": "elephant",
+      "next": "fights-on",
+      "kind": "crane",
+      "options": [
+        2
+      ],
+      "panel": "art/videos/drona-half-truth/transitions/sheet-v1-panel-2.png",
+      "endFrame": "art/videos/drona-half-truth/transitions/end-elephant.png",
+      "motion": "the camera lifts high off the dust around Bhima and sweeps across the plain to the lone golden car on its rise, dust streaming below; no faces, no figure in focus",
+      "reason": "the shout crosses the field to the man it is meant for: the camera changes place from the elephant to the golden car of Drona (7.191.4-7.191.5)",
+      "sfx": "wind-howl",
+      "prompt": "Bhima has slain with his mace a huge elephant named Ashvatthama, of the Pandavas' own army, and shouts across the field to Drona that Ashvatthama is slain. Drona hears it in his golden car, and for a moment his limbs seem to dissolve; the elephant lies dead and does not move at all: no breathing, no trunk, ear or tail movement. The shot opens high above the dusty plain, the fallen elephant under its red-and-gold cloth small below in a cloud of dust, a tiny golden car far off on a rise. The camera never stops: it lifts and sweeps fast across the plain toward the golden car, the trampled ground and dust streaming beneath, then drops low beside it, and it ends exactly on the next painting: seen from low at wheel level, the white-haired, white-bearded old warrior Drona in a bronze-scale cuirass, cream dhoti and white sacred thread stands tall in his gilded car drawing a great bow to his ear, arrows streaking across the sky at the left, a small chariot with a warrior in black scale armour and red dhoti and his driver behind two dark horses far at the lower left. No face comes into focus until the very end, no hands but Drona's own at the landing, no wounds, no blood; nobody new appears; only dust, light and arrows in flight move, and nothing floats on its own."
+    },
+    {
+      "name": "transition-fights-on",
+      "after": "fights-on",
+      "next": "word",
+      "kind": "object-flight",
+      "options": [
+        3,
+        6
+      ],
+      "panel": "art/videos/drona-half-truth/transitions/sheet-v1-panel-3.png",
+      "endFrame": "art/videos/drona-half-truth/transitions/end-fights-on.png",
+      "motion": "following the volley of kanka-feathered arrows streaking low across the dusty field away from the golden car, the ground blurring beneath them, until the shafts drop into the dust before a still chariot wheel; no faces, no figure in focus",
+      "reason": "the reversal: Drona fights on with a hail of shafts (7.191.5); the arrows carry the eye across the field to the man he will ask, and one lies fallen in the next painting",
+      "sfx": "arrow-whoosh",
+      "prompt": "Remembering his son's prowess, Drona has decided the news is false and fights on, rushing on the Panchalas with a hail of shafts (Mahabharata 7.191.5). But he still doubts, and he will ask the one man he believes would never lie: Yudhishthira. The shot opens low over the dusty field in golden light, a volley of thin pale-feathered arrows streaking across the frame, motion streaks behind them. The camera never stops: it races along with the arrows low over the blurred ground, dust and grass tufts whipping past, as they arc down and drop into the dust ahead, and it ends exactly on the next painting: Yudhishthira standing in his golden chariot, a man with long black hair knotted at the nape, a thin black moustache, a white dhoti and a deep green silk shawl, one hand pressed over his mouth, the other gripping the rail, eyes lowered in shame; the great wheel of his car sunk into the dust in the foreground, a ring of dust around it, one fallen arrow lying on the ground; far at the right a small golden car with white horses halted and a white-haired figure in it. No face comes into focus until the very end, no arrow strikes anyone, no wounds, no blood; nobody new appears; only the arrows in flight, dust and light move, and the arrows fly only because they were loosed from the bow."
+    },
+    {
+      "name": "transition-word",
+      "after": "word",
+      "next": "weapons",
+      "kind": "push-through",
+      "options": [
+        4
+      ],
+      "panel": "art/videos/drona-half-truth/transitions/sheet-v1-panel-4.png",
+      "endFrame": "art/videos/drona-half-truth/transitions/end-word.png",
+      "motion": "a fast low push through the settling battle smoke over the churned dust, wheel ruts and fallen arrows streaking by, toward a gilded car standing still in the haze; no faces, no figure in focus",
+      "reason": "the lie is spoken, then Drona lays down his weapons (7.193.9-7.193.10): the camera rushes through the smoke to his car",
+      "sfx": "whoosh-2",
+      "prompt": "Yudhishthira has said aloud that Ashvatthama is dead, adding the word elephant indistinctly, and his chariot, which always rode four fingers above the ground, has touched the earth. Drona, grief-stricken, lays aside his bow and his weapons and sits on the terrace of his car. The shot opens low through thick grey-gold battle smoke and settling dust over churned earth, deep wheel ruts and a fallen arrow in the foreground. The camera never stops: it pushes fast and low through the smoke, the ruts and dust streaking past, the haze parting ahead on a gilded car, and it ends exactly on the next painting: at the left the white-haired, white-bearded Drona in a bronze-scale cuirass sits cross-legged on his golden car with eyes closed and palms open on his knees, his bow and arrows laid on the car floor; in mid-air above, a young warrior in black scale armour and a crimson dhoti leaps toward him with a sword raised high, not yet fallen; at the right edge Arjuna in indigo cries out with one arm flung out; a low sun and blurred spearmen behind. No face comes into focus until the very end, no blow lands, no wounds, no blood; nobody new appears; only smoke, dust and light move, and nothing floats on its own."
+    },
+    {
+      "name": "transition-weapons",
+      "after": "weapons",
+      "next": "garb",
+      "kind": "light-passing",
+      "options": [
+        5
+      ],
+      "panel": "art/videos/drona-half-truth/transitions/sheet-v1-panel-5.png",
+      "endFrame": "art/videos/drona-half-truth/transitions/end-weapons.png",
+      "motion": "the camera holds high over the silent field as the bronze-gold light drains from the sky to a cold grey dusk, the dust settling and banners hanging still; no faces, no figure in focus",
+      "reason": "a jump in time to Yudhishthira's own later words (12.27.4-12.27.5), after the war; only the light passes",
+      "sfx": "wind",
+      "prompt": "Dhrishtadyumna, born to slay Drona, has cut off the old preceptor's head while Arjuna cried out to bring him alive; Drona's end is done. Long after the war, Yudhishthira will call himself sinful for the half-truth that made it possible. The shot opens high over the silent battlefield, a round pale sun low over the dusty plain, banners hanging limp, distant chariots tiny and blurred. The camera never stops: it glides slowly forward and down over the empty field as the bronze-gold light drains to a cold grey dusk, the dust settling, the sun sinking toward a dark horizon, and it ends exactly on the next painting: Yudhishthira sitting alone on bare earth at dusk, long black hair, a thin black moustache, bare shoulders and a white dhoti, one hand pressed flat on his chest, looking straight out with wet, troubled eyes, his green silk shawl cast in a heap beside his knee, one pale sun disc low on the dark horizon behind him. No face comes into focus until the very end, no bodies, no wounds, no blood; nobody new appears; only light, dust and the hanging banners move, and nothing floats on its own."
+    }
+  ]
+}

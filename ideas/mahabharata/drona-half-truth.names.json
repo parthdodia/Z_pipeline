@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-12-23",
+  "names": {
+    "Dhrishtadyumna": {
+      "say": "DRISH-tud-yoom-nuh",
+      "ipa": "/d̪ʱɾɪʂ.ʈəd̪.jʊm.nᵊ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Dhṛṣṭadyumna ('the courageous and splendid one'); Wiktionary gives Standard Hindi /d̪ʱɾɪʂ.ʈəd̪.jʊm.nᵊ/ (Classical Sanskrit /d̪ʱr̩ʂ.ʈɐd̪.jum.n̪ɐ/, same four syllables) and the crowd-sourced HowToPronounce page gives 'dri-shtadyoo-mnuh' (en-us), which agrees on syllables; neither marks stress (first syllable assumed) and the English 'd' only approximates the aspirated Sanskrit 'dh', so only one good source.",
+      "sources": [
+        {
+          "title": "Wiktionary: धृष्टद्युम्न (Hindi, Sanskrit IPA)",
+          "url": "https://en.wiktionary.org/wiki/%E0%A4%A7%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A5%81%E0%A4%AE%E0%A5%8D%E0%A4%A8"
+        },
+        {
+          "title": "HowToPronounce: Dhrishtadyumna (crowd-sourced, en-us approximation)",
+          "url": "https://www.howtopronounce.com/dhrishtadyumna"
+        },
+        {
+          "title": "Wikipedia: Dhrishtadyumna (spelling and meaning only, no pronunciation given)",
+          "url": "https://en.wikipedia.org/wiki/Dhrishtadyumna"
+        }
+      ]
+    },
+    "Ashvatthama": {
+      "say": "ush-vut-TAA-maa",
+      "ipa": "/əʃ.ʋət̪.t̪ʰɑː.mɑː/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "(reused from the ashvatthama-gem check, 2026-12-21) Sanskrit Aśvatthāman, Hindi Ashvatthāmā; Wiktionary gives Standard Hindi /əʃ.ʋət̪.t̪ʰɑː.mɑː/ and Classical Sanskrit /ɐɕ.ʋɐt̪.t̪ʰɑː.mɑn̪/ (same syllables), but Wikipedia and Britannica gave no pronunciation and the stress is my reading of the Hindi syllable weights, so only one site (Wiktionary) backs it.",
+      "sources": [
+        {
+          "title": "Wiktionary: अश्वत्थामा (Hindi)",
+          "url": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AE%E0%A4%BE"
+        },
+        {
+          "title": "Wiktionary: अश्वत्थामन् (Sanskrit)",
+          "url": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AE%E0%A4%A8%E0%A5%8D"
+        }
+      ]
+    },
+    "Yudhishthira": {
+      "say": "yoo-DISH-teer",
+      "ipa": "/ju.d̪ʱiʂ.ʈʰi.ɾɐ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "(reused from the gods-doomsday markandeya-pralaya check, 2026-12-16) Sanskrit yudhiṣṭhira; Wiktionary gives Classical Sanskrit /ju.d̪ʱiʂ.ʈʰi.ɾɐ/ and Hindi /jʊ.d̪ʱɪʂ.ʈʰɪɾ/ (final a dropped in Hindi); stress on the second syllable is inferred from the heavy syllable, not stated by a source, and the crowd-sourced HowToPronounce page (yoo-dhish-theeuhruh) is an English approximation, so only one good source.",
+      "sources": [
+        {
+          "title": "Wiktionary: युधिष्ठिर (Hindi, Marathi, Sanskrit IPA)",
+          "url": "https://en.wiktionary.org/wiki/%E0%A4%AF%E0%A5%81%E0%A4%A7%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%A0%E0%A4%BF%E0%A4%B0"
+        },
+        {
+          "title": "HowToPronounce: Yudhishthira (crowd-sourced, en-us approximation)",
+          "url": "https://www.howtopronounce.com/yudhishthira"
+        }
+      ]
+    }
+  }
+}

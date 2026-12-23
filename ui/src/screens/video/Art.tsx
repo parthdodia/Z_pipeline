@@ -2,7 +2,7 @@ import { FixBox, useStartFix, useFixJob } from "../../components/fix";
 import { Fragment, useState } from "react";
 import { media, post, put, upload } from "../../api";
 import { useLive, useJobsFor } from "../../live";
-import { Confirm, CopyButton, Lightbox, Markdown, Modal, type Zoom } from "../../components/ui";
+import { Confirm, CopyButton, Lightbox, Markdown, Modal, type Zoom, nextCls } from "../../components/ui";
 import { COST, ClaudeJobView, ClaudeRun, EditImage, GenerateArt, MakeClips, useClaudeJob } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 import { PlanPanel, LengthLine } from "./Storyboard";
@@ -185,7 +185,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         <div className="row">
           {a.approvedAt
             ? <button disabled={!!busy} onClick={() => call("art", { action: "clear" }, "Art approval cleared")}>Clear art approval</button>
-            : <button className="primary" disabled={!!busy || pending > 0 || clipsPending > 0 || !a.paintings.length} onClick={() => call("art", { action: "approve" }, "Art approved")}>Approve art set</button>}
+            : <button className={`primary${nextCls(v, "approve-scenes")}`} disabled={!!busy || pending > 0 || clipsPending > 0 || !a.paintings.length} onClick={() => call("art", { action: "approve" }, "Art approved")}>Approve art set</button>}
           {fillStage?.state !== "skipped" && <span className="small muted">Next: the <strong>Storyboard</strong> card puts the approved paintings and clips into the storyboard. <span className="faint">({fillStage?.detail})</span></span>}
         </div>
         </> :
@@ -196,7 +196,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
             <span className="right" />
             {stage.state === "done"
               ? <button disabled={!!busy} onClick={() => call("scenes", { action: "clear" }, "Gate 2 approval cleared")}>Clear</button>
-              : <button className="primary" disabled={!!busy || stage.state !== "needs-you"} title={stage.state !== "needs-you" ? stage.detail : "Approve every painting on screen (set aside, repaint-note or edit any first)"}
+              : <button className={`primary${nextCls(v, "approve-scenes")}`} disabled={!!busy || stage.state !== "needs-you"} title={stage.state !== "needs-you" ? stage.detail : "Approve every painting on screen (set aside, repaint-note or edit any first)"}
                   onClick={() => call("scenes", { action: "approve" }, "Gate 2: scenes approved")}>Make clips from these</button>}
           </div>
           {clipsStage && clipsStage.state !== "skipped" && (
@@ -206,7 +206,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
               <span className="right" />
               {clipsStage.state === "done"
                 ? <button disabled={!!busy} onClick={() => call("clips", { action: "clear" }, "Gate 3 approval cleared")}>Clear</button>
-                : <button className="primary" disabled={!!busy || clipsStage.state !== "needs-you"} title={clipsStage.state !== "needs-you" ? clipsStage.detail : "Approve every clip on screen; fill then runs automatically"}
+                : <button className={`primary${nextCls(v, "approve-clips")}`} disabled={!!busy || clipsStage.state !== "needs-you"} title={clipsStage.state !== "needs-you" ? clipsStage.detail : "Approve every clip on screen; fill then runs automatically"}
                     onClick={() => call("clips", { action: "approve" }, "Gate 3: clips approved; filling the storyboard")}>Approve the clips</button>}
             </div>
           )}
@@ -231,7 +231,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
           {r && <div className="right row">
             <GenerateArt v={v} niche={niche} slug={slug} mode="sheets" label={`Generate selected${castSel.length ? ` (${castSel.length})` : ""}`} title={`Sheets and wardrobes for ${selNames.join(", ")}: confirm credits`}
               initial={{ sheets: selSheets, wardrobes: selWardrobes, locations: selLocations }} targets={castSel} disabledReason={planNotApproved ?? (!castSel.length ? "Tick the characters to generate" : null)} />
-            <GenerateArt v={v} niche={niche} slug={slug} mode="sheets" label="Generate all" title="Character sheets: confirm credits" primary={false}
+            <GenerateArt v={v} niche={niche} slug={slug} mode="sheets" label="Generate all" title="Character sheets: confirm credits" primary={false} nextId="paint"
               initial={{ sheets: sheetCount, wardrobes: wardrobeCount || (r.itemsToMake.length ? 1 : 0), locations: vl?.sheetsNeeded ?? 0 }} disabledReason={sheetsReason} />
           </div>}
         </div>
@@ -415,7 +415,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
           <GenerateArt v={v} niche={niche} slug={slug} mode="paintings" label={`Generate selected${paintSel.length ? ` (${paintSel.length})` : ""}`} title={`Paintings ${paintSel.join(", ")}: confirm credits`} primary={false}
             initial={{ scene1: paintSel.length - twoRefSel, scene2: twoRefSel, locRefs: locRefsFor(toPaint.filter((i: any) => paintSel.includes(i.id))) }} targets={paintSel} message={paintNote.trim() || undefined}
             disabledReason={paintReason ?? (!paintSel.length ? "Tick the paintings to make" : null)} />
-          <GenerateArt v={v} niche={niche} slug={slug} mode="paintings" label="Generate all" title="Scene paintings: confirm credits"
+          <GenerateArt v={v} niche={niche} slug={slug} mode="paintings" label="Generate all" title="Scene paintings: confirm credits" nextId="paint"
             initial={{ scene1: toPaint.length - twoRef, scene2: twoRef, locRefs: locRefsFor(toPaint) }} message={paintNote.trim() || undefined} disabledReason={paintReason} />
         </>}>
           {toPaint.length > 0 && (
@@ -479,10 +479,11 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
           {plan && <div className="right row">
             <GenerateArt v={v} niche={niche} slug={slug} mode="clips" label={`Generate selected (${clipPick.length})`} title="AI clips: confirm credits" primary={false}
               initial={{ clips: clipPick.length }} targets={clipPick} disabledReason={clipReason ?? (!clipPick.length ? "Tick the scenes to animate" : null)} />
-            <GenerateArt v={v} niche={niche} slug={slug} mode="clips" label="Generate all" title="AI clips for every scene: confirm credits"
+            <GenerateArt v={v} niche={niche} slug={slug} mode="clips" label="Generate all" title="AI clips for every scene: confirm credits" nextId="make-clips"
               initial={{ clips: clipRows.length }} targets={clipRows.map((x: any) => x.painting)} disabledReason={clipReason} />
           </div>}
         </div>
+        {!legacy && plan && v.transitions?.board && !v.transitions.board.error && <TransitionsBoard v={v} niche={niche} slug={slug} plan={plan} />}
         {plan && (missingBriefs > 0 || briefsJob) && (
           <div className="col" style={{ gap: 6, marginBottom: 8 }}>
             {missingBriefs > 0 && !writingBriefs && <p className="small muted">{missingBriefs} painting{missingBriefs === 1 ? " has" : "s have"} no clip brief yet. Briefs are written on their own when the plan is built and at gate 2; or write them now (a short Claude run, a few cents, no credits).</p>}
@@ -767,8 +768,186 @@ function QuickTransitions({ v, niche, slug }: { v: any; niche: string; slug: str
   );
 }
 
+/**
+ * The transitions storyboard (owner, 2026-12-22; docs/prd-quick-transitions.md part K): after gate 2 and before Make
+ * the clips, the video as a strip in playing order: each take's approved paintings, and at every join between two takes
+ * either a continuous hand-over or a quick transition. The owner switches joins (the length is measured again, free),
+ * then makes the storyboard sheet (one 6-panel picture, about 22 credits) to see each transition's opening frame, and
+ * re-picks panels. Make the clips then makes the takes and these transitions together. Not a gate.
+ */
+function TransitionsBoard({ v, niche, slug, plan }: { v: any; niche: string; slug: string; plan: any }) {
+  const { run } = useLive();
+  const [ask, setAsk] = useState(false);
+  const B = v.transitions.board;
+  const busy = useJobsForArt(slug);
+  const itemOf = (id: string) => (plan?.items ?? []).find((i: any) => i.id === id);
+  const quick = B.joins.filter((j: any) => j.kind === "quick");
+  // part L (owner, 2026-12-22): only pauses add time; transitions "over" the words add none
+  const pauses = quick.filter((j: any) => j.mode !== "over").length;
+  const total = B.narrationSec != null ? B.narrationSec + pauses * B.sec : null;
+  const room = (n: number, p: number) => n > B.max ? `at most ${B.max} quick transitions`
+    : B.transitionsMaxSec != null && p * B.sec > B.transitionsMaxSec + 0.01 ? `${p} pauses would add ${p * B.sec} s; the limit is ${B.transitionsMaxSec} s`
+    : B.maxTotalSec != null && B.narrationSec != null && B.narrationSec + p * B.sec > B.maxTotalSec + 0.01 ? `the video would run ${(B.narrationSec + p * B.sec).toFixed(1)} s; the cap is ${B.maxTotalSec} s`
+    : null;
+  const addWhy = room(quick.length + 1, pauses + (B.defaultMode === "pause" ? 1 : 0));
+  const pauseWhy = room(quick.length, pauses + 1);
+  const sheetCost = Number(v.transitions.cfg?.sheetCredits ?? 22);
+  const needsSheet = quick.length > 0 && quick.some((j: any) => !j.panel);
+  const thumbs = (ids: string[]) => ids.map((id) => {
+    const it = itemOf(id);
+    return it?.approved
+      ? <img key={id} src={media(`art/videos/${slug}/${it.approved}`)} alt={id} title={`painting ${id}`} style={{ width: 64, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} loading="lazy" />
+      : <div key={id} className="faint small" style={{ width: 64 }}>{id}</div>;
+  });
+  const takes = [...B.joins.map((j: any) => j.ids), B.joins.length ? B.joins.at(-1).nextIds : []].filter((x: any) => x.length);
+  return (
+    <div className="callout small" style={{ marginBottom: 10 }}>
+      <div className="row" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+        <b>Transitions storyboard</b>
+        <span className="faint">{quick.length} of {B.max} quick transition{quick.length === 1 ? "" : "s"}{B.anywhere ? ` (${quick.length - pauses} over the words, ${pauses} pause${pauses === 1 ? "" : "s"})` : ""} · {B.sec} s each at {B.rate}x</span>
+        {total != null && <span>{B.narrationSec.toFixed(1)} s narration + {(pauses * B.sec).toFixed(1)} s of pauses = <b>{total.toFixed(1)} s</b>{B.maxTotalSec != null ? ` of ${B.maxTotalSec} s` : ""}</span>}
+        <div className="right row" style={{ gap: 6 }}>
+          <button className={`small ${needsSheet || (B.anywhere && !B.boardMade) ? "primary" : ""}`} disabled={busy || (!quick.length && !B.anywhere) || !v.ok.scenesOk || B.joins.every((j: any) => j.locked)}
+            title={!v.ok.scenesOk ? "Approve the scenes first (gate 2)" : !quick.length && !B.anywhere ? "No quick transition to draw" : B.anywhere ? `Claude proposes where the transitions go (up to ${B.max}), writes their prompts and paints one 6-panel sheet of their opening frames (about ${sheetCost} credits); no clip is made` : `Claude writes the transition prompts and paints one 6-panel sheet of their opening frames (about ${sheetCost} credits); no clip is made`}
+            onClick={() => setAsk(true)}>{B.boardMade ? "Make the storyboard again" : "Make the transition storyboard"}</button>
+        </div>
+      </div>
+      <div className="faint" style={{ marginTop: 2 }}>{B.anywhere
+        ? "Transitions go between any two paintings (part L): each painting gets its own clip, landing on the next painting or on a transition's opening frame. Over the words adds no time; a pause stops the narration for a breath. Then press Make the clips."
+        : "Switch any join between two takes, see each transition's opening frame, then press Make the clips: the takes and these transitions are made together."}</div>
+      {B.boardMade && needsSheet && <div className="callout stale" style={{ marginTop: 6 }}>A transition has no frame on the board yet: make the storyboard again (one new board with all of them).</div>}
+      <div className="row" style={{ gap: 8, marginTop: 8, alignItems: "stretch", flexWrap: "wrap" }}>
+        {takes.map((ids: string[], k: number) => {
+          const j = B.joins[k];
+          return (
+            <Fragment key={ids.join("+")}>
+              <div className="col" style={{ gap: 2 }}>
+                <span className="faint">{B.anywhere ? `Clip ${k + 1}` : `Take ${k + 1}`}</span>
+                <div className="row" style={{ gap: 3 }}>{thumbs(ids)}</div>
+              </div>
+              {j ? (
+                <div className="col" style={{ gap: 4, width: j.kind === "quick" ? 190 : 120, borderLeft: "1px dashed var(--border)", borderRight: "1px dashed var(--border)", padding: "0 6px" }}>
+                  {j.kind === "quick" ? <>
+                    <span className="badge needs">⇢ {j.look ?? "quick transition"}</span>
+                    {B.anywhere && <div className="row" style={{ gap: 3 }}>
+                      <button className={`small ${j.mode === "over" ? "primary" : ""}`} disabled={busy || j.locked || j.mode === "over"} title="Plays over the narration, ending on the next painting's first word (no time added)" onClick={() => run("transitions-handover", { slug, after: j.after, kind: "over" })}>over the words</button>
+                      <button className={`small ${j.mode === "pause" ? "primary" : ""}`} disabled={busy || j.locked || j.mode === "pause" || !!pauseWhy} title={pauseWhy ?? `The narration stops for ${B.sec} s: a breath`} onClick={() => run("transitions-handover", { slug, after: j.after, kind: "pause" })}>pause</button>
+                    </div>}
+                    <div className="row" style={{ gap: 4, alignItems: "center" }}>
+                      {j.panel ? <img src={media(j.panel)} alt="opening frame" title="its opening frame (sheet panel)" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} />
+                        : <div className="faint" style={{ width: 54 }}>panel after the storyboard</div>}
+                      <span>→</span>
+                      {j.endFrame ? <img src={media(j.endFrame)} alt="lands on" title="where it lands: the next take's first frame" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} />
+                        : itemOf(j.nextIds[0])?.approved ? <img src={media(`art/videos/${slug}/${itemOf(j.nextIds[0]).approved}`)} alt="lands on" title="where it lands: the next take's first painting" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4, opacity: 0.8 }} /> : null}
+                    </div>
+                    {j.motion && <span>{j.motion}</span>}
+                    {j.reason && <span className="faint">{j.reason}</span>}
+                    {/* the picker offers the newest sheet's panels: only to a transition painted on that sheet (part L: older ones keep theirs) */}
+                    {j.options.length > 0 && B.panels.length > 0 && !j.locked && (!j.panel || !B.sheet || j.panel.startsWith(String(B.sheet.path).replace(/\.(png|jpe?g|webp)$/i, "-panel-"))) && <div className="row" style={{ gap: 3, flexWrap: "wrap" }}>
+                      <span className="faint">Panel:</span>
+                      {B.panels.map((p: any) => {
+                        const on = j.panel && new RegExp(`-panel-${p.n}\\.png$`).test(j.panel);
+                        return <button key={p.n} className={`small ${on ? "primary" : ""}`} disabled={busy} title={j.options.includes(p.n) ? "painted for this transition" : "another transition's panel"}
+                          onClick={() => run("transitions-pick", { slug, after: j.after, panel: p.n })}>{p.n}{j.options.includes(p.n) ? "*" : ""}</button>;
+                      })}
+                    </div>}
+                    {!j.locked ? <button className="small" disabled={busy} title="The take carries on into the next painting (a continuous morph); the length is measured again" onClick={() => run("transitions-handover", { slug, after: j.after, kind: "continuous" })}>Make continuous</button>
+                      : <span className="faint">its takes are made</span>}
+                  </> : <>
+                    <span className="badge plain">→ continuous</span>
+                    <span className="faint">{B.anywhere ? "the clip morphs into the next painting" : "the take carries on into the next painting"}</span>
+                    {!j.locked ? <button className="small" disabled={busy || !!addWhy} title={addWhy ?? (B.anywhere ? `A ${B.sec} s transition here, over the words: a camera move, a swoosh, a push through, an object's flight` : `A ${B.sec} s breath here: the take before ends on its own painting, a background-only clip plays, the next take starts`)} onClick={() => run("transitions-handover", { slug, after: j.after, kind: "quick" })}>{B.anywhere ? "Add a transition" : "Add a breath"}</button>
+                      : <span className="faint">its takes are made</span>}
+                  </>}
+                </div>
+              ) : (
+                <div className="col" style={{ gap: 2, justifyContent: "center" }}><span className="badge plain">↺ loop</span><span className="faint">lands on take 1</span></div>
+              )}
+            </Fragment>
+          );
+        })}
+      </div>
+      {B.boardMade && <TransitionFrames B={B} slug={slug} itemOf={itemOf} />}
+      {ask && <Confirm text={<>Make the transition storyboard: Claude writes the {quick.length} transition prompt{quick.length === 1 ? "" : "s"} and paints one 6-panel sheet of their opening frames, about <b>{sheetCost}</b> credits (GPT Image). No clip is made.</>} yes="Make it"
+        onYes={() => run("claude", { stage: "art", niche, slug, mode: "transitions", confirmCredits: true, estimate: sheetCost })} onClose={() => setAsk(false)} />}
+    </div>
+  );
+}
+
+/**
+ * What each transition shows (owner, 2026-12-22): in playing order, the painting it leaves, its opening frame (the
+ * sheet panel), its move and where it lands; then every sheet painted for the video, each panel marked with the
+ * transition that uses it.
+ */
+function TransitionFrames({ B, slug, itemOf }: { B: any; slug: string; itemOf: (id: string) => any }) {
+  const quick = B.joins.filter((j: any) => j.kind === "quick");
+  const [big, setBig] = useState<string | null>(null);
+  const frame = (src: string | null, label: string, title: string, faded = false) => (
+    <div className="col" style={{ gap: 2, alignItems: "center" }}>
+      {src ? <img src={media(src)} alt={label} title={title} onClick={() => setBig(src)} loading="lazy"
+        style={{ width: 104, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4, cursor: "zoom-in", opacity: faded ? 0.85 : 1 }} />
+        : <div className="faint" style={{ width: 104, aspectRatio: "9 / 16", border: "1px dashed var(--border)", borderRadius: 4, display: "grid", placeItems: "center", textAlign: "center" }}>{title}</div>}
+      <span className="faint">{label}</span>
+    </div>
+  );
+  const painting = (id: string | undefined) => { const it = id ? itemOf(id) : null; return it?.approved ? `art/videos/${slug}/${it.approved}` : null; };
+  return (
+    <>
+    {(B.sheets ?? []).map((sh: any, i: number) => (
+      <details key={sh.path} open={i === 0} style={{ marginTop: 10 }}>
+        <summary><b>Transition board {sh.v}</b> <span className="faint">{i === 0 ? "(newest) " : ""}the 6 frames painted for the transitions; {sh.panels.filter((p: any) => p.usedBy.length).length} in use · <a href={media(sh.path, sh.mtime)} target="_blank" rel="noreferrer">whole sheet</a></span></summary>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10, marginTop: 8, maxWidth: 760 }}>
+          {sh.panels.map((p: any) => (
+            <div key={p.n} className="row" style={{ gap: 8, alignItems: "flex-start", opacity: p.usedBy.length ? 1 : 0.6 }}>
+              <img src={media(p.path, p.mtime)} alt={`frame ${p.n}`} onClick={() => setBig(p.path)} loading="lazy"
+                style={{ width: 92, flex: "none", aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4, cursor: "zoom-in" }} />
+              <div className="col" style={{ gap: 3, minWidth: 0 }}>
+                <span><b>Frame {p.n}</b> {p.usedBy.length ? <span className="badge ok">{p.usedBy.map((a: string) => `after ${a}`).join(", ")}</span> : <span className="badge plain">spare</span>}</span>
+                {p.desc && <span className="faint" style={{ fontSize: "0.92em" }}>{p.desc}</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </details>
+    ))}
+    <details open style={{ marginTop: 10 }}>
+      <summary><b>What the transitions show</b> <span className="faint">({quick.length}, in playing order; click a frame to enlarge)</span></summary>
+      <div className="col" style={{ gap: 10, marginTop: 8 }}>
+        {quick.map((j: any, k: number) => (
+          <div key={j.after} className="row" style={{ gap: 10, alignItems: "flex-start", flexWrap: "wrap", borderTop: k ? "1px solid var(--border)" : undefined, paddingTop: k ? 10 : 0 }}>
+            <div className="row" style={{ gap: 6, alignItems: "center" }}>
+              {frame(painting(j.ids.at(-1)), `leaves ${j.ids.at(-1)}`, `painting ${j.ids.at(-1)}`, true)}
+              <span className="faint">→</span>
+              {frame(j.panel, "opening frame", "no panel yet")}
+              <span className="faint">⇢</span>
+              {frame(j.endFrame ?? painting(j.nextIds[0]), `lands on ${j.nextIds[0]}`, `painting ${j.nextIds[0]}`)}
+            </div>
+            <div className="col" style={{ gap: 4, flex: "1 1 260px", minWidth: 220 }}>
+              <div className="row" style={{ gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                <b>Transition {k + 1}</b>
+                <span className="faint">after “{j.after}”</span>
+                {j.look && <span className="badge plain">{j.look}</span>}
+                <span className={`badge ${j.mode === "over" ? "plain" : "stale"}`}>{j.mode === "over" ? "over the words" : `${B.sec} s pause`}</span>
+                {j.sfx && <span className="faint">♪ {j.sfx}</span>}
+                {j.clip && <span className="badge ok">clip made</span>}
+              </div>
+              {j.motion && <div>{j.motion}</div>}
+              {j.why && <div className="faint">Why here: {j.why}</div>}
+              {j.prompt && <details><summary className="faint">The clip prompt</summary><div style={{ whiteSpace: "pre-wrap", maxWidth: 640 }}>{j.prompt}</div></details>}
+            </div>
+          </div>
+        ))}
+      </div>
+      {big && <div onClick={() => setBig(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.8)", display: "grid", placeItems: "center", zIndex: 1000, cursor: "zoom-out" }}>
+        <img src={media(big)} alt="enlarged frame" style={{ maxHeight: "92vh", maxWidth: "92vw", borderRadius: 6 }} />
+      </div>}
+    </details>
+    </>
+  );
+}
+
 function useJobsForArt(slug: string): boolean {
-  return useJobsFor(slug).some((j: any) => (j.state === "running" || j.state === "queued") && ((j.command === "claude" && j.args?.stage === "art") || j.command === "transitions-apply" || j.command === "voice"));
+  return useJobsFor(slug).some((j: any) => (j.state === "running" || j.state === "queued") && ((j.command === "claude" && j.args?.stage === "art") || j.command === "transitions-apply" || j.command === "voice" || j.command === "transitions-handover" || j.command === "measure"));
 }
 
 function TakeCheckBadge({ v, file }: { v: any; file: string }) {

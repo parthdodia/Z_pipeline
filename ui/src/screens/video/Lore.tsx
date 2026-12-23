@@ -1,7 +1,7 @@
 import { FixBox } from "../../components/fix";
 import { useState } from "react";
 import { useJobsFor, useLive } from "../../live";
-import { CheckLines, FileEditor, JobInline, Markdown } from "../../components/ui";
+import { CheckLines, FileEditor, JobInline, Markdown, nextCls } from "../../components/ui";
 import { ClaudeRun, RequestChanges } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 
@@ -80,7 +80,7 @@ export function LoreTab({ v, reload, niche, slug }: TabProps) {
             <button onClick={() => run("check-dossier", { niche, slug })}>Run checks</button>
             {approved
               ? <button disabled={!!busy} onClick={() => call("sources", { action: "clear" }, "Dossier back to draft")}>Back to draft</button>
-              : <button className="primary" disabled={!!busy} onClick={() => call("sources", { action: "approve" }, "Lore dossier approved")}>{busy ? "Checking…" : "Approve dossier"}</button>}
+              : <button className={`primary${nextCls(v, "approve-sources")}`} disabled={!!busy} onClick={() => call("sources", { action: "approve" }, "Lore dossier approved")}>{busy ? "Checking…" : "Approve dossier"}</button>}
           </div>
           <div style={{ marginTop: 8 }}>{lastCheck ? <JobInline id={lastCheck.id} /> : savedCheck && <CheckLines results={savedCheck.results} />}</div>
           <p className="small faint" style={{ marginTop: 8 }}>This video was made before v3.0 and keeps its dossier approval. Approving runs the checks first. Changing the dossier after the script was approved marks the script out of date.</p>

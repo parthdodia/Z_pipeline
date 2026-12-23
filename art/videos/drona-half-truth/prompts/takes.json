@@ -1,0 +1,131 @@
+{
+  "made": "2026-12-23T18:30:00Z",
+  "chain": true,
+  "settings": {
+    "model": "vivix-w1",
+    "mode": "image2video",
+    "resolution": "720p",
+    "aspectRatio": "9:16"
+  },
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-drona",
+      "file": "clip-scene-1-hook-drona",
+      "paintings": ["1-hook-drona"],
+      "lands": "2-plan",
+      "seconds": 6,
+      "references": [
+        { "image": "art/videos/drona-half-truth/scene-1-hook-drona.png" },
+        { "image": "art/videos/drona-half-truth/scene-2-plan.png" }
+      ],
+      "startFrame": "art/videos/drona-half-truth/scene-1-hook-drona.png",
+      "endFrame": "art/videos/drona-half-truth/scene-2-plan.png",
+      "intoTransition": null,
+      "prompt": "On the battlefield of Kurukshetra the old preceptor Drona, eighty-five, white-haired and white-bearded, in a bronze-scale cuirass with the white sacred thread across it, has heard that his son Ashvatthama is slain. Burning with grief, he turns to ask the one man he believes would never lie, not even for the three worlds: Yudhishthira. His eyes are wet, his brows drawn, his open hand held out as he asks. 0-1 s: exactly Image 1, same framing and pose. 1-4 s: Drona acts the question: his open hand lifts toward the right, palm up, trembling, his shoulders rise with a hard breath, his head leans a little forward toward the Pandava line, his eyes fixed on it; wind lifts his white locks and topknot, the sacred thread stirs, dust drifts across the light, the gilded rail of his golden car stays where it is behind him and glints. His mouth stays as painted, no lip movement. The camera pushes in brisk and steady past his shoulder, never stopping. 4-5 s: battle dust and smoke sweep across the lens from the right until they fill the whole frame. 5-6 s: the dust parts, one continuous move, and arrives exactly on Image 2: Yudhishthira standing beside his chariot at the left, bare-chested, a deep green shawl and white dhoti, a hand on his chest; Krishna at the right, blue-skinned, in yellow silk with a peacock feather, pointing across the field to a tiny golden car far off. The chariot stands still and does not move. Keep the painted style, faces and clothes; no morphing faces, no text."
+      ,
+      "hold": null
+    },
+    {
+      "name": "clip-scene-2-plan",
+      "file": "clip-scene-2-plan",
+      "paintings": ["2-plan"],
+      "lands": "transition-plan",
+      "seconds": 9,
+      "references": [
+        { "image": "art/videos/drona-half-truth/scene-2-plan.png" },
+        { "image": "art/videos/drona-half-truth/transitions/sheet-v1-panel-1.png" }
+      ],
+      "startFrame": "art/videos/drona-half-truth/scene-2-plan.png",
+      "endFrame": "art/videos/drona-half-truth/transitions/sheet-v1-panel-1.png",
+      "intoTransition": "plan",
+      "prompt": "Drona cannot be beaten by force, so Krishna urges a plan: tell him his son Ashvatthama is slain and he will stop fighting. Yudhishthira, known in the three worlds for his truth, accepts it only with great difficulty; his chariot still rides a hand's breadth above the earth. Krishna, blue-skinned in yellow silk with a peacock feather, urges; Yudhishthira, bare-chested in a green shawl and white dhoti, is torn. 0-1 s: exactly Image 1, same framing and pose. 1-6 s: the characters act the moment: Krishna leans in toward Yudhishthira and thrusts his pointing arm harder across the field at the tiny golden car of Drona far off at the right, his other hand pressed to his chest, his yellow upper cloth and its little gold bells swinging in the wind; Yudhishthira turns his head slowly from Krishna toward the far golden car, his hand pressing flat on his chest, his other hand gripping the chariot rail tighter, his shoulders sinking as he gives way. The chariot stands exactly where it is and does not move, roll or lift; its wheel stays put. Behind them the spearmen shift their weight and turn their heads, the white banners snap on their poles, dust rolls across the ground. Mouths stay as painted, no lip movement. From 1 to 4 s the camera makes a short brisk arc of about 40 degrees around the two of them, stopping before either face turns far, then keeps pushing forward. 6-7.5 s: Krishna's yellow silk cloth sweeps across the lens as he points, its gold weave filling the frame, and the camera whips sideways at speed along the Pandava line. 7.5-9 s: the whip-pan continues, white banners and rows of distant spearmen smeared into streaks of white, gold and ochre, one long streak of yellow silk across the lower frame, and it lands exactly on Image 2, a blurred whip-pan frame; no face in focus. Keep the painted style; no morphing faces, no text."
+      ,
+      "hold": null
+    },
+    {
+      "name": "clip-scene-3-elephant",
+      "file": "clip-scene-3-elephant",
+      "paintings": ["3-elephant"],
+      "lands": "transition-elephant",
+      "seconds": 5,
+      "references": [
+        { "image": "art/videos/drona-half-truth/scene-3-elephant.png" },
+        { "image": "art/videos/drona-half-truth/transitions/sheet-v1-panel-2.png" }
+      ],
+      "startFrame": "art/videos/drona-half-truth/scene-3-elephant.png",
+      "endFrame": "art/videos/drona-half-truth/transitions/sheet-v1-panel-2.png",
+      "intoTransition": "elephant",
+      "prompt": "Bhima has slain with his mace a huge elephant named Ashvatthama, of the Malava chief Indravarman, from the Pandavas' own army. Now he shouts across the field to Drona that Ashvatthama is slain, though he cannot quite look at him. The elephant lies dead and does not move at all: no breathing, no trunk, ear, tail or eye movement; its red-and-gold war cloth stays on its back. 0-1 s: exactly Image 1, same framing and pose. 1-3.3 s: Bhima acts the shout: he heaves the spiked iron mace higher over his head with both hands, chest swelling, head thrown toward the far golden car at the right, then his eyes slide aside from it; the mace stays in his hands the whole time and never strikes. The spearmen at the left step back and turn their heads, the two horsemen pull up and their horses toss their heads, dust bursts up around Bhima's feet, the fallen banner in the foreground stays on the ground with only its edge stirring, and far at the right the small figure stands in the golden car, its horses still. Mouths stay as painted, no lip movement. The camera cranes down brisk toward Bhima, then without stopping 3.3-5 s it lifts high off the dust and rises back over the plain, Bhima dropping small and out of focus below, the dead elephant small in its cloud of dust, the trampled plain stretching to the lone golden car on its rise, and it lands exactly on Image 2: the high view, the fallen elephant small in the dust, the golden car tiny on the rise; no face in focus. Keep the painted style; no morphing, no text, no blood, no wound."
+      ,
+      "hold": null
+    },
+    {
+      "name": "clip-scene-4-fights-on",
+      "file": "clip-scene-4-fights-on",
+      "paintings": ["4-fights-on"],
+      "lands": "transition-fights-on",
+      "seconds": 8,
+      "references": [
+        { "image": "art/videos/drona-half-truth/scene-4-fights-on.png" },
+        { "image": "art/videos/drona-half-truth/transitions/sheet-v1-panel-3.png" }
+      ],
+      "startFrame": "art/videos/drona-half-truth/scene-4-fights-on.png",
+      "endFrame": "art/videos/drona-half-truth/transitions/sheet-v1-panel-3.png",
+      "intoTransition": "fights-on",
+      "prompt": "At Bhima's words Drona's limbs seemed to dissolve like sand in water, but remembering his son's prowess he decides the news is false and fights on. Standing tall in his golden car, the white-haired old warrior in his bronze-scale cuirass and white dhoti rushes upon Dhrishtadyumna, the Panchala prince in black scale armour and red, with a hail of shafts. His grief is behind his eyes; his face is hard. 0-1 s: exactly Image 1, same framing and pose. 1-5.5 s: Drona acts the moment: he draws the bowstring the last inch to his ear and looses; the arrow leaps from the string, the bowstring snaps forward, the great bow flexes in his left hand and stays in it; his chest heaves and his white locks stream as he holds the aim, eyes following the shaft. At the far left Dhrishtadyumna looses his own arrow from his chariot as his driver urges the two dark horses on, the horses galloping and kicking up dust, the car moving only with its horses. The thin feathered arrows streak across the sky between them, dust and smoke roll past, the clouds drift. Mouths stay still, no lip movement. The hero move of the video: from low at wheel level the camera pushes up the gilded side of Drona's car toward him, a clear powerful low-angle push that never stops, his figure towering larger; the golden car stays where it is. 5.5-8 s: the camera swings down off him to the gilded wheel at the right and races low along with the volley of pale-feathered arrows streaking right to left over the dusty ground, the grass blurring beneath, the wheel's edge soft at the right, and it lands exactly on Image 2: the arrows in flight low over the field, the blurred gilded wheel at the right; no face in focus. No arrow strikes anyone. Keep the painted style; no morphing, no text, no blood."
+      ,
+      "hold": null
+    },
+    {
+      "name": "clip-scene-5-word",
+      "file": "clip-scene-5-word",
+      "paintings": ["5-word"],
+      "lands": "transition-word",
+      "seconds": 9,
+      "references": [
+        { "image": "art/videos/drona-half-truth/scene-5-word.png" },
+        { "image": "art/videos/drona-half-truth/transitions/sheet-v1-panel-4.png" }
+      ],
+      "startFrame": "art/videos/drona-half-truth/scene-5-word.png",
+      "endFrame": "art/videos/drona-half-truth/transitions/sheet-v1-panel-4.png",
+      "intoTransition": "word",
+      "prompt": "Urged by Krishna and Bhima, Yudhishthira has said aloud that Ashvatthama is dead, adding the word elephant indistinctly. At that moment his chariot, which always rode four fingers' breadth above the earth, touches the ground. Far across the field Drona, white-haired in his bronze cuirass, stands in his halted golden car and has heard him. 0-1 s: exactly Image 1, same framing and pose. 1-6 s: Yudhishthira acts his shame: his hand presses harder over his mouth, his head bows, his eyes close, his shoulders sink and his other hand tightens on the chariot rail; the green shawl stirs. Lore (the source says it): the chariot settles the last small distance down by itself onto the earth with a heavy jolt, the great wheel's rim pressing into the dust, and a ring of dust springs up around it; after that the car stays exactly where it is and does not move. The fallen arrow lies in the dust in front and does not move. Far at the right Drona slowly turns his head toward Yudhishthira, his charioteer holds the reins, the two white horses stand halted and toss their heads, the banner flutters, a smoke column drifts on the horizon. Mouths stay still, no lip movement. The camera pulls back brisk and low from his face and the wheel, never stopping, the whole field opening around them. 6-9 s: grey-gold battle smoke rolls in across the lens and the camera turns into a fast low push through it over the churned earth, wheel ruts and the fallen arrow streaking under it, the smoke parting ahead on the faint gilded shape of a chariot standing still in the haze, and it lands exactly on Image 2; no face in focus. Keep the painted style; no morphing, no text."
+      ,
+      "hold": null
+    },
+    {
+      "name": "clip-scene-6-weapons",
+      "file": "clip-scene-6-weapons",
+      "paintings": ["6-weapons"],
+      "lands": "transition-weapons",
+      "seconds": 9,
+      "references": [
+        { "image": "art/videos/drona-half-truth/scene-6-weapons.png" },
+        { "image": "art/videos/drona-half-truth/transitions/sheet-v1-panel-5.png" }
+      ],
+      "startFrame": "art/videos/drona-half-truth/scene-6-weapons.png",
+      "endFrame": "art/videos/drona-half-truth/transitions/sheet-v1-panel-5.png",
+      "intoTransition": "weapons",
+      "prompt": "Grief-stricken, Drona has laid aside his bow and his weapons, called aloud his son's name, and sits on the terrace of his golden car in Yoga, eyes closed. Dhrishtadyumna, born to slay him, takes up a sword and leaps down from his own car at him, while Arjuna cries out to bring the preceptor alive. 0-1 s: exactly Image 1, same framing and pose. 1-6 s: the characters act the moment: Dhrishtadyumna, in black scale armour and crimson, springs through the air from his car toward Drona, the bright sword held high over his head in his raised hand, his black curls and crimson cloth streaming, and lands on his feet in the dust before Drona's car, the sword still raised high and not yet fallen; Arjuna, at the right in his own car, flings his arm out further toward them and leans forward, his bow in his other hand; Drona sits still and calm, breathing slowly, white locks lifting in the wind, his hands open on his knees; his bow and arrows lie on the car floor beside him and do not move. Both golden cars stand where they are and do not move. Behind, the spearmen surge forward and raise their spears, the banners snap, dust rolls between the cars. Mouths stay as painted, no lip movement. From 1 to 4 s the camera makes a short brisk arc of about 40 degrees across the confrontation, stopping before the faces turn far, then rises. 6-9 s: before the sword falls, the camera tilts up past the raised blade to the low round sun and lifts high over the silent field, the figures dropping away small and blurred, the bronze-gold light draining from the sky to a cold grey dusk, dust settling, banners hanging limp, and it lands exactly on Image 2; no face in focus. No blow lands, no blood, no wound. Keep the painted style; no morphing, no text."
+      ,
+      "hold": null
+    },
+    {
+      "name": "clip-scene-7-garb",
+      "file": "clip-scene-7-garb",
+      "paintings": ["7-garb"],
+      "lands": "take 1's first frame",
+      "seconds": 10,
+      "references": [
+        { "image": "art/videos/drona-half-truth/scene-7-garb.png" },
+        { "firstFrameOf": "clip-scene-1-hook-drona" }
+      ],
+      "startFrame": "art/videos/drona-half-truth/scene-7-garb.png",
+      "endFrame": null,
+      "intoTransition": null,
+      "prompt": "Long after the war, Yudhishthira calls himself sinful: he behaved falsely toward his preceptor, throwing off the garb of truth he was believed to wear. He remembers Drona asking him, of all others, to tell him truly. He sits alone on bare earth at dusk, bare-shouldered in a white dhoti, his green silk shawl cast in a heap on the ground beside his knee. 0-1 s: exactly Image 1, same framing and pose. 1-6 s: Yudhishthira acts the moment: his hand presses harder flat on his chest, his head bows under the weight of it, then he slowly lifts his face again and looks straight out at us, eyes wet, a tear running down his cheek, his chest rising and falling with heavy breaths, his other hand tightening on his knee. The green shawl lies on the ground exactly where it is and does not move except for its edge stirring in the wind. Dust drifts low across the bare earth, the pale sun sinks a little toward the dark horizon, the grey clouds drift. Mouth stays still, no lip movement. The camera pushes in brisk and steady toward his face, never stopping. 6-8 s: the push goes into his open wet eye until it fills the whole frame, and in it Drona's face appears, large. 8-10 s: the camera opens out and holds exactly on Image 2's framing: the old white-haired, white-bearded Drona in his bronze-scale cuirass and sacred thread, his face filling the upper frame, eyes fixed to the right, his open hand held out, white locks lifting in the wind. Keep the painted style; no morphing faces, no text."
+      ,
+      "hold": null
+    }
+  ]
+}

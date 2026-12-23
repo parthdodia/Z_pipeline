@@ -30,10 +30,13 @@ video.json (its "niche"), or --style:
   epic (Indian: a headline bar joining the letters, its line ends added here), carved (Egyptian, Greek),
   doom (the rest). A niche picks the font by the video's mythology with config `thumbnail.byMythology`
   ({"norse": "rune-doom", ..., "*": "doom"}); the mythology comes from --mythology, else the kit folder's
-  video.json "mythology", else the storyboard's score (assets/<slug>/music-<mythology>-...). The palette:
-  --palette, else config `thumbnail.palette`, else gold-silver:
-    gold-silver    gold big word, silver lines, blue glow, navy outline, shading and 16:9 panel
+  video.json "mythology", else the storyboard's score (assets/<slug>/music-<mythology>-...).
+  yatra        (owner, 2026-12-23) Yatra One (Google Fonts, SIL OFL; renderer/public/fonts/yatra-one): a bold brush
+               sans that reads fastest in the phone grid; any mythology. Same sizes and panel layout as epic.
+  The palette for the LoreScroll fonts and yatra: --palette, else config `thumbnail.palette`, else silver-bronze
+  (the default since 2026-12-23, owner; gold-silver before):
     silver-bronze  silver (marble) big word, bronze-gold lines, warm glow, warm brown outline and panel
+    gold-silver    gold big word, silver lines, blue glow, navy outline, shading and 16:9 panel
   Their 16:9 is the panel layout. Sizes are fixed per font (about 6 letters in the big word, 13 per line).
 Place and size (owner, 2026-12-18, set by dragging in Studio's thumbnail editor): --v-place / --w-place "x,y,size"
 put the text block's centre at x, y (shares of the picture) at size times the standard (0.4-2.0), for the vertical
@@ -55,6 +58,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 FONT = ROOT / "renderer" / "public" / "fonts" / "cinzel" / "Cinzel.ttf"
 GRIFFY = ROOT / "renderer" / "public" / "fonts" / "griffy" / "Griffy-Regular.ttf"
+YATRA = ROOT / "renderer" / "public" / "fonts" / "yatra-one" / "YatraOne-Regular.ttf"
+DEFAULT_PALETTE = "silver-bronze"   # owner, 2026-12-23 (gold-silver before)
 # high contrast at grid size: cream/white to yellow letters, thick near-black outline, no glow
 GOLD = ((255, 250, 225), (255, 216, 120))
 FIRE = ((255, 255, 255), (255, 205, 60))
@@ -100,7 +105,10 @@ STYLES = {
 }
 for _n, (_f, _v, _w, _x) in LORE_FONTS.items():
     STYLES[_n] = dict(font=LORE / _f, v=_v, w=_w, spacing=(0.0, 0.0), stroke_px=(8, 6), layout="panel", lore=True,
-                      **PALETTES["gold-silver"], **_x)
+                      **PALETTES[DEFAULT_PALETTE], **_x)
+# Yatra One (owner, 2026-12-23): epic's sizes and panel layout, coloured by the palette like the LoreScroll fonts
+STYLES["yatra"] = dict(font=YATRA, v=(190, 98, 82), w=(122, 64, 54), spacing=(0.0, 0.0), stroke_px=(8, 6),
+                       layout="panel", lore=True, **PALETTES[DEFAULT_PALETTE])
 
 
 def font(size: int, weight: int = 900, path: Path = FONT) -> ImageFont.FreeTypeFont:
@@ -457,14 +465,14 @@ def pick_style(out: Path, asked: str | None, mythology: str | None = None) -> st
 
 
 def pick_palette(out: Path, asked: str | None) -> str:
-    """--palette, else the niche config's thumbnail.palette, else gold-silver."""
+    """--palette, else the niche config's thumbnail.palette, else DEFAULT_PALETTE (silver-bronze)."""
     if asked:
         return asked
     try:
         niche = json.loads((out / "video.json").read_text(encoding="utf-8")).get("niche")
-        return json.loads((ROOT / "niches" / niche / "config.json").read_text(encoding="utf-8")).get("thumbnail", {}).get("palette", "gold-silver")
+        return json.loads((ROOT / "niches" / niche / "config.json").read_text(encoding="utf-8")).get("thumbnail", {}).get("palette", DEFAULT_PALETTE)
     except Exception:
-        return "gold-silver"
+        return DEFAULT_PALETTE
 
 
 def keep_old(p: Path) -> None:
@@ -499,7 +507,7 @@ def main() -> None:
     ap.add_argument("--style", choices=sorted(STYLES), default=None,
                     help="override the niche config's thumbnail.style")
     ap.add_argument("--palette", choices=sorted(PALETTES), default=None,
-                    help="LoreScroll fonts' colours (default: config thumbnail.palette, else gold-silver)")
+                    help="LoreScroll fonts' colours (default: config thumbnail.palette, else silver-bronze)")
     ap.add_argument("--mythology", default=None,
                     help="the video's mythology, for config thumbnail.byMythology (default: from its storyboard's score)")
     ap.add_argument("--mark", default=None, help="series mark text (default: config thumbnail.mark.text)")

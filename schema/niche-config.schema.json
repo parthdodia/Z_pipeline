@@ -173,8 +173,8 @@
             "max": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 4,
-              "description": "At most this many a video (4)."
+              "maximum": 6,
+              "description": "At most this many a video (6 with anywhere, one per sheet panel; 4 before)."
             },
             "sec": {
               "type": "number",
@@ -191,6 +191,26 @@
             "sheetCredits": {
               "type": "number",
               "description": "Credits for the 6-panel sheet, for the estimate (22)."
+            },
+            "anywhere": {
+              "type": "boolean",
+              "description": "Part L (owner, 2026-12-22): transitions may sit between any two paintings; every painting gets its own Vivix image2video clip from its painting to the next painting or to a transition's sheet panel (a chain of exact frames). Off: transitions only between two-painting takes."
+            },
+            "minGapSec": {
+              "type": "number",
+              "description": "Part L: seconds at least between the starts of two transitions (4)."
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "over",
+                "pause"
+              ],
+              "description": "Part L: the default for a new transition: over (plays over the narration, the default) or pause (the narration stops for sec)."
+            },
+            "clipCreditsPerSec": {
+              "type": "number",
+              "description": "Part L: credits a second for a painting's own image2video clip, for the estimate (5)."
             }
           }
         },
@@ -336,8 +356,61 @@
                 "description": "Planned before location sheets (owner, 2026-12-21)."
               },
               "transitions": {
-                "type": "null",
-                "description": "Made before quick transitions (owner, 2026-12-21)."
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md; mahabharata): after gate 2 a shot plan makes each hand-over continuous or quick; quick ones are 5 s Vivix image2video clips (a cropped panel of one 6-panel transition sheet as the start frame, the next take's first frame as the end frame) played at 2x as a pause between scenes, cut in. The words never change.",
+                    "properties": {
+                      "max": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 6,
+                        "description": "At most this many a video (6 with anywhere, one per sheet panel; 4 before)."
+                      },
+                      "sec": {
+                        "type": "number",
+                        "description": "Seconds each plays on screen (2.5)."
+                      },
+                      "rate": {
+                        "type": "number",
+                        "description": "Playback speed (2)."
+                      },
+                      "clipCredits": {
+                        "type": "number",
+                        "description": "Credits for one 5 s clip, for the estimate (25)."
+                      },
+                      "sheetCredits": {
+                        "type": "number",
+                        "description": "Credits for the 6-panel sheet, for the estimate (22)."
+                      },
+                      "anywhere": {
+                        "type": "boolean",
+                        "description": "Part L (owner, 2026-12-22): transitions may sit between any two paintings; every painting gets its own Vivix image2video clip from its painting to the next painting or to a transition's sheet panel (a chain of exact frames). Off: transitions only between two-painting takes."
+                      },
+                      "minGapSec": {
+                        "type": "number",
+                        "description": "Part L: seconds at least between the starts of two transitions (4)."
+                      },
+                      "mode": {
+                        "type": "string",
+                        "enum": [
+                          "over",
+                          "pause"
+                        ],
+                        "description": "Part L: the default for a new transition: over (plays over the narration, the default) or pause (the narration stops for sec)."
+                      },
+                      "clipCreditsPerSec": {
+                        "type": "number",
+                        "description": "Part L: credits a second for a painting's own image2video clip, for the estimate (5)."
+                      }
+                    }
+                  }
+                ],
+                "description": "null: made before quick transitions (owner, 2026-12-21); an object: this video keeps older transition settings (eklavya-thumb keeps the pre-part-L ones, owner 2026-12-22)."
               }
             }
           }
@@ -373,7 +446,7 @@
             },
             "maxTotalSec": {
               "type": "number",
-              "description": "The whole video, narration plus transitions, at most (60)."
+              "description": "The whole video, narration plus transitions, at most (mahabharata: 65, owner 2026-12-22; the narration keeps its own cap)."
             },
             "longCut": {
               "type": "object",
@@ -809,9 +882,10 @@
             "rune-doom",
             "epic",
             "carved",
-            "doom"
+            "doom",
+            "yatra"
           ],
-          "description": "cinzel-gold: Cinzel, white-to-yellow big word, gold lines. griffy-fire: Griffy, fire-gradient big word with a glow, cream lines, 16:9 text on a dark panel. rune, rune-doom, epic, carved, doom: the LoreScroll fonts (owner, 2026-12-17), coloured by thumbnail.palette."
+          "description": "cinzel-gold: Cinzel, white-to-yellow big word, gold lines. griffy-fire: Griffy, fire-gradient big word with a glow, cream lines, 16:9 text on a dark panel. rune, rune-doom, epic, carved, doom: the LoreScroll fonts (owner, 2026-12-17), coloured by thumbnail.palette. yatra: Yatra One (Google Fonts, SIL OFL; owner, 2026-12-23), the clearest at small size, coloured by thumbnail.palette."
         },
         "byMythology": {
           "type": "object",
@@ -824,7 +898,8 @@
               "rune-doom",
               "epic",
               "carved",
-              "doom"
+              "doom",
+              "yatra"
             ]
           }
         },
@@ -833,7 +908,7 @@
             "gold-silver",
             "silver-bronze"
           ],
-          "description": "The LoreScroll fonts' colours (owner, 2026-12-17): gold-silver (gold word, silver lines, blue glow, navy panel; the default) or silver-bronze (silver word, bronze-gold lines, warm glow)."
+          "description": "The LoreScroll fonts' colours (owner, 2026-12-17): silver-bronze (silver word, bronze-gold lines, warm glow; the default since 2026-12-23) or gold-silver (gold word, silver lines, blue glow, navy panel). Also colours yatra."
         }
       }
     },

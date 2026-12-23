@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-23",
+  "names": {
+    "Chakravyuha": {
+      "say": "CHUK-ruv-yoo",
+      "ipa": "/t͡ʃək.ɾəʋ.juːɦ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit cakravyūha ('wheel formation'); Wiktionary's Standard Hindi entry gives /t͡ʃək.ɾəʋ.juːɦ/ (the final short a is dropped, a light breath ends it), and Wikipedia's article gives no pronunciation, so only one source for the sound; the respelling follows that IPA and leaves out the faint final breath.",
+      "sources": [
+        {"title": "Wiktionary: चक्रव्यूह (Hindi pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%B9"},
+        {"title": "Wikipedia: Chakravyuha (no pronunciation given)", "url": "https://en.wikipedia.org/wiki/Chakravyuha"}
+      ]
+    },
+    "Arjuna": {
+      "say": "UR-jun",
+      "ipa": "/əɾ.d͡ʒʊn/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Arjuna; Wiktionary's Standard Hindi entry gives /əɾ.d͡ʒʊn/ (two syllables, final a silent), while Dictionary.com's English entry keeps a third syllable (AHR-juh-nuh or UHR-joo-nuh), so the sources agree on the first two syllables but differ on the ending and the first vowel; the respelling follows the Hindi form.",
+      "sources": [
+        {"title": "Wiktionary: अर्जुन (Hindi, Sanskrit and Marathi pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%9C%E0%A5%81%E0%A4%A8"},
+        {"title": "Dictionary.com: Arjuna", "url": "https://www.dictionary.com/browse/arjuna"}
+      ]
+    },
+    "Jayadratha": {
+      "say": "juh-yuh-drut",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Sanskrit Jayadratha ('victorious chariot', king of Sindhu); I found no dictionary or IPA entry for this name (Wikipedia's page gives only the romanization and Wiktionary has no page), so the respelling is built from the Hindi spelling rules (final short a silent, ratha said 'rut') and needs the owner's ear.",
+      "sources": [
+        {"title": "Wikipedia: Jayadratha (romanization only, no pronunciation)", "url": "https://en.wikipedia.org/wiki/Jayadratha"}
+      ]
+    },
+    "Mahadeva": {
+      "say": "muh-HAA-dayv",
+      "ipa": "/mə.ɦɑː.d̪eːʋ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Mahādeva ('great god', a name of Shiva); Wiktionary gives Hindi Mahadev /mə.ɦɑː.d̪eːʋ/ (final a dropped) and Classical Sanskrit /mɐ.ɦɑː.d̪eː.ʋɐ/, while Dictionary.com and Wikipedia's English forms (muh-HAH-DAY-vuh) keep the final vowel and put stress differently, so the segments agree but the ending and stress differ; the respelling follows the Hindi form.",
+      "sources": [
+        {"title": "Wiktionary: महादेव (Hindi, Marathi and Sanskrit pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5"},
+        {"title": "Dictionary.com: Mahadeva", "url": "https://www.dictionary.com/browse/mahadeva"},
+        {"title": "Wikipedia: Shiva (Mahadeva given as /məˈhɑː ˈdeɪvə/)", "url": "https://en.wikipedia.org/wiki/Shiva"}
+      ]
+    },
+    "Pandava": {
+      "say": "PAAN-duv",
+      "ipa": "/pɑːɳ.ɖəʋ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Pāṇḍava ('son of Pandu'); Wiktionary's Standard Hindi entry gives /pɑːɳ.ɖəʋ/ (final a silent, retroflex n and d), whereas Dictionary.com's English entry for the plural is PUHN-duh-vuhz, so the English and Hindi forms differ in the first vowel and the ending; the respelling follows the Hindi form.",
+      "sources": [
+        {"title": "Wiktionary: पांडव (Hindi and Marathi pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%82%E0%A4%A1%E0%A4%B5"},
+        {"title": "Dictionary.com: Pandavas", "url": "https://www.dictionary.com/browse/pandavas"}
+      ]
+    },
+    "Duhsasana": {
+      "say": "duh-SHAA-sun",
+      "ipa": "/d̪uh.ɕɑː.sɐ.nɐ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Duḥśāsana ('hard to rule'), also spelled Duhshasana or Dushasana; Wiktionary's Classical Sanskrit entry gives /d̪uh.ɕɑː.sɐ.nɐ/ (the sh is śa, and the visarga gives a soft h), and Wikipedia and Wisdomlib give only spellings, so one source for the sound; the final a is dropped in the respelling as in Hindi.",
+      "sources": [
+        {"title": "Wiktionary: दुःशासन (Sanskrit pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%81%E0%A4%83%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A4%A8"},
+        {"title": "Wikipedia: Duhshasana (romanization only, no pronunciation)", "url": "https://en.wikipedia.org/wiki/Duhshasana"}
+      ]
+    }
+  }
+}

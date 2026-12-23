@@ -373,8 +373,15 @@ export function takesOf(F) {
   if (F?.camera !== "one-take" || !F?.takes) return null;
   // hard cuts (owner, 2026-12-19; docs/prd-mahabharata-niche.md section B): only niches with format.hardCuts
   const hardCuts = Array.isArray(F.hardCuts) && F.hardCuts.length ? F.hardCuts : null;
+  // part L (owner, 2026-12-22; docs/prd-quick-transitions.md): transitions anywhere make every painting its own clip,
+  // a Vivix image2video clip from its painting to the next painting or to a transition's sheet panel (a chain)
+  if (F.transitions?.anywhere) return { model: "vivix-w1", resolution: "720p", seconds: 15, ...F.takes, mode: "image2video", paintings: 1, chain: true,
+    creditsPerSec: F.transitions.clipCreditsPerSec ?? 5, credits: 8 * (F.transitions.clipCreditsPerSec ?? 5), hardCuts };
   return { model: "vivix-w1", mode: "element2video", resolution: "720p", paintings: 2, seconds: 15, credits: 90, ...F.takes, hardCuts };
 }
+
+/** Part L: a transition that stops the narration (a pause; the default for entries made before part L) or plays over it. */
+export const isPauseTransition = (t) => t?.mode !== "over";
 
 /**
  * The plan's paintings grouped into takes, in order: each take covers `paintings` plan ids (the last one may

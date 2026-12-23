@@ -1,0 +1,461 @@
+{
+ "about": "DRAFT (owner, 2026-12-23): a reusable ElevenLabs music library, to use up the plan's remaining credits before the reset (2027-01-21 00:50 UTC). Not approved and not generated: the owner says when to start. 7 mythologies x 8 moods, 2 takes each, 70 s instrumentals made like a video's music (eleven_music_v2_5) and looped at a video's length with scripts/music/eleven_loop.py when used. Any video may pick a bed instead of making its own music.",
+ "model": "eleven_music_v2_5",
+ "status": "draft: waiting for the owner's go-ahead",
+ "creditsNote": "About 525 credits a take (1,050 for two, from the ledger: Eklavya, Karna, Drona). Check the price before starting.",
+ "estimate": {
+  "beds": 56,
+  "takes": 112,
+  "credits": 58800
+ },
+ "beds": [
+  {
+   "id": "hindu-somber",
+   "mythology": "hindu",
+   "mood": "somber",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Indian classical-cinematic: low tanpura drone, bansuri flute, sarangi, sitar, santoor, soft tabla and pakhawaj, low strings. Somber and grieving, slow around 60 bpm, minor mode, sparse and aching. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "hindu-tense",
+   "mythology": "hindu",
+   "mood": "tense",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Indian classical-cinematic: low tanpura drone, bansuri flute, sarangi, sitar, santoor, soft tabla and pakhawaj, low strings. Tense and full of dread, slow pulse around 70 bpm, dissonant low drones, restrained percussion. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "hindu-epic",
+   "mythology": "hindu",
+   "mood": "epic",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Indian classical-cinematic: low tanpura drone, bansuri flute, sarangi, sitar, santoor, soft tabla and pakhawaj, low strings. Epic and driving, around 90 bpm, building war drums and full low end, heroic but held back under a narrator. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "hindu-mystical",
+   "mythology": "hindu",
+   "mood": "mystical",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Indian classical-cinematic: low tanpura drone, bansuri flute, sarangi, sitar, santoor, soft tabla and pakhawaj, low strings. Mystical and full of wonder, floating around 65 bpm, shimmering textures, sacred and calm. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "hindu-triumphant",
+   "mythology": "hindu",
+   "mood": "triumphant",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Indian classical-cinematic: low tanpura drone, bansuri flute, sarangi, sitar, santoor, soft tabla and pakhawaj, low strings. Triumphant and resolving, around 80 bpm, warm major mode, rising and hopeful. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "hindu-eerie",
+   "mythology": "hindu",
+   "mood": "eerie",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Indian classical-cinematic: low tanpura drone, bansuri flute, sarangi, sitar, santoor, soft tabla and pakhawaj, low strings. Eerie and uncanny, very slow around 55 bpm, hollow drones, sparse strange textures, unresolved. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "hindu-tender",
+   "mythology": "hindu",
+   "mood": "tender",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Indian classical-cinematic: low tanpura drone, bansuri flute, sarangi, sitar, santoor, soft tabla and pakhawaj, low strings. Tender and intimate, around 66 bpm, gentle and warm, a quiet melody over soft drones. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "hindu-battle",
+   "mythology": "hindu",
+   "mood": "battle",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Indian classical-cinematic: low tanpura drone, bansuri flute, sarangi, sitar, santoor, soft tabla and pakhawaj, low strings. Fierce and urgent, around 110 bpm, pounding drums and driving low strings, relentless but leaving room for a voice. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "greek-somber",
+   "mythology": "greek",
+   "mood": "somber",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Greek cinematic: lyre and kithara, aulos-like reed, frame drum, low strings and brass. Somber and grieving, slow around 60 bpm, minor mode, sparse and aching. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "greek-tense",
+   "mythology": "greek",
+   "mood": "tense",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Greek cinematic: lyre and kithara, aulos-like reed, frame drum, low strings and brass. Tense and full of dread, slow pulse around 70 bpm, dissonant low drones, restrained percussion. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "greek-epic",
+   "mythology": "greek",
+   "mood": "epic",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Greek cinematic: lyre and kithara, aulos-like reed, frame drum, low strings and brass. Epic and driving, around 90 bpm, building war drums and full low end, heroic but held back under a narrator. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "greek-mystical",
+   "mythology": "greek",
+   "mood": "mystical",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Greek cinematic: lyre and kithara, aulos-like reed, frame drum, low strings and brass. Mystical and full of wonder, floating around 65 bpm, shimmering textures, sacred and calm. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "greek-triumphant",
+   "mythology": "greek",
+   "mood": "triumphant",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Greek cinematic: lyre and kithara, aulos-like reed, frame drum, low strings and brass. Triumphant and resolving, around 80 bpm, warm major mode, rising and hopeful. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "greek-eerie",
+   "mythology": "greek",
+   "mood": "eerie",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Greek cinematic: lyre and kithara, aulos-like reed, frame drum, low strings and brass. Eerie and uncanny, very slow around 55 bpm, hollow drones, sparse strange textures, unresolved. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "greek-tender",
+   "mythology": "greek",
+   "mood": "tender",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Greek cinematic: lyre and kithara, aulos-like reed, frame drum, low strings and brass. Tender and intimate, around 66 bpm, gentle and warm, a quiet melody over soft drones. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "greek-battle",
+   "mythology": "greek",
+   "mood": "battle",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Greek cinematic: lyre and kithara, aulos-like reed, frame drum, low strings and brass. Fierce and urgent, around 110 bpm, pounding drums and driving low strings, relentless but leaving room for a voice. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "norse-somber",
+   "mythology": "norse",
+   "mood": "somber",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Nordic folk-cinematic: tagelharpa, hurdy-gurdy, nyckelharpa, deep frame drums, low brass. Somber and grieving, slow around 60 bpm, minor mode, sparse and aching. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "norse-tense",
+   "mythology": "norse",
+   "mood": "tense",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Nordic folk-cinematic: tagelharpa, hurdy-gurdy, nyckelharpa, deep frame drums, low brass. Tense and full of dread, slow pulse around 70 bpm, dissonant low drones, restrained percussion. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "norse-epic",
+   "mythology": "norse",
+   "mood": "epic",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Nordic folk-cinematic: tagelharpa, hurdy-gurdy, nyckelharpa, deep frame drums, low brass. Epic and driving, around 90 bpm, building war drums and full low end, heroic but held back under a narrator. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "norse-mystical",
+   "mythology": "norse",
+   "mood": "mystical",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Nordic folk-cinematic: tagelharpa, hurdy-gurdy, nyckelharpa, deep frame drums, low brass. Mystical and full of wonder, floating around 65 bpm, shimmering textures, sacred and calm. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "norse-triumphant",
+   "mythology": "norse",
+   "mood": "triumphant",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Nordic folk-cinematic: tagelharpa, hurdy-gurdy, nyckelharpa, deep frame drums, low brass. Triumphant and resolving, around 80 bpm, warm major mode, rising and hopeful. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "norse-eerie",
+   "mythology": "norse",
+   "mood": "eerie",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Nordic folk-cinematic: tagelharpa, hurdy-gurdy, nyckelharpa, deep frame drums, low brass. Eerie and uncanny, very slow around 55 bpm, hollow drones, sparse strange textures, unresolved. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "norse-tender",
+   "mythology": "norse",
+   "mood": "tender",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Nordic folk-cinematic: tagelharpa, hurdy-gurdy, nyckelharpa, deep frame drums, low brass. Tender and intimate, around 66 bpm, gentle and warm, a quiet melody over soft drones. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "norse-battle",
+   "mythology": "norse",
+   "mood": "battle",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Nordic folk-cinematic: tagelharpa, hurdy-gurdy, nyckelharpa, deep frame drums, low brass. Fierce and urgent, around 110 bpm, pounding drums and driving low strings, relentless but leaving room for a voice. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "egyptian-somber",
+   "mythology": "egyptian",
+   "mood": "somber",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Egyptian cinematic: oud, ney flute, harp, darbuka and frame drums, low drones. Somber and grieving, slow around 60 bpm, minor mode, sparse and aching. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "egyptian-tense",
+   "mythology": "egyptian",
+   "mood": "tense",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Egyptian cinematic: oud, ney flute, harp, darbuka and frame drums, low drones. Tense and full of dread, slow pulse around 70 bpm, dissonant low drones, restrained percussion. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "egyptian-epic",
+   "mythology": "egyptian",
+   "mood": "epic",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Egyptian cinematic: oud, ney flute, harp, darbuka and frame drums, low drones. Epic and driving, around 90 bpm, building war drums and full low end, heroic but held back under a narrator. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "egyptian-mystical",
+   "mythology": "egyptian",
+   "mood": "mystical",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Egyptian cinematic: oud, ney flute, harp, darbuka and frame drums, low drones. Mystical and full of wonder, floating around 65 bpm, shimmering textures, sacred and calm. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "egyptian-triumphant",
+   "mythology": "egyptian",
+   "mood": "triumphant",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Egyptian cinematic: oud, ney flute, harp, darbuka and frame drums, low drones. Triumphant and resolving, around 80 bpm, warm major mode, rising and hopeful. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "egyptian-eerie",
+   "mythology": "egyptian",
+   "mood": "eerie",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Egyptian cinematic: oud, ney flute, harp, darbuka and frame drums, low drones. Eerie and uncanny, very slow around 55 bpm, hollow drones, sparse strange textures, unresolved. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "egyptian-tender",
+   "mythology": "egyptian",
+   "mood": "tender",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Egyptian cinematic: oud, ney flute, harp, darbuka and frame drums, low drones. Tender and intimate, around 66 bpm, gentle and warm, a quiet melody over soft drones. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "egyptian-battle",
+   "mythology": "egyptian",
+   "mood": "battle",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: ancient Egyptian cinematic: oud, ney flute, harp, darbuka and frame drums, low drones. Fierce and urgent, around 110 bpm, pounding drums and driving low strings, relentless but leaving room for a voice. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "slavic-somber",
+   "mythology": "slavic",
+   "mood": "somber",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Slavic folk-cinematic: gusli, domra, low strings, frame drum, deep drones. Somber and grieving, slow around 60 bpm, minor mode, sparse and aching. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "slavic-tense",
+   "mythology": "slavic",
+   "mood": "tense",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Slavic folk-cinematic: gusli, domra, low strings, frame drum, deep drones. Tense and full of dread, slow pulse around 70 bpm, dissonant low drones, restrained percussion. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "slavic-epic",
+   "mythology": "slavic",
+   "mood": "epic",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Slavic folk-cinematic: gusli, domra, low strings, frame drum, deep drones. Epic and driving, around 90 bpm, building war drums and full low end, heroic but held back under a narrator. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "slavic-mystical",
+   "mythology": "slavic",
+   "mood": "mystical",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Slavic folk-cinematic: gusli, domra, low strings, frame drum, deep drones. Mystical and full of wonder, floating around 65 bpm, shimmering textures, sacred and calm. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "slavic-triumphant",
+   "mythology": "slavic",
+   "mood": "triumphant",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Slavic folk-cinematic: gusli, domra, low strings, frame drum, deep drones. Triumphant and resolving, around 80 bpm, warm major mode, rising and hopeful. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "slavic-eerie",
+   "mythology": "slavic",
+   "mood": "eerie",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Slavic folk-cinematic: gusli, domra, low strings, frame drum, deep drones. Eerie and uncanny, very slow around 55 bpm, hollow drones, sparse strange textures, unresolved. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "slavic-tender",
+   "mythology": "slavic",
+   "mood": "tender",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Slavic folk-cinematic: gusli, domra, low strings, frame drum, deep drones. Tender and intimate, around 66 bpm, gentle and warm, a quiet melody over soft drones. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "slavic-battle",
+   "mythology": "slavic",
+   "mood": "battle",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Slavic folk-cinematic: gusli, domra, low strings, frame drum, deep drones. Fierce and urgent, around 110 bpm, pounding drums and driving low strings, relentless but leaving room for a voice. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "celtic-somber",
+   "mythology": "celtic",
+   "mood": "somber",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Celtic cinematic: harp, low whistle, uilleann pipes, bodhran, fiddle. Somber and grieving, slow around 60 bpm, minor mode, sparse and aching. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "celtic-tense",
+   "mythology": "celtic",
+   "mood": "tense",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Celtic cinematic: harp, low whistle, uilleann pipes, bodhran, fiddle. Tense and full of dread, slow pulse around 70 bpm, dissonant low drones, restrained percussion. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "celtic-epic",
+   "mythology": "celtic",
+   "mood": "epic",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Celtic cinematic: harp, low whistle, uilleann pipes, bodhran, fiddle. Epic and driving, around 90 bpm, building war drums and full low end, heroic but held back under a narrator. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "celtic-mystical",
+   "mythology": "celtic",
+   "mood": "mystical",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Celtic cinematic: harp, low whistle, uilleann pipes, bodhran, fiddle. Mystical and full of wonder, floating around 65 bpm, shimmering textures, sacred and calm. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "celtic-triumphant",
+   "mythology": "celtic",
+   "mood": "triumphant",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Celtic cinematic: harp, low whistle, uilleann pipes, bodhran, fiddle. Triumphant and resolving, around 80 bpm, warm major mode, rising and hopeful. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "celtic-eerie",
+   "mythology": "celtic",
+   "mood": "eerie",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Celtic cinematic: harp, low whistle, uilleann pipes, bodhran, fiddle. Eerie and uncanny, very slow around 55 bpm, hollow drones, sparse strange textures, unresolved. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "celtic-tender",
+   "mythology": "celtic",
+   "mood": "tender",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Celtic cinematic: harp, low whistle, uilleann pipes, bodhran, fiddle. Tender and intimate, around 66 bpm, gentle and warm, a quiet melody over soft drones. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "celtic-battle",
+   "mythology": "celtic",
+   "mood": "battle",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Celtic cinematic: harp, low whistle, uilleann pipes, bodhran, fiddle. Fierce and urgent, around 110 bpm, pounding drums and driving low strings, relentless but leaving room for a voice. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "japanese-somber",
+   "mythology": "japanese",
+   "mood": "somber",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Japanese traditional-cinematic: shakuhachi, koto, shamisen, biwa, taiko. Somber and grieving, slow around 60 bpm, minor mode, sparse and aching. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "japanese-tense",
+   "mythology": "japanese",
+   "mood": "tense",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Japanese traditional-cinematic: shakuhachi, koto, shamisen, biwa, taiko. Tense and full of dread, slow pulse around 70 bpm, dissonant low drones, restrained percussion. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "japanese-epic",
+   "mythology": "japanese",
+   "mood": "epic",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Japanese traditional-cinematic: shakuhachi, koto, shamisen, biwa, taiko. Epic and driving, around 90 bpm, building war drums and full low end, heroic but held back under a narrator. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "japanese-mystical",
+   "mythology": "japanese",
+   "mood": "mystical",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Japanese traditional-cinematic: shakuhachi, koto, shamisen, biwa, taiko. Mystical and full of wonder, floating around 65 bpm, shimmering textures, sacred and calm. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "japanese-triumphant",
+   "mythology": "japanese",
+   "mood": "triumphant",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Japanese traditional-cinematic: shakuhachi, koto, shamisen, biwa, taiko. Triumphant and resolving, around 80 bpm, warm major mode, rising and hopeful. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "japanese-eerie",
+   "mythology": "japanese",
+   "mood": "eerie",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Japanese traditional-cinematic: shakuhachi, koto, shamisen, biwa, taiko. Eerie and uncanny, very slow around 55 bpm, hollow drones, sparse strange textures, unresolved. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "japanese-tender",
+   "mythology": "japanese",
+   "mood": "tender",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Japanese traditional-cinematic: shakuhachi, koto, shamisen, biwa, taiko. Tender and intimate, around 66 bpm, gentle and warm, a quiet melody over soft drones. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  },
+  {
+   "id": "japanese-battle",
+   "mythology": "japanese",
+   "mood": "battle",
+   "takes": 2,
+   "seconds": 70,
+   "prompt": "Instrumental, no vocals: Japanese traditional-cinematic: shakuhachi, koto, shamisen, biwa, taiko. Fierce and urgent, around 110 bpm, pounding drums and driving low strings, relentless but leaving room for a voice. Slow and restrained so it sits under a narrator, continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, a loose arc only so it loops cleanly."
+  }
+ ]
+}

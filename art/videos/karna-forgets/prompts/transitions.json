@@ -1,0 +1,79 @@
+{
+  "made": "2026-12-22T22:06:00Z",
+  "board": true,
+  "settings": {
+    "sheet": {
+      "model": "gpt-image-2-5-flare",
+      "mode": "image2image",
+      "aspectRatio": "4:5",
+      "resolution": "4k",
+      "quality": "medium"
+    },
+    "clip": {
+      "model": "vivix-w1",
+      "mode": "image2video",
+      "seconds": 5,
+      "resolution": "720p",
+      "aspectRatio": "9:16"
+    }
+  },
+  "sheet": {
+    "prompt": "One single image: a storyboard sheet of six tall 9:16 panels in a 3 x 2 grid (three across, two rows), separated by thin solid black gutters, no text, no numbers, no captions, no borders other than the black gutters. Every panel is painted in exactly the style of the reference painting: a warm hand-painted Indian epic illustration, soft painterly brushwork, bronze-gold late-afternoon light, dust haze, ochre, umber and sand tones with dusty blue distances. Every panel is the opening frame of a fast camera move, so it has a sense of motion (soft directional motion blur at the edges), and no panel has a face in focus, no hands, no blood, no wounds. Panel 1 (top left): a low view across a sea-coast at golden afternoon: wet sand shining, a line of white surf rolling in from a grey-gold sea, thin sea mist drifting low; at the far right, small and soft, a leaf-thatched hut with a thread of smoke and green coastal hills rising toward a high wooded ridge; no figures in focus; the camera is starting to lift. Panel 2 (top middle): a close, low view of the packed pale earth of a mountain hermitage terrace: a few fallen dry leaves, low gold sun flaring through tall pale-trunked trees, and warm dust starting to rise and roll toward the lens until it fills the lower half of the frame; no figures. Panel 3 (top right): the open dusty battlefield of Kurukshetra seen from waist height: a single bright streak of a golden arrow in flight crossing the frame from right to left over the cracked dry ground, motion-blurred, dust rolling behind it; far away and out of focus a war banner and the dim shape of a chariot; no figures in focus. Panel 4 (bottom left): the same arrow much closer: its dark shaft and bright head streaking across the lens left to right as a blur, the dusty plain and gold sky smeared behind it; no figures. Panel 5 (bottom middle): a high view over the dry battlefield plain: wheel ruts and cracks running away, a thin bright streak of an arrow in flight far below, dust haze and banners small at the edges; no figures in focus. Panel 6 (bottom right): the low hearth of a leaf-thatched hut in a mountain hermitage, its grey-white smoke thickening and swirling toward the lens in gold backlight until it fills most of the frame, pale tree trunks dim behind; no figures.",
+    "references": [
+      {
+        "image": "art/videos/karna-forgets/scene-7-heave.png"
+      }
+    ],
+    "file": "art/videos/karna-forgets/transitions/sheet-v1.png"
+  },
+  "transitions": [
+    {
+      "name": "transition-cow",
+      "after": "cow",
+      "next": "worm",
+      "kind": "crane-lift",
+      "options": [
+        1
+      ],
+      "panel": "art/videos/karna-forgets/transitions/sheet-v1-panel-1.png",
+      "endFrame": "art/videos/karna-forgets/transitions/end-cow.png",
+      "motion": "the camera lifts off the surf and the wet sand, rising along the coast and over the hills toward a high wooded mountain ridge, sea mist drifting under it; no faces, no figure in focus",
+      "reason": "a jump in place: from the sea-coast curse back to Rama's asylum on the Mahendra mountains (12.2.7); it covers the curse's last words, 'the earth will swallow your wheel'",
+      "sfx": "wind-2",
+      "prompt": "On a lonely sea-coast near his teacher's hermitage, Karna has just killed a Brahmana's cow by accident, and the old Brahmana has cursed him in wrath: when he fights his foe, the earth will swallow the wheel of his car. Karna returns to Parashurama on the Mahendra mountains carrying the curse, his secret still kept. The mood is dread and a long climb back. Start on the low view of the shining wet sand, white surf rolling in and sea mist drifting; the camera rises fast and never stops, lifting along the coast, over the green hills and up a high wooded ridge, the mist sliding beneath, the light warming to bronze gold. It crests the ridge and settles into the wide hermitage terrace: a leaf-thatched hut with a thread of hearth smoke, tall pale-trunked trees, blue mountains falling away, and on a flat grey rock slab young Karna in a cream dhoti and white sacred thread sitting upright, his old teacher Parashurama, grey-bearded in a tan bark wrap and ochre shawl, asleep across his lap with his eyes shut, lying completely still apart from slow breathing. Only surf, mist, leaves and smoke move on their own; nothing floats; no new action, no hands or wounds in close-up."
+    },
+    {
+      "name": "transition-curse",
+      "after": "curse",
+      "next": "heave",
+      "kind": "dust-surge",
+      "options": [
+        2,
+        6
+      ],
+      "panel": "art/videos/karna-forgets/transitions/sheet-v1-panel-2.png",
+      "endFrame": "art/videos/karna-forgets/transitions/end-curse.png",
+      "motion": "the camera drops to the hermitage earth and pushes through rising dust until it fills the frame, then the dust thins into the war dust over the wide dry plain of Kurukshetra; no faces, no figure in focus",
+      "reason": "years pass: from Parashurama's curse at the hermitage to the day it comes due at the last fight (8.90.27); it covers the curse's last words, 'you will forget the weapon'",
+      "sfx": "whoosh-2",
+      "prompt": "At the Mahendra hermitage Parashurama, smiling though filled with wrath, has just cursed Karna for his lie: when he faces a warrior equal to himself, the Brahma weapon will not stay in his memory. Years later that day comes on the battlefield of Kurukshetra, where Karna's chariot wheel is sinking into the earth as he faces Arjuna. The mood is a doom arriving. Start on the low view of the packed hermitage earth in gold backlight, dry leaves lying still, dust beginning to rise; the camera pushes fast and low into the dust until warm haze fills the whole frame, keeps travelling through it without stopping, and the haze thins into the war dust over a wide dry plain. It lands on the battlefield: in the foreground Karna, bare-chested in a turmeric-ochre battle cloth and black belt, bent at the rim of his sunken chariot wheel, face turned up toward the right; behind at the right, on their chariot with white horses, Arjuna in a bronze-scale cuirass with his bow raised and blue-skinned Krishna at the reins, his arm out; banners snapping, dust rolling. Only dust, leaves and cloth move on their own; nothing floats; no new action, no hands or wounds in close-up."
+    },
+    {
+      "name": "transition-heave",
+      "after": "heave",
+      "next": "payoff",
+      "kind": "object-flight",
+      "options": [
+        3,
+        4,
+        5
+      ],
+      "panel": "art/videos/karna-forgets/transitions/sheet-v1-panel-3.png",
+      "endFrame": "art/videos/karna-forgets/transitions/end-heave.png",
+      "motion": "the camera whips with the loosed Anjalika arrow as its bright streak crosses the open dusty field, then swings down past it onto the cracked earth round the sunken wheel; no faces, no figure in focus, no blow lands",
+      "reason": "the arrow's flight carries us from Arjuna's shot to the swallowed wheel, the payoff (8.91.8-8.91.15); it covers 'Arjuna's arrow takes his head'",
+      "sfx": "arrow-whoosh-3",
+      "prompt": "On the battlefield of Kurukshetra Karna has leapt down to heave at his sunken chariot wheel and begged Arjuna to wait, but urged by Krishna, Arjuna has loosed the Anjalika arrow. The story now turns back to the moment both curses came due: the wheel swallowed by the earth, the great weapon gone from Karna's memory. The mood is the blow falling and the reckoning. Start on the bright streak of the loosed arrow in flight over the open dusty ground, loosed by Arjuna's bow, flying straight as an arrow flies; the camera whips fast along with it, the plain smearing past, then swings down off its line before it reaches anyone, never stopping, into the dust and the cracked earth round the sunken wheel. No blow lands, nothing is cut, no one is struck. It lands on the next painting: at ground level the left wheel of Karna's chariot swallowed almost to the hub in cracked earth, dust and stones bursting, and Karna kneeling beside it in his turmeric-ochre battle cloth and black belt, a last thin golden mist rising and dissolving before him, his wide eyes full of dread turned to the right where Arjuna's chariot looms out of focus in the dust. Only the arrow, dust, stones, mist and cloth move; nothing floats; no hands or wounds in close-up."
+    }
+  ]
+}

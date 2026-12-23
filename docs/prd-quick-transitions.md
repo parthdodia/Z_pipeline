@@ -2,7 +2,10 @@
 
 **Status:** approved by the owner and built (2026-12-21). Eklavya is the pilot. Part J (the order for new videos)
 approved and built the same day; it replaces part A's timing (the shot plan moves into the scene plan) and the
-separate Plan / Make buttons for new videos.
+separate Plan / Make buttons for new videos. Part K (the transitions storyboard, owner 2026-12-22) approved and built
+the next day: it brings back the owner's review of the transitions after the scenes, before any clip is made.
+Part L (transitions anywhere, owner 2026-12-22) approved and built the same day: it replaces the fixed two-painting
+takes and the pause-only transitions for new Mahabharata videos (Eklavya keeps its own through `videoLimits`).
 
 **Where it came from:** the owner's idea on 2026-12-21, after Eklavya's takes were approved:
 - Vivix W1 is the cheapest video model and the account has credits to spare.
@@ -105,7 +108,7 @@ Rules:
 - The narration keeps today's rule: 45-55 s, measured on the take.
 - Quick transitions add up to **7.5 s**. The whole video must stay at most **60 s**, and Studio refuses a plan that
   would pass it.
-- Niche config: `format.retention.transitionsMaxSec: 7.5`, `format.retention.maxTotalSec: 60`. The length line on
+- Niche config: `format.retention.transitionsMaxSec: 7.5`, `format.retention.maxTotalSec: 60` (raised to 65 by the owner, 2026-12-22, only to make room for the transitions; the narration keeps its cap). The length line on
   the Storyboard card shows "narration X s + transitions Y s = Z s".
 - **More words** (up to the long cut's 138) remain a gate-1 decision for a new script. This PRD changes no word of
   any approved script.
@@ -180,6 +183,128 @@ panel pick). New videos decide the hand-overs **before any art** and make takes 
 - Sheet options: with 3 or fewer transitions, 2 panels each; with 4, 1 each and 2 spare alternatives.
 - If a take does not open exactly on its painting, the transition before it lands wrong too: the take check flags
   it, and a remake covers both.
+
+## K. The transitions storyboard (owner, 2026-12-22)
+The owner's original idea (2026-12-21) was to make the transition picture **after the scenes**, look at it, and only
+then decide where a transition goes and where the shot stays continuous. Part J moved that decision into the scene plan
+and painted the sheet inside the Make the clips run, so the owner first saw the transitions at gate 3, after the takes
+and clips were paid for. Part K puts the review back, between gate 2 and Make the clips. It is a review, not a gate:
+Make the clips still works without it (then it paints the sheet itself, as in part J).
+
+| Step | What happens | Waits for the owner? |
+|---|---|---|
+| 1-3 | Script, scene plan (suggests the quick hand-overs, counted in the length), sheets and paintings | Gates 1 and 2 |
+| 4. Transitions storyboard | The Clips card shows the video as a strip in playing order: each take's approved paintings, and at every join between two takes either **continuous** or a **quick transition** (its motion, reason, opening panel and landing painting). The loop stays continuous. | the owner looks; nothing blocks |
+| 4a. Switch a join | **Add a breath** / **Make continuous** on any join between takes. Studio writes the painting's `plan.handover` and the storyboard's `transitions` entry (`ui/tools/transition_sheet.mjs handover`, backup kept), then measures the length again from the recorded take (free). Refused over `format.transitions.max`, `retention.transitionsMaxSec` or `retention.maxTotalSec`, after the last scene, inside a take, or once the takes on either side are made. | no |
+| 4b. Make the transition storyboard | One art run (art model, about 22 credits): writes `prompts/transitions.json` for exactly the storyboard's quick transitions (`"board": true`), paints one 6-panel sheet of their opening frames with the approved paintings as references, crops it, sets its default panel pick and makes each end frame (the next take's approved painting). No clip is made. Run again after a switch adds a transition the sheet lacks. | no |
+| 4c. Review | The panels appear in the strip; the owner re-picks a panel or switches a join | no |
+| 5. Make the clips | The takes and transition clips together. With a finished board (every quick transition has a panel and a prompt) the take run keeps `prompts/transitions.json` as it is and the making run paints no sheet: only end frames and clips. The credit estimate then has no sheet line. | no |
+| 6 on | Gate 3 in playing order, Fill, transitions added, voice, joins: as part J | Gates 3-5 |
+
+- The joins are where one take ends and the next begins (takes are fixed runs of `format.takes.paintings`); a quick
+  transition is never put inside a take, so switching never changes how the paintings are grouped or how many takes
+  there are, and costs no extra take.
+- A switched-off transition keeps its prompt and panels in `prompts/transitions.json` under `dropped`; switching it on
+  again brings them back.
+- Length: total cap `retention.maxTotalSec` 65 s (owner, 2026-12-22, raised from 60 only to make room for the
+  transitions; the narration keeps its own cap).
+
+**Built:** `transition_sheet.mjs handover`; Studio command `transitions-handover` (then `measure`);
+`transitionsBoard` in `ui/server/files.mjs` (payload `transitions.board`); the storyboard variant of the
+`transitions` art run and `boardReady` in `ui/server/claude.mjs`; the `TransitionsBoard` strip on the Art card's
+Planned clips panel; the credit dialog drops the sheet once the board is made.
+
+## L. Transitions anywhere (owner, 2026-12-22) — approved and built
+**The owner's words:** the breathing transitions can happen anywhere. It is not a rule to make 15 s takes and put a
+transition only between two of them. The sheet has six panels, so use up to six, wherever they help, and shorten the
+scenes around them: p1-t1-p2-p3-t2-p4-t3-p5-p6-t4 is as valid as p1-p2-t1-p3-p4-t2. The start frame can be p1 and the
+end frame t1. They are there for dramatic effect: a camera move that changes the scene, a fast swoosh to another
+character. The whole video may run to 60-65 s if the transitions need it.
+
+### L1. Where
+- A transition can sit between **any two neighbouring paintings**, not only where a two-painting take ends. Never
+  inside the hook's first 2 s, never after the last painting (the loop stays continuous), and at least about 4 s
+  apart, so each painting is seen with its words.
+- Up to **6** a video (one per sheet panel; `format.transitions.max` becomes 6). "As many as help" is the default:
+  each one marks a turn in the story (a new place or time, a new character taking the moment, the reversal, the
+  payoff). A video may use fewer.
+- Claude proposes all of them on the transitions storyboard (part K) with a reason each; the owner switches any off,
+  moves or adds one before anything goes to Vivix.
+- **No pauses** (owner, 2026-12-22, after the Ashvatthama preview): every transition plays over the words. A pause
+  stopped the narration mid-flow (the take's word timings ran late, so a word was split across the pause; the voice
+  step now cuts the take in its real silences) and the clip sat still on its panel before the transition started
+  (match_takes.py now cuts a clip where it comes to rest). Each transition is superimposed at both ends (0.4 s fades,
+  renderer OneTake.tsx `CHAIN_FADE_SEC`), and the narration keeps the take's own pauses between scenes (no added
+  lead-in or tail). A transition goes only after a painting with at least
+  5.5 s of words, so the painting is seen for 3 s before it.
+- **One transition board per video** (owner, 2026-12-22): every transition is placed before the sheet is painted, so
+  one 6-frame board holds them all. A board made again repaints all six frames for every transition, never a second
+  board for only the new ones. Ashvatthama keeps the two boards it got before this rule (board 1 for camp, between,
+  oath; board 2 for hook, ganga, gem).
+
+### L2. What a transition does (dramatic, not only a rest)
+Kinds, never two alike in a row: **whip-pan swoosh** to another character; **crane / lift** to change place;
+**push through** something that fills the frame (fire, smoke, water, cloth) into the next painting; **an object's
+flight** (an arrow, the gem); **light passing** for time. The movement adds no new action and nothing the lore lacks;
+its **end frame may hold a face**, because it is the next painting itself. Motion blur in the middle is fine.
+
+### L3. Over the words, or a pause
+- **Over the narration (the default):** the voice keeps going; the 2.5 s transition (5 s clip at 2x) ends exactly on
+  the next painting's first word, so the new picture arrives with its line. Nothing is added to the length; the
+  paintings around it get shorter.
+- **A pause (for silence):** as today, the narration stops for 2.5 s. For the moments that want a breath (the
+  reversal's last line, before the payoff).
+- Length: narration keeps its own cap; with pauses the whole video runs at most `retention.maxTotalSec` (65 s), so
+  60-65 s is fine when the pauses earn it.
+
+### L4. Every clip is two exact frames (no fades, no morph guesses)
+The video becomes a chain. Each piece is one Vivix W1 **image2video** clip from a start frame to an end frame:
+- a painting's own clip: from its painting to the next thing's first frame: the next painting (a continuous morph) or
+  a transition's sheet panel;
+- a transition: from its panel to the next painting.
+So every join lands on an exact frame, which also ends the "take does not open on its painting" misses. A clip is
+5-15 s (Vivix's range) and is cut to its time on screen; a painting held longer than 15 s is split in two.
+`format.takes` (two paintings a take, element2video with references) stays for older videos and niches without
+part L.
+
+### L5. Cost (Vivix W1 image2video 720p: 5 credits a second, priced 2026-12-22)
+A 55 s video with 7 paintings and 6 transitions: painting clips about 7 x 7 s = 49 s, about 245 credits;
+6 transitions x 25 = 150; sheet 22: **about 420 credits of motion**, against about 360 + 97 for today's four takes
+and three transitions. Inside the 1,200 cap.
+
+### L6. What changes (pipeline change; built only after approval)
+- Storyboard: each `transitions` entry gets `mode: "over" | "pause"` and may follow any painting; the plan's
+  `handover` may be `quick` on any item. `takeGroups` becomes the chain of clips (one per painting, split past 15 s).
+- Voice: pauses only for `mode: "pause"`. Renderer: a transition `over` the words starts 2.5 s before the next
+  painting's first word, on top of the narration; a `pause` one as today. `match_takes.py`, `check_takes.py`,
+  `check_cuts.py`: each clip opens on its start frame and lands on its end frame.
+- Validator: the placement rules in L1, no two kinds alike in a row, every painting on screen at least about 2 s.
+- Transitions storyboard: a switch between every two paintings, not only between takes; Claude's proposal fills it;
+  the sheet's six panels are one per transition (no spare options when there are six).
+- Art runs: the clip prompts are written per piece (start frame, end frame, motion); Make the clips submits the chain.
+- Eklavya and every made video keep the way they were made.
+
+### Built (2026-12-22)
+- Config: `format.transitions` `anywhere: true`, `max: 6`, `minGapSec: 4`, `mode: "over"`, `clipCreditsPerSec: 5`;
+  `videoLimits["eklavya-thumb"].transitions` keeps the old settings. Schemas: transition `mode`, `kind`; storyboard
+  `clipChain`.
+- `scripts/lib.mjs` `takesOf`: with `anywhere` a take is one painting, Vivix image2video (`chain: true`, about 40
+  credits a clip in the estimate); `isPauseTransition`. `make_voice.py`: pauses only for `mode` pause.
+- Renderer: a `clipChain` storyboard plays as takes; a transition plays over the last `sec` of its scene either way.
+- `match_takes.py`: a chain clip into a transition plays to its end (it lands on the panel). `check_takes.py`: a clip's
+  `endFrame` in `takes.json` is its landing target.
+- Validator: placement between paintings, modes, kinds alike in a row, the gap, only pauses count toward the length.
+- `transition_sheet.mjs handover`: quick / continuous / over / pause, `--kind`, `--motion`; sets `clipChain`.
+- Studio: the transitions storyboard switches any join between two paintings and each transition's mode; the
+  storyboard run proposes the places (through `handover`), then paints the sheet; the clip write step gets each
+  painting's start frame, end frame and seconds from `chainPlan` (`ui/server/claude.mjs`); the making step submits
+  image2video start/end frames; Make the clips waits for a finished storyboard when transitions are planned.
+- Not built: splitting a painting held over 15 s into two clips (the plan keeps paintings shorter; the validator's
+  pacing warning shows it).
+
+### L7. First video
+Ashvatthama: script, narration and the seven approved paintings stay (gate 2 stands). Its three planned pauses are
+replaced by Claude's proposal on the storyboard; then the sheet, then Make the clips.
 
 ## Eklavya pilot (only the transitions; nothing else made again)
 Eklavya's script, narration (51.8 s), seven paintings and four takes are approved and stay as they are. Today its

@@ -1,0 +1,16 @@
+{
+  "audio": "eleven-take1.wav",
+  "title": "Restrained Embers",
+  "model": "ElevenLabs Music (web app)",
+  "durationSec": 180.0,
+  "instrumental": true,
+  "prompt": null,
+  "promptNote": "Made by the owner in the ElevenLabs web app on 2026-12-22, while the MCP refused every generation (QueryRejectedBySettings, code 411); the exact prompt was not recorded here.",
+  "made": {
+    "date": "2026-12-22",
+    "via": "ElevenLabs web app (owner, by hand)",
+    "originalFile": "Restrained_Embers_2026-12-22T175011.wav",
+    "plan": "Creator"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-22 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

@@ -141,7 +141,11 @@ approves anything.
      and pass its visualReference. The prompt takes the face, hair and body from the sheet at the
      top of the card, dresses the figure ONLY in the items below it (named by their place on the
      card), says the sheet's base garment must not appear, and names what the figure must not
-     wear or hold in this scene;
+     wear or hold in this scene. **Battle dress (owner, 2026-12-23; storyboard skill "Battle dress"):** a warrior
+     fighting on a battlefield wears armour; if the plan's `wear` leaves one unarmoured (and he is not a
+     non-combatant, away from the fight, or said by the source to fight without it), do not write "no armour" for
+     him: stop before submitting and flag it in your report so the plan is fixed (`plan-update`) first. Figures
+     without a reference who fight (soldiers, onlookers in the ranks) get simple armour or leather jerkins in words;
    - a figure without `wear`: their sheet as `resource:<id>`.
    Name each reference for its own character only; describe every figure without a reference in
    full. Indian settings: say "ancient South Indian temple architecture". Faces and key
@@ -191,8 +195,11 @@ approves anything.
    in hair, cloaks, manes, grass; fire, smoke, embers; rain, snow, mist; water; clouds; birds; dust;
    light); one camera move. Name only what must not change (faces, costumes, figure count,
    architecture), never a long "stays still" list (the dead, sleeping or unconscious excepted); keep
-   the painting's style. Submit all
-   the clips first, then pause with `node ui/tools/studio-tool.mjs wait 100` between rounds of status
+   the painting's style. Submit the clips in rounds of at most 8 videos (OpenArt's limit on this plan, counting
+   any still running), each round in one `openart_generate_video_batch` call; a "Too many generations running"
+   refusal just waits for the next round. A clip that fails on OpenArt's side (a timeout, refunded) is resubmitted
+   as written once; after a second failure it is not retried: say "NEEDS THE OWNER: <clip> failed twice" (owner,
+   2026-12-23). Submit every round before checking any, then pause with `node ui/tools/studio-tool.mjs wait 100` between rounds of status
    checks (each check is a paid step). Every beat gets a clip (the plan's
    `"clip": true` on every painting, at most `format.maxClips`), unless the budget trim (step 1b) dropped one.
    Default: PixVerse V6, image2video, 720p, no audio, 5 s (70 credits; covers up to about 8 s of
@@ -235,6 +242,13 @@ approves anything.
    makes the end frames from the next takes' approved paintings (`end-frame`), and submits the transition clips with
    the takes (Vivix W1 image2video, 5 s; fetched as `transition-<after>`). After Fill, Studio adds them (`apply`), then
    re-runs the voice and the joins. Rules: `art/README.md` "Quick transitions".
+   **Transitions anywhere (part L, owner 2026-12-22; `format.transitions.anywhere`).** After gate 2 the transitions
+   storyboard comes first: propose where transitions go between any two paintings (up to 6, for drama, never two kinds
+   alike in a row, at least 4 s apart; `transition_sheet.mjs handover <slug> <after> quick --kind= --motion=`, `over` or
+   `pause`), write `prompts/transitions.json` and paint the sheet. Then every painting is its own Vivix image2video clip
+   (`clip-scene-<id>`): start frame its painting, end frame the next painting, or the panel of the transition after it,
+   or clip 1's first frame for the loop; `takes.json` records `startFrame`, `endFrame`, `intoTransition`. Rules:
+   `art/README.md` "Quick transitions", `docs/prd-quick-transitions.md` part L.
 
    **Takes (camera-led; the video's `format.takes`, owner 2026-12-16; every new one-take video).** This replaces
    the clip-per-painting steps above. Read `art/README.md` "Camera-led takes" first. In short:
@@ -270,7 +284,10 @@ approves anything.
      (owner, 2026-12-21; `art/README.md` "Camera leads, the world is alive"): everyone alive breathes, blinks and
      moves a little, the people around react, at least three things in the surroundings keep moving, the camera never
      stops (no hold over about a second, no frozen ending); never "almost still" about a living figure; the dead stay
-     completely still. Then the objects' behaviour, and the
+     completely still. **The characters act the moment** (owner, 2026-12-22; `art/README.md`): the main figure
+     performs the action its painting and words show over about the first two thirds of the clip, the people around
+     answer it, the camera moving with it; only the source's actions, no blow lands, no lip movement. Then the
+     objects' behaviour, and the
      **hand-over: one continuous camera move through the plan's bridge that subtly morphs into the next painting,
      "no cut, one continuous shot"** (owner: never a hard cut). Then "smooth, weighty, like a crane and dolly on a
      film set", the paintings' STYLE block, "not a 3D render, no smooth CGI shading, no glow or starburst effects",

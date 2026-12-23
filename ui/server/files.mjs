@@ -490,6 +490,72 @@ export function transitionsInfo(slug) {
   };
 }
 /**
+ * The transitions storyboard (owner, 2026-12-22; docs/prd-quick-transitions.md part K): every join between two takes,
+ * quick or continuous, with what is planned there, its sheet panel and clip; the length against the caps. The owner
+ * switches joins here after gate 2 and before Make the clips. Null when the video has no transitions or no takes.
+ */
+export function transitionsBoard(n, slug) {
+  const sb = readJsonSafe(`storyboards/${slug}.storyboard.json`);
+  const F = videoFormat(loadNicheCached(n)?.cfg?.format, slug);
+  const T = F?.transitions, TK = takesOf(F);
+  if (!sb || !T || !TK) return null;
+  const R = retentionOf(F) ?? {};
+  const plan = planOf(sb);
+  const groups = takeGroups(plan.map((p) => ({ ...p, handover: null })), TK);
+  const doc = readJsonSafe(`${artDir(slug)}/prompts/transitions.json`);
+  const info = transitionsInfo(slug);
+  const clipsMade = listDir(`${artDir(slug)}/clips`, isFile);
+  const made = (name) => clipsMade.some((f) => f === `${name}.mp4` || f.startsWith(`${name}-v`));
+  const list = sb.transitions ?? [];
+  const joins = groups.slice(0, -1).map((g, k) => {
+    const last = plan.find((p) => p.id === g.ids.at(-1));
+    const after = last.scenes.at(-1);
+    const e = list.find((t) => t.after === after);
+    const d = (doc?.transitions ?? []).find((t) => t.after === after) ?? (doc?.dropped ?? []).find((t) => t.after === after);
+    const it = info?.items.find((t) => t.after === after);
+    return {
+      after, take: g.name, nextTake: groups[k + 1].name, ids: g.ids, nextIds: groups[k + 1].ids,
+      kind: e ? "quick" : "continuous", mode: e ? (e.mode === "over" ? "over" : "pause") : null, look: e?.kind ?? d?.kind ?? null, reason: sb.scenes.find((s) => s.id === after)?.visual?.plan?.handoverReason ?? null,
+      motion: d?.motion ?? e?.motion ?? null, planReason: e?.reason ?? null, panel: d?.panel ?? null, options: d?.options ?? [],
+      why: d?.reason ?? null, prompt: d?.prompt ?? null, sfx: d?.sfx ?? e?.sfx ?? null,
+      endFrame: it?.endFrame ?? null, clip: it?.clip ?? null, inVideo: !!e?.src,
+      locked: made(g.name) || made(groups[k + 1].name),
+    };
+  });
+  const lf = readJsonSafe(`storyboards/${slug}.length.json`);
+  const sec = T.sec ?? 2.5;
+  return {
+    joins, loopTake: groups.at(-1)?.name ?? null, sec, rate: T.rate ?? 2, max: T.max ?? 4,
+    transitionsMaxSec: R.transitionsMaxSec ?? null, maxTotalSec: R.maxTotalSec ?? null,
+    narrationSec: lf?.seconds ?? null, measuredTransitionsSec: lf?.transitionsSec ?? 0, plannedSec: list.filter((t) => t.mode !== "over").length * sec,
+    // part L (owner, 2026-12-22): joins between any two paintings, each clip its own; new ones play over the words
+    anywhere: !!T.anywhere, defaultMode: T.anywhere ? (T.mode ?? "over") : "pause", minGapSec: T.minGapSec ?? null,
+    sheet: info?.sheet ?? null, panels: info?.panels ?? [], boardMade: !!(doc?.sheet?.file || info?.sheet),
+    // every sheet painted for this video (owner, 2026-12-22: "see what scenes are created in them"), newest first,
+    // each panel with the transition that uses it
+    sheets: boardSheets(slug, joins),
+  };
+}
+function boardSheets(slug, joins) {
+  const tdir = `${artDir(slug)}/transitions`;
+  const num = (f) => Number(f.match(/sheet-v(\d+)/)[1]);
+  // what each panel was painted to show: the "Panel N (...): ..." lines of that sheet's prompt
+  const doc = readJsonSafe(`${artDir(slug)}/prompts/transitions.json`);
+  const promptOf = (path) => [doc?.sheet, ...(doc?.previousSheets ?? [])].find((x) => x?.file === path)?.prompt ?? "";
+  const descs = (prompt) => Object.fromEntries([...String(prompt).matchAll(/^Panel (\d)\s*(?:\([^)]*\))?\s*:\s*(.+)$/gm)].map((m) => [Number(m[1]), m[2].trim()]));
+  return listDir(tdir, isFile).filter((f) => /^sheet-v\d+\.(png|jpe?g|webp)$/i.test(f)).sort((a, b) => num(b) - num(a)).map((f) => {
+    const pre = `${tdir}/${f.replace(/\.(png|jpe?g|webp)$/i, "")}-panel-`;
+    const desc = descs(promptOf(`${tdir}/${f}`));
+    return {
+      path: `${tdir}/${f}`, mtime: mtime(`${tdir}/${f}`), v: num(f),
+      panels: [1, 2, 3, 4, 5, 6].filter((k) => exists(`${pre}${k}.png`)).map((k) => ({
+        n: k, path: `${pre}${k}.png`, mtime: mtime(`${pre}${k}.png`), desc: desc[k] ?? null,
+        usedBy: joins.filter((j) => j.kind === "quick" && j.panel === `${pre}${k}.png`).map((j) => j.after),
+      })),
+    };
+  });
+}
+/**
  * The Clips grid in playing order (PRD quick transitions part J): each take, then the transition after its last
  * scene. A clip that fits nowhere keeps its place at the end (alphabetical, as before).
  */

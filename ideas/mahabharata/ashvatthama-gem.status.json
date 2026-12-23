@@ -29,7 +29,23 @@
       },
       "wardrobes": {
         "krishna": "krishna-wardrobe-v1.png"
-      }
+      },
+      "clips": {
+        "clip-scene-1-hook-gem.mp4": "approved",
+        "clip-scene-2-raid.mp4": "approved",
+        "clip-scene-3-grass.mp4": "approved",
+        "clip-scene-4-between.mp4": "approved",
+        "clip-scene-5-gem.mp4": "approved",
+        "clip-scene-6-oath.mp4": "approved",
+        "clip-scene-7-walk.mp4": "approved",
+        "transition-between.mp4": "approved",
+        "transition-camp.mp4": "approved",
+        "transition-ganga.mp4": "approved",
+        "transition-gem.mp4": "approved",
+        "transition-hook.mp4": "approved",
+        "transition-oath.mp4": "approved"
+      },
+      "approvedAt": "2026-12-22T17:07:26.935Z"
     },
     "scenes": {
       "approvedAt": "2026-12-22T05:54:42.799Z",
@@ -42,6 +58,30 @@
         "scene-6-oath.png",
         "scene-7-walk.png"
       ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-22T17:07:26.935Z",
+      "files": [
+        "clip-scene-1-hook-gem.mp4",
+        "clip-scene-2-raid.mp4",
+        "clip-scene-3-grass.mp4",
+        "clip-scene-4-between.mp4",
+        "clip-scene-5-gem.mp4",
+        "clip-scene-6-oath.mp4",
+        "clip-scene-7-walk.mp4",
+        "transition-between.mp4",
+        "transition-camp.mp4",
+        "transition-ganga.mp4",
+        "transition-gem.mp4",
+        "transition-hook.mp4",
+        "transition-oath.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-22T19:12:44.496Z",
+      "hash": "sha1:46a69ec34c019469abcd74dbe00d1a5a140791ed",
+      "musicVolume": 0.1
     }
   },
   "history": [
@@ -144,6 +184,136 @@
       "at": "2026-12-22T05:54:42.799Z",
       "event": "gate 2: scenes approved (7 paintings)",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-22T14:48:19.847Z",
+      "event": "Claude art run ok ($1.77), claude-opus-5-5; 31 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T16:24:20.063Z",
+      "event": "Claude art run ok ($1.55), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T16:24:21.048Z",
+      "event": "take prompts written for clip-scene-1-hook-gem, clip-scene-2-raid, clip-scene-3-grass, clip-scene-4-between, clip-scene-5-gem, clip-scene-6-oath, clip-scene-7-walk and 6 quick transition(s); making the takes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:02:15.613Z",
+      "event": "Claude art run ok ($3.46), claude-sonnet-5-5; 430 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:03:25.678Z",
+      "event": "take check: every take opens on its painting and lands on the next take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:07:26.935Z",
+      "event": "gate 3: clips approved (13)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T17:07:28.001Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:11:25.904Z",
+      "event": "Claude fill run ok ($1.19), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:12:49.649Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T17:13:29.057Z",
+      "event": "Claude music run ok ($0.28), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:13:29.067Z",
+      "event": "the music run made no loop",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:19:13.070Z",
+      "event": "Claude music run ok ($0.23), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:19:13.076Z",
+      "event": "the music run made no loop",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:32:14.758Z",
+      "event": "Claude music run ok ($0.23), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:32:14.772Z",
+      "event": "the music run made no loop",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:35:19.225Z",
+      "event": "Claude music run ok ($0.12), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:35:19.241Z",
+      "event": "the music run made no loop",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:47:10.515Z",
+      "event": "preview check: smooth, no abrupt changes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:48:26.083Z",
+      "event": "Claude music run ok ($0.13), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T17:48:26.092Z",
+      "event": "the music run made no loop",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T19:12:44.500Z",
+      "event": "preview approved (music at 0.1)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T19:12:52.106Z",
+      "event": "joins re-timed before the render: the clips, the voice or the join overrides changed since they were last timed",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T19:13:46.640Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T19:32:33.884Z",
+      "event": "music loop music-eleven-take1-59s-loop.wav is 59.4s but the video is 56.4s; remaking it at the video's length before the render",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T19:33:24.076Z",
+      "event": "music loop fitted to the video's length: music-eleven-take1-56s-loop.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T20:01:25.766Z",
+      "event": "Claude publish run ok ($0.75), claude-sonnet-5-5",
+      "by": "studio"
     }
   ],
   "claude": {
@@ -152,9 +322,12 @@
     "names": "9ad55f6b-123e-48d1-89ce-c3a39837bbb1",
     "storyboard": "73f0b7b8-e596-4c33-adaa-d1182f54d89f",
     "narration": "0ec4e2f3-c84b-47cd-8800-856b7c207549",
-    "art": "6cc436b7-c560-42c7-9e8a-fb9aeed4b117"
+    "art": "330c399b-460d-4ee5-bea8-3509feb58911",
+    "fill": "0332cd8b-10df-4e6d-9613-4e907144e432",
+    "music": "5aad1705-a414-4c6d-99fe-50d9f2f8d969",
+    "publish": "e3a63db6-a60f-49bc-aeba-68ee21c7d22a"
   },
   "credits": {
-    "spent": 365
+    "spent": 826
   }
 }

@@ -167,7 +167,9 @@ def main():
     if any((s.get("visual") or {}).get("type") != "clip" for s in sc):
         sys.exit("every scene must be a clip (a filled camera-led take video)")
     G = groups(sc)
-    if not any(len(g["idx"]) > 1 for g in G):
+    # part L (owner, 2026-12-22): a clip chain has one clip per painting, so a take may cover a single scene
+    chain = bool(sb.get("clipChain"))
+    if not chain and not any(len(g["idx"]) > 1 for g in G):
         sys.exit("no take spans two scenes: this is not a camera-led take video")
     # per-join floors for the fade, keyed by the incoming take's first scene id (Studio raises one after the preview
     # check finds a pop there; docs/seamless-joins.md)
@@ -203,6 +205,32 @@ def main():
         head = frames(h["src"], 0.0, min(HEAD_MAX, e_f - 0.5))
         quick = gi < len(G) - 1 and L["id"] in trans
         if gi < len(G) - 1 and (quick or (L["visual"].get("plan") or {}).get("transition") == "cut"):
+            if chain and quick:
+                # part L: the clip was made to land exactly on the transition's sheet panel (its end frame), and the
+                # transition opens on that panel: play the clip to its end
+                ti, how = clip_sec - 0.05, "plays to its end, landing on the transition's panel"
+                # Vivix eases to a stop on its end frame and sits there (0.5-0.9 s): cut where the movement stops, so
+                # the move runs straight into the transition (owner, 2026-12-22: it looked stuck for a moment)
+                d_t = [score(tail[i], tail[i - 1]) for i in range(1, len(tail))]
+                if d_t:
+                    thr = 4.5e-5   # a held frame changes 1-3e-5 a frame (grain); slow drift 5e-5 and up
+                    i = len(d_t) - 1
+                    while i >= 0 and d_t[i] < thr:
+                        i -= 1
+                    rest = tail[i + 1][0] if i >= 0 else tail[0][0]
+                    if clip_sec - rest > 0.15:
+                        ti = rest + 1 / 30
+                        how = f"cut as it lands on the transition's panel ({clip_sec - rest:.2f}s of still landing left out)"
+                        lo = a_l + HARD[0] * d_l if d_l else 0.0
+                        if ti < lo:
+                            ti, how = min(lo, clip_sec - 0.05), how + " (moved later to keep the scene at 0.6x or more)"
+                # Vivix makes 5 s at least: a short painting before a transition may play up to 2x (the transition is 2x)
+                hi = a_l + 2.0 * d_l if d_l else clip_sec
+                if ti > hi:
+                    ti, how = hi, how + " (cut earlier: the scene would play over 2x; it misses the panel, so check the join)"
+                cut[gi] = (round(ti, 3), 0.0, 0.0, how, "transition", 0.0, None)
+                print(f"{Path(g['src']).stem} -> {Path(h['src']).stem}: {how}, cut at {ti:.3f}s, next starts at 0.000s")
+                continue
             # a hard cut: end on this take's own painting, start the next on its own (no landing, no bridge, no fade)
             before = tail[0]
             near_next = [min(score(a, b) for b in head) for a in tail]

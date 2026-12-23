@@ -14,6 +14,30 @@
       "added": "2026-12-22",
       "reviewedAt": "2026-12-22"
     },
+    "kurukshetra": {
+      "name": "Kurukshetra",
+      "file": "kurukshetra/sheet-v1.png",
+      "preview": "kurukshetra/sheet-v1-preview.jpg",
+      "description": "A vast, flat battlefield plain in daylight: hard, dry, packed pale-brown earth under a wide open sky, thin tufts of dry grass, shallow dry ditches and old wheel ruts running across it, a few low sal trees and a smudge of forest far on the horizon. Empty: no people, no horses, no chariots, no banners, no weapons.",
+      "basis": "recurring place (style sheet); [S1 8.90.28, 8.90.34] the car sinks into the earth and the earth lifts when Karna heaves: the ground is solid and dry; the text gives no layout, trees or sky: design choices",
+      "from": "video:karna-forgets/locations/kurukshetra-sheet-v1.png",
+      "madeFor": "karna-forgets",
+      "review": "approved",
+      "added": "2026-12-22",
+      "reviewedAt": "2026-12-22"
+    },
+    "mahendra-hermitage": {
+      "name": "Mahendra hermitage",
+      "file": "mahendra-hermitage/sheet-v1.png",
+      "preview": "mahendra-hermitage/sheet-v1-preview.jpg",
+      "description": "A hermitage terrace on a high wooded ridge of the Mahendra mountains in daylight: a flat shelf of packed pale earth with a wide flat grey rock slab at its centre, a low leaf-thatched hut at one side with a ring of stones for a hearth before it, tall pale-trunked trees with dark leaves around the edge, and blue mountain ridges falling away beyond. No people, no animals, no smoke, no weapons.",
+      "basis": "[S1 12.2.4-12.2.5] Rama's asylum on the Mahendra mountains, 'that resembled heaven itself'; used by paintings 3, 5 and 6; the layout, hut, rock slab and trees are design choices",
+      "from": "video:karna-forgets/locations/mahendra-hermitage-sheet-v1.png",
+      "madeFor": "karna-forgets",
+      "review": "approved",
+      "added": "2026-12-22",
+      "reviewedAt": "2026-12-22"
+    },
     "sal-forest-clearing": {
       "name": "Sal forest clearing",
       "file": "sal-forest-clearing/sheet-v1.png",

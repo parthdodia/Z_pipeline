@@ -300,3 +300,16 @@ details > summary { cursor: pointer; }
 
 /* inline text button (on-screen label list, owner 2026-12-12) */
 button.link { background: none; border: none; padding: 0; color: var(--gold); cursor: pointer; text-decoration: underline; font: inherit; }
+
+/* The next step (owner, 2026-12-23): the one button that moves the video on, and its card in the stage bar, get a
+   pulsing blue ring (no label). Set from the board's nextAction (ui/server/board.mjs nextActionFor, ui/src/components/ui.tsx nextCls). */
+@keyframes next-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--run), 0 0 4px 1px rgba(110, 168, 220, 0.35); }
+  50% { box-shadow: 0 0 0 2px var(--run), 0 0 16px 5px rgba(110, 168, 220, 0.7); }
+}
+button.next-step:not(:disabled) { animation: next-pulse 1.6s ease-in-out infinite; }
+.tl-step.next-tab { animation: next-pulse 1.6s ease-in-out infinite; border-color: var(--run); }
+.finished button.next-step, .finished .tl-step.next-tab { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  button.next-step:not(:disabled), .tl-step.next-tab { animation: none; box-shadow: 0 0 0 2px var(--run); }
+}

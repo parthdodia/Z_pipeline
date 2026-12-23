@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { type Job } from "../api";
 import { checkCredits, checkedWhen } from "./credits";
 import { useJobsFor, useLive } from "../live";
-import { CopyButton, JobLog, JobState, Modal, Progress } from "./ui";
+import { CopyButton, JobLog, JobState, Modal, Progress, nextCls } from "./ui";
 import { BudgetBar } from "./budget";
 
 export type ClaudeStage = "research" | "draft" | "names" | "art" | "storyboard" | "sbsync" | "labels" | "fill" | "briefs" | "publish" | "narration" | "music";
@@ -46,7 +46,8 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
   const clipsLeft = plan ? plan.items.filter((i: any) => i.clip && !(i.clips ?? []).length).length : 0;
   // quick transitions (PRD part J): made with the takes; a sheet plus one clip each
   const TR = v.transitions?.cfg ?? null;
-  const trEach: number = Number(TR?.clipCredits ?? 25), trSheet: number = Number(TR?.sheetCredits ?? 22);
+  // PRD part K: once the transitions storyboard is made, its sheet is paid for: only the clips are left
+  const trEach: number = Number(TR?.clipCredits ?? 25), trSheet: number = v.transitions?.board?.boardMade ? 0 : Number(TR?.sheetCredits ?? 22);
   const trDefault = TR && (initial?.clips ?? 0) > 0 ? Number(v.transitions?.planned ?? 0) : 0;
   // A button that says what it makes (initial) prices only that: counts it does not name start at 0. Before this,
   // the plan's guess filled them in, so e.g. a character-sheet run also priced 3 location sheet references (owner,
@@ -93,7 +94,7 @@ function CreditConfirm({ v, onConfirm, onClose, title, initial }: { v: any; onCo
     ] },
     { title: "Motion", lines: [
       { k: "clips", label: v.nicheInfo?.takes ? "Camera-led takes" : "AI clips", each: clipCost, note: v.nicheInfo?.takes ? `${v.nicheInfo.takes.resolution}, up to ${v.nicheInfo.takes.seconds} s` : "720p, 5 s" },
-      ...(TR ? [{ k: "transitions" as const, label: "Quick transitions", each: trEach, note: `5 s at 2x, plus one ${trSheet}-credit sheet`, extra: trSheet }] : []),
+      ...(TR ? [{ k: "transitions" as const, label: "Quick transitions", each: trEach, note: trSheet ? `5 s at 2x, plus one ${trSheet}-credit sheet` : "5 s at 2x (the storyboard sheet is made)", extra: trSheet }] : []),
     ] },
     { title: "Changes", lines: [{ k: "edits", label: "Edits of existing images", each: COST.edit, note: "about" }] },
   ];
@@ -186,6 +187,9 @@ export function ClaudeJobView({ j }: { j: Job }) {
  * Start a Claude run of a stage's skill. `chat` is the matching chat command (shown when Claude
  * runs are off). Art runs open the credit dialog first.
  */
+/** Which board next-action each Claude run button performs (owner, 2026-12-23: the next button is highlighted). */
+const RUN_NEXT: Partial<Record<string, string>> = { research: "research", draft: "draft", storyboard: "build-plan", fill: "fill", publish: "make-kit", names: "names" };
+
 export function ClaudeRun({ v, niche, slug, stage, label, chat, disabledReason }: { v: any; niche: string; slug: string; stage: ClaudeStage; label?: string; chat: string; disabledReason?: string | null }) {
   const { run, jobs } = useLive();
   const job = useClaudeJob(slug, stage);
@@ -201,7 +205,7 @@ export function ClaudeRun({ v, niche, slug, stage, label, chat, disabledReason }
   return (
     <div className="col" style={{ gap: 8 }}>
       <div className="row">
-        <button className={stageDone ? "" : "primary"} disabled={!enabled || !!disabledReason || job?.state === "running" || job?.state === "queued"}
+        <button className={`${stageDone ? "" : "primary"}${nextCls(v, RUN_NEXT[stage])}`} disabled={!enabled || !!disabledReason || job?.state === "running" || job?.state === "queued"}
           title={disabledReason ?? (anyClaude ? "Another Claude run is going; this one will wait its turn" : "")}
           onClick={() => (stage === "art" ? setConfirm(true) : start())}>
           {text} (Claude)
@@ -254,7 +258,7 @@ export function MakeClips({ v, niche, slug, files, disabledReason }: { v: any; n
   const msg = `Approved by the owner in Studio: all the scene paintings. Make AI clips (step 8 of the skill) for these paintings only, one clip each: ${files.join(", ")}. Then stop at the clip review gate.`;
   return (
     <>
-      <button className="primary" disabled={!files.length || !!disabledReason} title={disabledReason ?? undefined} onClick={() => setConfirm(true)}>
+      <button className={`primary${nextCls(v, "make-clips")}`} disabled={!files.length || !!disabledReason} title={disabledReason ?? undefined} onClick={() => setConfirm(true)}>
         Make {files.length || ""} AI clip{files.length === 1 ? "" : "s"} (Claude)
       </button>
       {confirm && <CreditConfirm v={v} title="AI clips: confirm credits" initial={{ sheets: 0, scene1: 0, scene2: 0, clips: files.length, edits: 0 }} onClose={() => setConfirm(false)}
@@ -305,9 +309,11 @@ export function EditImage({ v, niche, slug, target, label, initial }: { v: any; 
  * A Generate button on the Art tab: the credit dialog (filled for that box), then a focused art run
  * (mode sheets | paintings | clips) that does only that part and stops at its gate.
  */
-export function GenerateArt({ v, niche, slug, mode, label, title, initial, targets, disabledReason, primary = true, message }: {
+export function GenerateArt({ v, niche, slug, mode, label, title, initial, targets, disabledReason, primary = true, message, nextId }: {
   v: any; niche: string; slug: string; mode: "sheets" | "paintings" | "clips"; label: string; title: string;
   initial: Partial<Counts>; targets?: string[]; disabledReason?: string | null; primary?: boolean;
+  /** the board's next action this button performs (highlighted when it is the next step) */
+  nextId?: string;
   /** the owner's note for this run (e.g. a decision on a painting an earlier run held back) */
   message?: string;
 }) {
@@ -317,7 +323,7 @@ export function GenerateArt({ v, niche, slug, mode, label, title, initial, targe
   const reason = v.claude?.enabled === false ? "Claude runs are off (Settings)" : busy ? "An art run is going for this video" : disabledReason ?? null;
   return (
     <>
-      <button className={primary ? "primary" : ""} disabled={!!reason} title={reason ?? undefined} onClick={() => setConfirm(true)}>{label}</button>
+      <button className={`${primary ? "primary" : ""}${nextCls(v, nextId)}`} disabled={!!reason} title={reason ?? undefined} onClick={() => setConfirm(true)}>{label}</button>
       {confirm && <CreditConfirm v={v} title={title} initial={{ sheets: 0, scene1: 0, scene2: 0, clips: 0, edits: 0, wardrobes: 0, ...initial }} onClose={() => setConfirm(false)}
         onConfirm={(estimate) => run("claude", { stage: "art", niche, slug, mode, targets, confirmCredits: true, estimate, ...(message ? { message } : {}) })} />}
     </>
@@ -351,15 +357,16 @@ export function ElevenRun({ v, niche, slug, stage, label, primary = true, disabl
   const { run } = useLive();
   const [open, setOpen] = useState(false);
   const job = useClaudeJob(slug, stage);
-  const e = v.eleven;
-  if (!e) return null;
-  const estimate: number = stage === "narration" ? e.narrationEstimate : e.musicEstimate;
+  // narration: ElevenLabs-voice niches only; music: every niche (owner, 2026-12-23: the code-made score is retired)
+  const e = v.eleven ?? {};
+  if (stage === "narration" && !v.eleven) return null;
+  const estimate: number = stage === "narration" ? e.narrationEstimate : (e.musicEstimate ?? v.music?.eleven?.estimate ?? 1050);
   const busy = job?.state === "running" || job?.state === "queued";
   const reason = v.claude?.enabled === false ? "Claude runs are off (Settings)" : busy ? "This run is going" : disabledReason ?? null;
   return (
     <div className="col" style={{ gap: 6 }}>
       <div className="row">
-        <button className={primary ? "primary" : ""} disabled={!!reason} title={reason ?? undefined} onClick={() => setOpen(true)}>{label}</button>
+        <button className={`${primary ? "primary" : ""}${nextCls(v, stage === "narration" ? "record-narration" : "make-music")}`} disabled={!!reason} title={reason ?? undefined} onClick={() => setOpen(true)}>{label}</button>
         {disabledReason && <span className="small muted">{disabledReason}</span>}
       </div>
       {job && <ClaudeJobView j={job} />}

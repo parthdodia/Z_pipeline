@@ -307,11 +307,34 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
   else if (!sbOk) stages.voice = S("stale", "Built from a storyboard that no longer matches the approved script.");
   else if (!fillOk) stages.voice = S("stale", "The storyboard's pictures are not filled in (or out of date). Fill runs after gate 3; then run voice again.");
   else { voiceOk = true; stages.voice = S("done", exists(reportRel(slug)) ? "Voiced; read the voice report" : "Voiced"); }
+  // ElevenLabs music only (owner, 2026-12-23: the code-made score is retired): a new video's music is one of its own
+  // ElevenLabs loops, made after the first voice run (the loop is cut to the voiced length), then voice runs again.
+  // Videos made before v3.0, and ones whose preview was already approved or that are uploaded, keep their music.
+  if (voiceOk && !legacy && !g.preview?.approvedAt && !st.uploaded) {
+    const inUse = readJsonSafe(sbRel(slug))?.audio?.music ?? "";
+    if (!inUse.startsWith(`assets/${slug}/music-eleven-`)) {
+      const loops = listDir(`renderer/public/assets/${slug}`, (d) => d.isFile() && /^music-eleven-.*-loop\.wav$/.test(d.name)).length;
+      voiceOk = false;
+      stages.voice = loops
+        ? S("needs-you", "Pick one of the ElevenLabs loops under Music (Sound card), then run voice again.", { music: "pick" })
+        : S("needs-you", "Make the music with ElevenLabs (Sound card, Music), pick a loop, then run voice again.", { music: "make" });
+    }
+  }
 
   // Preview
   let previewOk = false;
   const voicedHash = exists(voicedRel(slug)) ? fileHash(voicedRel(slug)) : null;
+  // A final rendered after the preview approval, with nothing changed since, settles gate 4: a final render's own
+  // automatic steps (joins re-timed, the music loop fitted to the video's length) touch the voiced storyboard after
+  // the approval and would otherwise mark the approved preview out of date (owner, 2026-12-22)
+  const lastFinal = finalFor(slug)?.versions?.at(-1) ?? null;
+  const finalSettles = voiceOk && !!g.preview?.approvedAt && !!lastFinal && !!voicedHash &&
+    lastFinal.mtime > Date.parse(g.preview.approvedAt) && mtime(voicedRel(slug)) <= lastFinal.mtime;
   if (!exists(previewRel(slug))) stages.preview = S(voiceOk ? "todo" : "waiting", "Render the preview.");
+  else if (finalSettles && !(previewCurrent(slug) && (g.preview.hash === voicedHash || g.preview.hash === voicedMixHash(slug)))) {
+    previewOk = true;
+    stages.preview = S("done", `Approved ${day(g.preview.approvedAt)}; ${lastFinal.file} was rendered after it with Studio's automatic join and music fit`);
+  }
   else if (!previewCurrent(slug)) stages.preview = S("stale", "Preview is older than the voiced storyboard. Render it again.");
   else if (!voiceOk) stages.preview = S("stale", "Rendered from a voice run that is out of date.");
   // approvals record the voiced storyboard's hash without its music level (older ones: the whole file);
@@ -357,6 +380,8 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
     slug, niche: n, title: st.title || titleOf(n, slug, sc), archived: !!st.archived, color: info.color,
     column, stages: list, legacy,
     next: first ? `${first.label}: ${first.detail}` : "Done",
+    // the one button that moves the video on (owner, 2026-12-23): the video page highlights it and its card
+    nextStage: first?.key ?? null, nextAction: first ? nextActionFor(first) : null,
     needsYou: needs.filter((s) => s.state === "needs-you").length,
     outOfDate: list.filter((s) => s.state === "stale" || s.stale).length,
     running: !!jobs.running, failed: jobs.failed ?? null,
@@ -366,6 +391,37 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
     hashes: { sources: ds?.hash ?? null, script: sc?.hash ?? null, storyboard: sbHash, voiced: voicedHash },
     status: st,
   };
+}
+
+/**
+ * The action that moves a video on from its first open stage (owner, 2026-12-23): the id of the one button the video
+ * page highlights (ui/src/components/ui.tsx nextCls). null when the next step is automatic or waits on something else.
+ */
+function nextActionFor(s) {
+  const d = s.detail ?? "";
+  if (s.state === "waiting" || s.state === "skipped") return null;
+  switch (s.key) {
+    case "sources": return s.state === "todo" ? "research" : "approve-sources";
+    case "script": return s.state === "todo" ? "draft" : "approve-script";
+    case "names": return "names";
+    case "storyboard":
+      if (s.state === "todo" && /^No storyboard plan/.test(d)) return "build-plan";
+      if (/Recording|Measuring/.test(d)) return null;
+      if (/Record the narration/.test(d)) return "record-narration";
+      if (/Too long|Suggest trims/.test(d)) return "suggest-trims";
+      if (/Measure|length/i.test(d)) return "measure";
+      if (/update the words|older script|Update scene plan/i.test(d)) return "update-words";
+      return "approve-storyboard";
+    case "art": return s.state === "todo" ? "paint" : "approve-scenes";
+    case "clips": return s.state === "todo" ? "make-clips" : "approve-clips";
+    case "fill": return "fill";
+    case "voice": return s.music === "make" ? "make-music" : s.music === "pick" ? "pick-music" : "run-voice";
+    case "preview": return s.state === "needs-you" ? "approve-preview" : "render-preview";
+    case "final": return "render-final";
+    case "kit": return s.state === "needs-you" ? "approve-kit" : "make-kit";
+    case "uploaded": return "publish";
+    default: return null;
+  }
 }
 
 const day = (iso) => (iso ? iso.slice(0, 10) : "");
@@ -409,7 +465,7 @@ export function frozenAfterUpload(v) {
   if (!up) return v;
   const stages = v.stages.map((s) => (s.state === "done" || s.state === "skipped" ? { ...s, stale: false }
     : { ...s, state: "skipped", stale: false, notNeeded: true, detail: `Not needed: uploaded ${up.date}. (Was: ${s.detail})` }));
-  return { ...v, stages, column: "uploaded", next: `Uploaded ${up.date}`, needsYou: 0, outOfDate: 0, frozen: true, uploadedDate: up.date };
+  return { ...v, stages, column: "uploaded", next: `Uploaded ${up.date}`, nextStage: null, nextAction: null, needsYou: 0, outOfDate: 0, frozen: true, uploadedDate: up.date };
 }
 
 export function board(n, jobsFor) {

@@ -6,6 +6,10 @@ they don't: how the voice should sound. The facts come only from the fact sheet.
 told: their order, their rhythm, and what is held back.
 
 ## The voice
+- **A story, not the fact sheet in a row** (owner, 2026-12-22). Take in the whole fact sheet first, then tell it
+  the way a storyteller would: choose the shape (open on the ending and go back, plant a cause early and pay it off
+  late, let two threads meet in one moment), merge facts into scenes, and leave out what doesn't serve the story.
+  Never walk the story lines 1, 2, 3... one sentence each. The Sources fact pass still matches every sentence.
 - **Every line moves the story or tightens the suspense.** A line that only reports ("He says the carnage was her
   fault: she praised Duryodhana's wicked acts.") sounds flat. Cut it, or turn it into a scene: who does what, to whom.
 - **Short, hard sentences at the turns.** Two to six words when something breaks: "Krishna smiles." "His sons fall."

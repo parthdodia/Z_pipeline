@@ -1,0 +1,660 @@
+{
+ "about": "One ElevenLabs take of the whole narration (owner, 2026-12-20), made by a Studio narration run and cut into scenes by scripts/voice/tts.py TakeEngine. 'text' must equal the storyboard's narration word for word.",
+ "audio": "narration-cedric-take2.mp3",
+ "text": "Drona asks the one man, he believes would never lie.\n\nYudhishthira's answer holds one word he says indistinctly. Krishna's plan: tell Drona his son Ashvatthama is slain, and he will stop fighting.\n\nBhima kills an elephant named Ashvatthama. He shouts at Drona that Ashvatthama is slain.\n\nDrona's limbs seem to dissolve. He remembers his son's prowess and decides the news is false. He fights on.\n\nThen Yudhishthira says Ashvatthama is dead, quietly adding: the elephant. His chariot, always four fingers above the ground, touches the earth.\n\nDrona lays down his weapons in grief. Arjuna cries: bring guru Drona alive. But Dhrishtadyumna cuts Drona's head off fulfilling his destiny.\n\nYudhishthira later calls himself sinful. He says he threw off the garb of truth. Drona's end begins when",
+ "voice_id": "aeRRtStOTA4yfgjsd8Bd",
+ "voiceName": "Cedric - Soothing Midnight Storyteller",
+ "model": "eleven_v4",
+ "settings": "defaults",
+ "durationSec": 59.44,
+ "made": {
+  "date": "2026-12-23",
+  "via": "ElevenLabs MCP creative_generate_speech (Studio narration run)",
+  "flowId": "HeDOhP4mxWc4XxVPxlnY",
+  "generationId": "DVMMqkWy636fLC75kgAt",
+  "credits": 394,
+  "usd": 0.07,
+  "studioJob": "my0cks0q-4ae427",
+  "licence": "ElevenLabs speech, generated 2026-12-23 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+ },
+ "check": {
+  "ok": true,
+  "words": 126,
+  "scriptWords": 126,
+  "order": true,
+  "mismatches": [],
+  "at": "2026-12-23T16:29:46.795Z"
+ },
+ "words": [
+  {
+   "text": "Drona",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "text": "asks",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "text": "the",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "text": "one",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "text": "man,",
+   "start": 1.36,
+   "end": 1.84
+  },
+  {
+   "text": "he",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "text": "believes",
+   "start": 2.12,
+   "end": 2.4
+  },
+  {
+   "text": "would",
+   "start": 2.52,
+   "end": 2.64
+  },
+  {
+   "text": "never",
+   "start": 2.8,
+   "end": 3.04
+  },
+  {
+   "text": "lie.",
+   "start": 3.12,
+   "end": 3.44
+  },
+  {
+   "text": "Yudhishthira's",
+   "start": 4.08,
+   "end": 4.8
+  },
+  {
+   "text": "answer",
+   "start": 4.88,
+   "end": 5.28
+  },
+  {
+   "text": "holds",
+   "start": 5.36,
+   "end": 5.68
+  },
+  {
+   "text": "one",
+   "start": 5.84,
+   "end": 6
+  },
+  {
+   "text": "word",
+   "start": 6.08,
+   "end": 6.4
+  },
+  {
+   "text": "he",
+   "start": 6.48,
+   "end": 6.56
+  },
+  {
+   "text": "says",
+   "start": 6.64,
+   "end": 6.88
+  },
+  {
+   "text": "indistinctly.",
+   "start": 6.96,
+   "end": 7.84
+  },
+  {
+   "text": "Krishna's",
+   "start": 8.56,
+   "end": 9.04
+  },
+  {
+   "text": "plan:",
+   "start": 9.2,
+   "end": 9.92
+  },
+  {
+   "text": "tell",
+   "start": 10.04,
+   "end": 10.16
+  },
+  {
+   "text": "Drona",
+   "start": 10.24,
+   "end": 10.56
+  },
+  {
+   "text": "his",
+   "start": 10.64,
+   "end": 10.8
+  },
+  {
+   "text": "son",
+   "start": 10.88,
+   "end": 11.04
+  },
+  {
+   "text": "Ashvatthama",
+   "start": 11.12,
+   "end": 11.84
+  },
+  {
+   "text": "is",
+   "start": 11.92,
+   "end": 12
+  },
+  {
+   "text": "slain,",
+   "start": 12.08,
+   "end": 12.8
+  },
+  {
+   "text": "and",
+   "start": 12.88,
+   "end": 12.96
+  },
+  {
+   "text": "he",
+   "start": 13,
+   "end": 13.04
+  },
+  {
+   "text": "will",
+   "start": 13.12,
+   "end": 13.2
+  },
+  {
+   "text": "stop",
+   "start": 13.36,
+   "end": 13.6
+  },
+  {
+   "text": "fighting.",
+   "start": 13.68,
+   "end": 14.16
+  },
+  {
+   "text": "Bhima",
+   "start": 14.8,
+   "end": 15.2
+  },
+  {
+   "text": "kills",
+   "start": 15.28,
+   "end": 15.52
+  },
+  {
+   "text": "an",
+   "start": 15.6,
+   "end": 15.68
+  },
+  {
+   "text": "elephant",
+   "start": 15.76,
+   "end": 16.16
+  },
+  {
+   "text": "named",
+   "start": 16.24,
+   "end": 16.48
+  },
+  {
+   "text": "Ashvatthama.",
+   "start": 16.56,
+   "end": 17.28
+  },
+  {
+   "text": "He",
+   "start": 17.76,
+   "end": 17.92
+  },
+  {
+   "text": "shouts",
+   "start": 18,
+   "end": 18.32
+  },
+  {
+   "text": "at",
+   "start": 18.4,
+   "end": 18.48
+  },
+  {
+   "text": "Drona",
+   "start": 18.52,
+   "end": 18.88
+  },
+  {
+   "text": "that",
+   "start": 18.96,
+   "end": 19.04
+  },
+  {
+   "text": "Ashvatthama",
+   "start": 19.12,
+   "end": 19.76
+  },
+  {
+   "text": "is",
+   "start": 19.84,
+   "end": 19.92
+  },
+  {
+   "text": "slain.",
+   "start": 20,
+   "end": 20.8
+  },
+  {
+   "text": "Drona's",
+   "start": 21.12,
+   "end": 21.6
+  },
+  {
+   "text": "limbs",
+   "start": 21.76,
+   "end": 22.08
+  },
+  {
+   "text": "seem",
+   "start": 22.16,
+   "end": 22.32
+  },
+  {
+   "text": "to",
+   "start": 22.4,
+   "end": 22.48
+  },
+  {
+   "text": "dissolve.",
+   "start": 22.52,
+   "end": 23.4
+  },
+  {
+   "text": "He",
+   "start": 23.68,
+   "end": 23.84
+  },
+  {
+   "text": "remembers",
+   "start": 23.92,
+   "end": 24.4
+  },
+  {
+   "text": "his",
+   "start": 24.48,
+   "end": 24.56
+  },
+  {
+   "text": "son's",
+   "start": 24.64,
+   "end": 24.96
+  },
+  {
+   "text": "prowess",
+   "start": 25,
+   "end": 25.52
+  },
+  {
+   "text": "and",
+   "start": 25.76,
+   "end": 25.84
+  },
+  {
+   "text": "decides",
+   "start": 25.96,
+   "end": 26.32
+  },
+  {
+   "text": "the",
+   "start": 26.4,
+   "end": 26.48
+  },
+  {
+   "text": "news",
+   "start": 26.56,
+   "end": 26.8
+  },
+  {
+   "text": "is",
+   "start": 26.88,
+   "end": 26.96
+  },
+  {
+   "text": "false.",
+   "start": 27.12,
+   "end": 27.76
+  },
+  {
+   "text": "He",
+   "start": 28,
+   "end": 28.16
+  },
+  {
+   "text": "fights",
+   "start": 28.24,
+   "end": 28.48
+  },
+  {
+   "text": "on.",
+   "start": 28.56,
+   "end": 29.12
+  },
+  {
+   "text": "Then",
+   "start": 29.44,
+   "end": 29.68
+  },
+  {
+   "text": "Yudhishthira",
+   "start": 29.72,
+   "end": 30.32
+  },
+  {
+   "text": "says",
+   "start": 30.4,
+   "end": 30.64
+  },
+  {
+   "text": "Ashvatthama",
+   "start": 30.72,
+   "end": 31.44
+  },
+  {
+   "text": "is",
+   "start": 31.52,
+   "end": 31.6
+  },
+  {
+   "text": "dead,",
+   "start": 31.76,
+   "end": 32.48
+  },
+  {
+   "text": "quietly",
+   "start": 32.56,
+   "end": 33.04
+  },
+  {
+   "text": "adding:",
+   "start": 33.2,
+   "end": 33.44
+  },
+  {
+   "text": "the",
+   "start": 33.92,
+   "end": 34
+  },
+  {
+   "text": "elephant.",
+   "start": 34.08,
+   "end": 34.92
+  },
+  {
+   "text": "His",
+   "start": 35.2,
+   "end": 35.44
+  },
+  {
+   "text": "chariot,",
+   "start": 35.52,
+   "end": 36.32
+  },
+  {
+   "text": "always",
+   "start": 36.56,
+   "end": 36.8
+  },
+  {
+   "text": "four",
+   "start": 36.88,
+   "end": 37.04
+  },
+  {
+   "text": "fingers",
+   "start": 37.12,
+   "end": 37.44
+  },
+  {
+   "text": "above",
+   "start": 37.52,
+   "end": 37.76
+  },
+  {
+   "text": "the",
+   "start": 37.8,
+   "end": 37.84
+  },
+  {
+   "text": "ground,",
+   "start": 37.92,
+   "end": 38.64
+  },
+  {
+   "text": "touches",
+   "start": 38.84,
+   "end": 39.04
+  },
+  {
+   "text": "the",
+   "start": 39.12,
+   "end": 39.2
+  },
+  {
+   "text": "earth.",
+   "start": 39.28,
+   "end": 39.92
+  },
+  {
+   "text": "Drona",
+   "start": 40.24,
+   "end": 40.72
+  },
+  {
+   "text": "lays",
+   "start": 40.8,
+   "end": 41.04
+  },
+  {
+   "text": "down",
+   "start": 41.12,
+   "end": 41.28
+  },
+  {
+   "text": "his",
+   "start": 41.36,
+   "end": 41.44
+  },
+  {
+   "text": "weapons",
+   "start": 41.52,
+   "end": 42
+  },
+  {
+   "text": "in",
+   "start": 42.08,
+   "end": 42.16
+  },
+  {
+   "text": "grief.",
+   "start": 42.32,
+   "end": 42.8
+  },
+  {
+   "text": "Arjuna",
+   "start": 43.36,
+   "end": 43.84
+  },
+  {
+   "text": "cries:",
+   "start": 43.96,
+   "end": 44.56
+  },
+  {
+   "text": "bring",
+   "start": 44.8,
+   "end": 45.04
+  },
+  {
+   "text": "guru",
+   "start": 45.12,
+   "end": 45.36
+  },
+  {
+   "text": "Drona",
+   "start": 45.44,
+   "end": 45.76
+  },
+  {
+   "text": "alive.",
+   "start": 45.84,
+   "end": 46.48
+  },
+  {
+   "text": "But",
+   "start": 46.88,
+   "end": 46.96
+  },
+  {
+   "text": "Dhrishtadyumna",
+   "start": 47.04,
+   "end": 47.84
+  },
+  {
+   "text": "cuts",
+   "start": 47.92,
+   "end": 48.16
+  },
+  {
+   "text": "Drona's",
+   "start": 48.24,
+   "end": 48.64
+  },
+  {
+   "text": "head",
+   "start": 48.72,
+   "end": 48.88
+  },
+  {
+   "text": "off",
+   "start": 49,
+   "end": 49.12
+  },
+  {
+   "text": "fulfilling",
+   "start": 49.44,
+   "end": 50
+  },
+  {
+   "text": "his",
+   "start": 50.12,
+   "end": 50.24
+  },
+  {
+   "text": "destiny.",
+   "start": 50.32,
+   "end": 51.08
+  },
+  {
+   "text": "Yudhishthira",
+   "start": 51.36,
+   "end": 52.08
+  },
+  {
+   "text": "later",
+   "start": 52.16,
+   "end": 52.48
+  },
+  {
+   "text": "calls",
+   "start": 52.6,
+   "end": 52.72
+  },
+  {
+   "text": "himself",
+   "start": 52.8,
+   "end": 53.2
+  },
+  {
+   "text": "sinful.",
+   "start": 53.36,
+   "end": 54.12
+  },
+  {
+   "text": "He",
+   "start": 54.4,
+   "end": 54.56
+  },
+  {
+   "text": "says",
+   "start": 54.68,
+   "end": 54.8
+  },
+  {
+   "text": "he",
+   "start": 54.92,
+   "end": 55.04
+  },
+  {
+   "text": "threw",
+   "start": 55.08,
+   "end": 55.28
+  },
+  {
+   "text": "off",
+   "start": 55.36,
+   "end": 55.52
+  },
+  {
+   "text": "the",
+   "start": 55.6,
+   "end": 55.68
+  },
+  {
+   "text": "garb",
+   "start": 55.76,
+   "end": 56.08
+  },
+  {
+   "text": "of",
+   "start": 56.16,
+   "end": 56.24
+  },
+  {
+   "text": "truth.",
+   "start": 56.32,
+   "end": 56.8
+  },
+  {
+   "text": "Drona's",
+   "start": 57.36,
+   "end": 57.92
+  },
+  {
+   "text": "end",
+   "start": 58,
+   "end": 58.24
+  },
+  {
+   "text": "begins",
+   "start": 58.32,
+   "end": 58.8
+  },
+  {
+   "text": "when",
+   "start": 58.88,
+   "end": 59.52
+  }
+ ]
+}

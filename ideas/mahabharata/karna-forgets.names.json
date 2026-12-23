@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-22",
+  "names": {
+    "Karna": {
+      "say": "KUR-nuh",
+      "ipa": "/kəɾɳ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit कर्ण (karṇa), the Mahabharata warrior; Wiktionary gives Hindi /kəɾɳ/ and Classical Sanskrit /kɐɾ.ɳɐ/ (short vowels, first syllable stressed), but no second independent page (Dictionary.com has no entry, Wikipedia gives no pronunciation), so only one source confirms it.",
+      "sources": [
+        { "title": "Wiktionary: कर्ण (Hindi, Marathi, Sanskrit pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A3" },
+        { "title": "Wiktionary: Karna (English entry, no pronunciation)", "url": "https://en.wiktionary.org/wiki/Karna" },
+        { "title": "Wikipedia: Karna (no pronunciation given)", "url": "https://en.wikipedia.org/wiki/Karna" }
+      ]
+    },
+    "Parashurama": {
+      "say": "pur-shoo-RAAM",
+      "ipa": "/pəɾ.ʃʊ.ɾɑːm/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit परशुराम (paraśurāma); Wiktionary's Hindi entry gives /pəɾ.ʃʊ.ɾɑːm/ (stress on the last syllable, middle 'a' dropped), while Dictionary.com's English entry gives par-uh-shoo-RAH-muh /ˌpær ə ʃʊˈrɑ mə/, so the sources agree on the stress but differ in syllable count and the final vowel.",
+      "sources": [
+        { "title": "Wiktionary: परशुराम (Hindi, Marathi, Sanskrit pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%B6%E0%A5%81%E0%A4%B0%E0%A4%BE%E0%A4%AE" },
+        { "title": "Dictionary.com: Parashurama", "url": "https://www.dictionary.com/browse/parashurama" },
+        { "title": "Wikipedia: Parashurama (no pronunciation given)", "url": "https://en.wikipedia.org/wiki/Parashurama" }
+      ]
+    },
+    "Brahmana": {
+      "say": "BRAA-mun",
+      "ipa": "/bɾɑːɦ.məɳ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit ब्राह्मण (brāhmaṇa), a Brahmin; Wiktionary gives Hindi /bɾɑːɦ.məɳ/ and Classical Sanskrit /bɾɑːɦ.mɐ.ɳɐ/, while Dictionary.com's English entry (the Vedic text sense) gives BRAH-muh-nuh /ˈbrɑ mə nə/, so the sources differ slightly on the final vowel (Hindi drops it); Merriam-Webster returned an access error and could not be opened.",
+      "sources": [
+        { "title": "Wiktionary: ब्राह्मण (Hindi and Sanskrit pronunciation)", "url": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B9%E0%A5%8D%E0%A4%AE%E0%A4%A3" },
+        { "title": "Dictionary.com: Brahmana", "url": "https://www.dictionary.com/browse/brahmana" }
+      ]
+    },
+    "Suta": {
+      "say": "SOO-tuh",
+      "ipa": "/s̪uː.t̪ɐ/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit सूत (sūta), charioteer and a mixed caste; Wiktionary gives Classical Sanskrit /s̪uː.t̪ɐ/ (long first vowel) and a user-submitted Behind the Name page for Sutaputra agrees, but no dictionary page gives the standalone word (Dictionary.com redirected to 'sutra'), so only one good source confirms it.",
+      "sources": [
+        { "title": "Wiktionary: सूत (Sanskrit pronunciation, charioteer sense)", "url": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%82%E0%A4%A4" },
+        { "title": "Behind the Name: Sutaputra (user-submitted, /ˈs̪uː.t̪ɐ.put̪.ɾɐ/)", "url": "https://www.behindthename.com/name/sutaputra/submitted" },
+        { "title": "Wikipedia: Sūta (no pronunciation given)", "url": "https://en.wikipedia.org/wiki/S%C5%ABta" }
+      ]
+    }
+  }
+}

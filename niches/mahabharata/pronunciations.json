@@ -1,7 +1,31 @@
 {
   "words": {
+    "Arjuna": {
+      "say": "UR-jun",
+      "status": "approved"
+    },
+    "Ashvatthama": {
+      "say": "ush-vut-TAA-maa",
+      "status": "approved"
+    },
+    "Brahmana": {
+      "say": "BRAA-mun",
+      "status": "approved"
+    },
+    "Chakravyuha": {
+      "say": "CHUK-ruv-yoo",
+      "status": "approved"
+    },
+    "Dhrishtadyumna": {
+      "say": "DRISH-tud-yoom-nuh",
+      "status": "approved"
+    },
     "Drona": {
       "say": "DROHN",
+      "status": "approved"
+    },
+    "Duhsasana": {
+      "say": "duh-SHAA-sun",
       "status": "approved"
     },
     "Eklavya": {
@@ -11,16 +35,44 @@
     "It": {
       "status": "as-written"
     },
+    "Jayadratha": {
+      "say": "juh-yuh-drut",
+      "status": "approved"
+    },
+    "Karna": {
+      "say": "KUR-nuh",
+      "status": "approved"
+    },
     "Krishna": {
       "say": "KRISH-nuh",
+      "status": "approved"
+    },
+    "Mahadeva": {
+      "say": "muh-HAA-dayv",
       "status": "approved"
     },
     "Nishada": {
       "say": "ni-SHAAD",
       "status": "approved"
     },
+    "Pandava": {
+      "say": "PAAN-duv",
+      "status": "approved"
+    },
+    "Parashurama": {
+      "say": "pur-shoo-RAAM",
+      "status": "approved"
+    },
+    "Suta": {
+      "say": "SOO-tuh",
+      "status": "approved"
+    },
     "Wonderful": {
       "status": "as-written"
+    },
+    "Yudhishthira": {
+      "say": "yoo-DISH-teer",
+      "status": "approved"
     }
   }
 }

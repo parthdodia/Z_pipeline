@@ -1,7 +1,7 @@
 """Turn a generated music take (ElevenLabs Music, owner 2026-12-20; docs/prd-elevenlabs.md) into a video's looped score.
 
     .venv/Scripts/python.exe scripts/music/eleven_loop.py <take.mp3> <out.wav> --storyboard storyboards/<slug>.voiced.storyboard.json
-        [--seconds 55.73] [--xfade 2.0] [--start auto|<sec>] [--meta <take.json>]
+        [--seconds 55.73] [--xfade 3.0] [--start auto|<sec>] [--meta <take.json>]
 
 The take must run a few seconds past the video. The output is exactly the video's length: its first --xfade seconds
 are an equal-power crossfade from the take's music just past that length into the take's own opening, so the last
@@ -47,7 +47,9 @@ def db(x: np.ndarray) -> float:
 def best_start(x: np.ndarray, n: int, xf: int) -> int:
     """The window of the take that makes the best loop: no near-silent stretch inside (a 1 s block more than 15 dB
     under the window's level costs a lot), and the music the crossfade joins (just past the window's end, and its
-    opening) at the same level and with the same spectrum. Searched in 0.1 s steps."""
+    opening) at the same level, with the same spectrum and on the same notes (owner, 2026-12-22: Ashvatthama's loop
+    matched in level but blended a D chord into a C# opening, so the start sounded a step higher than the end; the
+    pitch classes of the two passages are now compared too). Searched in 0.1 s steps."""
     m = x.mean(axis=1)
     blk = SR // 2
     rms = np.array([20 * math.log10(max(float(np.sqrt(np.mean(m[i : i + blk] ** 2))), 1e-9)) for i in range(0, len(m) - blk, blk)])
@@ -58,6 +60,21 @@ def best_start(x: np.ndarray, n: int, xf: int) -> int:
         v = np.log10(np.array([b.mean() for b in bands]) + 1e-9)
         return v - v.mean()
 
+    def chroma(seg: np.ndarray) -> np.ndarray:
+        # the twelve pitch classes between 60 Hz and 2 kHz, normalised (which notes sound, not how loud)
+        f = np.abs(np.fft.rfft(seg * np.hanning(len(seg))))
+        fr = np.fft.rfftfreq(len(seg), 1 / SR)
+        keep = (fr > 60) & (fr < 2000)
+        pc = np.round(12 * np.log2(fr[keep] / 261.63)).astype(int) % 12
+        c = np.bincount(pc, weights=f[keep], minlength=12)
+        return c / (np.linalg.norm(c) or 1)
+
+    def alike(a: np.ndarray, b: np.ndarray) -> float:
+        # second by second through the crossfade: what plays together must share its notes (a steady drone alone
+        # must not make two different chords look alike)
+        k = max(1, len(a) // SR)
+        return float(np.mean([np.dot(chroma(a[i * SR : (i + 1) * SR]), chroma(b[i * SR : (i + 1) * SR])) for i in range(k)]))
+
     best, best_score = 0, float("inf")
     for s in range(0, len(m) - n - xf + 1, SR // 10):
         win = rms[s // blk : (s + n) // blk]
@@ -66,10 +83,13 @@ def best_start(x: np.ndarray, n: int, xf: int) -> int:
         a, b = m[s : s + xf], m[s + n : s + n + xf]
         step = abs(db(a) - db(b))
         tone = float(np.mean(np.abs(spec(a) - spec(b))))
-        score = holes + 2 * step + 10 * tone
+        notes = 1 - alike(a, b)  # 0 = the same notes all through the crossfade, 1 = none in common
+        score = holes + 2 * step + 10 * tone + 40 * notes
         if score < best_score:
             best, best_score = s, score
-    print(f"Best window starts at {best / SR:.1f}s (score {best_score:.1f})")
+    a, b = m[best : best + xf], m[best + n : best + n + xf]
+    same = alike(a, b)
+    print(f"Best window starts at {best / SR:.1f}s (score {best_score:.1f}; notes at the loop join {same:.0%} alike)")
     return best
 
 
@@ -79,7 +99,7 @@ def main() -> None:
     ap.add_argument("out")
     ap.add_argument("--storyboard")
     ap.add_argument("--seconds", type=float)
-    ap.add_argument("--xfade", type=float, default=2.0)
+    ap.add_argument("--xfade", type=float, default=3.0)  # 3 s since 2026-12-22 (was 2): a gentler blend at the loop
     ap.add_argument("--start", help="where the loop starts in the take, in seconds, or \"auto\" (the best window)")
     ap.add_argument("--meta")
     a = ap.parse_args()

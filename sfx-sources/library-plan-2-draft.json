@@ -1,0 +1,1815 @@
+{
+ "about": "DRAFT (owner, 2026-12-23): part 2 of the ElevenLabs sound library, to use up the plan's remaining credits before the reset (2027-01-21 00:50 UTC). Not approved and not generated: the owner says when to start. New sounds only (no id from library-plan.json is repeated); 4 versions each, ElevenLabs Sound Effects v3; Ambience beds are longer per-place loops. When approved, its sounds join sfx-sources/library-plan.json and go through fetch_generated.py and build_library.py as before.",
+ "model": "eleven_text_to_sound_v3",
+ "status": "draft: waiting for the owner's go-ahead",
+ "creditsNote": "Estimate at 1.67 credits a second (the 2026-12-21 library's price, with the MCP's 50% launch discount; check the price before starting). Check ElevenLabs' maximum sound length before generating the 20 s Ambience beds.",
+ "estimate": {
+  "sounds": 199,
+  "files": 796,
+  "seconds": 6048,
+  "credits": 10080,
+  "byCategory": {
+   "Battle": 30,
+   "Divine": 25,
+   "Creatures": 22,
+   "Nature": 19,
+   "People": 17,
+   "Objects": 26,
+   "Ambience": 28,
+   "Retention": 32
+  }
+ },
+ "sounds": [
+  {
+   "id": "sword-ring",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A bronze sword blade ringing after a hard parry, long metallic shimmer fading, clean single sound, no music, no speech"
+  },
+  {
+   "id": "sword-break",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A sword blade snapping in two against a shield, sharp crack and falling shard, clean single sound, no music, no speech"
+  },
+  {
+   "id": "blade-scrape",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "Two blades sliding against each other under pressure, tense metal scrape, clean single sound, no music, no speech"
+  },
+  {
+   "id": "spear-hit-shield",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A spear point slamming into a wooden shield faced with hide, heavy thud and splinter, clean single sound, no music, no speech"
+  },
+  {
+   "id": "shield-bash",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A heavy round shield bashing into an armoured body, dull crunching impact, clean single sound, no music, no speech"
+  },
+  {
+   "id": "shield-wall",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A line of warriors locking shields together at once, wood and metal clatter, clean single sound, no music, no speech"
+  },
+  {
+   "id": "quiver-draw",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "An arrow pulled from a leather quiver, feathers brushing, soft wooden rattle, clean single sound, no music, no speech"
+  },
+  {
+   "id": "bowstring-snap",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A great bowstring snapping under too much strain, sharp twang and whip, clean single sound, no music, no speech"
+  },
+  {
+   "id": "sling-stone",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A leather sling whirling then releasing a stone, whistle through the air, clean single sound, no music, no speech"
+  },
+  {
+   "id": "javelin-hit",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A javelin thudding deep into packed earth and quivering, clean single sound, no music, no speech"
+  },
+  {
+   "id": "axe-throw",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A thrown axe spinning through the air and biting into wood, clean single sound, no music, no speech"
+  },
+  {
+   "id": "trident-strike",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A heavy trident striking stone, three-pronged metallic clang with a deep ring, clean single sound, no music, no speech"
+  },
+  {
+   "id": "disc-spin",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A sharp-edged metal discus spinning fast through the air, rising whir, clean single sound, no music, no speech"
+  },
+  {
+   "id": "chariot-wheel-break",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A wooden chariot wheel cracking and collapsing at speed, splintering and skid, clean single sound, no music, no speech"
+  },
+  {
+   "id": "chariot-turn",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A war chariot turning hard on dry earth, wheels grinding, horses straining, clean single sound, no music, no speech"
+  },
+  {
+   "id": "elephant-charge",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "War elephants charging, heavy pounding steps and a furious trumpet, ground shaking, clean single sound, no music, no speech"
+  },
+  {
+   "id": "horse-fall",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A galloping horse stumbling and falling hard in dust, distressed whinny, clean single sound, no music, no speech"
+  },
+  {
+   "id": "armor-don",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A warrior strapping on a bronze cuirass, buckles, leather straps and plates settling, clean single sound, no music, no speech"
+  },
+  {
+   "id": "helmet-strike",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A blade glancing off a bronze helmet, bright clang and ring, clean single sound, no music, no speech"
+  },
+  {
+   "id": "mail-shake",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A coat of mail shaken out and settling, fine metal ring rattle, clean single sound, no music, no speech"
+  },
+  {
+   "id": "catapult-launch",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A wooden siege catapult releasing, creak, thump and a heavy stone flying, clean single sound, no music, no speech"
+  },
+  {
+   "id": "battering-ram",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A battering ram slamming a great wooden gate, deep boom and creak, clean single sound, no music, no speech"
+  },
+  {
+   "id": "gate-break",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A massive wooden gate bursting open under force, splintering beams, clean single sound, no music, no speech"
+  },
+  {
+   "id": "wall-collapse",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A stone fortress wall crumbling, heavy blocks falling and dust, clean single sound, no music, no speech"
+  },
+  {
+   "id": "retreat-horn",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "An ancient war horn blowing a falling, mournful retreat call, outdoors, clean single sound, no music, no speech"
+  },
+  {
+   "id": "victory-horn",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "An ancient war horn blowing a rising, bright victory call, outdoors, clean single sound, no music, no speech"
+  },
+  {
+   "id": "drum-signal",
+   "category": "Battle",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A single battle drum beating a slow signal rhythm, outdoors, echo, clean single sound, no music, no speech"
+  },
+  {
+   "id": "banner-flap",
+   "category": "Battle",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "Many war banners and pennants flapping in a strong wind over an army, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "war-camp-dawn",
+   "category": "Battle",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "An army camp waking at dawn, distant horses, fires crackling, armour clinking, no voices, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "battle-aftermath",
+   "category": "Battle",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A battlefield after the fighting, wind, crows, distant moans, a dropped weapon, desolate, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "thunderbolt-throw",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A god hurling a thunderbolt, crackling charge, whip-crack and huge thunder, clean single sound, no music, no speech"
+  },
+  {
+   "id": "light-beam",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A beam of divine light descending, rising shimmering tone and soft roar, clean single sound, no music, no speech"
+  },
+  {
+   "id": "star-fall",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A star falling from the sky, high whistle rising into a distant impact, clean single sound, no music, no speech"
+  },
+  {
+   "id": "comet-pass",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A comet streaking overhead, long fiery whoosh passing left to right, clean single sound, no music, no speech"
+  },
+  {
+   "id": "dissolution-roar",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "The cosmos dissolving, deep reversed roar collapsing into silence, clean single sound, no music, no speech"
+  },
+  {
+   "id": "boon-granted",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A boon being granted, warm swelling chime and soft bloom of sound, clean single sound, no music, no speech"
+  },
+  {
+   "id": "shapeshift-beast",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A figure shapeshifting into a beast, cracking, stretching and a growl forming, clean single sound, no music, no speech"
+  },
+  {
+   "id": "giant-growth",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A being growing to giant size, deep stretching rumble and rising pressure, clean single sound, no music, no speech"
+  },
+  {
+   "id": "invisibility",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A figure turning invisible, soft shimmering fade with a breathy sweep, clean single sound, no music, no speech"
+  },
+  {
+   "id": "flight-whoosh",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A divine being taking flight, powerful upward whoosh and wind, clean single sound, no music, no speech"
+  },
+  {
+   "id": "weapon-summon",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A celestial weapon summoned into a hand, gathering hum and bright snap, clean single sound, no music, no speech"
+  },
+  {
+   "id": "shield-of-light",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A shield of light forming, crystalline chime and humming barrier, clean single sound, no music, no speech"
+  },
+  {
+   "id": "sky-crack",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "The sky splitting open, enormous tearing crack and rumble, clean single sound, no music, no speech"
+  },
+  {
+   "id": "river-rise",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A river goddess rising from the water, surging water and a shimmering swell, clean single sound, no music, no speech"
+  },
+  {
+   "id": "nectar-pour",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "Divine nectar poured from a golden vessel, thick liquid and soft chime, clean single sound, no music, no speech"
+  },
+  {
+   "id": "prophecy-echo",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A prophecy echo, airy reversed whispers without words blooming into a low tone, clean single sound, no music, no speech"
+  },
+  {
+   "id": "fate-thread",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A thread of fate snapped, a thin taut string breaking with a dark resonance, clean single sound, no music, no speech"
+  },
+  {
+   "id": "spirit-rise",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A spirit rising from a body, soft airy swell and fading shimmer, clean single sound, no music, no speech"
+  },
+  {
+   "id": "soul-depart",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A soul departing, a long breath-like sweep fading upward into silence, clean single sound, no music, no speech"
+  },
+  {
+   "id": "rebirth-swell",
+   "category": "Divine",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A rebirth, a heartbeat starting inside a growing warm swell of light, clean single sound, no music, no speech"
+  },
+  {
+   "id": "halo-hum",
+   "category": "Divine",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A steady radiant divine hum with faint shimmering overtones, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "cosmic-wind",
+   "category": "Divine",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A vast cosmic wind between stars, deep airy rush with distant tones, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "creation-hum",
+   "category": "Divine",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "The hum of creation, a deep slowly evolving drone with soft swells, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "weapon-glow",
+   "category": "Divine",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A glowing enchanted weapon humming with power, steady electric warmth, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "oracle-smoke",
+   "category": "Divine",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "An oracle's cave, rising smoke hiss, low drone and dripping water, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "dragon-roar",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A huge dragon roaring, deep rasping growl rising into a scream, cave echo, clean single sound, no music, no speech"
+  },
+  {
+   "id": "dragon-wings",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "Enormous leathery dragon wings beating once, heavy gust, clean single sound, no music, no speech"
+  },
+  {
+   "id": "fire-breath",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A beast breathing a torrent of fire, roaring flame jet, clean single sound, no music, no speech"
+  },
+  {
+   "id": "sea-monster-surge",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A sea monster breaching the surface, massive water surge and bellow, clean single sound, no music, no speech"
+  },
+  {
+   "id": "demon-roar",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A demon roaring in fury, layered guttural roar with a metallic edge, clean single sound, no music, no speech"
+  },
+  {
+   "id": "demon-cackle",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A wordless cruel demonic laugh, deep and echoing, no words, clean single sound, no music, no speech"
+  },
+  {
+   "id": "serpent-coil",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A giant serpent coiling, heavy scales sliding over stone and a low hiss, clean single sound, no music, no speech"
+  },
+  {
+   "id": "great-bird-screech",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A giant mythic bird screeching, piercing cry with huge wingbeats, clean single sound, no music, no speech"
+  },
+  {
+   "id": "firebird-cry",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A fiery bird's cry, bright musical shriek over crackling flame, clean single sound, no music, no speech"
+  },
+  {
+   "id": "hellhound-bark",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A three-headed hound barking, overlapping deep savage barks, clean single sound, no music, no speech"
+  },
+  {
+   "id": "bull-monster-bellow",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A bull-headed monster bellowing in a stone labyrinth, echoing roar, clean single sound, no music, no speech"
+  },
+  {
+   "id": "harpy-shriek",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "Harpies shrieking as they dive, shrill bird-woman screeches, no words, clean single sound, no music, no speech"
+  },
+  {
+   "id": "siren-hum",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A siren's wordless haunting hum over the sea, eerie and alluring, no words, clean single sound, no music, no speech"
+  },
+  {
+   "id": "cyclops-stomp",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A one-eyed giant stomping, earth-shaking footfall and grunt, clean single sound, no music, no speech"
+  },
+  {
+   "id": "stone-giant-steps",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A stone giant walking, grinding rock footsteps and rumble, clean single sound, no music, no speech"
+  },
+  {
+   "id": "giant-wolf-howl",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A monstrous wolf howling, enormous deep howl rolling across the land, clean single sound, no music, no speech"
+  },
+  {
+   "id": "world-serpent-move",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A world-sized serpent moving under the sea, deep rumbling surge, clean single sound, no music, no speech"
+  },
+  {
+   "id": "crocodile-snap",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A crocodile's jaws snapping shut with a splash, clean single sound, no music, no speech"
+  },
+  {
+   "id": "jackal-howl",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "Jackals howling and yipping at night in the desert, clean single sound, no music, no speech"
+  },
+  {
+   "id": "cobra-hood",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A cobra rising and spreading its hood, sharp hiss, clean single sound, no music, no speech"
+  },
+  {
+   "id": "hawk-dive",
+   "category": "Creatures",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A hawk diving, wind rush and a sharp cry, clean single sound, no music, no speech"
+  },
+  {
+   "id": "locust-swarm",
+   "category": "Creatures",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A vast swarm of locusts, dense buzzing roar of wings, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "monsoon",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "Heavy monsoon rain on a tiled roof and courtyard, gushing gutters, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "temple-wind-bells",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "Wind moving through a courtyard of small temple bells, gentle chimes, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "ice-storm",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "An ice storm, sleet hissing, ice pellets ticking, howling cold wind, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "aurora-night",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A silent arctic night under the aurora, faint wind and soft crackle of snow, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "desert-night",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A desert at night, cool wind over sand, distant insects, vast stillness, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "tide-in",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "The tide coming in over sand and rocks, gentle rhythmic surf, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "hot-spring",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A bubbling hot spring with steam hiss in a mountain valley, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "bamboo-wind",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "Wind through a bamboo grove, knocking stalks and rustling leaves, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "blossom-wind",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A spring breeze through blossoming trees, soft petals and birdsong, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "savanna",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A hot grassland at midday, dry wind, distant animals and insects, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "rainforest-night",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A tropical rainforest at night, frogs, insects, dripping leaves, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "tundra",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A flat frozen tundra, bitter thin wind, total emptiness, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "marsh-frogs",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A marsh full of croaking frogs at dusk, water lapping, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "crickets",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "Crickets chirping on a warm night, steady and calm, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "cicadas",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "Loud cicadas in summer heat, pulsing drone, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "dawn-chorus",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A forest dawn chorus, many birds waking, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "dusk-birds",
+   "category": "Nature",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "Birds settling at dusk, sparse calls, a calm evening, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "dust-devil",
+   "category": "Nature",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A dust devil spinning past, whirling wind and sand, clean single sound, no music, no speech"
+  },
+  {
+   "id": "geyser",
+   "category": "Nature",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A geyser erupting, rising pressure hiss and a roaring jet of water, clean single sound, no music, no speech"
+  },
+  {
+   "id": "army-roar",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A whole army roaring a war cry together, huge wordless roar, no words, clean single sound, no music, no speech"
+  },
+  {
+   "id": "crowd-panic",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A crowd panicking and fleeing, screams and running, no words, clean single sound, no music, no speech"
+  },
+  {
+   "id": "crowd-hush",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A murmuring crowd suddenly falling silent, clean single sound, no music, no speech"
+  },
+  {
+   "id": "court-applause",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "An ancient royal court applauding, hands clapping in a stone hall, clean single sound, no music, no speech"
+  },
+  {
+   "id": "ululation",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "Women ululating in celebration, joyful wordless trilling, no words, clean single sound, no music, no speech"
+  },
+  {
+   "id": "sob",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A single person sobbing quietly, wordless, close, clean single sound, no music, no speech"
+  },
+  {
+   "id": "laugh-cruel",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A single cruel wordless laugh, mocking, close, no words, clean single sound, no music, no speech"
+  },
+  {
+   "id": "scream-distant",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A distant wordless scream echoing across a valley, clean single sound, no music, no speech"
+  },
+  {
+   "id": "breath-run",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "Heavy breathing of someone running hard, clean single sound, no music, no speech"
+  },
+  {
+   "id": "kneel-armor",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "An armoured warrior dropping to one knee, metal and leather creak, clean single sound, no music, no speech"
+  },
+  {
+   "id": "sword-sheathe",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A sword slid back into its scabbard, smooth metal and leather, clean single sound, no music, no speech"
+  },
+  {
+   "id": "clap-single",
+   "category": "People",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A single sharp handclap in a stone hall, clean single sound, no music, no speech"
+  },
+  {
+   "id": "royal-procession",
+   "category": "People",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A royal procession passing, drums, horns, hooves and a cheering crowd without words, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "mourners",
+   "category": "People",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "Mourners gathered at a funeral, soft wordless weeping and wind, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "monks-hum",
+   "category": "People",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "Monks humming a single low wordless tone together in a stone temple, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "footsteps-hall",
+   "category": "People",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "Slow footsteps echoing in a vast stone hall, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "footsteps-armor",
+   "category": "People",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "An armoured warrior walking, metal clinking with each step, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "conch-long",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A conch shell blown in one long powerful note, outdoors, echo, clean single sound, no music, no speech"
+  },
+  {
+   "id": "temple-bell-big",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A large bronze temple bell struck once, long resonant decay, clean single sound, no music, no speech"
+  },
+  {
+   "id": "damaru",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A small hourglass hand drum rattled fast, crisp double-sided beats, clean single sound, no music, no speech"
+  },
+  {
+   "id": "veena-pluck",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A single veena string plucked with a bending note, warm and resonant, clean single sound, no music, no speech"
+  },
+  {
+   "id": "sitar-strum",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A short sitar strum with sympathetic strings ringing, clean single sound, no music, no speech"
+  },
+  {
+   "id": "lyre-pluck",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A single ancient lyre chord plucked, warm and bright, clean single sound, no music, no speech"
+  },
+  {
+   "id": "harp-gliss",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A harp glissando rising, magical and bright, clean single sound, no music, no speech"
+  },
+  {
+   "id": "bone-horn",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A primitive bone horn blown once, raw and haunting, clean single sound, no music, no speech"
+  },
+  {
+   "id": "scroll-unroll",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "An old parchment scroll unrolled, dry crackle, clean single sound, no music, no speech"
+  },
+  {
+   "id": "quill-write",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A quill writing on parchment, scratching strokes, clean single sound, no music, no speech"
+  },
+  {
+   "id": "seal-stamp",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A wax seal pressed onto a document, soft stamp, clean single sound, no music, no speech"
+  },
+  {
+   "id": "crown-place",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A heavy gold crown set down on a stone table, metallic clink, clean single sound, no music, no speech"
+  },
+  {
+   "id": "throne-drag",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A heavy wooden throne dragged across a stone floor, clean single sound, no music, no speech"
+  },
+  {
+   "id": "treasure-open",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A treasure chest opened, creaking hinge and jingling gold, clean single sound, no music, no speech"
+  },
+  {
+   "id": "coins-spill",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A bag of gold coins spilling onto stone, clean single sound, no music, no speech"
+  },
+  {
+   "id": "jewels-scatter",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "Gemstones and jewels scattering across a stone floor, clean single sound, no music, no speech"
+  },
+  {
+   "id": "mirror-crack",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A polished bronze mirror cracking, clean single sound, no music, no speech"
+  },
+  {
+   "id": "potion-pour",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A liquid poured from a clay vessel into a cup, clean single sound, no music, no speech"
+  },
+  {
+   "id": "rope-snap",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A taut rope snapping under strain, clean single sound, no music, no speech"
+  },
+  {
+   "id": "net-throw",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A fishing net thrown and landing on water, clean single sound, no music, no speech"
+  },
+  {
+   "id": "wheel-spin",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A wooden wheel spinning freely and slowing, clean single sound, no music, no speech"
+  },
+  {
+   "id": "boat-launch",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A wooden boat pushed off a sandy shore into water, clean single sound, no music, no speech"
+  },
+  {
+   "id": "anchor-drop",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A stone anchor dropped into water with rope running out, clean single sound, no music, no speech"
+  },
+  {
+   "id": "oar-splash",
+   "category": "Objects",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A single oar stroke splashing in calm water, clean single sound, no music, no speech"
+  },
+  {
+   "id": "cauldron",
+   "category": "Objects",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A great cauldron bubbling over a fire, thick boiling liquid, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "sail-flap",
+   "category": "Objects",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 15,
+   "versions": 4,
+   "prompt": "A ship's sail flapping and ropes creaking in wind, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-battlefield-dawn",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A vast ancient battlefield at dawn before the fighting, distant conches, horses, wind, tension, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-battlefield-dusk",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A vast ancient battlefield at dusk as fighting fades, distant clashes, crows, smoke, wind, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-war-tent-night",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "Inside a war tent at night, oil lamp flicker, distant camp, sentries' footsteps, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-court-indian",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "An ancient Indian royal court, fountains, distant attendants, bells, fans, stone hall, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-agora",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "An ancient Greek marketplace, footsteps on stone, distant goats, a fountain, wordless murmur, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-mead-hall",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A Norse mead hall, roaring hearth, wooden beams, cups, wind outside, wordless murmur, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-egyptian-temple",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "An ancient Egyptian temple interior, vast stone, distant sistrum, incense hiss, echo, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-slavic-village",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "An old Slavic forest village, wooden houses, hens, distant axe, birch wind, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-celtic-hill",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A windswept Celtic hill with standing stones, wind over heather, distant sheep, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-japanese-shrine",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A Japanese mountain shrine, gravel paths, wind chimes, distant stream, crows, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-hermitage",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A forest hermitage, a small fire, birds, a stream, deep calm, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-river-ghat",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "Stone steps down to a sacred river, lapping water, distant bells, birds, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-ocean-night",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A rocky ocean shore at night, waves, wind, distant gulls, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-fjord",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "An icy fjord, still water, drifting ice, distant cracking, cold wind, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-oasis",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A desert oasis, palm fronds in wind, water trickle, distant camels, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-nile-reeds",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "Reed beds on a great river, water birds, rustling papyrus, slow current, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-olive-grove",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A sunny olive grove, cicadas, dry breeze, distant goat bells, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-snow-pines",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A snowy pine forest, soft wind in branches, snow falling from boughs, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-lotus-pond",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A lotus pond at morning, frogs, dragonflies, soft water, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-underworld-river",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A river in the underworld, dark slow water, distant moans, cavernous echo, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-heaven-realm",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A heavenly realm, airy shimmering pads, distant bells, gentle wind, no music melody, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-storm-deck",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "On the deck of an ancient ship in a storm, crashing waves, groaning timbers, howling wind, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-palace-garden",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A palace garden, fountains, peacocks in the distance, birds, soft wind, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-throne-room-empty",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "An empty throne room, vast silence, faint wind, a distant drip, echo, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-prison-cell",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A stone prison cell, dripping water, chains shifting, a distant door, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-labyrinth",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "Deep inside a stone labyrinth, distant footsteps, low breathing, dripping, dread, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-sacred-grove",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A sacred grove of ancient trees, deep calm wind, birds, faint chimes, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "amb-volcano-forge",
+   "category": "Ambience",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 20,
+   "versions": 4,
+   "prompt": "A forge inside a volcano, lava bubbling, hammer far off, roaring heat, seamless continuous ambience that can loop, no music, no speech"
+  },
+  {
+   "id": "hook-hit-tabla",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A cinematic hook hit: a deep boom layered with a sharp tabla slap, trailer style, clean single sound, no music, no speech"
+  },
+  {
+   "id": "hook-hit-taiko",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A cinematic hook hit: a huge taiko drum strike with a sub boom, clean single sound, no music, no speech"
+  },
+  {
+   "id": "hook-hit-war-drum",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A cinematic hook hit: a heavy Norse war drum with a metal clang and boom, clean single sound, no music, no speech"
+  },
+  {
+   "id": "hook-hit-frame-drum",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A cinematic hook hit: an ancient frame drum and a deep bronze boom, clean single sound, no music, no speech"
+  },
+  {
+   "id": "hook-hit-darbuka",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A cinematic hook hit: a darbuka slap into a deep desert boom, clean single sound, no music, no speech"
+  },
+  {
+   "id": "reversal-sting-dark",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A dark reversal sting: a low brass-like stab and a descending tone, clean single sound, no music, no speech"
+  },
+  {
+   "id": "reversal-sting-bright",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A bright reversal sting: a shimmering rising chime and a hit, clean single sound, no music, no speech"
+  },
+  {
+   "id": "reversal-sting-strings",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A reversal sting: a sudden tremolo string stab then silence, clean single sound, no music, no speech"
+  },
+  {
+   "id": "sitar-sting",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A dramatic sitar sting: a sharp bend and a resonant hit, clean single sound, no music, no speech"
+  },
+  {
+   "id": "bansuri-sting",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A short haunting flute sting rising into silence, clean single sound, no music, no speech"
+  },
+  {
+   "id": "shakuhachi-sting",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A breathy shakuhachi flute sting, sharp attack, clean single sound, no music, no speech"
+  },
+  {
+   "id": "lyre-sting",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A tense ancient lyre sting with a low hit, clean single sound, no music, no speech"
+  },
+  {
+   "id": "horn-sting",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A short ancient horn sting with a reverb tail, clean single sound, no music, no speech"
+  },
+  {
+   "id": "whoosh-water",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A fast transition whoosh made of rushing water, clean single sound, no music, no speech"
+  },
+  {
+   "id": "whoosh-sand",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A fast transition whoosh made of blowing sand, clean single sound, no music, no speech"
+  },
+  {
+   "id": "whoosh-embers",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A fast transition whoosh of swirling embers and fire, clean single sound, no music, no speech"
+  },
+  {
+   "id": "whoosh-snow",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A fast transition whoosh of blowing snow, clean single sound, no music, no speech"
+  },
+  {
+   "id": "whoosh-light",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A fast transition whoosh of bright shimmering light, clean single sound, no music, no speech"
+  },
+  {
+   "id": "whoosh-smoke",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A fast transition whoosh of thick smoke, clean single sound, no music, no speech"
+  },
+  {
+   "id": "whoosh-leaves",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A fast transition whoosh of swirling leaves, clean single sound, no music, no speech"
+  },
+  {
+   "id": "riser-tabla",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A tension riser built from accelerating tabla and a rising drone, clean single sound, no music, no speech"
+  },
+  {
+   "id": "riser-strings",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A tension riser of rising tremolo strings ending abruptly, clean single sound, no music, no speech"
+  },
+  {
+   "id": "riser-breath",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A riser of a long sharp inhale rising into a cut, clean single sound, no music, no speech"
+  },
+  {
+   "id": "drop-deep",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A deep sub drop after a cut, heavy and short, clean single sound, no music, no speech"
+  },
+  {
+   "id": "loop-chime",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A soft chime that resolves an ending back to the start, warm and short, clean single sound, no music, no speech"
+  },
+  {
+   "id": "loop-reverse",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A reversed swell that sucks back into the first moment, short, clean single sound, no music, no speech"
+  },
+  {
+   "id": "hourglass",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "Sand running through an hourglass, close, then stopping, clean single sound, no music, no speech"
+  },
+  {
+   "id": "heartbeat-double",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "Two hard heartbeats with a low boom, tense, clean single sound, no music, no speech"
+  },
+  {
+   "id": "breath-sharp",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A single sharp inhale of shock, close, wordless, clean single sound, no music, no speech"
+  },
+  {
+   "id": "silence-ring",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A sudden cut to silence with a thin high ring, like after an explosion, clean single sound, no music, no speech"
+  },
+  {
+   "id": "bell-reveal",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A bright bell strike that reveals something, long shimmering tail, clean single sound, no music, no speech"
+  },
+  {
+   "id": "gong-swell",
+   "category": "Retention",
+   "kind": "oneshot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A gong swelling from nothing into a crash, clean single sound, no music, no speech"
+  }
+ ]
+}

@@ -37,8 +37,8 @@ type across the week's videos; target 4-5 videos a week. Claude never posts.
 most 12 words; a re-hook in paragraph 2; a reversal by the middle; a send line in the payoff; the loop; a
 `## Screen hook` (3-6 words on the first frame). After the plan, `make_voice.py --measure` writes
 `storyboards/<slug>.length.json`; Studio refuses art until the video fits its cap plus `retention.toleranceSec` (58 s;
-long cut 63 s); Suggest trims sends the script back to gate 1. The default score is a loop at that length
-(`make_score.py --loop`). Painting 1 has `plan.opener`, the last painting `plan.loopShift`. The kit leads Instagram
+long cut 63 s); Suggest trims sends the script back to gate 1. The music is an ElevenLabs loop at the voiced length
+(owner, 2026-12-23: the code-made score is retired). Painting 1 has `plan.opener`, the last painting `plan.loopShift`. The kit leads Instagram
 with the hook as a question and a binary comment choice; the YouTube title is the hook question; the pinned comment
 is the same choice line, also the last line of the YouTube description before its hashtags. I pick it from the kit
 run's options (`FinalCut/<NN>-<slug>/comment-options.json`) on the Upload kit card before approving; I post and pin
@@ -108,9 +108,13 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
   every preview for pops (`scripts/video/check_cuts.py`), giving a popping join the longest fade and one new render.
   After fetching takes in a chat, run the take check.
 - **Quick transitions** (owner, 2026-12-21; `docs/prd-quick-transitions.md`; niche `format.transitions`, mahabharata
-  only): up to 4 short background-only Vivix clips at 2x in 2.5 s narration pauses between takes, from one 6-panel sheet;
-  total at most 60 s. New videos: the scene plan marks each hand-over continuous or quick; after gate 2 one Make the
-  clips run makes takes, sheet and transition clips together (Claude picks the panels); gate 3 shows them in playing
+  only): short Vivix clips at 2x from one 6-panel sheet (one board per video, owner 2026-12-22); part L (owner, 2026-12-22): up to 6, between any two paintings,
+  for drama, over the words (no pauses, owner 2026-12-22), every painting its own image2video clip landing on the next painting or
+  the transition's panel (Eklavya keeps the older takes);
+  total at most 65 s (owner, 2026-12-22: room for the transitions only; the narration keeps its cap). New videos: the scene plan suggests each hand-over continuous or quick; after gate 2 the
+  **transitions storyboard** on the Clips card (PRD part K, owner 2026-12-22) shows the strip, lets me switch joins
+  between takes and paints the sheet for review (about 22 credits); then one Make the clips run makes takes and
+  transition clips together from it; gate 3 shows them in playing
   order; after Fill they are added and the voice and joins re-time by themselves. Rules: `art/README.md` "Quick transitions".
 - **Hard cuts and inserts: off in every niche** (mahabharata turned them off, owner 2026-12-21: they felt sudden; the
   rules stay in `art/README.md` for a niche that turns `format.hardCuts` / `format.inserts` back on). validate-storyboard warns past `format.maxStillSec` (4 s) with no
@@ -122,6 +126,9 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
   bare id is the character's own signature item. Every item that exists nowhere yet goes on **one combined wardrobe
   sheet per video** (`wardrobe.make`, 20 credits, at most 12 items), filed with `ui/tools/wardrobe_library.mjs file`
   (library items marked `review: "new"` until gate 2). Items are copied in, never moved.
+- **Battle dress** (owner, 2026-12-23): on a battlefield every fighting warrior wears armour, even when the passage
+  never names it (not non-combatants such as Krishna as charioteer, not away from the fight); no two figures in a
+  painting share armour; a warrior keeps his across the video. Storyboard skill "Battle dress", `art/README.md`.
 - **Camera moves and location sheets** (owner, 2026-12-21; `docs/prd-camera-moves-and-locations.md`; niche config
   `format.cameraMoves` / `format.locations`, **mahabharata only** for now): every plan item names its `move` (push,
   low-angle-push, crane-down, pull-back, short-arc, overhead), the angle composed in its brief, one `heroMove` on the
@@ -146,7 +153,9 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
   generations in advance and judges them in the previews; a sound they dislike is remade on their word. No sounds made
   in code, no recordings fetched; a sound the library lacks is added to the plan and generated (4 versions).
   `make_sfx.py --list` lists the library (one line per sound) and only rewrites the catalog. Wordless human sounds (wailing, crowds,
-  a battle cry, a gasp) are allowed where the picture or story has them; never speech (owner, 2026-12-22). Each sound is measured (`scripts/sfx/measure.py`: `gain`, `hit`).
+  a battle cry, a gasp) are allowed where the picture or story has them; never speech (owner, 2026-12-22). Retention sounds (owner,
+  2026-12-22; library category `Retention`) mark the hook, the reversal, each quick transition and the loop, once each
+  (storyboard skill, "Retention sounds"). Each sound is measured (`scripts/sfx/measure.py`: `gain`, `hit`).
   No repeats: variants (`wind`, `wind-2`, catalog `family`), no bed longer than its loop, no one-shot recording twice
   in a video (`scripts/sfx/vary.py <slug>`). Fill adds cues where the niche has `sfx.auto: true` (every niche); I tweak
   them in Studio's Sounds panel under the Preview card.
@@ -162,21 +171,25 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
   keyframe on every frame (`node scripts/video/make_seekable.mjs <clip.mp4>`), or the renderer fails at random ("No
   frame found at position"); the same error also comes when memory is low (render.mjs then uses fewer tabs). All
   videos render at 1080x1920.
-- **Music:** a video's own score from `scripts/music/make_score.py` (composed in code, played with the licensed
-  GeneralUser GS soundfont through FluidSynth; styles hindu, greek, norse, egyptian, japanese, celtic, slavic),
-  made by default after the measurement, as a loop; or a niche's series tune (ramayan: `music.style`,
-  `music.perVideo: false`, picked in Library > Music, shared by all niches); or, on ElevenLabs niches, the ElevenLabs
-  loop. A video's tune lives in `renderer/public/assets/<slug>/music-*.wav`, named in `audio.music`; a sidecar
-  `.json` records its settings and licence. Any other track must be licensed for the channel. Trial awaiting the
-  owner's verdict: `scripts/music/make_fusion.py` (mood-following fusion; its tabla samples are CC BY 4.0, credit line
-  in every description that uses it).
+- **Music: ElevenLabs only** (owner, 2026-12-23), in every niche: **Make the music** on the Sound card's Music panel
+  (two 70 s takes, each looped at the voiced length by `scripts/music/eleven_loop.py`); run voice once first, pick a
+  loop, run voice again. The board's Sound step waits for an ElevenLabs loop on every new video. The code-made score
+  (`scripts/music/make_score.py`), series tunes and `make_fusion.py` are retired: Studio no longer makes them, by
+  default or on request; never use them for a new video. Older videos keep the music they have (its files stay).
+  A video's music lives in `renderer/public/assets/<slug>/music-*.wav`, named in `audio.music`; a sidecar `.json`
+  records its settings and licence. A loop is always exactly as long as the video (owner, 2026-12-22): Studio remakes
+  it after every voice run and before every render (`scripts/music/fit_loop.py`), and validate-storyboard refuses a
+  loop of another length.
 - `ui/`: **LoreScroll Studios** (`start-studio.bat`, 127.0.0.1; design `docs/ui-app-design.md`; state in
   `ui/state/`). Its Claude runs are headless `claude -p` runs of the stage skills with a fixed tool list per stage;
   when running that way, stop at the skill's gate and never approve anything. `ui/tools/` holds the narrow helpers
   those runs use; they never overwrite. **Fixes from Studio** (`docs/prd-in-app-fixes.md`): a card's "Something's
   wrong?" box starts a fix run that writes only that card's files (copied first for Undo), never the words, timings,
   approvals, credits or code, and ends with `NEEDS CREDITS:` / `NEEDS THE SCRIPT:` / `NEEDS THE VOICE:` / `NEEDS A
-  PIPELINE CHANGE:` lines; a pipeline change is a proposal (`proposals/<id>/`) the owner applies in Studio.
+  PIPELINE CHANGE:` lines; a pipeline change is a proposal (`proposals/<id>/`) the owner applies in Studio. **Render doctor**
+  (owner, 2026-12-22, `ui/server/renderDoctor.mjs`): a failed preview or final fixes itself: a stale voice, stale joins
+  or an unseekable video file is redone and the render runs again (up to 2 rounds); anything else starts a pipeline fix
+  run by itself, whose code change waits for the owner's Apply on the Proposals page.
 - `archive/renderer-assets/`: asset folders moved out of `renderer/public/assets/` (`archive/README.md`).
 - `docs/credits-ledger.json`: OpenArt credits, Claude usage and ElevenLabs spend per video and test (Settings >
   Credit usage). When credits are spent in chat, add an entry with the amount and a note.
@@ -230,6 +243,9 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
 - **Camera leads, the world is alive** (owner, 2026-12-21; replaces "figures stay almost still", 2026-12-16): the camera
   tells the story with brisk moves and never stops; nobody does big actions the story lacks, but everyone alive breathes
   and moves a little, the people around react, at least three things in the surroundings keep moving; the dead stay still.
+  **The characters act the moment** (owner, 2026-12-22): the main figure performs the action its painting and words
+  show over most of the clip (the bow drawn and loosed, the weapon hurled, the gem held out), the people around answer
+  it, the camera moving with it; then the move into the end frame. Only the source's actions; no blow lands, no lips.
 - **Clip prompts open with the lore** (owner, 2026-11-27): two or three sentences from the fact sheet and the scene's
   script line, then the motion. Anyone dead, asleep or unconscious is named and stays completely still. **Objects
   behave as objects** (2026-12-07): say where each key prop rests, whether it stays put, and who moves it and how;

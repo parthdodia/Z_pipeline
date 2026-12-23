@@ -17,7 +17,7 @@ function approvedDossier(n, slug) {
   if (d.factSheet) return d;
   return d.status === "approved" && loadStatus(n, slug)?.gates?.sources?.hash === d.hash ? d : null;
 }
-import { planOf, isPlaceholder, storyboardLabelProblems, LABEL_MAX, videoFormat, takesOf, characterFolder, cameraMovesOf, locationsOf } from "../../scripts/lib.mjs";
+import { planOf, isPlaceholder, storyboardLabelProblems, LABEL_MAX, videoFormat, takesOf, characterFolder, cameraMovesOf, locationsOf, retentionOf } from "../../scripts/lib.mjs";
 
 /** Camera-led takes (owner, 2026-12-16) for this video, or null (a clip per painting; older videos). */
 const takesFor = (n, slug) => takesOf(videoFormat(niche(n).cfg?.format, slug));
@@ -32,6 +32,50 @@ const cameraRulesFor = (n, slug) => (cameraMovesFor(n, slug) ? CAMERA_RULES : nu
 const transitionsFor = (n, slug) => videoFormat(niche(n).cfg?.format, slug)?.transitions ?? null;
 /** The storyboard's planned quick transitions (PRD part J: written by the scene plan, without src). */
 const plannedTransitions = (slug) => readJsonSafe(sbRel(slug))?.transitions ?? [];
+/**
+ * Part L (owner, 2026-12-22): the chain of clips for a video with transitions anywhere: one per painting, its start
+ * frame (the approved painting), its end frame (the next painting, or the panel of the transition after it, or clip 1's
+ * first frame for the loop), and its time on screen from its scenes' share of the words in the measured narration
+ * (less the last sec when a transition plays over its words). seconds = the clip to generate, 5-15.
+ */
+export function chainPlan(n, slug, plan) {
+  const sb = readJsonSafe(sbRel(slug));
+  const items = plan?.items ?? [];
+  if (!sb || !items.length) return [];
+  const L = readJsonSafe(`storyboards/${slug}.length.json`);
+  const T = transitionsFor(n, slug) ?? {};
+  const doc = readJsonSafe(TRANSITIONS_FILE(slug));
+  const wc = (t) => String(t ?? "").split(/\s+/).filter(Boolean).length;
+  const words = sb.scenes.reduce((a, s) => a + wc(s.narration), 0) || 1;
+  const narr = Number(L?.seconds ?? 0) || words / 2.4;
+  const dir = `art/videos/${slug}`;
+  return items.map((it, k) => {
+    const last = it.scenes.at(-1);
+    const tr = (sb.transitions ?? []).find((t) => t.after === last);
+    const d = tr ? (doc?.transitions ?? []).find((t) => t.after === last) : null;
+    const share = sb.scenes.filter((s) => it.scenes.includes(s.id)).reduce((a, s) => a + wc(s.narration), 0) / words * narr;
+    const onScreen = Math.max(1, share - (tr && tr.mode === "over" ? (tr.sec ?? T.sec ?? 2.5) : 0));
+    const nx = items[k + 1];
+    const loop = !nx;
+    const end = loop ? null : tr ? (d?.panel ?? null) : nx.approved ? `${dir}/${nx.approved}` : null;
+    return {
+      id: it.id, name: `clip-scene-${it.id}`, start: it.approved ? `${dir}/${it.approved}` : null, end, loop,
+      endLabel: loop ? `clip 1's first frame (the loop; ${`clip-scene-${items[0].id}`})` : tr ? `the panel of the transition after "${last}" (${d?.panel ?? "not on the sheet yet"})` : `painting ${nx.id} (${nx.approved ?? "not approved"})`,
+      intoTransition: tr ? last : null, kind: tr?.kind ?? d?.kind ?? null, motion: tr?.motion ?? d?.motion ?? null,
+      onScreen, seconds: Math.min(15, Math.max(5, Math.ceil(onScreen + 1))),
+    };
+  });
+}
+/** PRD part K: the transitions storyboard is made and covers every planned transition (sheet painted, panel and prompt each). */
+export function boardReady(slug) {
+  const doc = readJsonSafe(TRANSITIONS_FILE(slug));
+  const planned = plannedTransitions(slug);
+  if (!doc?.sheet?.file || !planned.length) return false;
+  return planned.every((p) => (doc.transitions ?? []).some((t) => t.after === p.after && t.panel && typeof t.prompt === "string" && t.prompt.trim()));
+}
+/** PRD part K: a transitions run on a video with planned transitions and no take made yet paints the storyboard sheet. */
+const transitionsBoardRun = (slug, n = null) => (plannedTransitions(slug).length > 0 || !!(n && transitionsFor(n, slug)?.anywhere))
+  && !listDir(`art/videos/${slug}/clips`, (d) => d.isFile()).some((f) => /^clip-scene-.+\.mp4$/i.test(f));
 /** The location block of a paintings-write run (owner, 2026-12-21; PRD part B), or null. */
 function locationPaintingBlock(n, slug, plan, items, targets) {
   const LO = locationsFor(n, slug), vl = plan?.videoLocations;
@@ -65,7 +109,13 @@ function locationSheetBlock(slug, r, targets) {
   };
 }
 /** What a take run is told (art/README.md "Camera-led takes"; the art skill, step 8 "Takes"). */
-const TAKE_RULES = "Camera-led takes (owner, 2026-12-16; art/README.md \"Camera-led takes\", skill step 8 \"Takes\"): ONE take per take group, model vivix-w1, mode element2video, 720p, 9:16, the group's paintings and what it lands on as Image 1..n references (visualReferences with their OpenArt URLs), its length from its scenes (up to 15 s), quoted with openart_model_cost first. The CAMERA tells the story: one clear, brisk camera move per painting (push-in, crane, arc, tracking, parallax drift, rack focus; an arc is a quarter-orbit in about 3 s, never sluggish), and it never stops: no hold longer than about a second anywhere, never a frozen ending. THE WORLD IS ALIVE (owner, 2026-12-21; art/README.md \"Camera leads, the world is alive\"): in every timed part everyone alive breathes visibly, blinks, shifts weight and makes small natural head and hand movements, the main figure's face shows the beat's feeling; the people around them react (turn their heads, rock, grip, glance at each other); at least three things in the surroundings keep moving, named (smoke, ash, dust, embers, fire, birds, banners, grass, water, waves, clouds, hair and cloth in the wind). Nobody does big actions the story does not have (no walking off, spinning or swinging for show), and never write \"almost still\", \"holds still\" or \"frozen\" about a living figure. The dead, sleeping and unconscious stay completely still, named. Every hand-over is one continuous camera move that morphs into the next painting through its bridge (say \"no cut, one continuous shot\" at each hand-over). SEAMLESS JOINS (owner, 2026-12-21; docs/seamless-joins.md part 1): 0-1 s is exactly Image 1 (same framing, same distance, same pose; never wider, closer or on another pose); the bridge ends about 3 s before the take's end and the last 2.5-3 s are the landing image's framing and pose (\"the take must end on it\") while the world moves and the camera drifts gently; keep the images' light and grade (no darkening or flash on the landing). Studio checks every take after the run (scripts/art/check_takes.py: opening, landing, bridge, brightness) and shows failures on the Clips grid; it never remakes on its own. Time marks from the scenes' planned seconds. The paintings' style block in every prompt (flat 2D planes, dry-brush, not a 3D render). THE LOOP (owner, 2026-12-21): the last take lands on take 1's real first frame, never on an invented close-up: its landing reference is node ui/tools/studio-tool.mjs first-frame <slug> <take 1's clip file> (the first frame of take 1's newest clip; when take 1 is remade in the same run, after it is fetched), and its bridge clears onto exactly that frame in the last second. Hard cuts (only where the niche config has format.hardCuts and the take list says \"a hard cut follows\"; no niche uses them now): that take ends on its own last painting with the camera still drifting, no landing reference and no morph; the take after opens on its own first painting at full composition. Fetch with node scripts/art/fetch_clip.mjs <url> <slug> clip-scene-<first painting id> (it removes the soundtrack).";
+/** Submitting videos (owner, 2026-12-23): the plan's 8-video limit, batch submits, and no endless retries on timeouts. */
+const VIDEO_ROUNDS = [
+  "VIDEO ROUNDS (owner, 2026-12-23): OpenArt runs at most 8 videos at once on this plan, counting any still running. Plan the run as rounds of at most 8: submit each round in ONE openart_generate_video_batch call (2-8 requests, each {model, mode, params} exactly as openart_generate_video takes them; a single video uses openart_generate_video). Submit the next round only after enough of the earlier ones have finished to free its slots. A submission refused with \"Too many generations running\" is not a failure: it waits for the next round.",
+  "TIMEOUTS: when a generation fails on OpenArt's side (e.g. \"cancelled by its Inngest timeout\"), check with openart_account_get that it was refunded, then resubmit it exactly as written ONCE. If the same clip fails a second time, do not submit it again: finish the others, and end your summary with a line \"NEEDS THE OWNER: <clip> failed twice on OpenArt (<the error>)\".",
+].join("\n");
+
+const TAKE_RULES ="Camera-led takes (owner, 2026-12-16; art/README.md \"Camera-led takes\", skill step 8 \"Takes\"): ONE take per take group, model vivix-w1, mode element2video, 720p, 9:16, the group's paintings and what it lands on as Image 1..n references (visualReferences with their OpenArt URLs), its length from its scenes (up to 15 s), quoted with openart_model_cost first. The CAMERA tells the story: one clear, brisk camera move per painting (push-in, crane, arc, tracking, parallax drift, rack focus; an arc is a quarter-orbit in about 3 s, never sluggish), and it never stops: no hold longer than about a second anywhere, never a frozen ending. THE WORLD IS ALIVE (owner, 2026-12-21; art/README.md \"Camera leads, the world is alive\"): in every timed part everyone alive breathes visibly, blinks, shifts weight and makes small natural head and hand movements, the main figure's face shows the beat's feeling; the people around them react (turn their heads, rock, grip, glance at each other); at least three things in the surroundings keep moving, named (smoke, ash, dust, embers, fire, birds, banners, grass, water, waves, clouds, hair and cloth in the wind). THE CHARACTERS ACT THE MOMENT (owner, 2026-12-22: the Ashvatthama clips were nearly all camera, the figures hardly moved): the main figure performs the action the painting and its words show, as a real movement over seconds (draws and looses the bow, swings the sword through the charge, raises the weapon and hurls it, pries the gem free and holds it out, turns and walks away, drops to the knees, reaches, points, recoils), and the figures around answer it (loose their arrows, step back, raise their hands, turn to look, bow). Only actions the source gives; no blow lands on screen, no blood or wound; no lip movement. Give the action most of the clip (about the first two thirds, the camera moving with it: a slow push, arc or track that keeps the action in frame), then the camera's move into the end frame. Nobody does big actions the story does not have (no walking off, spinning or swinging for show), and never write \"almost still\", \"holds still\" or \"frozen\" about a living figure. The dead, sleeping and unconscious stay completely still, named. Every hand-over is one continuous camera move that morphs into the next painting through its bridge (say \"no cut, one continuous shot\" at each hand-over). SEAMLESS JOINS (owner, 2026-12-21; docs/seamless-joins.md part 1): 0-1 s is exactly Image 1 (same framing, same distance, same pose; never wider, closer or on another pose); the bridge ends about 3 s before the take's end and the last 2.5-3 s are the landing image's framing and pose (\"the take must end on it\") while the world moves and the camera drifts gently; keep the images' light and grade (no darkening or flash on the landing). Studio checks every take after the run (scripts/art/check_takes.py: opening, landing, bridge, brightness) and shows failures on the Clips grid; it never remakes on its own. Time marks from the scenes' planned seconds. The paintings' style block in every prompt (flat 2D planes, dry-brush, not a 3D render). THE LOOP (owner, 2026-12-21): the last take lands on take 1's real first frame, never on an invented close-up: its landing reference is node ui/tools/studio-tool.mjs first-frame <slug> <take 1's clip file> (the first frame of take 1's newest clip; when take 1 is remade in the same run, after it is fetched), and its bridge clears onto exactly that frame in the last second. Hard cuts (only where the niche config has format.hardCuts and the take list says \"a hard cut follows\"; no niche uses them now): that take ends on its own last painting with the camera still drifting, no landing reference and no morph; the take after opens on its own first painting at full composition. Fetch with node scripts/art/fetch_clip.mjs <url> <slug> clip-scene-<first painting id> (it removes the soundtrack).";
 import { listDir } from "./files.mjs";
 
 /** The newest character sheet file of a character (art/characters/<name>/<name>-sheet-vN.png), or null. */
@@ -148,6 +198,8 @@ export function takesReady(job) {
     // quick transitions written in the same run (PRD part J): made together with the takes
     transitions: (() => {
       const xf = TRANSITIONS_FILE(a.slug);
+      // PRD part K: a reviewed transitions storyboard is used as it is (written before this run)
+      if (exists(xf) && boardReady(a.slug)) return (readJsonSafe(xf)?.transitions ?? []).filter((t) => plannedTransitions(a.slug).some((p) => p.after === t.after)).map((t) => t.name);
       if (!exists(xf) || (job.startedAt && mtime(xf) < Date.parse(job.startedAt) - 1000)) return [];
       return (readJsonSafe(xf)?.transitions ?? []).filter((t) => typeof t.prompt === "string" && t.prompt.trim()).map((t) => t.name);
     })(),
@@ -161,6 +213,17 @@ export function takesReady(job) {
 /** PRD part J: the making step makes the transitions with the takes: sheet, crop, its own panel pick, end frames, clips. */
 function quickTransitionsSubmitBlock(slug, trans) {
   const tf = TRANSITIONS_FILE(slug);
+  // PRD part K: the sheet is painted and the panels picked on the transitions storyboard: only end frames and clips
+  if (boardReady(slug)) return [
+    `QUICK TRANSITIONS, made in this same run (docs/prd-quick-transitions.md part K): ${trans.join(", ")}, from ${tf}. The owner reviewed them on the transitions storyboard: use each transition's "panel" and prompt exactly; do not paint a sheet or change a pick.`,
+    [
+      "Do these alongside the takes, batching the uploads and submits with theirs:",
+      `a. node ui/tools/transition_sheet.mjs end-frame ${slug} <after> for each (skip when its endFrame file exists).`,
+      "b. Upload each panel and end frame; openart_generate_video with the clip settings (vivix-w1, image2video, 5 s, 720p, 9:16): startFrame the panel, endFrame the end frame, the prompt exactly as written.",
+      `c. Fetch each with node scripts/art/fetch_clip.mjs <video url> ${slug} transition-<after> (next free -v2 if it exists). Read its -frames.jpg; say whether it opens on its panel and lands on its end frame, background movement only.`,
+      `d. In art/videos/${slug}/art-notes.md: each clip's history ID and cost.`,
+    ].join("\n"),
+  ].join("\n\n");
   return [
     `QUICK TRANSITIONS, made in this same run (docs/prd-quick-transitions.md part J): ${trans.join(", ")}, from ${tf} (prompts written: do not rewrite them).`,
     [
@@ -181,6 +244,8 @@ function quickTransitionsWriteBlock(n, slug) {
   const planned = plannedTransitions(slug);
   if (!T || !planned.length) return null;
   const tf = TRANSITIONS_FILE(slug);
+  // PRD part K: the owner reviewed the transitions storyboard; its prompts and panels stand
+  if (boardReady(slug)) return `QUICK TRANSITIONS: the transitions storyboard is made and reviewed (${tf}: after ${planned.map((t) => t.after).join(", ")}; docs/prd-quick-transitions.md part K). Do not write or change ${tf}. Each take that ends at one of those scenes ends on its own last painting (no landing morph; the next painting is not a reference).`;
   const two = planned.length <= 3;
   return [
     `QUICK TRANSITIONS (owner, 2026-12-21; docs/prd-quick-transitions.md parts B, C and J; art/README.md "Quick transitions"): the plan has ${planned.length} (after ${planned.map((t) => t.after).join(", ")}). Each is a 5 s Vivix W1 image2video clip played at ${T.rate ?? 2}x in a ${T.sec ?? 2.5} s pause after that scene: background movement only (the camera lifts, drops, travels; dust, leaves, light, water move; an object may fly), no new faces, no new actions, nothing the lore lacks; it opens on its sheet panel and ends exactly on the next take's first painting. Its motion and reason come from the storyboard's "transitions" entry; check them in the cited verse.`,
@@ -303,6 +368,53 @@ ${items.map((i) => `- ${i.id}: figures ${i.figures.join(", ")}${Object.keys(i.we
     return `- ${f}${local.has(f) ? " [edited in code: no OpenArt resource matches it; upload this file as the start frame]" : ""}${i?.animate ? `: ${i.animate}` : i ? ` (no brief yet: write one from the painting's brief, "${i.brief.slice(0, 160)}", and show it in your summary)` : ""}`;
   });
   const takes = takesFor(n, slug);
+  if (mode === "transitions" && transitionsBoardRun(slug, n)) {
+    // the transitions storyboard (owner, 2026-12-22; PRD part K): after gate 2, before any take; the places are the
+    // owner's (the storyboard's transitions entries), this run writes the prompts and paints the sheet for review
+    const T = transitionsFor(n, slug) ?? {};
+    const R = retentionOf(videoFormat(niche(n).cfg?.format, slug)) ?? {};
+    const tf = TRANSITIONS_FILE(slug);
+    const planned = plannedTransitions(slug);
+    const two = planned.length <= 3;
+    if (T.anywhere) return [
+      `A focused art run from LoreScroll Studios (Clips card): the TRANSITIONS STORYBOARD for this video, part L (owner, 2026-12-22; read docs/prd-quick-transitions.md parts K and L and art/README.md "Quick transitions" first). Script: ${scriptRel(n, slug)}. No clip exists yet; nothing but the sheet is generated in this run.`,
+      `First PROPOSE where the transitions go. They sit between ANY two neighbouring paintings, up to ${T.max ?? 6}: use as many as truly help the story, for dramatic effect: a whip-pan swoosh to another character, a crane or lift to change place, a push through something that fills the frame (fire, smoke, water, cloth) into the next painting, an object's flight (only one the source has), light passing for time. Never two kinds alike in a row; never in the hook's first 2 s; never after the last painting (the loop stays continuous); at least ${T.minGapSec ?? 4} s apart, so every painting is seen with its words. The movement adds no new action and nothing the lore lacks; it may land on a face (the next painting itself). The storyboard now lists ${planned.length ? `${planned.length} (after ${planned.map((t) => t.after).join(", ")})` : "none"}: a suggestion only.`,
+      `Each plays OVER the narration (no time added: it plays over the last ${T.sec ?? 2.5} s of the scene before and ends on the next painting's first word, so read which words it covers). NO PAUSES (owner, 2026-12-22: a pause stopped the narration mid-flow and the picture seemed to stand still): never set one. Put a transition only after a painting whose words last at least ${(T.sec ?? 2.5) + 3} s, so the painting is seen for 3 s or more before the transition takes over (the video is ${readJsonSafe(`storyboards/${slug}.length.json`)?.seconds ?? "?"} s of narration).`,
+      `Set them with node ui/tools/transition_sheet.mjs handover ${slug} <after> quick --kind=<kind> --motion=<one line> <reason>, where <after> is the last scene id of the painting before it; switch a listed one off with ... handover ${slug} <after> continuous; It refuses a place that breaks a rule; it never touches the words or the paintings.`,
+      `Read the storyboard (each scene's words and plan) and look at every approved painting in art/videos/${slug}/.`,
+      loreFirst(n, slug),
+      `Then write ${tf} with the Write tool, as JSON: {"made": "<ISO time>", "board": true, "settings": {"sheet": {"model": "gpt-image-2-5-flare", "mode": "image2image", "aspectRatio": "4:5", "resolution": "4k", "quality": "medium"}, "clip": {"model": "vivix-w1", "mode": "image2video", "seconds": 5, "resolution": "720p", "aspectRatio": "9:16"}}, "sheet": {"prompt": "...", "references": [{"image": "art/videos/${slug}/<approved painting>"}, ...at most 6], "file": null}, "transitions": [{"name": "transition-<after>", "after": "<scene id>", "next": "<the next painting's first scene id>", "kind": "<kind>", "options": [<panel numbers>], "panel": null, "endFrame": "art/videos/${slug}/transitions/end-<after>.png", "motion": "<one line>", "reason": "<one line>", "sfx": "<a whoosh or wind id from renderer/public/sfx/catalog.json not used elsewhere in this video, or null>", "prompt": "<two or three lore sentences, then the movement from the start panel to the end frame (the next painting, described), fast, the camera never stops, nothing floats on its own, no hands or wounds>"}]}: one entry for every transition you set, in order. Replace the file if it exists.`,
+      `The sheet: ONE transition board per video (owner, 2026-12-22): one image, a 3 x 2 grid of six 9:16 panels with thin solid black gutters, no text; one panel per transition in reading order (panel 1 = the first transition), every transition of the video on it, the spare panels (if any) alternatives for the hardest; each panel that transition's opening frame in the paintings' exact style: where the previous painting's clip arrives and the movement begins (no faces in focus in the panel, no hands, no blood). Place all the transitions before painting it, so the six frames are used by the video's own transitions. If a board already exists, this new one still covers EVERY transition (all six frames repainted), never only the new ones; the old board stays on disk for reference.`,
+      [
+        "Steps, with as few calls as possible:",
+        "1. The handover commands (as many as you need), then the prompts file.",
+        "2. openart_account_get; openart_model_cost at the sheet settings.",
+        "3. node ui/tools/studio-tool.mjs file-info <the references, one call>; openart_upload_sign each; node ui/tools/studio-tool.mjs upload <signURL> <file> ... (one call); openart_upload_metadata_get each.",
+        `4. openart_generate_image (project "Personal Project", folder "${slug}"); node ui/tools/studio-tool.mjs wait 30, then openart_creation_get until it is done.`,
+        `5. node ui/tools/transition_sheet.mjs save-sheet ${slug} <url>; node ui/tools/transition_sheet.mjs crop ${slug}; read the six panels; set "sheet.file" in ${tf}.`,
+        `6. node ui/tools/transition_sheet.mjs pick ${slug} <after> <panel> for each (your default; the owner may change it), then node ui/tools/transition_sheet.mjs end-frame ${slug} <after> for each (free: the next painting).`,
+      ].join("\n"),
+      `Add to art/videos/${slug}/art-notes.md: where you put each transition and why, the sheet's history ID and cost, your panel picks. Then stop: the owner reviews the transitions storyboard on the Clips card, then presses Make the clips (one clip per painting, landing on the next painting or on its transition's panel, and the transition clips).`,
+    ].join("\n\n");
+    return [
+      `A focused art run from LoreScroll Studios (Clips card): the TRANSITIONS STORYBOARD for this video (docs/prd-quick-transitions.md part K; art/README.md "Quick transitions"). Script: ${scriptRel(n, slug)}. No take exists yet; nothing but the sheet is generated in this run.`,
+      `The places are decided (the owner's switches on the transitions storyboard): exactly the storyboard's "transitions" entries in storyboards/${slug}.storyboard.json, after ${planned.map((t) => t.after).join(", ")}. Do not add, drop or move any. Each is a 5 s Vivix W1 image2video clip played at ${T.rate ?? 2}x in a ${T.sec ?? 2.5} s pause after that scene: background movement only (the camera lifts, drops, travels; dust, leaves, light, water move; an object may fly), no new faces, no new actions, nothing the lore lacks. It opens on its sheet panel and ends exactly on the next take's first painting (the next scene's approved painting: takes open exactly on it).`,
+      `Read the storyboard (each scene's words, plan, handoverReason) and look at every approved painting in art/videos/${slug}/. An entry's "motion" and "reason", when given, are the plan's; keep them unless the verse or the paintings disagree (then say so in art-notes.md). An entry with no motion: write one in the same spirit.`,
+      loreFirst(n, slug),
+      `Write ${tf} with the Write tool, as JSON: {"made": "<ISO time>", "board": true, "settings": {"sheet": {"model": "gpt-image-2-5-flare", "mode": "image2image", "aspectRatio": "4:5", "resolution": "4k", "quality": "medium"}, "clip": {"model": "vivix-w1", "mode": "image2video", "seconds": 5, "resolution": "720p", "aspectRatio": "9:16"}}, "sheet": {"prompt": "...", "references": [{"image": "art/videos/${slug}/<approved painting>"}, ...at most 6, the paintings around the transitions], "file": null}, "transitions": [{"name": "transition-<after>", "after": "<scene id>", "next": "<the next take's first scene id>", "options": [${two ? "<two panel numbers>" : "<one panel number>"}], "panel": null, "endFrame": "art/videos/${slug}/transitions/end-<after>.png", "motion": "<one line>", "reason": "<one line>", "sfx": "<a whoosh or wind id from renderer/public/sfx/catalog.json not used elsewhere in this video, or null>", "prompt": "<two or three lore sentences, then the movement from the start panel to the end frame (the next painting, described), the camera never stops, nothing floats on its own, no hands or wounds>"}]}. Replace the file if it exists.`,
+      `The sheet: one image, a 3 x 2 grid of six 9:16 panels with thin solid black gutters, no text; ${two ? "two options per transition in reading order (transition 1: panels 1-2, transition 2: 3-4, ...); spare panels are more options for the hardest" : "one panel per transition in reading order, panels 5-6 alternatives for the two hardest"}; each panel that transition's opening frame in the paintings' exact style; no faces in focus, no hands, no blood.`,
+      [
+        "Steps, with as few calls as possible:",
+        "1. openart_account_get; openart_model_cost at the sheet settings.",
+        "2. node ui/tools/studio-tool.mjs file-info <the references, one call>; openart_upload_sign each; node ui/tools/studio-tool.mjs upload <signURL> <file> ... (one call); openart_upload_metadata_get each.",
+        `3. openart_generate_image (project "Personal Project", folder "${slug}"); node ui/tools/studio-tool.mjs wait 30, then openart_creation_get until it is done.`,
+        `4. node ui/tools/transition_sheet.mjs save-sheet ${slug} <url>; node ui/tools/transition_sheet.mjs crop ${slug}; read the six panels; set "sheet.file" in ${tf}.`,
+        `5. For each transition, pick the panel among its options that best opens its motion in the paintings' style: node ui/tools/transition_sheet.mjs pick ${slug} <after> <panel>. Your pick is the default; the owner may change it on the board.`,
+        `6. node ui/tools/transition_sheet.mjs end-frame ${slug} <after> for each (free: the next take's approved painting), so the board shows where each one lands.`,
+      ].join("\n"),
+      `Add to art/videos/${slug}/art-notes.md: the sheet's history ID and cost, your panel picks and why. Then stop: the owner reviews the transitions storyboard on the Clips card (switches joins, re-picks panels), then presses Make the clips, which makes the takes and these transition clips together.`,
+    ].join("\n\n");
+  }
   if (mode === "transitions") {
     // quick transitions, step 1 (owner, 2026-12-21): where they go, the 6-panel sheet, the clip prompts
     const T = niche(n)?.cfg?.format?.transitions ?? {};
@@ -327,11 +439,12 @@ ${items.map((i) => `- ${i.id}: figures ${i.figures.join(", ")}${Object.keys(i.we
         `1. For each: node ui/tools/transition_sheet.mjs end-frame ${slug} <after> (skip it if its endFrame file already exists).`,
         "2. openart_account_get; openart_model_cost at the clip settings.",
         "3. node ui/tools/studio-tool.mjs file-info <every panel and end frame, one call>; openart_upload_sign each; node ui/tools/studio-tool.mjs upload <signURL> <file> ... (one call); openart_upload_metadata_get each.",
-        `4. openart_generate_video with the settings' model, mode image2video, 5 s, 720p, 9:16: the start frame is the transition's "panel", the end frame its "endFrame", the prompt exactly as written (project "Personal Project", folder "${slug}"). Submit all before checking any.`,
+        `4. openart_generate_video with the settings' model, mode image2video, 5 s, 720p, 9:16: the start frame is the transition's "panel", the end frame its "endFrame", the prompt exactly as written (project "Personal Project", folder "${slug}"). Submit in rounds of at most 8 in one openart_generate_video_batch call each (VIDEO ROUNDS below), all before checking any.`,
         "5. node ui/tools/studio-tool.mjs wait 100, then openart_creation_get for each pending clip; repeat until each is COMPLETED.",
         `6. node scripts/art/fetch_clip.mjs <video url> ${slug} <the transition's name> (if it exists, the next free -v2, -v3). Read each -frames.jpg.`,
         `7. Add to art/videos/${slug}/art-notes.md, per clip: its history ID, cost, file and your verdict.`,
       ].join("\n"),
+      VIDEO_ROUNDS,
       "Review each honestly: it opens on its panel, lands exactly on the end frame, background movement only, no new faces or actions, the painted look kept. Then stop at gate 3; the owner approves them and presses Add the transitions.",
     ].join("\n\n");
   }
@@ -342,19 +455,42 @@ ${items.map((i) => `- ${i.id}: figures ${i.figures.join(", ")}${Object.keys(i.we
     targets = targets.filter((t) => !t.startsWith("transition-"));
     return [
       `A focused art run from LoreScroll Studios (Art card), step 2 of 2: make the camera-led takes from the prompts the write step made. Script: ${scriptRel(n, slug)}. The prompts are written and checked: do not research, rewrite, shorten or add to any of them.`,
-      `Make exactly these takes from ${tf}, one each: ${targets.join(", ")}. Use each take's "prompt" exactly as written, its "references" in their order as Image 1, Image 2, ... (visualReferences, label "Image N"), its "seconds", and the file's "settings". If one cannot be submitted as written, leave it out and say why; never improvise a prompt.`,
+      takes.chain
+        ? `Make exactly these clips from ${tf}, one each: ${targets.join(", ")}. They are Vivix W1 image2video clips (part L, a chain of exact frames): each clip's references[0] is its startFrame and references[1] its endFrame (no visualReferences), its "seconds" the duration, its "prompt" exactly as written, the file's "settings". If one cannot be submitted as written, leave it out and say why; never improvise a prompt.`
+        : `Make exactly these takes from ${tf}, one each: ${targets.join(", ")}. Use each take's "prompt" exactly as written, its "references" in their order as Image 1, Image 2, ... (visualReferences, label "Image N"), its "seconds", and the file's "settings". If one cannot be submitted as written, leave it out and say why; never improvise a prompt.`,
       [
         "Steps, in this order, with as few calls as possible:",
         "1. openart_account_get; openart_model_cost at the exact settings for each length you will use.",
         `2. References: every "image" path is uploaded once, even when several takes use it: node ui/tools/studio-tool.mjs file-info <every image, in one call>; openart_upload_sign for each; node ui/tools/studio-tool.mjs upload <signURL1> <image1> <signURL2> <image2> ... (one call); openart_upload_metadata_get for each (its visualReference, with its URL).`,
         `3. A reference {"firstFrameOf": "<take 1's clip name>"} is the loop's landing: take 1's real first frame. If take 1 is in this run, submit every other take first, and when take 1 is fetched, run node ui/tools/studio-tool.mjs first-frame ${slug} <take 1's fetched clip file>; otherwise run it now on take 1's newest clip in art/videos/${slug}/clips/. Upload the PNG it prints like the other images, then submit the loop take.`,
-        `4. Submit with openart_generate_video (project "Personal Project", folder "${slug}"), all the takes you can, before checking any.`,
+        `4. Submit (project "Personal Project", folder "${slug}") in rounds of at most 8 videos, takes and transitions together, each round in one openart_generate_video_batch call (VIDEO ROUNDS below), every round before checking any of it.`,
         "5. node ui/tools/studio-tool.mjs wait 100 (its own call), then openart_creation_get for every pending take in one round; repeat until each is COMPLETED.",
         `6. node scripts/art/fetch_clip.mjs <video url> ${slug} <the take's "file"> (if that file exists, the next free -v2, -v3: never overwrite). Read each -frames.jpg.`,
         `7. Add to art/videos/${slug}/art-notes.md, per take: its history ID, cost, the file, that its prompt is in ${tf}, and your verdict.`,
       ].join("\n"),
       trans.length ? quickTransitionsSubmitBlock(slug, trans) : null,
+      VIDEO_ROUNDS,
       "Review each take honestly in your summary: the camera keeps moving, no hard cut at a hand-over, everyone alive moves a little and the surroundings keep moving (nobody frozen, no frozen hold), figures on model, the painted look kept, the loop take ending on take 1's first frame. Then stop at gate 3; the owner approves the clips in one grid.",
+    ].filter(Boolean).join("\n\n");
+  }
+  if (takes?.chain) {
+    // part L (owner, 2026-12-22): one image2video clip per painting, from its painting to the next painting or to its
+    // transition's panel; Studio works out each painting's time on screen from the words and the measured narration
+    const tf = TAKES_FILE(slug);
+    const ch = chainPlan(n, slug, plan);
+    const want = new Set(targets.map((f) => base(f)));
+    const rows = ch.filter((c) => !want.size || want.has(c.id));
+    return [
+      `${head} step 8 (part L: a chain of clips, docs/prd-quick-transitions.md part L) for these paintings only, in two steps. This is step 1: write the clip prompts. Step 2, a separate run Studio starts when you finish, uploads the frames, submits exactly your prompts, fetches and reviews the clips. You spend no credits and have no OpenArt tools.`,
+      rows.map((c) => `- clip ${c.name}: from painting ${c.start} to ${c.endLabel}; on screen about ${c.onScreen.toFixed(1)} s, generate ${c.seconds} s${c.intoTransition ? ` (then the ${c.kind ?? "quick"} transition after "${c.intoTransition}": ${c.motion ?? ""})` : ""}`).join("\n"),
+      `Read each painting (art/videos/${slug}/, the approved versions), each end frame, the scenes' narration in storyboards/${slug}.storyboard.json, and ${TRANSITIONS_FILE(slug)} (each transition's panel, kind and motion), so every clip fits what is painted, what is said and where it must arrive.`,
+      loreFirst(n, slug),
+      objectsFirst,
+      `Each clip is a Vivix W1 image2video clip: the start frame is its painting exactly, the end frame the given image exactly. The camera leads: a brisk move from the painting's composition that never stops and arrives exactly on the end frame's composition (the world is alive: everyone alive breathes and moves, the people around react, at least three things in the surroundings keep moving, the dead stay still). THE CHARACTERS ACT THE MOMENT (owner, 2026-12-22: the Ashvatthama clips were nearly all camera, the figures hardly moved): the main figure performs the action the painting and its words show, as a real movement over seconds (draws and looses the bow, swings the sword through the charge, raises the weapon and hurls it, pries the gem free and holds it out, turns and walks away, drops to the knees, reaches, points, recoils), and the figures around answer it (loose their arrows, step back, raise their hands, turn to look, bow). Only actions the source gives; no blow lands on screen, no blood or wound; no lip movement. Give the action most of the clip (about the first two thirds, the camera moving with it: a slow push, arc or track that keeps the action in frame), then the camera's move into the end frame. Into the next painting: one continuous move that morphs into it (the plan's transition and bridge). Into a transition: the move turns into that transition's motion and lands on its panel exactly, so the transition continues it with no cut. The loop clip lands on clip 1's real first frame. Open each prompt with two or three lore sentences from the fact sheet and the scene's words, then the movement, timed to its seconds; name where each key prop rests.`,
+      cameraRulesFor(n, slug),
+      `Write ${tf} with the Write tool, as JSON: {"made": "<ISO time>", "chain": true, "settings": {"model": "${takes.model}", "mode": "image2video", "resolution": "${takes.resolution}", "aspectRatio": "9:16"}, "takes": [{"name": "<the clip's name, as above>", "file": "<the same>", "paintings": ["<plan id>"], "lands": "<the next plan id, or transition-<after>, or take 1's first frame>", "seconds": <as above, 5-${takes.seconds}>, "references": [{"image": "<start frame>"}, {"image": "<end frame>"} or {"firstFrameOf": "<clip 1's name>"} for the loop], "startFrame": "<start frame path>", "endFrame": "<end frame path, or null for the loop>", "intoTransition": "<after scene id, or null>", "prompt": "...", "hold": null}]}. Replace the file if it exists.`,
+      quickTransitionsWriteBlock(n, slug),
+      "Then stop: your Summary line says how many clip prompts you wrote and names every hold with its reason. Studio starts step 2 by itself.",
     ].filter(Boolean).join("\n\n");
   }
   if (takes) {
@@ -454,7 +590,7 @@ const files = (glob) => [`Write(${glob})`, `Edit(${glob})`];
 const BASE = ["Read", "Glob", "Grep", "ToolSearch"];
 const OPENART = [
   "account_get", "model_list", "model_form_get", "model_cost", "project_list", "folder_list", "folder_create",
-  "generate_image", "generate_image_batch", "generate_video", "creation_get", "creation_list", "creation_find", "creation_show",
+  "generate_image", "generate_image_batch", "generate_video", "generate_video_batch", "creation_get", "creation_list", "creation_find", "creation_show",
   "upload_sign", "upload_metadata_get", // kit cards (one reference per figure: character sheet + only that scene's items)
 ].map((t) => `mcp__claude_ai_OpenArt__openart_${t}`);
 /** ElevenLabs through its MCP (owner, 2026-12-21): only what a narration or music run needs; no voices, agents or deletes. */
@@ -578,6 +714,9 @@ export const STAGES = {
       ...BASE, ...files(`art/videos/${slug}/prompts/**`), ...files(`art/videos/${slug}/art-notes.md`), ...OPENART,
       ...both("node ui/tools/studio-tool.mjs file-info *"), ...both("node ui/tools/studio-tool.mjs upload *"), ...both("node ui/tools/studio-tool.mjs wait *"),
       ...both(`node ui/tools/transition_sheet.mjs save-sheet ${slug} *`), ...both(`node ui/tools/transition_sheet.mjs crop ${slug}*`),
+      // the transitions storyboard (PRD part K): the default panel picks and the end frames (free); part L: the proposal
+      ...both(`node ui/tools/transition_sheet.mjs pick ${slug} *`), ...both(`node ui/tools/transition_sheet.mjs end-frame ${slug} *`),
+      ...(transitionsFor(n, slug)?.anywhere ? both(`node ui/tools/transition_sheet.mjs handover ${slug} *`) : []),
       ...both("node scripts/sources/search.mjs *"), ...both("node scripts/sources/show.mjs *"),
     ] : mode === "transitions-submit" ? [
       // quick transitions, step 2: end frames, the clips, fetch
@@ -633,7 +772,7 @@ export const STAGES = {
       `OpenArt: save every generation in the "Personal Project" project, folder "${slug}" (create the folder if it is missing). Do not ask where to save.`,
       `Call openart_account_get at the start and again at the end of the run. Say the cost before every generation round.`,
       `The owner confirmed an estimate of about ${args.estimate} credits for this run. If the next generation would take this run's total past that, stop and say so instead.`,
-      "Do not change any painting, take, plan or storyboard in this run.",
+      args.mode === "transitions" && transitionsFor(n, slug)?.anywhere ? "Change the storyboard only through node ui/tools/transition_sheet.mjs handover (where the transitions go); no painting, take, word or other plan field." : "Do not change any painting, take, plan or storyboard in this run.",
       `Your last line must be JSON on its own line: {"credits": <balance at the end>, "spent": <credits spent in this run>}`,
     ].join("\n") : args.mode === "clips" && takesFor(n, slug) ? [
       "This run writes take prompts only: it has no OpenArt tools, spends no credits and ends without the credits JSON line.",
@@ -663,7 +802,7 @@ export const STAGES = {
       planFollows(slug),
       `Previews and contact sheets: .venv/Scripts/python.exe ui/tools/contact_sheet.py <art/.../out.jpg> <images...>`,
       ...(takesFor(n, slug) ? [`${TAKE_RULES} The plan's paintings go in takes of ${takesFor(n, slug).paintings} in order (Studio's plan status lists each take: its paintings and where it lands); this replaces one clip per beat.`] : []),
-      `AI clips (skill step 8): only after gate 2 (scenes approved): one clip per beat from the plan's clip brief, at most format.maxClips; when the owner's message names paintings, make clips for exactly those and no others (a regeneration). Submit them all first, then pause with node ui/tools/studio-tool.mjs wait 100 between rounds of openart_creation_get (never check more often). Then: node scripts/art/fetch_clip.mjs <video-url> ${slug} clip-<painting-name>   (it also writes art/videos/${slug}/clips/<name>-frames.jpg: read that image to review the clip).`,
+      `AI clips (skill step 8): only after gate 2 (scenes approved): one clip per beat from the plan's clip brief, at most format.maxClips; when the owner's message names paintings, make clips for exactly those and no others (a regeneration). ${VIDEO_ROUNDS} Submit every round before checking any, then pause with node ui/tools/studio-tool.mjs wait 100 between rounds of openart_creation_get (never check more often). Then: node scripts/art/fetch_clip.mjs <video-url> ${slug} clip-<painting-name>   (it also writes art/videos/${slug}/clips/<name>-frames.jpg: read that image to review the clip).`,
       `Your last line must be JSON on its own line: {"credits": <balance at the end>, "spent": <credits spent in this run>}`,
     ].join("\n"),
     check: ({ n, slug }, args, v) => {
@@ -675,6 +814,8 @@ export const STAGES = {
       if (planOf(sb).length && !v.ok.sbOk) throw new HttpError(409, v.legacy ? "Approve the storyboard plan first." : "The storyboard plan does not match the approved script yet (Scene Planning).");
       // clips come after gate 2 (v3.0; videos made before it keep their old order: clips from approved paintings)
       if ((args.mode === "transitions" || args.mode === "transitions-submit") && !niche(n).cfg?.format?.transitions) throw new HttpError(409, "This niche has no quick transitions (format.transitions).");
+      // part L (owner, 2026-12-22): every clip lands on the next painting or on its transition's panel, so the panels come first
+      if ((args.mode === "clips" || args.mode === "clips-submit") && takesFor(n, slug)?.chain && plannedTransitions(slug).length && !boardReady(slug)) throw new HttpError(409, "Make the transition storyboard first (Clips card): each clip before a transition lands on that transition's opening frame.");
       if ((args.mode === "clips" || args.mode === "clips-submit" || args.mode === "transitions" || args.mode === "transitions-submit") && !v.legacy && !v.ok.scenesOk) throw new HttpError(409, "Approve the scenes first (gate 2): clips are made from the approved paintings.");
       // An edit in code spends no credits (local image tool only), so it needs no credit confirmation
       if (args.mode === "edit" && args.method === "code") return;
@@ -708,10 +849,10 @@ export const STAGES = {
       ...both("node ui/tools/location_library.mjs find *"), // location sheets (owner, 2026-12-21)
     ],
     prompt: ({ n, slug }) => `/storyboard ${scriptRel(n, slug)}`,
-    extra: ({ n, slug }) => [`This is the storyboard plan (skill mode "plan"): for a painted niche, pictures are planned placeholders (visual.plan, no src): one scene and one painting per beat, with a clip brief for every beat; the art is painted from them next (v3.0: no plan approval; the owner sees the paintings at gate 2). Do not copy paintings or make depth maps. Validate with: node scripts/validate-storyboard.mjs storyboards/${slug}.storyboard.json --plan. Do not run /pronounce yourself; list unchecked names for the owner instead. Wardrobes (owner, 2026-12-19; skill "wear" and "wardrobe.make"): dress figures from the wardrobe library first (node ui/tools/wardrobe_library.mjs find <mythology> <words>; close matches count), and write the storyboard-level "wardrobe": {"make": [...]} listing every worn item that exists nowhere yet (it may be empty); the art run paints them all on one sheet.`,
+    extra: ({ n, slug }) => [`This is the storyboard plan (skill mode "plan"): for a painted niche, pictures are planned placeholders (visual.plan, no src): one scene and one painting per beat, with a clip brief for every beat; the art is painted from them next (v3.0: no plan approval; the owner sees the paintings at gate 2). Do not copy paintings or make depth maps. Validate with: node scripts/validate-storyboard.mjs storyboards/${slug}.storyboard.json --plan. Do not run /pronounce yourself; list unchecked names for the owner instead. Wardrobes (owner, 2026-12-19; skill "wear" and "wardrobe.make"): dress figures from the wardrobe library first (node ui/tools/wardrobe_library.mjs find <mythology> <words>; close matches count), and write the storyboard-level "wardrobe": {"make": [...]} listing every worn item that exists nowhere yet (it may be empty); the art run paints them all on one sheet. Battle dress (owner, 2026-12-23; skill "Battle dress"): on a battlefield every fighting warrior wears armour even when the passage does not mention it (not a non-combatant such as a charioteer who does not fight, not away from the fight, not when the source says it was taken off); no two figures in one painting share armour, and a warrior keeps the same armour across the video.`,
       // camera moves and location sheets (owner, 2026-12-21; docs/prd-camera-moves-and-locations.md; niche format flags)
       cameraMovesFor(n, slug) ? `Camera moves (skill "Camera moves"): give every plan item a "move" chosen for what the moment means: push (the default: push, track, parallax), low-angle-push (power, judgement), crane-down (from the world down to one person), pull-back (from a close object out to its consequence), short-arc (30-45 degrees, a two-person confrontation), overhead (fate looking down; never a spiral). A move that needs an angle has it composed in the brief in plain words: low-angle-push "seen from low", overhead "seen from overhead", crane-down a wide or high view to come down from. Exactly one item has "heroMove": true, on the reversal painting (the script's Notes "Reversal: ¶N") or the payoff (the last two scenes), with one of the five moves other than push; it is written into its take, at no extra cost. Never put ${SKIP_LIST} in a clip brief (animate).` : null,
-      transitionsFor(n, slug) ? `Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md parts A and J; skill "handover"): give every plan item a "handover": "continuous" (the moment carries on: same place or people; always for the last item, the loop) or "quick" (a jump in place or time, or an action beat the source gives between two scenes), with a one-line "handoverReason". A quick hand-over ends its take: its "transition" line is the motion (background movement only: the camera lifts, drops or travels; dust, leaves, light, water; an object may fly; no faces in focus, no new event, only what the source has, cited) and no bridge is needed. For each quick one also add a storyboard-level "transitions" entry {"after": "<its scene id>", "sec": ${transitionsFor(n, slug).sec ?? 2.5}, "motion": "...", "reason": "..."} (no src: the clip is made after gate 2), so the length counts the pauses. At most ${transitionsFor(n, slug).max ?? 4}, never in the first 2 s, never after the last scene, no two alike; use them where a breath helps (a change of place or time, the moment after a reversal), and fewer is fine.` : null,
+      transitionsFor(n, slug)?.anywhere ? `Transitions anywhere (owner, 2026-12-22; docs/prd-quick-transitions.md part L): every painting gets its own clip, so a quick transition may sit between ANY two neighbouring paintings, up to ${transitionsFor(n, slug).max ?? 6}, for dramatic effect (a whip-pan swoosh to another character, a crane or lift to change place, a push through fire, smoke, water or cloth into the next painting, an object's flight the source has, light passing for time; never two kinds alike in a row). Give every plan item a "handover": "continuous" (its clip morphs into the next painting; always for the last item, the loop) or "quick" with a one-line "handoverReason"; for each quick one add a storyboard-level "transitions" entry {"after": "<its last scene id>", "sec": ${transitionsFor(n, slug).sec ?? 2.5}, "mode": "over" (plays over the narration's last ${transitionsFor(n, slug).sec ?? 2.5} s and ends on the next painting's first word; no time added) or "pause" (the narration stops: only for a breath that earns it, the reversal's last line or before the payoff), "kind": "<kind>", "motion": "...", "reason": "..."}, and set "clipChain": true at the top level. Never in the hook's first 2 s, never after the last scene, at least ${transitionsFor(n, slug).minGapSec ?? 4} s apart. This is a suggestion: the owner moves them on the transitions storyboard after gate 2.` : transitionsFor(n, slug) ? `Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md parts A and J; skill "handover"): give every plan item a "handover": "continuous" (the moment carries on: same place or people; always for the last item, the loop) or "quick" (a jump in place or time, or an action beat the source gives between two scenes), with a one-line "handoverReason". A quick hand-over ends its take: its "transition" line is the motion (background movement only: the camera lifts, drops or travels; dust, leaves, light, water; an object may fly; no faces in focus, no new event, only what the source has, cited) and no bridge is needed. For each quick one also add a storyboard-level "transitions" entry {"after": "<its scene id>", "sec": ${transitionsFor(n, slug).sec ?? 2.5}, "motion": "...", "reason": "..."} (no src: the clip is made after gate 2), so the length counts the pauses. At most ${transitionsFor(n, slug).max ?? 4}, never in the first 2 s, never after the last scene, no two alike; use them where a breath helps (a change of place or time, the moment after a reversal), and fewer is fine.` : null,
       locationsFor(n, slug) ? `Location sheets (skill "location"): give every painting set at a recurring place its "location": "<mythology>/<id>" from the location library (node ui/tools/location_library.mjs find <mythology> <words>; close matches count). This niche's recurring places: ${(locationsFor(n, slug).recurring ?? []).join(", ") || "none listed"}. A place the library lacks gets an entry in the storyboard-level "locations": {"make": [{"ref", "name", "description", "basis"}]} (write the object even when the list is empty) only when it is on that list or used by two or more paintings; a one-off place stays as words in "setting". The description is the place in neutral daylight and its normal state, with no people (layout, architecture or land, materials, colours); basis gives the fact-sheet lines or source passages behind it, or "design choice". Keep "setting" for the time, weather and what has happened there.` : null,
     ].filter(Boolean).join(" "),
     check: (_c, _a, v) => {
@@ -894,9 +1035,9 @@ export const STAGES = {
       "The Summary line gives your prompt in one sentence, each take's loop file with its seam report, and the credits spent (the generations' prices).",
     ].join("\n"),
     check: ({ n, slug }, args) => {
-      if (!isEleven(n)) throw new HttpError(409, "This niche's music is not made with ElevenLabs (config tts.engine).");
+      // every niche's music comes from ElevenLabs (owner, 2026-12-23: the code-made score is retired)
       if (!exists(voicedRel(slug))) throw new HttpError(409, "Run voice first: the loop is cut to the voiced video's exact length.");
-      if (!takeFor(slug).matches) throw new HttpError(409, "Record the narration first (its take must match the storyboard's words).");
+      if (isEleven(n) && !takeFor(slug).matches) throw new HttpError(409, "Record the narration first (its take must match the storyboard's words).");
       if (args.confirmCredits !== true || !(Number(args.estimate) > 0)) throw new HttpError(409, "Confirm the credit estimate first.");
     },
   },
@@ -1101,7 +1242,7 @@ export function buildClaude(args, ctx) {
   const mayRewrite = { research: [dossierRel(n, slug)], draft: [scriptRel(n, slug), ideaRel(n, slug)], names: [namesRel(n, slug)], storyboard: [sbRel(slug)], sbsync: [sbRel(slug)], labels: [sbRel(slug)], fill: [sbRel(slug)], briefs: [sbRel(slug)], art: [`art/videos/${slug}/art-notes.md`, "art/README.md"],
     publish: finalFor(slug) ? [`${finalFor(slug).folder}/upload-details.txt`, `${finalFor(slug).folder}/comment-options.json`, "FinalCut/README.md"] : [] }[args.stage] ?? [];
   for (const f of mayRewrite) if (exists(f)) backup(f);
-  const what = c.fix ? `${c.fix.kind === "check" ? "check" : "fix"}${c.fix.at != null ? ` at ${c.fix.at.toFixed(1)} s` : ""}${c.pid ? ` ${c.pid}` : ""}` : focused ? `${mode === "paintings" ? "write painting prompts" : mode === "paintings-submit" ? "paint from the prompts" : mode === "clips" && takesFor(n, slug) ? "write take prompts" : mode === "clips-submit" ? "make takes from the prompts" : mode === "transitions" ? "plan the quick transitions" : mode === "transitions-submit" ? "make the transition clips" : `generate ${mode}`}${targets.length ? ` (${targets.length})` : ""}` : mode === "edit" ? `${codeEdit ? "edit in code" : "edit"}${targets.length ? ` ${targets.map((t) => t.split(":")[1]).join(", ")}` : ""}` : mode === "resume" && sessionId ? "changes" : mode === "fresh" ? "new run" : "start";
+  const what = c.fix ? `${c.fix.kind === "check" ? "check" : "fix"}${c.fix.at != null ? ` at ${c.fix.at.toFixed(1)} s` : ""}${c.pid ? ` ${c.pid}` : ""}` : focused ? `${mode === "paintings" ? "write painting prompts" : mode === "paintings-submit" ? "paint from the prompts" : mode === "clips" && takesFor(n, slug) ? "write take prompts" : mode === "clips-submit" ? "make takes from the prompts" : mode === "transitions" ? (transitionsBoardRun(slug, n) ? "make the transitions storyboard" : "plan the quick transitions") : mode === "transitions-submit" ? "make the transition clips" : `generate ${mode}`}${targets.length ? ` (${targets.length})` : ""}` : mode === "edit" ? `${codeEdit ? "edit in code" : "edit"}${targets.length ? ` ${targets.map((t) => t.split(":")[1]).join(", ")}` : ""}` : mode === "resume" && sessionId ? "changes" : mode === "fresh" ? "new run" : "start";
   return {
     cmd: "claude", argv, niche: n, slug, parser: "claude", onStart,
     label: c.fix ? `Claude: Fix (${FIX_AREAS[c.fix.area].label}) ${slug} (${what})` : `Claude: ${st.label} ${slug} (${what})`,

@@ -1,12 +1,12 @@
 {
  "about": "The ElevenLabs sound library plan (owner, 2026-12-21): every sound the series may need, 4 versions each, generated with ElevenLabs Sound Effects v3 and approved by the owner by ear before adoption. Replaces the code-made sounds and the CC0/public-domain recordings. Versions are named <id>, <id>-2, <id>-3, <id>-4 (catalog family = id). Beds loop.",
  "model": "eleven_text_to_sound_v3",
- "status": "draft: awaiting the owner's OK on the list",
+ "status": "generated: the 211 sounds of 2026-12-21 are in the library; 32 Retention sounds (hook, reversal, transition and loop moments) added 2026-12-22 on the owner's word",
  "estimate": {
-  "sounds": 211,
-  "files": 844,
-  "seconds": 5708,
-  "credits": 9532
+  "sounds": 243,
+  "files": 972,
+  "seconds": 6236,
+  "credits": 10393
  },
  "sounds": [
   {
@@ -2268,6 +2268,326 @@
    "seconds": 4,
    "versions": 4,
    "prompt": "A high ringing in the ears after an explosion, muffled world, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "trailer-hit",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A massive cinematic trailer hit, deep low thud with a short metallic ring and a dark tail, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "braam",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 4,
+   "versions": 4,
+   "prompt": "A huge brassy cinematic braam, deep, menacing and wide, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "braam-dark",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 5,
+   "versions": 4,
+   "prompt": "A very low distorted dark braam, ominous and heavy, slowly fading, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "metal-hit",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A heavy cinematic metallic impact that rings out like a struck iron gate, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "war-drum-hit",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "One enormous war drum struck once in a vast stone hall, deep boom and echo, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "gong-hit-dark",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 6,
+   "versions": 4,
+   "prompt": "A huge dark gong struck hard once, deep shimmering roar that slowly fades, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "bell-toll",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 6,
+   "versions": 4,
+   "prompt": "A single heavy funeral bell toll, deep and slow, long fading hum, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "string-stab",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 2,
+   "versions": 4,
+   "prompt": "A sharp dissonant orchestral string stab, short and shocking, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "thunder-hit",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A cinematic thunder crack stinger, very close and sharp, with a deep rumble tail, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "riser-hit",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 5,
+   "versions": 4,
+   "prompt": "A tense rising swell that builds fast and slams into one deep cinematic hit, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "impact-slowmo",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 5,
+   "versions": 4,
+   "prompt": "A slow-motion deep impact, the world muffled and stretched, long low tail, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "time-stop",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "All sound suddenly sucked out into a muffled low hush, a sudden stillness, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "power-down",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A deep descending pitched-down sweep falling into silence, like the world dropping away, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "heartbeat-slam",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "Two loud slow heartbeats with deep cinematic weight, then silence, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "choir-swell",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 5,
+   "versions": 4,
+   "prompt": "A wordless choir swelling on a long aah, rising and awe-struck, no words, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "choir-dark",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 5,
+   "versions": 4,
+   "prompt": "A low wordless dark choir hum rising with dread, no words, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "shimmer-reveal",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A bright magical shimmer opening up on a reveal, sparkling and airy, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "riser-short",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 2,
+   "versions": 4,
+   "prompt": "A quick tense riser building over two seconds, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "riser-long",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 8,
+   "versions": 4,
+   "prompt": "A long slow rising tension build that keeps climbing to a peak, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "riser-endless",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 6,
+   "versions": 4,
+   "prompt": "An endlessly climbing tension tone that never resolves, unsettling, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "reverse-cymbal",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A reversed cymbal swelling in and stopping abruptly, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "reverse-hit",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A reversed whoosh rushing in that ends on a short punchy hit, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "whoosh-air",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 2,
+   "versions": 4,
+   "prompt": "A light airy fast swish passing by, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "whoosh-fire",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 2,
+   "versions": 4,
+   "prompt": "A fiery whoosh, a burst of flame sweeping past, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "whoosh-cloth",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 2,
+   "versions": 4,
+   "prompt": "A heavy robe or banner swishing fast past the ear, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "whoosh-dust",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 2,
+   "versions": 4,
+   "prompt": "A sudden gust of sand and dust sweeping past, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "whoosh-magic",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A shimmering mystical sweep passing through, glittering tail, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "whoosh-deep",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A slow deep low whoosh like a giant passing overhead, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "reverse-choir",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 3,
+   "versions": 4,
+   "prompt": "A reversed wordless choir rising and cutting off sharply, no words, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "suck-back",
+   "category": "Retention",
+   "kind": "shot",
+   "loop": false,
+   "seconds": 2,
+   "versions": 4,
+   "prompt": "A sound sucked backwards into silence, short reverse rush that cuts off, one clear sound, clean start, no music",
+   "replaces": []
+  },
+  {
+   "id": "tension-pulse",
+   "category": "Retention",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 12,
+   "versions": 4,
+   "prompt": "A deep slow pulsing low bass throb like a distant heartbeat under tension, dark and steady, seamless continuous ambience that can loop, no music",
+   "replaces": []
+  },
+  {
+   "id": "tension-strings",
+   "category": "Retention",
+   "kind": "bed",
+   "loop": true,
+   "seconds": 12,
+   "versions": 4,
+   "prompt": "A high quiet sustained string tremolo, tense and nervous, no melody, seamless continuous ambience that can loop, no music",
    "replaces": []
   }
  ]

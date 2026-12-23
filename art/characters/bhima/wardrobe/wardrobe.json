@@ -1,0 +1,14 @@
+{
+  "character": "bhima",
+  "items": {
+    "mace-iron-gada": {
+      "file": "items/mace-iron-gada.png",
+      "kind": "weapons",
+      "set": "shared",
+      "description": "A heavy iron mace (gada) with a thick round spiked head on a short stout dark-wood haft bound with leather, gold bands at the neck of the head, held upright",
+      "basis": "[S1 7.191.4] Bhima 'slew with a mace' the elephant; the shape, spikes and bands are design choices",
+      "from": "video:drona-half-truth/cut-v1/item-01.png",
+      "madeFor": "drona-half-truth"
+    }
+  }
+}

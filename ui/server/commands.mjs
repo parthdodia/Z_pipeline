@@ -11,7 +11,7 @@ import { MUSIC_KEYS, MUSIC_STYLES, MUSIC_SCRIPT } from "./files.mjs";
 import { listNiches, exists, readJsonSafe, sbRel, voicedRel, scriptRel, finalFor, readScript, lengthInfo, backup } from "./files.mjs";
 import { loadStatus } from "./status.mjs";
 import { buildYoutubeUpload, buildInstagramUpload } from "./publish.mjs";
-const THUMB_STYLES = ["cinzel-gold", "griffy-fire", "rune", "rune-doom", "epic", "carved", "doom"];
+const THUMB_STYLES = ["cinzel-gold", "griffy-fire", "rune", "rune-doom", "epic", "carved", "doom", "yatra"];
 const THUMB_PALETTES = ["gold-silver", "silver-bronze"];
 
 export function thumbArgv(a) {
@@ -231,6 +231,18 @@ export const COMMANDS = {
       return { cmd: python(), argv: ["scripts/art/match_takes.py", sbRel(a.slug), ...(a.write ? ["--write"] : [])], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
     },
   },
+  // Fit the music loop (owner, 2026-12-22): a looping score remade at the video's exact length after the length
+  // changed (scripts/music/fit_loop.py: the same ElevenLabs take or score seed; only audio.music changes, in both
+  // storyboards). Runs by itself after every voice run; no credits.
+  musicfit: {
+    label: (a) => `Fit the music loop ${a.slug}`, lane: "render",
+    build: (a) => {
+      assertSlug(a.slug);
+      if (!exists(voicedRel(a.slug))) throw new HttpError(409, "Run voice first: the loop is fitted to the voiced length.");
+      for (const f of [sbRel(a.slug), voicedRel(a.slug)]) backup(f);
+      return { cmd: python(), argv: ["-I", "scripts/music/fit_loop.py", a.slug], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
+    },
+  },
   // Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): pick a sheet panel as a transition's start
   // frame, and apply the made transition clips to both storyboards (then Studio re-times the voice and the joins)
   "transitions-pick": {
@@ -242,6 +254,17 @@ export const COMMANDS = {
       if (!Number.isInteger(n) || n < 1 || n > 6) throw new HttpError(400, "panel: 1 to 6");
       if (!exists(`art/videos/${a.slug}/prompts/transitions.json`)) throw new HttpError(409, "No transition plan yet (Plan the transitions first)");
       return { cmd: NODE, argv: ["ui/tools/transition_sheet.mjs", "pick", a.slug, String(a.after), String(n)], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
+    },
+  },
+  // the transitions storyboard (owner, 2026-12-22; PRD part K): switch one join between takes to quick or continuous
+  "transitions-handover": {
+    label: (a) => `${{ quick: "Add a quick transition", continuous: "Make continuous", over: "Play over the words", pause: "Make a pause" }[a.kind] ?? a.kind} after ${a.after} (${a.slug})`, lane: "check",
+    build: (a) => {
+      assertSlug(a.slug);
+      if (!/^[a-z0-9-]+$/.test(String(a.after ?? ""))) throw new HttpError(400, "after: a scene id");
+      if (!["quick", "continuous", "over", "pause"].includes(a.kind)) throw new HttpError(400, "kind: quick, continuous, over or pause");
+      if (!exists(sbRel(a.slug))) throw new HttpError(404, "storyboard not found");
+      return { cmd: NODE, argv: ["ui/tools/transition_sheet.mjs", "handover", a.slug, String(a.after), a.kind], slug: a.slug, niche: nicheOfStoryboard(a.slug) };
     },
   },
   "transitions-apply": {
@@ -356,6 +379,8 @@ export const COMMANDS = {
   music: {
     label: (a) => `${a.auto ? "Default score" : a.apply ? "Score" : "Score to compare"} for ${a.slug}: ${a.style} (${a.key === "auto" ? "auto key" : a.key}, variation ${a.seed}${a.climax ? `, climax at ${a.climax}` : ""})`, lane: "music",
     build: (a) => {
+      // ElevenLabs music only (owner, 2026-12-23): code-made scores are retired
+      throw new HttpError(410, "Code-made scores are retired (owner, 2026-12-23): make the music with ElevenLabs on the Sound card.");
       assertSlug(a.slug);
       if (!exists(sbRel(a.slug))) throw new HttpError(404, "no storyboard for this video");
       const style = String(a.style ?? "");
@@ -393,6 +418,8 @@ export const COMMANDS = {
   "series-tune": {
     label: (a) => `Series tune for ${a.niche}: ${a.mode} (variation ${a.seed})`, lane: "music",
     build: (a) => {
+      // series tunes were code-made scores (owner, 2026-12-23)
+      throw new HttpError(410, "Code-made series tunes are retired (owner, 2026-12-23): music comes from ElevenLabs, per video.");
       assertNiche(a.niche);
       const cfg = readJsonSafe(`niches/${a.niche}/config.json`);
       const style = cfg?.music?.style;

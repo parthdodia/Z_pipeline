@@ -9,7 +9,7 @@ import {
   exists, readText, readJsonSafe, listDir, listNiches, niche, readScript, ideaRel, scriptRel, pronunciations, pronunciationsAll, dossierRel, readDossier,
   pronunciationClips, paintings, clips, artExtras, charactersFor, characters, sbRel, voicedRel, reportRel, previewRel, previewMix, finalFor, sfxPanel,
   storyboardDrift, finalFolders, parseUploadDetails, readCommentOptions, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
-  nameResearch, researchFor, namesRel, handAdded, addedRel, lengthInfo, trimMessage, transitionsInfo, clipPlayOrder,
+  nameResearch, researchFor, namesRel, handAdded, addedRel, lengthInfo, trimMessage, transitionsInfo, clipPlayOrder, transitionsBoard,
 } from "./files.mjs";
 import { legacyView, videoFormat, takesOf, storyboardLabelProblems, LABEL_MAX } from "../../scripts/lib.mjs";
 import { evaluate, board, needsYouTotal, COLUMNS, STAGES, GATES, uploadedVideos, frozenAfterUpload } from "./board.mjs";
@@ -159,7 +159,9 @@ function videoDetails(n, slug, live = false) {
     // quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): plan, sheet, panels, clips; null when off
     transitions: info.cfg?.format?.transitions ? { cfg: info.cfg.format.transitions, ...(transitionsInfo(slug) ?? { items: [], panels: [], sheet: null, appliedCount: 0 }),
       // PRD part J: transitions the scene plan asked for whose clip is not made yet (priced with the takes)
-      planned: (readJsonSafe(sbRel(slug))?.transitions ?? []).filter((t) => !t.src).length } : null,
+      planned: (readJsonSafe(sbRel(slug))?.transitions ?? []).filter((t) => !t.src).length,
+      // PRD part K: the transitions storyboard (joins between takes, quick or continuous), after gate 2
+      board: v.legacy ? null : (() => { try { return transitionsBoard(n, slug); } catch (e) { return { error: e.message }; } })() } : null,
     // seamless joins (owner, 2026-12-21): the take check, the preview check and whether the joins are current
     joins: (() => { try { return joinsInfo(slug); } catch { return null; } })(),
     // ElevenLabs audio (owner, 2026-12-21): the take in use, whether it still matches the words, and the estimates
@@ -262,6 +264,8 @@ function videoDetails(n, slug, live = false) {
       approved: st.music?.approved ?? null,
       autoClimax: autoClimax(slug),
       scenes: (sb?.scenes ?? []).map((s) => s.id),
+      // ElevenLabs music for every niche (owner, 2026-12-23): what the Make the music button needs
+      eleven: { estimate: 1050, voiced: !!voiced, needTake: isEleven(n) && !takeFor(slug).matches },
     },
     paintingChoices: [...paintings(slug).map((p) => p.path)],
     claude: { sessions: st.claude ?? {}, enabled: getSettings().claudeRuns, credits: getCredits() },

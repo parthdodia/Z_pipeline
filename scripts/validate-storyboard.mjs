@@ -105,8 +105,31 @@ for (const o of sb.overlays ?? []) {
 }
 
 const total = sb.scenes.reduce((n, s) => n + s.durationSec, 0);
+// a looping score must be exactly as long as the video (owner, 2026-12-22: Ashvatthama went from 59.4 s to 56.4 s while
+// its music loop stayed 59.4 s, so the last note no longer met the first). Studio fits it after every voice run
+// (scripts/music/fit_loop.py); only voiced storyboards have the real length.
+const wavSeconds = (p) => {
+  try {
+    const b = readFileSync(p);
+    if (b.toString("ascii", 0, 4) !== "RIFF" || b.toString("ascii", 8, 12) !== "WAVE") return null;
+    let byteRate = 0;
+    for (let o = 12; o + 8 <= b.length; ) {
+      const id = b.toString("ascii", o, o + 4), size = b.readUInt32LE(o + 4);
+      if (id === "fmt ") byteRate = b.readUInt32LE(o + 16);
+      if (id === "data") return byteRate ? Math.min(size, b.length - o - 8) / byteRate : null;
+      o += 8 + size + (size % 2);
+    }
+  } catch { /* unreadable: the missing-asset check reports it */ }
+  return null;
+};
+if (sb.audio?.music && (sb.captions ?? []).length && (sb.audio.musicLoop || /-loop\.wav$/i.test(sb.audio.music))) {
+  const secs = wavSeconds(join(pub, sb.audio.music));
+  if (secs != null && Math.abs(secs - total) > 0.1) errors.push(`music loop ${sb.audio.music} is ${secs.toFixed(2)}s but the video is ${total.toFixed(2)}s, so the last note would not meet the first at the loop; fit it: .venv/Scripts/python.exe -I scripts/music/fit_loop.py ${sb.meta?.slug ?? "<slug>"}`);
+}
 // quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): the pause after their scene is not narration
-const transPause = new Map((sb.transitions ?? []).filter((t) => t.after && t.sec > 0).map((t) => [t.after, t.sec]));
+// part L (owner, 2026-12-22): only "pause" transitions add time; "over" ones play over the words
+const transPause = new Map((sb.transitions ?? []).filter((t) => t.after && t.sec > 0 && t.mode !== "over").map((t) => [t.after, t.sec]));
+const transAll = new Map((sb.transitions ?? []).filter((t) => t.after && t.sec > 0).map((t) => [t.after, t.sec]));
 const transSec = [...transPause.values()].reduce((a, b) => a + b, 0);
 const narrSec = (s) => s.durationSec - (transPause.get(s.id) ?? 0);
 
@@ -285,7 +308,8 @@ if (planMode) {
         // share a clip file, each take plays straight through its scenes and cuts into the next on matching frames
         // (scripts/art/match_takes.py). Scene k shows its file from `from` (a take's first scene) or the scene
         // before's seam, to its own seam; no lead hold is used.
-        const continuous = !notClip.length && sb.scenes.some((s, k) => k > 0 && s.visual?.src && s.visual.src === sb.scenes[k - 1].visual?.src);
+        // part L (owner, 2026-12-22): a clip chain (one clip per painting) plays as takes too, even when no clip spans two scenes
+        const continuous = !notClip.length && (sb.clipChain === true || sb.scenes.some((s, k) => k > 0 && s.visual?.src && s.visual.src === sb.scenes[k - 1].visual?.src));
         if (continuous && !missing.length) {
           sb.scenes.forEach((s, k) => {
             const v = s.visual, prev = sb.scenes[k - 1]?.visual;
@@ -659,9 +683,14 @@ if (sb.transitions?.length) {
     const ids = sb.scenes.map((s) => s.id);
     let t0 = 0;
     const startOf = new Map();
-    for (const s of sb.scenes) { t0 += s.durationSec; startOf.set(s.id, t0 - (transPause.get(s.id) ?? 0)); }
+    // where each transition starts: the end of its scene minus its time on screen (a pause sits after the words, an
+    // "over" one over the scene's last words)
+    for (const s of sb.scenes) { t0 += s.durationSec; startOf.set(s.id, t0 - (transAll.get(s.id) ?? 0)); }
     const seen = new Set();
-    let prevMotion = null;
+    let prevMotion = null, prevKind = null, prevStart = null;
+    const chain = !!TR.anywhere;
+    const timed = sb.scenes.some((s) => s.durationSec > 0);
+    if (chain && !sb.clipChain) warnings.push("transitions anywhere (part L): the storyboard has no clipChain: true (the renderer plays the clips as takes only with it)");
     for (const t of sb.transitions) {
       if (!ids.includes(t.after)) { errors.push(`transition after "${t.after}": no such scene`); continue; }
       if (seen.has(t.after)) errors.push(`transition after "${t.after}": listed twice`);
@@ -671,6 +700,19 @@ if (sb.transitions?.length) {
       const i = ids.indexOf(t.after), nx = sb.scenes[i + 1];
       const sa = sb.scenes[i]?.visual?.src, sn = nx?.visual?.src;
       if (sa && sn && sa === sn) errors.push(`transition after "${t.after}": it falls inside a take (${sa}); quick transitions go between takes`);
+      if (t.mode && !["over", "pause"].includes(t.mode)) errors.push(`transition after "${t.after}": mode is "over" or "pause"`);
+      if (t.mode === "over" && !chain) errors.push(`transition after "${t.after}": "over" the narration needs transitions anywhere (part L, format.transitions.anywhere)`);
+      // part L: between any two paintings, never inside one painting's scenes
+      const pa = sb.scenes[i]?.visual?.plan?.id, pn = nx?.visual?.plan?.id;
+      if (chain && pa && pn && pa === pn) errors.push(`transition after "${t.after}": it falls inside painting ${pa}; transitions go between two paintings`);
+      if (t.kind && prevKind && t.kind === prevKind) warnings.push(`transition after "${t.after}": the same kind (${t.kind}) as the one before; no two transitions in a row alike`);
+      prevKind = t.kind ?? prevKind;
+      if (chain && timed) {
+        const st = startOf.get(t.after) ?? 0;
+        if (prevStart != null && st - prevStart < (TR.minGapSec ?? 4) - 0.01) warnings.push(`transition after "${t.after}": starts ${(st - prevStart).toFixed(1)}s after the one before; keep at least ${TR.minGapSec ?? 4}s between them so each painting is seen with its words`);
+        prevStart = st;
+        if (t.mode === "over" && sb.scenes[i].durationSec - t.sec < 1) warnings.push(`transition after "${t.after}": its scene is ${sb.scenes[i].durationSec.toFixed(1)}s, so the transition covers almost all of it; move it or make it a pause`);
+      }
       if (t.src && !existsSync(join(pub, t.src))) errors.push(`transition after "${t.after}": missing clip renderer/public/${t.src}`);
       if (!t.src && !planMode) warnings.push(`transition after "${t.after}": no clip yet (the pause shows the next take's first frame)`);
       if (Math.abs(t.sec - (TR.sec ?? 2.5)) > 0.01) warnings.push(`transition after "${t.after}": ${t.sec}s on screen; the niche plays them for ${TR.sec ?? 2.5}s`);
@@ -683,13 +725,15 @@ if (sb.transitions?.length) {
       // the voice step adds the pause: a scene before a transition must be at least that long after its last word
       for (const t of sb.transitions) {
         const s = sb.scenes.find((x) => x.id === t.after);
-        if (!s) continue;
+        if (!s || t.mode === "over") continue;
         const end = (startOf.get(t.after) ?? 0) + t.sec;
-        const lastWord = caps.filter((w) => w.start < end).at(-1);
+        // a small tolerance: the scene lengths are frame-rounded, so the next scene's first word can sit a hair before `end`
+        const lastWord = caps.filter((w) => w.start < end - 0.05).at(-1);
         if (lastWord && lastWord.end > (startOf.get(t.after) ?? 0) + 0.05) errors.push(`transition after "${t.after}": words are still spoken in its pause; run the voice step again (it adds the pause)`);
       }
     }
-    planNote += `, ${sb.transitions.length} quick transition${sb.transitions.length > 1 ? "s" : ""} (+${transSec.toFixed(1)}s)`;
+    const overN = sb.transitions.filter((t) => t.mode === "over").length;
+    planNote += `, ${sb.transitions.length} quick transition${sb.transitions.length > 1 ? "s" : ""} (${overN ? `${overN} over the words, ` : ""}+${transSec.toFixed(1)}s)`;
   }
 }
 for (const p of plan.filter((p) => p.handover === "quick")) {

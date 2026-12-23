@@ -1,14 +1,107 @@
 {
   "slug": "abhimanyu-chakravyuha",
   "niche": "mahabharata",
-  "title": "Abhimanyu knows how to break into the Chakravyuha but not how to ge...",
+  "title": "Abhimanyu: The Way In, Not the Way Out",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-23T18:47:38.884Z",
+      "hash": "sha1:4ab15a3b3d9225d37c6485f025cfa5c8a6ed54a8",
+      "basis": "sha1:6da89689b3d23df0b6b8d0fc6a45dce5a9b875a5"
+    }
+  },
   "history": [
     {
       "at": "2026-12-19T21:58:29.990Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:37:50.069Z",
+      "event": "Claude research run ok ($1.32), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:37:57.816Z",
+      "event": "fact sheet written and checked; drafting the script",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:43:17.328Z",
+      "event": "Claude draft run ok ($0.98), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:47:38.889Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T18:47:39.244Z",
+      "event": "checking Chakravyuha, Arjuna, Jayadratha, Mahadeva, Pandava, Duhsasana on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:47:39.421Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:49:43.517Z",
+      "event": "Claude names run ok ($0.70), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:49:43.693Z",
+      "event": "names approved by default after the web check (change any in Library > Pronunciations): Chakravyuha → CHUK-ruv-yoo (medium confidence), Arjuna → UR-jun (medium confidence), Jayadratha → juh-yuh-drut (low confidence), Mahadeva → muh-HAA-dayv (medium confidence), Pandava → PAAN-duv (medium confidence), Duhsasana → duh-SHAA-sun (medium confidence)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:57:28.019Z",
+      "event": "Claude storyboard run ok ($1.59), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:57:28.037Z",
+      "event": "storyboard plan built; record the narration with ElevenLabs next (Scene Planning card): the length is measured on the take, and art waits for it",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T19:15:37.967Z",
+      "event": "Claude narration run ok ($0.32), claude-sonnet-5-5; 368 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T19:15:37.995Z",
+      "event": "narration recorded: art/videos/abhimanyu-chakravyuha/voice/narration-cedric-take1.json (54.56 s, 124 words, every word checked); measuring the length",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T19:15:51.547Z",
+      "event": "length measured: 52.5 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T19:18:04.669Z",
+      "event": "Claude narration run ok ($0.18), claude-sonnet-5-5; 368 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T19:18:04.702Z",
+      "event": "narration recorded: art/videos/abhimanyu-chakravyuha/voice/narration-cedric-take2.json (54.64 s, 124 words, every word checked); measuring the length",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T19:18:16.922Z",
+      "event": "length measured: 52.6 s (cap 58 s)",
+      "by": "studio"
     }
-  ]
+  ],
+  "claude": {
+    "research": "3511540e-26f6-43a2-9825-eea7ce48221a",
+    "draft": "282931cb-73bc-477b-859f-482b5b78b67a",
+    "names": "3efbbca3-ad14-4066-9365-f3af72d56e6d",
+    "storyboard": "b0bd7233-1831-4c96-8d24-2a44a1557861",
+    "narration": "0d9480a2-3a30-44f4-b431-008c1a7e2322"
+  }
 }

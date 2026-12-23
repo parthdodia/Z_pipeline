@@ -1,0 +1,419 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Abhimanyu: The Way In, Not the Way Out",
+    "slug": "abhimanyu-chakravyuha",
+    "niche": "mahabharata",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": null,
+    "tts": {
+      "engine": "elevenlabs-take",
+      "voice": "aeRRtStOTA4yfgjsd8Bd",
+      "voiceName": "Cedric K (ElevenLabs)",
+      "model": "eleven_v4",
+      "speed": 1.05,
+      "lang": "en-gb",
+      "align": "whisper",
+      "take": "art/videos/abhimanyu-chakravyuha/voice/narration-cedric-take2.json"
+    }
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "He knows the way into the Chakravyuha. Not the way out.",
+      "durationSec": 4.7,
+      "source": "P1 (hook): his father taught him how to penetrate the array, but he will not be able to come out; Arjuna never taught him the way out — [S1 7.33.4, 7.72.5]",
+      "visual": {
+        "type": "painting",
+        "hook": "SIX WARRIORS, ONE BOY",
+        "title": "ABHIMANYU",
+        "caption": "ARJUNA'S SON",
+        "snap": {
+          "word": "knows",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-face",
+          "brief": "Bronze-gold afternoon on Kurukshetra (hindu/kurukshetra). The opener (a face, close): Abhimanyu's face and shoulders fill the upper two-thirds of the frame, three-quarter view turned toward the right, the eyes the sharpest thing in the upper third of the frame, red-rimmed with wrath (the text has him 'with eyes red in wrath', 7.46.3, and 'red eyes', 7.72.6) and fixed on something off to the right: the array. A youth, barely grown and beardless, a round face 'with the splendour of the full moon' and eyes with 'lashes black as the feathers of the raven' (7.47.5), warm medium-brown skin with a golden undertone, a full young mouth set hard, thick wavy black hair loose to the shoulders and lifting in the wind ('the end of his locks waving in the air', 7.47.1), bare head, no crown. A crimson-lacquered plate cuirass edged in gold with a gold lion-face boss ('his coat of mail is impenetrable', 7.46.6), gold lotus armlet on the arm that rises. He is drawing a great black-horn bow: his right hand pulls the string and a single arrow back to his cheek, the string crossing close in front of his jaw; his left arm and the bow's body extend out of the frame to the right toward the array (exactly two arms, one arrow). Behind his shoulder, soft and blurred, Drona's circular array (the Chakravyuha) stands on the dusty plain: concentric rings of war cars, horsemen, spear-points and banners tight as a coiled shell, glittering 'like the sun at the meridian' (7.31.5), dust drifting across it. The middle band below the chin (collar, cuirass, drifting dust) stays clear for the screen hook 'SIX WARRIORS, ONE BOY'; the bottom fifth holds only the cuirass edge and dust. Fact: his father taught him how to penetrate and smite the array, but he will not be able to come out if danger overtakes him [S1 7.33.4]; Arjuna never taught him how to come out [S1 7.72.5]. Flags: his age is not stated (the fact sheet's 'sixteen' is Soma's prophecy, 1.67.24, not used); skin, face, hair length, armour and its colour are design choices; the hair is wavy and loose and the face round, so he does not resemble his father's sheet (smooth hair in a knot, square-jawed oval face). Object rule: the bow stays in his hand; only hair, dust, banners and the bowstring's tremor move.",
+          "figures": [
+            "Abhimanyu"
+          ],
+          "wear": {
+            "Abhimanyu": [
+              "hindu/cuirass-red-lacquer-plate",
+              "hindu/armlet-gold-lotus",
+              "hindu/bow-black-horn"
+            ]
+          },
+          "clip": true,
+          "opener": "face",
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the camera drifts forward past his shoulder as the battle dust of the array sweeps across the lens until it fills the whole frame",
+            "to": "Painting 2 opens inside the same thick dust, large in the foreground, parting on Arjuna's car and its ape banner"
+          },
+          "animate": "He draws the bow to his cheek, breath steady, red eyes fixed on the array, wavy locks whipping; behind him the rings of cars and spear-points glitter, banners snap, dust drifts. The camera pushes brisk past his shoulder as the dust thickens and fills the frame, then parts onto Arjuna's car (painting 2). One continuous shot.",
+          "move": "push",
+          "location": "hindu/kurukshetra",
+          "handover": "continuous",
+          "handoverReason": "the hook's boy and the clock that follows are one thought: the dust across the array parts on the man drawn away from it"
+        }
+      }
+    },
+    {
+      "id": "away",
+      "narration": "A challenge draws Arjuna away. He will come back too late.",
+      "durationSec": 4.7,
+      "source": "P2 (re-hook): the Samsaptakas challenge Arjuna and take him to the southern side; he returns and finds Abhimanyu missing — [S1 7.31.5, 7.72.5]",
+      "visual": {
+        "type": "painting",
+        "title": "ARJUNA",
+        "caption": "DRAWN TO THE SOUTH",
+        "snap": {
+          "word": "draws",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-away",
+          "brief": "Bronze-gold morning, the southern side of Kurukshetra (hindu/kurukshetra), the clock starts (7.31.5). A wide, high view looking down across the field, composed for a crane-down that comes down to Arjuna: in the upper left, small and glittering in the haze, Drona's circular array, rings of cars, spear-points and banners 'like the sun at his meridian' (7.31.5); across the lower field a great host of Samsaptaka warriors in cars and on foot charging in a long dust-hazed line with raised bows and spears, shouting their challenge (7.31.5). In the lower middle, large enough to read faces, Arjuna's war car, an ape on its banner ('ape-bannered', 7.72.1), four horses driven hard toward the host and away from the array: Arjuna stands in the car in a gold-lacquered lamellar cuirass with a round sun-disc boss, an indigo silk dhoti and a plain gold armlet, a young-looking warrior of light-brown skin, clean-shaven, long black hair half-knotted, drawing a long dark bow to his ear at the Samsaptakas, his face fierce and set, a crimson quiver of white-fletched arrows at his hip. Krishna stands in front of him as charioteer, not fighting: tall, deep blue skin, clean-shaven, black topknot with an upright peacock feather, yellow silk dhoti and upper cloth, both hands on the reins, leaning into the pull of the horses, his face calm (no weapon, no armour: a charioteer, 7.72.3). Dust streams behind the car toward the array; a few arrows cross the air. Faces above the bottom fifth, which holds only dust and trampled grass; the top fifth stays hazy sky for the label. Fact: after Drona's words the Samsaptakas challenge Arjuna again and take him to the southern side of the field, and the array formed by Drona 'looked resplendent' [S1 7.31.5]. Flags: Arjuna's existing sheet is a youth of about 18 (made for eklavya-thumb) but here he is a father, so the painting ages him with words (a firmer, older face, a little lined at the eyes); his horses' colour (pale) and the ape banner's drawing are design choices; the library bow stands for Gandiva; Krishna's feather is later tradition (style sheet), a design choice. Object rule: the bow stays in Arjuna's hands, the reins in Krishna's; only dust, hair, cloth, banners, feather and the host move.",
+          "figures": [
+            "Arjuna",
+            "Krishna"
+          ],
+          "wear": {
+            "Arjuna": [
+              "hindu/cuirass-gold-lamellar",
+              "hindu/dhoti-indigo-silk",
+              "hindu/armlet-gold-plain",
+              "hindu/bow-and-quiver"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-yellow-silk",
+              "hindu/upper-cloth-yellow-silk"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "swing",
+            "from": "Arjuna's bow arm and the long curve of his bow swing across the lens like a wipe, filling the whole frame",
+            "to": "Painting 3 opens on the curve of Abhimanyu's raised bow arm, large across the left foreground, seen from low"
+          },
+          "animate": "Arjuna draws and looses at the host, hair and cloak streaming; Krishna hauls the reins, the four horses lunging, the ape banner snapping; the Samsaptakas surge and shout, dust and arrows streak across, the far array glitters. The camera cranes down brisk from the high view to Arjuna, then his bow arm swings across the lens onto painting 3. One continuous shot.",
+          "move": "crane-down",
+          "location": "hindu/kurukshetra",
+          "handover": "continuous",
+          "handoverReason": "the bow arm that carries Arjuna away swings onto the arm of the boy left behind: one shot from the father to the son"
+        }
+      }
+    },
+    {
+      "id": "vow",
+      "narration": "Abhimanyu says his father taught him to break into the array. If danger comes, he cannot come out. Yudhishthira promises to follow.",
+      "durationSec": 8.9,
+      "source": "P3: Abhimanyu says his father taught him to penetrate the array but he will not be able to come out if danger overtakes him; Yudhishthira promises that all will follow — [S1 7.33.3-7.33.5]",
+      "visual": {
+        "type": "painting",
+        "title": "YUDHISHTHIRA",
+        "caption": "ARJUNA'S ELDEST BROTHER",
+        "snap": {
+          "word": "break",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-vow",
+          "brief": "Bronze-gold morning, the front of the Pandava line on Kurukshetra (hindu/kurukshetra), the vow (7.33.3-7.33.7). Seen from low: the camera near the ground at wheel level, medium-wide, looking up, composed for a low-angle push. It opens with the curve of Abhimanyu's raised bow arm large across the left foreground (the match from painting 2's swing). At the centre-right Abhimanyu stands upright in his gilded war car, the same boy as painting 1 (round face, red-rimmed wrathful eyes, wavy black locks to the shoulders lifting in the wind, bare head), crimson-lacquered plate cuirass with a gold lion-face boss, black battle dhoti with a ruby border, gold lotus armlet: his right fist holds the great black-horn bow high above his head, his left hand grips the car rail, his chin lifted, mouth open in his vow ('like an insect filled with rage entering a blazing fire', 7.33.7). Beside him at the left, in his own car, Yudhishthira, a lean man of about fifty, light-brown skin, thin black moustache and clean chin, long black hair knotted with a white silk band, a pale-silver lamellar cuirass with a plain silver collar, a white silk dhoti and a deep forest-green silk shawl, no crown: his right arm stretches out toward the far array, his left hand grips the rail, his face torn between hope and fear as he promises that all will follow (7.33.5). Far ahead beyond the cars, small and glittering through dust, Drona's circular array. Behind them, soft, Pandava warriors in mixed armour and cars lifting spears and bows and banners (unnamed; Bhima's own promise, 7.33.6, is left out). Faces above the bottom fifth, which holds only the cars' gilded panels, wheels and dust; the top fifth stays hazy sky for the label. Fact: Yudhishthira says only Abhimanyu, Arjuna, Krishna or Pradyumna can pierce the circular array; Abhimanyu answers that his father taught him how to penetrate it but he cannot come out if danger overtakes him; Yudhishthira promises that all will follow in his track [S1 7.33.3-7.33.5]. Flags: the cars' look is a design choice; Yudhishthira's silver armour is the library's (made for drona-half-truth). Object rule: the bow stays in Abhimanyu's raised hand; only dust, cloth, hair, banners and the warriors behind move.",
+          "figures": [
+            "Abhimanyu",
+            "Yudhishthira"
+          ],
+          "wear": {
+            "Abhimanyu": [
+              "hindu/cuirass-red-lacquer-plate",
+              "hindu/dhoti-black-battle",
+              "hindu/armlet-gold-lotus",
+              "hindu/bow-black-horn"
+            ],
+            "Yudhishthira": [
+              "hindu/cuirass-silver-lamellar",
+              "hindu/dhoti-white-silk",
+              "hindu/shawl-green-silk"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "shape",
+            "from": "the camera lifts over the Pandava line until the pale ring of Drona's array, one great circle, fills the whole frame",
+            "to": "Painting 4 opens on the same great circle seen from directly overhead, its rings of cars and spear-points"
+          },
+          "animate": "Abhimanyu raises the bow with a roar, locks whipping, eyes blazing; Yudhishthira stretches an arm toward the array, urging, his green shawl streaming; the warriors behind lift weapons and shout, banners snap, dust rolls. From low, the camera pushes brisk up between the two cars toward the boy's face, never stopping.",
+          "move": "low-angle-push",
+          "location": "hindu/kurukshetra",
+          "handover": "quick",
+          "handoverReason": "a jump in place: from the promise at the Pandava line to the array itself, the camera lifting over the host to the whole circle"
+        }
+      }
+    },
+    {
+      "id": "breach",
+      "narration": "He breaks in. Behind him, Jayadratha, by Mahadeva's boon, fills the path and stops every Pandava who follows.",
+      "durationSec": 7.4,
+      "source": "P4 (reversal): he breaks in; Jayadratha, by a boon from Mahadeva, fills up the path he made and checks every Pandava who tries to follow — [S1 7.41.4]",
+      "visual": {
+        "type": "painting",
+        "title": "JAYADRATHA",
+        "caption": "RULER OF THE SINDHUS",
+        "snap": {
+          "word": "breaks",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-breach",
+          "brief": "Bronze-gold midday on Kurukshetra (hindu/kurukshetra), the reversal (7.41.2-7.41.4). Seen from directly overhead, held high and slowly descending (the video's hero move: fate looking down, never a spiral): the whole circular array fills the frame as one great ring on the pale dusty plain, concentric rings of war cars, horsemen, foot soldiers, spear-points and banners drawn tight like a coiled shell. Through the rings runs a single straight lane, the path the boy cut: from the bottom edge, up through the rings, to one small crimson-and-gold war car alone at the heart of the array, far in, with a tiny red-armoured figure standing in it. Along the lane lie fallen elephants and broken cars (the 'slaughter of numerous warriors and elephants', 7.41.4), the animals lying still, no wounds, no blood. At the lane's mouth, in the lower middle of the frame, the great car of Jayadratha, ruler of the Sindhus, fills the lane from side to side: a silver boar on its tall standard, a white umbrella (the brightest shape in the frame) and yak-tail fans above it, an iron car-fence set with pearls and gold (7.41.1), four large dark horses; he stands in it in a dark-brown riveted iron cuirass with a wide iron collar, a stout broad-shouldered king with a thick black moustache and a black beard, drawing a great bow, shafts streaking from it down onto the bunched Pandava cars packed at the lane's mouth, whose warriors press in with spears and bows and fall back (Matsyas, Panchalas, Kaikeyas and Pandavas, 'none of them could bear him', 7.41.4). Faces are tiny from this height; the boar standard and umbrella carry the identity. The top fifth is dust-hazed ground for the label; the bottom fifth holds only trampled earth and arrow shafts. Fact: Jayadratha, resisting single-handed all the Pandavas together, fills up the path the son of Subhadra had made and checks every one who tries to follow, 'in consequence of the boon he had got from Mahadeva' [S1 7.41.4]; his car, standard and umbrella [S1 7.41.1]. Flags: the boon is told, not shown (no glow added); his face, build and armour are design choices; the boy's red armour is repeated in words at that small scale. Object rule: nothing leaves anyone's hands; only the rings of the array, banners, dust and arrows in flight move.",
+          "figures": [
+            "Jayadratha"
+          ],
+          "wear": {
+            "Jayadratha": [
+              "hindu/cuirass-iron-riveted",
+              "hindu/dhoti-ivory-silk"
+            ]
+          },
+          "clip": true,
+          "transition": "doorway",
+          "bridge": {
+            "kind": "cloth",
+            "from": "Jayadratha's white umbrella and silver boar banner sweep across the lens, filling the whole frame with white and silver",
+            "to": "Painting 5 opens on the two halves of a split bow, large in the right foreground"
+          },
+          "animate": "The rings of the array churn slowly, banners and spear-points shifting; Jayadratha draws and looses, his white umbrella and yak-tails stirring, the Pandava cars surging at the lane's mouth and falling back; dust and arrow-smoke drift down the lane. The camera holds high overhead, then descends slowly toward the breach, never spinning.",
+          "move": "overhead",
+          "heroMove": true,
+          "location": "hindu/kurukshetra",
+          "handover": "quick",
+          "handoverReason": "the reversal closes the path; a whip-pan then rushes along the rings to the heart of the array, where the boy is alone"
+        }
+      }
+    },
+    {
+      "id": "bow",
+      "narration": "Karna cuts his bow. His horses and charioteers die. Six car-warriors cover one carless boy with arrows.",
+      "durationSec": 7,
+      "source": "P5: Karna cuts his bow; Kritavarman slays his steeds and Kripa his two Parshni charioteers; six great car-warriors cover the carless youth with arrows — [S1 7.46.7-7.46.8]",
+      "visual": {
+        "type": "painting",
+        "title": "KARNA",
+        "caption": "ONE OF THE SIX",
+        "snap": {
+          "word": "cuts",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-bow",
+          "brief": "Bronze-gold, inside the array on Kurukshetra (hindu/kurukshetra), the moment after Karna's shaft cuts the bow (7.46.7-7.46.8). Medium shot at eye level, composed for a short arc around the two at its heart. At the left Karna stands in his car, bow still raised from the release: a tall powerful man of about forty (the sheet's look), deep warm-brown skin, short wavy black hair cropped at the neck, trim black moustache and short beard, bare ears, black iron-scale cuirass edged in gold with a ruby boss, an ochre battle dhoti and a black war belt with a gold crescent buckle, his pale ash-wood bow in his hands, his face grim. At the right, on the trampled earth before his wrecked car, stands Abhimanyu, carless, the same boy as painting 1 (round face, red-rimmed eyes, wavy black locks flying, bare head), crimson-lacquered plate cuirass with a gold lion-face boss, black battle dhoti with ruby border, a gold lotus armlet: in each hand half of his great black-horn bow, split in two, the two halves large in the right foreground (the match from painting 4's umbrella sweep), his head high, mouth open in a shout, his cuirass unmarked. Behind him his two horses lie collapsed in their traces and the two charioteers lie beside the car, all four dead and completely still, no blood, no wounds. Showers of arrows cross the air from every side and stand in the earth around him, none touching him (7.46.8). Around the two, in a ring, the other five car-warriors in their cars: at the right Kripa, a lean grey-bearded older warrior with the white sacred thread over a pale-silver lamellar cuirass, and Kritavarman, a broad Bhoja warrior with a heavy black beard in a blue-black ring-mail coat, each loosing arrows (7.46.8); three more small and half-lost in the dust beyond, each in a different armour (not black, not red, not silver, not blue-black: bronze scale, green lacquer and a dull steel scale). Faces above the bottom fifth, which holds only trampled earth, dust and arrow shafts; the top fifth stays dust-lit sky for the label. Fact: Karna cuts off Abhimanyu's bow; Kritavarman slays his steeds, Kripa his two Parshni charioteers; the six great car-warriors ruthlessly cover the carless youth, fighting single-handed against them, with showers of arrows [S1 7.46.7-7.46.8]. Flags: the passages read name only Karna, Kritavarman and Kripa among the six, so the other three are painted unnamed; Kripa's and Kritavarman's looks are design choices (they have no sheets); Karna's sheet is about forty, the text gives no age; the library bow is shown broken, a design choice; violence by its moment, no wound, no blood. Object rule: Karna's bow stays in his hands, the two halves of the boy's bow stay in his; the dead stay still; only arrows in flight, dust, hair, cloth and banners move.",
+          "figures": [
+            "Abhimanyu",
+            "Karna"
+          ],
+          "wear": {
+            "Abhimanyu": [
+              "hindu/cuirass-red-lacquer-plate",
+              "hindu/dhoti-black-battle",
+              "hindu/armlet-gold-lotus",
+              "hindu/bow-black-horn"
+            ],
+            "Karna": [
+              "hindu/cuirass-black-scale",
+              "hindu/dhoti-battle-ochre",
+              "hindu/belt-war-crescent",
+              "hindu/bow-ash-wood"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "swing",
+            "from": "a volley of feathered arrows streaks across the lens like a wipe, the shafts filling the whole frame",
+            "to": "Painting 6 opens on the blackened-iron head of a raised mace, large in the upper left"
+          },
+          "animate": "Karna's bow springs back from the release as the boy's bow splits in his hands; the horses and charioteers lie dead and still; arrows streak across and stand in the earth around the boy, who lifts his head with a shout, locks whipping; the encircling cars shift and loose, dust, smoke and banners drift. The camera arcs about 40 degrees around the two, never stopping.",
+          "move": "short-arc",
+          "location": "hindu/kurukshetra",
+          "handover": "quick",
+          "handoverReason": "the arrows are the thing that hands over: a volley the source has (7.46.8) carries the eye on to where the fight ends"
+        }
+      }
+    },
+    {
+      "id": "mace",
+      "narration": "Both he and Duhsasana's son fall. Duhsasana's son rises first, and strikes him as he rises.",
+      "durationSec": 6.6,
+      "source": "P6: Abhimanyu and Duhsasana's son strike each other with maces and both fall; Duhsasana's son rises first and strikes him as he is on the point of rising — [S1 7.47.3-7.47.4]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "strikes",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-mace",
+          "brief": "Bronze-gold turning to dust-red, the heart of the array on Kurukshetra (hindu/kurukshetra), the last blow by its moment, not its wound (7.47.3-7.47.4). Medium-wide at eye level, composed for a pull-back from a close object: the heavy blackened-iron head of Duhsasana's son's mace, raised high, fills the upper left of the frame, large and near (the match from painting 5's arrows). Below and behind it Duhsasana's son stands over the boy, both hands on the haft, the mace raised to strike: a heavy-set young warrior with a thick neck, a dark short beard, pale-brown skin, in a dark-bronze scale cuirass on an indigo lining, a cream cotton dhoti and a close bronze helmet with a gold band, his face contorted. At the lower right Abhimanyu, the same boy as painting 1 (round face, wavy black locks loose, bare head), crimson-lacquered plate cuirass with a gold lion-face boss, black battle dhoti, gold lotus armlet, rises from the earth: one knee up, one hand gripping his own steel-banded mace and propping himself on it, the other hand on the ground, his head lifted toward the raised mace, his face stunned and defiant (the 'full moon' face, 7.47.5). Strewn on the earth around them, a hundred splintered fragments of a broken chariot wheel (7.47.1) and a crushed war car half-sunk in the ground (7.47.2), a few fallen elephants lying still, no blood. In a wide ring beyond, the Kaurava kings and warriors in their cars watch with weapons raised, shouting (7.47.5). The mace is raised and has not landed: no wound, no blood. Faces above the bottom fifth, which holds only the earth, wheel fragments and dust; the top fifth stays dust-red sky. Fact: the cousins strike each other with upraised maces and both fall; Duhsasana's son, rising first, strikes Abhimanyu on the crown of the head as he is on the point of rising [S1 7.47.3]; the wheel cut into a hundred fragments [S1 7.47.1]; his car crushed [S1 7.47.2]. Flags: Duhsasana's son's looks, helmet and armour are design choices (the text gives no name or look); the wheel's fragments are shown on the ground, a design choice for 'a hundred fragments'; the script's 'strikes him' is painted at the instant before the blow. Object rule: the maces stay in their hands; only dust, hair, cloth and banners move.",
+          "figures": [
+            "Abhimanyu",
+            "Duhsasana's son"
+          ],
+          "wear": {
+            "Abhimanyu": [
+              "hindu/cuirass-red-lacquer-plate",
+              "hindu/dhoti-black-battle",
+              "hindu/armlet-gold-lotus",
+              "hindu/mace-steel-banded"
+            ],
+            "Duhsasana's son": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-cream-cotton",
+              "hindu/helmet-bronze",
+              "hindu/mace-iron-pear"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the camera pulls back as the red dust and ash of the ring rise and fill the whole frame, the light going dim",
+            "to": "Painting 7 opens inside the settling dust of the camp ground at twilight, parting on Arjuna standing by his car"
+          },
+          "animate": "Duhsasana's son drives the mace down from high as Abhimanyu pushes up from one knee, locks whipping; the ring of kings shouts and lifts weapons; dust, ash and banners drift. The camera pulls back brisk from the mace head to the whole ring, ending before the blow lands.",
+          "move": "pull-back",
+          "location": "hindu/kurukshetra",
+          "handover": "quick",
+          "handoverReason": "a jump in time: the blow is struck, the day ends, and the light passes to the evening when Arjuna returns (7.72.1)"
+        }
+      }
+    },
+    {
+      "id": "camp",
+      "narration": "Both armies agreed before the war: car-warrior against car-warrior. Arjuna returns and cannot find him. None but the boy could break that array. This is what Arjuna taught him:",
+      "durationSec": 11.6,
+      "source": "P7 (send line, loop): both armies agreed before the war car-warrior against car-warrior; Arjuna returns and cannot find him; none save the boy could break the array; the loop runs into the hook — [S1 6.1.8-6.1.9, 7.46.8, 7.72.5, 7.33.4]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "returns",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-camp",
+          "brief": "Violet-gold twilight, the Pandava camp (a one-off place, a design choice: tents, lamp-posts and banners; 7.72.1-7.72.5), the payoff and the loop. Medium close at eye level, composed for a push toward Arjuna's eyes: at the centre-left Arjuna has just stepped down from his war car and stands on the dusty ground, still in his gold-lacquered lamellar cuirass with a round sun-disc boss, indigo silk dhoti and plain gold armlet, dust-covered, bare-headed, long black hair half-knotted, light-brown skin, clean-shaven, an older and graver face than his sheet's (the text makes him a father), his bow lowered in his left hand, his right hand open and falling, palm up, toward an empty patch of ground at the left of the frame where no one has come out to meet him ('Nor doth he come to congratulate me', 7.72.4); his eyes search along the camp and his face is stricken, the brightest point in the frame, large enough that a push into one eye fills the frame and another face can appear in it. Behind him Krishna stands at the horses' heads in yellow silk with the peacock feather upright in his topknot, one hand on the harness, his face grave (a charioteer, not fighting). Beyond them on the packed earth three or four Pandava warriors and sons sit slumped with their heads down in plain cotton dhotis and shawls, armour taken off, 'cheerless, plunged in great grief' (7.72.5), unnamed; at the far left, one lamp-post and an empty low seat before the tents. Sky violet at the top turning bronze at the horizon, a few oil lamps just lit, banners hanging limp, dust settling. Faces above the bottom fifth, which holds only dust and trampled earth; the top fifth stays violet sky. Fact: Arjuna enters the camp at twilight, sees the Pandavas cheerless and does not see Abhimanyu; he says none save the boy could break the array and that he did not teach him how to come out [S1 7.72.1, 7.72.3-7.72.5]. Flags: the empty seat and lamps are design choices; Arjuna keeps his armour because he comes straight from the fight, a design choice against the rule for camp scenes; the library bow stands for Gandiva; Arjuna's sheet is about 18 and is aged here with words; the agreed rule of the war (6.1.8-6.1.9) is told in the voice and not painted; no verdict. Object rule: the bow stays in his hand, the reins in Krishna's; only dust, hair, cloth, flames and banners move.",
+          "figures": [
+            "Arjuna",
+            "Krishna"
+          ],
+          "wear": {
+            "Arjuna": [
+              "hindu/cuirass-gold-lamellar",
+              "hindu/dhoti-indigo-silk",
+              "hindu/armlet-gold-plain",
+              "hindu/bow-and-quiver"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-yellow-silk",
+              "hindu/upper-cloth-yellow-silk"
+            ]
+          },
+          "setting": "The Pandava camp at twilight, tents, lamp-posts and limp banners; a one-off place, a design choice (7.72.1-7.72.5).",
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "grade-night",
+          "bridge": {
+            "kind": "face",
+            "from": "the camera pushes into Arjuna's open, searching eye until it fills the whole frame",
+            "to": "take 1's first frame: Abhimanyu's face large in the frame, red-eyed, locks lifting as he draws the bow"
+          },
+          "animate": "Arjuna turns his head along the silent camp, his open hand falling, his chest heaving; Krishna steadies the horses; the seated Pandavas look down and away; lamp flames flicker, banners stir, dust settles. The camera pushes brisk up to Arjuna's eye until it fills the frame, then Abhimanyu's face opens in it, the loop. One continuous shot.",
+          "move": "push",
+          "handover": "continuous",
+          "handoverReason": "the loop: the last clip lands on the first frame, the hook"
+        }
+      }
+    }
+  ],
+  "wardrobe": {
+    "make": [
+      {
+        "ref": "hindu/cuirass-red-lacquer-plate",
+        "folder": "armour",
+        "description": "Close-fitting sleeveless cuirass of overlapping plates lacquered deep crimson-red, edged and riveted in gold, a polished gold lion-face boss on the chest, short flared plate shoulder guards, cut slim for a youth",
+        "basis": "[S1 7.46.6] 'His coat of mail is impenetrable'; the plates, the red lacquer and the boss are design choices, made distinct from the library cuirasses worn by the other figures in this video"
+      },
+      {
+        "ref": "hindu/mace-iron-pear",
+        "folder": "weapons",
+        "description": "A mace with a fluted pear-shaped head of blackened iron on a long haft wrapped in dark cord, a ring of small iron flanges below the head, held upright, no spikes",
+        "basis": "[S1 7.47.3] Duhsasana's son, 'taking up his mace'; the shape is a design choice, apart from Bhima's own mace"
+      },
+      {
+        "ref": "hindu/mace-steel-banded",
+        "folder": "weapons",
+        "description": "A mace with a round polished-steel head ridged in bands on a short steel-banded haft with a leather grip and a gold pommel cap, held upright",
+        "basis": "[S1 7.47.1] Abhimanyu 'took up a mighty mace'; the shape is a design choice"
+      }
+    ]
+  },
+  "locations": {
+    "make": []
+  },
+  "transitions": [
+    {
+      "after": "vow",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "crane",
+      "motion": "the camera lifts fast off the Pandava line, rising over rows of spears and banners and rolling dust until the whole circular array lies below like one coiled ring; no faces, no figure in focus",
+      "reason": "a jump in place from the promise at the line to the array itself (7.33.5, 7.41.4)"
+    },
+    {
+      "after": "breach",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "whip-pan",
+      "motion": "a fast whip-pan along the packed rings inside the array, spear-points, wheel rims and banners streaking past, to a clearing in the dust where a wrecked war car stands; no faces, no figure in focus",
+      "reason": "a jump from the lane's mouth to the heart of the array, where the boy fights alone (7.41.4 to 7.46.8)"
+    },
+    {
+      "after": "bow",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "object-flight",
+      "motion": "following a volley of feathered arrows streaking low over the churned dust, the ground blurring beneath them, until the shafts drop into the earth before the broken pieces of a chariot wheel; no faces, no figure in focus",
+      "reason": "the arrows the source has (7.46.8) carry the eye on to where the fight ends, the wheel cut into fragments (7.47.1)"
+    },
+    {
+      "after": "mace",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "light-passing",
+      "motion": "the camera holds high over the silent field as the bronze-gold light drains from the sky into cold violet twilight, dust settling and banners hanging still; no faces, no figure in focus",
+      "reason": "a jump in time to the evening when Arjuna returns to the camp (7.72.1): only the light passes"
+    }
+  ],
+  "clipChain": true
+}

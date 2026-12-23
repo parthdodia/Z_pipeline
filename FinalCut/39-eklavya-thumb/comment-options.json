@@ -1,0 +1,57 @@
+{
+  "current": "Braver: training alone before a clay teacher, or handing over the thumb he asked for?",
+  "options": [
+    {
+      "id": 1,
+      "style": "Worse fate",
+      "text": "Worse fate: a teacher who turns you away, or one who returns for your thumb?",
+      "from": "fact sheet 3, 8, 9"
+    },
+    {
+      "id": 2,
+      "style": "Which would you choose?",
+      "text": "A clay teacher who never refuses, or a real one who did? Which would you choose?",
+      "from": "fact sheet 3, 4"
+    },
+    {
+      "id": 3,
+      "style": "A reading",
+      "text": "Was the thumb a pupil's fee, or Drona's promise to Arjuna kept? Which reading?",
+      "from": "fact sheet 1, 7, 8, 9"
+    },
+    {
+      "id": 4,
+      "style": "Braver",
+      "text": "Braver: training alone before a clay teacher, or handing over the thumb he asked for?",
+      "from": "fact sheet 4, 9, 10"
+    },
+    {
+      "id": 5,
+      "style": "Which hits harder?",
+      "text": "Which hits harder: the refusal, or the fee that came after it?",
+      "from": "fact sheet 3, 9"
+    },
+    {
+      "id": 6,
+      "style": "Would you have...?",
+      "text": "Would you have given the thumb, or asked what you owed a teacher who refused you?",
+      "from": "fact sheet 3, 9, 10"
+    },
+    {
+      "id": 7,
+      "style": "Team A or team B",
+      "text": "Team Eklavya or team Drona?",
+      "from": "fact sheet 3, 9"
+    },
+    {
+      "id": 8,
+      "style": "One word",
+      "text": "One word for Drona's demand: a fee, or a cruelty?",
+      "from": "fact sheet 9; what survives (the narrator calls the demand cruel words)"
+    }
+  ],
+  "chosen": {
+    "id": 4,
+    "at": "2026-12-23T06:25:13.065Z"
+  }
+}

@@ -245,7 +245,7 @@
     },
     "transitions": {
       "type": "array",
-      "maxItems": 4,
+      "maxItems": 6,
       "description": "Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md; niches with format.transitions): short Vivix clips cut in after a scene and played at 2x, landing on the next take's first frame. The voice step adds a pause of sec after the scene named in after (the words never change); the renderer ends the take before at that scene's narration end with no fade, plays the transition over the pause and starts the next take on its own first frame. Never after the last scene (the loop stays continuous).",
       "items": {
         "type": "object",
@@ -296,6 +296,18 @@
           "sfx": {
             "type": "string",
             "description": "The whoosh or sweep from the sfx catalog played on the cut."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "over",
+              "pause"
+            ],
+            "description": "Part L (owner, 2026-12-22): over = plays over the narration, ending on the next scene's first word (no time added); pause (the default when absent) = the voice step adds sec of silence after the scene."
+          },
+          "kind": {
+            "type": "string",
+            "description": "Part L: what the transition does (whip-pan, crane, push-through, object-flight, light-passing, ...); no two alike in a row."
           }
         }
       }
@@ -1074,6 +1086,10 @@
           }
         }
       }
+    },
+    "clipChain": {
+      "type": "boolean",
+      "description": "Part L (owner, 2026-12-22; docs/prd-quick-transitions.md): every painting has its own clip from exact start to exact end frame; the renderer plays them as takes even when no clip spans two scenes."
     }
   },
   "definitions": {

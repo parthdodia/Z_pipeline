@@ -18,7 +18,7 @@
   },
   "audio": {
     "voice": null,
-    "music": null,
+    "music": "assets/ashvatthama-gem/music-eleven-take1-56s-loop.wav",
     "tts": {
       "engine": "elevenlabs-take",
       "voice": "aeRRtStOTA4yfgjsd8Bd",
@@ -28,7 +28,9 @@
       "lang": "en-gb",
       "align": "whisper",
       "take": "art/videos/ashvatthama-gem/voice/narration-cedric-take1.json"
-    }
+    },
+    "musicLoop": true,
+    "musicVolume": 0.1
   },
   "captions": [],
   "scenes": [
@@ -38,7 +40,36 @@
       "durationSec": 5.1,
       "source": "P1 (hook): Krishna does not kill him; he curses him to wander the earth for 3,000 years — [S1 10.16.2, 10.16.9]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ashvatthama-gem/clip-scene-1-hook-gem.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/ashvatthama-gem/scene-2-raid.png",
+        "lead": {
+          "src": "assets/ashvatthama-gem/scene-1-hook-gem.png",
+          "depth": "assets/ashvatthama-gem/scene-1-hook-gem.depth.png",
+          "dolly": {
+            "x": 0.48,
+            "y": 0.21
+          }
+        },
+        "seam": 4.7,
+        "sfx": [
+          {
+            "sound": "drum-hit-2",
+            "at": 0,
+            "volume": 0.55
+          },
+          {
+            "sound": "riverbank",
+            "volume": 0.2
+          },
+          {
+            "sound": "curse",
+            "word": "curses",
+            "volume": 0.45
+          }
+        ],
         "hook": "SPARED, THEN CURSED",
         "snap": {
           "word": "curses",
@@ -73,9 +104,10 @@
           "animate": "Ashvatthama stands breathing, dust shifting on his shoulders, eyes moving right; behind him Krishna lifts his open hand slowly, cloth and feather stirring, the Ganga glinting, grass bending. The camera pushes brisk in on the gem until its red-amber glint fills the frame, then opens on the same gem on his torchlit forehead (painting 2). One continuous shot.",
           "move": "push",
           "location": "hindu/ganga-bank",
-          "handover": "continuous",
-          "handoverReason": "the take carries on: the gem on his forehead is the same gem in the raid that follows"
-        }
+          "handover": "quick",
+          "handoverReason": "the hook's curse, then back to the night it began (10.8.3); the gem the whole story turns on"
+        },
+        "blend": 0.5
       }
     },
     {
@@ -84,7 +116,36 @@
       "durationSec": 9.3,
       "source": "P2 (re-hook): he enters the sleeping camp by night and cuts down Draupadi's sons; she sits in praya, a vow unto death, until the gem born with him is brought to her — [S1 10.8.3, 10.8.11-10.8.12, 10.11.4-10.11.6]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ashvatthama-gem/clip-scene-2-raid.mp4",
+        "clipSec": 9.375,
+        "fit": "stretch",
+        "endSrc": "assets/ashvatthama-gem/scene-3-grass.png",
+        "lead": {
+          "src": "assets/ashvatthama-gem/scene-2-raid.png",
+          "depth": "assets/ashvatthama-gem/scene-2-raid.depth.png",
+          "dolly": {
+            "x": 0.37,
+            "y": 0.22
+          }
+        },
+        "seam": 8.325,
+        "sfx": [
+          {
+            "sound": "camp-night",
+            "volume": 0.2
+          },
+          {
+            "sound": "sword-slash-2",
+            "word": "kills",
+            "volume": 0.5
+          },
+          {
+            "sound": "arrow-whoosh-2",
+            "word": "sleeping",
+            "volume": 0.35
+          }
+        ],
         "title": "ASHVATTHAMA",
         "caption": "DRONA'S SON",
         "snap": {
@@ -121,7 +182,36 @@
       "durationSec": 8.5,
       "source": "P3: Bhima races after him to the bank of the Ganga; he turns a blade of grass into a celestial weapon; Arjuna answers with his own — [S1 10.11.8, 10.13.3-10.13.4, 10.14.2]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ashvatthama-gem/clip-scene-3-grass.mp4",
+        "clipSec": 8.042,
+        "fit": "stretch",
+        "endSrc": "assets/ashvatthama-gem/scene-4-between.png",
+        "lead": {
+          "src": "assets/ashvatthama-gem/scene-3-grass.png",
+          "depth": "assets/ashvatthama-gem/scene-3-grass.depth.png",
+          "dolly": {
+            "x": 0.56,
+            "y": 0.62
+          }
+        },
+        "seam": 7.908,
+        "sfx": [
+          {
+            "sound": "riverbank-3",
+            "volume": 0.18
+          },
+          {
+            "sound": "horse-snort-2",
+            "word": "chases",
+            "volume": 0.4
+          },
+          {
+            "sound": "astra-launch-2",
+            "word": "turns",
+            "volume": 0.5
+          }
+        ],
         "title": "THE GANGA",
         "snap": {
           "word": "turns",
@@ -174,8 +264,8 @@
           "animate": "Ashvatthama rises, the blade of grass flaring into white-gold fire in his raised hand; Bhima's car slews to a halt, horses rearing, dust flying; Arjuna steps down, bow ready; the rishis sit still. The camera cranes down brisk from the high bank to Ashvatthama, then the flames swell and fill the frame, clearing onto two blazing spheres (painting 4). One continuous shot.",
           "move": "crane-down",
           "location": "hindu/ganga-bank",
-          "handover": "continuous",
-          "handoverReason": "the take carries on: the same bank, the same instant; the grass fire becomes the two blazing weapons"
+          "handover": "quick",
+          "handoverReason": "Arjuna answers: both weapons blaze with fierce flames, thunder, meteors fall, the earth trembles (10.14.3)"
         }
       }
     },
@@ -185,7 +275,35 @@
       "durationSec": 4.3,
       "source": "P4 (reversal): the two sages stand between the two blazing weapons; Arjuna withdraws his, Ashvatthama cannot withdraw his — [S1 10.14.3-10.14.4, 10.15.1-10.15.3]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ashvatthama-gem/clip-scene-4-between.mp4",
+        "clipSec": 6.542,
+        "fit": "stretch",
+        "endSrc": "assets/ashvatthama-gem/scene-5-gem.png",
+        "lead": {
+          "src": "assets/ashvatthama-gem/scene-4-between.png",
+          "depth": "assets/ashvatthama-gem/scene-4-between.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.25
+          }
+        },
+        "seam": 5.075,
+        "sfx": [
+          {
+            "sound": "fire-2",
+            "volume": 0.28
+          },
+          {
+            "sound": "rumble-2",
+            "volume": 0.22
+          },
+          {
+            "sound": "sub-drop-2",
+            "word": "cannot",
+            "volume": 0.55
+          }
+        ],
         "title": "NARADA",
         "caption": "BESIDE VYASA",
         "snap": {
@@ -234,8 +352,8 @@
           "move": "low-angle-push",
           "heroMove": true,
           "location": "hindu/ganga-bank",
-          "handover": "continuous",
-          "handoverReason": "the same instant: the sages' standing between the weapons leads straight into Vyasa's demand"
+          "handover": "quick",
+          "handoverReason": "a breath after the reversal: Arjuna withdraws his weapon, Ashvatthama cannot (10.15.1-10.15.3); the two weapons' blaze still hangs over the river while Vyasa turns to him"
         }
       }
     },
@@ -245,7 +363,31 @@
       "durationSec": 9.7,
       "source": "P5: Vyasa tells him to give up the gem and the Pandavas will grant him his life (paraphrase); he says it guards its wearer from weapons, disease and hunger, yet makes it over — [S1 10.15.5-10.15.6, 10.16.6]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ashvatthama-gem/clip-scene-5-gem.mp4",
+        "clipSec": 10.042,
+        "fit": "stretch",
+        "endSrc": "assets/ashvatthama-gem/scene-6-oath.png",
+        "lead": {
+          "src": "assets/ashvatthama-gem/scene-5-gem.png",
+          "depth": "assets/ashvatthama-gem/scene-5-gem.depth.png",
+          "dolly": {
+            "x": 0.37,
+            "y": 0.47
+          }
+        },
+        "seam": 9.992,
+        "sfx": [
+          {
+            "sound": "riverbank-4",
+            "volume": 0.16
+          },
+          {
+            "sound": "cloth-rustle-2",
+            "word": "hands",
+            "volume": 0.4
+          }
+        ],
         "snap": {
           "word": "hands",
           "motion": "push-in"
@@ -284,8 +426,8 @@
           "animate": "Vyasa's raised hand holds steady; Ashvatthama, head bowed, breathes hard and holds out his palm, the gem glinting; Bhima's jaw tightens; river light, reeds and the dull sphere of fire overhead flicker. The camera pushes brisk past Vyasa's hand into the gem until its red-amber curve fills the frame, then opens on the low sun (painting 6). One continuous shot.",
           "move": "push",
           "location": "hindu/ganga-bank",
-          "handover": "continuous",
-          "handoverReason": "the take carries on: same bank and speakers; the gem becomes the sun disc over his oath"
+          "handover": "quick",
+          "handoverReason": "he hands over the gem, then turns his weapon on the wombs of the Pandava women (10.15.6-10.15.8): the swoosh to his face"
         }
       }
     },
@@ -295,7 +437,30 @@
       "durationSec": 4.3,
       "source": "P6: when Krishna says the child will be born, he swears his weapon will fall on the unborn Parikshit — [S1 10.16.1]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ashvatthama-gem/clip-scene-6-oath.mp4",
+        "clipSec": 6.542,
+        "fit": "stretch",
+        "endSrc": "assets/ashvatthama-gem/scene-7-walk.png",
+        "lead": {
+          "src": "assets/ashvatthama-gem/scene-6-oath.png",
+          "depth": "assets/ashvatthama-gem/scene-6-oath.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.3
+          }
+        },
+        "seam": 6.033,
+        "sfx": [
+          {
+            "sound": "wind-3",
+            "volume": 0.2
+          },
+          {
+            "sound": "heartbeat-3",
+            "volume": 0.2
+          }
+        ],
         "title": "PARIKSHIT",
         "caption": "STILL UNBORN",
         "snap": {
@@ -329,8 +494,8 @@
           "animate": "Ashvatthama thrusts his arm and finger at Krishna, chest heaving, cloth and hair whipping; Krishna stands calm, his cloth and peacock feather stirring; the low sun burns, river light ripples, reeds sway. The camera arcs about 40 degrees around them, then Krishna lifts his hand and his yellow cloth swings across the lens and fills the frame (painting 7). One continuous shot.",
           "move": "short-arc",
           "location": "hindu/ganga-bank",
-          "handover": "continuous",
-          "handoverReason": "the same instant: the oath is answered at once by the curse"
+          "handover": "quick",
+          "handoverReason": "a breath before the payoff: the oath is sworn (10.16.1), then Krishna's curse; the light over the Ganga sinks toward dusk"
         }
       }
     },
@@ -340,7 +505,35 @@
       "durationSec": 9.3,
       "source": "P7 (send line, loop): Krishna curses him to wander alone, unable to speak with anyone, with the stench of pus and blood and the weight of all diseases; the walk begins the day of the curse; the loop runs into the hook — [S1 10.16.2, 10.16.6]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/ashvatthama-gem/clip-scene-7-walk.mp4",
+        "clipSec": 12.209,
+        "fit": "stretch",
+        "endSrc": "assets/ashvatthama-gem/scene-1-hook-gem.png",
+        "lead": {
+          "src": "assets/ashvatthama-gem/scene-7-walk.png",
+          "depth": "assets/ashvatthama-gem/scene-7-walk.depth.png",
+          "dolly": {
+            "x": 0.8,
+            "y": 0.41
+          }
+        },
+        "seam": 9.875,
+        "sfx": [
+          {
+            "sound": "wind-4",
+            "volume": 0.25
+          },
+          {
+            "sound": "footsteps-dirt-2",
+            "volume": 0.18
+          },
+          {
+            "sound": "reverse-swell-2",
+            "word": "day",
+            "volume": 0.5
+          }
+        ],
         "snap": {
           "word": "disease",
           "motion": "push-in"
@@ -422,10 +615,83 @@
   },
   "transitions": [
     {
+      "after": "hook",
+      "sfx": "fire-ignite",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "push-through",
+      "motion": "a push into the red-amber glow of the gem on his forehead until the light fills the frame and becomes torch fire over the dark tents of the night camp",
+      "reason": "the hook's curse, then back to the night it began (10.8.3); the gem the whole story turns on",
+      "rate": 2,
+      "src": "assets/ashvatthama-gem/transition-hook.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v2-panel-1.png"
+    },
+    {
       "after": "camp",
+      "sfx": "whoosh",
       "sec": 2.5,
       "motion": "overhead lift out of the camp: the camera rises through drifting torch smoke over the dark tents, the plain sliding away toward a pale river at dawn, a chariot's dust trail along its bank; no faces, no figure in focus",
-      "reason": "the place and time change: the sleeping camp at night, then Bhima's chase to the Ganga bank (10.11.8, 10.13.3); a breath after the killing"
+      "reason": "the place and time change: the sleeping camp at night, then Bhima's chase to the Ganga bank (10.11.8, 10.13.3); a breath after the killing",
+      "mode": "over",
+      "kind": "crane-lift",
+      "rate": 2,
+      "src": "assets/ashvatthama-gem/transition-camp.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v1-panel-1.png"
+    },
+    {
+      "after": "ganga",
+      "sfx": "thunder-2",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "weapon-flight",
+      "motion": "the two weapons blaze up over the river, each within a huge sphere of fire, streaking toward each other as meteors fall and the sky fills with flame",
+      "reason": "Arjuna answers: both weapons blaze with fierce flames, thunder, meteors fall, the earth trembles (10.14.3)",
+      "rate": 2,
+      "src": "assets/ashvatthama-gem/transition-ganga.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v2-panel-3.png"
+    },
+    {
+      "after": "between",
+      "sfx": "wind-howl",
+      "sec": 2.5,
+      "motion": "low glide along the water: the camera skims the river through the hanging smoke and the two weapons' orange glare reflected on the current, reeds bending in the hot wind, toward the sages' bank; no faces, no figure in focus",
+      "reason": "a breath after the reversal: Arjuna withdraws his weapon and Ashvatthama cannot (10.15.1-10.15.3); the blaze still hangs over the river (the text never says it dies out)",
+      "mode": "over",
+      "kind": "smoke-drift",
+      "rate": 2,
+      "src": "assets/ashvatthama-gem/transition-between.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v1-panel-3.png"
+    },
+    {
+      "after": "gem",
+      "sfx": "whoosh-2",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "whip-pan",
+      "motion": "a fast whip-pan across the golden bank, the river a streak of light, swinging from the sages' side to Ashvatthama's",
+      "reason": "he hands over the gem, then turns his weapon on the wombs of the Pandava women (10.15.6-10.15.8): the swoosh to his face",
+      "rate": 2,
+      "src": "assets/ashvatthama-gem/transition-gem.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v2-panel-5.png"
+    },
+    {
+      "after": "oath",
+      "sfx": "wind-gentle",
+      "sec": 2.5,
+      "motion": "the camera holds over the Ganga and tilts slowly down from the low sun to the water as the light sinks from gold toward dusk, ripples and drifting embers on the surface, ending looking straight down on the bank; no faces, no figure in focus",
+      "reason": "a breath before the payoff: the oath is sworn (10.16.1), then Krishna's curse (10.16.2); time is not said to pass, so only the light moves",
+      "mode": "pause",
+      "kind": "light-passing",
+      "rate": 2,
+      "src": "assets/ashvatthama-gem/transition-oath.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v1-panel-5.png"
     }
-  ]
+  ],
+  "clipChain": true
 }

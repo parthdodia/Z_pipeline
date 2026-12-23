@@ -1,0 +1,145 @@
+{
+  "made": "2026-12-22T16:05:00Z",
+  "board": true,
+  "settings": {
+    "sheet": {
+      "model": "gpt-image-2-5-flare",
+      "mode": "image2image",
+      "aspectRatio": "4:5",
+      "resolution": "4k",
+      "quality": "medium"
+    },
+    "clip": {
+      "model": "vivix-w1",
+      "mode": "image2video",
+      "seconds": 5,
+      "resolution": "720p",
+      "aspectRatio": "9:16"
+    }
+  },
+  "sheet": {
+    "file": "art/videos/ashvatthama-gem/transitions/sheet-v2.png",
+    "references": [
+      {
+        "image": "art/videos/ashvatthama-gem/scenes-contact.jpg"
+      }
+    ],
+    "prompt": "One image: a storyboard sheet of six tall 9:16 panels arranged in a grid of 3 columns by 2 rows, separated by thin solid black gutters, with a thin black border; no text, no numbers, no labels, no captions anywhere. Every panel is painted in the exact style of the paintings in Image 1: a richly painted Indian epic illustration, bronze-gold light, warm painterly brushwork with crisp angular strokes, deep shadows, the same palette and texture. No faces in focus, no hands, no blood, no wounds, no bodies, no weapons held by anyone. Any figure at all is tiny, distant and blurred.\n\nPanel 1 (top left): an extreme close-up of a smooth oval red-amber gem's inner glow filling almost the whole frame, warm light blooming from its depths, a soft ring of shadow at the very edges; no skin detail readable, no face; a few tiny sparks drifting in front of it.\nPanel 2 (top middle): the same red-amber glow beginning to turn into fire: the gem's light bleeding into the flickering orange flame of a torch, with the dark folds of red and indigo silk tent cloth just visible behind it at night, sparks rising.\nPanel 3 (top right): bronze-gold morning sky above a broad pale-green river, seen from the bank looking up: two huge blazing spheres of white-gold fire rising from the far left and the far right toward each other, long trails of flame behind them, small meteors streaking down, the sky beginning to fill with flame; the river and a line of tall trees small at the bottom.\nPanel 4 (bottom left): low over the same river, the water reflecting a sky catching fire: two great spheres of flame far apart above the far shore, meteors falling into the water with small splashes of light, reeds and kusha grass bent hard in the foreground, smoke rolling.\nPanel 5 (bottom middle): the opening blur of a fast whip-pan across the river bank in low golden afternoon light: the pale sand, the green water and the line of trees smeared horizontally into streaks of gold, ochre and green, one bright streak of red-amber light (the gem's glint) running through the middle.\nPanel 6 (bottom right): a fast horizontal sweep over the golden water of the Ganga, the river surface streaked with motion, glints of sunlight stretched into lines, the far bank a soft blur of trees and pale sand.\n\nReading order is left to right, top row then bottom row. Keep each panel a complete, clean painting edge to edge inside its gutters.",
+    "historyId": "aq85VbrzpGhyBCcbyaAC"
+  },
+  "transitions": [
+    {
+      "name": "transition-hook",
+      "after": "hook",
+      "next": "camp",
+      "kind": "push-through",
+      "options": [
+        1,
+        2
+      ],
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v2-panel-1.png",
+      "endFrame": "art/videos/ashvatthama-gem/transitions/end-hook.png",
+      "motion": "a push into the red-amber glow of the gem on his forehead until the light fills the frame and becomes torch fire over the dark tents of the night camp",
+      "reason": "the hook's curse, then back to the night it began (10.8.3); the gem the whole story turns on",
+      "sfx": "fire-ignite",
+      "prompt": "Krishna will curse Drona's son Ashvatthama to wander three thousand years; the story goes back to the night it began, when Ashvatthama entered the sleeping Pandava camp, the gem born on his head catching the torchlight. The shot opens in an extreme close-up of the red-amber glow of that gem filling the frame. The camera never stops: it pushes on into the light, the glow blooms and flickers and turns into the orange flame of a torch, the camera passes through the flame into the dark night camp, silk tent cloth and torch smoke sweeping past, sparks rising, and it ends exactly on the next painting: the night raid, Ashvatthama's face large in the left foreground lit by torchlight from the right, a black topknot and short black beard, his lips drawn back, the gem on his forehead catching the torch, a gold-decked sword raised high, dark red and indigo tents and torches behind him. No face comes into focus until the very end, no hands, no wounds, no blood; nobody new appears; only light, flame, smoke and sparks move, and nothing floats on its own."
+    },
+    {
+      "name": "transition-camp",
+      "after": "camp",
+      "next": "ganga",
+      "options": [
+        1,
+        2
+      ],
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v1-panel-1.png",
+      "endFrame": "art/videos/ashvatthama-gem/transitions/end-camp.png",
+      "motion": "overhead lift out of the camp: the camera rises through drifting torch smoke over the dark tents, the plain sliding away toward a pale river at dawn, a chariot's dust trail along its bank; no faces, no figure in focus",
+      "reason": "the place and time change: the sleeping camp at night, then Bhima's chase to the Ganga bank (10.11.8, 10.13.3); a breath after the killing",
+      "sfx": "whoosh",
+      "prompt": "After the great war, Drona's son Ashvatthama has entered the sleeping Pandava camp by night and cut down the sons of Draupadi; now Draupadi has vowed to die unless the gem born on his head is brought to her, and Bhima races after him to the bank of the Ganga. This is the breath between the night of killing and the chase: grief behind, pursuit ahead. The shot opens above the dark Pandava camp at night, rows of dark red and indigo silk tent roofs, torches burning in iron stands, grey torch smoke drifting up past the lens. The camera never stops: it rises briskly straight up through the smoke, the tents shrinking below, sparks and smoke streaming past, then tilts forward and travels fast over a dark plain as the sky pales to a bronze-gold dawn, sweeping down toward a broad pale-green river; a long trail of dust rises along the sandy bank where a chariot has passed. It ends exactly on the next painting: a bright bronze-gold morning on the bank of the Ganga, seen wide and slightly from above, pale sand and tufts of grass, a row of tall trees and the river behind, two chariots on the sand at left and right, a small figure in a kusha-grass cloth at the centre holding up a blade of grass that burns with white-gold flame, a few sages seated by the water. No faces come into focus during the move, no hands, no wounds, no blood; nobody new appears; the tents stay where they stand; only smoke, sparks, dust, light and the river move, and nothing floats on its own.",
+      "kind": "crane-lift"
+    },
+    {
+      "name": "transition-ganga",
+      "after": "ganga",
+      "next": "between",
+      "kind": "weapon-flight",
+      "options": [
+        3,
+        4
+      ],
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v2-panel-3.png",
+      "endFrame": "art/videos/ashvatthama-gem/transitions/end-ganga.png",
+      "motion": "the two weapons blaze up over the river, each within a huge sphere of fire, streaking toward each other as meteors fall and the sky fills with flame",
+      "reason": "Arjuna answers: both weapons blaze with fierce flames, thunder, meteors fall, the earth trembles (10.14.3)",
+      "sfx": "thunder-2",
+      "prompt": "On the bank of the Ganga, Ashvatthama has turned a blade of grass into a celestial weapon; Arjuna answers with his own. Both weapons blaze up with fierce flames, each within a huge sphere of fire; thunder rolls, thousands of meteors fall, the whole sky seems filled with flame and the earth trembles (Mahabharata 10.14.3). The shot opens on the bronze-gold morning sky above the broad river, two huge blazing spheres of white-gold fire rising toward each other from the left and the right. The camera never stops: it rushes forward and down between them as they swell and roar, meteors streaking past, flame filling the sky and reflecting on the water, and it ends exactly on the next painting: seen from low at the water's edge, the two sages standing side by side between the two huge spheres of fire, an old dark-complexioned sage with matted white hair and a long white beard in an ochre dhoti and a lean sage with a white topknot in ivory silk, their robes and hair edged in firelight, hands raised calmly. No face comes into focus until the very end, no hands but the sages' own at the landing, no wounds, no blood; nobody new appears; only fire, meteors, smoke, light and the river move."
+    },
+    {
+      "name": "transition-between",
+      "after": "between",
+      "next": "gem",
+      "options": [
+        3,
+        4
+      ],
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v1-panel-3.png",
+      "endFrame": "art/videos/ashvatthama-gem/transitions/end-between.png",
+      "motion": "low glide along the water: the camera skims the river through the hanging smoke and the two weapons' orange glare reflected on the current, reeds bending in the hot wind, toward the sages' bank; no faces, no figure in focus",
+      "reason": "a breath after the reversal: Arjuna withdraws his weapon and Ashvatthama cannot (10.15.1-10.15.3); the blaze still hangs over the river (the text never says it dies out)",
+      "sfx": "wind-howl",
+      "prompt": "On the bank of the Ganga the sages Vyasa and Narada have stood between two blazing celestial weapons; Arjuna has joined his hands and withdrawn his, but Ashvatthama cannot withdraw his own, and its fire still hangs in the sky over the river. It is the stunned moment after the reversal, before Vyasa turns to him and asks for the gem. The shot opens low over the pale-green river, a huge orange-gold glare from the blaze above burning in the sky and reflected on the current, smoke hanging, embers drifting, tall reeds at the edge bent hard by the hot wind. The camera never stops: it glides fast and low along the water toward the near bank, embers and a few torn leaves blowing past the lens, ripples shining orange; as it glides the glare overhead draws off to one small smouldering red-gold sphere high in the sky, and the camera rises gently onto the sand. It ends exactly on the next painting: the same bank in bronze-gold afternoon, at the left an old sage with a long white beard, white matted hair, a spotted deerskin and ochre dhoti, his right hand raised palm out, a bowed man in a kusha-grass cloth at the centre holding out a red-amber gem in his open palm, a huge bearded man with a black bow lowered at the right, the river flat and bright behind and one small smouldering red sphere in the sky. No faces in focus during the glide, no new figures, no wounds; the fire is never a forest fire on the far shore, it is the weapon's glare in the sky; only fire-light, smoke, embers, leaves, reeds and water move, and nothing floats on its own.",
+      "kind": "smoke-drift"
+    },
+    {
+      "name": "transition-gem",
+      "after": "gem",
+      "next": "oath",
+      "kind": "whip-pan",
+      "options": [
+        5,
+        6
+      ],
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v2-panel-5.png",
+      "endFrame": "art/videos/ashvatthama-gem/transitions/end-gem.png",
+      "motion": "a fast whip-pan across the golden bank, the river a streak of light, swinging from the sages' side to Ashvatthama's",
+      "reason": "he hands over the gem, then turns his weapon on the wombs of the Pandava women (10.15.6-10.15.8): the swoosh to his face",
+      "sfx": "whoosh-2",
+      "prompt": "Ashvatthama has handed over the gem born on his head, the gem that guarded him from weapons, disease and hunger. But he cannot withdraw his weapon, and he turns it on the wombs of the Pandava women (Mahabharata 10.15.6-10.15.8). The shot opens in the blur of a fast whip-pan across the river bank in low golden light, sand, water and trees smeared into streaks, a red-amber glint running through it. The camera never stops: it whips sideways at speed along the bank, the blur tightening as it slows, and it ends exactly on the next painting: two faces in profile facing each other in medium close-up, at the left Ashvatthama, furious, teeth bared, black topknot and short beard, kusha-grass cloth, his arm flung out and his forefinger jabbing, at the right Krishna, calm, deep blue skin, a peacock feather upright in his topknot, yellow silk, and between them one round red-amber sun low over the river. No face comes into focus until the very end, no wounds, no blood; nobody new appears; only the light, the water and the blur move."
+    },
+    {
+      "name": "transition-oath",
+      "after": "oath",
+      "next": "walk",
+      "options": [
+        5,
+        6
+      ],
+      "panel": "art/videos/ashvatthama-gem/transitions/sheet-v1-panel-5.png",
+      "endFrame": "art/videos/ashvatthama-gem/transitions/end-oath.png",
+      "motion": "the camera holds over the Ganga and tilts slowly down from the low sun to the water as the light sinks from gold toward dusk, ripples and drifting embers on the surface, ending looking straight down on the bank; no faces, no figure in focus",
+      "reason": "a breath before the payoff: the oath is sworn (10.16.1), then Krishna's curse (10.16.2); time is not said to pass, so only the light moves",
+      "sfx": "wind-gentle",
+      "prompt": "Krishna has said that Arjuna's grandson Parikshit will still be born, and Ashvatthama, in wrath, has sworn that his weapon will fall on the unborn child. Krishna, calm, is about to answer with his curse: three thousand years of wandering, alone, speaking to no one. This is the held breath before judgement. The shot opens on one large round red-amber sun low over the broad Ganga, a golden path of light on the water, reeds and grass dark at the near bank. The camera never stops: it tilts steadily down from the sun to the river and rises as it goes, the gold light deepening toward dusk, ripples and a few drifting embers shining on the current, the reeds swaying, until it looks steeply down on the water's edge and the pale sandy bank. It ends exactly on the next painting: the bank of the Ganga at dusk seen from high above, pale green water at the left, a small group of tiny figures standing still on the sand at the top left, a narrow dusty track curving across the bank and one lone tiny figure in a grey kusha-grass cloth walking along it with a long shadow, trees at the top right. No faces in focus, no hands, no new figures, nobody moves during the tilt; only light, water, reeds and embers move, and nothing floats on its own.",
+      "kind": "light-passing"
+    }
+  ],
+  "previousSheets": [
+    {
+      "prompt": "One image: a storyboard sheet of six tall 9:16 panels arranged in a grid of 3 columns by 2 rows, separated by thin solid black gutters, with a thin black border; no text, no numbers, no labels, no captions anywhere. Every panel is painted in the exact style of the paintings in Image 1: a richly painted Indian epic illustration, bronze-gold light, warm painterly brushwork with crisp angular strokes, deep shadows, the same palette and texture. Each panel is a wide background view only: landscapes, sky, smoke, water and light; no faces in focus, no hands, no blood, no wounds, no bodies, no weapons held by anyone. Any figure at all is tiny, distant and blurred.\n\nPanel 1 (top left): night over the Pandava war camp from above, as in Image 1's night raid painting: looking down through drifting grey torch smoke and orange sparks onto rows of dark red and indigo silk tent roofs, torches glowing in iron stands between them, deep blue-black sky; the camera has just risen above the tents.\nPanel 2 (top middle): the same night camp seen from higher still, tents small below in torch smoke, and beyond them a dark plain running toward a faint pale river under the first grey-blue light of dawn on the horizon.\nPanel 3 (top right): the bank of the Ganga seen from just above the water's surface: a wide pale-green river reflecting a huge orange-gold glare from two blazing fires off-frame above, hanging smoke and drifting embers over the current, tall reeds at the edge bending in a hot wind, pale sand bank and the sages' bank in the far distance, soft and empty.\nPanel 4 (top middle row right? no: bottom left): low over the same river, the current streaked with orange fire-light and dark smoke, reeds and kusha grass bent hard in the foreground, a far forested shore, embers and leaves flying.\nPanel 5 (bottom middle): sunset over the Ganga: one large round red-amber sun disc low over the broad river, a golden path of light on the water, reeds and grass silhouetted at the bank, a few drifting embers, the far forested shore low and dark.\nPanel 6 (bottom right): the same Ganga at the turn toward dusk, looking down at a steep angle onto the water and the pale sandy bank, ripples gold and violet, flat grey stones and reed tufts at the waterline, a narrow dusty track along the bank, no people.\n\nReading order is left to right, top row then bottom row. Keep each panel a complete, clean painting edge to edge inside its gutters.",
+      "references": [
+        {
+          "image": "art/videos/ashvatthama-gem/scenes-contact.jpg"
+        }
+      ],
+      "file": "art/videos/ashvatthama-gem/transitions/sheet-v1.png",
+      "panelsUsedBy": [
+        "camp",
+        "between",
+        "oath"
+      ]
+    }
+  ],
+  "partL": true
+}

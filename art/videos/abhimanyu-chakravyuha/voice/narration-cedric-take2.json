@@ -1,0 +1,650 @@
+{
+ "about": "One ElevenLabs take of the whole narration (owner, 2026-12-20), made by a Studio narration run and cut into scenes by scripts/voice/tts.py TakeEngine. 'text' must equal the storyboard's narration word for word.",
+ "audio": "narration-cedric-take2.mp3",
+ "text": "He knows the way into the Chakravyuha. Not the way out.\n\nA challenge draws Arjuna away. He will come back too late.\n\nAbhimanyu says his father taught him to break into the array. If danger comes, he cannot come out. Yudhishthira promises to follow.\n\nHe breaks in. Behind him, Jayadratha, by Mahadeva's boon, fills the path and stops every Pandava who follows.\n\nKarna cuts his bow. His horses and charioteers die. Six car-warriors cover one carless boy with arrows.\n\nBoth he and Duhsasana's son fall. Duhsasana's son rises first, and strikes him as he rises.\n\nBoth armies agreed before the war: car-warrior against car-warrior. Arjuna returns and cannot find him. None but the boy could break that array. This is what Arjuna taught him:",
+ "voice_id": "aeRRtStOTA4yfgjsd8Bd",
+ "voiceName": "Cedric - Soothing Midnight Storyteller",
+ "model": "eleven_v4",
+ "settings": "defaults",
+ "durationSec": 54.64,
+ "made": {
+  "date": "2026-12-23",
+  "via": "ElevenLabs MCP creative_generate_speech (Studio narration run)",
+  "flowId": "EaQ6Gs0EZZeDn89zyuGr",
+  "generationId": "3t64HbxlrgpTrNrw8n9F",
+  "credits": 367.5,
+  "usd": 0.07,
+  "studioJob": "my0ilbjp-8b921e",
+  "licence": "ElevenLabs speech, generated 2026-12-23 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+ },
+ "check": {
+  "ok": true,
+  "words": 124,
+  "scriptWords": 124,
+  "order": true,
+  "mismatches": [],
+  "at": "2026-12-23T19:17:52.610Z"
+ },
+ "words": [
+  {
+   "text": "He",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "text": "knows",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "text": "the",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "text": "way",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "text": "into",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "text": "the",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "text": "Chakravyuha.",
+   "start": 1.44,
+   "end": 2.44
+  },
+  {
+   "text": "Not",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "text": "the",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "text": "way",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "text": "out.",
+   "start": 3.28,
+   "end": 3.88
+  },
+  {
+   "text": "A",
+   "start": 4.16,
+   "end": 4.32
+  },
+  {
+   "text": "challenge",
+   "start": 4.4,
+   "end": 4.8
+  },
+  {
+   "text": "draws",
+   "start": 4.88,
+   "end": 5.12
+  },
+  {
+   "text": "Arjuna",
+   "start": 5.2,
+   "end": 5.6
+  },
+  {
+   "text": "away.",
+   "start": 5.8,
+   "end": 6.56
+  },
+  {
+   "text": "He",
+   "start": 6.64,
+   "end": 6.72
+  },
+  {
+   "text": "will",
+   "start": 6.8,
+   "end": 6.96
+  },
+  {
+   "text": "come",
+   "start": 7.08,
+   "end": 7.2
+  },
+  {
+   "text": "back",
+   "start": 7.32,
+   "end": 7.44
+  },
+  {
+   "text": "too",
+   "start": 7.56,
+   "end": 7.68
+  },
+  {
+   "text": "late.",
+   "start": 7.76,
+   "end": 8.64
+  },
+  {
+   "text": "Abhimanyu",
+   "start": 8.72,
+   "end": 9.28
+  },
+  {
+   "text": "says",
+   "start": 9.44,
+   "end": 9.6
+  },
+  {
+   "text": "his",
+   "start": 9.68,
+   "end": 9.84
+  },
+  {
+   "text": "father",
+   "start": 9.92,
+   "end": 10.24
+  },
+  {
+   "text": "taught",
+   "start": 10.32,
+   "end": 10.56
+  },
+  {
+   "text": "him",
+   "start": 10.64,
+   "end": 10.72
+  },
+  {
+   "text": "to",
+   "start": 10.84,
+   "end": 10.96
+  },
+  {
+   "text": "break",
+   "start": 11.08,
+   "end": 11.2
+  },
+  {
+   "text": "into",
+   "start": 11.28,
+   "end": 11.44
+  },
+  {
+   "text": "the",
+   "start": 11.52,
+   "end": 11.6
+  },
+  {
+   "text": "array.",
+   "start": 11.8,
+   "end": 12.48
+  },
+  {
+   "text": "If",
+   "start": 12.56,
+   "end": 12.64
+  },
+  {
+   "text": "danger",
+   "start": 12.72,
+   "end": 13.04
+  },
+  {
+   "text": "comes,",
+   "start": 13.24,
+   "end": 13.76
+  },
+  {
+   "text": "he",
+   "start": 13.88,
+   "end": 14
+  },
+  {
+   "text": "cannot",
+   "start": 14.2,
+   "end": 14.4
+  },
+  {
+   "text": "come",
+   "start": 14.48,
+   "end": 14.56
+  },
+  {
+   "text": "out.",
+   "start": 14.64,
+   "end": 15.16
+  },
+  {
+   "text": "Yudhishthira",
+   "start": 15.44,
+   "end": 16.16
+  },
+  {
+   "text": "promises",
+   "start": 16.28,
+   "end": 16.72
+  },
+  {
+   "text": "to",
+   "start": 16.8,
+   "end": 16.88
+  },
+  {
+   "text": "follow.",
+   "start": 17.08,
+   "end": 17.84
+  },
+  {
+   "text": "He",
+   "start": 17.96,
+   "end": 18.08
+  },
+  {
+   "text": "breaks",
+   "start": 18.2,
+   "end": 18.4
+  },
+  {
+   "text": "in.",
+   "start": 18.48,
+   "end": 19.28
+  },
+  {
+   "text": "Behind",
+   "start": 19.36,
+   "end": 19.76
+  },
+  {
+   "text": "him,",
+   "start": 19.84,
+   "end": 20.32
+  },
+  {
+   "text": "Jayadratha,",
+   "start": 20.4,
+   "end": 21.28
+  },
+  {
+   "text": "by",
+   "start": 21.36,
+   "end": 21.44
+  },
+  {
+   "text": "Mahadeva's",
+   "start": 21.52,
+   "end": 22.16
+  },
+  {
+   "text": "boon,",
+   "start": 22.24,
+   "end": 22.88
+  },
+  {
+   "text": "fills",
+   "start": 22.96,
+   "end": 23.28
+  },
+  {
+   "text": "the",
+   "start": 23.36,
+   "end": 23.44
+  },
+  {
+   "text": "path",
+   "start": 23.64,
+   "end": 23.84
+  },
+  {
+   "text": "and",
+   "start": 23.92,
+   "end": 24
+  },
+  {
+   "text": "stops",
+   "start": 24.24,
+   "end": 24.48
+  },
+  {
+   "text": "every",
+   "start": 24.56,
+   "end": 24.8
+  },
+  {
+   "text": "Pandava",
+   "start": 24.88,
+   "end": 25.36
+  },
+  {
+   "text": "who",
+   "start": 25.44,
+   "end": 25.52
+  },
+  {
+   "text": "follows.",
+   "start": 25.6,
+   "end": 26.56
+  },
+  {
+   "text": "Karna",
+   "start": 26.64,
+   "end": 27.04
+  },
+  {
+   "text": "cuts",
+   "start": 27.12,
+   "end": 27.36
+  },
+  {
+   "text": "his",
+   "start": 27.48,
+   "end": 27.6
+  },
+  {
+   "text": "bow.",
+   "start": 27.76,
+   "end": 28.4
+  },
+  {
+   "text": "His",
+   "start": 28.48,
+   "end": 28.64
+  },
+  {
+   "text": "horses",
+   "start": 28.68,
+   "end": 29.12
+  },
+  {
+   "text": "and",
+   "start": 29.2,
+   "end": 29.28
+  },
+  {
+   "text": "charioteers",
+   "start": 29.36,
+   "end": 30.08
+  },
+  {
+   "text": "die.",
+   "start": 30.16,
+   "end": 31.04
+  },
+  {
+   "text": "Six",
+   "start": 31.12,
+   "end": 31.36
+  },
+  {
+   "text": "car-warriors",
+   "start": 31.44,
+   "end": 32.16
+  },
+  {
+   "text": "cover",
+   "start": 32.24,
+   "end": 32.56
+  },
+  {
+   "text": "one",
+   "start": 32.64,
+   "end": 32.88
+  },
+  {
+   "text": "carless",
+   "start": 32.96,
+   "end": 33.36
+  },
+  {
+   "text": "boy",
+   "start": 33.44,
+   "end": 33.6
+  },
+  {
+   "text": "with",
+   "start": 33.68,
+   "end": 33.84
+  },
+  {
+   "text": "arrows.",
+   "start": 33.92,
+   "end": 34.8
+  },
+  {
+   "text": "Both",
+   "start": 34.88,
+   "end": 35.12
+  },
+  {
+   "text": "he",
+   "start": 35.32,
+   "end": 35.52
+  },
+  {
+   "text": "and",
+   "start": 35.6,
+   "end": 35.76
+  },
+  {
+   "text": "Duhsasana's",
+   "start": 35.84,
+   "end": 36.48
+  },
+  {
+   "text": "son",
+   "start": 36.56,
+   "end": 36.96
+  },
+  {
+   "text": "fall.",
+   "start": 37.16,
+   "end": 37.84
+  },
+  {
+   "text": "Duhsasana's",
+   "start": 37.92,
+   "end": 38.56
+  },
+  {
+   "text": "son",
+   "start": 38.64,
+   "end": 38.88
+  },
+  {
+   "text": "rises",
+   "start": 38.96,
+   "end": 39.36
+  },
+  {
+   "text": "first,",
+   "start": 39.44,
+   "end": 40
+  },
+  {
+   "text": "and",
+   "start": 40.08,
+   "end": 40.24
+  },
+  {
+   "text": "strikes",
+   "start": 40.4,
+   "end": 40.72
+  },
+  {
+   "text": "him",
+   "start": 40.8,
+   "end": 40.88
+  },
+  {
+   "text": "as",
+   "start": 40.96,
+   "end": 41.04
+  },
+  {
+   "text": "he",
+   "start": 41.08,
+   "end": 41.12
+  },
+  {
+   "text": "rises.",
+   "start": 41.2,
+   "end": 42.16
+  },
+  {
+   "text": "Both",
+   "start": 42.32,
+   "end": 42.48
+  },
+  {
+   "text": "armies",
+   "start": 42.56,
+   "end": 42.88
+  },
+  {
+   "text": "agreed",
+   "start": 42.96,
+   "end": 43.36
+  },
+  {
+   "text": "before",
+   "start": 43.52,
+   "end": 43.68
+  },
+  {
+   "text": "the",
+   "start": 43.76,
+   "end": 43.84
+  },
+  {
+   "text": "war:",
+   "start": 43.96,
+   "end": 44.56
+  },
+  {
+   "text": "car-warrior",
+   "start": 44.64,
+   "end": 45.52
+  },
+  {
+   "text": "against",
+   "start": 45.6,
+   "end": 46
+  },
+  {
+   "text": "car-warrior.",
+   "start": 46.12,
+   "end": 47.2
+  },
+  {
+   "text": "Arjuna",
+   "start": 47.28,
+   "end": 47.68
+  },
+  {
+   "text": "returns",
+   "start": 48,
+   "end": 48.32
+  },
+  {
+   "text": "and",
+   "start": 48.44,
+   "end": 48.56
+  },
+  {
+   "text": "cannot",
+   "start": 48.76,
+   "end": 48.96
+  },
+  {
+   "text": "find",
+   "start": 49.08,
+   "end": 49.2
+  },
+  {
+   "text": "him.",
+   "start": 49.28,
+   "end": 50
+  },
+  {
+   "text": "None",
+   "start": 50.12,
+   "end": 50.24
+  },
+  {
+   "text": "but",
+   "start": 50.32,
+   "end": 50.4
+  },
+  {
+   "text": "the",
+   "start": 50.48,
+   "end": 50.64
+  },
+  {
+   "text": "boy",
+   "start": 50.8,
+   "end": 50.96
+  },
+  {
+   "text": "could",
+   "start": 51.04,
+   "end": 51.12
+  },
+  {
+   "text": "break",
+   "start": 51.2,
+   "end": 51.36
+  },
+  {
+   "text": "that",
+   "start": 51.44,
+   "end": 51.6
+  },
+  {
+   "text": "array.",
+   "start": 52.08,
+   "end": 52.64
+  },
+  {
+   "text": "This",
+   "start": 52.84,
+   "end": 53.04
+  },
+  {
+   "text": "is",
+   "start": 53.12,
+   "end": 53.2
+  },
+  {
+   "text": "what",
+   "start": 53.28,
+   "end": 53.36
+  },
+  {
+   "text": "Arjuna",
+   "start": 53.44,
+   "end": 53.84
+  },
+  {
+   "text": "taught",
+   "start": 53.92,
+   "end": 54.16
+  },
+  {
+   "text": "him:",
+   "start": 54.28,
+   "end": 54.72
+  }
+ ]
+}

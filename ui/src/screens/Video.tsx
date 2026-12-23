@@ -45,7 +45,9 @@ function cardsFor(v: any) {
       const shown = openIn(mine) ?? mine[mine.length - 1];
       const label = g.label ?? mine[0].label;
       const part = mine.length > 1 && shown.label !== label ? shown.label : null;
-      return { key: g.key, label, cls: shown.state, st: part ? `${part} · ${stateLabel(shown)}` : stateLabel(shown), title: part ? `${part}: ${shown.detail}` : shown.detail };
+      // the card holding the next step (owner, 2026-12-23): highlighted like its button
+      const nextHere = !!v.nextAction && g.stages.includes(v.nextStage);
+      return { key: g.key, label, cls: `${shown.state}${nextHere ? " next-tab" : ""}`, st: part ? `${part} · ${stateLabel(shown)}` : stateLabel(shown), title: part ? `${part}: ${shown.detail}` : shown.detail };
     }).filter(Boolean) as { key: string; label: string; cls: string; st: string; title: string }[],
   ];
 }

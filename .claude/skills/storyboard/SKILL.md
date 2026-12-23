@@ -80,8 +80,19 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
      character's own item from `art/characters/<name>/wardrobe/wardrobe.json`: their signature pieces (a god's own
      crown or weapon), or something the library lacks; name a new one in kebab-case and the art run makes it. Two
      figures in one painting never wear the same library item (pick another colour). A library name that does
-     not exist is refused by validate-storyboard. Props and armour only where
-     the story and its source have them at that moment (a weapon only in the scene that uses it).
+     not exist is refused by validate-storyboard. Props only where the story and its source have them at that
+     moment (a weapon only in the scene that uses it).
+     **Battle dress (owner, 2026-12-23):** on a battlefield, every warrior who is fighting wears armour (a cuirass
+     at least) even when the passage never mentions it: the sources take armour for granted (Mahabharata: the
+     Pandavas march "encased in their coats of mail" [Ganguli 5.152.2]; Yudhishthira's coat of mail [6.43.2]).
+     Exceptions: the source says the figure took it off or fights without it; a non-combatant (a charioteer who
+     does not fight, like Krishna, a messenger, a sage); and scenes away from the fight (court, camp, after the
+     war). Armour the source names is used as named (Karna's natural armour). No two figures in one painting wear
+     the same armour, and the armour never looks like the main character's (another metal, colour or build: scale,
+     lamellar, plate). A warrior keeps the same armour across the video's battle scenes. Library armour first
+     (`wardrobe_library.mjs find <mythology> cuirass`); a new piece goes on `wardrobe.make` (folder `armour`, basis
+     "design choice; <the line that says warriors wore mail>"). The figure's signature garments (a shawl, a sash)
+     can be worn over the armour.
      A figure left out of `wear` uses their character sheet as it is. Same id = same wear.
    - **`wardrobe.make`: one combined wardrobe sheet per video (owner, 2026-12-19; `docs/prd-combined-wardrobe.md`;
      every plan built from now on).** Write a storyboard-level `"wardrobe": {"make": [...]}`, even when empty
@@ -419,7 +430,19 @@ scenes after a fill run anyway.
      `NEEDS A SOUND: <id>: <what it is>` (it is added to `sfx-sources/library-plan.json` and generated in a chat).
      No gate waits on sounds: I tweak them in the Sounds panel under Studio's Preview card. Wordless human sounds are allowed (owner,
      2026-12-22): wailing, crowds, a battle cry, a gasp, breathing, a baby crying, when the picture or the story has
-     them; never speech or any words, so they never compete with the narration. A kept scene (`keep: true`) keeps its cues as they are. Example:
+     them; never speech or any words, so they never compete with the narration. **Retention sounds (owner,
+     2026-12-22; library category `Retention`):** besides the picture's own sounds, mark the video's four moments, once
+     each and sparingly: (1) the **hook**: one hit at `at: 0` of the first scene (`trailer-hit`, `braam`, `war-drum-hit`,
+     `gong-hit-dark`, `thunder-hit`, `metal-hit`), the version that fits the story's mood; (2) the **reversal** (the
+     turn the script places by the middle; the scene with the `heroMove` when it is the reversal): one sound on its
+     turning word (`braam-dark`, `string-stab`, `impact-slowmo`, `time-stop`, `power-down`, `heartbeat-slam`,
+     `choir-swell` for a divine turn, `choir-dark` for a doom); (3) each **quick transition**: a riser or whoosh on the
+     transition's own `sfx` (`riser-short`, `reverse-hit`, `whoosh-air` / `-fire` / `-cloth` / `-dust` / `-magic` /
+     `-deep` by what fills the frame), never the same family twice in a row; (4) the **loop**: a pull into the
+     first frame at the last scene's last word (`reverse-choir`, `suck-back`, `reverse-cymbal`), so the hook hit lands
+     as the video starts again. `tension-pulse` or `tension-strings` may sit under the hook or the build to the
+     reversal as a bed. These count toward the 4 cues a scene, at 0.4-0.6, and never on a scene without its moment:
+     a hit on every scene numbs the ear. A kept scene (`keep: true`) keeps its cues as they are. Example:
      `storyboards/fimbulwinter.storyboard.json` (wind through scenes 1-6, rockslide on "topple", horn on "blow").
 4. Run `node scripts/validate-storyboard.mjs storyboards/<slug>.storyboard.json` (no `--plan`: every
    planned picture must now be filled) and fix until it passes.

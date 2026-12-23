@@ -261,7 +261,9 @@ export default function Library() {
       {tab === "niches" && <Niches data={data} />}
       {tab === "music" && (
         <div className="col">
-          {data.seriesTune && <SeriesTune niche={niche} s={data.seriesTune} />}
+          {/* series tunes were code-made scores: retired (owner, 2026-12-23); every video's music comes from ElevenLabs */}
+          {data.seriesTune && <div className="panel"><div className="panel-head"><h3>Series tune: {niche}</h3></div>
+            <p className="small muted">Retired: music now comes from ElevenLabs for every video (Sound card, Make the music). The old series tunes stay below for the videos that already use them.</p></div>}
           <div className="panel">
             <h3>Niche tracks</h3>
             {data.music.map((m: any) => {

@@ -410,7 +410,11 @@ export function tuneStyle(n, slug) {
  * plan's first key action beat (autoClimax). Skipped for niches without background music and for
  * videos whose mythology is unknown and not picked.
  */
+export const SCORE_RETIRED = "Code-made scores are retired (owner, 2026-12-23): make the music with ElevenLabs on the Sound card (Music, Make the music).";
 export function makeTune(n, slug, { style = null, key = "auto", apply = true, auto = false, climax = undefined, climaxScenes = undefined } = {}) {
+  // ElevenLabs music only (owner, 2026-12-23): no score is made, by default or on request
+  if (auto) return null;
+  throw new HttpError(410, SCORE_RETIRED);
   if (!niche(n).cfg?.music) return null;
   // a niche with one series tune (music.perVideo false) makes no tune by itself; the owner can still ask for one
   if (auto && niche(n).cfg.music.perVideo === false) return null;
@@ -454,6 +458,8 @@ async function saveUpload(folder, body) {
  * can be picked (owner, 2026-12-19: the Library is shared by all niches); it stays in its own folder. */
 export async function setSeriesTune(n, body) {
   nicheOk(n);
+  // series tunes were code-made scores: retired with them (owner, 2026-12-23)
+  throw new HttpError(410, SCORE_RETIRED);
   const file = String(body?.file ?? "");
   const parts = file.split("/");
   const ok = parts.length === 4 && parts[0] === "niches" && listNiches().includes(parts[1]) && parts[2] === "music" && /^[\w.-]+\.wav$/.test(parts[3]);

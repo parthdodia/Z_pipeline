@@ -105,7 +105,8 @@ def transition_pauses(sb: dict) -> dict:
     """Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md): {scene id: seconds} of pause after the
     scene, where a transition plays. Never after the last scene (the loop stays continuous)."""
     last = sb["scenes"][-1]["id"] if sb.get("scenes") else None
-    return {t["after"]: float(t.get("sec") or 0) for t in sb.get("transitions") or [] if t.get("after") and t["after"] != last and t.get("sec")}
+    # part L (owner, 2026-12-22): a transition "over" the narration adds no pause; only "pause" ones (the default) do
+    return {t["after"]: float(t.get("sec") or 0) for t in sb.get("transitions") or [] if t.get("after") and t["after"] != last and t.get("sec") and t.get("mode") != "over"}
 
 
 def write_length(sb: dict, slug: str, seconds: float, words: int, cfg: dict, transitions_sec: float = 0.0) -> None:
@@ -282,6 +283,11 @@ def main() -> None:
             years_used += [y for y in years if y not in years_used]
             if getattr(engine, "plain_text", False):   # a finished take (elevenlabs-take): cut, not spoken again
                 audio, sr = engine.synthesize(say, cfg["voice"], cfg["speed"], cfg["lang"])
+                # the take is cut in the middle of its own pauses (owner, 2026-12-22: the added air made a felt pause
+                # between scenes): no lead-in or tail of our own, except before the first line and after the last
+                if getattr(engine, "contiguous", False):
+                    lead_s = LEAD_IN if scene is sb["scenes"][0] else 0.0
+                    tail_s = TAIL if scene is sb["scenes"][-1] else 0.0
             elif hasattr(engine, "phonemize"):   # respellings become exact phonemes (one stress per word)
                 ph, used = lexicon.apply_phonemes(say, entries, lambda t: engine.phonemize(t, cfg["lang"]))
                 if ph:

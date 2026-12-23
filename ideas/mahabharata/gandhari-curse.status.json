@@ -373,6 +373,16 @@
       "at": "2026-12-22T04:42:14.437Z",
       "event": "kit approved",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-22T14:31:06.319Z",
+      "event": "marked uploaded 2026-12-22",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-22T14:31:06.399Z",
+      "event": "cleaned up after upload: 45 files, 369 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -389,5 +399,10 @@
   },
   "credits": {
     "spent": 995
+  },
+  "uploaded": {
+    "date": "2026-12-22",
+    "youtube": "https://youtube.com/shorts/ntDcu0st5dA",
+    "instagram": "https://www.instagram.com/reel/DhQKhUeTGYV/"
   }
 }

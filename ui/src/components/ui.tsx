@@ -18,7 +18,13 @@ export function Markdown({ text }: { text: string }) {
 const STATE_LABEL: Record<string, string> = {
   done: "Done", "needs-you": "Needs you", todo: "To do", stale: "Out of date", waiting: "Waiting", skipped: "Skipped",
 };
-export const stateLabel = (s: Stage) => (s.notNeeded ? "Not needed" : s.stale && s.state === "needs-you" ? "Out of date" : STATE_LABEL[s.state]);
+/**
+ * The next step, highlighted (owner, 2026-12-23): " next-step" when this button performs the video's next action
+ * (the board's nextAction, ui/server/board.mjs nextActionFor), else "". Append it to the button's className.
+ */
+export const nextCls = (v: any, ...ids: (string | null | undefined)[]) => (v?.nextAction && ids.includes(v.nextAction) ? " next-step" : "");
+
+export const stateLabel =(s: Stage) => (s.notNeeded ? "Not needed" : s.stale && s.state === "needs-you" ? "Out of date" : STATE_LABEL[s.state]);
 export function StateBadge({ s }: { s: Stage }) {
   const cls = s.state === "done" ? "ok" : s.state === "needs-you" ? (s.stale ? "stale" : "needs") : s.state === "stale" ? "stale" : s.state === "todo" ? "run" : "plain";
   return <span className={`badge ${cls}`}>{stateLabel(s)}</span>;

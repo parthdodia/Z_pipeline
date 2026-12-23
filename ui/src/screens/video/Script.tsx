@@ -2,7 +2,7 @@ import { FixBox, useStartFix } from "../../components/fix";
 import { useState } from "react";
 import { put, fmtSec } from "../../api";
 import { useLive, useJobsFor } from "../../live";
-import { CheckLines, JobInline } from "../../components/ui";
+import { CheckLines, JobInline, nextCls } from "../../components/ui";
 import { ClaudeRun, RequestChanges } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 import { NamesSection } from "./Names";
@@ -146,7 +146,7 @@ function ScriptTabV3({ v, reload, niche, slug }: TabProps) {
             <button onClick={() => run("check-script", { niche, slug })}>Run checks</button>
             {stage.state === "done"
               ? <button disabled={!!busy} onClick={() => call("script", { action: "clear" }, "Script back to draft")}>Back to draft</button>
-              : <button className="primary" disabled={!!busy} onClick={() => call("script", { action: "approve" }, "Script approved")}>{busy ? "Checking…" : "Approve script"}</button>}
+              : <button className={`primary${nextCls(v, "approve-script")}`} disabled={!!busy} onClick={() => call("script", { action: "approve" }, "Script approved")}>{busy ? "Checking…" : "Approve script"}</button>}
           </div>
           <p className="small faint" style={{ marginTop: 8 }}>"This story, in this order, is right." Approve runs check-script first and refuses on errors. Then, without asking: Claude looks up the names on the web (Studio approves every name: the web check's respelling, or as written; change any in Library &gt; Pronunciations) and builds the storyboard plan. The next gate is the scenes.</p>
         </div>

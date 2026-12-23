@@ -144,7 +144,11 @@ def main():
             r["problems"].append(f"opening: the first second does not show painting {t['paintings'][0]}'s pose (difference {opens[k]:.3f}, limit {OPEN_OK})")
         # the landing: against the next take's real opening when it is there, else the landing painting
         target, what = None, None
-        if nxt in heads and heads[nxt] and nxt != k:
+        # part L (owner, 2026-12-22): a chain clip names its exact end frame (the next painting or a transition's panel)
+        endf = ROOT / t["endFrame"] if t.get("endFrame") else None
+        if endf and endf.exists() and not loop and not (nxt in heads and heads[nxt] and nxt != k and not t.get("intoTransition")):
+            target, what = [picture(endf)], f"its end frame {endf.name}"
+        elif nxt in heads and heads[nxt] and nxt != k:
             target, what = heads[nxt], f"take {takes[nxt]['name']}'s opening"
         elif not loop and t.get("lands") and (base / f"scene-{t['lands']}.png").exists():
             target, what = [picture(base / f"scene-{t['lands']}.png")], f"painting {t['lands']}"
@@ -170,7 +174,7 @@ def main():
             r["brightness"] = {"step": round(dl, 3), "ok": dl <= LUMA_WARN}
             if dl > LUMA_WARN:
                 r["warnings"].append(f"brightness: the landing is {'darker' if luma(fa) < luma(fb) else 'brighter'} than {what} by {dl:.2f} (the fade matches it)")
-        if not loop and t["paintings"][-1] in quick_plans:
+        if not loop and t["paintings"][-1] in quick_plans and not t.get("intoTransition"):
             # cut before its bridge into a quick transition: its landing does not show
             r["warnings"] += [f"{x} (not shown: a quick transition follows)" for x in r["problems"] if x.startswith(("landing", "bridge"))]
             r["problems"] = [x for x in r["problems"] if not x.startswith(("landing", "bridge"))]

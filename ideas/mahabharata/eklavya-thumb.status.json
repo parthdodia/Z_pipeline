@@ -64,6 +64,9 @@
       "approvedAt": "2026-12-22T03:38:26.211Z",
       "hash": "sha1:3064b4ef05648e0ba57f77b370033844c2b4c3ab",
       "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-23T14:06:04.777Z"
     }
   },
   "history": [
@@ -296,6 +299,51 @@
       "at": "2026-12-22T03:38:26.213Z",
       "event": "preview approved (music at 0.1)",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-22T06:18:43.971Z",
+      "event": "joins re-timed before the render: the clips, the voice or the join overrides changed since they were last timed",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-22T06:19:24.393Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T06:15:37.040Z",
+      "event": "Claude publish run ok ($0.79), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T06:25:13.075Z",
+      "event": "first comment picked: \"Braver: training alone before a clay teacher, or handing over the thumb he asked for?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T14:06:04.777Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T14:06:25.018Z",
+      "event": "marked uploaded 2026-12-23",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T14:06:25.063Z",
+      "event": "cleaned up after upload: 37 files, 263 MB (previews, renderer assets)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T14:06:25.489Z",
+      "event": "marked uploaded 2026-12-23",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T14:06:25.491Z",
+      "event": "cleaned up after upload: 0 files, 0 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -306,7 +354,8 @@
     "narration": "566ff2b0-f51b-4fad-a3e3-5036c4526e7b",
     "art": "e6b88196-f3d5-482a-b25f-a9f6dc02cd7c",
     "fill": "7878aff5-117a-4b3d-a25b-e366a5eecf2b",
-    "music": "cfcb9ae8-0a9d-4e16-9a5a-7cee25f2b0bc"
+    "music": "cfcb9ae8-0a9d-4e16-9a5a-7cee25f2b0bc",
+    "publish": "1ffa4f98-c686-4f11-a5dd-52f173c274a4"
   },
   "credits": {
     "spent": 649
@@ -316,5 +365,10 @@
       "file": "music-eleven-take2-52s-loop.wav",
       "approvedAt": "2026-12-21T23:22:12.430Z"
     }
+  },
+  "uploaded": {
+    "date": "2026-12-23",
+    "youtube": "https://youtube.com/shorts/8srbyQV95gQ",
+    "instagram": "https://www.instagram.com/p/DhSzMFSOROA/"
   }
 }

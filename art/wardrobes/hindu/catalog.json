@@ -688,6 +688,48 @@
         "krishna/cuirass-bronze-scale"
       ]
     },
+    "cuirass-gold-lamellar": {
+      "folder": "armour",
+      "files": [
+        "armour/cuirass-gold-lamellar.png"
+      ],
+      "description": "Sleeveless cuirass of bright gold-lacquered lamellar plates laced with red cord, small layered gold shoulder guards and a round sun-disc boss on the chest",
+      "basis": "design choice; the Pandavas march 'encased in their coats of mail' [S1 5.152.2] and Yudhishthira wears a coat of mail in battle [S1 6.43.2]; its look is not described (made for Arjuna)",
+      "from": [
+        "video:drona-half-truth/cut-v2/item-03.png"
+      ],
+      "madeFor": "drona-half-truth",
+      "review": "new",
+      "added": "2026-12-23"
+    },
+    "cuirass-iron-riveted": {
+      "folder": "armour",
+      "files": [
+        "armour/cuirass-iron-riveted.png"
+      ],
+      "description": "Heavy sleeveless cuirass of broad dark-brown iron plates with rows of copper rivets, oxblood-leather shoulder straps and side buckles, a wide iron collar, wide arm-holes",
+      "basis": "design choice; the Pandavas march 'encased in their coats of mail' [S1 5.152.2] and Yudhishthira wears a coat of mail in battle [S1 6.43.2]; its look is not described (made for Bhima)",
+      "from": [
+        "video:drona-half-truth/cut-v2/item-02.png"
+      ],
+      "madeFor": "drona-half-truth",
+      "review": "new",
+      "added": "2026-12-23"
+    },
+    "cuirass-silver-lamellar": {
+      "folder": "armour",
+      "files": [
+        "armour/cuirass-silver-lamellar.png"
+      ],
+      "description": "Sleeveless cuirass of small polished pale-silver steel lamellar plates laced with white cord, a plain silver collar and a narrow gold edge, no boss",
+      "basis": "design choice; the Pandavas march 'encased in their coats of mail' [S1 5.152.2] and Yudhishthira wears a coat of mail in battle [S1 6.43.2]; its look is not described (made for Yudhishthira)",
+      "from": [
+        "video:drona-half-truth/cut-v2/item-01.png"
+      ],
+      "madeFor": "drona-half-truth",
+      "review": "new",
+      "added": "2026-12-23"
+    },
     "guard-lizard-skin": {
       "folder": "armour",
       "files": [
@@ -803,6 +845,21 @@
       "from": [
         "ravana/spear-iron"
       ]
+    },
+    "sword-drawn-steel": {
+      "folder": "weapons",
+      "files": [
+        "weapons/sword-drawn-steel.png"
+      ],
+      "description": "A straight double-edged bright steel sword drawn from its scabbard, a plain gold-wrapped grip, a simple gold crossguard and a round gold pommel, laid diagonally, no scabbard",
+      "basis": "[S1 7.193.10] Dhrishtadyumna 'took up a sword'; the library's swords are all scabbarded; the shape is a design choice",
+      "from": [
+        "video:drona-half-truth/cut-v1/item-02.png"
+      ],
+      "madeFor": "drona-half-truth",
+      "review": "approved",
+      "added": "2026-12-23",
+      "reviewedAt": "2026-12-23"
     },
     "sword-indigo-scabbard": {
       "folder": "weapons",

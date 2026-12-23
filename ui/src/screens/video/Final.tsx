@@ -3,7 +3,7 @@ import { ThumbEditor, type Place } from "../../components/thumbEditor";
 import { useEffect, useState } from "react";
 import { api, media, post, put, today } from "../../api";
 import { useLive, useJobsFor } from "../../live";
-import { CopyButton, JobInline } from "../../components/ui";
+import { CopyButton, JobInline, nextCls } from "../../components/ui";
 import { ClaudeRun, RequestChanges } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 
@@ -43,6 +43,7 @@ const THUMB_STYLES: [string, string][] = [
   ["", "Default for this video"],
   ["rune", "Norse rune"], ["rune-doom", "Norse rune, doom"], ["epic", "Indian epic"], ["carved", "Carved (Egyptian, Greek)"],
   ["doom", "Doom"], ["griffy-fire", "Griffy fire (Slavic)"], ["cinzel-gold", "Cinzel gold (Ramayan)"],
+  ["yatra", "Yatra One (clearest at small size)"],
 ];
 const THUMB_PALETTES: [string, string][] = [["", "Default for this niche"], ["gold-silver", "Gold and silver"], ["silver-bronze", "Silver and bronze"]];
 const FIXED_COLOURS = ["griffy-fire", "cinzel-gold"];
@@ -277,7 +278,7 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
             <span className="right row">
               {v.ok.kitOk
                 ? <button disabled={!!busy} onClick={() => call("kit", { action: "clear" }, "Kit approval cleared")}>Clear approval</button>
-                : <button className="primary" disabled={!!busy || !f?.details || (f?.thumbs?.length ?? 0) < 2 || (!!f?.comment && !f.comment.chosen)}
+                : <button className={`primary${nextCls(v, "approve-kit")}`} disabled={!!busy || !f?.details || (f?.thumbs?.length ?? 0) < 2 || (!!f?.comment && !f.comment.chosen)}
                     title={f?.comment && !f.comment.chosen ? "Pick the first comment first" : undefined}
                     onClick={() => call("kit", { action: "approve" }, "Kit approved")}>Approve kit</button>}
             </span>
@@ -354,7 +355,7 @@ function InstagramPublish({ v, niche, slug, onResult }: { v: any; niche: string;
           {!plan.blockers.length && (
             <>
               <div className="small faint">{[...plan.caption].length} characters · {plan.hashtags} hashtags · {plan.file?.split("/").pop()} · posts now</div>
-              <div><button className="primary" disabled={!!running} onClick={publish}>Post to Instagram</button></div>
+              <div><button className={`primary${nextCls(v, "publish")}`} disabled={!!running} onClick={publish}>Post to Instagram</button></div>
             </>
           )}
         </>
@@ -428,7 +429,7 @@ function YoutubePublish({ v, niche, slug, onResult }: { v: any; niche: string; s
                 {opt.schedule && <button className="small" onClick={() => setOpt({ ...opt, schedule: "" })}>No schedule</button>}
                 <label className="small"><input type="checkbox" checked={opt.synthetic} onChange={(e) => setOpt({ ...opt, synthetic: e.target.checked })} /> Altered or synthetic content</label>
               </div>
-              <div><button className="primary" disabled={!!running} onClick={publish}>Publish to YouTube</button></div>
+              <div><button className={`primary${nextCls(v, "publish")}`} disabled={!!running} onClick={publish}>Publish to YouTube</button></div>
             </>
           )}
         </>

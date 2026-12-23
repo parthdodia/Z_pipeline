@@ -1,0 +1,272 @@
+{
+  "checkedAt": "2026-12-23T18:21:13+00:00",
+  "slug": "drona-half-truth",
+  "limits": {
+    "opening": 0.022,
+    "landing": 0.016,
+    "bridge": 0.02,
+    "brightness": 0.1
+  },
+  "ok": true,
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-drona",
+      "file": "art/videos/drona-half-truth/clips/clip-scene-1-hook-drona.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0015,
+        "at": 6.25,
+        "against": "take clip-scene-2-plan's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0429,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.0,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-2-plan",
+      "file": "art/videos/drona-half-truth/clips/clip-scene-2-plan.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0011,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0007,
+        "at": 9.33,
+        "against": "its end frame sheet-v1-panel-1.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0743,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.021,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-3-elephant",
+      "file": "art/videos/drona-half-truth/clips/clip-scene-3-elephant.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0008,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0013,
+        "at": 4.29,
+        "against": "its end frame sheet-v1-panel-2.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0872,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.004,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-4-fights-on",
+      "file": "art/videos/drona-half-truth/clips/clip-scene-4-fights-on.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.001,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0005,
+        "at": 8.0,
+        "against": "its end frame sheet-v1-panel-3.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0713,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.012,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-5-word",
+      "file": "art/videos/drona-half-truth/clips/clip-scene-5-word.mp4",
+      "problems": [],
+      "warnings": [
+        "bridge: no frame clearly fills the frame before the landing (peak 0.012); the join falls back to a matched cut"
+      ],
+      "opening": {
+        "score": 0.0008,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0007,
+        "at": 8.04,
+        "against": "its end frame sheet-v1-panel-4.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0118,
+        "ok": false
+      },
+      "brightness": {
+        "step": 0.004,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-6-weapons",
+      "file": "art/videos/drona-half-truth/clips/clip-scene-6-weapons.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.001,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0007,
+        "at": 8.46,
+        "against": "its end frame sheet-v1-panel-5.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0221,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.021,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-7-garb",
+      "file": "art/videos/drona-half-truth/clips/clip-scene-7-garb.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0013,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0012,
+        "at": 9.58,
+        "against": "take clip-scene-1-hook-drona's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.1075,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.02,
+        "ok": true
+      },
+      "ok": true
+    }
+  ],
+  "transitions": [
+    {
+      "name": "transition-plan",
+      "after": "plan",
+      "file": "art/videos/drona-half-truth/clips/transition-plan.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.001,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0007,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-elephant",
+      "after": "elephant",
+      "file": "art/videos/drona-half-truth/clips/transition-elephant.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0007,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0026,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-fights-on",
+      "after": "fights-on",
+      "file": "art/videos/drona-half-truth/clips/transition-fights-on.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0007,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0016,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-word",
+      "after": "word",
+      "file": "art/videos/drona-half-truth/clips/transition-word.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0012,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0008,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-weapons",
+      "after": "weapons",
+      "file": "art/videos/drona-half-truth/clips/transition-weapons.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0014,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "ok": true
+    }
+  ]
+}

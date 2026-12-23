@@ -81,6 +81,7 @@ class TakeEngine:
 
     name = "elevenlabs-take"
     plain_text = True   # respellings cannot be applied to a finished recording: make_voice passes the plain text
+    contiguous = True   # scenes are cut edge to edge in the take's own pauses: make_voice adds no air of its own
 
     def __init__(self, cfg: dict) -> None:
         import json
@@ -106,6 +107,33 @@ class TakeEngine:
             seg = words[i : i + n]
             self.paras.append((_norm_words(p), seg[0]["start"] / speed, seg[-1]["end"] / speed))
             i += n
+        # the take's word timings can run late by up to half a second (owner, 2026-12-22: a word was cut in two at a
+        # pause in ashvatthama-gem); cut each scene break in the real silence between the paragraphs instead
+        self.breaks = [self._silence_near(self.paras[k][2], self.paras[k + 1][1]) for k in range(len(self.paras) - 1)]
+
+    def _silence_near(self, end: float, start: float):
+        """The real pause between two paragraphs: the longest stretch under -45 dB (at least 0.1 s) within 0.8 s of the
+        stored break; None when there is none (the stored timings are used then)."""
+        fr = max(1, round(0.01 * self.sr))
+        lo, hi = max(0.0, min(end, start) - 0.8), min(len(self.audio) / self.sr, max(end, start) + 0.8)
+        seg = self.audio[round(lo * self.sr) : round(hi * self.sr)]
+        n = len(seg) // fr
+        if n == 0:
+            return None
+        lv = 20 * np.log10(np.sqrt((seg[: n * fr].reshape(n, fr) ** 2).mean(axis=1)) + 1e-9)
+        best, i = None, 0
+        while i < n:
+            if lv[i] < -45:
+                j = i
+                while j < n and lv[j] < -45:
+                    j += 1
+                a, b = lo + i * fr / self.sr, lo + j * fr / self.sr
+                if b - a >= 0.1 and (best is None or b - a > best[1] - best[0]):
+                    best = (a, b)
+                i = j
+            else:
+                i += 1
+        return best
 
     def _load(self, path: Path, speed: float) -> tuple[np.ndarray, int]:
         import subprocess
@@ -135,7 +163,22 @@ class TakeEngine:
                 next_start = self.paras[k + 1][1] if k + 1 < len(self.paras) else len(self.audio) / self.sr
                 a = max(prev_end + (start - prev_end) / 2, start - 0.08, 0.0)
                 b = min(end + (next_start - end) / 2, end + 0.3)
-                return self.audio[round(a * self.sr) : round(b * self.sr)].copy(), self.sr
+                # in the middle of the real silence, so the scenes join with exactly the narrator's own pause
+                # (make_voice adds no lead-in or tail of its own for a contiguous take)
+                gb = self.breaks[k - 1] if k else None
+                ga = self.breaks[k] if k + 1 < len(self.paras) else None
+                if gb:
+                    a = (gb[0] + gb[1]) / 2
+                if ga:
+                    b = (ga[0] + ga[1]) / 2
+                clip = self.audio[round(a * self.sr) : round(b * self.sr)].copy()
+                # 10 ms fades: no click where the take is cut
+                f = min(len(clip) // 2, round(0.01 * self.sr))
+                if f:
+                    ramp = np.linspace(0.0, 1.0, f, dtype=np.float32)
+                    clip[:f] *= ramp
+                    clip[-f:] *= ramp[::-1]
+                return clip, self.sr
         raise SystemExit(f'This narration is not in the take (the script changed? make a new take): "{text[:80]}"')
 
 

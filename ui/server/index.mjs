@@ -10,7 +10,9 @@ import { handleApi, serveMedia } from "./router.mjs";
 import { startWatcher } from "./watcher.mjs";
 import { broadcast, clientCount } from "./events.mjs";
 import { setOnFinish, setBeforeEnqueue, enqueue, jobsFor, failedCount, readLog, markRecovered } from "./jobs.mjs";
+import { healRender, afterHealRun, afterHealedRender } from "./renderDoctor.mjs";
 import { joinsBeforeRender, markJoined, checkAfterTakes, afterTakeCheck, checkAfterPreview, afterCutCheck } from "./joins.mjs";
+import { musicFitAfterVoice, musicFitBeforeRender, afterMusicFit } from "./musicfit.mjs";
 import { needsYouTotal } from "./board.mjs";
 import { getSettings } from "./settings.mjs";
 import { afterClaude } from "./claude.mjs";
@@ -151,7 +153,11 @@ function rescueRender(job) {
 }
 
 // seamless joins (owner, 2026-12-21; docs/seamless-joins.md): a preview or final render re-times stale joins first
-setBeforeEnqueue((command, args, c, enq) => joinsBeforeRender(command, args, c ?? ctx, enq));
+// music loops (owner, 2026-12-22): a loop that no longer fits the video's length is remade first (ui/server/musicfit.mjs)
+setBeforeEnqueue((command, args, c, enq) => {
+  joinsBeforeRender(command, args, c ?? ctx, enq);
+  try { musicFitBeforeRender(command, args, c ?? ctx, enq); } catch (e) { console.error("music fit before render:", e.message); }
+});
 
 /** PRD part J: a planned transition whose clip exists but whose storyboard entry has no src yet -> transitions-apply. */
 function transitionsAfterFill(job, ctx) {
@@ -167,14 +173,24 @@ function transitionsAfterFill(job, ctx) {
 setOnFinish((job) => {
   // seamless joins: remember what the joins were timed for; check takes after a take run and every preview after it
   // renders; a join that pops gets the longest fade and one new render (ui/server/joins.mjs)
-  for (const step of [() => markJoined(job), () => checkAfterTakes(job, ctx, enqueue), () => afterTakeCheck(job), () => checkAfterPreview(job, ctx, enqueue), () => afterCutCheck(job, ctx, enqueue)]) {
+  for (const step of [() => markJoined(job), () => checkAfterTakes(job, ctx, enqueue), () => afterTakeCheck(job), () => checkAfterPreview(job, ctx, enqueue), () => afterCutCheck(job, ctx, enqueue),
+    () => musicFitAfterVoice(job, ctx, enqueue), () => afterMusicFit(job)]) {
     try { step(); } catch (e) { console.error("seamless joins:", e.message); }
   }
   if ((job.command === "preview" || job.command === "final") && job.state === "failed" && rescueRender(job)) return;
+  // the render doctor (owner, 2026-12-22): known causes are fixed and rendered again by themselves; anything else starts
+  // a fix run whose code change waits for the owner's Apply (ui/server/renderDoctor.mjs)
+  if ((job.command === "preview" || job.command === "final") && job.state === "failed") {
+    let took = false;
+    try { took = healRender(job, ctx, enqueue, alert); } catch (e) { console.error("render doctor:", e.message); }
+    if (took) { broadcast("files", { paths: [], reason: `job ${job.id}` }); refreshNeeds("job"); return; }
+  }
+  try { afterHealedRender(job, alert); } catch (e) { console.error("render doctor:", e.message); }
   if (job.command === "music" && job.state === "ok") { try { afterTune(job); } catch (e) { console.error("after tune:", e.message); } }
   // v3.1: after a length measurement, the default loop score at that length
   if (job.command === "measure") { try { afterMeasure(job); } catch (e) { console.error("after measure:", e.message); } }
   if (job.command === "claude") { try { afterClaude(job); } catch (e) { console.error("after Claude run:", e.message); } }
+  if (job.command === "claude") { try { afterHealRun(job, alert); } catch (e) { console.error("render doctor:", e.message); } }
   // "Get more ideas" has no video (afterClaude needs one): only its cost goes in the ledger
   if (job.command === "ideas") { try { recordJob(job); } catch (e) { console.error("credit ledger:", e.message); } }
   // a web check of the names: high-confidence suggestions are approved by default (the owner's choice)
@@ -191,6 +207,10 @@ setOnFinish((job) => {
   if (job.command === "claude" && job.args?.stage === "fill" && job.state === "ok") { try { transitionsAfterFill(job, ctx); } catch (e) { console.error("transitions after fill:", e.message); } }
   // quick transitions (docs/prd-quick-transitions.md): once added, the voice is re-timed with their pauses; its own
   // hook then re-times the joins
+  // the transitions storyboard (PRD part K): a join switched -> the length is measured again (free: the recorded take is cut again)
+  // part L: the storyboard run may have moved transitions or made pauses: measure again
+  if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "transitions" && job.state === "ok") { try { enqueue("measure", { slug: job.args.slug }, ctx); } catch (e) { if (!/^Already/.test(e.message)) console.error("measure after transitions run:", e.message); } }
+  if (job.command === "transitions-handover" && job.state === "ok") { try { enqueue("measure", { slug: job.args.slug }, ctx); } catch (e) { if (!/^Already/.test(e.message)) console.error("measure after handover:", e.message); } }
   if (job.command === "transitions-apply" && job.state === "ok") { try { enqueue("voice", { slug: job.args.slug }, ctx); } catch (e) { console.error("voice after transitions:", e.message); } }
   // joins are checked after every voice run of a video with camera-led takes (owner, 2026-12-21)
   if (job.command === "voice" || (job.command === "claude" && job.args?.stage === "fill")) { try { joinsAfterVoice(job, ctx); } catch (e) { console.error("joins after voice:", e.message); } }

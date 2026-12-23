@@ -1,0 +1,641 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Drona's End: Yudhishthira's Half-Truth",
+    "slug": "drona-half-truth",
+    "niche": "mahabharata",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": "assets/drona-half-truth/music-eleven-take1-57s-loop.wav",
+    "tts": {
+      "engine": "elevenlabs-take",
+      "voice": "aeRRtStOTA4yfgjsd8Bd",
+      "voiceName": "Cedric K (ElevenLabs)",
+      "model": "eleven_v4",
+      "speed": 1.05,
+      "lang": "en-gb",
+      "align": "whisper",
+      "take": "art/videos/drona-half-truth/voice/narration-cedric-take2.json"
+    },
+    "musicLoop": true
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Drona asks the one man, he believes would never lie.",
+      "durationSec": 4.3,
+      "source": "P1 (hook): Drona asks Yudhishthira, and no one else, whether his son is dead; he believes Yudhishthira would never lie, not even for the three worlds — [S1 7.191.10]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/drona-half-truth/clip-scene-1-hook-drona.mp4",
+        "clipSec": 6.542,
+        "fit": "stretch",
+        "endSrc": "assets/drona-half-truth/scene-2-plan.png",
+        "lead": {
+          "src": "assets/drona-half-truth/scene-1-hook-drona.png",
+          "depth": "assets/drona-half-truth/scene-1-hook-drona.depth.png",
+          "dolly": {
+            "x": 0.45,
+            "y": 0.27
+          }
+        },
+        "seam": 3.933,
+        "sfx": [
+          {
+            "sound": "drum-hit",
+            "at": 0,
+            "volume": 0.55
+          },
+          {
+            "sound": "battle",
+            "volume": 0.2
+          }
+        ],
+        "hook": "ASHVATTHAMA IS DEAD. ELEPHANT.",
+        "snap": {
+          "word": "asks",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-drona",
+          "brief": "Bronze-gold afternoon on the plain of Kurukshetra, a dust-hazed battlefield far behind in soft focus (hindu/kurukshetra). The opener (a face, close): Drona's face fills the upper two-thirds of the frame in three-quarter view, eyes fixed on something off to the right (the Pandava line, where Yudhishthira stands), mouth open mid-question, brows drawn: an old man of five and eighty, dark-complexioned, white locks hanging down to his ears, a short white beard (the text gives the age, the dark complexion and the white locks, 7.193.15; the beard is a design choice), deep lines at the eyes, the eyes bright and wet with grief ('burning with grief and exceedingly afflicted', 7.191.10). One hand rises a little at the edge of the frame, open, palm up, as he asks. A bronze-scale cuirass at the shoulder with the white sacred thread across it. Wind lifts the white locks; dust drifts across the light. Behind him, blurred, the gilded rail of his golden car (7.191.3). The middle band below the chin (neck, cuirass and drifting dust) stays clear for the screen hook 'ASHVATTHAMA IS DEAD. ELEPHANT.'; the bottom fifth holds only cuirass edge and dust. Fact: Drona enquires of Yudhishthira alone whether his son is dead, because he firmly believes Yudhishthira would never speak an untruth, even for the sovereignty of the three worlds [S1 7.191.10]. Flags: Drona's existing character sheet (made for eklavya-thumb) is a man of about 60 with black-streaked hair and warm pale-brown skin; the text's Drona is 85, dark-complexioned, white-haired, so this painting ages the same face; the owner may want the sheet edited. Design choices: his face, beard, armour, the raised hand, the light. Object rule: nothing is held; only hair, dust, cloth and the thread move.",
+          "figures": [
+            "Drona"
+          ],
+          "wear": {
+            "Drona": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-cream-cotton",
+              "hindu/sacred-thread"
+            ]
+          },
+          "clip": true,
+          "opener": "face",
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the camera drifts forward past his shoulder as battle dust and arrow-smoke sweep across the lens until they fill the whole frame",
+            "to": "Painting 2 opens inside the same thick dust, large in the foreground, parting on Yudhishthira's chariot and Krishna beside it"
+          },
+          "animate": "Drona breathes hard, white locks lifting in the wind, his open hand trembling a little; dust and smoke drift across his face, the gilded car rail glints behind him. The camera glides brisk forward past his shoulder as the drifting dust thickens and fills the frame, then parts onto the Pandava line (painting 2). One continuous shot.",
+          "move": "push",
+          "location": "hindu/kurukshetra",
+          "handover": "continuous",
+          "handoverReason": "the question and the answer are one moment: the dust that crosses his face parts onto the man he asked"
+        },
+        "blend": 0.5
+      }
+    },
+    {
+      "id": "plan",
+      "narration": "Yudhishthira's answer holds one word he says indistinctly. Krishna's plan: tell Drona his son Ashvatthama is slain, and he will stop fighting.",
+      "durationSec": 8.9,
+      "source": "P2 (re-hook): the word is said indistinctly [S1 7.191.13]; Krishna's plan: if Ashvatthama falls Drona will stop fighting, so let someone tell him he is slain — [S1 7.191.3-7.191.4]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/drona-half-truth/clip-scene-2-plan.mp4",
+        "clipSec": 9.375,
+        "fit": "stretch",
+        "endSrc": "assets/drona-half-truth/scene-3-elephant.png",
+        "lead": {
+          "src": "assets/drona-half-truth/scene-2-plan.png",
+          "depth": "assets/drona-half-truth/scene-2-plan.depth.png",
+          "dolly": {
+            "x": 0.52,
+            "y": 0.22
+          }
+        },
+        "seam": 9.325,
+        "sfx": [
+          {
+            "sound": "wind",
+            "volume": 0.2
+          },
+          {
+            "sound": "cloth-rustle",
+            "word": "tell",
+            "volume": 0.35
+          }
+        ],
+        "title": "YUDHISHTHIRA",
+        "caption": "KNOWN FOR HIS TRUTH",
+        "snap": {
+          "word": "indistinctly",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-plan",
+          "brief": "Bronze-gold afternoon, the front of the Pandava line on Kurukshetra (hindu/kurukshetra), at the moment Krishna urges the plan on Yudhishthira (7.191.3-7.191.4, 7.191.11, 7.191.13). Two-person composition for a short arc: at the centre-left Yudhishthira stands upright in his chariot, a lean man of about fifty, light-brown skin, a thin black moustache and clean chin, long black hair knotted at the nape with a white silk band, white silk dhoti and a deep forest-green silk shawl, no crown; his face is troubled and torn, lips pressed shut ('accepted it only with great difficulty', 7.191.4), one hand gripping the chariot rail, the other half-raised to his chest. The chariot's wheel hangs just clear of the dust: a thin visible gap of light under its rim, a hand's breadth ('four fingers', 7.191.13), so the viewer can see it later touch the earth. At the right Krishna stands on the ground beside the car, tall, deep blue skin, clean-shaven, black topknot with an upright peacock feather, yellow silk dhoti and upper cloth, leaning toward Yudhishthira, urging, his left hand open and pointing across the field to a tiny golden car far off in the dust (Drona, 7.191.3); no weapon in his hands. Thick battle dust and smoke fill the foreground, large and parting (the match from painting 1). Behind them, soft, rows of Pandava spearmen and banners. Faces above the bottom fifth, which holds only dust and trampled grass; the top fifth stays hazy sky for the label. Fact: Krishna says Drona cannot be beaten by force but will stop fighting if Ashvatthama falls, so let someone tell him he is slain [S1 7.191.3-7.191.4]; Yudhishthira accepts only with great difficulty [S1 7.191.4]; his car stays four fingers above the earth until he speaks the untruth [S1 7.191.13]. Flags: the text has Krishna speak the plan to Arjuna (7.191.3) and urge Yudhishthira later (7.191.11-7.191.13); this painting joins the two beats in one place for the beat's one image; Krishna's feather is later tradition (style sheet), a design choice; Arjuna's refusal and Bhima's urging are not shown. Design choices: Yudhishthira's face, age, moustache and dress, the wheel's gap, the framing. Object rule: nothing leaves anyone's hands; only dust, smoke, cloth, feather, hair and banners move.",
+          "figures": [
+            "Yudhishthira",
+            "Krishna"
+          ],
+          "wear": {
+            "Yudhishthira": [
+              "hindu/dhoti-white-silk",
+              "hindu/shawl-green-silk"
+            ],
+            "Krishna": [
+              "peacock-feather",
+              "hindu/dhoti-yellow-silk",
+              "hindu/upper-cloth-yellow-silk"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "cloth",
+            "from": "Krishna's yellow silk upper cloth sweeps across the lens as he points, its gold weave filling the whole frame",
+            "to": "Painting 3 opens wide on the Pandava ranks, the red-and-gold war cloth on the fallen elephant the brightest colour in the frame"
+          },
+          "animate": "Krishna leans in urgently, pointing across the field, cloth and feather streaming; Yudhishthira grips the rail, breathing hard, his hand pressed to his chest; dust rolls, banners snap, spearmen shift behind. The camera arcs about 40 degrees around the two of them, then whips across the Pandava line (the transition). One continuous shot.",
+          "move": "short-arc",
+          "location": "hindu/kurukshetra",
+          "handover": "quick",
+          "handoverReason": "a jump to an action beat the source gives: Bhima slays the elephant (7.191.4), a whip-pan from the council to him"
+        },
+        "blend": 0.5
+      }
+    },
+    {
+      "id": "elephant",
+      "narration": "Bhima kills an elephant named Ashvatthama. He shouts at Drona that Ashvatthama is slain.",
+      "durationSec": 5.8,
+      "source": "P3: Bhima slays with a mace a huge elephant named Ashvatthama, of the Malava chief Indravarman, then shouts at Drona that Ashvatthama is slain — [S1 7.191.4]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/drona-half-truth/clip-scene-3-elephant.mp4",
+        "clipSec": 5.042,
+        "fit": "stretch",
+        "endSrc": "assets/drona-half-truth/scene-4-fights-on.png",
+        "lead": {
+          "src": "assets/drona-half-truth/scene-3-elephant.png",
+          "depth": "assets/drona-half-truth/scene-3-elephant.depth.png",
+          "dolly": {
+            "x": 0.33,
+            "y": 0.24
+          }
+        },
+        "seam": 4.158,
+        "sfx": [
+          {
+            "sound": "battle-2",
+            "volume": 0.2
+          },
+          {
+            "sound": "mace-hit",
+            "word": "kills",
+            "volume": 0.55
+          },
+          {
+            "sound": "battle-cry",
+            "word": "shouts",
+            "volume": 0.3
+          }
+        ],
+        "title": "ASHVATTHAMA",
+        "caption": "THE ELEPHANT",
+        "snap": {
+          "word": "kills",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-elephant",
+          "brief": "Bronze-gold afternoon on Kurukshetra (hindu/kurukshetra), the moment Bhima has slain the elephant and calls out (7.191.4). A wide, slightly high view across the Pandava ranks, composed for a crane-down: the dusty plain readable, the Pandava line at the left, a tiny golden car on a rise far at the right (Drona's), and Bhima in the lower middle, large enough to read his face and raised arms. Bhima: huge and massively built, ruddy reddish-brown skin, thick wavy black hair loose to the shoulders, a full bushy black beard, rust-red dhoti and iron-studded belt, both hands lifting a heavy iron mace high above his head, mouth wide open, shouting across the field toward the golden car, though his eyes slide aside from it ('with some bashfulness', 7.191.4). At his feet the huge elephant of the Malavas' chief Indravarman, of the Pandavas' own army (7.191.4): a vast grey war elephant sunk to its knees in the dust, tusks tipped in brass, a red-and-gold war cloth on its back, the brightest colour in the frame (the match from painting 2's cloth), its painted forehead down, its eyes closed; no wound, no blood (violence by its moment, not its wound). Behind them Pandava footmen and a few horsemen stop and look. Dust kicked up around the beast. At the far right the lone golden car, small, with a white-haired figure standing in it. Faces above the bottom fifth, which holds only dust and a fallen banner; the top fifth stays pale sky for the label. Fact: Bhima slays with a mace a terrible huge elephant named Ashvatthama, of the Malava chief Indravarman, of his own army; then goes to Drona and exclaims aloud that Ashvatthama is slain [S1 7.191.4]; the text says he spoke an untruth 'keeping the true fact within his mind' [S1 7.191.4]. Flags: the elephant's colour and trappings are not stated (design choices); the text's 'bashfulness' is a small look in a shouting face, a design choice. Object rule: the mace stays in Bhima's hands; the elephant stays still; only dust, hair, cloth, banners and onlookers move.",
+          "figures": [
+            "Bhima"
+          ],
+          "wear": {
+            "Bhima": [
+              "hindu/dhoti-rust-red",
+              "hindu/belt-iron-studded",
+              "mace-iron-gada"
+            ]
+          },
+          "clip": true,
+          "transition": "doorway",
+          "bridge": {
+            "kind": "swing",
+            "from": "Bhima's raised iron mace swings across the lens like a wipe, the dark haft and iron head filling the whole frame, and clears",
+            "to": "Painting 4 opens with Drona's drawn bow arm and taut bowstring large across the left foreground, his face behind it"
+          },
+          "animate": "Bhima roars, mace lifted, hair and beard whipping; the great elephant settles slowly into the dust, its war cloth falling over its side; footmen shout and point, dust and banners stream. The camera cranes down brisk from the high view to Bhima, then his mace swings across the lens and wipes onto Drona's drawn bow (painting 4). One continuous shot.",
+          "move": "crane-down",
+          "location": "hindu/kurukshetra",
+          "handover": "quick",
+          "handoverReason": "the shout crosses the field to the man it is meant for: the camera changes place from the elephant to the golden car of Drona, 7.191.4-7.191.5"
+        }
+      }
+    },
+    {
+      "id": "fights-on",
+      "narration": "Drona's limbs seem to dissolve. He remembers his son's prowess and decides the news is false. He fights on.",
+      "durationSec": 8.1,
+      "source": "P4 (reversal): his limbs seem to dissolve; remembering his son's prowess he decides the news is false and fights on, covering Dhrishtadyumna with arrows — [S1 7.191.5-7.191.6]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/drona-half-truth/clip-scene-4-fights-on.mp4",
+        "clipSec": 8.042,
+        "fit": "stretch",
+        "endSrc": "assets/drona-half-truth/scene-5-word.png",
+        "lead": {
+          "src": "assets/drona-half-truth/scene-4-fights-on.png",
+          "depth": "assets/drona-half-truth/scene-4-fights-on.depth.png",
+          "dolly": {
+            "x": 0.44,
+            "y": 0.16
+          }
+        },
+        "seam": 7.992,
+        "sfx": [
+          {
+            "sound": "battle-close",
+            "volume": 0.2
+          },
+          {
+            "sound": "time-slow-2",
+            "word": "dissolve",
+            "volume": 0.4
+          },
+          {
+            "sound": "boom",
+            "word": "fights",
+            "volume": 0.5
+          },
+          {
+            "sound": "arrow-release",
+            "word": "fights",
+            "at": 0.35,
+            "volume": 0.4
+          }
+        ],
+        "snap": {
+          "word": "fights",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-fights-on",
+          "brief": "Bronze-gold, Kurukshetra (hindu/kurukshetra), the reversal (7.191.5). Seen from low: the camera near the ground at wheel level, medium-wide, looking up at Drona standing in his golden car, composed for a low-angle push (the video's hero move). It opens with Drona's drawn bow arm and the taut bowstring large across the left foreground, his face behind it (the match from painting 3's swing). Drona: eighty-five, dark-complexioned, white locks flying to his ears, short white beard, bronze-scale cuirass, cream dhoti, the white sacred thread; the sag of the news is gone, his shoulders squared, the jaw hard, the eyes cleared and fierce, the grief behind them: a great ash-wood bow drawn to his ear (the text has him rush upon Dhrishtadyumna with a thousand shafts, 7.191.5). One white-knuckled hand grips the gilded car rail where the news had struck him. At the far left, small, Dhrishtadyumna's car with its driver, he in black scale armour with his bow raised, and between the two cars a hail of thin kanka-feathered arrows streaking across the dust in the golden light (the Panchalas' shafts answer, 7.191.5). Behind Drona the gilded car and a smear of dark sky. No bodies, no wounds, no blood. Faces above the bottom fifth, which holds only the car's gilded panel, wheel and dust; the top fifth stays dust-lit sky. Fact: Drona's limbs seem to dissolve like sand in water at Bhima's words, but remembering his son's prowess he decides the news is false and fights on, rushing on the son of Prishata [S1 7.191.5]. Flags: the script says his limbs 'didn't seem to dissolve'; the text says they seemed to (7.191.5); the painting shows him after it, recovered, which fits both. The Brahma weapon he then invokes (7.191.6) is left out. Design choices: his face, the framing, the arrows' number. Object rule: the bow stays in his hands; only arrows in flight, hair, dust and cloth move.",
+          "figures": [
+            "Drona",
+            "Dhrishtadyumna"
+          ],
+          "wear": {
+            "Drona": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-cream-cotton",
+              "hindu/sacred-thread",
+              "hindu/bow-ash-wood"
+            ],
+            "Dhrishtadyumna": [
+              "hindu/cuirass-black-scale",
+              "hindu/dhoti-crimson",
+              "hindu/bow-black-horn"
+            ]
+          },
+          "clip": true,
+          "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "the camera pushes up and in on Drona's eye until the hard, cleared eye fills the whole frame",
+            "to": "Painting 5 opens close on Yudhishthira's face, large in the upper third of the frame, eyes lowered, his hand rising to his mouth"
+          },
+          "animate": "Drona draws and looses, white locks streaming, his chest heaving; arrows stream across the dust, Dhrishtadyumna's car veers, dust, sparks and banners whip. From low, the camera pushes up the gilded car to his eye until it fills the frame, then opens on Yudhishthira's face (painting 5). One continuous shot.",
+          "move": "low-angle-push",
+          "heroMove": true,
+          "location": "hindu/kurukshetra",
+          "handover": "quick",
+          "handoverReason": "the reversal: Drona fights on with a hail of shafts, 7.191.5; the arrows carry the eye across the field to the man he will ask, and one lies fallen in the next painting"
+        }
+      }
+    },
+    {
+      "id": "word",
+      "narration": "Then Yudhishthira says Ashvatthama is dead, quietly adding: the elephant. His chariot, always four fingers above the ground, touches the earth.",
+      "durationSec": 8.1,
+      "source": "P5: Yudhishthira says distinctly that Ashvatthama is dead and adds 'elephant' indistinctly; his chariot, until then four fingers above the earth, now touches it — [S1 7.191.13]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/drona-half-truth/clip-scene-5-word.mp4",
+        "clipSec": 9.375,
+        "fit": "stretch",
+        "endSrc": "assets/drona-half-truth/scene-6-weapons.png",
+        "lead": {
+          "src": "assets/drona-half-truth/scene-5-word.png",
+          "depth": "assets/drona-half-truth/scene-5-word.depth.png",
+          "dolly": {
+            "x": 0.33,
+            "y": 0.15
+          }
+        },
+        "seam": 7.325,
+        "sfx": [
+          {
+            "sound": "heartbeat-2",
+            "volume": 0.2
+          },
+          {
+            "sound": "sub-drop-2",
+            "word": "touches",
+            "volume": 0.5
+          }
+        ],
+        "snap": {
+          "word": "touches",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-word",
+          "brief": "Bronze-gold, Kurukshetra (hindu/kurukshetra), the lie (7.191.13). Medium shot at eye level, composed for a pull-back from a close object: Yudhishthira's face large in the upper third of the frame (the match from painting 4's eye), a lean man of about fifty, light-brown skin, thin black moustache and clean chin, long black hair knotted with a white silk band, eyes lowered and ashamed, one hand rising to cover his mouth as the last word leaves it (the text has the word 'elephant' said indistinctly, 7.191.13); his other hand grips the chariot rail. He stands in his chariot in a white silk dhoti and a deep forest-green silk shawl. Below him in the lower middle band the great iron-rimmed wheel of his chariot now rests on the earth, its rim sunk into the dust with no gap of light beneath it, a small ring of dust springing up around it; the wheel is the nearest object. Far at the right across the field Drona's golden car stands halted, its horses reined to a standstill, a small white-haired figure in it turned toward him, dust settling around it. Faces above the bottom fifth, which holds only dust and a fallen arrow; the top fifth stays dust-lit sky. Fact: Yudhishthira distinctly says that Ashvatthama is dead, adding indistinctly the word 'elephant'; before this his car had stayed four fingers' breadth above the earth, after it his vehicle and animals touched the earth [S1 7.191.13]. Flags: the script says 'Drona's chariot ... comes to a halt'; in the text it is Yudhishthira's car that touches the earth, and the text does not say Drona's car stops; the painting shows Yudhishthira's wheel touching and Drona's car at rest in the distance, which supports both lines; Krishna's and Bhima's urging (7.191.11-7.191.13) is not shown. Design choices: the faces, the hand at the mouth, the dust ring. Object rule: the wheel stays in the dust; only dust, cloth, hair and banners move.",
+          "figures": [
+            "Yudhishthira",
+            "Drona"
+          ],
+          "wear": {
+            "Yudhishthira": [
+              "hindu/dhoti-white-silk",
+              "hindu/shawl-green-silk"
+            ],
+            "Drona": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-cream-cotton",
+              "hindu/sacred-thread"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the camera pulls back through the settling dust and arrow-smoke until a grey haze fills the whole frame",
+            "to": "Painting 6 opens inside the same haze, parting on Drona's golden car with its great gilded wheel large in the left foreground"
+          },
+          "animate": "Yudhishthira's hand rises to his mouth, his shoulders sink, the green shawl stirs; the wheel settles into the dust and a ring of dust springs up; in the distance Drona's horses stop, dust settles, a banner droops. The camera pulls back brisk from the wheel and his face to the whole field, Drona's halted car small in it. One continuous shot.",
+          "move": "pull-back",
+          "location": "hindu/kurukshetra",
+          "handover": "quick",
+          "handoverReason": "the lie is spoken; the next beat is Drona laying down his weapons (7.193.9-7.193.10), a push through the settling battle smoke to his car"
+        }
+      }
+    },
+    {
+      "id": "weapons",
+      "narration": "Drona lays down his weapons in grief. Arjuna cries: bring guru Drona alive. But Dhrishtadyumna cuts Drona's head off fulfilling his destiny.",
+      "durationSec": 8.9,
+      "source": "P6 (payoff): Drona lays aside his weapons and calls aloud his son's name; Arjuna cries out to bring the preceptor alive; Dhrishtadyumna cuts off his head — [S1 7.193.9-7.193.10, 7.193.14-7.193.15]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/drona-half-truth/clip-scene-6-weapons.mp4",
+        "clipSec": 9.375,
+        "fit": "stretch",
+        "endSrc": "assets/drona-half-truth/scene-7-garb.png",
+        "lead": {
+          "src": "assets/drona-half-truth/scene-6-weapons.png",
+          "depth": "assets/drona-half-truth/scene-6-weapons.depth.png",
+          "dolly": {
+            "x": 0.16,
+            "y": 0.32
+          }
+        },
+        "seam": 8.283,
+        "sfx": [
+          {
+            "sound": "battle-4",
+            "volume": 0.15
+          },
+          {
+            "sound": "armor-clank-2",
+            "word": "weapons",
+            "volume": 0.4
+          },
+          {
+            "sound": "battle-cry-3",
+            "word": "cries",
+            "volume": 0.3
+          },
+          {
+            "sound": "sword-slash-3",
+            "word": "cuts",
+            "volume": 0.5
+          }
+        ],
+        "title": "DHRISHTADYUMNA",
+        "caption": "BORN TO SLAY DRONA",
+        "snap": {
+          "word": "cuts",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-weapons",
+          "brief": "Bronze-gold, Kurukshetra (hindu/kurukshetra), the payoff by its moment, not its wound (7.193.10, 7.193.14-7.193.15). Medium-wide, camera near eye level, composed for a short arc (a confrontation across the frame). At the left Drona sits cross-legged on the terrace of his golden car, back straight, eyes closed, hands open on his knees, head bent a little, lips parted on his son's name, white locks hanging to his ears: eighty-five, dark-complexioned, short white beard, bronze-scale cuirass; his ash-wood bow lies on the car floor beside him with a few arrows (he has 'laid aside his weapons', 7.193.10) and he is the calm centre of the picture. Large in the left foreground below the car the great gilded spoked wheel of his car, one round shape (the match from painting 5's wheel). From the right Dhrishtadyumna leaps down from his own car in mid-air toward Drona, sword drawn and raised high over his head (the text has him take up a sword and jump from his vehicle, 7.193.10): a young powerful man of about thirty, light-brown skin, thick black moustache, curly black hair held by a gold band, black scale cuirass and crimson dhoti, his face fierce and fixed; his own bow lies on his car behind him. At the far right edge Arjuna in his car, bow lowered, one arm flung out toward them, mouth open in a cry, face anguished ('melted with pity', 7.193.15), a young prince with light-brown skin, clean-shaven, long black hair half-knotted. Raised swords and shouting soldiers blur behind. The sword is raised and not yet fallen: no head is cut, no blood, no wound. Faces above the bottom fifth, which holds only the wheel, dust and a fallen shaft; the top fifth stays dust-lit sky for the label. Fact: Drona lays aside his bow and weapons, calls aloud his son's name and sits on the terrace of his car in Yoga [S1 7.193.9-7.193.10]; Dhrishtadyumna takes a sword, jumps down and rushes at him [S1 7.193.10]; Arjuna cries 'bring the preceptor alive' [S1 7.193.15]; Dhrishtadyumna cuts off his head [S1 7.193.14]. Flags: the text puts Bhima's taunts and the rishis' words before this (not shown); the text has Drona calling to Karna, Kripa and Duryodhana before his son's name (7.193.10), left out; where Arjuna stands is not stated (design choice). Design choices: Dhrishtadyumna's and Arjuna's looks, the leap, the framing. Object rule: the sword stays in Dhrishtadyumna's raised hand; Drona's bow stays on the car floor; only dust, hair, cloth and banners move.",
+          "figures": [
+            "Drona",
+            "Dhrishtadyumna",
+            "Arjuna"
+          ],
+          "wear": {
+            "Drona": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-cream-cotton",
+              "hindu/sacred-thread",
+              "hindu/bow-ash-wood"
+            ],
+            "Dhrishtadyumna": [
+              "hindu/cuirass-black-scale",
+              "hindu/dhoti-crimson",
+              "hindu/sword-drawn-steel"
+            ],
+            "Arjuna": [
+              "hindu/dhoti-indigo-silk",
+              "hindu/armlet-gold-plain",
+              "hindu/bow-and-quiver"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "shape",
+            "from": "the camera tilts up past the raised sword to the low sun, one round gold disc filling the whole frame",
+            "to": "Painting 7 opens with the same pale round disc of last light low over the dark horizon behind Yudhishthira"
+          },
+          "animate": "Drona sits still in Yoga, breathing slowly, white locks lifting; Dhrishtadyumna leaps, sword high, his cloak and hair streaming; Arjuna cries out, arm flung wide, soldiers surge and shout; dust, banners and sparks move. The camera arcs about 40 degrees across them as the light begins to drain. One continuous shot.",
+          "move": "short-arc",
+          "location": "hindu/kurukshetra",
+          "handover": "quick",
+          "handoverReason": "a jump in time to Yudhishthira's own later words (12.27.4-12.27.5), after the war: the light passes"
+        }
+      }
+    },
+    {
+      "id": "garb",
+      "narration": "Yudhishthira later calls himself sinful. He says he threw off the garb of truth. Drona's end begins when",
+      "durationSec": 7.4,
+      "source": "P7 (send line, loop): Yudhishthira later calls himself sinful, saying he threw off 'the garb of truth'; the loop runs into the hook — [S1 12.27.4-12.27.5, 7.191.10]",
+      "visual": {
+        "type": "clip",
+        "src": "assets/drona-half-truth/clip-scene-7-garb.mp4",
+        "clipSec": 10.042,
+        "fit": "stretch",
+        "endSrc": "assets/drona-half-truth/scene-1-hook-drona.png",
+        "lead": {
+          "src": "assets/drona-half-truth/scene-7-garb.png",
+          "depth": "assets/drona-half-truth/scene-7-garb.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.36
+          }
+        },
+        "seam": 6.792,
+        "sfx": [
+          {
+            "sound": "wind-gentle-2",
+            "volume": 0.25
+          },
+          {
+            "sound": "breathing-3",
+            "volume": 0.2
+          },
+          {
+            "sound": "cloth-rustle-4",
+            "word": "threw",
+            "volume": 0.3
+          },
+          {
+            "sound": "reverse-swell-3",
+            "word": "when",
+            "volume": 0.45
+          }
+        ],
+        "snap": {
+          "word": "sinful",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-garb",
+          "brief": "Bronze-gold turning to grey dusk, a bare open plain with no landmarks (the text does not say where he sits, only 'this seat that I now occupy', 12.27.6; a one-off place, a design choice). The send line (12.27.4-12.27.5). Medium close, camera at eye level, composed for a push toward his eyes: Yudhishthira sits alone on the bare packed earth, cross-legged, the war long over: a lean man of about fifty, light-brown skin, thin black moustache and clean chin, long black hair knotted with a white silk band, a plain white silk dhoti and bare shoulders, his head bowed and his face turned toward us, one eye open and wet, looking straight out, the brow deeply furrowed, one hand pressed flat on his chest. Beside his knee, cast on the ground in a heap, lies his deep forest-green silk shawl, thrown off (a painter's echo of his own words about 'throwing off the garb of truth', 12.27.5; the text uses the phrase as a figure of speech). No sage or other figure in frame (the text has him address a sage, left unseen). Far behind him a smudge of dark horizon with one pale round disc of last light low over it (the match from painting 6's sun). His eye is the brightest point in the frame, large enough that a push into it fills the frame and a new face can appear in it. Faces above the bottom fifth, which holds only bare earth; the top fifth stays grey dusk sky. Fact: Yudhishthira later says he is sinful and exceedingly covetous of kingdom, that he behaved falsely towards his preceptor, throwing off the garb of truth he was believed to wear [S1 12.27.5]; he recalls Drona's question, 'tell me truly' and asking him of all others [S1 12.27.4]; he resolves to sit in the Praya vow [S1 12.27.6]. Flags: the Praya vow itself is not told (the script stops at the send line); the shawl on the ground is a design choice, the text's phrase being a figure of speech. Design choices: the place, the dusk, his posture, the shawl. Object rule: nothing is held; only dust, cloth, hair and the fading light move.",
+          "figures": [
+            "Yudhishthira"
+          ],
+          "wear": {
+            "Yudhishthira": [
+              "hindu/dhoti-white-silk",
+              "hindu/shawl-green-silk"
+            ]
+          },
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "grade-ash",
+          "bridge": {
+            "kind": "face",
+            "from": "the camera pushes into his open eye until it fills the whole frame",
+            "to": "take 1's first frame: Drona's face large in the frame, his white locks lifting, his eyes fixed to the right as he asks"
+          },
+          "animate": "Yudhishthira sits still, breathing, his chest rising under his pressed hand; the green shawl stirs, dust drifts, the last light fades. The camera pushes brisk in on his wet eye until it fills the frame, then Drona's face opens in it, the loop. One continuous shot.",
+          "move": "push",
+          "handover": "continuous",
+          "handoverReason": "the loop: the last take lands on the first frame, the hook"
+        }
+      }
+    }
+  ],
+  "wardrobe": {
+    "make": [
+      {
+        "ref": "mace-iron-gada",
+        "for": "Bhima",
+        "folder": "weapons",
+        "description": "A heavy iron mace (gada) with a thick round spiked head on a short stout dark-wood haft bound with leather, gold bands at the neck of the head, held upright",
+        "basis": "[S1 7.191.4] Bhima 'slew with a mace' the elephant; the shape, spikes and bands are design choices"
+      },
+      {
+        "ref": "hindu/sword-drawn-steel",
+        "folder": "weapons",
+        "description": "A straight double-edged bright steel sword drawn from its scabbard, a plain gold-wrapped grip, a simple gold crossguard and a round gold pommel, laid diagonally, no scabbard",
+        "basis": "[S1 7.193.10] Dhrishtadyumna 'took up a sword'; the library's swords are all scabbarded; the shape is a design choice"
+      }
+    ]
+  },
+  "locations": {
+    "make": []
+  },
+  "transitions": [
+    {
+      "after": "plan",
+      "sfx": "whoosh",
+      "rate": 2,
+      "src": "assets/drona-half-truth/transition-plan.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/drona-half-truth/transitions/sheet-v1-panel-1.png",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "whip-pan",
+      "motion": "a fast whip-pan along the dusty Pandava line, rows of spears and banners streaking past, to a clearing in the dust where a huge grey war elephant stands among the ranks; no faces, no figure in focus",
+      "reason": "a jump to an action beat the source gives: Bhima slays the elephant named Ashvatthama (7.191.4)"
+    },
+    {
+      "after": "elephant",
+      "sfx": "whoosh-heavy-2",
+      "rate": 2,
+      "src": "assets/drona-half-truth/transition-elephant.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/drona-half-truth/transitions/sheet-v1-panel-2.png",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "crane",
+      "motion": "the camera lifts high off the dust around Bhima and sweeps across the plain to the lone golden car on its rise, dust streaming below; no faces, no figure in focus",
+      "reason": "the shout crosses the field to the man it is meant for: the camera changes place from the elephant to the golden car of Drona, 7.191.4-7.191.5"
+    },
+    {
+      "after": "fights-on",
+      "sfx": "arrow-whoosh-2",
+      "rate": 2,
+      "src": "assets/drona-half-truth/transition-fights-on.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/drona-half-truth/transitions/sheet-v1-panel-3.png",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "object-flight",
+      "motion": "following the volley of kanka-feathered arrows streaking low across the dusty field away from the golden car, the ground blurring beneath them, until the shafts drop into the dust before a still chariot wheel; no faces, no figure in focus",
+      "reason": "the reversal: Drona fights on with a hail of shafts, 7.191.5; the arrows carry the eye across the field to the man he will ask, and one lies fallen in the next painting"
+    },
+    {
+      "after": "word",
+      "sfx": "riser-3",
+      "rate": 2,
+      "src": "assets/drona-half-truth/transition-word.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/drona-half-truth/transitions/sheet-v1-panel-4.png",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "push-through",
+      "motion": "a fast low push through the settling battle smoke over the churned dust, wheel ruts and fallen arrows streaking by, toward a gilded car standing still in the haze; no faces, no figure in focus",
+      "reason": "the lie is spoken, then Drona lays down his weapons (7.193.9-7.193.10): the camera rushes through the smoke to his car"
+    },
+    {
+      "after": "weapons",
+      "sfx": "whoosh-4",
+      "rate": 2,
+      "src": "assets/drona-half-truth/transition-weapons.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/drona-half-truth/transitions/sheet-v1-panel-5.png",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "light-passing",
+      "motion": "the camera holds high over the silent field as the bronze-gold light drains from the sky to a cold grey dusk, the dust settling and banners hanging still; no faces, no figure in focus",
+      "reason": "a jump in time to Yudhishthira's own later words (12.27.4-12.27.5), after the war; only the light passes"
+    }
+  ],
+  "clipChain": true
+}

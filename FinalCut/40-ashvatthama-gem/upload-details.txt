@@ -1,0 +1,131 @@
+THE LORE SCROLL - VIDEO 40: ASHVATTHAMA'S GEM (Mahabharata: Curses and Choices)
+Video file: ashvatthama-gem-v1.mp4 (this folder; 1080x1920; 56.4 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- Length is the sum of the voiced storyboard's scene durations (56.4 s: 53.9 s of narration plus one 2.5 s quick transition, from the voice report). Check it against the upload screen. I did not open the MP4.
+- Every fact below comes from the approved fact sheet (`ashvatthama-gem.sources.md`), one text only: Vyasa, Mahabharata, Book 10 (Sauptika Parva) sections 8, 11, 13-16, tr. Kisari Mohan Ganguli (1896),
+  Project Gutenberg #15474. The fact sheet is one page; I did not open the full passages for this kit, so the retelling stays inside what the sheet says. No "still seen today" tellings are used, as in the video.
+- THE HONEST FRAMING: the curse is Krishna's, but the sparing is not his alone. Bhima says the Pandavas set Ashvatthama free because he is a Brahmana and their preceptor's son (10.16.9), and Vyasa is the one who proposes the gem for his life. The gem is handed over, not torn out; the text does not say it leaves a wound.
+  The lore description says all of this in its closing note. Krishna's words about the child ("will die, but live again") and "slayer of children" are not in the video; the lore description includes them because it is the whole story.
+- TITLE: the hook as a question, with "Ashvatthama" and "Mahabharata" as the niche rule asks (48 characters, the point in the first ~34, what a Short shows). It is the script's third title option. Alternatives below; the second matches the thumbnail's angle.
+- THUMBNAILS (retention kit): the vertical one is the video's first frame, painting 1 (Ashvatthama's forehead with the gem, Krishna small behind him, hand raised), with the screen hook "SPARED,|THEN|*CURSED*" in the epic lettering, gold and silver,
+  and his name under it. The 16:9 one is the same picture and words on the navy panel. Both checked by eye: the gem, both faces and Krishna's hand stay clear; the words sit over his shoulder and the grass. No series name on them.
+- COMMENT CHOICE: "Worse fate: 3,000 years with no one to talk to, or 3,000 years with the weight of every disease?" Both sides are in the curse (fact sheet story 10). It is the third line of the Instagram caption, the last line of the
+  YouTube description before its hashtags, and the pinned comment (pin it yourself after uploading, on YouTube and Instagram). Seven options in seven ending styles, each with its fact-sheet lines, are in comment-options.json;
+  pick one in Studio's Upload kit card before approving. Option 3 ("Who was right?") uses Bhima's reason, which the video leaves out.
+- SERIES LINE (niche config `publish.seriesLine`): word for word on its own line, last line of the YouTube description before the choice line, and just before the hashtags in the Instagram caption. Never in the title or thumbnail.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll inside), the lore description 8, the YouTube description 3, as the retention kit asks; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule), on all three title lines. Say if you would rather have another.
+- CHANNEL LINE: "| The Lore Scroll" on the title lines as on the other kits.
+- The closing quote is the fact sheet's quote (Sauptika Parva 10.16.2, Ganguli), Krishna's curse, not the video's last line (the video ends mid-sentence to loop into its first line, so that line is not quoted). It is not in the narration.
+- VOICE: the voice report flags names the voice may have said differently from the script: "Ashvatthama" heard as "Ashwatama" / "Ashwathama" / "Ashvathama" in five scenes, and "3000" in the hook. It also says Ashvatthama, Draupadi, Ganga, Vyasa and Parikshit
+  were not checked for pronunciation; I approved nothing. Captions show the script's words either way. Listen to the hook, camp, ganga, between and oath scenes before uploading.
+- MUSIC: the ElevenLabs loop `music-eleven-take1-56s-loop` ("Restrained Embers", made by you in the ElevenLabs web app on 2026-12-22, Creator plan). Its sidecar has no CC BY `credit`, so there is no credit line.
+  The sidecar's licence note says to confirm ElevenLabs' Music Terms for commercial use before uploading: that check is yours.
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+LORE DESCRIPTION
+==================================================================
+
+Why Did Krishna Curse Ashvatthama? | Mahabharata
+
+📜 Ashvatthama — The Curse Krishna Chose | The Lore Scroll
+
+Ashvatthama is usually remembered as the man who struck the Pandava camp in the dark, and his curse as the longest punishment in the epic. Yet what's often overlooked is that the text lets him live first: he is offered his life, the price is the gem he has worn since birth, and the curse comes only after he swears to aim his weapon at a child not yet born.
+
+THE NIGHT RAID
+After the war, Drona's son slips into the sleeping Pandava camp. He kicks Dhrishtadyumna awake and kills him as if he were an animal. Then, sword in hand, he cuts down the sons of Draupadi: Prativindhya and Sutasoma fall dead.
+
+DRAUPADI'S VOW
+Burning with grief, Draupadi sits in praya, a vow unto death. She has heard that Ashvatthama carries a gem on his head, his from birth, and she says she will live only if it is brought to her.
+
+THE BANK OF THE GANGA
+Bhima races after the killer, with Krishna, Arjuna and Yudhishthira following. By the Ganga they find him beside Vyasa, covered with dust, dressed in kusha grass and smeared with clarified butter. Seeing Bhima, he believes his hour has come. He picks up a blade of grass, makes it a celestial weapon and sends it off with the words "For the destruction of the Pandavas." Arjuna answers with a weapon of his own. Thunder rolls, meteors fall and the earth shakes, until Narada and Vyasa stand between the two blazing weapons.
+
+THE PRICE OF HIS LIFE
+Arjuna calls his weapon back. Ashvatthama does not know how to. Vyasa tells him to give up the gem on his head, and the Pandavas will grant him his life. He says whoever wears it is guarded against hunger, disease and weapons, but he gives it up all the same: "Here is this gem. Here is myself." His weapon he turns into the wombs of the Pandava women.
+
+THE CURSE
+Krishna says Virata's daughter, Arjuna's daughter-in-law, will still bear a son, Parikshit. Ashvatthama swears that his weapon will strike that unborn child. Krishna replies that the child will die but live again. He names Ashvatthama a slayer of children and condemns him to roam the earth for 3,000 years with no companion, unable to speak with anyone, reeking of pus and blood and weighed down by every disease.
+
+AFTERWARDS
+Vyasa confirms that Krishna's words will come true. Ashvatthama gives up his gem and walks, cheerless, into the forest. Draupadi receives the gem, gives up her vow, and asks Yudhishthira to wear it on his head as a gift from their preceptor.
+
+Retelling note: the sparing is not Krishna's alone. Bhima says the Pandavas set Ashvatthama free because he is a Brahmana and their preceptor's son, and it is Vyasa who proposes the gem as the price of his life. In this text the gem is handed over, not torn from his forehead, and the curse speaks of a stench of pus and blood and the weight of all diseases, not an open wound. This retelling follows Ganguli's translation only (his spelling is Ashwatthaman); later and folk tellings are left out.
+
+"For 3,000 years thou shalt wander over this earth, without a companion and without being able to talk with anyone." (Krishna's curse on Ashvatthama, Sauptika Parva 10.16.2, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Book 10 (Sauptika Parva) sections 8, 11 and 13-16, tr. Kisari Mohan Ganguli (1896, public domain), Project Gutenberg.
+
+#Mahabharata #Ashvatthama #Krishna #Draupadi #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (48 characters; the hook as a question, point in the first 34; the niche rule adds "Mahabharata" and the main character's name)
+Why Did Krishna Curse Ashvatthama? | Mahabharata
+
+Alternatives
+- Krishna Did Not Kill Ashvatthama. He Cursed Him | Mahabharata   (the script's first title option, with the rule's words; 49 characters)
+- Ashvatthama: Spared by Krishna, Then Cursed | Mahabharata   (matches the thumbnail's angle; 56 characters)
+- Ashvatthama: The Man Cursed to Wander 3,000 Years | Mahabharata   (the script's second title option; 63 characters, a little long for a Short)
+
+DESCRIPTION
+📜 Ashvatthama — The Curse Krishna Chose | The Lore Scroll
+
+Lore:
+Ashvatthama is remembered as the man who raided a sleeping camp, and his curse as a punishment without end. Yet what's often overlooked is the trade before it: Vyasa offers him his life for the gem on his head, his since birth, and he pays.
+
+Draupadi, mourning her slain sons, binds herself to a vow unto death until that gem is brought to her. Bhima tracks him to the Ganga, where two celestial weapons are loosed and Vyasa steps between them. Arjuna recalls his; Ashvatthama cannot recall his own. He hands over the gem, then vows his weapon will still strike the unborn Parikshit. Krishna answers with the curse: 3,000 years of roaming, no companion, no one to speak to, the stench of pus and blood and the weight of every disease.
+
+"For 3,000 years thou shalt wander over this earth, without a companion and without being able to talk with anyone." (Krishna's curse on Ashvatthama, Sauptika Parva 10.16.2, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Sauptika Parva 8, 11 and 13-16, tr. Kisari Mohan Ganguli (1896).
+
+One curse. One choice. Kurukshetra was decided long before the war.
+
+Worse fate: 3,000 years with no one to talk to, or 3,000 years with the weight of every disease?
+
+#Mahabharata #Ashvatthama #Krishna
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Ashvatthama, Ashwatthama, Ashvatthama curse, Ashvatthama gem, Krishna curses Ashvatthama, Krishna, Draupadi, Mahabharata, Mahabharata stories, Sauptika Parva, Vyasa Mahabharata, Hindu mythology, Indian epics, Mahabharata curses and choices, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Worse fate: 3,000 years with no one to talk to, or 3,000 years with the weight of every disease?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: Mahabharata: Curses and Choices (paste the series line into the playlist description)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+- Publish time: Studio's Publish dialog pre-fills 9:00 ET
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Why did the man who killed Draupadi's sons walk away alive, with a 3,000-year curse?
+
+📜 Ashvatthama — The Curse Krishna Chose
+
+Worse fate: 3,000 years with no one to talk to, or 3,000 years with the weight of every disease?
+
+After the war, Drona's son slips into the Pandava camp by night, and Draupadi's children are among the dead. She sits in a vow unto death until the gem on his head is brought to her. By the Ganga he and Arjuna each loose a celestial weapon; Vyasa and Narada step between them, and only Arjuna can call his back. Ashvatthama hands over the gem to keep his life, then vows that his weapon will strike Parikshit, still unborn. Krishna's answer is a curse of roaming, silence, and every disease.
+
+"For 3,000 years thou shalt wander over this earth, without a companion and without being able to talk with anyone." (Krishna's curse on Ashvatthama, Sauptika Parva 10.16.2, tr. Ganguli)
+
+📜 Mahabharata, Sauptika Parva 8, 11 and 13-16 (Ganguli tr.).
+
+One curse. One choice. Kurukshetra was decided long before the war.
+
+#Mahabharata #Ashvatthama #Krishna #Draupadi #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll

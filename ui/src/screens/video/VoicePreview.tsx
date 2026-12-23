@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { media, fmtSec, post } from "../../api";
 import { useLive, useJobsFor } from "../../live";
-import { CopyButton, JobInline, Markdown } from "../../components/ui";
+import { CopyButton, JobInline, Markdown, nextCls } from "../../components/ui";
 import { RequestChanges } from "../../components/claude";
 import { MusicPanel } from "./Music";
 import { SoundsPanel, SfxLevel, type SfxData } from "./Sounds";
@@ -54,7 +54,7 @@ export function VoiceTab({ v, niche, slug, reload }: TabProps) {
           {!v.legacy && <VoiceSpeed v={v} niche={niche} slug={slug} reload={reload} />}
           {unchecked.length > 0 && <div className="callout small" style={{ marginBottom: 8 }}>Said as written (no respelling set yet; nothing waits): {unchecked.join(", ")}</div>}
           <div className="row">
-            <button className={stage.state === "done" ? "" : "primary"} disabled={!v.storyboard || v.music?.pending || v.storyboard?.plan?.placeholders > 0}
+            <button className={`${stage.state === "done" ? "" : "primary"}${nextCls(v, "run-voice")}`} disabled={!v.storyboard || v.music?.pending || v.storyboard?.plan?.placeholders > 0}
               title={v.storyboard?.plan?.placeholders > 0 ? "Approve the clips (gate 3); fill then runs automatically" : v.music?.pending ? "A tune is being made for this video" : ""}
               onClick={() => run("voice", { slug })}>Run voice (make_voice.py)</button>
             {v.storyboard?.plan?.placeholders > 0 && <span className="small muted">{v.storyboard.plan.placeholders} scenes still show planned pictures; fill runs after gate 3.</span>}
@@ -187,11 +187,11 @@ export function PreviewTab({ v, reload, niche, slug }: TabProps) {
           <div className="panel-head"><h3>Preview</h3></div>
           <p className="small muted">{stage.detail}</p>
           <div className="row">
-            <button disabled={!v.voice} onClick={() => run("preview", { slug })}>Render preview</button>
+            <button className={nextCls(v, "render-preview").trim()} disabled={!v.voice} onClick={() => run("preview", { slug })}>Render preview</button>
             {v.ok.previewOk
               ? <button disabled={!!busy} onClick={() => call("preview", { action: "clear" }, "Preview approval cleared")}>Clear approval</button>
-              : <button className="primary" disabled={!!busy || !v.preview.path || stage.state === "stale"} onClick={approve}>{dirty ? `Approve at music level ${level.toFixed(2)}` : "Approve preview"}</button>}
-            <button className={v.ok.previewOk ? "primary" : ""} disabled={!v.ok.previewOk || dirty || sfxDirty}
+              : <button className={`primary${nextCls(v, "approve-preview")}`} disabled={!!busy || !v.preview.path || stage.state === "stale"} onClick={approve}>{dirty ? `Approve at music level ${level.toFixed(2)}` : "Approve preview"}</button>}
+            <button className={`${v.ok.previewOk ? "primary" : ""}${nextCls(v, "render-final")}`} disabled={!v.ok.previewOk || dirty || sfxDirty}
               title={dirty ? "Save or reset the music level first" : v.ok.previewOk ? `Renders the next free -vN into FinalCut; never overwrites${mix ? `. Music at ${mix.level}` : ""}` : "Approve the preview first"}
               onClick={() => run("final", { slug })}>Render final</button>
             {v.ok.previewOk && dirty && <span className="small muted">The music level changed: save it (approve again) or reset it before the final.</span>}

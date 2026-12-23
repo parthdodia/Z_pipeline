@@ -1,0 +1,140 @@
+{
+  "made": "2026-12-22T23:30:00Z",
+  "chain": true,
+  "settings": {
+    "model": "vivix-w1",
+    "mode": "image2video",
+    "resolution": "720p",
+    "aspectRatio": "9:16"
+  },
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-wheel",
+      "file": "clip-scene-1-hook-wheel",
+      "paintings": ["1-hook-wheel"],
+      "lands": "2-last-fight",
+      "seconds": 7,
+      "references": [
+        { "image": "art/videos/karna-forgets/scene-1-hook-wheel.png" },
+        { "image": "art/videos/karna-forgets/scene-2-last-fight.png" }
+      ],
+      "startFrame": "art/videos/karna-forgets/scene-1-hook-wheel.png",
+      "endFrame": "art/videos/karna-forgets/scene-2-last-fight.png",
+      "intoTransition": null,
+      "prompt": "On the battlefield of Kurukshetra, at Karna's last fight with Arjuna, the hour of his death has come: unseen, Kala tells him the Earth is devouring his wheel, the great Brahma weapon his teacher gave him escapes his memory, and the earth begins to swallow the left wheel of his car. Karna, bare-chested in a turmeric-ochre battle cloth and black belt, no armour and no earrings, is filled with shock and dread. 0-1 s: open exactly on the first painting, the same framing and pose. 1-4.5 s, the action, the camera pushing in briskly and steadily on his face: Karna's chest heaves, he flinches and drops his eyes down and to the left to the wheel, his jaw tightening, his shoulders bracing as the car lurches; at the lower left the dark wooden wheel rim sinks lower into the cracked earth on its own as the ground gives way beneath it (the lore: the earth devours the wheel), clods and dust breaking and falling in around it; the thin golden mist rises off his brow and drifts upward away from him; the war banners behind him snap in the wind, dust rolls across the field. The wheel is part of the car and is pulled down only by the earth; nothing floats. 4.5-5.5 s: the camera keeps pushing into the rising golden mist until a gold-brown haze fills the whole frame, then rises fast straight up through it, one continuous move, and the haze thins to reveal the field from high overhead. 5.5-7 s: arrive exactly on the second painting and hold its framing: seen from overhead, Karna's car tilted with its wheel sunk in cracked earth, his white-turbaned driver at the reins, his horses pulled out of line, Karna in the car with his bow, and across the open ground Arjuna drawing his bow on his car with blue-skinned Krishna at the reins of four white horses. No lip movement, no blood, no wounds, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-2-last-fight",
+      "file": "clip-scene-2-last-fight",
+      "paintings": ["2-last-fight"],
+      "lands": "3-lie",
+      "seconds": 6,
+      "references": [
+        { "image": "art/videos/karna-forgets/scene-2-last-fight.png" },
+        { "image": "art/videos/karna-forgets/scene-3-lie.png" }
+      ],
+      "startFrame": "art/videos/karna-forgets/scene-2-last-fight.png",
+      "endFrame": "art/videos/karna-forgets/scene-3-lie.png",
+      "intoTransition": null,
+      "prompt": "At Karna's last fight on Kurukshetra two curses land at once: his car reels, its left wheel sunk deep in the earth, and the Brahma weapon no longer shines in his memory. His steeds and driver are pulled out of place, yet Karna still fights, shooting arrows at Krishna and Arjuna; both curses were earned years before, while he was learning that weapon. 0-1 s: open exactly on the overhead painting. 1-3.5 s, the action, the camera looking straight down and descending slowly, never spiralling: Karna, standing in his tilted car, draws his bowstring back to his ear and looses an arrow toward Arjuna's car, then reaches for the next; his white-turbaned driver hauls at the reins with both hands, the brown horses toss their heads and stamp, pulled out of line; across the field Arjuna, in a bronze-scale cuirass on his car, draws and looses in answer while blue-skinned Krishna steadies the four white horses; the arrows fly out of frame and no arrow strikes anyone on screen. Karna's car stays sunk where it is, the wheel held in the cracked earth, dust puffing from the cracks; the bows stay in their archers' hands; banners snap, dust rolls, the armies at the top edge stir. 3.5-4.5 s: the camera drops fast straight down onto the swallowed wheel until its round dark rim ringed by cracked earth fills the whole frame, and the circle glows and becomes the round red sun low over blue mountain ridges as the camera opens out, one continuous move. 4.5-6 s: arrive exactly on the third painting and hold its framing: a high hermitage terrace at sunrise, young Karna at the left in a cream dhoti with a white thread, bent low with palms joined, and at the right the old ascetic Parashurama with grey matted hair and a long white beard, seated on a grey rock slab, his right hand raised in welcome. No lip movement, no blood, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-3-lie",
+      "file": "clip-scene-3-lie",
+      "paintings": ["3-lie"],
+      "lands": "4-cow",
+      "seconds": 7,
+      "references": [
+        { "image": "art/videos/karna-forgets/scene-3-lie.png" },
+        { "image": "art/videos/karna-forgets/scene-4-cow.png" }
+      ],
+      "startFrame": "art/videos/karna-forgets/scene-3-lie.png",
+      "endFrame": "art/videos/karna-forgets/scene-4-cow.png",
+      "intoTransition": null,
+      "prompt": "Years earlier: Drona has refused to teach Karna the Brahma weapon, so the young Karna climbs the Mahendra mountains to Rama, son of Jamadagni (Parashurama), bows his head and claims, 'I am a Brahmana of Bhrigu's race.' The old ascetic believes him and welcomes him kindly. Karna is hopeful and tense, hiding his lie. 0-1 s: open exactly on the painting. 1-4.5 s, the action, the camera pushing briskly past Karna's bare shoulder toward Parashurama: Karna bows lower from the waist with his palms joined before his face, empty-handed with no weapon, stays bent for a moment, then slowly lifts his head and his eyes to the teacher; Parashurama, seated cross-legged on the flat grey rock slab, opens his raised right hand wider in welcome and gives a slow, kind nod, his long beard and ochre shawl stirring in the mountain wind; the hearth smoke by the hut curls upward, the tall trees' leaves shiver, a bird crosses the far ridge, the red sun's haze shimmers. No one holds anything; the rock slab and the hut stay where they are. 4.5-5.5 s: the wind lifts a fold of Parashurama's ochre shawl and it sweeps across the lens until ochre cloth fills the whole frame, and as it clears it is an old man's white upper cloth whipping in a sea wind, one continuous move. 5.5-7 s: arrive exactly on the fourth painting and hold its framing: a golden sea-coast, a tall thin old Brahmana in white with a white beard and topknot at the left, his arm out pointing in wrath, and Karna kneeling in the wet sand at the right with palms joined, a bow on his back and a sword at his hip, a small hut with smoke and surf behind. No lip movement, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-4-cow",
+      "file": "clip-scene-4-cow",
+      "paintings": ["4-cow"],
+      "lands": "transition-cow",
+      "seconds": 5,
+      "references": [
+        { "image": "art/videos/karna-forgets/scene-4-cow.png" },
+        { "image": "art/videos/karna-forgets/transitions/sheet-v1-panel-1.png" }
+      ],
+      "startFrame": "art/videos/karna-forgets/scene-4-cow.png",
+      "endFrame": "art/videos/karna-forgets/transitions/sheet-v1-panel-1.png",
+      "intoTransition": "cow",
+      "prompt": "Wandering alone on the sea-coast near his teacher's hermitage, Karna, armed with bow and sword, has killed a Brahmana's Homa cow by accident and begs forgiveness. Filled with wrath, the old Brahmana curses him: when he fights his foe, the earth will swallow the wheel of his car. Karna kneels anguished; the old man is fierce with rage. 0-0.5 s: open exactly on the painting. 0.5-3 s, the action, the camera making a brisk short arc of about forty degrees around the two of them and stopping before either face turns far: the Brahmana thrusts his pointing arm out harder at Karna, his finger shaking with rage, his other fist clenched, his white upper cloth and beard whipping in the sea wind; Karna presses his joined palms together and lifts them higher toward him, bowing his head and raising it again, pleading; the bow stays slung on Karna's back and the sword in its scabbard at his hip; the hairline crack in the wet sand between them stays as it is; surf rolls in and foams around them, the hut's smoke leans in the wind, gulls wheel. 3-5 s: the camera tilts down off the two figures, who slide out of the frame at the left and right, sweeps low over the shining wet sand and the white surf, and begins to lift along the coast, sea mist drifting low, arriving exactly on the transition panel: a low golden view across wet sand and rolling surf, a small thatched hut with a thread of smoke at the right under green coastal hills, no figures, the camera still rising as it lands. No lip movement, no cow or dead animal anywhere, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-5-worm",
+      "file": "clip-scene-5-worm",
+      "paintings": ["5-worm"],
+      "lands": "6-curse",
+      "seconds": 8,
+      "references": [
+        { "image": "art/videos/karna-forgets/scene-5-worm.png" },
+        { "image": "art/videos/karna-forgets/scene-6-curse.png" }
+      ],
+      "startFrame": "art/videos/karna-forgets/scene-5-worm.png",
+      "endFrame": "art/videos/karna-forgets/scene-6-curse.png",
+      "intoTransition": null,
+      "prompt": "At the Mahendra hermitage, pleased with Karna, Parashurama has taught him the Brahma weapon; now, weak from fasting, the old teacher sleeps with his head on Karna's lap. A worm bores into Karna's thigh, but Karna bears the agony without quivering, so as not to wake his teacher. 0-1 s: open exactly on the painting. 1-5.5 s, the action, the camera craning down briskly from the high view of the ridge toward the two of them: Parashurama lies asleep across Karna's lap and does not move at all: no breathing, no head, hand or eyelid movement, his beard and shawl lie still. Karna sits rigid on the rock slab; his right fist clenches tighter on his own knee until the knuckles whiten, a muscle jumps in his jaw, a drop of sweat runs down his brow, his breath is held, his eyes stay fixed on his teacher's sleeping face and never look at his leg; his left hand rests still on the old man's shoulder. The small dark worm stays where it is on his thigh; a single dark bead of blood runs slowly down the thigh toward the sleeper. Around them the hearth smoke and the smoke from the hut's roof drift, leaves stir on the tall trees, a bird of prey circles over the valley, light and shadow flicker across the terrace. 5.5-6.5 s: the camera pushes in on the bead of blood until the dark red drop fills the whole frame, then pulls out of it low and fast, one continuous move. 6.5-8 s: arrive exactly on the sixth painting and hold its framing: seen from low, Parashurama standing tall with a dark drop of blood on his cheek, his finger aimed down at Karna, and Karna on the ground at the lower left with joined palms stretched toward him, tears on his face, the hut and low sun behind. No wound in close-up, no lip movement, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-6-curse",
+      "file": "clip-scene-6-curse",
+      "paintings": ["6-curse"],
+      "lands": "transition-curse",
+      "seconds": 11,
+      "references": [
+        { "image": "art/videos/karna-forgets/scene-6-curse.png" },
+        { "image": "art/videos/karna-forgets/transitions/sheet-v1-panel-2.png" }
+      ],
+      "startFrame": "art/videos/karna-forgets/scene-6-curse.png",
+      "endFrame": "art/videos/karna-forgets/transitions/sheet-v1-panel-2.png",
+      "intoTransition": "curse",
+      "prompt": "Karna's blood has touched Parashurama and woken him. 'No Brahmana could endure such agony,' the teacher says; trembling, Karna confesses he is a Suta, Karna the son of Radha, who lied out of desire for the weapon. Smiling though filled with wrath, Parashurama curses him: when he faces a warrior equal to himself, the Brahma weapon will not stay in his memory. This is the reversal: fury above, terror below. 0-1 s: open exactly on the painting. 1-7.5 s, the action and the video's hero move, a clear low-angle push: the camera, low near the earth beside Karna, pushes steadily and briskly upward and forward toward Parashurama's face, keeping both men in frame. Parashurama straightens to his full height and thrusts his pointing arm down harder at Karna, his face tightening into a smile and a blaze of fury together, his eyes burning, his ochre shawl, bark wrap and grey beard streaming in the wind, his rosary swinging. Karna trembles, stretches his joined palms further toward the teacher's feet, lifts his tear-streaked face to him, then bows down until his forehead and joined hands press to the earth. The hearth smoke leans, dry leaves shake loose from the trees and tumble through the low sun, the sun flares between the pale trunks. Nothing is held; the rock and the hut stay put. 7.5-11 s: the camera drops fast down past Karna's bowed head to the earth where his pressed hands rest, the dust stirred by his hands and the wind rising and rolling toward the lens; Karna slides out of the bottom of the frame as the camera skims low over the packed hermitage earth, dry leaves lying on it, and arrives exactly on the transition panel: a low view of the packed earth, a few dry leaves, warm dust rising and rolling toward the lens over the lower half, the sun flaring through tall pale trunks and the hut's eaves and stone wall at the right, no figures, the camera still pushing forward into the dust as it lands. No lip movement, no wound in close-up, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-7-heave",
+      "file": "clip-scene-7-heave",
+      "paintings": ["7-heave"],
+      "lands": "transition-heave",
+      "seconds": 5,
+      "references": [
+        { "image": "art/videos/karna-forgets/scene-7-heave.png" },
+        { "image": "art/videos/karna-forgets/transitions/sheet-v1-panel-3.png" }
+      ],
+      "startFrame": "art/videos/karna-forgets/scene-7-heave.png",
+      "endFrame": "art/videos/karna-forgets/transitions/sheet-v1-panel-3.png",
+      "intoTransition": "heave",
+      "prompt": "Back on Kurukshetra, the earth has swallowed Karna's wheel; he leaps down, seizes the sunken wheel with both arms and heaves, weeping from wrath, begging Arjuna to wait until he frees it. Urged by Krishna, Arjuna has loosed the Anjalika arrow. 0-0.5 s: open exactly on the painting. 0.5-3.5 s, the action, the camera pulling back briskly from Karna's straining hands on the wheel to take in the field: Karna heaves at the rim with both arms, his back and shoulders straining, and the earth around the wheel lifts a little and cracks, clods breaking away (the lore: the earth rises four fingers' breadth as he pulls), while the wheel stays sunk; he lifts his tear-wet face to Arjuna, begging; on the car at the right Arjuna lowers his drawing hand from his ear, the bow still in his other hand, his face cold; blue-skinned Krishna keeps his arm stretched out urging, the reins in his other hand; the white horses stamp and toss, the banners snap, dust rolls; the bright Anjalika arrow flies on from the right across the open ground, straight as an arrow flies. 3.5-5 s: the camera whips fast to the left with the arrow, leaving Karna out of frame before it reaches anyone, travelling alongside its bright streak over the cracked dry ground, and arrives exactly on the transition panel: the golden arrow in flight right to left over cracked earth, a red sun banner and a distant chariot blurred in the dust behind, no figures in focus, the camera still racing with it. No blow lands, nothing is cut, no one is struck, no blood, no lip movement, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-8-swallow",
+      "file": "clip-scene-8-swallow",
+      "paintings": ["8-swallow"],
+      "lands": "take 1's first frame",
+      "seconds": 9,
+      "references": [
+        { "image": "art/videos/karna-forgets/scene-8-swallow.png" },
+        { "firstFrameOf": "clip-scene-1-hook-wheel" }
+      ],
+      "startFrame": "art/videos/karna-forgets/scene-8-swallow.png",
+      "endFrame": null,
+      "intoTransition": null,
+      "prompt": "The two curses come due on the same day: the Brahmana's curse for the cow swallows Karna's wheel, and Parashurama's curse for the lie takes the Brahma weapon from his memory. Kneeling by the sunken wheel on Kurukshetra, Karna stares at his empty hand in dread as Arjuna's car looms in the dust. 0-1 s: open exactly on the painting. 1-5.5 s, the action, the camera pushing briskly past the wheel toward his face: the cracked earth splits wider around the wheel and swallows the rim deeper on its own (the lore: the earth devours the wheel), dust bursting up and loose stones sliding into the gap; Karna's left hand grips the rim and pulls hard against it, the wheel staying sunk; he lifts his empty open right hand before his face and stares at it as the last thin golden mist rises off his palm and fades into the air; then he turns his head from the distant chariot and looks down to the wheel, his eyes wide with dread, his chest heaving; the distant chariot and its banner sway in the drifting dust, dust swirls past. 5.5-6.5 s: the camera pushes into his wide eye until it fills the whole frame, then eases back out onto the same face close, one continuous move, the light warming. 6.5-9 s: arrive exactly on the first frame of clip 1 and hold its framing and pose: Karna's face large in three-quarter view looking down and to the left, eyes wide, mouth a little open, a thin golden mist rising off his brow, a war car and banners at the left behind him, the dark wheel rim sinking into cracked earth at the lower left. No lip movement, no blood, no wounds, no text.",
+      "hold": null
+    }
+  ]
+}

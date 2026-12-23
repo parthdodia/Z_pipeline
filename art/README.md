@@ -61,6 +61,16 @@ shared, in `art/wardrobes/<mythology>/` (egyptian, greek, hindu, norse, slavic, 
   <mythology>/<folder>/<id>` (a new generic item from a character wardrobe, when the owner asks), `file <slug> cut-vN
   ...` (below), `contacts <mythology>`. It never overwrites an item (a folder's `contact.jpg` index is rebuilt).
 
+## Battle dress (owner, 2026-12-23)
+On a battlefield every warrior who is fighting wears armour, even when the passage never mentions it; a silk-clad
+prince beside an armoured general reads as not being in the fight. Not for non-combatants (Krishna as charioteer, a
+messenger, a sage), scenes away from the fight, or a figure the source says fought without it. No two figures in one
+painting share armour, none looks like the main character's, and a warrior keeps his armour across the video.
+Signature garments may go over it (Yudhishthira's green shawl). Rules: storyboard skill "Battle dress". First made for
+drona-half-truth: `hindu/cuirass-silver-lamellar` (Yudhishthira), `hindu/cuirass-iron-riveted` (Bhima),
+`hindu/cuirass-gold-lamellar` (Arjuna), with `cuirass-bronze-scale` (Drona) and `cuirass-black-scale`
+(Dhrishtadyumna) already in the library.
+
 ## One combined wardrobe sheet per video (owner, 2026-12-19; `docs/prd-combined-wardrobe.md`)
 For every plan built from 2026-12-19 on (the storyboard has a `wardrobe` object); older plans keep the per-character
 wardrobes above.
@@ -265,7 +275,8 @@ named moves, each with a job, so the camera carries the story; every move stays 
   5 s Vivix W1 image2video clip played at `rate` (2x). Background movement only: the camera lifts, drops or travels;
   dust, leaves, light, water move; an object may fly. No new faces, no new actions, nothing the lore lacks.
 - At most `max` (4) a video, only between takes, never after the last scene (the loop stays continuous), never in
-  the first 2 s. Narration stays within the cap; with the pauses the video runs at most `retention.maxTotalSec` (60 s).
+  the first 2 s. Narration stays within the cap; with the pauses the video runs at most `retention.maxTotalSec` (65 s; owner, 2026-12-22, raised from 60 only to make room for the
+  transitions: the narration's own cap is unchanged).
 - **Order for new videos (PRD part J):** the scene plan marks each hand-over `continuous` or `quick` and lists the
   quick ones in the storyboard's `transitions` (no `src`), so every length check counts the pauses. After gate 2 one
   **Make the clips** run writes the take and transition prompts, then one making run paints the sheet, takes its own
@@ -273,6 +284,26 @@ named moves, each with a job, so the camera carries the story; every move stays 
   together. Gate 3 shows them in playing order (Take 1, Transition 1, Take 2, ...); the owner re-picks a panel or
   remakes a clip there. After Fill, Studio adds the clips and re-times the voice and the joins. A take that ends at a
   quick hand-over holds its own last painting: no landing reference, no morph.
+- **Transitions anywhere (PRD part L, owner 2026-12-22; `format.transitions.anywhere`, Mahabharata except Eklavya):**
+  every painting gets its own Vivix image2video clip from its painting to the next painting or to the sheet panel of
+  the transition after it; transitions sit between any two paintings, up to 6, for drama (whip-pan to another
+  character, crane or lift, push through fire, smoke or water, an object's flight, light passing), never two kinds
+  alike in a row, at least 4 s apart. Each plays **over** the narration (no time added, ending on the next painting's
+  first word) or is a **pause** (silence, adds 2.5 s; the whole video at most 65 s).
+  **No pauses** (owner, 2026-12-22): every transition plays over the words, after a painting with at least 5.5 s of
+  words; a pause stopped the narration mid-flow and the picture seemed to stand still. Each clip is cut where it comes
+  to rest on its panel (`match_takes.py`), and a take narration is cut in the middle of its real silences, edge to edge
+  with no air added (`tts.py` TakeEngine). Every transition is superimposed at both ends (renderer `CHAIN_FADE_SEC`,
+  0.4 s): it fades in over the end of the clip before it, and the next clip fades in over its end.
+  **One transition board per video** (owner, 2026-12-22): all the transitions are placed first, then one 6-frame
+  sheet is painted with a frame for each; a board made again covers every transition, never only new ones
+  (Ashvatthama keeps its two boards, made before this rule).
+- **The transitions storyboard (PRD part K, owner 2026-12-22):** between gate 2 and Make the clips, the Clips card shows
+  the video as a strip (each take's paintings, and at every join between takes continuous or a quick transition). The
+  owner switches joins (**Add a breath** / **Make continuous**: `transition_sheet.mjs handover`, then the length is
+  measured again, free) and presses **Make the transition storyboard** (about 22 credits: the prompts and the 6-panel
+  sheet of opening frames, default panel picks, end frames; no clip). Make the clips then uses that board as it is
+  (no second sheet). Not a gate: without a board, Make the clips paints the sheet itself.
 - Older videos that add transitions after their takes (Clips card, Quick transitions): **Plan the transitions** (art model: `prompts/transitions.json` and one
   6-panel sheet, GPT Image 2.5 Flare 4:5 4k, cropped by `ui/tools/transition_sheet.mjs crop`) -> the owner picks a
   panel each -> **Make the clips** (start frame = the panel, end frame = the next take's first frame,
@@ -344,6 +375,13 @@ Videos made before keep one clip per painting (`format.videoLimits[slug].takes: 
   blade, a parallax drift (the foreground passing close), a rack focus. **Brisk, never sluggish** (owner): an arc is
   a quarter-orbit in about 3 s, a push-in covers real ground. Say "smooth, weighty, like a crane and dolly on a film
   set; no shaking, no zoom bursts".
+- **The characters act the moment (owner, 2026-12-22).** The Ashvatthama clips were nearly all camera: the figures
+  hardly moved. In every clip the main figure now performs the action its painting and words show, as a real movement
+  over seconds (draws and looses the bow, swings the sword through the charge, hurls the weapon, pries the gem free and
+  holds it out, turns and walks away, drops to the knees), and the figures around answer it (loose their arrows, step
+  back, turn to look, bow). The action gets about the first two thirds of the clip, with the camera moving along with
+  it (a slow push, arc or track that keeps it in frame); then the camera's move into the end frame. Only actions the
+  source gives; no blow lands on screen, no blood or wound, no lip movement.
 - **Camera leads, the world is alive (owner, 2026-12-21; replaces "the figures hardly move").** Gandhari's takes,
   prompted "almost still, like a painting that breathes", came out with whole seconds where nothing moved: the people
   around the main figure and the surroundings looked frozen. The camera still tells the story and nobody does big

@@ -2,7 +2,7 @@ import { FixBox, JoinsButtons } from "../../components/fix";
 import { useState, type ReactNode } from "react";
 import { media, put, post, fmtSec } from "../../api";
 import { useLive, useJobsFor } from "../../live";
-import { CheckLines, JobInline, Modal } from "../../components/ui";
+import { CheckLines, JobInline, Modal, nextCls } from "../../components/ui";
 import { ClaudeJobView, ClaudeRun, ElevenRun, RequestChanges, useClaudeJob } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 
@@ -232,7 +232,7 @@ export function LengthLine({ v, niche, slug }: { v: any; niche: string; slug: st
       <span>{text} · cap {L.cap} s{L.long ? " (long cut)" : ` (target ${L.target} s)`}</span>
       {L.over && !L.stale && <span className="small" style={{ color: "var(--bad, #e07a6a)" }}>about {L.trimWords} words too long: art waits until it fits</span>}
       {(L.missing || L.stale) && <span className="small muted">art waits for the measurement</span>}
-      {!needTake && <button className="small" onClick={() => run("measure", { slug })}>{L.missing ? "Measure length" : "Measure again"}</button>}
+      {!needTake && <button className={`small${nextCls(v, "measure")}`} onClick={() => run("measure", { slug })}>{L.missing ? "Measure length" : "Measure again"}</button>}
       {E && (
         <div className="col" style={{ gap: 4, flexBasis: "100%" }}>
           {E.take && <div className="row small" style={{ gap: 6 }}>
@@ -246,7 +246,7 @@ export function LengthLine({ v, niche, slug }: { v: any; niche: string; slug: st
         </div>
       )}
       {L.over && !L.stale && L.trimMessage && !trimming && !trimmed && (
-        <button className="small primary" title="A Claude run shortens the script and measures it with the real voice until it fits; the shorter script comes back to you at gate 1 (Script card), then Update the words"
+        <button className={`small primary${nextCls(v, "suggest-trims")}`} title="A Claude run shortens the script and measures it with the real voice until it fits; the shorter script comes back to you at gate 1 (Script card), then Update the words"
           onClick={() => run("claude", { stage: "draft", niche, slug, mode: "resume", message: L.trimMessage })}>Suggest trims (Claude)</button>
       )}
       {L.over && trimming && <span className="small muted">Claude is trimming the script and measuring it…</span>}
@@ -342,7 +342,7 @@ function ScriptUpdate({ v, niche, slug, drift, reload }: { v: any; niche: string
       {!scriptOk && <div className="small muted" style={{ marginTop: 4 }}>Approve the script first (gate 1), then pick how to update.</div>}
       <div className="row" style={{ marginTop: 8, gap: 8, alignItems: "flex-start" }}>
         <div className="col" style={{ flex: 1, gap: 4 }}>
-          <button className="primary" disabled={!scriptOk || !w.ok || !!busy} title={!w.ok ? w.reason : ""} onClick={() => go("words")}>
+          <button className={`primary${nextCls(v, "update-words")}`} disabled={!scriptOk || !w.ok || !!busy} title={!w.ok ? w.reason : ""} onClick={() => go("words")}>
             {busy === "words" ? "Updating…" : "1. Update the words"}
           </button>
           <span className="small muted">
@@ -407,7 +407,7 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
           <button onClick={() => run("validate", { slug })}>Validate</button>
           {legacy && !fill && (stage.state === "done"
             ? <button disabled={!!busy} onClick={() => call("storyboard", { action: "clear" }, "Storyboard approval cleared")}>Clear approval</button>
-            : <button className="primary" disabled={!!busy || (!!v.script && !v.ok.scriptOk)} onClick={() => call("storyboard", { action: "approve" }, plan?.placeholders ? "Storyboard plan approved" : "Storyboard approved")}>{busy ? "Validating…" : plan?.placeholders ? "Approve plan" : "Approve storyboard"}</button>)}
+            : <button className={`primary${nextCls(v, "approve-storyboard")}`} disabled={!!busy || (!!v.script && !v.ok.scriptOk)} onClick={() => call("storyboard", { action: "approve" }, plan?.placeholders ? "Storyboard plan approved" : "Storyboard approved")}>{busy ? "Validating…" : plan?.placeholders ? "Approve plan" : "Approve storyboard"}</button>)}
           {sb.depthMissing.length > 0 && <button onClick={() => run("depth", { slug, images: sb.depthMissing })}>Make {sb.depthMissing.length} depth map(s)</button>}
           <button onClick={() => run("studio", {})} title="Opens Remotion Studio in your browser">Open in Remotion Studio</button>
         </div>

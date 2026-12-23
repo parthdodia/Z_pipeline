@@ -23,9 +23,11 @@ Studio app design (post-revamp): `docs/ui-app-design.md` v0.2.
   Studio refuses every art run until it is measured, up to date and within the cap plus the tolerance (`retention.toleranceSec`, 3 s, owner 2026-12-16: 58 s; long cut 63 s; the script word band stays the writing target); over it,
   the Scene Planning card offers **Suggest trims** (a Claude run on the script, back to gate 1, then Update the words,
   which measures again).
-- **Music:** the default score is made after the measurement, as a loop (`make_score.py --loop`): exactly the
-  video's length, ending on its opening chord at full level; the storyboard's `audio.musicLoop` makes the renderer
-  play it with 50 ms declicks instead of fades.
+- **Music: ElevenLabs only** (owner, 2026-12-23; every niche): after the first voice run, **Make the music** on the Sound
+  card (two 70 s takes, each looped at the voiced length), pick a loop, run voice again; the board's Sound step waits for
+  it and highlights the button. The code-made score (`make_score.py`), series tunes and `make_fusion.py` are retired;
+  older videos keep their music. The storyboard's `audio.musicLoop` makes the renderer play a loop with 50 ms declicks
+  instead of fades.
 - **Picture:** the first scene shows the screen hook for 3 s from frame 0 (captions and its label start after it);
   painting 1 opens close on a face, an eye or an object (`plan.opener`); the last painting's `plan.loopShift`
   brings painting 1 back at the loop with one change made in code (`renderer/src/LoopShift.tsx`).
@@ -43,7 +45,7 @@ from ElevenLabs (Creator plan, 131k credits a month) through its MCP. Narration 
 model, Sonnet) starts the generation through the MCP and polls it; Studio records the finished result from the run's
 own output (`ui/state/eleven/<job id>.json`: links, word timings, prices) and `ui/tools/eleven_tool.mjs` saves from
 that record, so no timing or link is retyped. Sound effects are still made in a chat. Niches on it: **mahabharata** (voice Cedric K,
-`aeRRtStOTA4yfgjsd8Bd`, eleven_v4, 1.05x). Other niches keep Kokoro and `make_score.py` until switched. Same five
+`aeRRtStOTA4yfgjsd8Bd`, eleven_v4, 1.05x). Other niches keep Kokoro for the voice; their music is ElevenLabs too (owner, 2026-12-23). Same five
 gates; the whole flow for such a video (✋ owner, 🤖 automatic, 🔘 Studio button (a Claude run), 💬 Claude in chat, 🔊 ElevenLabs):
 
 | # | Step | Who | What happens |
@@ -61,7 +63,7 @@ gates; the whole flow for such a video (✋ owner, 🤖 automatic, 🔘 Studio b
 | 11 | Fill | 🤖 `/storyboard fill` | Depth, camera, seams, inserts, **sound cues** from the library (beds across scenes, one-shots on their words, no repeats) |
 | 12 | 🔊 **Made-to-measure sounds** (only if needed) | 💬 MCP → ✋ by ear | A sound sized to a clip's action where the library has none; approved ones join the library |
 | 13 | Voice stage | 🤖 `make_voice` | Cuts the take into the scenes, Whisper checks every word, captions, scene lengths. Free (reuses the take) |
-| 14 | 🔊 **Music** | 🔘 Studio: **Make the music** (Music card, after voice) + 🤖 `eleven_loop.py` | Two **70 s instrumental** takes (Music v2.5, `instrumental: true`), the prompt describing the sound and a loose arc (never second-by-second cues: they are not followed), ~1,050 credits; `eleven_loop.py --start auto` picks the best window at the video's exact length, crossfades its end into its opening (the loop) and dips 1.5-4 kHz for the voice; takes in `art/videos/<slug>/music/`, loops in the assets (`eleven_tool.mjs save-music` does both); the first loop goes in use only when the video has none of its own, the owner picks on the Music card; run the voice stage again (free). No code score is made on these niches |
+| 14 | 🔊 **Music** | 🔘 Studio: **Make the music** (Music card, after voice) + 🤖 `eleven_loop.py` | Two **70 s instrumental** takes (Music v2.5, `instrumental: true`), the prompt describing the sound and a loose arc (never second-by-second cues: they are not followed), ~1,050 credits; `eleven_loop.py --start auto` picks the best window at the video's exact length (level, tone and, since 2026-12-22, the same notes second by second through the join), crossfades its end into its opening over 3 s (the loop) and dips 1.5-4 kHz for the voice; takes in `art/videos/<slug>/music/`, loops in the assets (`eleven_tool.mjs save-music` does both); the first loop goes in use only when the video has none of its own, the owner picks on the Music card; run the voice stage again (free). **The loop always fits** (owner, 2026-12-22): after every voice run and before every render Studio remakes a loop whose length no longer matches the video (`fit_loop.py`, Fit the music loop: the same take or score seed, only `audio.music` changes), and validate-storyboard refuses a loop of another length. No code score is made on these niches |
 | 15 | Separate files | 🤖 | Narration and music as aligned WAVs in `art/videos/<slug>/stems/` (kept after upload) |
 | 16 | Preview | 🤖 → ✋ **gate 4** | Music level slider and Sounds panel live on the Preview card |
 | 17 | Final | 🤖 | `FinalCut/<NN>-<slug>/<slug>-vN.mp4` |
@@ -281,7 +283,7 @@ every beat.
 | `id` | `<N>-<beat>`; also the file the art run makes: `art/videos/<slug>/scene-<id>.png` |
 | `brief` | what the painting shows: who, the action, the place, camera, mood |
 | `figures` | named figures, main character first |
-| `wear` | per figure, the wardrobe items they wear in this painting (props only where the story has them): `"<mythology>/<id>"` from the wardrobe library, or a bare id from the character's own wardrobe |
+| `wear` | per figure, the wardrobe items they wear in this painting (props only where the story has them; battle dress, owner 2026-12-23: every warrior fighting on a battlefield wears armour even when the passage never names it, except non-combatants, scenes away from the fight, or a source saying otherwise; no two figures in a painting share armour; a warrior keeps his across the video; storyboard skill "Battle dress"): `"<mythology>/<id>"` from the wardrobe library, or a bare id from the character's own wardrobe |
 | `wardrobe.make` | (storyboard level, plans from 2026-12-19) every worn item that exists nowhere yet, for this video's one wardrobe sheet: `ref`, `for` (signature items), `folder`, `pair`, `description`, `basis` |
 | `move` | (niches with `format.cameraMoves`, 2026-12-21) the painting's camera move: push, low-angle-push, crane-down, pull-back, short-arc, overhead; a move that needs an angle has it in the brief |
 | `heroMove` | (same) true on the video's one hero move: the reversal or payoff painting, a move other than push |
@@ -385,8 +387,11 @@ part and stops for review:
    **Quick transitions (owner, 2026-12-21; `docs/prd-quick-transitions.md`; mahabharata, niche config
    `format.transitions`):** up to 4 joins between takes can become a 2.5 s narration pause filled by a 5 s
    background-only Vivix clip at 2x (storyboard `transitions`). New videos (PRD part J): the scene plan marks each
-   hand-over continuous or quick and lists the quick ones; after gate 2 Make the clips writes the take and transition
-   prompts, then one making run paints the sheet, picks panels and makes takes and transitions together; gate 3 shows
+   hand-over continuous or quick and lists the quick ones; after gate 2 the transitions storyboard (PRD part K, owner
+   2026-12-22: a strip on the Clips card; switch joins between takes, re-measured free; Make the transition storyboard
+   paints the sheet of opening frames, about 22 credits, no clip) is reviewed; then Make the clips writes the take
+   prompts and one making run makes takes and transitions together (painting the sheet itself only when no board
+   was made); gate 3 shows
    them in playing order; after Fill Studio adds them (`ui/tools/transition_sheet.mjs apply`), then voice and joins.
    Older videos add them after their takes from the Clips card's Quick transitions panel. `make_voice.py` adds the pauses and
    writes `totalSec` to `length.json`; the music loop is cut at that total. Rules: `art/README.md` "Quick transitions".
@@ -678,6 +683,8 @@ node scripts/art/fetch_clip.mjs <video-url> <slug> clip-scene-<id>
 node scripts/video/make_seekable.mjs niches/<name>/video/intro.mp4
 # ElevenLabs music take -> the video's looped score (owner, 2026-12-20)
 .venv/Scripts/python.exe scripts/music/eleven_loop.py art/videos/<slug>/music/eleven-take<N>.mp3 renderer/public/assets/<slug>/music-eleven-take<N>-<secs>s-loop.wav --storyboard storyboards/<slug>.voiced.storyboard.json --start auto --meta art/videos/<slug>/music/eleven-take<N>.json
+# a looping score cut for another length -> remade at the video's length (owner, 2026-12-22; Studio runs it by itself)
+.venv/Scripts/python.exe -I scripts/music/fit_loop.py <slug>
 
 # voice, render, thumbnails
 .venv/Scripts/python.exe scripts/voice/make_voice.py storyboards/<slug>.storyboard.json [--speed 1.0]   # per-video speed
@@ -755,8 +762,9 @@ Kept here when CLAUDE.md was shortened (the full old text: `docs/archive/CLAUDE-
   `ideas/<niche>/<slug>.moods.json` and real tabla from `models/samples/tabla-deolekar/` (CC BY 4.0; its credit
   line goes in every description that uses it, the sidecar's `credit`, publish step 7b).
 - **Bookend voice clips** live in `niches/<name>/voice/`.
-- **Thumbnail lettering:** our own LoreScroll fonts (`fonts/`, built in code), coloured gold-silver by default or
-  silver-bronze (`thumbnail.palette`, `make_thumbnail.py --palette`).
+- **Thumbnail lettering:** our own LoreScroll fonts (`fonts/`, built in code), or Yatra One (`yatra`, Google Fonts,
+  SIL OFL; owner, 2026-12-23), coloured silver-bronze by default (owner, 2026-12-23) or gold-silver
+  (`thumbnail.palette`, `make_thumbnail.py --palette`).
 - **Fix runs** copy every file they may change to `ui/state/fix/<slug>/runs/` (Undo). Helpers: `ui/tools/fix_tool.mjs`
   (where / frames / render), `ui/tools/rules_check.mjs` (today's rules, tagged with their fix),
   `ui/tools/proposal.mjs` (applies a proposal, with checks, and puts the old files back on a failure).

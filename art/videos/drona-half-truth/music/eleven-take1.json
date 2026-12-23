@@ -1,0 +1,17 @@
+{
+  "audio": "eleven-take1.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 70,
+  "instrumental": true,
+  "prompt": "Slow, restrained, brooding Indian classical-cinematic instrumental, no vocals, around 64 bpm in a minor raga mood, for a tragic story of a trusted man and a half-truth on a battlefield. A low tanpura ",
+  "made": {
+    "date": "2026-12-23",
+    "via": "ElevenLabs MCP creative_generate_in_flow (music, Studio music run)",
+    "flowId": "euYftJY2sdpKq4rotEqn",
+    "generationId": "KcVGuFU9288kP61nlYhN",
+    "credits": 524.9,
+    "usd": 0.1,
+    "studioJob": "my0i7mrk-6a5d87"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-23 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

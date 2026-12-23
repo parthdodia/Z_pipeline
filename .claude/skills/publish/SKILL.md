@@ -202,8 +202,10 @@ summary so the owner can change it.
      `thumbnail.byMythology` (the script reads it from the storyboard's score name, `music-<mythology>-...`; `--mythology`
      overrides): `rune` (Norse), `rune-doom` (Norse in gods-doomsday), `epic` (Indian; its headline bar's line ends are
      added automatically), `carved` (Egyptian, Greek), `doom` (any other); lore's Slavic stories keep `griffy-fire`.
-     Colours: `gold-silver` (gold starred word, silver lines, blue glow, navy panel; the default) or `silver-bronze`
-     (silver starred word, bronze-gold lines, warm glow); config `thumbnail.palette`, or `--palette` for one video
+     **`yatra` (owner, 2026-12-23):** Yatra One (Google Fonts, SIL OFL, `renderer/public/fonts/yatra-one`), a bold brush
+     sans that reads fastest in the phone grid; any mythology, epic's sizes and panel layout.
+     Colours: `silver-bronze` (silver starred word, bronze-gold lines, warm glow; the default since 2026-12-23) or
+     `gold-silver` (gold starred word, silver lines, blue glow, navy panel); config `thumbnail.palette`, or `--palette` for one video
      (gold-silver stands out on fiery or golden paintings, silver-bronze on snow, stone and interiors). 16:9: the
      panel layout. Fixed sizes, about 6 letters in the starred word and 13 per line (epic a little fewer); the
      printed `style:` line says which font, palette and mythology were used.

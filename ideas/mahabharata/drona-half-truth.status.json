@@ -1,14 +1,345 @@
 {
   "slug": "drona-half-truth",
   "niche": "mahabharata",
-  "title": "Yudhishthira, who never lies, says \"Ashvatthama is dead\" and \"the e...",
+  "title": "Drona's End: Yudhishthira's Half-Truth",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-23T16:28:31.200Z",
+      "hash": "sha1:909a2ea87b5920277e0f3e14d9c56cf026ca1ad8",
+      "basis": "sha1:422fccfb9c1b342264f4fa2994012ecabfc2063b"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-drona.png": "approved",
+        "scene-2-plan.png": "approved",
+        "scene-3-elephant.png": "approved",
+        "scene-4-fights-on.png": "approved",
+        "scene-5-word.png": "approved",
+        "scene-6-weapons.png": "approved",
+        "scene-7-garb.png": "approved"
+      },
+      "sheets": {
+        "drona": "drona-sheet-v1.png",
+        "yudhishthira": "yudhishthira-sheet-v1.png",
+        "krishna": "krishna-sheet-v2.png",
+        "bhima": "bhima-sheet-v1.png",
+        "dhrishtadyumna": "dhrishtadyumna-sheet-v1.png",
+        "arjuna": "arjuna-sheet-v1.png"
+      },
+      "wardrobes": {
+        "krishna": "krishna-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-drona.mp4": "approved",
+        "clip-scene-2-plan.mp4": "approved",
+        "clip-scene-3-elephant.mp4": "approved",
+        "clip-scene-4-fights-on.mp4": "approved",
+        "clip-scene-5-word.mp4": "approved",
+        "clip-scene-6-weapons.mp4": "approved",
+        "clip-scene-7-garb.mp4": "approved",
+        "transition-elephant.mp4": "approved",
+        "transition-fights-on.mp4": "approved",
+        "transition-plan.mp4": "approved",
+        "transition-weapons.mp4": "approved",
+        "transition-word.mp4": "approved"
+      },
+      "approvedAt": "2026-12-23T18:24:20.916Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-23T17:25:44.731Z",
+      "files": [
+        "scene-1-hook-drona.png",
+        "scene-2-plan.png",
+        "scene-3-elephant.png",
+        "scene-4-fights-on.png",
+        "scene-5-word.png",
+        "scene-6-weapons.png",
+        "scene-7-garb.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-23T18:24:20.916Z",
+      "files": [
+        "clip-scene-1-hook-drona.mp4",
+        "clip-scene-2-plan.mp4",
+        "clip-scene-3-elephant.mp4",
+        "clip-scene-4-fights-on.mp4",
+        "clip-scene-5-word.mp4",
+        "clip-scene-6-weapons.mp4",
+        "clip-scene-7-garb.mp4",
+        "transition-elephant.mp4",
+        "transition-fights-on.mp4",
+        "transition-plan.mp4",
+        "transition-weapons.mp4",
+        "transition-word.mp4"
+      ]
+    }
+  },
   "history": [
     {
       "at": "2026-12-19T21:58:31.224Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-23T14:26:54.426Z",
+      "event": "Claude research run ok ($0.97), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T14:27:14.173Z",
+      "event": "fact sheet written and checked; drafting the script",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T14:30:36.968Z",
+      "event": "Claude draft run ok ($0.72), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T14:36:13.195Z",
+      "event": "Claude draft run ok ($0.40), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T14:50:21.870Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T14:51:10.604Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T14:58:32.434Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T14:58:32.546Z",
+      "event": "names already checked in this niche, reused: Ashvatthama, Yudhishthira",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T14:58:33.057Z",
+      "event": "checking Dhrishtadyumna on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T14:58:33.414Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T15:00:04.542Z",
+      "event": "Claude names run ok ($0.34), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T15:00:05.000Z",
+      "event": "names approved by default after the web check (change any in Library > Pronunciations): Ashvatthama → ush-vut-TAA-maa (medium confidence), Yudhishthira → yoo-DISH-teer (medium confidence), Dhrishtadyumna → DRISH-tud-yoom-nuh (medium confidence)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T15:07:44.427Z",
+      "event": "Claude storyboard run ok ($1.50), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T15:07:44.445Z",
+      "event": "storyboard plan built; record the narration with ElevenLabs next (Scene Planning card): the length is measured on the take, and art waits for it",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T15:09:57.335Z",
+      "event": "script narration edited after approval: back to draft; storyboard, voice, preview and kit are out of date",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T15:10:31.325Z",
+      "event": "script narration edited",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T15:11:17.316Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T15:12:22.549Z",
+      "event": "storyboard words updated from the script (1 scene: weapons); run voice again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T15:14:13.821Z",
+      "event": "Claude narration run ok ($0.30), claude-sonnet-5-5; 394 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T15:14:13.851Z",
+      "event": "narration recorded: art/videos/drona-half-truth/voice/narration-cedric-take1.json (59.44 s, 126 words, every word checked); measuring the length",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T15:14:27.356Z",
+      "event": "length measured: 57.1 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T15:20:41.925Z",
+      "event": "Claude art run ok ($1.91), claude-opus-5-5; 40 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T16:08:04.959Z",
+      "event": "Claude art run ok ($2.02), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T16:08:06.548Z",
+      "event": "painting prompts written for 1-hook-drona, 2-plan, 3-elephant, 4-fights-on, 5-word, 6-weapons, 7-garb; painting them",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T16:17:43.318Z",
+      "event": "Claude art run ok ($1.48), claude-sonnet-5-5; 202 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T16:28:31.205Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T16:28:44.697Z",
+      "event": "storyboard words updated from the script (2 scenes: fights-on, word); run voice again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T16:29:53.148Z",
+      "event": "Claude narration run ok ($0.32), claude-sonnet-5-5; 394 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T16:29:53.165Z",
+      "event": "narration recorded: art/videos/drona-half-truth/voice/narration-cedric-take2.json (59.44 s, 126 words, every word checked); measuring the length",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T16:30:00.060Z",
+      "event": "length measured: 57.2 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T17:25:44.728Z",
+      "event": "wardrobe library items reviewed with the scenes: hindu/sword-drawn-steel",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T17:25:44.731Z",
+      "event": "gate 2: scenes approved (7 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T17:36:46.141Z",
+      "event": "the art run updated the storyboard plan to match a repainted painting (the owner sees it at gate 2)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T17:36:46.202Z",
+      "event": "Claude art run ok ($2.49), claude-opus-5-5; 31 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T17:37:07.969Z",
+      "event": "length measured: 57.2 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T17:41:15.794Z",
+      "event": "Claude art run ok ($1.32), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T17:41:16.723Z",
+      "event": "take prompts written for clip-scene-1-hook-drona, clip-scene-2-plan, clip-scene-3-elephant, clip-scene-4-fights-on, clip-scene-5-word, clip-scene-6-weapons, clip-scene-7-garb and 5 quick transition(s); making the takes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:19:49.812Z",
+      "event": "Claude art run ok ($2.72), claude-sonnet-5-5; 405 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:21:13.794Z",
+      "event": "take check: every take opens on its painting and lands on the next take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:24:20.915Z",
+      "event": "gate 3: clips approved (12)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T18:24:21.060Z",
+      "event": "fill could not start by itself: Studio was updated after it started (claude.mjs). Close Studio and start it again (start-studio.bat), then run this again, so the run gets the new instructions.",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:37:53.691Z",
+      "event": "Claude fill run ok ($1.25), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T18:48:29.366Z",
+      "event": "storyboard visuals edited (elephant); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T18:50:32.457Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T19:07:49.545Z",
+      "event": "Claude music run ok ($0.34), claude-sonnet-5-5; 1050 ElevenLabs credits (2 generations)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T19:07:49.573Z",
+      "event": "ElevenLabs music: music-eleven-take1-57s-loop.wav, music-eleven-take2-57s-loop.wav; music-eleven-take1-57s-loop.wav put in use (pick another on the Music card), run voice again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T19:09:39.863Z",
+      "event": "music approved: music-eleven-take1-57s-loop.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T19:11:29.913Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
     }
-  ]
+  ],
+  "claude": {
+    "research": "0d5e4be9-b90b-4f45-bf91-bb7e815caff0",
+    "draft": "59e05663-fef6-4caf-a7ec-a5da36795980",
+    "names": "959989c7-291a-4e49-93e9-d32fb7ee6edb",
+    "storyboard": "9c99e20e-1d9b-4073-80a0-86279005a510",
+    "narration": "41de6118-484c-4efd-ac6f-991fae361e45",
+    "art": "e94c11e7-c131-4401-9435-8e2193eef715",
+    "fill": "bc79b8f9-c6af-48a7-9576-5eec6aa05ec7",
+    "music": "dfef0a23-586d-404b-8c81-cf9224e6dd8b"
+  },
+  "credits": {
+    "spent": 678
+  },
+  "music": {
+    "approved": {
+      "file": "music-eleven-take1-57s-loop.wav",
+      "approvedAt": "2026-12-23T19:09:39.863Z"
+    }
+  }
 }
