@@ -118,7 +118,7 @@
   },
   "music": {
     "file": "niches/lore/music/lore-ambience.wav",
-    "volume": 0.1,
+    "volume": 0.18,
     "license": "own: synthesized by scripts/music/make_ambience.py (tanpura drone, pad, temple bells), 2026-11-22 (shared with the lore niche)",
     "style": "ramayan",
     "perVideo": false

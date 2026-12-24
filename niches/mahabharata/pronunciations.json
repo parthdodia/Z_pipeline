@@ -8,12 +8,24 @@
       "say": "ush-vut-TAA-maa",
       "status": "approved"
     },
+    "Bhishma": {
+      "say": "BEESH-muh",
+      "status": "approved"
+    },
+    "Brahmacharya": {
+      "say": "brah-muh-CHAR-yuh",
+      "status": "approved"
+    },
     "Brahmana": {
       "say": "BRAA-mun",
       "status": "approved"
     },
     "Chakravyuha": {
-      "say": "CHUK-ruv-yoo",
+      "say": "CHUCK-ruh-vyoo",
+      "status": "approved"
+    },
+    "Devavrata": {
+      "say": "day-vuh-VRUT",
       "status": "approved"
     },
     "Dhrishtadyumna": {
@@ -61,6 +73,10 @@
     },
     "Parashurama": {
       "say": "pur-shoo-RAAM",
+      "status": "approved"
+    },
+    "Sikhandin": {
+      "say": "shih-KUN-din",
       "status": "approved"
     },
     "Suta": {

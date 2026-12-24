@@ -82,6 +82,9 @@
       "approvedAt": "2026-12-22T19:12:44.496Z",
       "hash": "sha1:46a69ec34c019469abcd74dbe00d1a5a140791ed",
       "musicVolume": 0.1
+    },
+    "kit": {
+      "approvedAt": "2026-12-24T09:04:04.313Z"
     }
   },
   "history": [
@@ -314,6 +317,26 @@
       "at": "2026-12-22T20:01:25.766Z",
       "event": "Claude publish run ok ($0.75), claude-sonnet-5-5",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-24T09:03:48.838Z",
+      "event": "first comment picked: \"Krishna calls him a slayer of children; Bhima says he goes free as the Pandavas' teacher's son. Who was right?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T09:04:04.313Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T14:41:26.911Z",
+      "event": "marked uploaded 2026-12-24",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T14:41:26.955Z",
+      "event": "cleaned up after upload: 43 files, 340 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -329,5 +352,10 @@
   },
   "credits": {
     "spent": 826
+  },
+  "uploaded": {
+    "date": "2026-12-24",
+    "youtube": "https://youtube.com/shorts/DDYeS1GbwkY",
+    "instagram": "https://www.instagram.com/reel/DhVTlc6znjd/"
   }
 }

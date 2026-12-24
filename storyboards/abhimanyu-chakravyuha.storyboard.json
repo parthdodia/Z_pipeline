@@ -18,7 +18,7 @@
   },
   "audio": {
     "voice": null,
-    "music": null,
+    "music": "assets/abhimanyu-chakravyuha/music-eleven-take2-53s-loop.wav",
     "tts": {
       "engine": "elevenlabs-take",
       "voice": "aeRRtStOTA4yfgjsd8Bd",
@@ -28,7 +28,9 @@
       "lang": "en-gb",
       "align": "whisper",
       "take": "art/videos/abhimanyu-chakravyuha/voice/narration-cedric-take2.json"
-    }
+    },
+    "musicLoop": true,
+    "musicVolume": 0.18
   },
   "captions": [],
   "scenes": [
@@ -38,7 +40,31 @@
       "durationSec": 4.7,
       "source": "P1 (hook): his father taught him how to penetrate the array, but he will not be able to come out; Arjuna never taught him the way out — [S1 7.33.4, 7.72.5]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/abhimanyu-chakravyuha/clip-scene-1-hook-face.mp4",
+        "clipSec": 6.542,
+        "fit": "stretch",
+        "endSrc": "assets/abhimanyu-chakravyuha/scene-2-away.png",
+        "lead": {
+          "src": "assets/abhimanyu-chakravyuha/scene-1-hook-face.png",
+          "depth": "assets/abhimanyu-chakravyuha/scene-1-hook-face.depth.png",
+          "dolly": {
+            "x": 0.46,
+            "y": 0.26
+          }
+        },
+        "seam": 3.41,
+        "sfx": [
+          {
+            "sound": "drum-hit",
+            "at": 0,
+            "volume": 0.55
+          },
+          {
+            "sound": "wind",
+            "volume": 0.2
+          }
+        ],
         "hook": "SIX WARRIORS, ONE BOY",
         "title": "ABHIMANYU",
         "caption": "ARJUNA'S SON",
@@ -72,7 +98,8 @@
           "location": "hindu/kurukshetra",
           "handover": "continuous",
           "handoverReason": "the hook's boy and the clock that follows are one thought: the dust across the array parts on the man drawn away from it"
-        }
+        },
+        "blend": 1.0
       }
     },
     {
@@ -81,7 +108,35 @@
       "durationSec": 4.7,
       "source": "P2 (re-hook): the Samsaptakas challenge Arjuna and take him to the southern side; he returns and finds Abhimanyu missing — [S1 7.31.5, 7.72.5]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/abhimanyu-chakravyuha/clip-scene-2-away.mp4",
+        "clipSec": 6.542,
+        "fit": "stretch",
+        "endSrc": "assets/abhimanyu-chakravyuha/scene-3-vow.png",
+        "lead": {
+          "src": "assets/abhimanyu-chakravyuha/scene-2-away.png",
+          "depth": "assets/abhimanyu-chakravyuha/scene-2-away.depth.png",
+          "dolly": {
+            "x": 0.2,
+            "y": 0.47
+          }
+        },
+        "seam": 4.271,
+        "sfx": [
+          {
+            "sound": "chariot",
+            "volume": 0.3
+          },
+          {
+            "sound": "battle",
+            "volume": 0.15
+          },
+          {
+            "sound": "arrow-whoosh",
+            "word": "challenge",
+            "volume": 0.45
+          }
+        ],
         "title": "ARJUNA",
         "caption": "DRAWN TO THE SOUTH",
         "snap": {
@@ -120,7 +175,8 @@
           "location": "hindu/kurukshetra",
           "handover": "continuous",
           "handoverReason": "the bow arm that carries Arjuna away swings onto the arm of the boy left behind: one shot from the father to the son"
-        }
+        },
+        "blend": 0.5
       }
     },
     {
@@ -129,7 +185,36 @@
       "durationSec": 8.9,
       "source": "P3: Abhimanyu says his father taught him to penetrate the array but he will not be able to come out if danger overtakes him; Yudhishthira promises that all will follow — [S1 7.33.3-7.33.5]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/abhimanyu-chakravyuha/clip-scene-3-vow.mp4",
+        "clipSec": 8.042,
+        "fit": "stretch",
+        "endSrc": "assets/abhimanyu-chakravyuha/scene-4-breach.png",
+        "lead": {
+          "src": "assets/abhimanyu-chakravyuha/scene-3-vow.png",
+          "depth": "assets/abhimanyu-chakravyuha/scene-3-vow.depth.png",
+          "dolly": {
+            "x": 0.64,
+            "y": 0.2
+          }
+        },
+        "seam": 5.158,
+        "sfx": [
+          {
+            "sound": "wind-2",
+            "volume": 0.2
+          },
+          {
+            "sound": "cloth-rustle",
+            "word": "Yudhishthira",
+            "volume": 0.3
+          },
+          {
+            "sound": "battle-cry",
+            "word": "follow",
+            "volume": 0.4
+          }
+        ],
         "title": "YUDHISHTHIRA",
         "caption": "ARJUNA'S ELDEST BROTHER",
         "snap": {
@@ -168,7 +253,8 @@
           "location": "hindu/kurukshetra",
           "handover": "quick",
           "handoverReason": "a jump in place: from the promise at the Pandava line to the array itself, the camera lifting over the host to the whole circle"
-        }
+        },
+        "blend": 0.5
       }
     },
     {
@@ -177,7 +263,40 @@
       "durationSec": 7.4,
       "source": "P4 (reversal): he breaks in; Jayadratha, by a boon from Mahadeva, fills up the path he made and checks every Pandava who tries to follow — [S1 7.41.4]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/abhimanyu-chakravyuha/clip-scene-4-breach.mp4",
+        "clipSec": 7.209,
+        "fit": "stretch",
+        "endSrc": "assets/abhimanyu-chakravyuha/scene-5-bow.png",
+        "lead": {
+          "src": "assets/abhimanyu-chakravyuha/scene-4-breach.png",
+          "depth": "assets/abhimanyu-chakravyuha/scene-4-breach.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.68
+          }
+        },
+        "seam": 7.159,
+        "sfx": [
+          {
+            "sound": "tension-drone",
+            "volume": 0.25
+          },
+          {
+            "sound": "battle-2",
+            "volume": 0.12
+          },
+          {
+            "sound": "impact-hit",
+            "word": "fills",
+            "volume": 0.55
+          },
+          {
+            "sound": "arrow-volley",
+            "word": "stops",
+            "volume": 0.45
+          }
+        ],
         "title": "JAYADRATHA",
         "caption": "RULER OF THE SINDHUS",
         "snap": {
@@ -218,7 +337,36 @@
       "durationSec": 7,
       "source": "P5: Karna cuts his bow; Kritavarman slays his steeds and Kripa his two Parshni charioteers; six great car-warriors cover the carless youth with arrows — [S1 7.46.7-7.46.8]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/abhimanyu-chakravyuha/clip-scene-5-bow.mp4",
+        "clipSec": 6.542,
+        "fit": "stretch",
+        "endSrc": "assets/abhimanyu-chakravyuha/scene-6-mace.png",
+        "lead": {
+          "src": "assets/abhimanyu-chakravyuha/scene-5-bow.png",
+          "depth": "assets/abhimanyu-chakravyuha/scene-5-bow.depth.png",
+          "dolly": {
+            "x": 0.82,
+            "y": 0.35
+          }
+        },
+        "seam": 5.908,
+        "sfx": [
+          {
+            "sound": "battle-3",
+            "volume": 0.15
+          },
+          {
+            "sound": "horse-neigh",
+            "word": "horses",
+            "volume": 0.4
+          },
+          {
+            "sound": "arrow-volley-2",
+            "word": "cover",
+            "volume": 0.5
+          }
+        ],
         "title": "KARNA",
         "caption": "ONE OF THE SIX",
         "snap": {
@@ -267,7 +415,35 @@
       "durationSec": 6.6,
       "source": "P6: Abhimanyu and Duhsasana's son strike each other with maces and both fall; Duhsasana's son rises first and strikes him as he is on the point of rising — [S1 7.47.3-7.47.4]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/abhimanyu-chakravyuha/clip-scene-6-mace.mp4",
+        "clipSec": 6.542,
+        "fit": "stretch",
+        "endSrc": "assets/abhimanyu-chakravyuha/scene-7-camp.png",
+        "lead": {
+          "src": "assets/abhimanyu-chakravyuha/scene-6-mace.png",
+          "depth": "assets/abhimanyu-chakravyuha/scene-6-mace.depth.png",
+          "dolly": {
+            "x": 0.78,
+            "y": 0.36
+          }
+        },
+        "seam": 5.992,
+        "sfx": [
+          {
+            "sound": "wind-4",
+            "volume": 0.18
+          },
+          {
+            "sound": "battle-4",
+            "volume": 0.12
+          },
+          {
+            "sound": "mace-hit-3",
+            "word": "strikes",
+            "volume": 0.5
+          }
+        ],
         "snap": {
           "word": "strikes",
           "motion": "push-in"
@@ -314,7 +490,38 @@
       "durationSec": 11.6,
       "source": "P7 (send line, loop): both armies agreed before the war car-warrior against car-warrior; Arjuna returns and cannot find him; none save the boy could break the array; the loop runs into the hook — [S1 6.1.8-6.1.9, 7.46.8, 7.72.5, 7.33.4]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/abhimanyu-chakravyuha/clip-scene-7-camp.mp4",
+        "clipSec": 14.375,
+        "fit": "stretch",
+        "endSrc": "assets/abhimanyu-chakravyuha/scene-1-hook-face.png",
+        "lead": {
+          "src": "assets/abhimanyu-chakravyuha/scene-7-camp.png",
+          "depth": "assets/abhimanyu-chakravyuha/scene-7-camp.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.37
+          }
+        },
+        "seam": 12.5,
+        "sfx": [
+          {
+            "sound": "horse-snort",
+            "word": "returns",
+            "volume": 0.35
+          },
+          {
+            "sound": "crow-caw",
+            "word": "cannot",
+            "volume": 0.3
+          },
+          {
+            "sound": "reverse-swell",
+            "word": "taught",
+            "at": 0.3,
+            "volume": 0.5
+          }
+        ],
         "snap": {
           "word": "returns",
           "motion": "push-in"
@@ -388,7 +595,12 @@
       "mode": "over",
       "kind": "crane",
       "motion": "the camera lifts fast off the Pandava line, rising over rows of spears and banners and rolling dust until the whole circular array lies below like one coiled ring; no faces, no figure in focus",
-      "reason": "a jump in place from the promise at the line to the array itself (7.33.5, 7.41.4)"
+      "reason": "a jump in place from the promise at the line to the array itself (7.33.5, 7.41.4); it plays over 'Yudhishthira promises to follow'",
+      "rate": 2,
+      "src": "assets/abhimanyu-chakravyuha/transition-vow.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-1.png",
+      "sfx": "wind-howl"
     },
     {
       "after": "breach",
@@ -396,7 +608,12 @@
       "mode": "over",
       "kind": "whip-pan",
       "motion": "a fast whip-pan along the packed rings inside the array, spear-points, wheel rims and banners streaking past, to a clearing in the dust where a wrecked war car stands; no faces, no figure in focus",
-      "reason": "a jump from the lane's mouth to the heart of the array, where the boy fights alone (7.41.4 to 7.46.8)"
+      "reason": "a jump from the lane's mouth to the heart of the array, where the boy now fights alone (7.41.4 to 7.46.8); it plays over 'stops every Pandava who follows'",
+      "rate": 2,
+      "src": "assets/abhimanyu-chakravyuha/transition-breach.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-2.png",
+      "sfx": "whoosh"
     },
     {
       "after": "bow",
@@ -404,7 +621,12 @@
       "mode": "over",
       "kind": "object-flight",
       "motion": "following a volley of feathered arrows streaking low over the churned dust, the ground blurring beneath them, until the shafts drop into the earth before the broken pieces of a chariot wheel; no faces, no figure in focus",
-      "reason": "the arrows the source has (7.46.8) carry the eye on to where the fight ends, the wheel cut into fragments (7.47.1)"
+      "reason": "the arrows the source has (7.46.8) carry the eye on to where the fight ends, the wheel cut into fragments (7.47.1); it plays over 'cover one carless boy with arrows'",
+      "rate": 2,
+      "src": "assets/abhimanyu-chakravyuha/transition-bow.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-3.png",
+      "sfx": "arrow-whoosh"
     },
     {
       "after": "mace",
@@ -412,7 +634,12 @@
       "mode": "over",
       "kind": "light-passing",
       "motion": "the camera holds high over the silent field as the bronze-gold light drains from the sky into cold violet twilight, dust settling and banners hanging still; no faces, no figure in focus",
-      "reason": "a jump in time to the evening when Arjuna returns to the camp (7.72.1): only the light passes"
+      "reason": "a jump in time to the evening when Arjuna returns to the camp (7.72.1): only the light passes; it plays over 'strikes him as he rises', so the blow is told, never shown",
+      "rate": 2,
+      "src": "assets/abhimanyu-chakravyuha/transition-mace.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-4.png",
+      "sfx": "wind"
     }
   ],
   "clipChain": true

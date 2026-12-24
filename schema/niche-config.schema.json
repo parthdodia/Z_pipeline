@@ -872,7 +872,7 @@
     "thumbnail": {
       "type": "object",
       "additionalProperties": false,
-      "description": "How scripts/publish/make_thumbnail.py draws this niche's thumbnails (owner, 2026-12-11). Without it: cinzel-gold.",
+      "description": "How scripts/publish/make_thumbnail.py draws this niche's thumbnails (owner, 2026-12-11). Without it: yatra in silver-bronze (owner, 2026-12-24; cinzel-gold before).",
       "properties": {
         "style": {
           "enum": [

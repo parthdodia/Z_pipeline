@@ -26,7 +26,7 @@ import { usage, spentOn, budgetFor } from "./credits.mjs";
 import { fixRecords, undoFix, proposals } from "./fixes.mjs";
 import { youtubePlan, instagramPlan } from "./publish.mjs";
 import { thumbPreview } from "./thumbs.mjs";
-import { isEleven, takeFor, TAKES_FILE } from "./claude.mjs";
+import { isEleven, takeFor, TAKES_FILE, clipsNeedBoard } from "./claude.mjs";
 import { joinsInfo } from "./joins.mjs";
 
 // The Needs-you total across every niche evaluates every video (the slowest thing Studio does). index.mjs keeps it
@@ -87,7 +87,7 @@ function hookLines(hook) {
  * the words and painting from the kit's THUMBNAIL note (either wording: 'Text "A|*B*"' or 'screen hook "A|*B*"',
  * 'scene 4' or 'painting 1'), else the script's ## Screen hook and painting 1; and the style and colours
  * make_thumbnail.py would pick (config thumbnail.byMythology by the video's mythology, else thumbnail.style;
- * thumbnail.palette, else gold-silver).
+ * thumbnail.palette; else yatra in silver-bronze, owner 2026-12-24).
  */
 function thumbDefaults(n, slug, details, cfg, sb, voiced) {
   const note = (String(details ?? "").match(/THUMBNAILS?\b[^:]*:([\s\S]*?)(?:\n- [A-Z]|$)/) ?? [])[1] ?? "";
@@ -104,8 +104,8 @@ function thumbDefaults(n, slug, details, cfg, sb, voiced) {
   let myth = readJsonSafe(`${finalFor(slug)?.folder}/video.json`)?.mythology ?? null;
   if (!myth) myth = (String(voiced?.audio?.music ?? sb?.audio?.music ?? "").match(/music-([a-z]+)-/) ?? [])[1] ?? null;
   const by = th.byMythology ?? {};
-  const style = (myth && by[myth]) || by["*"] || th.style || "cinzel-gold";
-  const palette = th.palette ?? "gold-silver";
+  const style = (myth && by[myth]) || by["*"] || th.style || "yatra";
+  const palette = th.palette ?? "silver-bronze";
   return { lines, painting, style, palette, mythology: myth };
 }
 
@@ -161,7 +161,9 @@ function videoDetails(n, slug, live = false) {
       // PRD part J: transitions the scene plan asked for whose clip is not made yet (priced with the takes)
       planned: (readJsonSafe(sbRel(slug))?.transitions ?? []).filter((t) => !t.src).length,
       // PRD part K: the transitions storyboard (joins between takes, quick or continuous), after gate 2
-      board: v.legacy ? null : (() => { try { return transitionsBoard(n, slug); } catch (e) { return { error: e.message }; } })() } : null,
+      board: v.legacy ? null : (() => { try { return transitionsBoard(n, slug); } catch (e) { return { error: e.message }; } })(),
+      // Make the clips is refused until the board is made (clipsNeedBoard): the Clips card disables it and points here
+      needsBoard: !v.legacy && clipsNeedBoard(n, slug) } : null,
     // seamless joins (owner, 2026-12-21): the take check, the preview check and whether the joins are current
     joins: (() => { try { return joinsInfo(slug); } catch { return null; } })(),
     // ElevenLabs audio (owner, 2026-12-21): the take in use, whether it still matches the words, and the estimates
@@ -438,6 +440,7 @@ export async function handleApi(req, res, url, port) {
     if (a === "jobs" && b) { const j = getJob(b); if (!j) throw new HttpError(404, "no such job"); return json(res, 200, j); }
     if (a === "file") return json(res, 200, readFileApi(q.get("path") ?? ""));
     if (a === "settings") return json(res, 200, getSettings());
+    if (a === "todo") return json(res, 200, readJsonSafe("docs/todo.json") ?? { items: [] });
     if (a === "credits") return json(res, 200, usage());
     if (a === "proposals" && !b) return json(res, 200, { proposals: proposals() });
   }
@@ -472,6 +475,16 @@ export async function handleApi(req, res, url, port) {
     if (a === "jobs" && b && c === "retry") { const j = retry(b, ctx); return json(res, 200, { id: j.id }); }
     if (a === "jobs" && b && c === "dismiss") return json(res, 200, dismiss(b));
     if (a === "settings") return json(res, 200, saveSettings(body));
+    if (a === "todo" && b) {
+      // Only ticks an item done or not done (docs/todo.json); the list itself is written in chat.
+      const t = readJsonSafe("docs/todo.json") ?? { items: [] };
+      const item = t.items?.find((i) => i.id === b);
+      if (!item) throw new HttpError(404, "no such to-do item");
+      item.done = !!body?.done; item.doneAt = item.done ? new Date().toISOString() : null;
+      atomicWrite("docs/todo.json", JSON.stringify(t, null, 2) + "\n");
+      broadcast("files", { paths: ["docs/todo.json"] });
+      return json(res, 200, t);
+    }
     if (a === "credits" && b === "check") { requestCreditCheck(body?.reason === "art estimate" ? "for an art estimate" : "on request", { now: true, force: true }); return json(res, 200, getCredits()); }
     if (a === "credits") { const c = saveCredits(body); broadcast("credits", { credits: getCredits() }); return json(res, 200, c); }
   }

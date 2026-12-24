@@ -1,0 +1,660 @@
+{
+ "about": "One ElevenLabs take of the whole narration (owner, 2026-12-20), made by a Studio narration run and cut into scenes by scripts/voice/tts.py TakeEngine. 'text' must equal the storyboard's narration word for word.",
+ "audio": "narration-cedric-take1.mp3",
+ "text": "Bhishma can choose the day he dies. He lies on a bed of arrows, waiting.\n\nA vow gave him that power. A fisherman chief demands the throne for his daughter's son. Santanu goes home grieving.\n\nHis son Devavrata goes himself. He gives up the throne and swears Brahmacharya. The gods call him Bhishma: the terrible.\n\nOn the tenth day, Bhishma says the hour has come. Arjuna, Sikhandin placed in front, pierces him. Bhishma smiles. Those arrows are Arjuna's, he says.\n\nThe sun is in the south, so he will not let his life go.\n\nHe gave up a throne for his father. His father gave him the hour. After 58 nights, the sun turns north, and his life-breath leaves through the crown of his head, because",
+ "voice_id": "aeRRtStOTA4yfgjsd8Bd",
+ "voiceName": "Cedric - Soothing Midnight Storyteller",
+ "model": "eleven_v4",
+ "settings": "defaults",
+ "durationSec": 53.6,
+ "made": {
+  "date": "2026-12-24",
+  "via": "ElevenLabs MCP creative_generate_speech (Studio narration run)",
+  "flowId": "6uY1UTLUqPSBo3RZQoRc",
+  "generationId": "Dff4uzpD7bAw5pGlkssb",
+  "credits": 345.5,
+  "usd": 0.06,
+  "studioJob": "my1r3gag-b5398c",
+  "licence": "ElevenLabs speech, generated 2026-12-24 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+ },
+ "check": {
+  "ok": true,
+  "words": 126,
+  "scriptWords": 126,
+  "order": true,
+  "mismatches": [],
+  "at": "2026-12-24T16:03:48.005Z"
+ },
+ "words": [
+  {
+   "text": "Bhishma",
+   "start": 0,
+   "end": 0.56
+  },
+  {
+   "text": "can",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "text": "choose",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "text": "the",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "text": "day",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "text": "he",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "text": "dies.",
+   "start": 1.72,
+   "end": 2.8
+  },
+  {
+   "text": "He",
+   "start": 2.88,
+   "end": 3.04
+  },
+  {
+   "text": "lies",
+   "start": 3.2,
+   "end": 3.36
+  },
+  {
+   "text": "on",
+   "start": 3.4,
+   "end": 3.44
+  },
+  {
+   "text": "a",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "text": "bed",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "text": "of",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "text": "arrows,",
+   "start": 4,
+   "end": 4.8
+  },
+  {
+   "text": "waiting.",
+   "start": 4.88,
+   "end": 6
+  },
+  {
+   "text": "A",
+   "start": 6.08,
+   "end": 6.24
+  },
+  {
+   "text": "vow",
+   "start": 6.28,
+   "end": 6.64
+  },
+  {
+   "text": "gave",
+   "start": 6.68,
+   "end": 6.88
+  },
+  {
+   "text": "him",
+   "start": 6.96,
+   "end": 7.04
+  },
+  {
+   "text": "that",
+   "start": 7.16,
+   "end": 7.28
+  },
+  {
+   "text": "power.",
+   "start": 7.44,
+   "end": 8.48
+  },
+  {
+   "text": "A",
+   "start": 8.56,
+   "end": 8.64
+  },
+  {
+   "text": "fisherman",
+   "start": 8.72,
+   "end": 9.12
+  },
+  {
+   "text": "chief",
+   "start": 9.2,
+   "end": 9.52
+  },
+  {
+   "text": "demands",
+   "start": 9.64,
+   "end": 10
+  },
+  {
+   "text": "the",
+   "start": 10.08,
+   "end": 10.16
+  },
+  {
+   "text": "throne",
+   "start": 10.24,
+   "end": 10.56
+  },
+  {
+   "text": "for",
+   "start": 10.64,
+   "end": 10.72
+  },
+  {
+   "text": "his",
+   "start": 10.8,
+   "end": 10.96
+  },
+  {
+   "text": "daughter's",
+   "start": 11.12,
+   "end": 11.36
+  },
+  {
+   "text": "son.",
+   "start": 11.44,
+   "end": 12.4
+  },
+  {
+   "text": "Santanu",
+   "start": 12.48,
+   "end": 12.96
+  },
+  {
+   "text": "goes",
+   "start": 13.04,
+   "end": 13.28
+  },
+  {
+   "text": "home",
+   "start": 13.36,
+   "end": 13.6
+  },
+  {
+   "text": "grieving.",
+   "start": 13.76,
+   "end": 14.88
+  },
+  {
+   "text": "His",
+   "start": 14.96,
+   "end": 15.12
+  },
+  {
+   "text": "son",
+   "start": 15.2,
+   "end": 15.36
+  },
+  {
+   "text": "Devavrata",
+   "start": 15.44,
+   "end": 16.16
+  },
+  {
+   "text": "goes",
+   "start": 16.24,
+   "end": 16.48
+  },
+  {
+   "text": "himself.",
+   "start": 16.6,
+   "end": 17.68
+  },
+  {
+   "text": "He",
+   "start": 17.76,
+   "end": 17.84
+  },
+  {
+   "text": "gives",
+   "start": 17.92,
+   "end": 18.08
+  },
+  {
+   "text": "up",
+   "start": 18.16,
+   "end": 18.24
+  },
+  {
+   "text": "the",
+   "start": 18.32,
+   "end": 18.4
+  },
+  {
+   "text": "throne",
+   "start": 18.48,
+   "end": 18.96
+  },
+  {
+   "text": "and",
+   "start": 19.08,
+   "end": 19.2
+  },
+  {
+   "text": "swears",
+   "start": 19.28,
+   "end": 19.6
+  },
+  {
+   "text": "Brahmacharya.",
+   "start": 19.68,
+   "end": 21.04
+  },
+  {
+   "text": "The",
+   "start": 21.12,
+   "end": 21.2
+  },
+  {
+   "text": "gods",
+   "start": 21.28,
+   "end": 21.6
+  },
+  {
+   "text": "call",
+   "start": 21.68,
+   "end": 21.84
+  },
+  {
+   "text": "him",
+   "start": 21.92,
+   "end": 22.08
+  },
+  {
+   "text": "Bhishma:",
+   "start": 22.24,
+   "end": 23.28
+  },
+  {
+   "text": "the",
+   "start": 23.36,
+   "end": 23.52
+  },
+  {
+   "text": "terrible.",
+   "start": 23.64,
+   "end": 24.8
+  },
+  {
+   "text": "On",
+   "start": 24.88,
+   "end": 24.96
+  },
+  {
+   "text": "the",
+   "start": 25.04,
+   "end": 25.12
+  },
+  {
+   "text": "tenth",
+   "start": 25.2,
+   "end": 25.44
+  },
+  {
+   "text": "day,",
+   "start": 25.52,
+   "end": 26.08
+  },
+  {
+   "text": "Bhishma",
+   "start": 26.16,
+   "end": 26.56
+  },
+  {
+   "text": "says",
+   "start": 26.72,
+   "end": 26.88
+  },
+  {
+   "text": "the",
+   "start": 27.12,
+   "end": 27.28
+  },
+  {
+   "text": "hour",
+   "start": 27.36,
+   "end": 27.6
+  },
+  {
+   "text": "has",
+   "start": 27.68,
+   "end": 27.84
+  },
+  {
+   "text": "come.",
+   "start": 27.92,
+   "end": 28.8
+  },
+  {
+   "text": "Arjuna,",
+   "start": 28.88,
+   "end": 29.76
+  },
+  {
+   "text": "Sikhandin",
+   "start": 29.84,
+   "end": 30.32
+  },
+  {
+   "text": "placed",
+   "start": 30.4,
+   "end": 30.64
+  },
+  {
+   "text": "in",
+   "start": 30.72,
+   "end": 30.8
+  },
+  {
+   "text": "front,",
+   "start": 30.88,
+   "end": 31.52
+  },
+  {
+   "text": "pierces",
+   "start": 31.56,
+   "end": 32
+  },
+  {
+   "text": "him.",
+   "start": 32.12,
+   "end": 32.88
+  },
+  {
+   "text": "Bhishma",
+   "start": 32.96,
+   "end": 33.36
+  },
+  {
+   "text": "smiles.",
+   "start": 33.44,
+   "end": 34.64
+  },
+  {
+   "text": "Those",
+   "start": 34.72,
+   "end": 34.96
+  },
+  {
+   "text": "arrows",
+   "start": 35.04,
+   "end": 35.36
+  },
+  {
+   "text": "are",
+   "start": 35.44,
+   "end": 35.52
+  },
+  {
+   "text": "Arjuna's,",
+   "start": 35.6,
+   "end": 36.4
+  },
+  {
+   "text": "he",
+   "start": 36.48,
+   "end": 36.56
+  },
+  {
+   "text": "says.",
+   "start": 36.72,
+   "end": 37.44
+  },
+  {
+   "text": "The",
+   "start": 37.52,
+   "end": 37.68
+  },
+  {
+   "text": "sun",
+   "start": 37.84,
+   "end": 38
+  },
+  {
+   "text": "is",
+   "start": 38.08,
+   "end": 38.16
+  },
+  {
+   "text": "in",
+   "start": 38.24,
+   "end": 38.32
+  },
+  {
+   "text": "the",
+   "start": 38.4,
+   "end": 38.48
+  },
+  {
+   "text": "south,",
+   "start": 38.84,
+   "end": 39.24
+  },
+  {
+   "text": "so",
+   "start": 39.28,
+   "end": 39.36
+  },
+  {
+   "text": "he",
+   "start": 39.44,
+   "end": 39.52
+  },
+  {
+   "text": "will",
+   "start": 39.64,
+   "end": 39.76
+  },
+  {
+   "text": "not",
+   "start": 39.88,
+   "end": 40
+  },
+  {
+   "text": "let",
+   "start": 40.08,
+   "end": 40.24
+  },
+  {
+   "text": "his",
+   "start": 40.32,
+   "end": 40.4
+  },
+  {
+   "text": "life",
+   "start": 40.52,
+   "end": 40.64
+  },
+  {
+   "text": "go.",
+   "start": 40.72,
+   "end": 41.6
+  },
+  {
+   "text": "He",
+   "start": 41.68,
+   "end": 41.76
+  },
+  {
+   "text": "gave",
+   "start": 41.8,
+   "end": 42
+  },
+  {
+   "text": "up",
+   "start": 42.04,
+   "end": 42.08
+  },
+  {
+   "text": "a",
+   "start": 42.16,
+   "end": 42.24
+  },
+  {
+   "text": "throne",
+   "start": 42.36,
+   "end": 42.64
+  },
+  {
+   "text": "for",
+   "start": 42.72,
+   "end": 42.8
+  },
+  {
+   "text": "his",
+   "start": 42.88,
+   "end": 43.04
+  },
+  {
+   "text": "father.",
+   "start": 43.48,
+   "end": 44
+  },
+  {
+   "text": "His",
+   "start": 44.12,
+   "end": 44.24
+  },
+  {
+   "text": "father",
+   "start": 44.56,
+   "end": 44.88
+  },
+  {
+   "text": "gave",
+   "start": 44.92,
+   "end": 45.12
+  },
+  {
+   "text": "him",
+   "start": 45.2,
+   "end": 45.28
+  },
+  {
+   "text": "the",
+   "start": 45.36,
+   "end": 45.44
+  },
+  {
+   "text": "hour.",
+   "start": 45.52,
+   "end": 46.4
+  },
+  {
+   "text": "After",
+   "start": 46.48,
+   "end": 46.8
+  },
+  {
+   "text": "58",
+   "start": 46.88,
+   "end": 47.44
+  },
+  {
+   "text": "nights,",
+   "start": 47.48,
+   "end": 48.133
+  },
+  {
+   "text": "the",
+   "start": 48.187,
+   "end": 48.24
+  },
+  {
+   "text": "sun",
+   "start": 48.4,
+   "end": 48.56
+  },
+  {
+   "text": "turns",
+   "start": 48.64,
+   "end": 48.96
+  },
+  {
+   "text": "north,",
+   "start": 49.28,
+   "end": 49.64
+  },
+  {
+   "text": "and",
+   "start": 49.68,
+   "end": 49.76
+  },
+  {
+   "text": "his",
+   "start": 49.84,
+   "end": 50
+  },
+  {
+   "text": "life-breath",
+   "start": 50.08,
+   "end": 50.64
+  },
+  {
+   "text": "leaves",
+   "start": 50.72,
+   "end": 51.04
+  },
+  {
+   "text": "through",
+   "start": 51.12,
+   "end": 51.28
+  },
+  {
+   "text": "the",
+   "start": 51.32,
+   "end": 51.36
+  },
+  {
+   "text": "crown",
+   "start": 51.44,
+   "end": 51.68
+  },
+  {
+   "text": "of",
+   "start": 51.76,
+   "end": 51.84
+  },
+  {
+   "text": "his",
+   "start": 51.92,
+   "end": 52
+  },
+  {
+   "text": "head,",
+   "start": 52.16,
+   "end": 52.8
+  },
+  {
+   "text": "because",
+   "start": 52.88,
+   "end": 53.68
+  }
+ ]
+}

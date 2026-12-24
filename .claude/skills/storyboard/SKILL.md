@@ -59,6 +59,11 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
      (`node scripts/sources/show.mjs <work> <ref>-<ref>`) and take the place, the figures present,
      what they do and hold, and what happens to them from the text. Where the script's wording and
      the text disagree, flag it in your summary to me.
+     **Facts first, never assume (owner, 2026-12-24; CLAUDE.md):** describe the story's signature image
+     exactly as the text has it (Bhishma's bed is the arrows piercing his whole body and holding it off
+     the ground, 6.120.18-19, not a bed of planted shafts he lies on). "Violence by its moment" means no
+     blood or open wounds; it never changes what the text describes. Mark anything the text does not
+     give as "a design choice".
    - `figures`: the named figures in it, main character first. Supporting characters must never
      resemble the main character (`art/README.md`); if the beat needs someone who is not on an
      existing sheet in `art/characters/`, the brief describes them fully.

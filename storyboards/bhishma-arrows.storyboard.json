@@ -1,0 +1,329 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Bhishma's Bed of Arrows: The Man Who Chose His Death",
+    "slug": "bhishma-arrows",
+    "niche": "mahabharata",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": null,
+    "tts": {
+      "engine": "elevenlabs-take",
+      "voice": "aeRRtStOTA4yfgjsd8Bd",
+      "voiceName": "Cedric K (ElevenLabs)",
+      "model": "eleven_v4",
+      "speed": 1.05,
+      "lang": "en-gb",
+      "align": "whisper",
+      "take": "art/videos/bhishma-arrows/voice/narration-cedric-take1.json"
+    }
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Bhishma can choose the day he dies. He lies on a bed of arrows, waiting.",
+      "durationSec": 6.2,
+      "source": "P1 (hook): the boon, death will come only by his command; he lies on a bed of arrows and will hold his life until the sun turns north — [S1 1.100.26, 6.120.19-6.120.22]",
+      "visual": {
+        "type": "painting",
+        "hook": "DEATH WAITED FOR HIS WORD",
+        "snap": {
+          "word": "choose",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-face",
+          "brief": "Bronze-gold late afternoon on Kurukshetra (hindu/kurukshetra), the old Bhishma waiting on his bed of arrows (6.120.19-6.120.22, 6.122.2). The opener (a face, close): Bhishma's face and shoulders fill the upper two-thirds of the frame, seen from slightly above and beside as he lies on his back, his head resting on a pillow of three arrow shafts (6.122.2), the face turned three-quarters toward the camera, the eyes open and the sharpest thing in the upper third, calm and unafraid, looking up past the lens at the sky (he will not let his life go, 6.120.22). An old warrior of about eighty (his age is not stated), weathered olive-brown skin with deep lines at the brow and the corners of the eyes, a long straight nose, a strong high brow and long jaw, a full white beard to the collarbone and long white hair swept back from the forehead and tied in a low knot, bare head, no crown, no jewellery; on his shoulders a dark-bronze scale cuirass on an indigo lining with the leather straps showing (hindu/cuirass-bronze-scale) and the neck of an ivory silk dhoti cloth, his body pierced through by arrows, not two fingers' breadth unpierced (6.120.18): dozens of feathered shafts pass clean through the bronze scales, his arms, thighs and legs, their fletched ends standing up out of the front of his body and their points coming out beneath his back and legs and driven into the earth, so that the arrows that pierce him are the bed: they hold his body off the ground, raised about a forearm's length, never touching it ('Pierced all over with arrows, his body touched not the ground', 6.120.19); no blood, no open wounds, the shafts simply pass through (violence by its moment); here the near shafts through his shoulders and chest stand up large and sharp, their fletching catching the low sun. Below him, soft and blurred, the bed itself: the points of those same shafts coming out under his shoulders and back and driven into the pale earth, a clear gap of shadow between his back and the ground; dust and a few fallen banners far behind on the plain. The middle band below the chin (the cuirass, the arrow shafts, drifting dust) stays clear for the screen hook 'DEATH WAITED FOR HIS WORD'; the bottom fifth holds only the shafts and dust; the top fifth is warm hazy sky. Fact: Bhishma lay on his bed of arrows and said he would hold his life until the sun reached the northern solstice, 'since I have control in the matter of laying it down' [S1 6.120.22]; Arjuna's three arrows gave him a pillow [S1 6.122.2]. Flags: his age, face, skin, hair, armour and its colour are design choices (the text states none); the pillow of three shafts comes later in the text than the fall, but the hook shows the waiting. Object rule: the arrows stay where they stand; only the beard, hair, dust, banners and his slow breathing move.",
+          "figures": [
+            "Bhishma"
+          ],
+          "wear": {
+            "Bhishma": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-ivory-silk"
+            ]
+          },
+          "clip": true,
+          "opener": "face",
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the camera pulls back along the arrows standing through his body as cool river water ripples across the lens until it fills the whole frame",
+            "to": "Painting 2 opens on the same rippling river water, large across the lower foreground, with a ferry boat gliding on it"
+          },
+          "animate": "His chest rises and falls, breath slow, eyes steady on the sky; beard and hair stir, dust drifts over the shafts, a banner flutters far behind. The camera pulls back brisk along the arrows standing through his body as cool river water ripples across the lens and fills the frame, onto painting 2. One continuous shot.",
+          "move": "pull-back",
+          "location": "hindu/kurukshetra",
+          "handover": "quick",
+          "handoverReason": "a jump back in time: from the waiting man to the river where the boon was earned"
+        }
+      }
+    },
+    {
+      "id": "demand",
+      "narration": "A vow gave him that power. A fisherman chief demands the throne for his daughter's son. Santanu goes home grieving.",
+      "durationSec": 8.1,
+      "source": "P2 (re-hook): the boon is the reward for the vow; the fisherman chief asks that his daughter's son be made king and no one else; Santanu goes home grieving rather than grant it — [S1 1.100.14-1.100.16, 1.100.26]",
+      "visual": {
+        "type": "painting",
+        "title": "SANTANU",
+        "caption": "KING OF HASTINAPURA",
+        "snap": {
+          "word": "demands",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-demand",
+          "brief": "Bronze-gold morning on the bank of the river where the fisherman chief's boats are moored (a one-off place, a design choice: a pale sandy landing, reeds, moored wooden boats, a thatched landing hut; 1.100.14). Medium shot at eye level, composed for a short arc around the two men. At the centre-left King Santanu, a lean man of about fifty, pale and emaciated ('thou lookest pale and emaciated', 1.100.16), light sand-brown skin, a thin hollow-cheeked face with a thin black moustache, no beard, short black hair streaked with grey, no crown, in a saffron-orange silk dhoti with a broad crimson-and-gold hem and a crimson silk upper cloth with gold stripes (hindu/royal-dhoti, hindu/royal-upper-cloth): he is turning away from the chief, one hand raised in refusal, the other pressed flat to his chest, his head lowered, his face pained, desire and grief at once (1.100.16). At the right, facing him, the fisherman chief, a short broad-shouldered man of about fifty-five, dark-brown skin, a round weathered face, a heavy grey moustache, close-cropped grey hair, bare-chested under an undyed oatmeal cotton shoulder cloth and a knee-length ash-grey cotton dhoti (hindu/dhoti-ash-grey-short, hindu/upper-cloth-undyed), one thick finger raised and the other hand pointing at the boat behind him, his chin up, insisting that the son of his daughter be king and no other (1.100.15). Behind Santanu, a little way off on the sand, his royal car with two horses and its charioteer waiting, the horses' heads turned toward Hastinapura. Far out on the river, small and unnamed, a young woman rows a boat across the water (1.100.14). Faces above the bottom fifth, which holds only sand, reeds and river edge; the top fifth stays hazy sky for the label. Fact: the chief says the son born of his daughter shall be installed on the throne and none else made successor; Santanu, hearing it, felt no inclination to grant it, and returned to Hastinapura afflicted [S1 1.100.15-1.100.16]. Flags: both men's looks and dress are design choices (the text gives neither); Santanu's skin is lighter and his face and hair unlike Bhishma's (white beard, olive-brown); the car, the landing and the rowing woman's look are design choices; Satyavati is not named in the voice. Object rule: the car and boats stay put; only reeds, cloth, river ripples, dust and the horses' manes move.",
+          "figures": [
+            "Santanu",
+            "The fisherman chief"
+          ],
+          "wear": {
+            "Santanu": [
+              "hindu/royal-dhoti",
+              "hindu/royal-upper-cloth"
+            ],
+            "The fisherman chief": [
+              "hindu/dhoti-ash-grey-short",
+              "hindu/upper-cloth-undyed"
+            ]
+          },
+          "clip": true,
+          "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "the camera pushes into Santanu's hollow, grieving eyes until one fills the whole frame",
+            "to": "Painting 3 opens on a young man's steady, bright eyes, large in the frame"
+          },
+          "animate": "Santanu lifts a hand in refusal and turns, shoulders sinking; the chief thrusts a finger toward the boat, insisting; reeds sway, the ferry glides far out, the horses stamp. The camera arcs about 40 degrees round the two, then pushes into Santanu's hollow eyes onto painting 3. One continuous shot.",
+          "move": "short-arc",
+          "setting": "A ferry landing on a river bank, morning; a one-off place, a design choice (1.100.14).",
+          "handover": "continuous",
+          "handoverReason": "the father's grieving eyes carry the shot on to the son who will go in his place"
+        }
+      }
+    },
+    {
+      "id": "oath",
+      "narration": "His son Devavrata goes himself. He gives up the throne and swears Brahmacharya. The gods call him Bhishma: the terrible.",
+      "durationSec": 8.1,
+      "source": "P3: Devavrata goes himself with the aged chiefs to ask for her hand; before the assembled kings he says he has given up the throne and takes the vow of Brahmacharya; the gods rain flowers and call him Bhishma, 'the terrible' — [S1 1.100.19-1.100.26]",
+      "visual": {
+        "type": "painting",
+        "title": "THE VOW",
+        "snap": {
+          "word": "swears",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-oath",
+          "brief": "Warm bronze-gold daylight, the court of the chief of the fishermen (a one-off place, a design choice: an open reed-and-timber pavilion beside the river with a thatched roof, woven mats on the floor and a low carved seat at the rear; 1.100.20). A high, wide view looking down into the pavilion, composed for a crane-down that comes down to one young man. In the lower middle, large enough to read his face, Devavrata (the young Bhishma, the same man decades before the war): a tall, lean youth of about twenty, clean-shaven, olive-brown skin, the same long straight nose, strong high brow and long jaw as the old man, thick black hair in a high topknot, bare head, wearing a white silk dhoti with a broad pale-gold hem and a cream silk upper cloth with an indigo-and-gold zigzag border (hindu/dhoti-white-silk, hindu/upper-cloth-cream-silk), no armour, no weapon: he stands upright and still, his right hand raised palm out in his vow, his chin lifted, his face fierce and resolved (1.100.22, 1.100.24). At the rear on the low seat the fisherman chief (the same man as painting 2: short, broad, dark-brown, round weathered face, heavy grey moustache, close-cropped grey hair, oatmeal shoulder cloth, ash-grey knee dhoti), his arms flung wide, his mouth open in delight ('the hair on the fisherman's body stood on end from glee', 1.100.25). On both sides along the mats a ring of seated aged Kshatriya chiefs, white-haired and white-bearded, in plain cotton and shawls, unnamed, leaning forward, startled and moved (1.100.19, 1.100.24). From the open sky above the pavilion a rain of marigold and jasmine petals falls through the hall onto his head (1.100.25), no gods shown. Faces above the bottom fifth, which holds only mats and fallen petals; the top fifth stays pale sky seen through the roof's edge, for the label. Fact: before the assembled kings Devavrata says he has already relinquished his right to the throne and from this day adopts the vow of Brahmacharya; the Apsaras and gods rain flowers upon his head and say 'This one is Bhishma (the terrible)' [S1 1.100.24-1.100.25]. Flags: the pavilion, his youth and the looks of the chiefs are design choices; his clothes are not stated; the young face is meant to be the old man's, so the briefs for 1, 4, 5 and 6 repeat his nose, brow and jaw; the gods are unseen, only their flowers. Object rule: nothing is held; only petals, cloth, hair and reed screens move.",
+          "figures": [
+            "Devavrata",
+            "The fisherman chief"
+          ],
+          "wear": {
+            "Devavrata": [
+              "hindu/dhoti-white-silk",
+              "hindu/upper-cloth-cream-silk"
+            ],
+            "The fisherman chief": [
+              "hindu/dhoti-ash-grey-short",
+              "hindu/upper-cloth-undyed"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "element",
+            "from": "the flower petals the gods rain down drift across the lens, thickening until they fill the whole frame, pale yellow and white",
+            "to": "Painting 4 opens inside the same drift, now thick battle dust in the foreground, parting on Bhishma's war car"
+          },
+          "animate": "Devavrata raises his right hand and speaks his vow, head high; the chiefs murmur and lean in, the fisherman chief spreads his arms in delight; marigold and jasmine petals rain through the hall, reed screens sway. The camera cranes down brisk to his face, then the petals thicken across the lens onto painting 4.",
+          "move": "crane-down",
+          "setting": "The court of the chief of the fishermen, a one-off place, a design choice (1.100.20).",
+          "handover": "quick",
+          "handoverReason": "a jump in time: from the vow to the tenth day of the war, the gods' flowers fading into battle dust"
+        }
+      }
+    },
+    {
+      "id": "arrows",
+      "narration": "On the tenth day, Bhishma says the hour has come. Arjuna, Sikhandin placed in front, pierces him. Bhishma smiles. Those arrows are Arjuna's, he says.",
+      "durationSec": 9.7,
+      "source": "P4 (reversal): on the tenth day Bhishma says this is the proper hour to wish his death; Arjuna, placing Sikhandin in front, pierces him; he says with a smile that these arrows are Arjuna's, not Sikhandin's — [S1 6.120.8-6.120.14]",
+      "visual": {
+        "type": "painting",
+        "title": "SIKHANDIN",
+        "caption": "DRUPADA'S SON",
+        "snap": {
+          "word": "pierces",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-arrows",
+          "brief": "Bronze-gold midday on Kurukshetra (hindu/kurukshetra), the reversal, the tenth day (6.120.8-6.120.14). Seen from low: the camera near the ground at wheel level, medium-wide, looking up, composed for a low-angle push toward Bhishma's smile. At the centre-right, tall in his war car, Bhishma, the old man of painting 1 (weathered olive-brown skin, long straight nose, strong high brow and long jaw, full white beard to the collarbone, long white hair tied in a low knot, bare head): a dark-bronze scale cuirass on an indigo lining (hindu/cuirass-bronze-scale) and an ivory silk dhoti with a gold hem (hindu/dhoti-ivory-silk), his left hand gripping the car rail, his right hand holding a snapped half of his great black-horn bow (hindu/bow-black-horn, shown cut in two: Arjuna cut off all his bows, 6.120.11), the other half falling; he is smiling, calm and unafraid, his chin lifted, the brightest face in the frame; two or three arrows stand through the mail at his chest, clean, no blood, no wound. Across the lower left, from the left edge toward him, a long line of gold-fletched arrows streaks in one continuous file ('coursing towards me in one continuous line', 6.120.13), the nearest shafts huge and sharp in the foreground. In the left middle distance Sikhandin in front, in his own car, a lean young warrior of about thirty, light-brown skin, a narrow stern face, a thin moustache, black hair in a knot, a dark-brown riveted iron cuirass (hindu/cuirass-iron-riveted) and a cream cotton dhoti (hindu/dhoti-cream-cotton), drawing a pale ash-wood bow (hindu/bow-ash-wood) at Bhishma. Directly behind Sikhandin and just above his shoulder, Arjuna in a white-horsed car with an ape on its banner ('white steeds', 6.120.17; 'ape-bannered', 6.120.14): a young-looking warrior of light-brown skin, clean-shaven, long black hair half-knotted, a gold-lacquered lamellar cuirass with a round sun-disc boss, an indigo silk dhoti, a plain gold armlet (hindu/cuirass-gold-lamellar, hindu/dhoti-indigo-silk, hindu/armlet-gold-plain), drawing a long dark bow with its crimson quiver at the hip (hindu/bow-and-quiver) over Sikhandin's shoulder, his face fierce and set; Arjuna's car is cropped so no charioteer shows. Beyond, soft in dust, Kaurava and Pandava cars and foot soldiers in mail fighting, banners, spears. Faces above the bottom fifth, which holds only the car's wheel, trampled earth and arrow shafts; the top fifth stays dust-lit sky for the label. Fact: on the tenth day Bhishma says this is the proper hour to wish his death; Arjuna, placing Sikhandin in front, cuts off all his bows and pierces him; Bhishma says with a smile that these arrows, cutting through his mail, are Arjuna's and not Sikhandin's [S1 6.120.8-6.120.14]. Flags: Bhishma's armour and look, Sikhandin's look and armour, and the library bow standing for Gandiva are design choices; Krishna, Arjuna's charioteer, is left out of the picture (the video has no Krishna); Dussasana, whom Bhishma addresses, is left out. Violence by its moment: arrows in flight and standing in mail, no wound, no blood. Object rule: the half-bow stays in his hand; only dust, beard, hair, cloth, banners and arrows in flight move.",
+          "figures": [
+            "Bhishma",
+            "Arjuna",
+            "Sikhandin"
+          ],
+          "wear": {
+            "Bhishma": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-ivory-silk",
+              "hindu/bow-black-horn"
+            ],
+            "Arjuna": [
+              "hindu/cuirass-gold-lamellar",
+              "hindu/dhoti-indigo-silk",
+              "hindu/armlet-gold-plain",
+              "hindu/bow-and-quiver"
+            ],
+            "Sikhandin": [
+              "hindu/cuirass-iron-riveted",
+              "hindu/dhoti-cream-cotton",
+              "hindu/bow-ash-wood"
+            ]
+          },
+          "clip": true,
+          "transition": "doorway",
+          "bridge": {
+            "kind": "swing",
+            "from": "a volley of Arjuna's arrows streaks across the lens like a wipe, the shafts filling the whole frame",
+            "to": "Painting 5 opens on arrow shafts, large across the foreground, spreading into the bed beneath the fallen Bhishma"
+          },
+          "animate": "Bhishma stands smiling as arrows streak at him in one line, beard and cloak stirring, the broken bow half falling; Sikhandin draws, Arjuna looses over his shoulder, the cars lunge, dust rolls, banners snap. The camera pushes up from low toward his smile, then a volley sweeps across the lens onto painting 5.",
+          "move": "low-angle-push",
+          "heroMove": true,
+          "location": "hindu/kurukshetra",
+          "handover": "continuous",
+          "handoverReason": "the volley that pierces him is the same shafts that become his bed"
+        }
+      }
+    },
+    {
+      "id": "sun",
+      "narration": "The sun is in the south, so he will not let his life go.",
+      "durationSec": 5.8,
+      "source": "P5: falling, he sees the sun in the southern solstice and will not let his life go; the swan-shaped Rishis leave toward the south — [S1 6.120.19-6.120.22]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "south",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-bed",
+          "brief": "Gold-red low sunlight, a little before sunset, Kurukshetra (hindu/kurukshetra), just after the fall (6.120.18-6.120.21). Seen from directly overhead, held high and descending slowly (fate looking down, never a spiral): at the centre Bhishma, the old man of painting 1, lies on his back on the bed of arrows, his head to the east, toward the upper left of the frame, hanging back a little (he has no pillow yet, 6.122.1); his whole body pierced through by arrows, not two fingers' breadth unpierced (6.120.18): dozens of feathered shafts pass clean through the bronze scales, his arms, thighs and legs, their fletched ends standing up out of the front of his body and their points coming out beneath his back and legs and driven into the earth, so that the arrows that pierce him are the bed: they hold his body off the ground, raised about a forearm's length, never touching it ('Pierced all over with arrows, his body touched not the ground', 6.120.19); no blood, no open wounds, the shafts simply pass through (violence by its moment); from above, the gold-and-white fletching bristles up from every part of his body toward the camera and his raised body throws a clear shadow onto the earth beneath it; he wears the dark-bronze scale cuirass on its indigo lining and the ivory silk dhoti with a gold hem (hindu/cuirass-bronze-scale, hindu/dhoti-ivory-silk); his white beard and white hair spread on the shafts, his arms lying open at his sides; his eyes are open and fixed upward, calm, looking straight past the camera toward the low southern sun, the brightest face in the frame. A long raking gold-red light from the lower left edge of the frame, where the sun's glare just shows, throws every arrow's shadow long across the pale earth. Across the middle of the frame, a flock of white swans, the Rishis in swan form (6.120.20-6.120.21), passes low over him and flies off toward the lower left, toward the south, their wings wide and white, their long shadows crossing the shafts. Around him at a respectful distance on the dusty earth lie broken cars, a few fallen banners and the still bodies of warriors, and small unnamed kings and soldiers stand back with their heads bowed (6.120.18), bare-headed or in simple cloth turbans, no helmets with brims, crests or cheek-guards (nothing Roman or European); the fallen banners are plain cloth or carry a sun disc or a lotus, never an eagle or any bird. The top fifth is dust-lit pale ground; the bottom fifth holds only earth, shafts and swan shadows. Fact: while falling he marked that the sun was in the southern solstice and would not let his senses depart; the swan-shaped Rishis came, walked round him and went away toward the south; he said he would never pass out while the sun is in the southern solstice [S1 6.120.19-6.120.22]. Flags: the overhead view, the swans' number, the shafts' number and the height his body is raised are design choices; the dead warriors lie still, no blood. Object rule: nothing is held; only swans, dust, cloth, hair and the beard move; Bhishma only breathes.",
+          "figures": [
+            "Bhishma"
+          ],
+          "wear": {
+            "Bhishma": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-ivory-silk"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the long southern light sinks and drains out of the sky until cool dark and the first stars fill the whole frame",
+            "to": "Painting 6 opens inside the same dark thinning into the grey-gold hush of dawn, parting on the bed from a wide, low view"
+          },
+          "animate": "Bhishma lies still on the shafts, chest rising slowly, eyes open on the sky; white swans pass over with beating wings and fly south, their shadows crossing him; dust and cloth stir, distant kings stand bowed. The camera descends slowly from directly overhead, never spinning, as the sun's light drains from the field onto painting 6.",
+          "move": "overhead",
+          "location": "hindu/kurukshetra",
+          "handover": "quick",
+          "handoverReason": "a jump in time: fifty-eight nights pass before the sun turns north"
+        }
+      }
+    },
+    {
+      "id": "hour",
+      "narration": "He gave up a throne for his father. His father gave him the hour. After 58 nights, the sun turns north, and his life-breath leaves through the crown of his head, because",
+      "durationSec": 12.8,
+      "source": "P6 (send line, loop): he gave up the throne for his father; Santanu's boon gave him the hour; after eight and fifty nights, with the sun turned north, his life-breath leaves through the crown of his head; the loop runs into the hook — [S1 1.100.24, 1.100.26, 13.167.7, 13.168.1-13.168.2]",
+      "visual": {
+        "type": "painting",
+        "title": "58 NIGHTS LATER",
+        "snap": {
+          "word": "leaves",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-breath",
+          "brief": "Grey-gold dawn of the month of Magha on Kurukshetra (hindu/kurukshetra), the payoff and the loop (13.167.7, 13.168.1-13.168.2). A wide, slightly high view at eye level for a push: in the lower middle Bhishma, the old man of painting 1 (weathered olive-brown skin, long straight nose, strong high brow, long jaw, full white beard to the collarbone, long white hair in a low knot, bare head), lies on his back on the bed of arrows, his head on the pillow of three arrow shafts (6.122.2), in the dark-bronze scale cuirass on an indigo lining and the ivory silk dhoti with a gold hem (hindu/cuirass-bronze-scale, hindu/dhoti-ivory-silk); his body is now free of arrows ('the entire body of Bhishma became shaftless and soreless', 13.168.1), the shafts that pierced him have come free and fallen away, lying loose and scattered on the earth beneath and around him, a last few still sliding out of his legs as the life-breath rises ('those parts of the body ... became soreless one after another', 13.168.1), no blood, no wounds; with the shafts gone his body rests low among them (a design choice: the text does not say what holds him once the arrows are gone); the pillow of three shafts stays under his head; his face is calm and at peace, the eyes closed, the brightest face in the frame. From the crown of his head a single thin line of white-gold light rises straight up into the dawn sky like a meteor, piercing the haze ('the life-breaths ... pierced through the crown of the head ... shot up through the welkin like a large meteor', 13.168.2). The first low sun clears the horizon at the left edge (the sun has begun its northward course, 13.167.7), a cold bronze glow along the plain. In a wide ring around him at a respectful distance, small and unnamed, kings, warriors and rishis in white and ochre cloths stand with palms joined and heads bowed, a few holding sacred fires in small bowls (13.167.5), banners hanging limp, a thin ground mist drifting. Faces above the bottom fifth, which holds only earth, shafts and mist; the top fifth stays pale dawn sky for the label. Fact: after eight and fifty nights, in the month of Magha, the sun turned north; he held forth his life-breaths in the parts of the body as in Yoga, his body became free of arrows, and his life-breaths pierced the crown of his head and rose to heaven [S1 13.167.7, 13.168.1-13.168.2]. Flags: the ring of mourners is unnamed (the text names Yudhishthira, Krishna, Vyasa, Dhritarashtra, left out because the voice does not name them); the shafts left lying beneath him are a design choice so the bed matches painting 1 and the loop closes; the pillow, the beard and the armour are design choices. Object rule: nothing is held except the fire bowls; only the light line, mist, flames, cloth and banners move; Bhishma lies still.",
+          "figures": [
+            "Bhishma"
+          ],
+          "wear": {
+            "Bhishma": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-ivory-silk"
+            ]
+          },
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "darken",
+          "bridge": {
+            "kind": "face",
+            "from": "the camera pushes down onto Bhishma's calm face until his brow and closed eyes fill the whole frame",
+            "to": "take 1's first frame: Bhishma's face large in the frame, eyes open, calm, on the pillow of three arrows"
+          },
+          "animate": "Bhishma lies still and calm in the dawn; a thin white-gold line of light rises from the crown of his head and shoots upward like a meteor; the ring of mourners stands with joined palms, flames in the bowls flicker, banners hang, mist drifts. The camera pushes brisk onto his face until it fills the frame, then it opens in painting 1, the loop.",
+          "move": "push",
+          "handover": "continuous",
+          "handoverReason": "the loop: the last clip lands on the first frame, the hook"
+        }
+      }
+    }
+  ],
+  "wardrobe": {
+    "make": []
+  },
+  "locations": {
+    "make": []
+  },
+  "transitions": [
+    {
+      "after": "hook",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "water-push",
+      "motion": "the camera slides along the arrow shafts and drops through the glittering surface of a wide river, bright ripples sweeping past, rising onto a sandy ferry landing with moored boats; no faces, no figure in focus",
+      "reason": "a jump back in time from the bed of arrows to the river where the boon was earned (1.100.14); over the words at a join between takes (owner, 2026-12-24, takes first)"
+    },
+    {
+      "after": "oath",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "dust-push",
+      "motion": "pale flower petals drift thick across the lens and turn to rolling battle dust that parts on an open field of cars and banners under a hard noon sky; no faces, no figure in focus",
+      "reason": "a jump in time from the vow to the tenth day of the war (1.100.25 to 6.120.8): the gods' flowers become the dust of the field; over the words at a join between takes (owner, 2026-12-24, takes first)"
+    },
+    {
+      "after": "sun",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "light-passing",
+      "motion": "the camera holds high over the silent field as the southern sun sinks and the sky darkens into stars turning slowly, then a grey-gold dawn brightens on the same ground; no faces, no figure in focus",
+      "reason": "a jump in time: fifty-eight nights pass before the sun turns north (13.167.7); only the light passes; over the words at a join between takes (owner, 2026-12-24, takes first)"
+    }
+  ]
+}

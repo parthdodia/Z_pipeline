@@ -132,6 +132,11 @@ const transPause = new Map((sb.transitions ?? []).filter((t) => t.after && t.sec
 const transAll = new Map((sb.transitions ?? []).filter((t) => t.after && t.sec > 0).map((t) => [t.after, t.sec]));
 const transSec = [...transPause.values()].reduce((a, b) => a + b, 0);
 const narrSec = (s) => s.durationSec - (transPause.get(s.id) ?? 0);
+// the seconds a scene's own take is on screen (renderer/src/clips/OneTake.tsx takeSchedule endOf): every transition,
+// "over" or "pause", plays the end of its scene, so the take stops where the transition starts (never after the last
+// scene: the loop has no transition)
+const lastSceneId = sb.scenes.at(-1)?.id;
+const takeSec = (s) => s.durationSec - (s.id === lastSceneId ? 0 : (transAll.get(s.id) ?? 0));
 
 // ---------- planned pictures (visual.plan) ----------
 const plan = planOf(sb);
@@ -326,8 +331,8 @@ if (planMode) {
             if (v.to !== undefined) warnings.push(`scene ${s.id}: "to" is not used by continuous takes (the last scene's seam is the cut; scripts/art/match_takes.py --write)`);
             if (v.clipSec && b > v.clipSec - 0.04) errors.push(`scene ${s.id}: seam ${b}s is past the end of its clip (${v.clipSec}s)`);
             if (!(b > a + 0.3)) { errors.push(`scene ${s.id}: its part of the take runs ${a}s-${b}s; the seam must come after where it starts`); return; }
-            const r = (b - a) / narrSec(s);
-            if (r < 0.6 || r > 1.5) (voiced ? errors : warnings).push(`scene ${s.id}: its part of the take (${a}-${b}s) plays at ${r.toFixed(2)}x in ${narrSec(s).toFixed(1)}s; keep it within 0.6-1.5x (move the take's middle seam, or match_takes.py)`);
+            const r = (b - a) / takeSec(s);
+            if (r < 0.6 || r > 1.5) (voiced ? errors : warnings).push(`scene ${s.id}: its part of the take (${a}-${b}s) plays at ${r.toFixed(2)}x in ${takeSec(s).toFixed(1)}s; keep it within 0.6-1.5x (move the take's middle seam, or match_takes.py)`);
             else if (r < 0.75 || r > 1.35) warnings.push(`scene ${s.id}: its part of the take plays at ${r.toFixed(2)}x (comfortable: 0.75-1.35x)`);
           });
         }
@@ -701,13 +706,14 @@ if (sb.transitions?.length) {
       const sa = sb.scenes[i]?.visual?.src, sn = nx?.visual?.src;
       if (sa && sn && sa === sn) errors.push(`transition after "${t.after}": it falls inside a take (${sa}); quick transitions go between takes`);
       if (t.mode && !["over", "pause"].includes(t.mode)) errors.push(`transition after "${t.after}": mode is "over" or "pause"`);
-      if (t.mode === "over" && !chain) errors.push(`transition after "${t.after}": "over" the narration needs transitions anywhere (part L, format.transitions.anywhere)`);
+      // "over" the narration works between takes too (owner, 2026-12-24; docs/prd-takes-first-joins.md part B)
       // part L: between any two paintings, never inside one painting's scenes
       const pa = sb.scenes[i]?.visual?.plan?.id, pn = nx?.visual?.plan?.id;
-      if (chain && pa && pn && pa === pn) errors.push(`transition after "${t.after}": it falls inside painting ${pa}; transitions go between two paintings`);
+      if (pa && pn && pa === pn) errors.push(`transition after "${t.after}": it falls inside painting ${pa}; transitions go between two paintings`);
       if (t.kind && prevKind && t.kind === prevKind) warnings.push(`transition after "${t.after}": the same kind (${t.kind}) as the one before; no two transitions in a row alike`);
       prevKind = t.kind ?? prevKind;
-      if (chain && timed) {
+      // the spacing and coverage checks apply to takes as well as to a clip chain (either may play over the words)
+      if (timed) {
         const st = startOf.get(t.after) ?? 0;
         if (prevStart != null && st - prevStart < (TR.minGapSec ?? 4) - 0.01) warnings.push(`transition after "${t.after}": starts ${(st - prevStart).toFixed(1)}s after the one before; keep at least ${TR.minGapSec ?? 4}s between them so each painting is seen with its words`);
         prevStart = st;

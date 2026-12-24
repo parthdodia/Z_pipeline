@@ -143,7 +143,11 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
   const itemOf = (id: string) => (plan?.items ?? []).find((i: any) => i.id === id);
   const clipRows = plan ? plan.items.filter((i: any) => i.approved && !i.inTake).map((i: any) => ({ ...i, painting: i.approved, made: clips.filter((c) => c.file.startsWith(`clip-${base(i.approved)}`) || c.file.startsWith(`clip-scene-${i.id}`)) })) : [];
   const clipPick = pick.filter((f) => clipRows.some((row: any) => row.painting === f));
-  const clipReason = legacy ? planNotApproved ?? (!clipRows.length ? "Approve paintings first" : null) : planNotApproved ?? (!v.ok.scenesOk ? "Approve the scenes first (gate 2)" : !clipRows.length ? "No approved paintings" : null);
+  // the transition storyboard comes first where the niche has quick transitions (PRD part K); the server refuses clips
+  // until it covers every planned transition (needsBoard), so the buttons say so instead of failing
+  const boardStep = !legacy && !!plan && !!v.transitions?.board && !v.transitions.board.error;
+  const needsBoard = !!v.transitions?.needsBoard;
+  const clipReason = legacy ? planNotApproved ?? (!clipRows.length ? "Approve paintings first" : null) : planNotApproved ?? (!v.ok.scenesOk ? "Approve the scenes first (gate 2)" : !clipRows.length ? "No approved paintings" : needsBoard ? "Make the transition storyboard first (step 1)" : null);
   const missingBriefs = plan ? plan.items.filter((i: any) => !i.animate).length : 0;
   const saveBrief = async () => {
     if (!brief) return;
@@ -216,7 +220,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
 
       <div className="tabs" role="tablist" style={{ marginBottom: 0 }}>
         {ribbonTabs.map(([k, label, n]) => (
-          <button key={k} role="tab" aria-selected={ribbon === k} className={ribbon === k ? "on" : ""} onClick={() => setRibbon(k)}>
+          <button key={k} role="tab" aria-selected={ribbon === k} className={`${ribbon === k ? "on" : ""}${k === "clips" && ribbon !== k ? nextCls(v, "transition-board", "make-clips", "approve-clips") : ""}`} onClick={() => setRibbon(k)}>
             {label}{n > 0 && <span className="badge plain" style={{ marginLeft: 6 }} title={`${n} waiting for approval`}>{n}</span>}
           </button>
         ))}
@@ -471,19 +475,42 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
       </>}
 
       {ribbon === "clips" && <>
+      {/* The Clips tab in three steps (owner, 2026-12-23: cleaner and clearer): 1 the transition storyboard (niches with
+          quick transitions), 2 make the clips (the clip plan folded away), 3 review them at gate 3 */}
+      {(() => {
+        const st = (done: boolean, now: boolean) => <span className={`badge ${done ? "ok" : now ? "needs" : "plain"}`}>{done ? "✓" : now ? "now" : "later"}</span>;
+        const steps: [string, boolean, boolean][] = [
+          ...(boardStep ? [["Transition storyboard", !needsBoard && !!v.transitions.board.boardMade, needsBoard || !v.transitions.board.boardMade] as [string, boolean, boolean]] : []),
+          ["Make the clips", clips.length > 0, !needsBoard && !clips.length],
+          ["Review the clips (gate 3)", gate3Done, clips.length > 0 && !gate3Done],
+        ];
+        return (
+          <div className="row small" style={{ gap: 10, flexWrap: "wrap", margin: "4px 0 2px" }}>
+            {steps.map(([label, done, now], i) => <span key={label} className="row" style={{ gap: 4 }}>{i > 0 && <span className="faint">→</span>}{st(done, now && !done)}<b>{i + 1}.</b> {label}</span>)}
+          </div>
+        );
+      })()}
+
+      {boardStep && (
+        <div className="panel">
+          <details open={!clips.length}>
+            <summary><b>1. Transition storyboard</b> <span className="small muted">{needsBoard ? "make it first: each clip before a transition lands on its opening frame" : v.transitions.board.boardMade ? `${v.transitions.board.joins.filter((j: any) => j.kind === "quick").length} quick transitions on the board` : "where the quick transitions go, before any clip is made"}</span></summary>
+            <div style={{ marginTop: 8 }}><TransitionsBoard v={v} niche={niche} slug={slug} plan={plan} /></div>
+          </details>
+        </div>
+      )}
+
       {/* Clips: one row per approved painting, with its brief */}
       <div className="panel" style={{ overflowX: "auto" }}>
         <div className="panel-head">
-          <h3>Planned clips</h3>
-          <span className="small muted">{legacy ? "optional" : "one per beat (v3.0)"} · {takes ? `camera-led takes: ${takes.paintings} paintings each, the camera does the moving, about ${takes.credits} credits a take (${takes.resolution}, up to ${takes.seconds} s)` : `image-to-video from an approved painting, ${COST.clip} credits each (720p, 5 s)`}{legacy ? "" : "; after gate 2"}</span>
+          <h3>{boardStep ? "2. " : ""}Make the clips</h3>
+          <span className="small muted">{legacy ? "optional" : "one per beat"} · {takes ? `about ${takes.credits} credits a clip (${takes.resolution}, up to ${takes.seconds} s)` : `${COST.clip} credits each (720p, 5 s)`}</span>
           {plan && <div className="right row">
-            <GenerateArt v={v} niche={niche} slug={slug} mode="clips" label={`Generate selected (${clipPick.length})`} title="AI clips: confirm credits" primary={false}
-              initial={{ clips: clipPick.length }} targets={clipPick} disabledReason={clipReason ?? (!clipPick.length ? "Tick the scenes to animate" : null)} />
             <GenerateArt v={v} niche={niche} slug={slug} mode="clips" label="Generate all" title="AI clips for every scene: confirm credits" nextId="make-clips"
               initial={{ clips: clipRows.length }} targets={clipRows.map((x: any) => x.painting)} disabledReason={clipReason} />
           </div>}
         </div>
-        {!legacy && plan && v.transitions?.board && !v.transitions.board.error && <TransitionsBoard v={v} niche={niche} slug={slug} plan={plan} />}
+        {needsBoard && <div className="callout stale small" style={{ marginBottom: 8 }}>Make the transition storyboard first (step 1). Generate all unlocks when every transition has its opening frame.</div>}
         {plan && (missingBriefs > 0 || briefsJob) && (
           <div className="col" style={{ gap: 6, marginBottom: 8 }}>
             {missingBriefs > 0 && !writingBriefs && <p className="small muted">{missingBriefs} painting{missingBriefs === 1 ? " has" : "s have"} no clip brief yet. Briefs are written on their own when the plan is built and at gate 2; or write them now (a short Claude run, a few cents, no credits).</p>}
@@ -492,6 +519,12 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         )}
         {plan ? (
           clipRows.length ? (
+            <details open={missingBriefs > 0}>
+            <summary className="small"><b>The clip plan</b> <span className="muted">({clipRows.length} clip{clipRows.length === 1 ? "" : "s"}: what each shows, where it lands, its prompt; edit a brief or make only some)</span></summary>
+            <div className="row" style={{ margin: "8px 0" }}>
+              <GenerateArt v={v} niche={niche} slug={slug} mode="clips" label={`Generate ticked (${clipPick.length})`} title="AI clips: confirm credits" primary={false}
+                initial={{ clips: clipPick.length }} targets={clipPick} disabledReason={clipReason ?? (!clipPick.length ? "Tick the clips to make" : null)} />
+            </div>
             <table className="t">
               <thead><tr><th></th><th>Painting</th>{oneTake && <th>Lands on</th>}<th>Scene</th><th>What the clip shows</th><th>Clips</th></tr></thead>
               <tbody>{clipRows.map((row: any) => (
@@ -521,6 +554,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                 </tr>
               ))}</tbody>
             </table>
+            </details>
           ) : <div className="empty">{clipReason}.</div>
         ) : (
           // older videos without a plan: tick approved paintings
@@ -547,10 +581,11 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                   onClick={() => call("art", { action: "clips-all" }, `${clipsPending} scene video${clipsPending === 1 ? "" : "s"} approved`)}>Approve all{clipsPending ? ` (${clipsPending})` : ""}</button>
               </div>}
             </div>
-          : <div className="panel-head"><h3>Scenes generated</h3><span className="small muted">{clips.length ? `${clips.length - clipsPending} of ${clips.length} approved` : "none yet"} · gate 3 approves them all together (top of this card)</span></div>}
-        {!clips.length && <div className="empty">The AI clips appear here for review.</div>}
+          : <div className="panel-head"><h3>{boardStep ? "3" : "2"}. Review the clips</h3><span className="small muted">{clips.length ? `${clips.length - clipsPending} of ${clips.length} approved` : "none yet"} · Approve the clips (top of this card) is gate 3</span></div>}
+        {!clips.length && <div className="empty">The clips appear here for review once they are made.</div>}
         {clips.length > 0 && <TakeChecks v={v} slug={slug} />}
-        {!legacy && v.transitions && clips.length > 0 && <QuickTransitions v={v} niche={niche} slug={slug} />}
+        {/* the older transitions flow (plan, pick, make, add) only where there is no transition storyboard */}
+        {!legacy && v.transitions && !boardStep && clips.length > 0 && <QuickTransitions v={v} niche={niche} slug={slug} />}
         <div className="paintings">
           {clips.map((c: any) => (
             <div key={c.file} className={`painting card ${c.approved ? "approved" : ""}`}>
@@ -799,22 +834,26 @@ function TransitionsBoard({ v, niche, slug, plan }: { v: any; niche: string; slu
       ? <img key={id} src={media(`art/videos/${slug}/${it.approved}`)} alt={id} title={`painting ${id}`} style={{ width: 64, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} loading="lazy" />
       : <div key={id} className="faint small" style={{ width: 64 }}>{id}</div>;
   });
-  const takes = [...B.joins.map((j: any) => j.ids), B.joins.length ? B.joins.at(-1).nextIds : []].filter((x: any) => x.length);
+  // one column per painting (takes first, 2026-12-24: a join may sit inside a take too), labelled with its clip or take
+  const takes = [...B.joins.map((j: any) => [j.planId ?? j.ids[0]]), B.joins.length ? [B.joins.at(-1).nextPlanId ?? B.joins.at(-1).nextIds[0]] : []].filter((x: any) => x.length && x[0]);
+  const takeNames: string[] = [...new Set<string>([...B.joins.map((j: any) => j.take), B.joins.at(-1)?.nextTake].filter(Boolean))];
+  const takeOf = (k: number) => (k < B.joins.length ? B.joins[k].take : B.joins.at(-1)?.nextTake);
+  const colLabel = (k: number) => B.anywhere ? `Clip ${k + 1}` : (k > 0 && takeOf(k) === takeOf(k - 1) ? `Take ${takeNames.indexOf(takeOf(k)) + 1}, cont.` : `Take ${takeNames.indexOf(takeOf(k)) + 1}`);
   return (
     <div className="callout small" style={{ marginBottom: 10 }}>
       <div className="row" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}>
         <b>Transitions storyboard</b>
-        <span className="faint">{quick.length} of {B.max} quick transition{quick.length === 1 ? "" : "s"}{B.anywhere ? ` (${quick.length - pauses} over the words, ${pauses} pause${pauses === 1 ? "" : "s"})` : ""} · {B.sec} s each at {B.rate}x</span>
+        <span className="faint">{quick.length} of {B.max} quick transition{quick.length === 1 ? "" : "s"}{quick.length ? ` (${quick.length - pauses} over the words, ${pauses} pause${pauses === 1 ? "" : "s"})` : ""} · {B.sec} s each at {B.rate}x</span>
         {total != null && <span>{B.narrationSec.toFixed(1)} s narration + {(pauses * B.sec).toFixed(1)} s of pauses = <b>{total.toFixed(1)} s</b>{B.maxTotalSec != null ? ` of ${B.maxTotalSec} s` : ""}</span>}
         <div className="right row" style={{ gap: 6 }}>
-          <button className={`small ${needsSheet || (B.anywhere && !B.boardMade) ? "primary" : ""}`} disabled={busy || (!quick.length && !B.anywhere) || !v.ok.scenesOk || B.joins.every((j: any) => j.locked)}
+          <button className={`small ${needsSheet || (B.anywhere && !B.boardMade) ? "primary" : ""}${nextCls(v, "transition-board")}`} disabled={busy || (!quick.length && !B.anywhere) || !v.ok.scenesOk || B.joins.every((j: any) => j.locked)}
             title={!v.ok.scenesOk ? "Approve the scenes first (gate 2)" : !quick.length && !B.anywhere ? "No quick transition to draw" : B.anywhere ? `Claude proposes where the transitions go (up to ${B.max}), writes their prompts and paints one 6-panel sheet of their opening frames (about ${sheetCost} credits); no clip is made` : `Claude writes the transition prompts and paints one 6-panel sheet of their opening frames (about ${sheetCost} credits); no clip is made`}
             onClick={() => setAsk(true)}>{B.boardMade ? "Make the storyboard again" : "Make the transition storyboard"}</button>
         </div>
       </div>
       <div className="faint" style={{ marginTop: 2 }}>{B.anywhere
         ? "Transitions go between any two paintings (part L): each painting gets its own clip, landing on the next painting or on a transition's opening frame. Over the words adds no time; a pause stops the narration for a breath. Then press Make the clips."
-        : "Switch any join between two takes, see each transition's opening frame, then press Make the clips: the takes and these transitions are made together."}</div>
+        : "Takes first: two paintings a take, carried on by the camera. A quick transition goes only where the story jumps in time or place; it ends the take there and plays over the words (no time added) unless you make it a pause. See each transition's opening frame, then press Make the clips: the takes and these transitions are made together."}</div>
       {B.boardMade && needsSheet && <div className="callout stale" style={{ marginTop: 6 }}>A transition has no frame on the board yet: make the storyboard again (one new board with all of them).</div>}
       <div className="row" style={{ gap: 8, marginTop: 8, alignItems: "stretch", flexWrap: "wrap" }}>
         {takes.map((ids: string[], k: number) => {
@@ -822,14 +861,14 @@ function TransitionsBoard({ v, niche, slug, plan }: { v: any; niche: string; slu
           return (
             <Fragment key={ids.join("+")}>
               <div className="col" style={{ gap: 2 }}>
-                <span className="faint">{B.anywhere ? `Clip ${k + 1}` : `Take ${k + 1}`}</span>
+                <span className="faint">{colLabel(k)}</span>
                 <div className="row" style={{ gap: 3 }}>{thumbs(ids)}</div>
               </div>
               {j ? (
                 <div className="col" style={{ gap: 4, width: j.kind === "quick" ? 190 : 120, borderLeft: "1px dashed var(--border)", borderRight: "1px dashed var(--border)", padding: "0 6px" }}>
                   {j.kind === "quick" ? <>
                     <span className="badge needs">⇢ {j.look ?? "quick transition"}</span>
-                    {B.anywhere && <div className="row" style={{ gap: 3 }}>
+                    {<div className="row" style={{ gap: 3 }}>
                       <button className={`small ${j.mode === "over" ? "primary" : ""}`} disabled={busy || j.locked || j.mode === "over"} title="Plays over the narration, ending on the next painting's first word (no time added)" onClick={() => run("transitions-handover", { slug, after: j.after, kind: "over" })}>over the words</button>
                       <button className={`small ${j.mode === "pause" ? "primary" : ""}`} disabled={busy || j.locked || j.mode === "pause" || !!pauseWhy} title={pauseWhy ?? `The narration stops for ${B.sec} s: a breath`} onClick={() => run("transitions-handover", { slug, after: j.after, kind: "pause" })}>pause</button>
                     </div>}
@@ -856,7 +895,7 @@ function TransitionsBoard({ v, niche, slug, plan }: { v: any; niche: string; slu
                   </> : <>
                     <span className="badge plain">→ continuous</span>
                     <span className="faint">{B.anywhere ? "the clip morphs into the next painting" : "the take carries on into the next painting"}</span>
-                    {!j.locked ? <button className="small" disabled={busy || !!addWhy} title={addWhy ?? (B.anywhere ? `A ${B.sec} s transition here, over the words: a camera move, a swoosh, a push through, an object's flight` : `A ${B.sec} s breath here: the take before ends on its own painting, a background-only clip plays, the next take starts`)} onClick={() => run("transitions-handover", { slug, after: j.after, kind: "quick" })}>{B.anywhere ? "Add a transition" : "Add a breath"}</button>
+                    {!j.locked ? <button className="small" disabled={busy || !!addWhy} title={addWhy ?? (B.anywhere ? `A ${B.sec} s transition here, over the words: a camera move, a swoosh, a push through, an object's flight` : `A ${B.sec} s transition here ${B.defaultMode === "over" ? "over the words" : "in a pause"}: the take ends on this painting, a camera move carries us to the next place or time, the next take starts. Only where the story jumps`)} onClick={() => run("transitions-handover", { slug, after: j.after, kind: "quick" })}>Add a transition</button>
                       : <span className="faint">its takes are made</span>}
                   </>}
                 </div>
@@ -894,7 +933,7 @@ function TransitionFrames({ B, slug, itemOf }: { B: any; slug: string; itemOf: (
   return (
     <>
     {(B.sheets ?? []).map((sh: any, i: number) => (
-      <details key={sh.path} open={i === 0} style={{ marginTop: 10 }}>
+      <details key={sh.path} style={{ marginTop: 10 }}>
         <summary><b>Transition board {sh.v}</b> <span className="faint">{i === 0 ? "(newest) " : ""}the 6 frames painted for the transitions; {sh.panels.filter((p: any) => p.usedBy.length).length} in use · <a href={media(sh.path, sh.mtime)} target="_blank" rel="noreferrer">whole sheet</a></span></summary>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10, marginTop: 8, maxWidth: 760 }}>
           {sh.panels.map((p: any) => (

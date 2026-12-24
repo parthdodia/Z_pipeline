@@ -284,7 +284,18 @@ named moves, each with a job, so the camera carries the story; every move stays 
   together. Gate 3 shows them in playing order (Take 1, Transition 1, Take 2, ...); the owner re-picks a panel or
   remakes a clip there. After Fill, Studio adds the clips and re-times the voice and the joins. A take that ends at a
   quick hand-over holds its own last painting: no landing reference, no morph.
-- **Transitions anywhere (PRD part L, owner 2026-12-22; `format.transitions.anywhere`, Mahabharata except Eklavya):**
+- **Takes first (owner, 2026-12-24; `docs/prd-takes-first-joins.md`; the Mahabharata default for new videos):**
+  paintings play in two-painting camera-led takes (`format.takes`); a change of painting inside a take is a
+  frame-filling bridge. A quick transition goes only where the story **jumps in time or place**, at most 3 a video; it
+  may sit after any painting (a quick mark splits the take there, so a take may hold one painting) and is listed by
+  `joinsOf` (scripts/lib.mjs) on the transitions storyboard. It plays **over the words** (`format.transitions.mode`:
+  over) like a part L transition, superimposed at both ends (0.4 s), or as a pause where the owner asks for silence.
+  **Joins in motion:** a take starts with the camera already moving from frame 0 (on its painting); the take before a
+  transition ends on its own painting still moving; a transition reaches its end frame only in its last 0.3 s, still
+  travelling, and `match_takes.py --write` writes `until` (where it comes to rest) so its still tail is never shown.
+  After every preview Studio runs `scripts/video/check_stalls.py` and lists any still stretch at a join on the Preview
+  card. The part L chain below stays for the videos made with it (`videoLimits`).
+- **Transitions anywhere (PRD part L, owner 2026-12-22; `format.transitions.anywhere`, the videos made with it, through `videoLimits`):**
   every painting gets its own Vivix image2video clip from its painting to the next painting or to the sheet panel of
   the transition after it; transitions sit between any two paintings, up to 6, for drama (whip-pan to another
   character, crane or lift, push through fire, smoke or water, an object's flight, light passing), never two kinds

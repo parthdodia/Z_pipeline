@@ -153,6 +153,10 @@ approves anything.
    check the brief against the cited verse and its neighbours (`scripts/sources/show.mjs`) before
    writing the prompt; paint the event in action, not a figure thinking about it; if the brief
    shows a still or reflective moment where the text has action, tell me before spending credits.
+   **Facts first, never assume (owner, 2026-12-24; CLAUDE.md):** every concrete detail in the prompt
+   (objects and how they work, wounds, positions, clothes) matches the fact sheet and the verse read
+   literally; a brief that departs from the text (Bhishma's planted "bed" instead of the arrows through
+   him) is flagged and fixed before submitting, not painted.
    State heads and arms per figure ("exactly ten heads, exactly two arms"). Add the HANDS AND OBJECTS block
    (template 2; owner, 2026-12-21): where each figure's every hand is and what it holds, every countable thing as an
    exact number, where each key prop rests, and "nothing else" (no extra or stray hands, limbs, figures or objects).
@@ -259,8 +263,9 @@ approves anything.
    - **The loop (owner, 2026-12-21):** the last take lands on **take 1's real first frame**, cut with
      `node ui/tools/studio-tool.mjs first-frame <slug> <take 1 clip>` (wait for take 1 when it is remade in the same
      run), never on an invented close-up.
-   - **Seamless joins (owner, 2026-12-21; `docs/seamless-joins.md`, read part 1 before writing prompts):** 0-1 s is
-     exactly Image 1 (same framing, distance and pose); the bridge ends about 3 s before the end and the last 2.5-3 s
+   - **Seamless joins (owner, 2026-12-21; `docs/seamless-joins.md`, read part 1 before writing prompts):** frame 0 is
+     exactly Image 1 (same framing, distance and pose) with the camera already moving (owner, 2026-12-24,
+     `docs/prd-takes-first-joins.md` part C1); a quick transition ends still moving (part C3); the bridge ends about 3 s before the end and the last 2.5-3 s
      hold the landing image's framing and pose; keep the images' light. After fetching, run
      `.venv/Scripts/python.exe -I scripts/art/check_takes.py <slug>` and report each FAIL to the owner (never remake on
      your own; Studio runs the check itself after a Studio take run).

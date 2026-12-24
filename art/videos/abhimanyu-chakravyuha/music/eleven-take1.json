@@ -1,0 +1,17 @@
+{
+  "audio": "eleven-take1.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 70,
+  "instrumental": true,
+  "prompt": "Slow, restrained, brooding Indian classical-cinematic instrumental, no vocals, around 66 bpm in a minor raga mood, for a tragic war story of a young warrior who enters a battle formation he cannot lea",
+  "made": {
+    "date": "2026-12-23",
+    "via": "ElevenLabs MCP creative_generate_in_flow (music, Studio music run)",
+    "flowId": "4ZpNGYtlRvw8QRj2xHf1",
+    "generationId": "jxX9sAllL0I1q5sYgl9P",
+    "credits": 524.9,
+    "usd": 0.1,
+    "studioJob": "my0moll6-70c6aa"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-23 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

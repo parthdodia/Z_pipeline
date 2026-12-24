@@ -8,7 +8,7 @@ import { join, dirname, basename } from "node:path";
 import { createHash } from "node:crypto";
 import {
   ROOT, parseScript, loadNiche, allNames, addedNames, textHasWord, wordCount, estimateSeconds, bookendSeconds, words, planOf, itemsToMake, characterFolder, parseDossier, isLegacyScript, legacyView,
-  videoFormat, takesOf, takeGroups, retentionOf, notesKeys, lengthCapSec, isLibraryRef, missingLibraryItems,
+  videoFormat, takesOf, takeGroups, joinsOf, retentionOf, notesKeys, lengthCapSec, isLibraryRef, missingLibraryItems,
   wardrobeMake, makeFiled, WARDROBE_SHEET_MAX, sharedPronunciations, locationsMake, locationsOf, locationItem,
 } from "../../scripts/lib.mjs";
 import { itemPrompt, sheetPrompt, sheetGrid } from "./itemPrompt.mjs";
@@ -501,25 +501,26 @@ export function transitionsBoard(n, slug) {
   if (!sb || !T || !TK) return null;
   const R = retentionOf(F) ?? {};
   const plan = planOf(sb);
-  const groups = takeGroups(plan.map((p) => ({ ...p, handover: null })), TK);
+  // takes first (owner, 2026-12-24; docs/prd-takes-first-joins.md part A): every hand-over between two paintings is a
+  // join the owner can switch; a quick one splits the take there, so the takes are grouped with the real hand-overs
+  const groups = takeGroups(plan, TK);
   const doc = readJsonSafe(`${artDir(slug)}/prompts/transitions.json`);
   const info = transitionsInfo(slug);
   const clipsMade = listDir(`${artDir(slug)}/clips`, isFile);
   const made = (name) => clipsMade.some((f) => f === `${name}.mp4` || f.startsWith(`${name}-v`));
   const list = sb.transitions ?? [];
-  const joins = groups.slice(0, -1).map((g, k) => {
-    const last = plan.find((p) => p.id === g.ids.at(-1));
-    const after = last.scenes.at(-1);
+  const joins = joinsOf(plan, TK).map((jn) => {
+    const { after } = jn;
     const e = list.find((t) => t.after === after);
     const d = (doc?.transitions ?? []).find((t) => t.after === after) ?? (doc?.dropped ?? []).find((t) => t.after === after);
     const it = info?.items.find((t) => t.after === after);
     return {
-      after, take: g.name, nextTake: groups[k + 1].name, ids: g.ids, nextIds: groups[k + 1].ids,
+      after, take: jn.take, nextTake: jn.nextTake, ids: jn.ids, nextIds: jn.nextIds, inTake: jn.inTake, planId: jn.planId, nextPlanId: jn.nextPlanId,
       kind: e ? "quick" : "continuous", mode: e ? (e.mode === "over" ? "over" : "pause") : null, look: e?.kind ?? d?.kind ?? null, reason: sb.scenes.find((s) => s.id === after)?.visual?.plan?.handoverReason ?? null,
       motion: d?.motion ?? e?.motion ?? null, planReason: e?.reason ?? null, panel: d?.panel ?? null, options: d?.options ?? [],
       why: d?.reason ?? null, prompt: d?.prompt ?? null, sfx: d?.sfx ?? e?.sfx ?? null,
       endFrame: it?.endFrame ?? null, clip: it?.clip ?? null, inVideo: !!e?.src,
-      locked: made(g.name) || made(groups[k + 1].name),
+      locked: made(jn.take) || made(jn.nextTake),
     };
   });
   const lf = readJsonSafe(`storyboards/${slug}.length.json`);
@@ -528,8 +529,9 @@ export function transitionsBoard(n, slug) {
     joins, loopTake: groups.at(-1)?.name ?? null, sec, rate: T.rate ?? 2, max: T.max ?? 4,
     transitionsMaxSec: R.transitionsMaxSec ?? null, maxTotalSec: R.maxTotalSec ?? null,
     narrationSec: lf?.seconds ?? null, measuredTransitionsSec: lf?.transitionsSec ?? 0, plannedSec: list.filter((t) => t.mode !== "over").length * sec,
-    // part L (owner, 2026-12-22): joins between any two paintings, each clip its own; new ones play over the words
-    anywhere: !!T.anywhere, defaultMode: T.anywhere ? (T.mode ?? "over") : "pause", minGapSec: T.minGapSec ?? null,
+    // part L (owner, 2026-12-22): joins between any two paintings, each clip its own; new ones play over the words.
+    // Takes first (owner, 2026-12-24, docs/prd-takes-first-joins.md part B): between takes too, by the niche's mode
+    anywhere: !!T.anywhere, defaultMode: T.mode ?? (T.anywhere ? "over" : "pause"), minGapSec: T.minGapSec ?? null,
     sheet: info?.sheet ?? null, panels: info?.panels ?? [], boardMade: !!(doc?.sheet?.file || info?.sheet),
     // every sheet painted for this video (owner, 2026-12-22: "see what scenes are created in them"), newest first,
     // each panel with the transition that uses it

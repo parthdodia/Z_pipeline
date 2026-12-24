@@ -189,6 +189,7 @@ function JoinsStatus({ v, slug }: { v: any; slug: string }) {
         <span><b>Preview check:</b> {!cc ? "not run yet" : cc.ok ? "smooth, no abrupt changes" : `abrupt change at ${cc.pops.map((p: any) => `${p.t} s${p.join ? ` (into ${p.join.take})` : " (inside a take)"}`).join(", ")}`}</span>
         <button className="small right" title="Scan the rendered preview frame by frame for sudden jumps. Free." onClick={() => run("cut-check", { slug })}>Check the preview</button>
       </div>
+      {cc?.stalls?.length > 0 && <div><b>Stalls:</b> the picture nearly stops at {cc.stalls.map((x: any) => `${x.t} s for ${x.sec} s (${x.join.what})`).join("; ")}. A transition that settles before it lands is trimmed by the joins step (its <i>until</i>); a take that opens from rest needs a remake with the camera already moving. Not fixed by itself.</div>}
       {cc && !cc.ok && j.needsRemake?.length === 0 && <div className="faint">Studio gives a join that pops the longest fade and renders the preview again by itself (once per join).</div>}
       {j.needsRemake?.length > 0 && <div>Still abrupt with the longest fade: {j.needsRemake.map((r: any) => `${r.t} s, where ${r.take} lands`).join("; ")}. Remake that take on the Art tab's Clips grid.</div>}
     </div>

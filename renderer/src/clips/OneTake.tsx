@@ -231,6 +231,11 @@ export type TransitionItem = { S: number; E: number; src?: string; clipSec: numb
  * before it and the next clip fades in over the transition's end, so nothing stops at a join. */
 export const CHAIN_FADE_SEC = 0.4;
 
+/** A transition that fades in over the clip before it and under the clip after it: every one in a clip chain (part L),
+ * and between takes every one over the words (owner, 2026-12-24; docs/prd-takes-first-joins.md part B). A pause
+ * between takes cuts in and out as before (eklavya-thumb). */
+const superimposed = (sb: Storyboard, t?: { mode?: string }) => !!sb.clipChain || t?.mode === "over";
+
 const transitionFrames = (sb: Storyboard, fps: number) => {
   const m = new Map<string, number>();
   for (const t of sb.transitions ?? []) if (t.after && t.sec > 0) m.set(t.after, Math.round(t.sec * fps));
@@ -250,7 +255,10 @@ export const transitionSchedule = (sb: Storyboard, fps: number): TransitionItem[
     const len = tf.get(s.id);
     if (!len) return;
     const t = sb.transitions!.find((x) => x.after === s.id)!;
-    out.push({ S: at - len, E: at, src: t.src, clipSec: t.clipSec ?? 5, rate: t.rate ?? 2, next: k + 1, fadeF: sb.clipChain ? Math.round(CHAIN_FADE_SEC * fps) : 0 });
+    // takes first (owner, 2026-12-24; docs/prd-takes-first-joins.md parts B, C3): a transition over the words is
+    // superimposed between takes as in a chain; it plays only to where it comes to rest (`until`), never its settled tail
+    const clipSec = Math.max(0.5, Math.min(t.clipSec ?? 5, typeof t.until === "number" && t.until > 0.5 ? t.until : Infinity));
+    out.push({ S: at - len, E: at, src: t.src, clipSec, rate: t.rate ?? 2, next: k + 1, fadeF: superimposed(sb, t) ? Math.round(CHAIN_FADE_SEC * fps) : 0 });
   });
   return out;
 };
@@ -278,7 +286,9 @@ export const takeSchedule = (sb: Storyboard, fps: number): Take[] | null => {
       // after a quick transition (owner, 2026-12-21) the same: the transition landed on this take's first frame
       const afterTransition = k > 0 && tf.has(sc[k - 1].id);
       // part L: in a clip chain the clip after a transition starts early and fades in over the transition's end
-      const chainF = afterTransition && sb.clipChain ? Math.round(CHAIN_FADE_SEC * fps) : 0;
+      // (and between takes after a transition over the words: owner, 2026-12-24, takes first part B)
+      const prevTr = afterTransition ? sb.transitions?.find((x) => x.after === sc[k - 1].id) : undefined;
+      const chainF = afterTransition && superimposed(sb, prevTr) ? Math.round(CHAIN_FADE_SEC * fps) : 0;
       const blendF = chainF || ((v.cut || afterTransition) && k > 0 ? 0 : Math.max(1, Math.round((typeof v.blend === "number" ? v.blend : CUT_BLEND_SEC) * fps)));
       const tone = typeof v.tone === "number" && !v.cut && !afterTransition ? Math.min(1.6, Math.max(0.6, v.tone)) : 1;
       takes.push({ src: v.src!, clipSec: v.clipSec!, xs: [T[k] - chainF, endOf(k)], ys: [Math.max(0, v.from ?? 0), v.seam!], ms: [], blendF, tone, afterTr: afterTransition });

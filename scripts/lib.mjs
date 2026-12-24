@@ -415,6 +415,23 @@ export function takeGroups(plan, T) {
 }
 
 /**
+ * Where a quick transition may go (owner, 2026-12-24; docs/prd-takes-first-joins.md part A): every hand-over between
+ * two paintings, never after the last (the loop stays continuous). A quick mark splits the take there (takeGroups), so
+ * each join names the takes on either side as they are now, with the plan's real hand-overs: `take` and `nextTake` are
+ * the same clip when the join is inside a take today. Replaces the fixed pairs the transitions storyboard and
+ * `transition_sheet.mjs handover` used before (a quick mark only ended a take where one already ended).
+ */
+export function joinsOf(plan, T) {
+  if (!T || !plan?.length) return [];
+  const groups = takeGroups(plan, T);
+  const groupOf = (id) => groups.find((g) => g.ids.includes(id));
+  return plan.slice(0, -1).map((p, i) => {
+    const g = groupOf(p.id), h = groupOf(plan[i + 1].id);
+    return { planId: p.id, nextPlanId: plan[i + 1].id, after: p.scenes.at(-1), take: g.name, nextTake: h.name, ids: g.ids, nextIds: h.ids, inTake: g === h };
+  });
+}
+
+/**
  * What a hand-over looks like to the viewer (owner, 2026-12-17: no two transitions in a row alike), from a plan
  * item's transition and bridge: "eye push" (a push into a face or eyes), "light" (a glow, flare, flash or glare
  * fills the frame), "fire", "water", "wind" (smoke, dust, cloud, snow), or the bridge kind (swing, cloth, shape).

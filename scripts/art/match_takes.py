@@ -134,6 +134,23 @@ def join_tone(out_frame, in_frame):
     return round(min(TONE_LIM[1], max(TONE_LIM[0], r)), 3)
 
 
+REST_THR = 4.5e-5   # a held frame changes 1-3e-5 a frame (grain); slow drift 5e-5 and up
+
+
+def rest_point(src: str, clip_sec: float, look: float = 2.5):
+    """Where a clip comes to rest on its end frame (Vivix eases to a stop and sits there): the time of the first frame
+    of the still run at its end, or None when it moves to the last frame (or holds less than 0.15 s)."""
+    tail = frames(src, max(0.0, clip_sec - look), clip_sec)
+    d_t = [score(tail[i], tail[i - 1]) for i in range(1, len(tail))]
+    if not d_t:
+        return None
+    i = len(d_t) - 1
+    while i >= 0 and d_t[i] < REST_THR:
+        i -= 1
+    rest = tail[i + 1][0] if i >= 0 else tail[0][0]
+    return rest if clip_sec - rest > 0.15 else None
+
+
 def groups(scenes):
     """Runs of consecutive scenes on the same clip file: the takes, in order."""
     out = []
@@ -343,6 +360,20 @@ def main():
         r = (b - a) / dur[s["id"]] if dur.get(s["id"]) else None
         flag = "" if r is None or SOFT[0] <= r <= SOFT[1] else f"  <- outside {SOFT[0]}-{SOFT[1]}x"
         print(f"  scene {s['id']:<10} {a:6.2f}-{b:6.2f}s of {Path(V[k]['src']).stem}" + (f"  at {r:.2f}x{flag}" if r else ""))
+    # joins in motion (owner, 2026-12-24; docs/prd-takes-first-joins.md part C3): a transition clip is played only to
+    # where it comes to rest on its end frame, so its settled tail never shows (the renderer reads `until`)
+    until = {}
+    for t in sb.get("transitions") or []:
+        src, cs = t.get("src"), float(t.get("clipSec") or 0)
+        if not src or cs <= 0 or not (PUB / src).exists():
+            continue
+        rp = rest_point(src, cs)
+        # never trim below 60 % of the clip: a transition that settles that early is a remake candidate, not a trim
+        if rp is not None and rp >= 0.6 * cs:
+            until[t["after"]] = round(rp + 1 / 30, 3)
+            print(f"  transition after {t['after']:<10} comes to rest at {rp:.2f}s of {cs:.2f}s: played to {until[t['after']]:.2f}s ({cs - rp:.2f}s of still landing left out)")
+        elif rp is not None:
+            print(f"  transition after {t['after']:<10} comes to rest at {rp:.2f}s of {cs:.2f}s, too early to trim: check the clip")
     if write:
         for p in (path, path.with_name(path.name.replace(".storyboard.json", ".voiced.storyboard.json"))):
             if not p.exists():
@@ -356,6 +387,10 @@ def main():
                     if key in V[k]:
                         v[key] = V[k][key]
                 v["seam"] = V[k]["seam"]
+            for t in doc.get("transitions") or []:
+                t.pop("until", None)
+                if t.get("after") in until and t.get("src"):
+                    t["until"] = until[t["after"]]
             p.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"wrote {p.relative_to(ROOT)}")
 

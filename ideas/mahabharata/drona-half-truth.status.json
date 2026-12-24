@@ -74,6 +74,12 @@
         "transition-weapons.mp4",
         "transition-word.mp4"
       ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-23T21:17:02.888Z",
+      "hash": "sha1:43a2c58660f2e52179fdad6d646fe4f84ce1358f",
+      "musicVolume": 0.18
     }
   },
   "history": [
@@ -320,6 +326,21 @@
     {
       "at": "2026-12-23T19:11:29.913Z",
       "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T19:21:32.348Z",
+      "event": "preview check: smooth, no abrupt changes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:17:02.651Z",
+      "event": "music level 0.08 → 0.18 (set at the preview; the final uses it)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T21:17:02.890Z",
+      "event": "preview approved (music at 0.18)",
       "by": "owner"
     }
   ],

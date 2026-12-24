@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-12-24",
+  "names": {
+    "Bhishma": {
+      "say": "BEESH-muh",
+      "ipa": "/bʱiːʂ.mᵊ/ (Hindi); /bʱiːʂ.mɐ/ (Sanskrit)",
+      "asWritten": false,
+      "confidence": "high",
+      "note": "Sanskrit name (भीष्म); Wiktionary gives a long ee, an sh sound and a short final a, and two other pages (NameDrop /BHEESH-ma/, a Mahabharata glossary Bheesh·ma with the first syllable stressed) agree; the aspirated bh is approximated as b.",
+      "sources": [
+        { "title": "Wiktionary: भीष्म (Hindi and Sanskrit IPA)", "url": "https://en.wiktionary.org/wiki/%E0%A4%AD%E0%A5%80%E0%A4%B7%E0%A5%8D%E0%A4%AE" },
+        { "title": "NameDrop: Mahabharata name pronunciations", "url": "https://pronounce.namedrop.io/name-pronunciations-by-franchise/mahabharata" },
+        { "title": "Mahabharata: A Modern Retelling, glossary (Bheesh·ma, SU)", "url": "https://erenow.org/common/mahabharata-a-modern-retelling/68.php" }
+      ]
+    },
+    "Devavrata": {
+      "say": "day-vuh-VRUT",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Bhishma's birth name (देवव्रत, 'devoted to the gods'); the only page that gives a pronunciation is the Mahabharata retelling glossary (De·va·vra·ta, stress on the 1st and 3rd syllables, first e long), and no IPA was found, so the Hindi-style silent final a is applied from the usual rule, not from a source.",
+      "sources": [
+        { "title": "Mahabharata: A Modern Retelling, glossary (De·va·vra·ta, SUSU; HHLL)", "url": "https://erenow.org/common/mahabharata-a-modern-retelling/68.php" },
+        { "title": "Wikipedia: Bhishma (no pronunciation; confirms the name and meaning)", "url": "https://en.wikipedia.org/wiki/Bhishma" }
+      ]
+    },
+    "Brahmacharya": {
+      "say": "brah-muh-CHAR-yuh",
+      "ipa": "/ˌbrɑ məˈtʃɑr jə/ (Dictionary.com, American English)",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit word (ब्रह्मचर्य, a vow of chastity and discipline) that English dictionaries list; Dictionary.com gives brah-muh-CHAHR-yuh, and Wiktionary's Sanskrit IPA splits it brah.ma.char.ya, but Merriam-Webster could not be opened and no Hindi-specific source was found.",
+      "sources": [
+        { "title": "Dictionary.com: brahmacharya", "url": "https://www.dictionary.com/browse/brahmacharya" },
+        { "title": "Wiktionary: ब्रह्मचर्य (Sanskrit IPA)", "url": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A5%8D%E0%A4%AE%E0%A4%9A%E0%A4%B0%E0%A5%8D%E0%A4%AF" }
+      ]
+    },
+    "Sikhandin": {
+      "say": "shih-KUN-din",
+      "ipa": "/ʃɪ.kʰəɳ.ɖiː/ (Hindi form Shikhandi)",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit Śikhaṇḍin (Hindi Shikhandi): the sources agree on shih-KHUN with the stress on the second syllable, but the Hindi form ends in -dee while the Sanskrit stem the script uses ends in -din (the glossary gives Shi·khan·din), and NameDrop writes the vowel as KAHN.",
+      "sources": [
+        { "title": "Wiktionary: शिखंडी (Hindi IPA)", "url": "https://en.wiktionary.org/wiki/%E0%A4%B6%E0%A4%BF%E0%A4%96%E0%A4%82%E0%A4%A1%E0%A5%80" },
+        { "title": "Mahabharata: A Modern Retelling, glossary (Shi·khan·din, USU)", "url": "https://erenow.org/common/mahabharata-a-modern-retelling/68.php" },
+        { "title": "NameDrop: Mahabharata name pronunciations (Shikhandi /shih-KAHN-dee/)", "url": "https://pronounce.namedrop.io/name-pronunciations-by-franchise/mahabharata" }
+      ]
+    }
+  }
+}

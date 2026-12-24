@@ -57,6 +57,10 @@
     ],
     "blockedTopics": []
   },
+  "thumbnail": {
+    "style": "yatra",
+    "palette": "silver-bronze"
+  },
   "sfx": {
     "auto": true,
     "note": "Owner, 2026-12-14: sound effects in every video from now on (real CC0 recordings, added by Fill); the owner tweaks them in the Sounds panel under the Preview card."

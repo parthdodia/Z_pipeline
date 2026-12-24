@@ -1,0 +1,22 @@
+{
+  "about": "Future to-do list, shown on Studio's Settings > To do tab. Items here are plans, not approvals: nothing on this list runs or spends credits by itself. Studio only ticks an item done or not done.",
+  "items": [
+    {
+      "id": "elevenlabs-audio-library",
+      "title": "Spend the ElevenLabs credits on a reusable audio library before the plan resets",
+      "due": "2027-01-20",
+      "dueNote": "Creator plan credits reset 2027-01-21 00:50 UTC (Jan 20, 7:50 PM Eastern). On 2026-12-23: 108,096 of 131,000 credits left. Check whether unused credits roll over before relying on it.",
+      "status": "waiting for the owner's go-ahead",
+      "done": false,
+      "added": "2026-12-23",
+      "steps": [
+        "Music beds: 7 mythologies x 8 moods, two 70 s takes each (112 takes, about 58,800 credits). Plan: music-sources/library-plan-draft.json",
+        "Sound library part 2: 199 new sounds x 4 versions (Battle, Divine, Creatures, Nature, People, Objects), 28 per-place ambience beds of 20 s, and a second retention kit of 32 hooks, stings, whooshes and risers (about 10,100 credits). Plan: sfx-sources/library-plan-2-draft.json",
+        "Keep about 15,000 credits for the videos made before the reset (narration about 0.55 credits a character, music about 1,050 a video).",
+        "Whatever is left after that: more music moods or more versions of the most used sounds, decided then.",
+        "Before starting: check today's prices and the maximum sound length, and the balance (account usage).",
+        "When approved: copy the sounds into sfx-sources/library-plan.json, generate, then scripts/sfx/fetch_generated.py, scripts/sfx/build_library.py and scripts/sfx/measure.py; file the music beds where Studio's Music panel can offer them (needs a small pipeline change); add every spend to docs/credits-ledger.json."
+      ]
+    }
+  ]
+}

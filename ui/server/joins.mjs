@@ -137,7 +137,7 @@ export function joinsInfo(slug) {
     current: takesVideo(slug) ? s.key === joinsKey(slug) : null,
     timedAt: s.at ?? null,
     takeCheck: takes ? { at: takes.checkedAt, ok: takes.ok, takes: takes.takes } : null,
-    cutCheck: cuts ? { at: cuts.checkedAt, ok: cuts.ok, pops: cuts.pops, videoMtime: cuts.videoMtime } : null,
+    cutCheck: cuts ? { at: cuts.checkedAt, ok: cuts.ok, pops: cuts.pops, videoMtime: cuts.videoMtime, stalls: cuts.stalls ?? null, stillShare: cuts.stillShare ?? null } : null,
     needsRemake: s.needsRemake ?? [],
   };
 }

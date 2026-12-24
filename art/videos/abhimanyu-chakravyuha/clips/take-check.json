@@ -1,0 +1,256 @@
+{
+  "checkedAt": "2026-12-23T21:03:47+00:00",
+  "slug": "abhimanyu-chakravyuha",
+  "limits": {
+    "opening": 0.022,
+    "landing": 0.016,
+    "bridge": 0.02,
+    "brightness": 0.1
+  },
+  "ok": true,
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-face",
+      "file": "art/videos/abhimanyu-chakravyuha/clips/clip-scene-1-hook-face.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0011,
+        "at": 6.5,
+        "against": "take clip-scene-2-away's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0466,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.002,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-2-away",
+      "file": "art/videos/abhimanyu-chakravyuha/clips/clip-scene-2-away.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0008,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0001,
+        "at": 6.33,
+        "against": "take clip-scene-3-vow's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0821,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.001,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-3-vow",
+      "file": "art/videos/abhimanyu-chakravyuha/clips/clip-scene-3-vow.mp4",
+      "problems": [],
+      "warnings": [
+        "bridge: no frame clearly fills the frame before the landing (peak 0.009); the join falls back to a matched cut"
+      ],
+      "opening": {
+        "score": 0.001,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0007,
+        "at": 7.75,
+        "against": "its end frame sheet-v1-panel-1.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0093,
+        "ok": false
+      },
+      "brightness": {
+        "step": 0.02,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-4-breach",
+      "file": "art/videos/abhimanyu-chakravyuha/clips/clip-scene-4-breach.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0012,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0054,
+        "at": 7.17,
+        "against": "its end frame sheet-v1-panel-2.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0305,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.021,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-5-bow",
+      "file": "art/videos/abhimanyu-chakravyuha/clips/clip-scene-5-bow.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.001,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0008,
+        "at": 5.88,
+        "against": "its end frame sheet-v1-panel-3.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0976,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.02,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-6-mace",
+      "file": "art/videos/abhimanyu-chakravyuha/clips/clip-scene-6-mace.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0012,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0007,
+        "at": 5.96,
+        "against": "its end frame sheet-v1-panel-4.png",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0211,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.018,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "clip-scene-7-camp",
+      "file": "art/videos/abhimanyu-chakravyuha/clips/clip-scene-7-camp.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0012,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0009,
+        "at": 14.25,
+        "against": "take clip-scene-1-hook-face's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0529,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.024,
+        "ok": true
+      },
+      "ok": true
+    }
+  ],
+  "transitions": [
+    {
+      "name": "transition-vow",
+      "after": "vow",
+      "file": "art/videos/abhimanyu-chakravyuha/clips/transition-vow.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0006,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0019,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-breach",
+      "after": "breach",
+      "file": "art/videos/abhimanyu-chakravyuha/clips/transition-breach.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0012,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0011,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-bow",
+      "after": "bow",
+      "file": "art/videos/abhimanyu-chakravyuha/clips/transition-bow.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0013,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-mace",
+      "after": "mace",
+      "file": "art/videos/abhimanyu-chakravyuha/clips/transition-mace.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0009,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0021,
+        "ok": true
+      },
+      "ok": true
+    }
+  ]
+}

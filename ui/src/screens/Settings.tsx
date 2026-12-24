@@ -4,6 +4,7 @@ import { post, type Settings, type ClaudeStage } from "../api";
 import CreditUsage from "./CreditUsage";
 import { useLive } from "../live";
 import { CreditLine } from "../components/credits";
+import TodoList from "./TodoList";
 
 export default function SettingsScreen() {
   const { tab = "general" } = useParams();
@@ -12,11 +13,11 @@ export default function SettingsScreen() {
     <div className="col" style={{ gap: 0 }}>
       <h2>Settings</h2>
       <div className="tabs" role="tablist">
-        {[["general", "General"], ["credits", "Credit usage"]].map(([k, l]) => (
+        {[["general", "General"], ["credits", "Credit usage"], ["todo", "To do"]].map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => nav(k === "general" ? "/settings" : `/settings/${k}`)}>{l}</button>
         ))}
       </div>
-      {tab === "credits" ? <CreditUsage /> : <GeneralSettings />}
+      {tab === "credits" ? <CreditUsage /> : tab === "todo" ? <TodoList /> : <GeneralSettings />}
     </div>
   );
 }

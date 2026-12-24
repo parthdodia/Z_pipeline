@@ -232,6 +232,12 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
 - **Every painting shows action** (owner, 2026-11-29): the most dramatic moment the source gives for its beat, never
   a character just thinking about it, unless I ask for a quiet scene. Fact-check each brief and prompt in the cited
   verse and its neighbours (`scripts/sources/show.mjs`) and flag where the script and the text disagree.
+- **Facts first, never assume a scene** (owner, 2026-12-24, after Bhishma's bed of arrows was painted as a planted
+  bed instead of the arrows through his body, costing a repaint): every concrete detail in a brief or prompt (what an
+  object is and how it works, wounds, positions, clothes, who is present) comes from the fact sheet and the cited
+  verse, read literally. A softening rule ("violence by its moment") softens only by leaving out blood and open
+  wounds, never by changing what the text describes. Where the text is silent, the brief says "a design choice".
+  Before any art spend, re-read each brief against the text for the story's signature image; flag any departure.
 - **On-screen labels** (owner, 2026-12-11/12): a one-row chapter tag in gold capitals (title at most 18 characters,
   caption at most 30) for about 3 s; only a name, place, time or moment; never a source; one idea per row; at most
   two names in a row; no full stops; no quota. A person or place the narration names only by role gets its

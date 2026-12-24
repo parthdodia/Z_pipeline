@@ -716,6 +716,21 @@
       "review": "new",
       "added": "2026-12-23"
     },
+    "cuirass-red-lacquer-plate": {
+      "folder": "armour",
+      "files": [
+        "armour/cuirass-red-lacquer-plate.png"
+      ],
+      "description": "Close-fitting sleeveless cuirass of overlapping plates lacquered deep crimson-red, edged and riveted in gold, a polished gold lion-face boss on the chest, short flared plate shoulder guards, cut slim for a youth",
+      "basis": "[S1 7.46.6] 'His coat of mail is impenetrable'; the plates, the red lacquer and the boss are design choices, made distinct from the library cuirasses worn by the other figures in this video",
+      "from": [
+        "video:abhimanyu-chakravyuha/cut-v1/item-01.png"
+      ],
+      "madeFor": "abhimanyu-chakravyuha",
+      "review": "approved",
+      "added": "2026-12-23",
+      "reviewedAt": "2026-12-23"
+    },
     "cuirass-silver-lamellar": {
       "folder": "armour",
       "files": [
@@ -812,6 +827,36 @@
       "review": "approved",
       "added": "2026-12-21",
       "reviewedAt": "2026-12-21"
+    },
+    "mace-iron-pear": {
+      "folder": "weapons",
+      "files": [
+        "weapons/mace-iron-pear.png"
+      ],
+      "description": "A mace with a fluted pear-shaped head of blackened iron on a long haft wrapped in dark cord, a ring of small iron flanges below the head, held upright, no spikes",
+      "basis": "[S1 7.47.3] Duhsasana's son, 'taking up his mace'; the shape is a design choice, apart from Bhima's own mace",
+      "from": [
+        "video:abhimanyu-chakravyuha/cut-v1/item-02.png"
+      ],
+      "madeFor": "abhimanyu-chakravyuha",
+      "review": "approved",
+      "added": "2026-12-23",
+      "reviewedAt": "2026-12-23"
+    },
+    "mace-steel-banded": {
+      "folder": "weapons",
+      "files": [
+        "weapons/mace-steel-banded.png"
+      ],
+      "description": "A mace with a round polished-steel head ridged in bands on a short steel-banded haft with a leather grip and a gold pommel cap, held upright",
+      "basis": "[S1 7.47.1] Abhimanyu 'took up a mighty mace'; the shape is a design choice",
+      "from": [
+        "video:abhimanyu-chakravyuha/cut-v1/item-03.png"
+      ],
+      "madeFor": "abhimanyu-chakravyuha",
+      "review": "approved",
+      "added": "2026-12-23",
+      "reviewedAt": "2026-12-23"
     },
     "quiver-arrows": {
       "folder": "weapons",

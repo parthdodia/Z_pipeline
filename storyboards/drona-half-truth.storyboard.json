@@ -29,7 +29,8 @@
       "align": "whisper",
       "take": "art/videos/drona-half-truth/voice/narration-cedric-take2.json"
     },
-    "musicLoop": true
+    "musicLoop": true,
+    "musicVolume": 0.18
   },
   "captions": [],
   "scenes": [

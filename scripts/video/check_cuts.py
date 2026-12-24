@@ -15,7 +15,10 @@ Quick transitions (owner, 2026-12-21; docs/prd-quick-transitions.md) are cut in 
 of a transition's start is listed as "planned" and does not count; its landing on the next take is checked as a join.
 
 Writes out/<slug>-preview-cuts.json ({checkedAt, video, ok, pops: [{t, change, ratio, join?: {scene, take, from}}]})
-and prints one line per pop. Exit code 0 always (the result is the file); 2 when the video or storyboard is missing.
+and prints one line per pop.
+Also the stall check (scripts/video/check_stalls.py, PRD takes-first part D): "stalls" (near-still runs of 0.6 s or
+more at a join), "stallsOk", "stillShare". Stalls are reported, never fixed by themselves, and do not change "ok".
+Exit code 0 always (the result is the file); 2 when the video or storyboard is missing.
 """
 import json
 import sys
@@ -24,6 +27,9 @@ from pathlib import Path
 
 import av
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_stalls import join_times, stalls  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 W, H = 48, 84
@@ -111,6 +117,8 @@ def main():
            "videoMtime": video.stat().st_mtime, "limits": {"change": POP_MIN, "ratio": POP_RATIO},
            "ok": not [p for p in pops if not p.get("planned")], "pops": [p for p in pops if not p.get("planned")],
            "plannedCuts": [p for p in pops if p.get("planned")], "joins": joins}
+    st =stalls(frames, times, fps, join_times(sb))
+    doc.update({"stalls": st["stalls"], "stallsOk": not st["stalls"], "stillShare": st["stillShare"]})
     out = ROOT / "out" / f"{slug}-preview-cuts.json"
     out.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
     for p in pops:
@@ -120,6 +128,8 @@ def main():
         j = p.get("join")
         where = f"at the join into {j['take']} (scene {j['scene']})" if j else "inside a take"
         print(f"POP  {p['t']:.2f} s: change {p['change']} ({p['ratio']}x its neighbours) {where}")
+    for x in st["stalls"]:
+        print(f"STALL {x['t']:.2f} s for {x['sec']:.2f} s at {x['join']['what']}")
     real = [p for p in pops if not p.get("planned")]
     print(f"{'smooth: no abrupt changes' if not real else f'{len(real)} abrupt change(s)'}: {out.relative_to(ROOT).as_posix()}")
 

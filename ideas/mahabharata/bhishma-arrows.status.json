@@ -1,14 +1,152 @@
 {
   "slug": "bhishma-arrows",
   "niche": "mahabharata",
-  "title": "Bhishma, able to choose the day he dies, lies on a bed of arrows an...",
+  "title": "Bhishma's Bed of Arrows: The Man Who Chose His Death",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-24T15:52:22.410Z",
+      "hash": "sha1:d8fb5ee46890252c7d418f8c9fb0209b66789a44",
+      "basis": "sha1:dba00922d300cc0a3124f16ca894c0145bc88527"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-face.png": "approved",
+        "scene-2-demand.png": "approved",
+        "scene-3-oath.png": "approved",
+        "scene-4-arrows.png": "approved",
+        "scene-5-bed.png": "approved",
+        "scene-6-breath.png": "approved"
+      },
+      "sheets": {
+        "bhishma": "bhishma-sheet-v1.png",
+        "the-fisherman-chief": "the-fisherman-chief-sheet-v1.png",
+        "arjuna": "arjuna-sheet-v1.png"
+      }
+    },
+    "scenes": {
+      "approvedAt": "2026-12-24T17:24:33.044Z",
+      "files": [
+        "scene-1-hook-face.png",
+        "scene-2-demand.png",
+        "scene-3-oath.png",
+        "scene-4-arrows.png",
+        "scene-5-bed.png",
+        "scene-6-breath.png"
+      ]
+    }
+  },
   "history": [
     {
       "at": "2026-12-19T21:58:30.696Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-24T14:55:47.760Z",
+      "event": "Claude research run ok ($1.15), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T14:56:10.383Z",
+      "event": "fact sheet written and checked; drafting the script",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T15:00:58.115Z",
+      "event": "Claude draft run ok ($0.89), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T15:52:22.413Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T15:52:22.827Z",
+      "event": "checking Devavrata, Brahmacharya, Bhishma, Sikhandin on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T15:52:23.054Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T15:54:40.977Z",
+      "event": "Claude names run ok ($0.53), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T15:54:41.147Z",
+      "event": "names approved by default after the web check (change any in Library > Pronunciations): Devavrata → day-vuh-VRUT (medium confidence), Brahmacharya → brah-muh-CHAR-yuh (medium confidence), Bhishma → BEESH-muh, Sikhandin → shih-KUN-din (medium confidence)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T16:00:10.275Z",
+      "event": "Claude storyboard run ok ($1.22), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T16:00:10.288Z",
+      "event": "storyboard plan built; record the narration with ElevenLabs next (Scene Planning card): the length is measured on the take, and art waits for it",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T16:03:55.175Z",
+      "event": "Claude narration run ok ($0.31), claude-sonnet-5-5; 346 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T16:03:55.194Z",
+      "event": "narration recorded: art/videos/bhishma-arrows/voice/narration-cedric-take1.json (53.6 s, 126 words, every word checked); measuring the length",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T16:04:06.427Z",
+      "event": "length measured: 51.6 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T16:57:57.684Z",
+      "event": "Claude art run ok ($1.88), claude-opus-5-5; 20 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T17:08:06.502Z",
+      "event": "Claude art run ok ($1.26), claude-opus-5-5; 20 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T17:16:05.904Z",
+      "event": "Claude art run ok ($1.95), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T17:16:07.631Z",
+      "event": "painting prompts written for 1-hook-face, 2-demand, 3-oath, 4-arrows, 5-bed, 6-breath; painting them",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T17:21:48.500Z",
+      "event": "Claude art run ok ($1.27), claude-sonnet-5-5; 152 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T17:24:33.044Z",
+      "event": "gate 2: scenes approved (6 paintings)",
+      "by": "owner"
     }
-  ]
+  ],
+  "claude": {
+    "research": "0fc4307c-e481-4e25-8675-4865f2a214c4",
+    "draft": "13e51b70-bb82-4d4d-a24b-ffda96aff9b5",
+    "names": "1c00176f-2adb-4a94-9aa0-9e8c52424bee",
+    "storyboard": "a2ad4458-1dd2-41b2-a591-7861638c1cca",
+    "narration": "7c866491-723a-4333-b174-e1acb250ce46",
+    "art": "21aa789d-483a-4677-bdbd-085b900f6ef0"
+  },
+  "credits": {
+    "spent": 192
+  }
 }

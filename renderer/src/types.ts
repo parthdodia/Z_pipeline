@@ -158,7 +158,7 @@ export type Overlay = { src: string; startSec: number; durationSec: number; volu
 /** A quick transition (owner, 2026-12-21; docs/prd-quick-transitions.md): a short clip played at `rate` over the
  * pause make_voice.py adds after scene `after` (its last `sec` seconds), cut in, landing on the next take's first frame. */
 /** Part L (owner, 2026-12-22): mode "over" plays over the narration (no time added); "pause" (default) after it. */
-export type Transition = { after: string; sec: number; src?: string; clipSec?: number; rate?: number; panel?: string; motion?: string; reason?: string; sfx?: string; mode?: "over" | "pause"; kind?: string };
+export type Transition = { after: string; sec: number; src?: string; clipSec?: number; until?: number; rate?: number; panel?: string; motion?: string; reason?: string; sfx?: string; mode?: "over" | "pause"; kind?: string };
 
 export type Storyboard = {
   version: "1.0";

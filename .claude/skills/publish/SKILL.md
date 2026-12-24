@@ -190,8 +190,9 @@ summary so the owner can change it.
    whole line, never a word inside one. Text that is too long is refused, not shrunk: shorten it or split
    it with `|` (`SHE CAME HOME|WITH A|*SKULL*`).
    **Style per niche (owner, 2026-12-11):** the script reads the niche's config `thumbnail.style` through the
-   kit folder's `video.json` (`--style` overrides it):
-   - `cinzel-gold` (the default): Cinzel, white-to-yellow starred word, gold lines. Vertical 150 / 96 / 80 px
+   kit folder's `video.json` (`--style` overrides it); a niche without one gets `yatra` in `silver-bronze` (the
+   default since 2026-12-24, owner; `cinzel-gold` before):
+   - `cinzel-gold`: Cinzel, white-to-yellow starred word, gold lines. Vertical 150 / 96 / 80 px
      (starred word / other lines / `--name`), 16:9 116 / 74 / 62: about 8 letters starred, 13 per line.
    - `griffy-fire` (slavic, lore): Griffy (`renderer/public/fonts/griffy`, SIL OFL), the starred word in a fire
      gradient with a warm glow, cream lines, dark outline and drop shadow; 16:9 text on a dark warm panel

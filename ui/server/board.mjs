@@ -6,7 +6,7 @@ import {
   sbRel, voicedRel, reportRel, previewRel, storyboardSlugs, ideaRel, scriptRel, readText, planStatus, dossierRel, readDossier, isLegacyVideo,
   previewCurrent, voicedMixHash, storyboardDrift, voiceCurrent, syncVoiced, lengthInfo,
 } from "./files.mjs";
-import { isEleven, takeFor } from "./claude.mjs";
+import { isEleven, takeFor, clipsNeedBoard } from "./claude.mjs";
 import { loadStatus, saveStatus, backfill, event, now } from "./status.mjs";
 
 export const STAGES = [
@@ -270,7 +270,8 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
       if (!vids.length && !wantClips) {
         if (done) stages.clips = S("skipped", "No AI clips in this video");
         else { clipsOk = false; stages.clips = S("needs-you", "No clips planned. Approve the scenes without clips (gate 3), or make clips on the Art card."); }
-      } else if (!vids.length) { clipsOk = false; stages.clips = S("todo", `Make the ${wantClips} clips (one per beat; estimate first): Art card, or /art in Claude Code.`); }
+      } else if (!vids.length && clipsNeedBoard(n, slug)) { clipsOk = false; stages.clips = S("todo", "Make the transition storyboard first (Clips card), then make the clips."); }
+      else if (!vids.length) { clipsOk = false; stages.clips = S("todo", `Make the ${wantClips} clips (one per beat; estimate first): Art card, or /art in Claude Code.`); }
       else if (pending.length) { clipsOk = false; stages.clips = S("needs-you", `Gate 3: ${pending.length} of ${vids.length} clips to check. Regenerate any bad one on its own, then approve the clips.`); }
       else if (!done) { clipsOk = false; stages.clips = S("needs-you", "Gate 3: approve the clips."); }
       else stages.clips = S("done", `${vids.length} clip${vids.length === 1 ? "" : "s"} approved${g.clips?.approvedAt ? ` ${day(g.clips.approvedAt)}` : ""}`);
@@ -413,7 +414,7 @@ function nextActionFor(s) {
       if (/update the words|older script|Update scene plan/i.test(d)) return "update-words";
       return "approve-storyboard";
     case "art": return s.state === "todo" ? "paint" : "approve-scenes";
-    case "clips": return s.state === "todo" ? "make-clips" : "approve-clips";
+    case "clips": return s.state === "todo" ? (/transition storyboard/.test(d) ? "transition-board" : "make-clips") : "approve-clips";
     case "fill": return "fill";
     case "voice": return s.music === "make" ? "make-music" : s.music === "pick" ? "pick-music" : "run-voice";
     case "preview": return s.state === "needs-you" ? "approve-preview" : "render-preview";

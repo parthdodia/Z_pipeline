@@ -37,12 +37,12 @@
     "budgetCredits": 1200,
     "maxStillSec": 4,
     "transitions": {
-      "max": 6,
+      "max": 3,
       "sec": 2.5,
       "rate": 2,
       "clipCredits": 25,
       "sheetCredits": 22,
-      "anywhere": true,
+      "anywhere": false,
       "minGapSec": 4,
       "mode": "over",
       "clipCreditsPerSec": 5
@@ -84,6 +84,62 @@
           "sheetCredits": 22
         },
         "note": "Made with two-painting takes and pause transitions before part L (owner, 2026-12-22): keeps them."
+      },
+      "abhimanyu-chakravyuha": {
+        "transitions": {
+          "max": 6,
+          "sec": 2.5,
+          "rate": 2,
+          "clipCredits": 25,
+          "sheetCredits": 22,
+          "anywhere": true,
+          "minGapSec": 4,
+          "mode": "over",
+          "clipCreditsPerSec": 5
+        },
+        "note": "Made with part L (owner, 2026-12-22: every painting its own clip, transitions between any two paintings); keeps it after takes first became the default (owner, 2026-12-24)."
+      },
+      "ashvatthama-gem": {
+        "transitions": {
+          "max": 6,
+          "sec": 2.5,
+          "rate": 2,
+          "clipCredits": 25,
+          "sheetCredits": 22,
+          "anywhere": true,
+          "minGapSec": 4,
+          "mode": "over",
+          "clipCreditsPerSec": 5
+        },
+        "note": "Made with part L (owner, 2026-12-22: every painting its own clip, transitions between any two paintings); keeps it after takes first became the default (owner, 2026-12-24)."
+      },
+      "drona-half-truth": {
+        "transitions": {
+          "max": 6,
+          "sec": 2.5,
+          "rate": 2,
+          "clipCredits": 25,
+          "sheetCredits": 22,
+          "anywhere": true,
+          "minGapSec": 4,
+          "mode": "over",
+          "clipCreditsPerSec": 5
+        },
+        "note": "Made with part L (owner, 2026-12-22: every painting its own clip, transitions between any two paintings); keeps it after takes first became the default (owner, 2026-12-24)."
+      },
+      "karna-forgets": {
+        "transitions": {
+          "max": 6,
+          "sec": 2.5,
+          "rate": 2,
+          "clipCredits": 25,
+          "sheetCredits": 22,
+          "anywhere": true,
+          "minGapSec": 4,
+          "mode": "over",
+          "clipCreditsPerSec": 5
+        },
+        "note": "Made with part L (owner, 2026-12-22: every painting its own clip, transitions between any two paintings); keeps it after takes first became the default (owner, 2026-12-24)."
       }
     }
   },
@@ -170,7 +226,7 @@
   },
   "music": {
     "file": "niches/lore/music/lore-ambience.wav",
-    "volume": 0.1,
+    "volume": 0.18,
     "license": "own: synthesized by scripts/music/make_ambience.py (tanpura drone, pad, temple bells), 2026-11-22 (shared with the lore niche; a placeholder: every video gets its own looped score in the hindu style, owner 2026-12-19)",
     "style": "hindu",
     "perVideo": true

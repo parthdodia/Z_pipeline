@@ -1,5 +1,5 @@
 {
-  "current": "Worse fate: 3,000 years with no one to talk to, or 3,000 years with the weight of every disease?",
+  "current": "Krishna calls him a slayer of children; Bhima says he goes free as the Pandavas' teacher's son. Who was right?",
   "options": [
     {
       "id": 1,
@@ -43,5 +43,9 @@
       "text": "Braver: Arjuna calling back his weapon, or the sages who stood between the two?",
       "from": "fact sheet 6, 7"
     }
-  ]
+  ],
+  "chosen": {
+    "id": 3,
+    "at": "2026-12-24T09:03:48.831Z"
+  }
 }

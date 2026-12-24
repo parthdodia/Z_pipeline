@@ -12,7 +12,7 @@ NOTES FOR THE OWNER:
 - TITLE: the hook as a question, with "Ashvatthama" and "Mahabharata" as the niche rule asks (48 characters, the point in the first ~34, what a Short shows). It is the script's third title option. Alternatives below; the second matches the thumbnail's angle.
 - THUMBNAILS (retention kit): the vertical one is the video's first frame, painting 1 (Ashvatthama's forehead with the gem, Krishna small behind him, hand raised), with the screen hook "SPARED,|THEN|*CURSED*" in the epic lettering, gold and silver,
   and his name under it. The 16:9 one is the same picture and words on the navy panel. Both checked by eye: the gem, both faces and Krishna's hand stay clear; the words sit over his shoulder and the grass. No series name on them.
-- COMMENT CHOICE: "Worse fate: 3,000 years with no one to talk to, or 3,000 years with the weight of every disease?" Both sides are in the curse (fact sheet story 10). It is the third line of the Instagram caption, the last line of the
+- COMMENT CHOICE: "Krishna calls him a slayer of children; Bhima says he goes free as the Pandavas' teacher's son. Who was right?" Both sides are in the curse (fact sheet story 10). It is the third line of the Instagram caption, the last line of the
   YouTube description before its hashtags, and the pinned comment (pin it yourself after uploading, on YouTube and Instagram). Seven options in seven ending styles, each with its fact-sheet lines, are in comment-options.json;
   pick one in Studio's Upload kit card before approving. Option 3 ("Who was right?") uses Bhima's reason, which the video leaves out.
 - SERIES LINE (niche config `publish.seriesLine`): word for word on its own line, last line of the YouTube description before the choice line, and just before the hashtags in the Instagram caption. Never in the title or thumbnail.
@@ -88,7 +88,7 @@ Draupadi, mourning her slain sons, binds herself to a vow unto death until that 
 
 One curse. One choice. Kurukshetra was decided long before the war.
 
-Worse fate: 3,000 years with no one to talk to, or 3,000 years with the weight of every disease?
+Krishna calls him a slayer of children; Bhima says he goes free as the Pandavas' teacher's son. Who was right?
 
 #Mahabharata #Ashvatthama #Krishna
 
@@ -96,7 +96,7 @@ TAGS (the separate "Tags" box under "Show more"; comma-separated)
 Ashvatthama, Ashwatthama, Ashvatthama curse, Ashvatthama gem, Krishna curses Ashvatthama, Krishna, Draupadi, Mahabharata, Mahabharata stories, Sauptika Parva, Vyasa Mahabharata, Hindu mythology, Indian epics, Mahabharata curses and choices, mythology shorts, The Lore Scroll
 
 PINNED COMMENT (pin it yourself after uploading)
-Worse fate: 3,000 years with no one to talk to, or 3,000 years with the weight of every disease?
+Krishna calls him a slayer of children; Bhima says he goes free as the Pandavas' teacher's son. Who was right?
 
 OTHER SETTINGS (suggestions; your call)
 - Audience: No, it's not made for kids
@@ -118,7 +118,7 @@ Why did the man who killed Draupadi's sons walk away alive, with a 3,000-year cu
 
 📜 Ashvatthama — The Curse Krishna Chose
 
-Worse fate: 3,000 years with no one to talk to, or 3,000 years with the weight of every disease?
+Krishna calls him a slayer of children; Bhima says he goes free as the Pandavas' teacher's son. Who was right?
 
 After the war, Drona's son slips into the Pandava camp by night, and Draupadi's children are among the dead. She sits in a vow unto death until the gem on his head is brought to her. By the Ganga he and Arjuna each loose a celestial weapon; Vyasa and Narada step between them, and only Arjuna can call his back. Ashvatthama hands over the gem to keep his life, then vows that his weapon will strike Parikshit, still unborn. Krishna's answer is a curse of roaming, silence, and every disease.
 

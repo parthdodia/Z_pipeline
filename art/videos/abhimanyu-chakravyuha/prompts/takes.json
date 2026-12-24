@@ -1,0 +1,124 @@
+{
+  "made": "2026-12-23T21:30:00Z",
+  "chain": true,
+  "settings": {
+    "model": "vivix-w1",
+    "mode": "image2video",
+    "resolution": "720p",
+    "aspectRatio": "9:16"
+  },
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-face",
+      "file": "clip-scene-1-hook-face",
+      "paintings": ["1-hook-face"],
+      "lands": "2-away",
+      "seconds": 6,
+      "references": [
+        { "image": "art/videos/abhimanyu-chakravyuha/scene-1-hook-face.png" },
+        { "image": "art/videos/abhimanyu-chakravyuha/scene-2-away.png" }
+      ],
+      "startFrame": "art/videos/abhimanyu-chakravyuha/scene-1-hook-face.png",
+      "endFrame": "art/videos/abhimanyu-chakravyuha/scene-2-away.png",
+      "intoTransition": null,
+      "prompt": "On the field of Kurukshetra, Drona has formed the circular array, the Chakravyuha, rings of war cars, horsemen and spear-points coiled tight as a shell. Abhimanyu, the young son of Arjuna, beardless, round-faced, in a crimson-and-gold cuirass with a lion boss, knows the way into it: his father taught him how to break in, but never the way out. His eyes are red with wrath and fixed on the array; he is fierce and certain. 0-1 s: exactly Image 1, same framing and pose. 1-4 s: Abhimanyu acts the moment: his right hand draws the bowstring the last inch back to his cheek, the arrow sliding back along the black-horn bow, his shoulders and arms tightening with the strain, a steady breath lifting his chest, his eyes narrowing on the array; he holds the draw and does not loose. The bow moves only with his hands; the single arrow stays on the string. Wind whips his wavy black locks, dust drifts across the plain, the far rings of the array glitter and their banners snap. His mouth stays as painted, no lip movement. The camera pushes in brisk past his shoulder toward the array, never stopping. 4-5 s: the battle dust of the plain sweeps across the lens from the right until it fills the whole frame. 5-6 s: one continuous move, the dust parts and opens out into a high wide view, arriving exactly on Image 2: Arjuna in a gold cuirass and indigo dhoti drawing his bow in his golden war car, the blue-skinned Krishna in yellow silk with a peacock feather at the reins, four white horses galloping, a yellow banner on the car's pole, a charging host of chariots and spearmen at the right, the array small at the upper left. Keep the painted style, faces and clothes; no morphing faces, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-2-away",
+      "file": "clip-scene-2-away",
+      "paintings": ["2-away"],
+      "lands": "3-vow",
+      "seconds": 6,
+      "references": [
+        { "image": "art/videos/abhimanyu-chakravyuha/scene-2-away.png" },
+        { "image": "art/videos/abhimanyu-chakravyuha/scene-3-vow.png" }
+      ],
+      "startFrame": "art/videos/abhimanyu-chakravyuha/scene-2-away.png",
+      "endFrame": "art/videos/abhimanyu-chakravyuha/scene-3-vow.png",
+      "intoTransition": null,
+      "prompt": "Drona has promised Duryodhana to form an array the gods themselves could not break, if only Arjuna can be taken from the field. Now the Samsaptaka warriors challenge Arjuna and draw him away to the southern side; Krishna drives his car toward them, away from the array, and Arjuna will come back too late. Arjuna is fierce and set on the fight; Krishna, his charioteer, is calm and does not fight. 0-1 s: exactly Image 1, same framing and pose. 1-4 s: Arjuna acts the moment: he looses the arrow at the charging host, the bowstring snapping forward, then reaches back to the quiver at his hip, draws a fresh white-fletched arrow, nocks it and pulls it back to his ear; Krishna hauls on the reins with both hands, leaning into the pull; the four white horses gallop hard, manes and tails streaming, and the car rolls forward with them, Arjuna and Krishna staying inside it; the Samsaptaka chariots and spearmen surge forward shouting, their archers loosing, arrows streaking across the field; the yellow banner snaps on its pole, Krishna's yellow cloth and peacock feather stream in the wind, dust pours from the wheels, the far array glitters. The bow moves only in Arjuna's hands, the reins only in Krishna's. No arrow strikes anyone. No lip movement. The camera cranes down brisk from the high view toward Arjuna in the car, never stopping. 4-5 s: Arjuna's bow arm and the long dark curve of his bow swing across the lens like a wipe until the curve fills the whole frame. 5-6 s: one continuous move, the dark curve becomes Abhimanyu's raised black-horn bow against the sky, seen from low, arriving exactly on Image 2: the young Abhimanyu in his crimson-and-gold cuirass and black dhoti standing in a gilded war car, his bow held high above his head, mouth open in a cry; Yudhishthira at the left in silver scale armour and a green shawl pointing ahead; warriors with raised weapons and pale banners behind. Keep the painted style, faces and clothes; no morphing faces, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-3-vow",
+      "file": "clip-scene-3-vow",
+      "paintings": ["3-vow"],
+      "lands": "transition-vow",
+      "seconds": 8,
+      "references": [
+        { "image": "art/videos/abhimanyu-chakravyuha/scene-3-vow.png" },
+        { "image": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-1.png" }
+      ],
+      "startFrame": "art/videos/abhimanyu-chakravyuha/scene-3-vow.png",
+      "endFrame": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-1.png",
+      "intoTransition": "vow",
+      "prompt": "With Arjuna gone, Drona drives the Pandava attack back, and Yudhishthira tells Abhimanyu that no one left can break the circular array but him. The boy answers that his father taught him how to break in, but if danger comes he cannot come out; still he vows to enter it like an insect filled with rage entering a blazing fire, and Yudhishthira promises that all will follow in his track. Abhimanyu blazes with fearless wrath; Yudhishthira, a lean older man in silver scale armour and a deep green shawl, is torn between hope and fear. 0-1 s: exactly Image 1, same framing and pose. 1-5.5 s: Abhimanyu acts his vow: he thrusts the black-horn bow higher above his head and shakes it at the sky, his chest heaving with a roar, his chin lifting, his other hand tightening on the rail of his gilded car; Yudhishthira thrusts his pointing arm further toward the far array, leaning forward with the promise, his green shawl streaming back; the warriors behind them lift their spears, swords and bows and shout, the pale banners snapping on their poles, dust rolling between the cars. The bow moves only in Abhimanyu's raised hand. Both cars stand still and do not roll. Mouths stay as painted, no lip movement. The camera pushes from low, brisk, up between the two cars toward the boy, never stopping. 5.5-7 s: the camera keeps rising and tilts up past his raised bow toward the line of warriors and banners behind, the two men sliding down out of the frame, the gilded rail of the car passing soft and blurred across the very bottom, dust thickening. 7-8 s: it arrives exactly on Image 2: seen low at the Pandava line, tall pale banners on poles and a forest of raised spears and bows against a hazy bronze-gold sky, small warriors in their cars half-lost in rolling dust, a blurred gilded chariot rail across the bottom; no face in focus. The camera is still moving upward as it reaches Image 2, ready to crane on. Keep the painted style; no morphing faces, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-4-breach",
+      "file": "clip-scene-4-breach",
+      "paintings": ["4-breach"],
+      "lands": "transition-breach",
+      "seconds": 7,
+      "references": [
+        { "image": "art/videos/abhimanyu-chakravyuha/scene-4-breach.png" },
+        { "image": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-2.png" }
+      ],
+      "startFrame": "art/videos/abhimanyu-chakravyuha/scene-4-breach.png",
+      "endFrame": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-2.png",
+      "intoTransition": "breach",
+      "prompt": "Abhimanyu has broken into the circular array, cutting a single lane through its rings to its heart, where his small crimson car now stands alone. Behind him Jayadratha, ruler of the Sindhus, by a boon from Mahadeva, fills up the path he made and holds back every Pandava who tries to follow. This is the turn of the story: the way in has closed behind the boy. 0-1 s: exactly Image 1, same framing, seen from directly overhead. 1-4.5 s (the hero move, the clearest move of the video): the camera holds straight down high above the array, then descends slowly and steadily toward the lane's mouth, never spinning, never tilting. Jayadratha acts the moment: standing in his great car under the white umbrella, he draws his bow and looses again and again at the Pandava cars bunched at the lane's mouth, turning from one to the next; the Pandava cars surge forward, their warriors lifting bows and spears, then rein back and give ground, horses rearing; his four dark horses stamp in their traces and his car stays exactly where it stands, blocking the lane; the white umbrella and yak-tail fans stir, the silver-boar banner flutters. The rings of the array churn slowly, banners and spear-points shifting; dust and arrow-smoke drift down the lane; far up the lane the tiny red-armoured boy stands in his car at the array's heart. The fallen elephants in the lane lie dead and do not move at all: no breathing, no trunk, ear or tail movement; the broken cars beside them stay where they lie. No arrow strikes anyone, no wounds, no blood, no lip movement. 4.5-6 s: the camera tips from straight down to a slant over the rings and swings sideways along them, faster and faster, the rows of cars, wheel rims, spear-points and banners smearing into long streaks of ochre, red and white. 6-7 s: it arrives exactly on Image 2: the rings of the array seen at a slant, smeared sideways into motion-blurred bands of ochre, red, gold and white, dust streaking with them; no face readable. The camera is still whipping sideways as it reaches Image 2. Keep the painted style; no morphing, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-5-bow",
+      "file": "clip-scene-5-bow",
+      "paintings": ["5-bow"],
+      "lands": "transition-bow",
+      "seconds": 6,
+      "references": [
+        { "image": "art/videos/abhimanyu-chakravyuha/scene-5-bow.png" },
+        { "image": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-3.png" }
+      ],
+      "startFrame": "art/videos/abhimanyu-chakravyuha/scene-5-bow.png",
+      "endFrame": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-3.png",
+      "intoTransition": "bow",
+      "prompt": "Inside the array, on Drona's word, Karna has cut Abhimanyu's bow in two; Kritavarman has slain his horses and Kripa his two charioteers. Now six great car-warriors cover the carless boy with showers of arrows, though before the war both armies agreed: car-warrior against car-warrior. The boy, alone and on foot, stands his ground in defiance; Karna, tall and dark-bearded in black scale armour, is grim. 0-1 s: exactly Image 1, same framing and pose. 1-4 s: they act the moment: Karna's pale bow springs back from the release, he lowers it a little and reaches back over his shoulder for another arrow; Abhimanyu, a half of his split black-horn bow in each hand, plants his bare feet wider, lifts both broken halves and shouts at him, chest heaving, his wavy locks whipping; behind at the right the grey-bearded Kripa and the black-bearded Kritavarman in their cars draw and loose, and the distant cars loose too; arrows streak across the sky and thud into the earth around the boy, none touching him; dust and smoke drift. The bow halves move only in the boy's hands, Karna's bow only in Karna's. Karna's car stands still beside him; the wrecked car stays where it lies. The boy's two horses and his two charioteers lie dead beside the wreck and do not move at all: no breathing, no head, leg or tail movement. The arrows already standing in the ground stay where they are. No arrow strikes anyone, no wounds, no blood, no lip movement. The camera arcs about 40 degrees around the two in about three seconds, stopping before either face turns far. 4-5 s: the camera drops low and swings to follow a volley of arrows streaking low over the churned dust, the ground blurring beneath. 5-6 s: it arrives exactly on Image 2: low over golden dusty ground, a volley of feathered arrows flying left to right across the upper frame with motion streaks behind them, grass blurred below, a broken chariot wheel lying in the haze at the right; no face, no figure. The camera is still racing forward with the arrows as it reaches Image 2. Keep the painted style; no morphing faces, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-6-mace",
+      "file": "clip-scene-6-mace",
+      "paintings": ["6-mace"],
+      "lands": "transition-mace",
+      "seconds": 6,
+      "references": [
+        { "image": "art/videos/abhimanyu-chakravyuha/scene-6-mace.png" },
+        { "image": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-4.png" }
+      ],
+      "startFrame": "art/videos/abhimanyu-chakravyuha/scene-6-mace.png",
+      "endFrame": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-4.png",
+      "intoTransition": "mace",
+      "prompt": "Abhimanyu has fought on with a chariot wheel until the kings cut it into a hundred pieces, then with a mace he crushed the car of Duhsasana's son. The two cousins struck each other with their maces and both fell; now Duhsasana's son, a heavy-set warrior in bronze scale armour and a bronze helmet, rises first, and the boy is only on the point of rising. Thus was one slain by many; the ring of Kaurava kings watches. 0-1 s: exactly Image 1, same framing and pose. 1-4 s: they act the moment: Duhsasana's son heaves the black iron mace higher over his head with both hands, his body coiling back, his face contorted; Abhimanyu pushes up from one knee, leaning his weight on the steel mace planted beside him, his other hand pressing the earth, his head lifting toward the raised mace, his locks stirring; the kings in their cars beyond lift their swords and shout; red dust and ash drift across the field, the low sun glows. The maces move only in the hands holding them; the mace head never comes down within the shot and no blow lands. The splintered wheel fragments lie on the ground and do not move; the crushed car stays where it lies. The fallen elephants lie dead and do not move at all: no breathing, no trunk, ear or tail movement. No wounds, no blood, no lip movement. The camera pulls back brisk from the raised mace head toward the whole ring, never stopping. 4-5 s: the red dust rises around the two figures and veils them completely as the camera keeps pulling back and lifting high, so the blow is never seen. 5-6 s: it arrives exactly on Image 2: high over the silent field under a dust-red sky, the low sun at the horizon, rings of tiny war cars far below, red dust in the middle of the ring, banners hanging in the foreground; no figure readable. The camera is still gliding as it reaches Image 2. Keep the painted style; no morphing, no text.",
+      "hold": null
+    },
+    {
+      "name": "clip-scene-7-camp",
+      "file": "clip-scene-7-camp",
+      "paintings": ["7-camp"],
+      "lands": "take 1's first frame",
+      "seconds": 14,
+      "references": [
+        { "image": "art/videos/abhimanyu-chakravyuha/scene-7-camp.png" },
+        { "firstFrameOf": "clip-scene-1-hook-face" }
+      ],
+      "startFrame": "art/videos/abhimanyu-chakravyuha/scene-7-camp.png",
+      "endFrame": null,
+      "intoTransition": null,
+      "prompt": "At twilight Arjuna comes back from the southern field to the Pandava camp. He sees his brothers and their warriors sitting cheerless, plunged in grief, and he does not see his son: none but the boy could break that array, and Arjuna never taught him the way out. He stands dust-covered in his gold cuirass and indigo dhoti, stricken and searching; Krishna, his charioteer, stands grave at the horses' heads. 0-1 s: exactly Image 1, same framing and pose. 1-9 s: Arjuna acts the moment: his head turns slowly along the silent camp, toward the tents, the empty low seat and the lamps; his open hand at the left lifts a little as if to meet someone and then falls, the fingers loosening, the palm turned up and empty; his chest heaves with a hard breath, his brows draw together, his eyes keep searching; Krishna steadies the white horses with his hand on the harness and turns his gaze to Arjuna; the warriors seated on the ground at the far left bow their heads lower, one lifting his face and looking away; the two white horses shift their heads and blink; the small oil lamps and the torch flame flicker, the blue banners stir on their poles, dust settles in the violet light. The bow stays in Arjuna's other hand, its tip low by his feet, and the quiver stays at his hip; the war car stands still behind Krishna; the low seat and the lamps stay where they rest on the ground. No lip movement. The camera pushes brisk and steady toward Arjuna's face, never stopping. 9-11 s: the push carries into his searching eye until the dark of the eye fills the whole frame. 11-12.5 s: one continuous move, in the eye a face opens and the light warms from violet to bronze-gold: the young Abhimanyu, large in the frame, red-rimmed eyes fixed to the right, wavy black locks lifting, drawing his black-horn bow with the string at his cheek, the circular array blurred behind him, arriving exactly on the end image. 12.5-14 s: hold exactly the end image, same framing and pose. Keep the painted style, faces and clothes; no morphing faces, no text.",
+      "hold": null
+    }
+  ]
+}

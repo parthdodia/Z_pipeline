@@ -8,6 +8,69 @@
       "approvedAt": "2026-12-23T18:47:38.884Z",
       "hash": "sha1:4ab15a3b3d9225d37c6485f025cfa5c8a6ed54a8",
       "basis": "sha1:6da89689b3d23df0b6b8d0fc6a45dce5a9b875a5"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-face.png": "approved",
+        "scene-2-away.png": "approved",
+        "scene-3-vow.png": "approved",
+        "scene-4-breach.png": "approved",
+        "scene-5-bow.png": "approved",
+        "scene-6-mace.png": "approved",
+        "scene-7-camp.png": "approved"
+      },
+      "sheets": {
+        "abhimanyu": "abhimanyu-sheet-v1.png",
+        "arjuna": "arjuna-sheet-v1.png",
+        "krishna": "krishna-sheet-v2.png",
+        "yudhishthira": "yudhishthira-sheet-v1.png",
+        "karna": "karna-sheet-v1.png"
+      },
+      "wardrobes": {
+        "krishna": "krishna-wardrobe-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-face.mp4": "approved",
+        "clip-scene-2-away.mp4": "approved",
+        "clip-scene-3-vow.mp4": "approved",
+        "clip-scene-4-breach.mp4": "approved",
+        "clip-scene-5-bow.mp4": "approved",
+        "clip-scene-6-mace.mp4": "approved",
+        "clip-scene-7-camp.mp4": "approved",
+        "transition-bow.mp4": "approved",
+        "transition-breach.mp4": "approved",
+        "transition-mace.mp4": "approved",
+        "transition-vow.mp4": "approved"
+      },
+      "approvedAt": "2026-12-23T21:05:20.948Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-23T20:03:47.215Z",
+      "files": [
+        "scene-1-hook-face.png",
+        "scene-2-away.png",
+        "scene-3-vow.png",
+        "scene-4-breach.png",
+        "scene-5-bow.png",
+        "scene-6-mace.png",
+        "scene-7-camp.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-23T21:05:20.948Z",
+      "files": [
+        "clip-scene-1-hook-face.mp4",
+        "clip-scene-2-away.mp4",
+        "clip-scene-3-vow.mp4",
+        "clip-scene-4-breach.mp4",
+        "clip-scene-5-bow.mp4",
+        "clip-scene-6-mace.mp4",
+        "clip-scene-7-camp.mp4",
+        "transition-bow.mp4",
+        "transition-breach.mp4",
+        "transition-mace.mp4",
+        "transition-vow.mp4"
+      ]
     }
   },
   "history": [
@@ -95,6 +158,331 @@
       "at": "2026-12-23T19:18:16.922Z",
       "event": "length measured: 52.6 s (cap 58 s)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-23T19:43:32.085Z",
+      "event": "Claude art run ok ($2.10), claude-opus-5-5; 20 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T19:51:01.997Z",
+      "event": "Claude art run ok ($2.40), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T19:51:03.047Z",
+      "event": "painting prompts written for 1-hook-face, 2-away, 3-vow, 4-breach, 5-bow, 6-mace, 7-camp; painting them",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T20:00:18.110Z",
+      "event": "Claude art run ok ($1.79), claude-sonnet-5-5; 386 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T20:03:47.213Z",
+      "event": "wardrobe library items reviewed with the scenes: hindu/cuirass-red-lacquer-plate, hindu/mace-iron-pear, hindu/mace-steel-banded",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T20:03:47.215Z",
+      "event": "gate 2: scenes approved (7 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T20:34:44.619Z",
+      "event": "Claude art run ok ($1.86), claude-opus-5-5; 31 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T20:34:54.240Z",
+      "event": "length measured: 52.6 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T20:40:42.832Z",
+      "event": "Claude art run ok ($1.60), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T20:40:43.804Z",
+      "event": "take prompts written for clip-scene-1-hook-face, clip-scene-2-away, clip-scene-3-vow, clip-scene-4-breach, clip-scene-5-bow, clip-scene-6-mace, clip-scene-7-camp and 4 quick transition(s); making the takes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:02:52.590Z",
+      "event": "Claude art run ok ($2.13), claude-sonnet-5-5; 365 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:03:47.665Z",
+      "event": "take check: every take opens on its painting and lands on the next take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:05:20.948Z",
+      "event": "gate 3: clips approved (11)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T21:05:21.340Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:10:04.533Z",
+      "event": "Claude fill run ok ($1.27), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:11:41.552Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T21:13:52.084Z",
+      "event": "Claude music run ok ($0.39), claude-sonnet-5-5; 1050 ElevenLabs credits (2 generations)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:13:52.103Z",
+      "event": "ElevenLabs music: music-eleven-take1-53s-loop.wav, music-eleven-take2-53s-loop.wav; music-eleven-take1-53s-loop.wav put in use (pick another on the Music card), run voice again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:19:05.229Z",
+      "event": "music: music-eleven-take2-53s-loop.wav; run voice again, then check it in the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T21:19:18.184Z",
+      "event": "music approved: music-eleven-take2-53s-loop.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T21:19:48.302Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T21:21:13.358Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T21:22:14.514Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:23:14.366Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T21:23:27.190Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:24:27.359Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T21:24:41.505Z",
+      "event": "render doctor: the preview render failed for a reason Studio has no ready fix for; an automatic pipeline fix run started (my0n55p2-faeffa)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:26:16.732Z",
+      "event": "fix my0n55p2-faeffa (Pipeline proposal): \"AUTOMATIC RENDER FIX (owner, 2026-12-22: render failures are fixed without asking). The preview render of abhimanyu-chak\"; cause: `scripts/validate-storyboard.mjs:329-330` measures a take's speed against narration time minus only \"pause\" transitions, but the renderer and `match_takes.py` also take off \"over\" transitions, so vow reads 0.59x when it really plays at 0.83x.; changed: nothing; needs: pipeline",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:26:16.743Z",
+      "event": "Claude fix run ok ($1.10), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:26:16.749Z",
+      "event": "render doctor: the automatic fix run my0n55p2-faeffa found the cause and wrote a code change (p-20261223-212441-mbgg); it waits for the owner's Apply on the Proposals page, then render again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:28:04.239Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:29:00.945Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T21:29:13.673Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:30:13.443Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T21:30:28.122Z",
+      "event": "render doctor: the preview render failed for a reason Studio has no ready fix for; an automatic pipeline fix run started (my0ncl6i-ecd2d0)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:31:49.982Z",
+      "event": "fix my0ncl6i-ecd2d0 (Pipeline proposal): \"AUTOMATIC RENDER FIX (owner, 2026-12-22: render failures are fixed without asking). The preview render of abhimanyu-chak\"; cause: `scripts/validate-storyboard.mjs:329-330` divides the clip time by `narrSec` (line 134), which takes off only \"pause\" transitions. The renderer (`renderer/src/clips/OneTake.tsx:267-269`) ends the take before any transition, so vow's real speed is 0.83x, not 0.59x.; changed: nothing; needs: pipeline",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:31:49.991Z",
+      "event": "Claude fix run ok ($1.22), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T21:31:49.998Z",
+      "event": "render doctor: the automatic fix run my0ncl6i-ecd2d0 found the cause and wrote a code change (p-20261223-213027-iczz); it waits for the owner's Apply on the Proposals page, then render again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T22:25:18.682Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-23T22:26:48.900Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-23T22:27:16.857Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T01:00:32.149Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T01:01:07.087Z",
+      "event": "render doctor: the preview render failed for a reason Studio has no ready fix for; an automatic pipeline fix run started (my0uvhbx-16f702)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T01:03:25.221Z",
+      "event": "fix my0uvhbx-16f702 (Pipeline proposal): \"AUTOMATIC RENDER FIX (owner, 2026-12-22: render failures are fixed without asking). The preview render of abhimanyu-chak\"; cause: `scripts/validate-storyboard.mjs:329-330` measures each scene's part of its clip over the scene's time minus only pause transitions (`narrSec`, line 134). The renderer (`renderer/src/clips/OneTake.tsx` `takeSchedule`, lines 267-284) also ends that part where an over-the-words transition starts, and in a clip chain starts the next part 0.4 s early. So scene vow is reported at 0.59x but really plays at about 0.83x.; changed: nothing; needs: pipeline",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T01:03:25.249Z",
+      "event": "Claude fix run ok ($1.20), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T01:03:25.267Z",
+      "event": "render doctor: the automatic fix run my0uvhbx-16f702 found the cause and wrote a code change (p-20261224-010106-55fn); it waits for the owner's Apply on the Proposals page, then render again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T14:42:51.717Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T14:44:50.021Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T14:45:27.844Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T14:47:27.007Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T14:53:03.911Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T14:53:54.513Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T14:54:17.559Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T14:55:57.908Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T14:56:34.169Z",
+      "event": "render doctor: the preview render failed for a reason Studio has no ready fix for; an automatic pipeline fix run started (my1opvpx-ae7743)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T14:58:30.563Z",
+      "event": "fix my1opvpx-ae7743 (Pipeline proposal): \"AUTOMATIC RENDER FIX (owner, 2026-12-22: render failures are fixed without asking). The preview render of abhimanyu-chak\"; cause: `scripts/validate-storyboard.mjs` line 329 divides a scene's part of the take by `narrSec`, which ignores \"over the words\" transitions, but `renderer/src/clips/OneTake.tsx` (`takeSchedule`/`endOf`) and `scripts/art/match_takes.py` end that part early for them, so the check reported 0.59x for scene vow when it really plays at 0.83x.; changed: nothing",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T14:58:30.573Z",
+      "event": "Claude fix run ok ($1.18), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T14:58:30.580Z",
+      "event": "render doctor: the automatic fix run my1opvpx-ae7743 found the cause and wrote a code change (p-20261224-145633-1n08); it waits for the owner's Apply on the Proposals page, then render again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T14:58:38.924Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T15:00:15.959Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T15:08:50.594Z",
+      "event": "render doctor: the preview render passed after the automatic voice/joins fixes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T15:09:39.048Z",
+      "event": "preview check: longest fade set for the join(s) at 52.47 s; joins re-timed and the preview rendered again; abrupt change inside a take at 31.67 s: look at that take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T15:09:39.091Z",
+      "event": "joins re-timed before the render: the clips, the voice or the join overrides changed since they were last timed",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T15:10:47.410Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T15:19:09.610Z",
+      "event": "preview check: still abrupt at 52.47 s (clip-scene-7-camp into clip-scene-1-hook-face) with the longest fade: remake the take that lands there; abrupt change inside a take at 31.67 s: look at that take",
+      "by": "studio"
     }
   ],
   "claude": {
@@ -102,6 +490,18 @@
     "draft": "282931cb-73bc-477b-859f-482b5b78b67a",
     "names": "3efbbca3-ad14-4066-9365-f3af72d56e6d",
     "storyboard": "b0bd7233-1831-4c96-8d24-2a44a1557861",
-    "narration": "0d9480a2-3a30-44f4-b431-008c1a7e2322"
+    "narration": "0d9480a2-3a30-44f4-b431-008c1a7e2322",
+    "art": "cdebe8a8-5aa1-4359-ad64-5cba8e8504d4",
+    "fill": "62dbcb05-44c5-4a47-9a4d-140e21fb093f",
+    "music": "8dd6e31c-9327-4f23-b0ef-008973eb80ca"
+  },
+  "credits": {
+    "spent": 802
+  },
+  "music": {
+    "approved": {
+      "file": "music-eleven-take2-53s-loop.wav",
+      "approvedAt": "2026-12-23T21:19:18.184Z"
+    }
   }
 }

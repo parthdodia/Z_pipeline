@@ -273,6 +273,11 @@
             "type": "number",
             "description": "The clip file's length in seconds."
           },
+          "until": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Takes first (owner, 2026-12-24; docs/prd-takes-first-joins.md part C3): where in the file the clip comes to rest on its end frame; it is played only to here, so its settled tail is never shown. Written by scripts/art/match_takes.py --write; absent = the whole clip."
+          },
           "rate": {
             "type": "number",
             "minimum": 1,

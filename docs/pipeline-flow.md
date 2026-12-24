@@ -395,6 +395,11 @@ part and stops for review:
    them in playing order; after Fill Studio adds them (`ui/tools/transition_sheet.mjs apply`), then voice and joins.
    Older videos add them after their takes from the Clips card's Quick transitions panel. `make_voice.py` adds the pauses and
    writes `totalSec` to `length.json`; the music loop is cut at that total. Rules: `art/README.md` "Quick transitions".
+   **Takes first (owner, 2026-12-24; `docs/prd-takes-first-joins.md`; mahabharata default):** two-painting takes;
+   at most 3 quick transitions, only where the story jumps in time or place, playing over the words (`mode: "over"`,
+   no time added; "pause" on request); the videos made with part L keep it through `format.videoLimits`. Takes move
+   from frame 0, transitions end moving (`until`, written by `match_takes.py`), and every preview check also lists
+   stalls at joins (`scripts/video/check_stalls.py`, Preview card; report only).
    **Hard cuts (owner, 2026-12-19; mahabharata only, niche config `format.hardCuts`):** the reversal and payoff scenes
    each open a new take with a hard cut. The take before ends on its own painting, the next opens on its own, with no
    fade (`transition: "cut"` in the plan, `cut: true` from match_takes; `art/README.md` "Camera-led takes").
@@ -500,7 +505,7 @@ In the video's FinalCut folder:
 | File | Contents |
 |---|---|
 | `upload-details.txt` | Lore description: the whole story told fresh from the fact sheet, with the title and ~20-25 hashtags (for the long-form video or a pinned comment). YouTube: title (< ~60 characters) + 2 alternatives, a brief description based on the script in fresh words (format of `12-pandora`, `📜 Sources` line, hashtags), Tags (~15), settings (incl. Related video). Instagram: a brief caption from the script with ~15-20 hashtags, under 2,200 characters. Studio shows the three boxes with copy, edit and Rewrite (Claude, that box only) |
-| `thumbnail-vertical-1080x1920.jpg`, `thumbnail-16x9-1280x720.jpg` | `scripts/publish/make_thumbnail.py`: the painting that sells the story; 2-4 catchy words true to the video, one key word large in `*stars*`, at one fixed size on every thumbnail (too-long text is refused, not shrunk; owner 2026-12-11); the niche's `thumbnail.style` (Cinzel gold by default; slavic and lore: Griffy with a fire-gradient big word, owner 2026-12-11/12; ramayan: Cinzel gold), a thick dark outline, placed between about 55% and 79% of the height so the phone grids show it (old thumbnails move to the folder's `old/`); Studio's Kit card previews it at grid size |
+| `thumbnail-vertical-1080x1920.jpg`, `thumbnail-16x9-1280x720.jpg` | `scripts/publish/make_thumbnail.py`: the painting that sells the story; 2-4 catchy words true to the video, one key word large in `*stars*`, at one fixed size on every thumbnail (too-long text is refused, not shrunk; owner 2026-12-11); the niche's `thumbnail.style` (Yatra One in silver-bronze by default since 2026-12-24, owner; Cinzel gold before; slavic and lore: Griffy with a fire-gradient big word, owner 2026-12-11/12; ramayan: Cinzel gold), a thick dark outline, placed between about 55% and 79% of the height so the phone grids show it (old thumbnails move to the folder's `old/`); Studio's Kit card previews it at grid size |
 
 **▶ Gate 5: upload kit.** Claude never posts. After the kit is approved the owner uploads by hand or presses
 **Publish to YouTube** on the Final card and confirms (owner, 2026-12-17; setup and limits in

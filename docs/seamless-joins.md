@@ -8,12 +8,19 @@ Nothing here spends credits on its own: a take that fails is remade only by the 
 
 ## 1. Writing take prompts (the art run's write step; `art/README.md` "Camera-led takes")
 
-1. **Open exactly on Image 1.** The first second is Image 1's composition, framing and pose: the same distance, the
-   same angle, the figures where the painting has them. Write it as "0-1 s: exactly Image 1 (same framing, same pose);
-   the camera starts moving from there". Never open wider, closer, or on another pose and "arrive" later.
+1. **Open exactly on Image 1, already moving** (owner, 2026-12-24; `docs/prd-takes-first-joins.md` part C1). Frame 0
+   is Image 1's composition, framing and pose: the same distance, the same angle, the figures where the painting has
+   them, and the camera is already moving from that frame (no settling start, no still first second: a take that
+   starts from rest makes a stall at its join). Write it as "0 s: exactly Image 1 (same framing, same pose), the camera
+   already moving". Never open wider, closer, or on another pose and "arrive" later.
 2. **Land early and stay landed.** The landing image fills the take's last 2.5-3 s, not its last second: the bridge
    ends about 3 s before the take's end, and the final seconds keep Image N's framing and pose while the world moves
-   (cloth, smoke, water, breathing) and the camera drifts gently. Write "the take must end on it".
+   (cloth, smoke, water, breathing) and the camera drifts gently. Write "the take must end on it". The held landing is
+   for the take check and the join timing only: a join is always cut before or at the bridge's peak, while moving, so
+   the hold is never shown (part 3).
+   **Transitions end still moving** (owner, 2026-12-24; part C3): a transition clip reaches its end frame only in its
+   last 0.3 s, the camera still travelling. `match_takes.py --write` finds where a transition comes to rest and writes
+   `until` on its storyboard entry; the renderer plays it only to there.
 3. **One bridge per hand-over, named.** The bridge fills the whole frame for about a third of a second (a glare, a
    cloth across the lens, spray, smoke, a swung object) and clears onto the next image. Say "no cut, one continuous
    shot" at every hand-over.

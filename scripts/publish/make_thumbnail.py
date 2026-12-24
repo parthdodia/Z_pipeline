@@ -19,8 +19,9 @@ because the text used to grow or shrink to fill the space): the big word, the ot
 line each have one fixed size. At most one big line and three lines in all. A line too long for its
 standard size is refused (shorten it or split it with "|"); it is never shrunk.
 Style: each niche's config.json `thumbnail.style` (owner, 2026-12-11), read through the kit folder's
-video.json (its "niche"), or --style:
-  cinzel-gold  (the default) Cinzel (renderer/public/fonts/cinzel), the channel's caption font; white-to-
+video.json (its "niche"), or --style; without either, yatra in silver-bronze (the default since 2026-12-24,
+owner; cinzel-gold before):
+  cinzel-gold  Cinzel (renderer/public/fonts/cinzel), the channel's caption font; white-to-
                yellow big word, gold lines; 16:9 text on a blurred copy of the painting.
   griffy-fire  Griffy (renderer/public/fonts/griffy, SIL OFL) for folklore niches (slavic); the big word in
                a fire gradient (yellow, orange, red) with a warm glow, cream lines, a dark outline and drop
@@ -60,6 +61,7 @@ FONT = ROOT / "renderer" / "public" / "fonts" / "cinzel" / "Cinzel.ttf"
 GRIFFY = ROOT / "renderer" / "public" / "fonts" / "griffy" / "Griffy-Regular.ttf"
 YATRA = ROOT / "renderer" / "public" / "fonts" / "yatra-one" / "YatraOne-Regular.ttf"
 DEFAULT_PALETTE = "silver-bronze"   # owner, 2026-12-23 (gold-silver before)
+DEFAULT_STYLE = "yatra"             # owner, 2026-12-24 (cinzel-gold before)
 # high contrast at grid size: cream/white to yellow letters, thick near-black outline, no glow
 GOLD = ((255, 250, 225), (255, 216, 120))
 FIRE = ((255, 255, 255), (255, 205, 60))
@@ -450,18 +452,18 @@ def mythology_of(out: Path, asked: str | None) -> str | None:
 
 def pick_style(out: Path, asked: str | None, mythology: str | None = None) -> str:
     """--style, else the niche config's thumbnail.byMythology for the video's mythology (its "*" for any other),
-    else its thumbnail.style (niche from the kit folder's video.json), else cinzel-gold."""
+    else its thumbnail.style (niche from the kit folder's video.json), else DEFAULT_STYLE (yatra)."""
     if asked:
         return asked
     try:
         niche = json.loads((out / "video.json").read_text(encoding="utf-8")).get("niche")
         th = json.loads((ROOT / "niches" / niche / "config.json").read_text(encoding="utf-8")).get("thumbnail", {})
     except Exception:
-        return "cinzel-gold"
+        return DEFAULT_STYLE
     by = th.get("byMythology") or {}
     if by and (mythology in by or "*" in by):
         return by.get(mythology, by.get("*"))
-    return th.get("style", "cinzel-gold")
+    return th.get("style", DEFAULT_STYLE)
 
 
 def pick_palette(out: Path, asked: str | None) -> str:

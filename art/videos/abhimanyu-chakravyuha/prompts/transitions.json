@@ -1,0 +1,94 @@
+{
+  "made": "2026-12-23T20:00:00Z",
+  "board": true,
+  "settings": {
+    "sheet": {
+      "model": "gpt-image-2-5-flare",
+      "mode": "image2image",
+      "aspectRatio": "4:5",
+      "resolution": "4k",
+      "quality": "medium"
+    },
+    "clip": {
+      "model": "vivix-w1",
+      "mode": "image2video",
+      "seconds": 5,
+      "resolution": "720p",
+      "aspectRatio": "9:16"
+    }
+  },
+  "sheet": {
+    "prompt": "One image: a storyboard sheet of six tall 9:16 panels arranged in a grid of 3 columns by 2 rows, separated by thin solid black gutters, with a thin black border; no text, no numbers, no labels, no captions anywhere. Every panel is painted in the exact style of the paintings in Image 1 (a contact sheet of this video's seven paintings): a richly painted Indian epic illustration, warm bronze-gold light, painterly brushwork, soft dust haze, the same palette and texture. No faces in focus, no hands, no blood, no wounds, no bodies. Any figure at all is tiny, distant and blurred.\n\nPanel 1 (top left): seen from low near the ground at the Pandava battle line of the third painting in Image 1, the camera just starting to lift: tall pale banners on poles and a forest of raised spear-points and bows of distant warriors against a hazy bronze-gold sky, thick dust rolling between them, the soft gilded edge of a chariot rail blurred across the very bottom; every warrior small, dark against the dust, faces unreadable.\nPanel 2 (top middle): seen from above and at a slant over the rings of the circular array of the fourth painting in Image 1, the start of a fast sideways whip-pan: concentric rows of war cars, wheel rims, spear-points and banners smeared horizontally into long streaks of ochre, bronze, red and white, dust streaking with them, a warm hazy light.\nPanel 3 (top right): low over the churned dusty ground of the fifth painting in Image 1, in golden light: a volley of thin feathered arrows streaking across the frame from left to right, long motion streaks behind them, dry grass tufts and the ground blurred beneath, far ahead in the haze a few broken splinters of a wooden chariot wheel lying on the earth.\nPanel 4 (bottom left): high over the silent battlefield of the sixth painting in Image 1: the sky deep dust-red with a low sun at the horizon, a wide ring of tiny war cars and banners far below on the trampled plain, red dust settling, banners hanging limp, the top of the sky beginning to cool toward violet.\nPanel 5 (bottom middle): another start of the whip-pan through the array of the fourth painting in Image 1, now at eye level: banners, spear-shafts, horses' manes and wheel rims streaking sideways in a blur of red, gold and white through dust, no figure readable.\nPanel 6 (bottom right): another view of the light passing: low over the trampled earth of the sixth painting in Image 1, splintered wheel fragments and a fallen banner in the foreground, the dust-red sky above darkening into cold violet twilight, dust settling, far on the horizon the faint pale shapes of tents.\n\nReading order is left to right, top row then bottom row. Keep each panel a complete, clean painting edge to edge inside its gutters.",
+    "references": [
+      {
+        "image": "art/videos/abhimanyu-chakravyuha/scenes-contact.jpg"
+      }
+    ],
+    "file": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1.png",
+    "historyId": "mEtcXWojGldsB8iCkMh9"
+  },
+  "transitions": [
+    {
+      "name": "transition-vow",
+      "after": "vow",
+      "next": "breach",
+      "kind": "crane",
+      "options": [
+        1
+      ],
+      "panel": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-1.png",
+      "endFrame": "art/videos/abhimanyu-chakravyuha/transitions/end-vow.png",
+      "motion": "the camera lifts fast off the Pandava line, rising over rows of spears and banners and rolling dust until the whole circular array lies below like one coiled ring; no faces, no figure in focus",
+      "reason": "a jump in place from the promise at the line to the array itself (7.33.5, 7.41.4); it plays over 'Yudhishthira promises to follow'",
+      "sfx": "wind-howl",
+      "prompt": "On Kurukshetra, with Arjuna drawn away to the south, Drona has formed the circular array that no Pandava but Arjuna's young son Abhimanyu knows how to break. Abhimanyu has said his father taught him the way in, but not the way out, and Yudhishthira has promised that all will follow him; the boy is about to charge, fierce and fearless. The shot opens low at the Pandava line, tall pale banners and a forest of raised spears against a hazy bronze-gold sky, dust rolling. The camera never stops: it cranes up fast over the spears and banners, the dust falling away beneath, rising higher and tilting down until it looks straight down on the plain, and it ends exactly on the next painting: seen from directly overhead, Drona's array as one great ring of war cars and spear-points on the pale dusty plain, a single straight lane cut through the rings to one tiny red war car at its heart, fallen grey elephants lying still in the lane, and at the lane's mouth a great car under a white umbrella and a silver-boar standard blocking the way, small Pandava cars bunched below it. No face comes into focus, no wounds, no blood; nobody new appears; the fallen elephants lie dead and do not move at all; only dust, banners and the rising view move, and nothing floats on its own."
+    },
+    {
+      "name": "transition-breach",
+      "after": "breach",
+      "next": "bow",
+      "kind": "whip-pan",
+      "options": [
+        2,
+        5
+      ],
+      "panel": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-2.png",
+      "endFrame": "art/videos/abhimanyu-chakravyuha/transitions/end-breach.png",
+      "motion": "a fast whip-pan along the packed rings inside the array, spear-points, wheel rims and banners streaking past, to a clearing in the dust where a wrecked war car stands; no faces, no figure in focus",
+      "reason": "a jump from the lane's mouth to the heart of the array, where the boy now fights alone (7.41.4 to 7.46.8); it plays over 'stops every Pandava who follows'",
+      "sfx": "whoosh",
+      "prompt": "Abhimanyu has broken into the circular array, but behind him Jayadratha, by a boon from Mahadeva, has filled the path and holds back every Pandava who tries to follow. The boy is alone inside, cut off from help, facing the Kaurava warriors. The shot opens on the rings of the array seen at a slant, rows of war cars, wheel rims, spear-points and banners already smeared sideways. The camera never stops: it whips fast along the packed rings, everything streaking into bands of ochre, red and white, dust flying, the blur tightening as it slows, and it ends exactly on the next painting: in the heart of the array, at the left the tall dark-bearded Karna in black iron-scale armour and an ochre dhoti standing in his car, his pale bow raised from the release; at the right the young Abhimanyu in a crimson-and-gold cuirass and black dhoti, wavy black hair, holding the two halves of his broken bow and shouting; a wrecked car with his horses and charioteers lying dead beside it, arrows in the air and standing in the earth. The horses and charioteers lie dead and do not move at all: no breathing, no head or tail movement. No face comes into focus until the very end, no arrow strikes anyone, no wounds, no blood; nobody new appears; only dust, banners and the blur move, and nothing floats on its own."
+    },
+    {
+      "name": "transition-bow",
+      "after": "bow",
+      "next": "mace",
+      "kind": "object-flight",
+      "options": [
+        3
+      ],
+      "panel": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-3.png",
+      "endFrame": "art/videos/abhimanyu-chakravyuha/transitions/end-bow.png",
+      "motion": "following a volley of feathered arrows streaking low over the churned dust, the ground blurring beneath them, until the shafts drop into the earth before the broken pieces of a chariot wheel; no faces, no figure in focus",
+      "reason": "the arrows the source has (7.46.8) carry the eye on to where the fight ends, the wheel cut into fragments (7.47.1); it plays over 'cover one carless boy with arrows'",
+      "sfx": "arrow-whoosh",
+      "prompt": "Karna has cut Abhimanyu's bow, his horses and his two charioteers are slain, and now six great car-warriors cover the carless boy with showers of arrows, though before the war both armies agreed car-warrior against car-warrior. He fights on alone, with a chariot wheel and then a mace, until the kings cut the wheel into a hundred pieces. The shot opens low over the churned dusty ground in golden light, a volley of thin feathered arrows streaking across the frame, motion streaks behind them. The camera never stops: it races along with the arrows low over the blurring ground, dust and grass tufts whipping past, as they arc down and drop into the earth ahead, and it ends exactly on the next painting: under a dust-red sky, a heavy warrior in bronze scale armour, a cream dhoti and a bronze helmet raises a great black iron mace high with both hands, and below him at the right the young Abhimanyu in his crimson-and-gold cuirass rises from one knee beside his steel mace, his face lifted toward the blow; splintered wheel fragments in the foreground, a fallen elephant lying still and a ring of watching war cars behind. The fallen elephant lies dead and does not move at all. No face comes into focus until the very end, no arrow strikes anyone, the mace does not land, no wounds, no blood; nobody new appears; only the arrows in flight, dust and light move, and the arrows fly only because they were loosed from the bows."
+    },
+    {
+      "name": "transition-mace",
+      "after": "mace",
+      "next": "camp",
+      "kind": "light-passing",
+      "options": [
+        4,
+        6
+      ],
+      "panel": "art/videos/abhimanyu-chakravyuha/transitions/sheet-v1-panel-4.png",
+      "endFrame": "art/videos/abhimanyu-chakravyuha/transitions/end-mace.png",
+      "motion": "the camera holds high over the silent field as the bronze-gold light drains from the sky into cold violet twilight, dust settling and banners hanging still; no faces, no figure in focus",
+      "reason": "a jump in time to the evening when Arjuna returns to the camp (7.72.1): only the light passes; it plays over 'strikes him as he rises', so the blow is told, never shown",
+      "sfx": "wind",
+      "prompt": "Abhimanyu and Duhsasana's son have struck each other with maces and both fallen; Duhsasana's son rose first and struck the boy as he was rising. Thus one was slain by many; the day of the circular array is over, and Arjuna, who was drawn away, is only now coming back. The shot opens high over the silent battlefield under a dust-red sky, a low sun at the horizon, a ring of tiny war cars far below, banners hanging limp. The camera never stops: it glides slowly forward and down over the empty field as the red light drains to a cold violet twilight, the dust settling, the sun sinking below the horizon, pale tents rising out of the dusk, and it ends exactly on the next painting: in the Pandava camp at violet-gold twilight, Arjuna in a gold lamellar cuirass with a sun-disc boss and an indigo dhoti, long black hair half-knotted, stands dust-covered with his bow lowered and his right hand open and empty, his face stricken; behind him the blue-skinned Krishna in yellow silk with a peacock feather at the pale horses' heads, tents, a lamp-post, small oil lamps and grieving warriors seated on the ground. No figure is seen on the field, no body, no wounds, no blood; nobody new appears; no face comes into focus until the very end; only light, dust and the hanging banners move, and nothing floats on its own."
+    }
+  ]
+}
