@@ -6,7 +6,7 @@ import { readJsonSafe, exists, dossierRel, ideaRel, finalFor, finalFolders, nich
 import { loadStatus } from "./status.mjs";
 import { spentOn, elevenBudgetFor } from "./credits.mjs";
 import { isCine, shotsRel, readShots, panelOf, clipOf, problemsOf, musicEdits, rapStyles } from "./cinematic.mjs";
-import { shotsHash, isRap, prologueText } from "../../scripts/cinematic/lib.mjs";
+import { shotsHash, isRap, isChant, chorusAnswer, prologueText } from "../../scripts/cinematic/lib.mjs";
 
 const sheetOk = (n, slug) => { const d = readShots(n, slug); return !!d && loadStatus(n, slug)?.gates?.script?.hash === shotsHash(d); };
 const needCredits = (args) => { if (args.confirmCredits !== true || !(Number(args.estimate) > 0)) throw new HttpError(409, "Confirm the credit estimate first."); };
@@ -30,9 +30,16 @@ const SAFE = (doc) => isRap(doc)
   : "Square-safe: faces, hands, weapons and the action inside the middle square of the 9:16 picture. The top fifth is calm (sky, dust, dark) in every shot that carries a text card: the lettering goes there. No text in the picture.";
 const HANDS = "Hands (PRD L11): each hand has five fingers and holds exactly what the clip's \"holds\" says, in the way the thing is really held; each figure wears exactly its \"wear\"; what the text says they drop or lose leaves them in the clip that shows it.";
 
+/** A line as it is sent: what the crowd chants stands in round brackets, the usual way to mark backing voices (PRD L20). */
+const sungText = (l) => {
+  const answer = l.speaker === "both" ? chorusAnswer(l) : null;
+  return l.speaker === "crowd" ? `(${l.text})` : answer ? `${l.text.slice(0, l.text.lastIndexOf(answer))}(${answer})` : l.text;
+};
+/** The style of a run: a chant sheet is always a chant, any other sheet never is. */
+const styleFor = (doc, all, asked) => (isChant(doc) ? "chant" : all.styles[asked] ? asked : all.default);
 /** The lyrics as ElevenLabs gets them: the sheet's lines under one note for the rapper (more notes made it skip lines). */
 function songText(doc, style, from = 1) {
-  const L = doc.lyrics.filter((l) => l.n >= from).map((l) => l.text);
+  const L = doc.lyrics.filter((l) => l.n >= from).map(sungText);
   return from > 1 ? ["[Verse - starts instantly, full beat, hard aggressive rap]", ...L, "", "[One huge final drum hit]"].join("\n") : [style.start, ...L, "", style.end].join("\n");
 }
 /** The run that makes a rap: the beat first, then the rap on that beat (owner, 2026-12-29; PRD L17). */
@@ -59,7 +66,7 @@ function beatFirstPrompt({ n, slug }, C, doc, id, style) {
 }
 /** The run that makes a rap, or the ending of one that skipped its last lines (owner, 2026-12-28; PRD L4, L5). */
 function rapPrompt({ n, slug, args }, C) {
-  const doc = readShots(n, slug), all = rapStyles(n), id = all.styles[args.style] ? args.style : all.default;
+  const doc = readShots(n, slug), all = rapStyles(n), id = styleFor(doc, all, args.style);
   const old = args.ending ? musicEdits(slug, doc).find((e) => e.tag === args.ending) : null;
   if (!old) return beatFirstPrompt({ n, slug }, C, doc, id, all.styles[id]);
   const style = all.styles[old.style] ?? all.styles[id], from = Math.max(2, old.missing[0] - 2);
@@ -149,6 +156,8 @@ export function cineStage(stage, h) {
         } else if (isRap(doc)) {
           if (problemsOf(n, slug, doc).errors.length) throw new HttpError(409, "The shot sheet has problems; fix them first.");
           if (args.style != null && !rapStyles(n)?.styles?.[args.style]) throw new HttpError(400, "no such rap style");
+          if (args.style != null && (args.style === "chant") !== isChant(doc)) throw new HttpError(400, isChant(doc) ? "This is a chant sheet: its style is chant." : 'The chant style needs a chant shot sheet ("style": "chant").');
+          if (args.ending != null && isChant(doc)) throw new HttpError(409, "A chant has no separate ending: make another take.");
           if (args.ending != null) {
             const e = musicEdits(slug, doc).find((x) => x.rap && x.tag === args.ending);
             if (!e || e.otherLyrics) throw new HttpError(404, "no such rap of these lyrics");

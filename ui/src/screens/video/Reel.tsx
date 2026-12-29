@@ -11,7 +11,8 @@ import { useGate, type TabProps } from "../Video";
 import { post } from "../../api";
 
 const CUT_LABEL: Record<string, string> = { hard: "cut", match: "match cut", flash: "flash", whip: "whip pan", wipe: "wipe", through: "one move into the next", black: "to black", bloom: "bloom of light" };
-const SECTION: Record<string, string> = { verse1: "first verse", drop: "after the drop", verse2: "second verse", finale: "finale" };
+const SPEAKER: Record<string, string> = { lead: "lead", crowd: "crowd", both: "lead, crowd answers" };
+const SECTION: Record<string, string> = { chorus: "chorus", verse1: "first verse", drop: "after the drop", verse2: "second verse", finale: "finale" };
 const busyJob = (j: Job | null | undefined) => j?.state === "running" || j?.state === "queued";
 const usePart = (slug: string, part: string) => useJobsFor(slug).find((j) => j.command === "claude" && j.args?.stage === "art" && j.args?.part === part) ?? null;
 const useCmd = (slug: string, cmd: string) => useJobsFor(slug).find((j) => j.command === cmd) ?? null;
@@ -130,7 +131,7 @@ export function ShotsTab({ v, reload, niche, slug }: TabProps) {
             <tr key={l.n} style={i % 2 === 0 && i ? { borderTop: "8px solid transparent" } : undefined}>
               <td className="faint">{l.n}</td>
               <td style={{ fontSize: 15 }}>{l.text}{l.design && <div className="small faint">Design choice: {l.design}</div>}</td>
-              <td className="small muted">{SECTION[l.section] ?? l.section}</td>
+              <td className="small muted">{SECTION[l.section] ?? l.section}{l.speaker && <div className="faint">{SPEAKER[l.speaker] ?? l.speaker}</div>}</td>
               <td className="small muted">{(l.facts ?? []).join(", ") || "design choice"}</td>
             </tr>
           ))}
@@ -178,6 +179,7 @@ export function BoardsTab({ v, reload, niche, slug }: TabProps) {
   const [zoom, setZoom] = useState<Zoom>(null);
   const [styleId, setStyleId] = useState<string | null>(null);
   const r = v.reel, d = r?.doc, rap = r?.rap;
+  const chant = d?.style === "chant", firstStyle = chant ? "chant" : rap?.style;
   const music = useJobsFor(slug).find((j) => j.command === "claude" && j.args?.stage === "music" && !j.args?.prologue) ?? null;
   const speech = useJobsFor(slug).find((j) => j.command === "claude" && j.args?.stage === "music" && j.args?.prologue) ?? null;
   const boardsJob = usePart(slug, "boards");
@@ -241,11 +243,12 @@ export function BoardsTab({ v, reload, niche, slug }: TabProps) {
             {e.rap && e.note && <div className="small faint">{e.note}</div>}
             {e.current && e.missing?.length > 0 && <div className="callout stale small" style={{ marginTop: 6 }}>
               This take skips {e.missing.length === 1 ? "a line" : `${e.missing.length} lines`}: {e.missing.map((k: number) => `“${d.lyrics[k - 1]?.text}”`).join(" ")}
-              {e.missing[0] > 2 && e.missing.length === d.lyrics.length - e.missing[0] + 1
+              {!e.unheard && e.missing[0] > 2 && e.missing.length === d.lyrics.length - e.missing[0] + 1
                 ? <div style={{ marginTop: 6 }}><button className="small" disabled={!!off || makingSound} onClick={() => setSpend({ kind: "ending", tag: e.tag, missing: e.missing })}>Make the ending and join it</button></div>
-                : <div>They are not at its end, so make another take.</div>}
+                : <div>{e.unheard ? "It is too short for them, so make another take." : "They are not at its end, so make another take."}</div>}
             </div>}
-            {rap && e.current && !e.missing?.length && <div className="small faint">Every line of the lyrics is rapped.{e.warnings?.length ? ` ${e.warnings.join("; ")}.` : ""}</div>}
+            {rap && e.current && e.unheard && <div className="callout stale small">Studio can't hear Hinglish: the captions sit on the beat. Listen that every line is there, in order and on time.</div>}
+            {rap && e.current && !e.unheard && !e.missing?.length && <div className="small faint">Every line of the lyrics is rapped.{e.warnings?.length ? ` ${e.warnings.join("; ")}.` : ""}</div>}
           </div>))}
           {r.beats?.length > 0 && <h4 style={{ margin: "16px 0 0" }}>Beats <span className="small muted">the music alone, made first; the rap is made on it</span></h4>}
           {r.beats?.map((b: any) => (
@@ -301,8 +304,8 @@ export function BoardsTab({ v, reload, niche, slug }: TabProps) {
       {zoom && <Lightbox src={zoom.src} list={zoom.list} onClose={() => setZoom(null)} />}
       {spend?.kind === "music" && rap && <Spend v={v} unit="ElevenLabs" title={r.edits.length ? "Make another rap take" : "Make the rap"} estimate={r.costs.music} onClose={() => setSpend(null)}
         detail="The beat first, then one rap of the approved lyrics on that beat. Studio checks the beat before the rap is paid for, then that every line is rapped, puts four beats of build-up in front, and times every shot to its line."
-        onConfirm={(note) => run("claude", { stage: "music", niche, slug, mode: "fresh", style: styleId ?? rap.style, confirmCredits: true, estimate: r.costs.music, ...(note ? { message: note } : {}) })}>
-        <label className="field">Style<select value={styleId ?? rap.style} onChange={(e) => setStyleId(e.target.value)}>{rap.styles.map((s: any) => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
+        onConfirm={(note) => run("claude", { stage: "music", niche, slug, mode: "fresh", style: styleId ?? firstStyle, confirmCredits: true, estimate: r.costs.music, ...(note ? { message: note } : {}) })}>
+        <label className="field">Style<select value={styleId ?? firstStyle} onChange={(e) => setStyleId(e.target.value)}>{rap.styles.filter((s: any) => (s.id === "chant") === chant).map((s: any) => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
       </Spend>}
       {spend?.kind === "prologue" && <Spend v={v} unit="ElevenLabs" title={pro?.inUse ? "Record another take of the prologue" : "Record the prologue"} estimate={r.prologue.credits} onClose={() => setSpend(null)}
         detail="One take of the approved words. Studio puts the drone and the drums under it and starts the rap's build-up under the last words."

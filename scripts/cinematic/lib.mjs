@@ -19,11 +19,14 @@ export const shotsHash = (doc) => "sha1:" + createHash("sha1").update(JSON.strin
 /** A rap reel (owner, 2026-12-28; PRD section L): the lyrics are the story, and the song's own times set the shots. */
 export const isRap = (doc) => doc?.track === "rap";
 export const SECTIONS = ["verse1", "drop", "verse2", "finale"];
+/** A chant (Muse review, 2026-12-29; PRD L20): a rap with a repeated call-and-response "chorus" and a "speaker" for each line. */
+export const isChant = (doc) => isRap(doc) && doc.style === "chant";
+export const SPEAKERS = ["lead", "crowd", "both"];
 /** Four opening shots of one beat each play over the drums before the first line. */
 export const OPENERS = 4;
 const sha = (x) => "sha1:" + createHash("sha1").update(JSON.stringify(x)).digest("hex");
 /** What a rap take was made from: the lyrics (a change needs a new take) and the shots (a change only a new timing). */
-export const songHash = (doc) => sha((doc?.lyrics ?? []).map((l) => [l.text, l.section]));
+export const songHash = (doc) => sha((doc?.lyrics ?? []).map((l) => (l.speaker ? [l.text, l.section, l.speaker] : [l.text, l.section])));
 export const timingHash = (doc) => sha([doc?.shots ?? [], doc?.lyrics?.length ?? 0]);
 /** The spoken prologue of a rap reel (owner, 2026-12-28; PRD L15): its words, or null. */
 export const prologueText = (doc) => (isRap(doc) && String(doc.prologue?.text ?? "").trim()) || null;
@@ -131,21 +134,31 @@ function rapProblems(doc, cfg, dossierPath) {
 
   // the lyrics: the whole story, line by line
   const L = doc.lyrics, last = (t) => String(t).toLowerCase().replace(/[^\p{L}\p{N}\s']/gu, "").trim().split(/\s+/).at(-1);
+  const chant = isChant(doc), allowed = chant ? ["chorus", ...SECTIONS] : SECTIONS, minWords = chant ? 4 : 5;
+  const verses = L.filter((l) => l.section !== "chorus"), said = new Map(); // the chorus may stand anywhere and repeat
   range(L.length, R.lines, "lines of lyrics");
   if (L.length % 2) E("the lyrics rhyme in pairs: use an even number of lines");
   L.forEach((l, i) => {
     const w = `line ${i + 1}`, n = wordCount(l.text ?? "");
     if (l.n !== i + 1) E(`${w} is numbered ${l.n}`);
-    if (n < 5 || n > 12) E(`${w} has ${n} words; 5-12 fit two seconds of rap`);
-    if (!SECTIONS.includes(l.section)) E(`${w}: section must be ${SECTIONS.join(", ")}`);
-    if (i && SECTIONS.indexOf(l.section) < SECTIONS.indexOf(L[i - 1].section)) E(`${w}: section "${l.section}" comes after "${L[i - 1].section}"`);
+    if (n < minWords || n > 12) E(`${w} has ${n} words; ${minWords}-12 fit two seconds of rap`);
+    if (!allowed.includes(l.section)) E(`${w}: section must be ${allowed.join(", ")}${l.section === "chorus" ? ' ("chorus" needs "style": "chant")' : ""}`);
+    if (l.speaker != null ? !SPEAKERS.includes(l.speaker) : chant) E(`${w}: speaker must be ${SPEAKERS.join(", ")}`);
+    if (l.section === "chorus") {
+      if (l.speaker === "both" && !chorusAnswer(l)) E(`${w}: a chorus line for both needs a question and the crowd's answer ("...? ...!")`);
+    } else {
+      const v = verses.indexOf(l), b = verses[v - 1], key = plainWords(l.text).join(" ");
+      if (b && SECTIONS.indexOf(l.section) < SECTIONS.indexOf(b.section)) E(`${w}: section "${l.section}" comes after "${b.section}"`);
+      if (said.has(key)) E(`${w} repeats line ${said.get(key)}; only chorus lines may repeat`);
+      said.set(key, l.n);
+      if (v % 2 && last(l.text) === last(b.text)) W(`lines ${b.n} and ${l.n} end on the same word; use a real rhyme`);
+    }
     if (/[\[\]]/.test(l.text ?? "")) E(`${w}: no square brackets; Studio adds the notes for the singer`);
     sourced(l, w);
     for (const p of findPhrases(l.text ?? "", cfg.language?.bannedPhrases ?? [])) E(`${w}: banned phrase "${p}"`);
-    if (i % 2 && last(l.text) === last(L[i - 1].text)) W(`lines ${i} and ${i + 1} end on the same word; use a real rhyme`);
   });
-  for (const s of SECTIONS) if (!L.some((l) => l.section === s)) E(`no line in section "${s}"`);
-  if (L.filter((l) => l.section === "finale").length !== 2) E('the "finale" is the last two lines: the outcome, then the last image');
+  for (const s of chant ? ["chorus", "verse1", "verse2"] : SECTIONS) if (!L.some((l) => l.section === s)) E(`no line in section "${s}"`);
+  if (!chant && L.filter((l) => l.section === "finale").length !== 2) E('the "finale" is the last two lines: the outcome, then the last image');
 
   // the spoken prologue, when there is one (PRD L15)
   if (doc.prologue != null) {
@@ -221,7 +234,7 @@ function rapProblems(doc, cfg, dossierPath) {
   const o = doc.outcome;
   if (!String(o.what ?? "").trim()) E('outcome: say what happens in the end ("what")');
   clipOk(o.clip, "outcome"); sourced(o, "outcome");
-  if (clips.has(o.clip) && !shots.some((s) => s.clip === o.clip && L[s.line - 1]?.section === "finale")) E(`outcome: clip ${o.clip} must be seen in the finale`);
+  if (clips.has(o.clip) && !shots.some((s) => s.clip === o.clip && (chant ? s.line > L.length - 2 : L[s.line - 1]?.section === "finale"))) E(`outcome: clip ${o.clip} must be seen in ${chant ? "the last two lines" : "the finale"}`);
   // every change of clothes, armour or weapon happens on screen (PRD L9)
   doc.changes.forEach((c, i) => {
     const w = `change ${i + 1}`;

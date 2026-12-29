@@ -8,6 +8,10 @@ The take is rap-N.mp3. The words are timed on the takes themselves, before any c
 front, long gaps without rap shortened by whole bars, anything after the last line cut, a final hit. Every shot starts
 on the beat nearest to its line, and most of each clip is played (up to maxSpeed). Writes rap-N.wav and rap-N.json
 ("words", "timeline", "missing"). No credits.
+
+A style with "timing": "beat-grid" (chant, PRD L20) is not listened to: base.en only knows English. Its captions sit on the
+beat, one line every four beats, so nothing here knows whether a line is really rapped; the owner listens.
+  ... rap-N --shift 4    such a take whose first line comes 4 beats late (kept in rap-N.json)
 """
 import argparse
 import json
@@ -109,7 +113,30 @@ def join_ending(x, words, missing, e, ewords, phase, ephase, beat):
     return np.concatenate([head, tail[n:]]), keep + moved, {"at": round(a, 2), "from": round(b, 2), "gainDb": round(20 * float(np.log10(gain)), 1)}
 
 
-def build(x, words, heard, bpm, phase, style):
+def grid_words(lyrics, bpm, phase, seconds):
+    """(words, missing) from the beat alone: line k starts 4 beats after line k-1 and its words share the time by their
+    syllables. In a chorus line the crowd's answer takes beats 3 and 4. The text is the approved lyric as written."""
+    beat, words, missing = 60 / bpm, [], []
+    for k, l in enumerate(lyrics):
+        t = phase + 4 * k * beat
+        if t + 3 * beat > seconds:
+            missing.append((k + 1, l["text"]))
+            continue
+        call, q, answer = l["text"].partition("?")
+        if l["section"] == "chorus" and answer.strip():
+            parts = [((call + q).split(), t, 1.9 * beat), (answer.split(), t + 2 * beat, 1.8 * beat)]
+        else:
+            parts = [(l["text"].split(), t, 3.8 * beat)]
+        for ws, a, d in parts:
+            size = [max(1, len(re.findall(r"[aeiou]+", w.lower()))) for w in ws]
+            for w, n in zip(ws, size):
+                step = d * n / sum(size)
+                words.append({"text": w, "start": round(a, 2), "end": round(a + step, 2), "line": k + 1})
+                a += step
+    return words, missing
+
+
+def build(x, words, heard, bpm, phase, style, tail=1.5):
     """The finished track: (audio, words, seconds, notes)."""
     beat = 60 / bpm
     on = lambda t, f=np.ceil: phase + f((t - phase) / beat - 1e-6) * beat
@@ -148,7 +175,7 @@ def build(x, words, heard, bpm, phase, style):
     place = lambda t: lead + (t - p0) - sum(min(t, d) - c for c, d in cuts if t > c)
     end = float(np.ceil(place(stop) / beat - 1e-6) * beat)
     hit = None if own_end else end
-    total = round(end if own_end else end + 1.5, 2)
+    total = round(end if own_end else end + tail, 2)
     out = np.zeros((int(round(total * SR)), 2))
     X = int(0.012 * SR)
     edges = [a0, *[t for c in cuts for t in c], stop]
@@ -253,7 +280,7 @@ def timeline(sheet, words, total, bpm, top):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("sheet"); ap.add_argument("music"); ap.add_argument("rap")
-    ap.add_argument("--ending"); ap.add_argument("--retime", action="store_true"); ap.add_argument("--meta", default="{}")
+    ap.add_argument("--ending"); ap.add_argument("--retime", action="store_true"); ap.add_argument("--shift", type=int); ap.add_argument("--meta", default="{}")
     a = ap.parse_args()
     if not re.fullmatch(r"rap-\d+", a.rap):
         die("bad rap name")
@@ -275,9 +302,15 @@ def main():
         style = styles["styles"].get(doc.get("style") or styles["default"]) or die("no such rap style")
         names = f"A rap, {sheet['title']}: " + ", ".join(sorted({w for t in text for w in re.findall(r"(?<=[a-z,] )[A-Z][a-z]{3,}", t)})) + "."
         x = load_audio(os.path.join(a.music, f"{a.rap}.mp3"))
-        heard, words, missing = listen(os.path.join(a.music, f"{a.rap}.mp3"), text, names)
-        if not words:
-            die("no line of the lyrics was heard in this take")
+        grid = style.get("timing") == "beat-grid"
+        if grid and a.ending:
+            die("a chant has no separate ending: make another take")
+        if a.shift is not None and not grid:
+            die("--shift is only for a style timed on the beat grid")
+        if not grid:
+            heard, words, missing = listen(os.path.join(a.music, f"{a.rap}.mp3"), text, names)
+            if not words:
+                die("no line of the lyrics was heard in this take")
         if doc.get("beat"):  # made on a beat: its drums give the grid (a rap over them can fool the measurement)
             y = load_audio(os.path.join(a.music, doc["beat"]))
             bpm, phase = full_grid(y, C["bpm"])
@@ -288,6 +321,17 @@ def main():
             bpm, phase = beat_grid(x, C["bpm"])
         if abs(bpm - C["bpm"]) > 0.6:
             warn.append(f"the take runs at {bpm:g} beats a minute, not {C['bpm']}")
+        if grid:
+            if a.shift is not None:
+                doc["shift"] = a.shift
+            words, missing = grid_words(sheet["lyrics"], bpm, phase + doc.get("shift", 0) * 60 / bpm, len(x) / SR)
+            if not words:
+                die("the take is too short for one line")
+            # what comes after the last line is unknown: count it as voice, so it is cut and never used as build-up
+            stop = words[-1]["end"] + 0.27
+            heard = [(w["start"], w["end"], w["text"]) for w in words] + ([(stop, len(x) / SR, "")] if stop < len(x) / SR else [])
+            doc["captionTiming"] = "beat-grid"  # "timing" is Studio's hash of the shots
+            warn.append("timed on the beat, not heard: listen that every line is there, in order and on time")
         gone = [k for k, _ in missing]
         joined = doc.get("joined")
         ending = a.ending or (joined or {}).get("audio")
@@ -303,7 +347,7 @@ def main():
             heard = [h for h in heard if h[1] <= how["at"]] + [(h[0] + how["at"] - how["from"], h[1] + how["at"] - how["from"], h[2]) for h in eh if h[0] >= how["from"] - 0.3]
             doc["joined"] = {"audio": ending, **how}
             gone = [k0 - 1 + k for k, _ in em if k0 - 1 + k >= gone[0]]
-        y, words, total, notes = build(x, words, heard, bpm, phase, style)
+        y, words, total, notes = build(x, words, heard, bpm, phase, style, 2.0 if grid else 1.5)
         for w in words:
             w["start"], w["end"] = float(w["start"]), float(w["end"])
         sf.write(os.path.join(a.music, f"{a.rap}.wav"), y, SR)
@@ -316,7 +360,10 @@ def main():
             warn.append(f"the reel is {total} s; {lo}-{hi} s is the target")
     doc["timeline"], more = timeline(sheet, doc["words"], doc["seconds"], doc["bpm"], C["rap"]["maxSpeed"])
     warn += more
-    drops = [w["start"] for w in doc["words"] if sheet["lyrics"][w["line"] - 1]["section"] == "drop"]
+    part = [x["section"] for x in sheet["lyrics"]]
+    # a chant drops where its chorus comes back after the first verse
+    mark = "drop" if "drop" in part else "chorus"
+    drops = [w["start"] for w in doc["words"] if part[w["line"] - 1] == mark and (mark == "drop" or "verse1" in part[:w["line"] - 1])]
     doc["drop"] = round(drops[0], 2) if drops else None
     doc["warnings"] = warn
     with open(f + ".part", "w", encoding="utf8") as g:

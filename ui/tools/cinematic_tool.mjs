@@ -21,7 +21,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rename
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { isRap, songHash, timingHash } from "../../scripts/cinematic/lib.mjs";
+import { isRap, isChant, songHash, timingHash } from "../../scripts/cinematic/lib.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PY = join(ROOT, ".venv", "Scripts", "python.exe");
@@ -64,6 +64,7 @@ function rap(name, args = [], meta = {}) {
 const needStyle = () => {
   const styles = JSON.parse(readFileSync(join(ROOT, "niches", doc.niche, "rap-styles.json"), "utf8")).styles;
   if (!styles[b]) die(`style: ${Object.keys(styles).join(" or ")}`);
+  if ((b === "chant") !== isChant(doc)) die("the chant style and a chant shot sheet go together");
 };
 const needRap = () => { if (!isRap(doc)) die("this shot sheet is not for a rap"); };
 const python = (args) => {

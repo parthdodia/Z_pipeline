@@ -45,7 +45,7 @@ function raps(slug, doc) {
     const m = readJsonSafe(`${dir}/${f.replace(/\.wav$/, ".json")}`) ?? {}, shots = m.timeline?.shots ?? [];
     const n = Number(f.match(/\d+/)[0]);
     return { file: f, n, tag: `rap-${n}`, rap: true, path: `${dir}/${f}`, mtime: mtime(`${dir}/${f}`), current: shots.length > 0 && (m.words ?? []).length > 0 && shots.every((s) => ids.has(s.clip)) && (!isRap(doc) || (m.song === songHash(doc) && m.timing === timingHash(doc))),
-      otherLyrics: isRap(doc) && m.song !== songHash(doc), missing: m.missing ?? [], style: m.style ?? null, beat: m.beat ?? null,
+      otherLyrics: isRap(doc) && m.song !== songHash(doc), missing: m.missing ?? [], unheard: m.captionTiming === "beat-grid", style: m.style ?? null, beat: m.beat ?? null,
       seconds: m.timeline?.seconds ?? null, note: m.note ?? null, dropJumpDb: m.dropJumpDb ?? null, clearDrop: m.clearDrop ?? null, clearBreath: null, warnings: m.warnings ?? [] };
   }).sort((a, b) => a.n - b.n);
 }

@@ -41,6 +41,11 @@ only when the owner asks: section 6.
 - **Easy to rap** (owner, 2026-12-28, after three takes of the dice game lost lines): one flowing sentence or phrase a line,
   as in the example. No quotation marks, no "he says" with a quote, no full stop inside a line. At most one hard name a
   line; where a name trips the rapper, say who they are (the king, a prince) and let the picture show them.
+- **A chant** (`"style": "chant"`; only when the owner asks; PRD L20): Hinglish in Roman script, first person, 4-12 words a
+  line. The `chorus` section may stand anywhere and is the only place where a line may repeat; each chorus line is a question
+  and the crowd's two-word answer ("Kaun wapas aayi? Amba aayi!"). Around it `verse1` and `verse2`; `drop` and `finale` are
+  optional. Every line has a `speaker`: `lead`, `crowd` or `both` (the lead asks, the crowd answers). The outcome is seen in
+  the last two lines.
 - Two seconds of drums (four beats) come before line 1. Studio adds them; do not write them.
 
 ## 3. The file
@@ -53,7 +58,8 @@ only when the owner asks: section 6.
 | `scenes` | `id` (1, 2, ...) and `title`; 6-8 |
 | `screenHook` | The words on the first frame, at most 6. Gate 1 also wants line 1 to name the main character, and line 1 or 2 to have a bodily consequence or the chorus answer (flags; the owner may force past) |
 | `prologue` | Optional, only when the owner asks: `text` (6-24 words, one or two sentences the narrator speaks before the rap: what is at stake, never the ending; no notes in brackets), `facts`, and `clip` (the picture shown under it) |
-| `lyrics` | `n`, `text`, `section`, `facts` (`["S1 8.90.7"]`) and/or `design` |
+| `style` | Only `chant` means something to the code (section 2); leave it out otherwise |
+| `lyrics` | `n`, `text`, `section`, `speaker` (chant), `facts` (`["S1 8.90.7"]`) and/or `design` |
 | `shots` | `n`, `line` (the lyric line it shows; `0` = the build-up), `scene`, `size` (wide, medium, close, detail), `see`, `facts` and/or `design`, `clip`, `cut` (how it leaves), `punch`, `ramp`, `dir`, `sfx` (`id`, `at` seconds into the shot, `level` main or soft). The four build-up shots need only `n`, `line`, `clip`, `cut` (and `punch`, `sfx`). **No times**: the song sets them |
 | `clips` | `id` (C1...), `mode` (`element2video` for big action with known characters, `image2video` for details, objects and landscapes), `figures`, `wear` (what each wears at this point), `holds` (what is in each hand, how, and what is dropped; "hands empty" when so), `direction` (`left-to-right`, `right-to-left`, `none`), `action` (one action, already moving), `board` and `panel` (boards of six panels); at most 19 clips |
 | `outcome` | `what` happens in the end, its `clip`, `facts`, `design` (what is hidden) |
