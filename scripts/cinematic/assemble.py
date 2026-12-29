@@ -44,6 +44,7 @@ def rel(f):
 
 
 FONT = p_("renderer", "public", "fonts", "cinzel", "Cinzel.ttf")
+YATRA = p_("renderer", "public", "fonts", "yatra-one", "YatraOne-Regular.ttf")  # the big answer of a chant
 
 
 def font(size):
@@ -105,24 +106,46 @@ def rgb(h):
     return tuple(int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
 
 
+def plain(t):
+    return re.findall(r"[a-z0-9]+", t.lower())
+
+
+def big_text(text, look, y=1440, width=1000):
+    """The crowd's answer of a chant (PRD L20): one line of Yatra One as wide as the frame allows, centred on y."""
+    im, size = Image.new("RGBA", (W, H)), int(260 * K)
+    g = ImageDraw.Draw(im)
+    while True:
+        f, edge = ImageFont.truetype(YATRA, size), max(1, size // 18)
+        if g.textlength(text, font=f) + 2 * edge <= width * K or size <= 40 * K:
+            break
+        size -= 2
+    g.text((W / 2, y * K), text, font=f, anchor="mm", fill=rgb(look.get("colour") or "#ffffff") + (255,), stroke_width=edge, stroke_fill=rgb(look.get("outline") or "#0a0603") + (255,))
+    sh = Image.new("RGBA", (W, H))
+    sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(14 * K)))
+    return Image.alpha_composite(sh, im)
+
+
 class Captions:
     """The words of a rap at the bottom, the one being rapped highlighted: the look and timing rules of the narration
     captions (renderer/src/Captions.tsx), in the niche's own colours and outline (format.cinematic.rap.text). Groups of at
     most four words never mix two lines of the lyrics."""
     MOST, HOLD = 4, 0.5
 
-    def __init__(self, words, theme, text=None):
-        self.words, text = words, text or {}
+    def __init__(self, words, theme, text=None, hide=()):
+        """`hide`: words shown as big text instead. text["size"]: the largest size, 80 unless the rap's style says so."""
+        self.words, text, self.hide = words, text or {}, frozenset(hide)
+        self.size = text.get("size") or 80
         self.colour = rgb(text.get("colour") or theme["text"])
         self.hot = rgb(text.get("highlight") or theme.get("captionHighlight") or theme["accent"])
-        self.line = {"stroke_width": round(text["outlinePx"] * K), "stroke_fill": rgb(text["outline"]) + (255,)} if text.get("outline") and text.get("outlinePx") else {}
-        self.group, self.cache = [], {}
+        self.line = {"stroke_width": round(text["outlinePx"] * K * self.size / 80), "stroke_fill": rgb(text["outline"]) + (255,)} if text.get("outline") and text.get("outlinePx") else {}
+        self.group, self.cache = [None] * len(words), {}
         for line in dict.fromkeys(w["line"] for w in words):
-            ix = [i for i, w in enumerate(words) if w["line"] == line]
+            ix = [i for i, w in enumerate(words) if w["line"] == line and i not in self.hide]
             n = -(-len(ix) // self.MOST)  # shared out evenly, so no word is left alone at the end of a line
-            at = [round(k * len(ix) / n) for k in range(n + 1)]
+            at = [round(k * len(ix) / n) for k in range(n + 1)] if ix else []
             for a, b in zip(at, at[1:]):
-                self.group += [tuple(ix[a:b])] * (b - a)
+                for i in ix[a:b]:
+                    self.group[i] = tuple(ix[a:b])
 
     def active(self, t):
         last = None
@@ -130,14 +153,14 @@ class Captions:
             if w["start"] > t:
                 break
             last = i
-        return None if last is None or t - self.words[last]["end"] > self.HOLD else last
+        return None if last is None or last in self.hide or t - self.words[last]["end"] > self.HOLD else last
 
     def layer(self, i, bottom):
         """(rgb, alpha, first row) of the strip with word i highlighted; its last line ends at `bottom` (1080x1920)."""
         if (i, bottom) not in self.cache:
             texts = [self.words[j]["text"].upper().replace('"', "\u201c", 1) if self.words[j]["text"].startswith('"')
                      else self.words[j]["text"].upper().replace('"', "\u201d") for j in self.group[i]]
-            h, wide, size = int(330 * K), 864 * K, int(80 * K)
+            h, wide, size = int(330 * K), 864 * K, int(self.size * K)
             im = Image.new("RGBA", (W, h))
             g = ImageDraw.Draw(im)
             while True:
@@ -207,11 +230,11 @@ class Reel:
         for c in self.doc.get("cards") or []:
             self.cards[c["shot"]] = f"\u201c{c['text']}\u201d" if c.get("quote") else c["text"]
         self.rap = self.rap_timeline()
-        self.captions = None
+        self.captions, self.big = None, []
         if self.rap:  # a rap has its own shot times and clip speeds, and its words as captions instead of text cards
             self.shots, self.total = self.rap["shots"], self.rap["seconds"]
             self.cards = {}
-            self.captions = Captions(self.rap["words"], cfg["theme"], (self.C.get("rap") or {}).get("text"))
+            self.caption(self.rap["words"])
         if self.total is None:
             die("make the rap and pick it first: it sets the shot times")
         self.music_total = self.total
@@ -234,7 +257,27 @@ class Reel:
         for s in t["shots"]:
             if s["clip"] not in self.clips:
                 die(f"{m[1]} uses clip {s['clip']}, which the shot sheet no longer has")
-        return {**t, "words": doc["words"]}
+        return {**t, "words": doc["words"], "style": doc.get("style")}
+
+    def caption(self, words):
+        """The captions of these words, and the answers of a chant that stand big instead (a shot's fx.text)."""
+        styles = p_("niches", self.niche, "rap-styles.json")
+        style = (read_json(styles)["styles"].get(self.rap["style"]) or {}) if os.path.exists(styles) else {}
+        look = {**((self.C.get("rap") or {}).get("text") or {})}
+        if style.get("captionSize"):
+            look["size"] = style["captionSize"]
+        self.big, hide = [], set()
+        for s in self.shots:
+            want = (s.get("fx") or {}).get("text")
+            if not want:
+                continue
+            ix = [i for i, w in enumerate(words) if s["from"] - 0.05 <= w["start"] < s["to"] - 0.05][:len(plain(want))]
+            if [x for i in ix for x in plain(words[i]["text"])] != plain(want):
+                print(f"WARN  shot {s['n']}: \"{want}\" is not said there, so it is not shown big")
+                continue
+            hide.update(ix)
+            self.big.append((words[ix[0]]["start"], words[ix[-1]]["end"], prepare(big_text(want, look))))
+        self.captions = Captions(words, self.theme, look, hide)
 
     def read_prologue(self):
         """The recorded prologue of a rap reel (scripts/cinematic/prologue.py): the owner's pick, else the newest one
@@ -267,7 +310,7 @@ class Reel:
         first = {"n": "prologue", "from": 0.0, "to": by, "clip": cid, "cut": "hard", "still": True, "see": p["text"]}
         self.shots = [first] + [{**s, "from": s["from"] + by, "to": s["to"] + by} for s in self.shots]
         self.total += by
-        self.captions = Captions(p["words"] + [{**w, "start": w["start"] + by, "end": w["end"] + by} for w in self.rap["words"]], self.theme, (self.C.get("rap") or {}).get("text"))
+        self.caption(p["words"] + [{**w, "start": w["start"] + by, "end": w["end"] + by} for w in self.rap["words"]])
 
     def clip_starts(self):
         """Where each shot starts in its clip: the owner's pick, else the clip's moving middle, shot after shot."""
@@ -300,7 +343,8 @@ class Reel:
     # ---------- pictures ----------
     def base(self, s, k):
         """The shot's k frames before transitions, as 1080x1920 arrays."""
-        punch = 0.08 if s.get("punch") else 0.0
+        hold = int((s.get("fx") or {}).get("freezeFrames") or 0)  # a chant's answer: the picture freezes, zooms in, plays on
+        punch = 0.08 if s.get("punch") and not hold else 0.0
         push = 0.16 if s.get("still") else 0.05 if self.animatic else 0.0  # a painted panel is pushed into, slowly
         if self.animatic or s.get("still"):
             f = panel_file(self.slug, s["clip"])
@@ -337,9 +381,9 @@ class Reel:
                 return t0 + n * u
             src = lambda i: frames[int(np.argmin(np.abs(times - when(i))))]
         for i in range(k):
-            im = src(i)
+            im = src(max(0, i - hold + 1) if hold else i)
             w, h = im.size
-            z = 1 + punch * max(0, 1 - i / 7) + push * i / k
+            z = 1 + punch * max(0, 1 - i / 7) + push * i / k + (0.12 * min(1, i / hold) if hold else 0)
             bw = min(w, h * W / H) / z
             bh = bw * H / W
             cx, cy = w / 2, h / 2
@@ -533,6 +577,9 @@ class Reel:
                     if self.captions:
                         g = g.copy()
                         self.captions.draw(g, t, 1500)
+                    for a, b, layer in self.big:
+                        if a <= t + 0.5 / self.fps < b:
+                            over(g, layer)
                 o.mux(v.encode(av.VideoFrame.from_ndarray(np.ascontiguousarray(g), format="rgb24")))
             count += 1
             if count % self.fps == 0:

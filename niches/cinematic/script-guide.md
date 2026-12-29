@@ -45,7 +45,9 @@ only when the owner asks: section 6.
   line. The `chorus` section may stand anywhere and is the only place where a line may repeat; each chorus line is a question
   and the crowd's two-word answer ("Kaun wapas aayi? Amba aayi!"). Around it `verse1` and `verse2`; `drop` and `finale` are
   optional. Every line has a `speaker`: `lead`, `crowd` or `both` (the lead asks, the crowd answers). The outcome is seen in
-  the last two lines.
+  the last two lines. Give a chorus line two shots: the cut falls on the answer. A verse line with several shots cuts on its
+  commas. On the answer shot, `"fx": {"freezeFrames": 4, "text": "AMBA AAYI"}` freezes and zooms the picture and shows the
+  answer big; `text` is exactly the answer.
 - Two seconds of drums (four beats) come before line 1. Studio adds them; do not write them.
 
 ## 3. The file

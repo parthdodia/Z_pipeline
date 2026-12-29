@@ -201,6 +201,12 @@ function rapProblems(doc, cfg, dossierPath) {
     const w = `shot ${s.n}`, nx = shots[i + 1];
     if (!CUTS.includes(s.cut)) E(`${w}: cut must be ${CUTS.join(", ")}`);
     if (s.cut === "black") E(`${w}: no black breath in a rap; the beat never stops`);
+    if (s.fx) {
+      const answer = chorusAnswer(L[s.line - 1]), { text, freezeFrames } = s.fx;
+      if (!chant) E(`${w}: "fx" is only for a chant`);
+      if (freezeFrames != null && !(Number.isInteger(freezeFrames) && freezeFrames >= 0 && freezeFrames <= 8)) E(`${w}: fx.freezeFrames is 0-8 frames`);
+      if (text != null && plainWords(text).join(" ") !== plainWords(answer).join(" ")) E(`${w}: fx.text must be the crowd's answer of its chorus line`);
+    }
     if (nx && SHOWY.includes(s.cut) && s.cut === nx.cut) E(`shots ${s.n} and ${nx.n} both leave with "${s.cut}"; never the same showy transition twice in a row`);
     if ((s.sfx ?? []).filter((x) => x.level === "main").length > 1) E(`${w}: at most one main sound effect`);
     for (const x of s.sfx ?? []) {

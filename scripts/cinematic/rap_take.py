@@ -230,7 +230,15 @@ def build(x, words, heard, bpm, phase, style, tail=1.5):
     return out, moved, total, notes
 
 
-def timeline(sheet, words, total, bpm, top):
+def cuts_on_words(line, words, n):
+    """Where the 2nd ... nth shot of a chant's line starts: a chorus cuts on the crowd's answer, a verse on its commas.
+    None when the line gives no such place (then the beats are shared out, as in every other rap)."""
+    ends = "?" if line["section"] == "chorus" else ","
+    at = [b["start"] for a, b in zip(words, words[1:]) if a["text"].endswith(ends)]
+    return at[:n - 1] if n > 1 and len(at) >= n - 1 else None
+
+
+def timeline(sheet, words, total, bpm, top, fps=30):
     """Shot times from the words, and the stretch of each clip a shot plays."""
     beat, warn = 60 / bpm, []
     lines = sorted({w["line"] for w in words})
@@ -249,6 +257,13 @@ def timeline(sheet, words, total, bpm, top):
         if b - a < len(own):
             warn.append(f"line {k} has {b - a} beats for {len(own)} shots; the last {len(own) - max(0, b - a)} left out")
             own = own[:max(0, b - a)]
+        on = cuts_on_words(sheet["lyrics"][k - 1], [w for w in words if w["line"] == k], len(own)) if sheet.get("style") == "chant" else None
+        if on:  # whole frames, so the picture can't drift from the sound
+            edge = [a, *[round(t * fps) / fps / beat for t in on], b]
+            if all((q - p) * beat >= 0.2 for p, q in zip(edge, edge[1:])):
+                shots += [{**s, "a": p, "b": q} for s, p, q in zip(own, edge, edge[1:])]
+                continue
+            warn.append(f"line {k} is too quick to cut on its words; its shots sit on the beat")
         n, r = divmod(b - a, max(1, len(own)))
         for j, s in enumerate(own):
             size = n + (1 if j >= len(own) - r else 0)
@@ -257,7 +272,7 @@ def timeline(sheet, words, total, bpm, top):
     out = []
     for i, s in enumerate(shots):
         q = {"n": i + 1, "sheet": s["n"], "from": round(s["a"] * beat, 3), "to": round(s["b"] * beat, 3) if i + 1 < len(shots) else total, "clip": s["clip"], "src": None, "cut": s["cut"]}
-        q.update({k: s[k] for k in ("dir", "punch", "ramp") if k in s})
+        q.update({k: s[k] for k in ("dir", "punch", "ramp", "fx") if k in s})
         if s.get("sfx"):
             q["sfx"] = [{**x, "at": round(min(x["at"], max(0, q["to"] - q["from"] - 0.1)), 2)} for x in s["sfx"]]
         out.append((s["line"], q))
@@ -358,7 +373,7 @@ def main():
         lo, hi = C["rap"]["lengthSec"]
         if not gone and not lo <= total <= hi:
             warn.append(f"the reel is {total} s; {lo}-{hi} s is the target")
-    doc["timeline"], more = timeline(sheet, doc["words"], doc["seconds"], doc["bpm"], C["rap"]["maxSpeed"])
+    doc["timeline"], more = timeline(sheet, doc["words"], doc["seconds"], doc["bpm"], C["rap"]["maxSpeed"], C["fps"])
     warn += more
     part = [x["section"] for x in sheet["lyrics"]]
     # a chant drops where its chorus comes back after the first verse
