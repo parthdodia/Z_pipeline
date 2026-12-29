@@ -4,7 +4,7 @@
 import { HttpError } from "./security.mjs";
 import { readJsonSafe, exists, dossierRel, ideaRel, finalFor, finalFolders, niche, readCommentOptions } from "./files.mjs";
 import { loadStatus } from "./status.mjs";
-import { spentOn } from "./credits.mjs";
+import { spentOn, elevenBudgetFor } from "./credits.mjs";
 import { isCine, shotsRel, readShots, panelOf, clipOf, problemsOf, musicEdits, rapStyles } from "./cinematic.mjs";
 import { shotsHash, isRap, prologueText } from "../../scripts/cinematic/lib.mjs";
 
@@ -157,6 +157,9 @@ export function cineStage(stage, h) {
           }
         }
         needCredits(args);
+        // every ElevenLabs credit of a rap reel counts: beats, raps, endings, prologue (Muse review, 2026-12-29)
+        const b = isRap(doc) ? elevenBudgetFor(slug, C(n).rap?.elevenBudget) : null;
+        if (b?.cap != null && b.spent + Number(args.estimate) > b.cap) throw new HttpError(409, `Over the ElevenLabs budget: ${b.spent} credits spent on this video + this run's ${args.estimate} would pass the ${b.cap}-credit cap.`);
       },
     },
 

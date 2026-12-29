@@ -112,6 +112,15 @@ export function usage() {
 export function spentOn(slug) {
   return load().entries.filter((e) => e.kind === "openart" && e.video === slug).reduce((s, e) => s + (Number(e.amount) || 0), 0);
 }
+/** ElevenLabs credits spent on one video so far (the ledger's elevenlabs entries: Studio runs and what was made in a chat). */
+export function elevenSpentOn(slug) {
+  return Math.round(load().entries.filter((e) => e.kind === "elevenlabs" && e.video === slug).reduce((s, e) => s + (Number(e.credits) || 0), 0));
+}
+/** A rap reel's ElevenLabs budget (format.cinematic.rap.elevenBudget); cap null = none, or a video older than the cap. */
+export function elevenBudgetFor(slug, B) {
+  const exempt = !!B?.exempt?.includes(slug), cap = B && !exempt ? B.credits : null, spent = elevenSpentOn(slug);
+  return { spent, cap, left: cap != null ? cap - spent : null, exempt };
+}
 export function budgetFor(n, slug, cap) {
   const spent = spentOn(slug);
   return { spent, cap: cap ?? null, left: cap != null ? cap - spent : null };

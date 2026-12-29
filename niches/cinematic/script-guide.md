@@ -51,6 +51,7 @@ only when the owner asks: section 6.
 | `track` | `rap` |
 | `title`, `storyLine`, `mainCharacter` | The name; the whole story in one sentence; for the video title |
 | `scenes` | `id` (1, 2, ...) and `title`; 6-8 |
+| `screenHook` | The words on the first frame, at most 6. Gate 1 also wants line 1 to name the main character, and line 1 or 2 to have a bodily consequence or the chorus answer (flags; the owner may force past) |
 | `prologue` | Optional, only when the owner asks: `text` (6-24 words, one or two sentences the narrator speaks before the rap: what is at stake, never the ending; no notes in brackets), `facts`, and `clip` (the picture shown under it) |
 | `lyrics` | `n`, `text`, `section`, `facts` (`["S1 8.90.7"]`) and/or `design` |
 | `shots` | `n`, `line` (the lyric line it shows; `0` = the build-up), `scene`, `size` (wide, medium, close, detail), `see`, `facts` and/or `design`, `clip`, `cut` (how it leaves), `punch`, `ramp`, `dir`, `sfx` (`id`, `at` seconds into the shot, `level` main or soft). The four build-up shots need only `n`, `line`, `clip`, `cut` (and `punch`, `sfx`). **No times**: the song sets them |

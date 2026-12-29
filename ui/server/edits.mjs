@@ -13,6 +13,7 @@ import {
   DISCARDED_HEADING, sfxLibrary, lengthInfo,
 } from "./files.mjs";
 import { loadStatus, saveStatus, updateStatus, blank, event, now, statusRel } from "./status.mjs";
+import { emptyRecord, recordProblems, resultsRel, FIELDS, WINDOWS } from "../../scripts/results.mjs";
 import { evaluate } from "./board.mjs";
 import * as boardMod from "./board.mjs";
 import { enqueue, runAndWait, musicPending } from "./jobs.mjs";
@@ -1480,6 +1481,7 @@ export function markUploaded(n, slug, body, ctx) {
   event(st, cleaned ? `cleaned up after upload: ${cleaned.files} files, ${cleaned.mb} MB (previews, renderer assets)`
     : "not cleaned up after upload: a job was running for this video (mark it uploaded again later, or clean by hand)");
   saveStatus(st);
+  try { syncRecord(n, slug, out); } catch (e) { console.error("results record:", e.message); }
   const fin = finalFor(slug);
   let indexUpdated = false;
   if (fin && exists("FinalCut/README.md")) {
@@ -1595,6 +1597,19 @@ export function setVoiceSpeed(n, slug, body) {
   return { voice: st.voice ?? null };
 }
 
+/** The video's performance record (scripts/results.mjs): made at upload, its date and links kept in step. */
+function syncRecord(n, slug, uploaded, fill = null) {
+  const rel = resultsRel(n, slug), old = readJsonSafe(rel), fresh = emptyRecord(n, slug, uploaded);
+  if (exists(rel) && !old) throw new HttpError(409, `${rel} can't be read; fix the file first`);
+  const r = old ?? fresh;
+  r.uploaded = fresh.uploaded;
+  for (const p of Object.keys(fresh.platforms)) { r.platforms[p] ??= fresh.platforms[p]; r.platforms[p].url = fresh.platforms[p].url; }
+  fill?.(r);
+  const bad = recordProblems(r);
+  if (bad.length) throw new HttpError(400, bad.slice(0, 3).join("; "));
+  if (JSON.stringify(r) !== JSON.stringify(readJsonSafe(rel))) saveWithBackup(rel, JSON.stringify(r, null, 2) + "\n");
+}
+
 export function addResult(n, slug, body, ctx) {
   nicheOk(n); assertSlug(slug);
   const v = evaluate(n, slug, ctx.jobsFor);
@@ -1634,9 +1649,23 @@ export function addResult(n, slug, body, ctx) {
   r.day = Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${st.uploaded.date}T00:00:00Z`)) / 86400000);
   const notes = String(body?.notes ?? "").trim().slice(0, 1000);
   if (notes) r.notes = notes;
+  // 48 hours or 7 days (Muse review, 2026-12-29): the same reading also goes into <slug>.results.json
+  const num = (x) => (x === undefined || x === null || x === "" ? null : Number(x));
+  if (body?.window) {
+    if (!WINDOWS.includes(body.window)) throw new HttpError(400, `window: ${WINDOWS.join(" or ")}`);
+    r.window = body.window;
+    for (const k of ["avgWatchSec", "skipRatePct", "shares", "saves", "follows"]) if (num(body[k]) !== null) r[k] = num(body[k]);
+    if (r.skipRatePct === undefined && r.viewedVsSwipedPct !== undefined) r.skipRatePct = Math.round((100 - r.viewedVsSwipedPct) * 10) / 10;
+    if (r.follows === undefined && r.subsGained !== undefined) r.follows = r.subsGained;
+    syncRecord(n, slug, st.uploaded, (rec) => {
+      const slot = rec.platforms[platform][r.window];
+      slot.date = date;
+      for (const k of Object.keys(FIELDS)) if (r[k] !== undefined) slot[k] = r[k];
+    });
+  }
   r.at = new Date().toISOString();
   (st.results ??= []).push(r);
-  event(st, `results recorded: ${platform} ${date}, ${r.views} views`);
+  event(st, `results recorded: ${platform}${r.window ? ` ${r.window}` : ""} ${date}, ${r.views} views`);
   saveStatus(st);
   return { results: st.results };
 }

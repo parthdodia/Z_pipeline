@@ -19,16 +19,17 @@ const useCmd = (slug: string, cmd: string) => useJobsFor(slug).find((j) => j.com
 /** Confirm the credits, then start the run. */
 function Spend({ v, title, unit, estimate, detail, onClose, onConfirm, children }: { children?: ReactNode; v: any; title: string; unit: "OpenArt" | "ElevenLabs"; estimate: number; detail: ReactNode; onClose: () => void; onConfirm: (note: string) => void }) {
   const [note, setNote] = useState("");
-  const cap = v.budget?.cap ?? null, spent = v.budget?.spent ?? 0;
-  const over = unit === "OpenArt" && cap != null && spent + estimate > cap;
+  const b = unit === "OpenArt" ? v.budget : v.reel?.eleven, cap = b?.cap ?? null, spent = b?.spent ?? 0;
+  const over = cap != null && spent + estimate > cap;
   return (
     <Modal title={title} onClose={onClose}>
       <div className="col">
         <p className="small muted" style={{ margin: 0 }}>{detail}</p>
         {children}
         <div className="callout gold">Estimate: <strong>about {estimate.toLocaleString()} {unit} credits</strong>. Claude checks the real price and your balance first, and stops if it is more.</div>
-        {unit === "OpenArt" && cap != null && <BudgetBar spent={spent} cap={cap} adding={estimate} />}
-        {over && <div className="callout err small">Over the {cap}-credit cap for this video: Studio refuses this run.</div>}
+        {cap != null && <BudgetBar spent={spent} cap={cap} adding={estimate} unit={unit} />}
+        {b?.exempt && <p className="small muted" style={{ margin: 0 }}>{spent.toLocaleString()} {unit} credits spent so far. This video is older than the cap, so it has none.</p>}
+        {over && <div className="callout err small">Over the {cap.toLocaleString()}-credit {unit} cap for this video: Studio refuses this run.</div>}
         <label className="field">A note for this run (optional)<textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. In C5 the bow is in the wrong hand." /></label>
         <div className="row">
           <button className="primary" disabled={over} onClick={() => { onConfirm(note.trim()); onClose(); }}>Confirm and start</button>
@@ -105,6 +106,7 @@ export function ShotsTab({ v, reload, niche, slug }: TabProps) {
       <div className="panel">
         <div className="panel-head"><h3>Shot sheet</h3><code className="small faint">{r.path}</code></div>
         <p style={{ fontSize: 15, margin: "4px 0 8px" }}>{d.storyLine}</p>
+        {d.screenHook && <p className="small">Screen hook: <strong style={{ color: "var(--gold)" }}>{d.screenHook}</strong></p>}
         <div className="row small muted">
           <span>{fmtSec(v.lengthSec)}</span><span>{d.shots.length} shots</span><span>{d.clips.length} clips</span><span>{rap ? `${d.lyrics?.length ?? 0} lines of rap` : `${d.cards.length} text cards`}</span><span>a beat every {60 / d.bpm} s</span>
           {r.costs && <span>about {r.costs.total} OpenArt credits and {r.costs.music.toLocaleString()} ElevenLabs credits for the whole video</span>}
@@ -113,7 +115,7 @@ export function ShotsTab({ v, reload, niche, slug }: TabProps) {
         <div className="row">
           {v.ok.scriptOk
             ? <button disabled={!!busy} onClick={() => call("script", { action: "clear" }, "Approval cleared")}>Clear approval</button>
-            : <button className={`primary${nextCls(v, "approve-script")}`} disabled={!!busy || r.problems.errors.length > 0} onClick={() => call("script", { action: "approve" }, "Shot sheet approved")}>Approve the shot sheet (gate 1)</button>}
+            : <button className={`primary${nextCls(v, "approve-script")}`} disabled={!!busy || r.problems.errors.length > 0 || r.problems.hook?.length > 0} title={r.problems.hook?.length ? "The hook gate has flags: fix line 1 or 2 or the screen hook, or use Force approve" : undefined} onClick={() => call("script", { action: "approve" }, "Shot sheet approved")}>Approve the shot sheet (gate 1)</button>}
           {!v.ok.scriptOk && <ForceApprove gate="script" what="the shot sheet (gate 1)" call={call} busy={busy} />}
           <button onClick={() => run("cine-check", { niche, slug })}>Run checks</button>
         </div>

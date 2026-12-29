@@ -12,7 +12,8 @@ models/*.onnx
 models/*.bin
 models/*/
 # third-party binaries (FluidSynth 2.6.2, win10-x64); re-download into tools/fluidsynth/
-tools/
+# (root only: ui/tools/ is our own code and is tracked)
+/tools/
 *.zip
 
 # ---- local / private state ----

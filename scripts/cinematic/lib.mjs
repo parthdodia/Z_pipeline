@@ -86,6 +86,29 @@ function refChecker(dossierPath, E, W) {
 }
 const catalogSounds = () => { const f = join(ROOT, "renderer/public/sfx/catalog.json"); return existsSync(f) ? readJson(f).sounds : {}; };
 
+const plainWords = (t) => String(t ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+/** Words that put a body at stake, in English and in Roman-script Hindi. A word list can only flag; the owner judges. */
+const BODY = new Set(("blood bleed bleeds bleeding wound wounds wounded flesh bone bones skin throat neck chest heart breath gasping head heads skull eye eyes hand hands "
+  + "arm arms thumb finger fingers knee knees feet body corpse die dies died dead death dying kill kills killed slay slays slain fall falls fell fallen burn burns burning burned "
+  + "fire flame flames pierce pierces pierced cut cuts severed strangle drown drowns drowned starve starves hunger "
+  + "khoon lahu ghaav zakhm haddi khaal gala gardan chhati seena dil saans sar aankh haath baazu angootha ghutne pair jism badan laash marna mara mari mar maut maara giri gira gire girega "
+  + "jal jala jali jalti aag chita bhookh pyaas kata kaata").split(" "));
+/** The answer the crowd chants: what follows the question on a chorus line ("Kaun ...? Amba aayi!"), or null. */
+export const chorusAnswer = (l) => (l?.section === "chorus" ? String(l.text ?? "").match(/\?\s*(\S.*)$/)?.[1]?.trim() || null : null);
+/**
+ * The hook gate of a rap (Muse review, 2026-12-29): the first two lines and the screen hook. Flags, never errors: gate 1
+ * stops on them and the owner may force past.
+ */
+export function hookFlags(doc) {
+  const out = [], [one, two] = doc.lyrics ?? [], who = plainWords(doc.mainCharacter).filter((w) => w.length > 2 && w !== "the");
+  if (!plainWords(one?.text).some((w) => who.includes(w))) out.push(`line 1 does not name ${doc.mainCharacter || "the figure"}`);
+  if (![one, two].some((l) => chorusAnswer(l) || plainWords(l?.text).some((w) => BODY.has(w)))) out.push("neither line 1 nor line 2 has a bodily consequence or the chorus answer");
+  const n = wordCount(doc.screenHook ?? "");
+  if (!n) out.push('the screen hook is missing ("screenHook", at most 6 words)');
+  else if (n > 6) out.push(`the screen hook has ${n} words; at most 6`);
+  return out;
+}
+
 /** The rules of a rap reel's shot sheet (niches/cinematic/script-guide.md; PRD section L). */
 function rapProblems(doc, cfg, dossierPath) {
   const errors = [], warnings = [], E = (m) => errors.push(m), W = (m) => warnings.push(m);
@@ -210,7 +233,9 @@ function rapProblems(doc, cfg, dossierPath) {
   if (doc.leftOut?.length && !String(doc.captionMustSay ?? "").trim()) W('something was left out: if that flatters one side, say so in "captionMustSay" (a note for the owner at gate 1)');
   const cost = estimate(doc, C);
   if (F.budgetCredits && cost.total > F.budgetCredits) E(`the pictures would cost about ${cost.total} credits; the cap is ${F.budgetCredits}`);
-  return { errors, warnings, info: { seconds: total, shots: shots.length, clips: doc.clips.length, scenes: doc.scenes.length, cards: 0, lines: L.length, showy, cost } };
+  const hook = hookFlags(doc);
+  for (const h of hook) W(`hook gate: ${h}`);
+  return { errors, warnings, hook, info: { seconds: total, shots: shots.length, clips: doc.clips.length, scenes: doc.scenes.length, cards: 0, lines: L.length, showy, cost } };
 }
 
 /** Every rule of the shot sheet. Returns { errors, warnings, info }. */

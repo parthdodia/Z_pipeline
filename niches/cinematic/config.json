@@ -34,6 +34,10 @@
         "seconds": 42,
         "creditsPerTake": 615,
         "endingCredits": 120,
+        "elevenBudget": {
+          "credits": 1500,
+          "exempt": ["karna-vs-arjuna", "dice-game", "fish-eye"]
+        },
         "prologue": {
           "words": [6, 24],
           "overlapSec": 1.5,

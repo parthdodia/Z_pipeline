@@ -7,6 +7,7 @@ import {
   exists, abs, listDir, readJsonSafe, readText, niche, mtime, fileHash, finalFor, readCommentOptions, saveWithBackup, ideaRel, dossierRel, readDossier,
 } from "./files.mjs";
 import { loadStatus, saveStatus, backfill, updateStatus, event, now } from "./status.mjs";
+import { elevenBudgetFor } from "./credits.mjs";
 import { isCinematic, shotsRel, shotsHash, shotProblems, estimate, lengthOf, isRap, songHash, timingHash, prologueText, prologueGuess } from "../../scripts/cinematic/lib.mjs";
 
 export { shotsRel };
@@ -244,6 +245,7 @@ export function cineDetails(n, slug) {
     animatics: [{ edit: null, ...out(slug, "animatic") }, ...(doc ? musicEdits(slug, doc) : []).map((e) => ({ edit: e.file, ...out(slug, `animatic-${e.tag}`) }))].filter((a) => a.path),
     preview: out(slug, "preview"), previewSquare: out(slug, "preview-square"),
     rap: isRap(doc) ? rapInfo(n, C) : null,
+    eleven: isRap(doc) ? elevenBudgetFor(slug, C.rap?.elevenBudget) : null,
     costs: doc && isRap(doc) ? { ...estimate(doc, C), musicTakes: 1, music: C.rap.creditsPerTake, ending: C.rap.endingCredits } : doc ? { ...estimate(doc, C), musicTakes: C.music.takes, music: C.music.takes * C.music.creditsPerTake } : null,
   };
 }
@@ -325,6 +327,7 @@ export function cineGate(n, slug, which, body, v, { fail, check, force, forcedEv
     if (!doc) fail("No shot sheet to approve.");
     const r = problemsOf(n, slug, doc);
     check(r.errors.length, `The shot sheet has ${r.errors.length} problem${r.errors.length === 1 ? "" : "s"}: ${r.errors.slice(0, 3).join("; ")}`);
+    check(r.hook?.length, `Hook gate: ${r.hook?.join("; ")}`); // flags only; the owner may force past them
     st.gates.script = { approvedAt: now(), hash: shotsHash(doc), ...(v.hashes.sources ? { basis: v.hashes.sources } : {}), ...mark };
     event(st, forcedEvent("gate 1: shot sheet approved"));
     return saveStatus(st);

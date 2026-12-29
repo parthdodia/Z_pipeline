@@ -92,6 +92,8 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
   paintings, clips). Over the cap it trims without asking: (1) cheaper paintings (fewer references), (2) 9 clips,
   (3) only then stops and asks me. A run that would push the video over the cap is refused. Spend goes in
   `docs/credits-ledger.json`.
+  Rap reels also have an ElevenLabs cap of 1,500 credits (`format.cinematic.rap.elevenBudget`, 2026-12-29); tests made in a
+  chat count too, so they go in the ledger under the video's slug.
 - **Camera-led takes** (niche config `format.takes`): one Vivix W1 take (element2video, 720p, up to 15 s, ~90
   credits) per two paintings, the take's paintings and its landing painting as references, named
   `clip-scene-<first id>.mp4`. The camera does the moving (brisk push-in, crane, arc, tracking, parallax), the world

@@ -1,0 +1,53 @@
+{
+  "slug": "mokosh",
+  "niche": "slavic",
+  "uploaded": "2026-12-14",
+  "platforms": {
+    "youtube": {
+      "url": null,
+      "48h": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      },
+      "7d": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      }
+    },
+    "instagram": {
+      "url": null,
+      "48h": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      },
+      "7d": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      }
+    }
+  }
+}

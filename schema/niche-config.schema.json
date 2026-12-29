@@ -123,6 +123,14 @@
                 "seconds": { "type": "integer", "minimum": 20, "maximum": 180, "description": "length asked of ElevenLabs for the rap; its beat, made first, is 2 s shorter" },
                 "creditsPerTake": { "type": "number", "description": "the beat and the rap together" },
                 "endingCredits": { "type": "number", "description": "a separate 16 s ending, made only when a take skips its last lines" },
+                "elevenBudget": {
+                  "type": "object", "additionalProperties": false, "required": ["credits"],
+                  "description": "Hard cap on the ElevenLabs credits of one rap reel: beats, raps, endings, prologue and tests together (Muse review, 2026-12-29). Studio refuses a run whose estimate plus the ledger's spend passes it.",
+                  "properties": {
+                    "credits": { "type": "integer", "minimum": 1 },
+                    "exempt": { "type": "array", "items": { "type": "string" }, "description": "slugs started before the cap: never refused" }
+                  }
+                },
                 "prologue": {
                   "type": "object", "additionalProperties": false, "required": ["words", "overlapSec", "tags", "credits"],
                   "description": "A short spoken opening before the rap, only when the shot sheet has one (owner, 2026-12-28; PRD L15). Voice: tts.",

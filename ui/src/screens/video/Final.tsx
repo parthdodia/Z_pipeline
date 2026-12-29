@@ -444,10 +444,10 @@ function YoutubePublish({ v, niche, slug, onResult }: { v: any; niche: string; s
 
 function Results({ v, niche, slug, reload }: { v: any; niche: string; slug: string; reload: () => void }) {
   const { toast } = useLive();
-  const blank = { date: today(), platform: "youtube", views: "", avgViewPct: "", likes: "", comments: "", subsGained: "", notes: "" };
+  const days = Math.max(0, Math.round((Date.parse(today()) - Date.parse(v.status.uploaded.date)) / 864e5));
+  const blank = { date: today(), platform: "youtube", window: days >= 5 ? "7d" : "48h", views: "", avgWatchSec: "", skipRatePct: "", shares: "", saves: "", follows: "", avgViewPct: "", likes: "", comments: "", subsGained: "", notes: "" };
   const [r, setR] = useState<Record<string, string>>(blank);
   const rows: any[] = v.status.results ?? [];
-  const days = Math.max(0, Math.round((Date.parse(today()) - Date.parse(v.status.uploaded.date)) / 864e5));
   const num = (k: string, label: string, w = 90) => (
     <label className="field">{label}<input type="number" value={r[k]} onChange={(e) => setR({ ...r, [k]: e.target.value })} style={{ width: w }} /></label>
   );
@@ -456,17 +456,18 @@ function Results({ v, niche, slug, reload }: { v: any; niche: string; slug: stri
       <div className="panel-head"><h3>Results</h3><span className="small muted">uploaded {days} day{days === 1 ? "" : "s"} ago</span></div>
       {rows.length ? (
         <table className="small" style={{ width: "100%", marginBottom: 10 }}>
-          <thead><tr><th>Date</th><th>Platform</th><th>Views</th><th>Avg viewed</th><th>Likes</th><th>Comments</th><th>Subs</th><th>Notes</th></tr></thead>
+          <thead><tr><th>Date</th><th>Platform</th><th>Views</th><th>Avg viewed</th><th>Likes</th><th>Comments</th><th>Shares</th><th>Saves</th><th>Follows</th><th>Notes</th></tr></thead>
           <tbody>{rows.map((x, i) => (
-            <tr key={i}><td>{x.date}</td><td>{x.platform}</td><td>{x.views}</td><td>{x.avgViewPct != null ? `${x.avgViewPct}%` : "–"}</td>
-              <td>{x.likes ?? "–"}</td><td>{x.comments ?? "–"}</td><td>{x.subsGained ?? "–"}</td><td>{x.notes ?? ""}</td></tr>
+            <tr key={i}><td>{x.date}{x.window ? ` (${x.window})` : ""}</td><td>{x.platform}</td><td>{x.views}</td><td>{x.avgViewPct != null ? `${x.avgViewPct}%` : "–"}</td>
+              <td>{x.likes ?? "–"}</td><td>{x.comments ?? "–"}</td><td>{x.shares ?? "–"}</td><td>{x.saves ?? "–"}</td><td>{x.follows ?? x.subsGained ?? "–"}</td><td>{x.notes ?? ""}</td></tr>
           ))}</tbody>
         </table>
-      ) : <p className="small muted">{days >= 7 ? "Worth recording now: " : "Record about 7 days after upload: "}views and average % viewed from YouTube Studio (and Instagram Insights). Over a few videos this shows which hooks and topics hold people.</p>}
+      ) : <p className="small muted">{days >= 7 ? "Worth recording now: " : "Record 48 hours and 7 days after upload: "}views and average % viewed from YouTube Studio (and Instagram Insights). Over a few videos this shows which hooks and topics hold people.</p>}
       <div className="row" style={{ flexWrap: "wrap" }}>
         <label className="field">Date<input type="date" value={r.date} onChange={(e) => setR({ ...r, date: e.target.value })} /></label>
         <label className="field">Platform<select value={r.platform} onChange={(e) => setR({ ...r, platform: e.target.value })}><option value="youtube">YouTube</option><option value="instagram">Instagram</option></select></label>
-        {num("views", "Views", 100)}{num("avgViewPct", "Avg viewed %")}{num("likes", "Likes")}{num("comments", "Comments")}{num("subsGained", "Subs gained")}
+        <label className="field">Reading<select value={r.window} onChange={(e) => setR({ ...r, window: e.target.value })}><option value="48h">48 hours</option><option value="7d">7 days</option></select></label>
+        {num("views", "Views", 100)}{num("avgWatchSec", "Avg watch, s")}{num("skipRatePct", "Skip rate %")}{num("shares", "Shares")}{num("saves", "Saves")}{num("avgViewPct", "Avg viewed %")}{num("likes", "Likes")}{num("comments", "Comments")}{num("follows", "Follows gained")}
         <label className="field" style={{ flex: 1, minWidth: 180 }}>Notes<input value={r.notes} onChange={(e) => setR({ ...r, notes: e.target.value })} placeholder="e.g. most viewers left at 0:08" /></label>
       </div>
       <div style={{ marginTop: 8 }}><button className="primary keep" disabled={r.views === ""} onClick={async () => {

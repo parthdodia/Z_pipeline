@@ -1,0 +1,53 @@
+{
+  "slug": "the-minotaur",
+  "niche": "lore",
+  "uploaded": "2026-11-27",
+  "platforms": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/6TX6mRMA1HI?feature=share",
+      "48h": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      },
+      "7d": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      }
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/p/DgQeBw6upx0/",
+      "48h": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      },
+      "7d": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      }
+    }
+  }
+}

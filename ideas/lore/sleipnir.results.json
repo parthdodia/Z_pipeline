@@ -1,0 +1,53 @@
+{
+  "slug": "sleipnir",
+  "niche": "lore",
+  "uploaded": "2026-11-26",
+  "platforms": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/4WXMjX6w1To",
+      "48h": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      },
+      "7d": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      }
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/reel/DgNcWmdub3w/",
+      "48h": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      },
+      "7d": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      }
+    }
+  }
+}

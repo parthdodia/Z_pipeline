@@ -391,6 +391,12 @@
             "maximum": 100,
             "description": "YouTube Shorts 'viewed vs swiped away' (% viewed)."
           },
+          "window": { "enum": ["48h", "7d"], "description": "Which reading this is; it is also kept in <slug>.results.json (Muse review, 2026-12-29)." },
+          "avgWatchSec": { "type": "number", "minimum": 0, "maximum": 600 },
+          "skipRatePct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "shares": { "type": "integer", "minimum": 0 },
+          "saves": { "type": "integer", "minimum": 0 },
+          "follows": { "type": "integer" },
           "weakestBeat": {
             "type": "integer",
             "minimum": 1,

@@ -542,6 +542,10 @@ duration with the YouTube sign-in it already has for uploads, after the owner ap
 **Day-7 results log** (Uploaded page, by hand; no YouTube API, no new auth): about 7 days after upload, record
 YouTube views, average view duration (or viewed-vs-swiped), Instagram likes, and a **weakest beat** note (status
 file `results`). The next script draft reads the weakest-beat notes: that is the retention loop.
+**48 hours and 7 days** (2026-12-29): every uploaded video has a record, `ideas/<niche>/<slug>.results.json`, with views,
+average watch seconds, skip rate, likes, shares, saves and follows for each platform and reading; `null` = not written down.
+**Log results** on the Uploaded page (or Final Kit) fills it; it can also be edited by hand. `node scripts/results.mjs` checks
+the records and counts what is filled in (`--create` writes a missing empty one). Nothing is fetched.
 Uploaded videos leave the board and are listed on the **Uploaded** page (top bar, next to Jobs): number,
 title, upload date, length, YouTube and Instagram links with the latest results, and the final file.
 After upload, move `renderer/public/assets/<slug>/` to `archive/renderer-assets/` (faster renders).

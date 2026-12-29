@@ -22,6 +22,10 @@ FinalCut/<NN>-<slug>/
   Numbers are never reused, so 23-25 (the first Baba Yaga, Aos Sí and Chernobog) are gaps; those videos live in
   27, 29 and 28.
 
+**ElevenLabs commercial-use terms: NOT CONFIRMED YET** (line added 2026-12-29; the owner fills it in). It covers the voice,
+music and sound effects of every video that uses ElevenLabs audio, videos already uploaded included.
+Checked on: `____-__-__` · Plan: `________` · Voice / music / sound effects allowed on YouTube and Instagram: `________` · Terms page and version: `________`
+
 | # | Folder | Title | Niche | Length | Rendered | Uploaded |
 |---|---|---|---|---|---|---|
 | 11 | `11-kumbhakarna-loyalty/` | The Brother Who Was Awake (`kumbhakarna-loyalty-v1.mp4`) | lore | 54.1 s | 2026-11-22 | 2026-11-23 ([YouTube](https://www.youtube.com/shorts/0Zle0zAU9Rg), [Instagram](https://www.instagram.com/p/DgEk4bdOilu/)) |
@@ -54,5 +58,5 @@ FinalCut/<NN>-<slug>/
 | 41 | `41-karna-forgets/` | Karna's Curses: The Weapon He Forgot (`karna-forgets-v1.mp4`, v3.1 cut; kit awaiting gate 5) | mahabharata | 53.8 s | not recorded | 2026-12-26 ([YouTube](https://youtube.com/shorts/hXWbJ_pKGI4), [Instagram](https://www.instagram.com/reel/DhX47j-TqU9/)) |
 | 42 | `42-drona-half-truth/` | Drona's End: Yudhishthira's Half-Truth (`drona-half-truth-v1.mp4`, v3.1 cut; kit awaiting gate 5) | mahabharata | 57.2 s | not recorded | 2026-12-27 ([YouTube](https://youtube.com/shorts/D6aed6vj7_0), [Instagram](https://www.instagram.com/reel/DhdChXvzRdd/)) |
 | 43 | `43-bhishma-arrows/` | Bhishma's Bed of Arrows: The Man Who Chose His Death (`bhishma-arrows-v1.mp4`, v3.1 cut; kit awaiting gate 5) | mahabharata | 51.6 s | not recorded | 2026-12-28 ([YouTube](https://youtube.com/shorts/AVHF-DekPpc), [Instagram](https://www.instagram.com/p/Dhfts_sOMHM/)) |
-| 44 | `44-karna-vs-arjuna/` | Karna vs Arjuna: The Arrow He Fired Once (`karna-vs-arjuna-v3.mp4`, rap reel, Indian-style rap `rap-5`; kit awaiting gate 5; confirm ElevenLabs' commercial-use terms before the first upload) | cinematic | 43.5 s | not recorded | 2026-12-29 ([YouTube](https://youtube.com/shorts/l9QiCROg4L4), [Instagram](https://www.instagram.com/reel/DhiLy9ZTV_d/)) |
-| 45 | `45-dice-game/` | The Dice Game: Draupadi's Question (`dice-game-v1.mp4`, rap reel with a spoken prologue, Indian-style rap `rap-6`; kit awaiting gate 5; confirm ElevenLabs' commercial-use terms before the first upload) | cinematic | 40 s | not recorded | not yet |
+| 44 | `44-karna-vs-arjuna/` | Karna vs Arjuna: The Arrow He Fired Once (`karna-vs-arjuna-v3.mp4`, rap reel, Indian-style rap `rap-5`; kit awaiting gate 5; ElevenLabs commercial-use terms: see the status line above the table) | cinematic | 43.5 s | not recorded | 2026-12-29 ([YouTube](https://youtube.com/shorts/l9QiCROg4L4), [Instagram](https://www.instagram.com/reel/DhiLy9ZTV_d/)) |
+| 45 | `45-dice-game/` | The Dice Game: Draupadi's Question (`dice-game-v1.mp4`, rap reel with a spoken prologue, Indian-style rap `rap-6`; kit awaiting gate 5; ElevenLabs commercial-use terms: see the status line above the table) | cinematic | 40 s | not recorded | not yet |
