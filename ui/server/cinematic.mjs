@@ -44,9 +44,16 @@ function raps(slug, doc) {
     const m = readJsonSafe(`${dir}/${f.replace(/\.wav$/, ".json")}`) ?? {}, shots = m.timeline?.shots ?? [];
     const n = Number(f.match(/\d+/)[0]);
     return { file: f, n, tag: `rap-${n}`, rap: true, path: `${dir}/${f}`, mtime: mtime(`${dir}/${f}`), current: shots.length > 0 && (m.words ?? []).length > 0 && shots.every((s) => ids.has(s.clip)) && (!isRap(doc) || (m.song === songHash(doc) && m.timing === timingHash(doc))),
-      otherLyrics: isRap(doc) && m.song !== songHash(doc), missing: m.missing ?? [], style: m.style ?? null,
+      otherLyrics: isRap(doc) && m.song !== songHash(doc), missing: m.missing ?? [], style: m.style ?? null, beat: m.beat ?? null,
       seconds: m.timeline?.seconds ?? null, note: m.note ?? null, dropJumpDb: m.dropJumpDb ?? null, clearDrop: m.clearDrop ?? null, clearBreath: null, warnings: m.warnings ?? [] };
   }).sort((a, b) => a.n - b.n);
+}
+/** The beats raps were made on (beat-N.mp3; PRD L17), each with the raps that use it. */
+export function beats(slug, doc) {
+  const dir = `art/videos/${slug}/music`, made = raps(slug, doc);
+  return listDir(dir, (d) => d.isFile()).filter((f) => /^beat-\d+\.mp3$/.test(f)).map((f) => ({
+    file: f, n: Number(f.match(/\d+/)[0]), path: `${dir}/${f}`, mtime: mtime(`${dir}/${f}`), seconds: readJsonSafe(`${dir}/${f.replace(/\.mp3$/, ".json")}`)?.durationSec ?? null,
+    raps: made.filter((e) => e.beat === f).map((e) => e.tag) })).sort((a, b) => a.n - b.n);
 }
 /** Recordings of the spoken prologue (voice/prologue-N.wav; PRD L15); current = it says the shot sheet's words. */
 export function prologues(slug, doc) {
@@ -229,6 +236,7 @@ export function cineDetails(n, slug) {
     problems: doc ? problemsOf(n, slug, doc) : null,
     cut: { music: null, frame: C.frame, starts: {}, ...state.cut },
     edits: doc ? musicEdits(slug, doc) : [],
+    beats: isRap(doc) ? beats(slug, doc) : [],
     prologue: doc && isRap(doc) && C.rap.prologue ? { ...(doc.prologue ?? {}), words: C.rap.prologue.words, credits: C.rap.prologue.credits, takes: prologues(slug, doc), inUse: prologueInUse(slug, doc, state.cut)?.file ?? null, voice: niche(n).cfg.tts?.voiceName ?? null } : null,
     boards: boards.map((b) => ({ n: b, clips: doc.clips.filter((c) => c.board === b).map((c) => c.id) })),
     clips: (doc?.clips ?? []).map((c) => ({ ...c, panelFile: panelOf(slug, c.id), clipFile: clipOf(slug, c.id), shots: doc.shots.filter((s) => s.clip === c.id).map((s) => s.n),

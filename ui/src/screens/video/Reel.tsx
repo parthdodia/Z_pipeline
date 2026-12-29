@@ -99,7 +99,7 @@ export function ShotsTab({ v, reload, niche, slug }: TabProps) {
   const rap = r.rap;
   const card = (n: number) => d.cards?.find((c: any) => c.shot === n);
   const lines = (x: string | string[] | undefined) => (Array.isArray(x) ? x : x ? [x] : []);
-  const lists: [string, string[]][] = [["Moved in time or place", lines(d.changed)], ["Left out", lines(d.leftOut)], ["The caption must say", lines(d.captionMustSay)], ["Keep the same from shot to shot", lines(d.continuity)]];
+  const lists: [string, string[]][] = [["Moved in time or place", lines(d.changed)], ["Left out", lines(d.leftOut)], ["Good to know", lines(d.captionMustSay)], ["Keep the same from shot to shot", lines(d.continuity)]];
   return (
     <div className="col">
       <div className="panel">
@@ -245,6 +245,14 @@ export function BoardsTab({ v, reload, niche, slug }: TabProps) {
             </div>}
             {rap && e.current && !e.missing?.length && <div className="small faint">Every line of the lyrics is rapped.{e.warnings?.length ? ` ${e.warnings.join("; ")}.` : ""}</div>}
           </div>))}
+          {r.beats?.length > 0 && <h4 style={{ margin: "16px 0 0" }}>Beats <span className="small muted">the music alone, made first; the rap is made on it</span></h4>}
+          {r.beats?.map((b: any) => (
+            <div key={b.file} className="row" style={{ marginTop: 8 }}>
+              <strong>{b.file.replace(".mp3", "")}</strong>
+              <audio controls preload="none" src={media(b.path, b.mtime)} style={{ height: 32, flex: 1, minWidth: 200 }} />
+              {b.seconds && <span className="badge">{fmtSec(b.seconds)}</span>}
+              <span className="small faint">{b.raps.length ? `used for ${b.raps.join(", ")}` : "no rap was made on it"}</span>
+            </div>))}
         </div>
         {pro && <div className="panel">
           <div className="panel-head"><h3>Prologue</h3><span className="small muted">spoken by {pro.voice ?? "the narrator"}</span></div>
@@ -290,7 +298,7 @@ export function BoardsTab({ v, reload, niche, slug }: TabProps) {
       </div>
       {zoom && <Lightbox src={zoom.src} list={zoom.list} onClose={() => setZoom(null)} />}
       {spend?.kind === "music" && rap && <Spend v={v} unit="ElevenLabs" title={r.edits.length ? "Make another rap take" : "Make the rap"} estimate={r.costs.music} onClose={() => setSpend(null)}
-        detail="One take of the approved lyrics. Studio checks that every line is rapped, puts four beats of build-up in front, and times every shot to its line."
+        detail="The beat first, then one rap of the approved lyrics on that beat. Studio checks the beat before the rap is paid for, then that every line is rapped, puts four beats of build-up in front, and times every shot to its line."
         onConfirm={(note) => run("claude", { stage: "music", niche, slug, mode: "fresh", style: styleId ?? rap.style, confirmCredits: true, estimate: r.costs.music, ...(note ? { message: note } : {}) })}>
         <label className="field">Style<select value={styleId ?? rap.style} onChange={(e) => setStyleId(e.target.value)}>{rap.styles.map((s: any) => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
       </Spend>}

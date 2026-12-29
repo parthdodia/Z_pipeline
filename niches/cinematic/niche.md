@@ -26,8 +26,19 @@ after the Abhimanyu test reel. The full plan: `docs/prd-cinematic-niche.md`. Mah
 - Facts first, as in every niche: the fact sheet comes before the shot sheet, and every shot names its verse. What the
   text does not say is written down as a design choice.
 - Ganguli's Mahabharata is the baseline (`config.json` → `accuracy.acceptableSources`).
-- A reel leaves a lot out. The shot sheet lists what was moved or left out, and the caption tells the whole story,
-  including anything whose absence makes a side look better than the text does.
+- A reel leaves a lot out. The shot sheet lists what was moved or left out, for the owner to judge
+  at gate 1. The descriptions never mention it (owner, 2026-12-29).
+
+## Descriptions (upload kit; owner, 2026-12-29)
+YouTube and Instagram carry the same story, 120-200 words (`publish.story`). Example: `FinalCut/44-karna-vs-arjuna/upload-details.txt`.
+1. Instagram only: the title question as line 1. Then the title line.
+2. Opening, two sentences: what the event is remembered for, then what is overlooked.
+3. The story behind the title question, in short paragraphs, from the cited verses: who wants what, what is offered, what they
+   choose and why. It answers the question. Never the rap turned into sentences.
+4. The outcome, and a last line that comes back to the question.
+5. The quote, the sources, the series line "The Mahabharata, one deed at a time.", the hashtags.
+
+The comment question is only the pinned comment.
 
 ## Format defaults
 - Config `format.style: "cinematic"`, `format.cinematic.track: "rap"`, numbers in `format.cinematic.rap`: 38-44 s, 120 beats

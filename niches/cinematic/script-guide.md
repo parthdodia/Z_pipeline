@@ -22,7 +22,8 @@ only when the owner asks: section 6.
 5. Give the outcome its own clip. A violent blow is hidden in light, never skipped: we see it land as light, and what is left.
 6. List every change of clothes, armour or weapon, and give each one a clip that shows it happen.
 7. Pick four strong action shots for the build-up.
-8. List what you moved in time and what you left out. If leaving something out flatters one side, say it in `captionMustSay`.
+8. List what you moved in time and what you left out. If leaving something out flatters one side, say so in `captionMustSay`: a note
+   for the owner at gate 1, not for the caption (owner, 2026-12-29).
 
 ## 2. The lyrics
 16-18 lines in rhyming pairs, 7-10 words each (5-12 allowed), about two seconds a line. English. Short, hard, easy to say at speed.
@@ -90,8 +91,8 @@ cards. Example: `ideas/cinematic/karna-vs-arjuna.shots.json`.
 4. Group the shots into clips. A 5 s clip gives about 4 usable seconds, so it can serve two shots only when both show
    the same people, place and light.
 5. Write the cards last. If the picture already says it, there is no card.
-6. List what you moved in time and what you left out. If leaving something out flatters one side, say it in
-   `captionMustSay`.
+6. List what you moved in time and what you left out. If leaving something out flatters one side, say so in
+   `captionMustSay` (a note for the owner, not for the caption).
 
 ### The shape (44 s)
 

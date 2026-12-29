@@ -1,0 +1,540 @@
+{
+  "version": 2,
+  "slug": "fish-eye",
+  "niche": "cinematic",
+  "title": "The Mark in the Sky",
+  "mainCharacter": "Arjuna",
+  "storyLine": "Every king who tries Drupada's bow is thrown down and Karna is refused by Draupadi, until Arjuna, hiding as a Brahmana, strings it in a blink and brings the mark down through the machine; the angry kings turn on the Brahmanas, Bhima tears up a tree to stand by him, and Draupadi follows Arjuna out.",
+  "bpm": 120,
+  "track": "rap",
+  "style": "indian",
+  "scenes": [
+    { "id": 1, "title": "The bow and the mark" },
+    { "id": 2, "title": "The hall goes still" },
+    { "id": 3, "title": "The kings are thrown" },
+    { "id": 4, "title": "Karna is refused" },
+    { "id": 5, "title": "The stranger strings it" },
+    { "id": 6, "title": "The flowers fall" },
+    { "id": 7, "title": "The kings turn" },
+    { "id": 8, "title": "The way out" }
+  ],
+  "lyrics": [
+    { "n": 1, "text": "A bow so stiff that one man alone can bend,", "section": "verse1", "facts": ["S1 1.187.3"] },
+    { "n": 2, "text": "A mark in the sky, and five arrows to send.", "section": "verse1", "facts": ["S1 1.187.3", "S1 1.187.10"] },
+    { "n": 3, "text": "Hit the mark and Draupadi is the bride he'll wed,", "section": "verse1", "facts": ["S1 1.187.3", "S1 1.187.8", "S1 1.187.10"] },
+    { "n": 4, "text": "Every king stands up with a crown on his head.", "section": "verse1", "facts": ["S1 1.189.2", "S1 1.189.6"] },
+    { "n": 5, "text": "Kings strain at the bow, and some it throws down,", "section": "drop", "facts": ["S1 1.189.6", "S1 1.189.7"] },
+    { "n": 6, "text": "Gasping for breath, with a loosened crown.", "section": "drop", "facts": ["S1 1.189.7"] },
+    { "n": 7, "text": "Karna strings it at once and draws the bow,", "section": "drop", "facts": ["S1 1.189.7", "S1 1.189.8"] },
+    { "n": 8, "text": "She won't choose a Suta, and she lets him know.", "section": "drop", "facts": ["S1 1.189.8"] },
+    { "n": 9, "text": "Karna laughs, glances at the sun, throws the bow aside,", "section": "drop", "facts": ["S1 1.189.8"] },
+    { "n": 10, "text": "Arjuna, disguised, rises with a lion's stride.", "section": "drop", "facts": ["S1 1.187.2", "S1 1.190.2", "S1 1.190.4"] },
+    { "n": 11, "text": "He strings the bow in the twinkling of an eye,", "section": "drop", "facts": ["S1 1.190.6"] },
+    { "n": 12, "text": "Takes five arrows, and the mark falls from the sky.", "section": "drop", "facts": ["S1 1.190.6"] },
+    { "n": 13, "text": "She brings a white robe and a garland in hand,", "section": "verse2", "facts": ["S1 1.190.8"] },
+    { "n": 14, "text": "But angry kings charge, and Bhima takes his stand.", "section": "verse2", "facts": ["S1 1.191.2", "S1 1.191.4", "S1 1.191.5"] },
+    { "n": 15, "text": "Bhima tears up a tree, stands ready to fight,", "section": "verse2", "facts": ["S1 1.191.5"] },
+    { "n": 16, "text": "Karna charges Arjuna, and arrows hide them from sight.", "section": "verse2", "facts": ["S1 1.192.3", "S1 1.192.4"] },
+    { "n": 17, "text": "Krishna tells the kings she was justly won,", "section": "finale", "facts": ["S1 1.192.10"] },
+    { "n": 18, "text": "And Draupadi follows him out, the fight done.", "section": "finale", "facts": ["S1 1.190.8", "S1 1.192.10"] }
+  ],
+  "clips": [
+    {
+      "id": "C1",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "action": "The camera tilts up a tall timber machine standing in the sky above the amphitheatre to a small mark fixed high on it, a round hole in the machine just below the mark; banners of the coloured canopy snap in the foreground.",
+      "board": 1,
+      "panel": 1,
+      "holds": [],
+      "direction": "none"
+    },
+    {
+      "id": "C2",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "action": "The camera slides slowly along a huge dark bow, four cubits long, lying across a gold cloth, then rises past five long arrows standing in a gold stand beside it; dust drifts in a shaft of light.",
+      "board": 1,
+      "panel": 2,
+      "holds": [],
+      "direction": "none"
+    },
+    {
+      "id": "C3",
+      "mode": "element2video",
+      "figures": ["Draupadi", "Dhrishtadyumna"],
+      "wear": [
+        "Draupadi: richly attired with every ornament, freshly bathed (colours a design choice)",
+        "Dhrishtadyumna: royal dress, no armour (design choice)"
+      ],
+      "action": "Draupadi walks into the hushed amphitheatre; at the centre her brother Dhrishtadyumna takes her arm in one hand and sweeps the other arm out toward the bow, the mark and the arrows.",
+      "board": 1,
+      "panel": 3,
+      "holds": [
+        "Draupadi: a dish of gold in one hand and a garland of flowers in the other",
+        "Dhrishtadyumna: her arm in his left hand, his right arm sweeping out, nothing else"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C4",
+      "mode": "image2video",
+      "figures": ["a row of kings"],
+      "wear": [
+        "kings: crowns, garlands, bracelets and ear-rings, gloved fingers; no armour (a fray, not a battlefield)"
+      ],
+      "action": "A row of kings rises together from their seats in the amphitheatre, weapons brandished, crowns and bracelets flashing, garlands swinging.",
+      "board": 1,
+      "panel": 4,
+      "holds": [
+        "kings: weapons brandished in the right hand"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C5",
+      "mode": "image2video",
+      "figures": ["a king"],
+      "wear": [
+        "king: crown, garlands, bracelets, ear-rings (loosening during the clip); no armour"
+      ],
+      "action": "A crowned king strains with both hands at a huge dark bow braced on the ground; it whips upright and flings him backward, crown and garlands flying loose, and he lands on his back in the dust and lies gasping, chest heaving, crown beside him.",
+      "board": 1,
+      "panel": 5,
+      "holds": [
+        "king: both hands on the bow until it throws him, then empty"
+      ],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C6",
+      "mode": "element2video",
+      "figures": ["Karna"],
+      "wear": [
+        "Karna: crown, garlands, bracelets and ear-rings like the other kings; no armour (the text names none; colours a design choice)"
+      ],
+      "action": "Karna lifts the huge bow, strings it in one move, sets an arrow and draws until the bow bends toward a circle; he holds it there, arrow aimed up at the mark, then relaxes his arm.",
+      "board": 1,
+      "panel": 6,
+      "holds": [
+        "Karna: the bow in his left hand, an arrow on the string drawn with his right"
+      ],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C7",
+      "mode": "element2video",
+      "figures": ["Draupadi"],
+      "wear": [
+        "Draupadi: richly attired with every ornament (colours a design choice)"
+      ],
+      "action": "Close on Draupadi in the hushed hall: she turns her face toward Karna and cries out loudly, firm and unmoved, her raised hand turned away in refusal.",
+      "board": 2,
+      "panel": 1,
+      "holds": [
+        "Draupadi: the garland of flowers in her lowered hand (design choice: the text does not say what she holds at this moment); the other hand raised"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C8",
+      "mode": "element2video",
+      "figures": ["Karna"],
+      "wear": [
+        "Karna: crown, garlands, bracelets and ear-rings; no armour"
+      ],
+      "action": "Karna stands with the bow already bent to a circle; he laughs, glances up at the sun, and flings the bow aside out of frame; the bow tumbles away across the sand and he stands with his hands empty.",
+      "board": 2,
+      "panel": 2,
+      "holds": [
+        "Karna: the bow drawn to a circle, until he throws it; then hands empty"
+      ],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C9",
+      "mode": "element2video",
+      "figures": ["Arjuna"],
+      "wear": [
+        "Arjuna: plain Brahmana dress, a pale cotton dhoti and a deer-skin across one shoulder (design choice: the text names deer-skins only on the Brahmanas around him), hair in a knot, no crown, no armour"
+      ],
+      "action": "Arjuna rises from among seated Brahmanas who shake their deer-skins and cry out behind him; he strides across the sand toward the bow with a lion's walk, calm, eyes on the bow.",
+      "board": 2,
+      "panel": 3,
+      "holds": [
+        "Arjuna: hands empty"
+      ],
+      "direction": "right-to-left"
+    },
+    {
+      "id": "C10",
+      "mode": "element2video",
+      "figures": ["Arjuna"],
+      "wear": [
+        "Arjuna: plain Brahmana dress, pale cotton dhoti, deer-skin across one shoulder, hair in a knot; no crown, no armour"
+      ],
+      "action": "Arjuna walks once round the huge bow, bows his head to it, takes it up and bends it; the string slips over the tip in a single blur.",
+      "board": 2,
+      "panel": 4,
+      "holds": [
+        "Arjuna: hands empty, then both hands on the bow, which he keeps afterwards"
+      ],
+      "direction": "right-to-left"
+    },
+    {
+      "id": "C11",
+      "mode": "element2video",
+      "figures": ["Arjuna"],
+      "wear": [
+        "Arjuna: plain Brahmana dress, deer-skin across one shoulder, hair in a knot; no crown, no armour"
+      ],
+      "action": "Low angle: Arjuna takes up five arrows, draws the first to his ear aiming straight up at the mark high above him, and looses it; the arrow rushes up the frame toward a round hole in the machine.",
+      "board": 2,
+      "panel": 5,
+      "holds": [
+        "Arjuna: the bow in his left hand, the five arrows taken up in his right"
+      ],
+      "direction": "right-to-left"
+    },
+    {
+      "id": "C12",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "action": "An arrow flies through the round hole in the machine high in the sky; the struck mark drops and falls down through the hole, bright against the sky, turning as it falls.",
+      "board": 2,
+      "panel": 6,
+      "holds": [],
+      "direction": "none"
+    },
+    {
+      "id": "C13",
+      "mode": "element2video",
+      "figures": ["Draupadi", "Arjuna"],
+      "wear": [
+        "Draupadi: richly attired with every ornament (colours a design choice)",
+        "Arjuna: plain Brahmana dress, deer-skin across one shoulder; he holds the bow"
+      ],
+      "action": "Flowers pour from the sky over the amphitheatre and Brahmanas wave their upper garments; Draupadi walks to Arjuna with a white robe over one arm and a garland of flowers in her hands, and he turns toward her.",
+      "board": 3,
+      "panel": 1,
+      "holds": [
+        "Draupadi: a white robe over her arm and a garland of flowers in both hands (the gold dish is gone)",
+        "Arjuna: the bow in his left hand"
+      ],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C14",
+      "mode": "image2video",
+      "figures": ["a crowd of kings"],
+      "wear": [
+        "kings: crowns, garlands, bracelets and ear-rings, gloved fingers, weapons; no armour"
+      ],
+      "action": "A surge of furious kings rushes across the sand toward the camera, bows and weapons upraised, gloved fingers closed on them; dust billows up and fills the whole frame in the last second.",
+      "board": 3,
+      "panel": 2,
+      "holds": [
+        "kings: bows and weapons raised in both hands"
+      ],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C15",
+      "mode": "element2video",
+      "figures": ["Bhima"],
+      "wear": [
+        "Bhima: plain Brahmana dress, deer-skin across one shoulder (design choice); no armour"
+      ],
+      "action": "Bhima grips a large tree and tears it up out of the earth, roots and soil flying; he rakes its leaves off with one sweep and plants himself, the bare tree upright in his grip.",
+      "board": 3,
+      "panel": 3,
+      "holds": [
+        "Bhima: both hands on the tree trunk; it is stripped of leaves by the end"
+      ],
+      "direction": "right-to-left"
+    },
+    {
+      "id": "C16",
+      "mode": "image2video",
+      "figures": ["Karna", "Arjuna"],
+      "wear": [
+        "Karna: crown, garlands, bracelets and ear-rings; no armour",
+        "Arjuna: plain Brahmana dress, hair in a knot, the bow in his hand; no armour"
+      ],
+      "action": "Two archers face each other across the sand, small and sharp, loosing arrow after arrow; the crossing arrows thicken until the frame is full of them and the two figures are hidden.",
+      "board": 3,
+      "panel": 4,
+      "holds": [
+        "both: bows, arrows drawn one after another"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C17",
+      "mode": "element2video",
+      "figures": ["Krishna"],
+      "wear": [
+        "Krishna: calm, in his own royal dress (design choice, text silent); no armour"
+      ],
+      "action": "Krishna, calm, lifts one open hand toward the assembled kings below and speaks to them gently; the kings lower their weapons.",
+      "board": 3,
+      "panel": 5,
+      "holds": [
+        "Krishna: one open hand raised, no weapon"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C18",
+      "mode": "element2video",
+      "figures": ["Arjuna", "Bhima", "Draupadi"],
+      "wear": [
+        "Arjuna: Brahmana dress, deer-skin across one shoulder, torn and dusty; no blood (the text says they come out mangled by the enemy: design choice, shown only as dust and torn cloth)",
+        "Bhima: Brahmana dress, torn and dusty; no blood",
+        "Draupadi: richly attired, a white robe over her arm"
+      ],
+      "action": "Arjuna and Bhima push through a thick crowd of Brahmanas in deer-skins and step out into the light, like the full moon and the sun coming out of the clouds; Draupadi follows close behind them.",
+      "board": 3,
+      "panel": 6,
+      "holds": [
+        "Arjuna: the bow in his left hand (the bow he obtained as dower)",
+        "Bhima: hands empty (design choice: the text does not say what became of the tree)",
+        "Draupadi: the white robe over her arm"
+      ],
+      "direction": "right-to-left"
+    },
+    {
+      "id": "C19",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "action": "The same view as the opening shot: the camera tilts up the timber machine in the sky; the round hole is now empty and the mark is gone, the light warmer, a few petals drifting across the frame.",
+      "board": 4,
+      "panel": 1,
+      "holds": [],
+      "direction": "none"
+    }
+  ],
+  "shots": [
+    { "n": 1, "line": 0, "clip": "C6", "cut": "hard", "punch": true,
+      "sfx": [{ "id": "bow-draw", "at": 0, "level": "main" }] },
+    { "n": 2, "line": 0, "clip": "C5", "cut": "hard", "punch": true,
+      "sfx": [{ "id": "body-fall", "at": 0, "level": "main" }] },
+    { "n": 3, "line": 0, "clip": "C11", "cut": "hard", "punch": true,
+      "sfx": [{ "id": "arrow-release", "at": 0.3, "level": "main" }] },
+    { "n": 4, "line": 0, "clip": "C15", "cut": "flash", "punch": true,
+      "sfx": [{ "id": "wood-crack", "at": 0.2, "level": "main" }] },
+
+    { "n": 5, "line": 1, "scene": 1, "size": "close",
+      "see": "A huge dark bow, four cubits long, lies across a gold cloth; the camera slides along its length.",
+      "facts": ["S1 1.187.3", "S1 1.191.6"],
+      "design": "Its colour and wood, and the gold cloth under it: the text gives only its stiffness and its length.",
+      "clip": "C2", "cut": "match" },
+    { "n": 6, "line": 2, "scene": 1, "size": "wide",
+      "see": "The camera tilts up the machine in the sky to the small mark fixed high on it, the round hole just below.",
+      "facts": ["S1 1.187.3", "S1 1.187.10", "S1 1.190.6"],
+      "design": "The shape of the machine and of the mark: the text names neither shape.",
+      "clip": "C1", "cut": "hard" },
+    { "n": 7, "line": 2, "scene": 1, "size": "detail",
+      "see": "Five long arrows stand in a gold stand beside the bow.",
+      "facts": ["S1 1.187.9", "S1 1.187.10"],
+      "design": "The gold stand: the text only says these are the arrows.",
+      "clip": "C2", "cut": "hard" },
+
+    { "n": 8, "line": 3, "scene": 2, "size": "wide",
+      "see": "Draupadi walks into the amphitheatre with a gold dish and a garland; the hall has gone perfectly still.",
+      "facts": ["S1 1.187.8", "S1 1.187.9"],
+      "design": "Her dress colours and ornaments.",
+      "clip": "C3", "cut": "hard",
+      "sfx": [{ "id": "silence-ringing", "at": 0, "level": "soft" }] },
+    { "n": 9, "line": 3, "scene": 2, "size": "close",
+      "see": "Her brother Dhrishtadyumna takes her arm and sweeps his other arm out toward the bow, the mark and the arrows.",
+      "facts": ["S1 1.187.9", "S1 1.187.10"],
+      "clip": "C3", "cut": "hard",
+      "sfx": [{ "id": "drum-hit", "at": 0.2, "level": "main" }] },
+    { "n": 10, "line": 4, "scene": 2, "size": "medium",
+      "see": "A row of crowned kings rises from their seats, weapons brandished, ornaments flashing.",
+      "facts": ["S1 1.189.2", "S1 1.189.6"],
+      "design": "No armour: the text calls it a fray with crowns, garlands and bracelets, not a battlefield.",
+      "clip": "C4", "cut": "whip", "dir": "right",
+      "sfx": [{ "id": "crowd-murmur", "at": 0, "level": "soft" }] },
+
+    { "n": 11, "line": 5, "scene": 3, "size": "wide",
+      "see": "A king strains at the bow; it whips upright and throws him backward.",
+      "facts": ["S1 1.189.6", "S1 1.189.7"],
+      "design": "The king is unnamed, so no named king takes the fall.",
+      "clip": "C5", "cut": "hard",
+      "sfx": [{ "id": "impact-hit", "at": 0.9, "level": "main" }] },
+    { "n": 12, "line": 6, "scene": 3, "size": "close",
+      "see": "He lies in the dust, chest heaving, crown loosened and slipped from his head, garlands scattered.",
+      "facts": ["S1 1.189.7"],
+      "clip": "C5", "cut": "hard",
+      "sfx": [{ "id": "crowd-gasp", "at": 0, "level": "soft" }] },
+
+    { "n": 13, "line": 7, "scene": 4, "size": "medium",
+      "see": "Karna lifts the bow, strings it and draws an arrow until the bow bends toward a circle.",
+      "facts": ["S1 1.189.7", "S1 1.189.8"],
+      "design": "His look and his dress colours.",
+      "clip": "C6", "cut": "hard", "punch": true,
+      "sfx": [{ "id": "bow-draw-2", "at": 0.1, "level": "main" }] },
+    { "n": 14, "line": 8, "scene": 4, "size": "close",
+      "see": "Draupadi cries out loudly toward Karna, firm and unmoved, her hand raised in refusal.",
+      "facts": ["S1 1.189.8"],
+      "design": "Her pose and what she holds in this moment.",
+      "clip": "C7", "cut": "hard" },
+    { "n": 15, "line": 9, "scene": 4, "size": "medium",
+      "see": "Karna laughs, glances up at the sun, and flings the bent bow aside.",
+      "facts": ["S1 1.189.8"],
+      "design": "That he laughs in a hard, bitter way: the text says only 'laughing in vexation'.",
+      "clip": "C8", "cut": "hard" },
+    { "n": 16, "line": 9, "scene": 4, "size": "detail",
+      "see": "The bow tumbles away across the sand; Karna's hands are empty.",
+      "facts": ["S1 1.189.8"],
+      "clip": "C8", "cut": "whip", "dir": "left",
+      "sfx": [{ "id": "impact-hit", "at": 0.3, "level": "soft" }] },
+
+    { "n": 17, "line": 10, "scene": 5, "size": "wide",
+      "see": "Arjuna rises from among the seated Brahmanas, who shake their deer-skins and cry out; he strides toward the bow.",
+      "facts": ["S1 1.187.2", "S1 1.190.2", "S1 1.190.4"],
+      "design": "His Brahmana dress with a deer-skin: the text names deer-skins only on the Brahmanas around him.",
+      "clip": "C9", "cut": "hard",
+      "sfx": [{ "id": "cloth-rustle", "at": 0, "level": "soft" }] },
+    { "n": 18, "line": 11, "scene": 5, "size": "medium",
+      "see": "He walks once round the bow and bows his head to it.",
+      "facts": ["S1 1.190.6"],
+      "design": "That he walks round it once.",
+      "clip": "C10", "cut": "hard" },
+    { "n": 19, "line": 11, "scene": 5, "size": "detail",
+      "see": "He takes it up and bends it; the string slips over the tip in a blur.",
+      "facts": ["S1 1.190.6"],
+      "clip": "C10", "cut": "hard", "punch": true,
+      "sfx": [{ "id": "bow-draw", "at": 0.3, "level": "main" }] },
+    { "n": 20, "line": 12, "scene": 5, "size": "medium",
+      "see": "From below: Arjuna takes up five arrows, draws to his ear, aims at the mark high above and looses.",
+      "facts": ["S1 1.190.6"],
+      "design": "The low camera angle.",
+      "clip": "C11", "cut": "through",
+      "sfx": [{ "id": "arrow-release", "at": 0.5, "level": "main" }] },
+    { "n": 21, "line": 12, "scene": 5, "size": "detail",
+      "see": "The arrow passes through the hole in the machine and the mark falls down through it.",
+      "facts": ["S1 1.190.6"],
+      "design": "That the arrow itself flies through the hole, and how the mark turns as it falls.",
+      "clip": "C12", "cut": "bloom",
+      "sfx": [{ "id": "arrow-hit", "at": 0.2, "level": "main" }] },
+
+    { "n": 22, "line": 13, "scene": 6, "size": "wide",
+      "see": "Flowers pour from the sky over the amphitheatre; Brahmanas wave their upper garments.",
+      "facts": ["S1 1.190.7"],
+      "clip": "C13", "cut": "hard",
+      "sfx": [{ "id": "petals-rain", "at": 0, "level": "main" }] },
+    { "n": 23, "line": 13, "scene": 6, "size": "medium",
+      "see": "Draupadi walks to Arjuna with a white robe and a garland; he turns toward her.",
+      "facts": ["S1 1.190.8"],
+      "clip": "C13", "cut": "hard",
+      "sfx": [{ "id": "crowd-cheer", "at": 0, "level": "soft" }] },
+
+    { "n": 24, "line": 14, "scene": 7, "size": "wide",
+      "see": "A surge of furious kings charges across the sand with weapons raised, and dust fills the frame.",
+      "facts": ["S1 1.191.2", "S1 1.191.4"],
+      "design": "Dust to carry the cut into the next shot.",
+      "clip": "C14", "cut": "wipe",
+      "sfx": [{ "id": "war-horn", "at": 0, "level": "main" }] },
+    { "n": 25, "line": 15, "scene": 7, "size": "medium",
+      "see": "Bhima tears a tree out of the earth, strips it of its leaves and stands ready with it.",
+      "facts": ["S1 1.191.5"],
+      "clip": "C15", "cut": "hard", "punch": true,
+      "sfx": [{ "id": "wood-crack", "at": 0.3, "level": "main" }] },
+    { "n": 26, "line": 16, "scene": 7, "size": "wide",
+      "see": "Karna and Arjuna loose arrow after arrow at each other until the arrows hide them both.",
+      "facts": ["S1 1.192.3", "S1 1.192.4"],
+      "design": "They fight on foot in the arena: the text mentions no chariots here.",
+      "clip": "C16", "cut": "flash",
+      "sfx": [{ "id": "arrow-volley", "at": 0, "level": "main" }] },
+
+    { "n": 27, "line": 17, "scene": 8, "size": "close",
+      "see": "Krishna lifts an open hand toward the kings and speaks to them gently; they lower their weapons.",
+      "facts": ["S1 1.192.10"],
+      "clip": "C17", "cut": "hard",
+      "sfx": [{ "id": "silence-ringing", "at": 0, "level": "soft" }] },
+    { "n": 28, "line": 18, "scene": 8, "size": "medium",
+      "see": "Arjuna and Bhima push through the crowd of Brahmanas and step into the light; Draupadi follows close behind.",
+      "facts": ["S1 1.190.8", "S1 1.192.10"],
+      "design": "Dust and torn cloth stand for 'mangled by the enemy'; no blood.",
+      "clip": "C18", "cut": "hard" },
+    { "n": 29, "line": 18, "scene": 8, "size": "wide",
+      "see": "The machine in the sky once more: the hole is empty, the mark is gone, a few petals drift across.",
+      "facts": ["S1 1.190.6"],
+      "design": "The last image repeats the first so the reel loops.",
+      "clip": "C19", "cut": "hard",
+      "sfx": [{ "id": "bell", "at": 0.2, "level": "soft" }] }
+  ],
+  "outcome": {
+    "what": "Arjuna has won: the mark fell through the hole in the machine (shots 20-21), the kings are stopped, and he walks out of the crowd with Draupadi following him.",
+    "clip": "C18",
+    "facts": ["S1 1.190.6", "S1 1.192.10"],
+    "design": "The mark's fall (C12) is shown in the drop; the finale shows what it won. The shape of the mark and the machine is a design choice."
+  },
+  "changes": [
+    {
+      "who": "the fallen kings",
+      "what": "their crowns and garlands come loose and slip from them",
+      "clip": "C5",
+      "facts": ["S1 1.189.7"]
+    },
+    {
+      "who": "Karna",
+      "what": "the bow bent to a circle leaves his hand and he stands empty-handed",
+      "clip": "C8",
+      "facts": ["S1 1.189.8"]
+    },
+    {
+      "who": "Arjuna",
+      "what": "his hands are empty, then he holds the bow he strings, and keeps it afterwards as his dower",
+      "clip": "C10",
+      "facts": ["S1 1.190.6", "S1 1.192.2"]
+    },
+    {
+      "who": "Draupadi",
+      "what": "she carries the gold dish and garland at her entrance, and the white robe and garland when she comes to Arjuna",
+      "clip": "C13",
+      "facts": ["S1 1.187.8", "S1 1.190.8"]
+    },
+    {
+      "who": "Bhima",
+      "what": "he tears up a tree and strips it of its leaves",
+      "clip": "C15",
+      "facts": ["S1 1.191.5"]
+    }
+  ],
+  "continuity": [
+    "No fish, no eye, no turning wheel, no pool or reflection anywhere: the text names none of them (fact sheet, S1 1.187.3, 1.190.6). The mark is a mark fixed to a machine in the sky, with a hole it falls through.",
+    "The machine, mark and hole look the same in shots 6, 21 and 29; the last image repeats the first with the mark gone.",
+    "Karna acts left to right in every shot, Arjuna and Bhima right to left.",
+    "Arjuna is in plain Brahmana dress from shot 17 on, with no crown and no armour; his bow is in his hand from shot 19.",
+    "Kings and Karna wear crowns, garlands, bracelets and ear-rings and no armour (a fray, not a battlefield).",
+    "Draupadi is always named Draupadi on screen, never Krishna, so she is not confused with Krishna of the Vrishnis.",
+    "No blood and no open wounds anywhere."
+  ],
+  "changed": [
+    "Line 4 shows all the kings rising at once; the text has them rise 'suddenly' with a cry, then try one after another (S1 1.189.2, 1.189.6).",
+    "Line 5 says only that some kings are thrown, as the text does; the rest could not even imagine stringing it (S1 1.189.6-1.189.7).",
+    "Karna and Arjuna fight on foot in the arena: the text mentions no chariots in this fray (design choice).",
+    "Line 17 says 'justly won' for 'justly acquired (by the Brahmana)' (S1 1.192.10).",
+    "Line 16 shortens the duel: the text has Karna faint, recover, then fight an even match until Arjuna's words (S1 1.192.3-1.192.7). The reel stops at the arrows hiding them."
+  ],
+  "leftOut": [
+    "Sisupala, Jarasandha and Salya each falling to their knees at the bow (S1 1.189.9).",
+    "The Brahmanas arguing whether the 'Brahmana stripling' should be stopped (S1 1.190.2-1.190.5).",
+    "Arjuna remembering Krishna as he takes up the bow (S1 1.190.6).",
+    "Karna fainting from Arjuna's arrows, asking if he is Indra or Rama, Arjuna answering he is 'only a Brahmana', and Karna giving up (S1 1.192.3-1.192.7). Leaving this out spares Karna a visible defeat.",
+    "Bhima throwing Salya to the ground (S1 1.192.8).",
+    "Drupada seeking the Brahmanas' protection and wishing to help Arjuna with his forces (S1 1.190.7, 1.191.4).",
+    "Krishna and Balarama recognising the Pandavas (S1 1.189.4, 1.191.6).",
+    "Kunti saying 'Enjoy ye all' without seeing, Yudhishthira's decision that Draupadi will be the wife of all five, and the potter's house (S1 1.192.11-1.193.5): the reel ends at the amphitheatre.",
+    "The celestials' cars crowding the sky (S1 1.189.3, 1.189.5)."
+  ],
+  "captionMustSay": "Three things for the owner at gate 1. (1) The reel does not show a fish, an eye, a turning wheel or a pool of oil: the Ganguli text names none of them, only a mark fixed to a machine in the sky that falls through a hole, so the title says 'mark'. The caption should say that the fish-eye image comes from later tellings. (2) The reel ends at the amphitheatre and leaves out what happens next: Kunti, unseeing, says 'Enjoy ye all', and Yudhishthira decides Draupadi will be the wife of all five (S1 1.192.11-1.193.5). The caption should tell it. (3) Draupadi's refusal of Karna rests on his being a Suta (S1 1.189.8); line 8 keeps that reason. Leaving Karna's giving up out of the duel spares him a visible defeat."
+}

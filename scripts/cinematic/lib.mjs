@@ -207,7 +207,7 @@ function rapProblems(doc, cfg, dossierPath) {
   });
 
   if (!Array.isArray(doc.changed) || !Array.isArray(doc.leftOut)) E('list what was moved ("changed") and left out ("leftOut"); an empty list is allowed');
-  if (doc.leftOut?.length && !String(doc.captionMustSay ?? "").trim()) W('something was left out: say in "captionMustSay" what the caption must tell instead');
+  if (doc.leftOut?.length && !String(doc.captionMustSay ?? "").trim()) W('something was left out: if that flatters one side, say so in "captionMustSay" (a note for the owner at gate 1)');
   const cost = estimate(doc, C);
   if (F.budgetCredits && cost.total > F.budgetCredits) E(`the pictures would cost about ${cost.total} credits; the cap is ${F.budgetCredits}`);
   return { errors, warnings, info: { seconds: total, shots: shots.length, clips: doc.clips.length, scenes: doc.scenes.length, cards: 0, lines: L.length, showy, cost } };
@@ -327,7 +327,7 @@ export function shotProblems(doc, cfg, { dossierPath = null } = {}) {
   if (doc.cards[0]?.shot !== 1) E("card 1 belongs on shot 1: the first frame carries it");
 
   if (!Array.isArray(doc.changed) || !Array.isArray(doc.leftOut)) E('list what was moved ("changed") and left out ("leftOut"); an empty list is allowed');
-  if (doc.leftOut?.length && !String(doc.captionMustSay ?? "").trim()) W('something was left out: say in "captionMustSay" what the caption must tell instead');
+  if (doc.leftOut?.length && !String(doc.captionMustSay ?? "").trim()) W('something was left out: if that flatters one side, say so in "captionMustSay" (a note for the owner at gate 1)');
   const cost = estimate(doc, C);
   if (F.budgetCredits && cost.total > F.budgetCredits) E(`the pictures would cost about ${cost.total} credits; the cap is ${F.budgetCredits}`);
   return { errors, warnings, info: { seconds: total, shots: shots.length, clips: doc.clips.length, scenes: doc.scenes.length, cards: doc.cards.length, showy, cost } };

@@ -1,0 +1,69 @@
+{
+  "slug": "fish-eye",
+  "niche": "cinematic",
+  "title": "The Mark in the Sky",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-29T18:43:31.138Z",
+      "hash": "sha1:9d73cbde914b6f590d68e88c7258733dd6cbfa47",
+      "basis": "sha1:b1b73d5c246f8f21bde308230e50e8a959925736"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-29T18:30:51.692Z",
+      "event": "started from backlog: Fish eye",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-29T18:34:03.214Z",
+      "event": "Claude research run ok ($1.09), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-29T18:34:30.556Z",
+      "event": "fact sheet written and checked; drafting the script",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-29T18:42:13.221Z",
+      "event": "Claude draft run ok ($1.30), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-29T18:43:31.139Z",
+      "event": "gate 1: shot sheet approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-29T18:45:47.172Z",
+      "event": "Claude music run ok ($0.33), claude-sonnet-5-5; 345 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-29T18:45:47.227Z",
+      "event": "rap timed to the shot sheet: rap-1.wav (skips line 13, 14, 15, 16, 17, 18)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-29T19:01:14.070Z",
+      "event": "cut: music: rap-2.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-29T19:26:46.488Z",
+      "event": "Claude art run ok ($4.97), claude-opus-5-5; 90 credits spent",
+      "by": "studio"
+    }
+  ],
+  "claude": {
+    "research": "e56c03b7-3616-420e-ba99-d9e710ec9fe1",
+    "draft": "0820ba9e-dacc-4c69-82e6-5038ad2fcef5",
+    "music": "70b4eb52-4198-4f68-a578-d1b07390e04e",
+    "art": "502115d2-03ea-4597-b273-28e523b18ced"
+  },
+  "credits": {
+    "spent": 90
+  }
+}

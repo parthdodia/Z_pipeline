@@ -9,6 +9,8 @@
 // (words the YouTube title must hold; "{mainCharacter}" = the first name in the fact sheet's ## Characters) and
 // seriesLine (word for word as the closing line of the YouTube description, before the choice line and hashtags, and
 // of the Instagram caption, before its hashtags).
+// story (owner, 2026-12-29; rap reels): one story of a set length for YouTube and Instagram, no comment question, nothing
+// about what the reel leaves out.
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseScript, parseDossier } from "../lib.mjs";
@@ -116,5 +118,26 @@ if (PUB.seriesLine) {
     if (r === "ok") console.log(`OK    ${name}: closes with the series line`);
     else { bad++; console.log(`ERROR ${name}: ${r === "missing" ? "the series line is missing" : "the series line is not the closing line"}; put "${PUB.seriesLine}" on its own line ${where} (niche config publish.seriesLine)`); }
   }
+}
+if (PUB.story) { // rap reels (owner, 2026-12-29; docs/prd-cinematic-niche.md L16)
+  const err = (m) => { bad++; console.log(`ERROR ${m} (niche config publish.story)`); };
+  const [least, most] = PUB.story.words, before = bad;
+  const choice = kit.match(/\nPINNED COMMENT\b[^\n]*\n+([^\n]+)/)?.[1].trim();
+  // the story: what is left without the hook question, title, quote, source, series line and hashtags
+  const story = (t) => (t ?? "").split("\n").map((l) => l.trim()).filter((l, i, a) => l && !/^(["“#]|lore:$)/i.test(l) && !/ — |📜/.test(l)
+    && l !== PUB.seriesLine?.trim() && l !== choice && !(/\?$/.test(l) && i === a.findIndex(Boolean)));
+  for (const [name, text] of Object.entries(parts)) {
+    if (!text) continue;
+    if (choice && low(text).includes(low(choice))) err(`${name}: holds the comment question; it goes only under PINNED COMMENT`);
+    const m = text.match(/\bleft out\b|\bleaves? (?:it |this |that )?out\b|\bretelling note\b|\bthe reel\b|\bnot shown\b/i);
+    if (m) err(`${name}: "${m[0]}"; tell only the story, never what the reel shows, changes or leaves out`);
+  }
+  const yt = story(parts["YouTube description"]), ig = story(parts["Instagram caption"]);
+  for (const [name, ls] of [["YouTube description", yt], ["Instagram caption", ig]]) {
+    const n = ls.join(" ").split(/\s+/).filter(Boolean).length;
+    if (n < least || n > most) err(`${name}: the story has ${n} words; ${least}-${most} wanted`);
+  }
+  if (yt.join("\n") !== ig.join("\n")) err("the YouTube description and the Instagram caption tell the story in different words; use the same paragraphs");
+  if (bad === before) console.log(`OK    story: the same on YouTube and Instagram, ${yt.join(" ").split(/\s+/).length} words, no comment question or "left out" remarks`);
 }
 process.exit(bad ? 1 : 0);

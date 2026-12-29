@@ -189,7 +189,7 @@ night, Hanuman's leap to Lanka, Samudra Manthan.
 | E2 | Cards: 4-6 per video, 3-6 words, one idea, at least 1.5 s on screen, never over a face. Two cards never follow each other in neighbouring shots. |
 | E3 | Words in quotation marks must match the source exactly. Anything reworded has no quotation marks. |
 | E4 | A name label (KARNA, ARJUNA) may sit small under the figure where they first appear, under the existing label rules. |
-| E5 | The full story goes in the Instagram caption and the YouTube description, since the video has no voice to tell it. |
+| E5 | The Instagram caption and the YouTube description tell the story behind the title question and answer it from the verses, in about 150-170 words, with the sources; never the rap restated, what was left out, or the comment question (pinned comment only) (owner, 2026-12-29). |
 
 ## F. Music
 
@@ -360,13 +360,13 @@ this section wins for rap reels; those sections still hold for an instrumental.
 
 How it works: a shot sheet with `"track": "rap"` holds the lyrics, and each shot names its `line` instead of a time
 (`niches/cinematic/script-guide.md`; example `rap-example.shots.json`). **Make the rap** sends the style's prompt
-(`rap-styles.json`) with the approved lyrics; `scripts/cinematic/rap_take.py` checks every line, adds the build-up, shortens
+(`rap-styles.json`), the beat first and then the rap on it with the approved lyrics (L17); `scripts/cinematic/rap_take.py` checks every line, adds the build-up, shortens
 long gaps by whole bars, ends on a hit and times the shots. Changed shots are re-timed for free; changed lyrics need a new
 take. Karna vs Arjuna keeps its older sheet and its raps.
 
 | # | Change |
 |---|---|
-| L1 | Rap is the default; an instrumental stays an option for quiet stories. Default style: `indian`, as in rap-5 (owner, 2026-12-28), or `war`, as in rap-4 (`niches/cinematic/rap-style.md`). |
+| L1 | Rap is the default; an instrumental stays an option for quiet stories. Default style: `epic`, as in the dice game's rap-6 (owner, 2026-12-29); `indian`, as in rap-5, and `war`, as in rap-4, can be picked (`niches/cinematic/rap-style.md`). |
 | L2 | The shot sheet holds the lyrics, each line tied to its verse; gate 1 approves both. 16-18 rhyming lines: threat, fight, reversal, fall, last image. |
 | L3 | A 4-beat build-up (2 s) of four half-second action shots, then the rap. |
 | L4 | A **Make the rap** button: **one take** (owner, 2026-12-28), another only when the owner asks. `takes` in the config is 1, for instrumentals too. |
@@ -380,6 +380,8 @@ take. Karna vs Arjuna keeps its older sheet and its raps.
 | L12 | Check the direction of movement in every clip; a free **Reverse** button. |
 | L13 | After two timeouts with a start and end frame, use the reference method. |
 | L14 | Length 38-44 s; full screen only, no framed square. |
+| L16 | Descriptions (owner, 2026-12-29): the same 120-200 word story on YouTube and Instagram, answering the title question from the verses; no comment question, nothing about what was left out. Format: `niches/cinematic/niche.md` "Descriptions"; checked by `check_kit.mjs` (`publish.story`). |
+| L17 | **Beat first** (owner, 2026-12-29): **Make the rap** makes an instrumental, checks its tempo (`beat_check.py`), then makes the rap with that beat as its audio input, the lyrics under one single note. Files `beat-N.mp3` and `rap-N`; about 615 credits for both. The rap file has the music mixed in. The Rap panel plays each beat and names the raps made on it. |
 | L15 | An optional spoken prologue (owner, 2026-12-28): one or two sentences by the niche's narrator over a low drone and distant drums, before the rap. The rap's build-up starts under its last words (`format.cinematic.rap.prologue.overlapSec`, 1.5 s, moved to the next beat) and is held down until the voice ends. Its words, verses and picture are `prologue` in the shot sheet, approved at gate 1; the recording is a separate ElevenLabs take, so changing it never touches the rap. It adds about 5 s; the whole reel stays under 48 s. |
 
 New order: fact sheet; shot sheet and lyrics (gate 1); one rap take, its check and the shot times; boards, the rap and a

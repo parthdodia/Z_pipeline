@@ -1,0 +1,1547 @@
+{
+  "audio": "rap-2.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 46,
+  "instrumental": false,
+  "style": "epic",
+  "beat": "beat-1.mp3",
+  "song": "sha1:39d865e573f19d14555f3f4506d4e37e00f29da9",
+  "prompt": "Rap performed on the supplied instrumental, keeping its war drums, groove, key and exact 120 bpm tempo. A deep, gritty Indian male rapper with a natural Indian accent, rapping in English with a real rhythmic hip hop flow, hard, tense and commanding, locked tightly to the drums, clear diction, vocal upfront. He starts in the first half second and raps every line straight through, one line every two seconds, with no pauses, no instrumental breaks, no singing, no ad-libs and no repeated lines. The music stays a dark, solemn, suspenseful Indian epic war film score, not a dance or party track.",
+  "made": {
+    "date": "2026-12-29",
+    "via": "ElevenLabs MCP creative_generate_in_flow (chat)",
+    "flowId": "JI6EUp0yKVCfp8HXooll",
+    "generationId": "PTqypLMOh1zDzaj7RZZO",
+    "credits": 314.9,
+    "usd": 0.06,
+    "studioJob": "chat-2026-12-29-fish-eye"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-29 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md).",
+  "timing": "sha1:19c7694fc6354f27092c37d6df3a57a4656e9ef3",
+  "leadIn": {
+    "beats": 4,
+    "from": "the take's own drums at 36.00 s"
+  },
+  "cutOut": [],
+  "ending": "cut at 35.84 s of the take, then a hit of the library sound war-drums-4",
+  "edit": "rap-2.wav",
+  "seconds": 39.5,
+  "bpm": 120.0,
+  "words": [
+    {
+      "text": "A",
+      "start": 2.0,
+      "end": 2.06,
+      "line": 1
+    },
+    {
+      "text": "bow",
+      "start": 2.06,
+      "end": 2.12,
+      "line": 1
+    },
+    {
+      "text": "so",
+      "start": 2.12,
+      "end": 2.32,
+      "line": 1
+    },
+    {
+      "text": "stiff",
+      "start": 2.32,
+      "end": 2.74,
+      "line": 1
+    },
+    {
+      "text": "that",
+      "start": 2.74,
+      "end": 2.8,
+      "line": 1
+    },
+    {
+      "text": "one",
+      "start": 2.8,
+      "end": 2.94,
+      "line": 1
+    },
+    {
+      "text": "man",
+      "start": 2.94,
+      "end": 3.08,
+      "line": 1
+    },
+    {
+      "text": "alone",
+      "start": 3.08,
+      "end": 3.28,
+      "line": 1
+    },
+    {
+      "text": "can",
+      "start": 3.28,
+      "end": 3.42,
+      "line": 1
+    },
+    {
+      "text": "bend,",
+      "start": 3.42,
+      "end": 3.6,
+      "line": 1
+    },
+    {
+      "text": "A",
+      "start": 3.84,
+      "end": 3.92,
+      "line": 2
+    },
+    {
+      "text": "mark",
+      "start": 3.92,
+      "end": 4.1,
+      "line": 2
+    },
+    {
+      "text": "in",
+      "start": 4.1,
+      "end": 4.3,
+      "line": 2
+    },
+    {
+      "text": "the",
+      "start": 4.3,
+      "end": 4.38,
+      "line": 2
+    },
+    {
+      "text": "sky,",
+      "start": 4.38,
+      "end": 4.56,
+      "line": 2
+    },
+    {
+      "text": "and",
+      "start": 4.56,
+      "end": 4.8,
+      "line": 2
+    },
+    {
+      "text": "five",
+      "start": 4.8,
+      "end": 4.92,
+      "line": 2
+    },
+    {
+      "text": "arrows",
+      "start": 4.92,
+      "end": 5.14,
+      "line": 2
+    },
+    {
+      "text": "to",
+      "start": 5.14,
+      "end": 5.26,
+      "line": 2
+    },
+    {
+      "text": "send.",
+      "start": 5.26,
+      "end": 5.46,
+      "line": 2
+    },
+    {
+      "text": "Hit",
+      "start": 5.72,
+      "end": 5.8,
+      "line": 3
+    },
+    {
+      "text": "the",
+      "start": 5.8,
+      "end": 5.9,
+      "line": 3
+    },
+    {
+      "text": "mark",
+      "start": 5.9,
+      "end": 6.1,
+      "line": 3
+    },
+    {
+      "text": "and",
+      "start": 6.1,
+      "end": 6.28,
+      "line": 3
+    },
+    {
+      "text": "Draupadi",
+      "start": 6.28,
+      "end": 6.58,
+      "line": 3
+    },
+    {
+      "text": "is",
+      "start": 6.58,
+      "end": 6.8,
+      "line": 3
+    },
+    {
+      "text": "the",
+      "start": 6.8,
+      "end": 6.9,
+      "line": 3
+    },
+    {
+      "text": "bride",
+      "start": 6.9,
+      "end": 7.06,
+      "line": 3
+    },
+    {
+      "text": "he'll",
+      "start": 7.06,
+      "end": 7.28,
+      "line": 3
+    },
+    {
+      "text": "wed,",
+      "start": 7.28,
+      "end": 7.48,
+      "line": 3
+    },
+    {
+      "text": "Every",
+      "start": 7.74,
+      "end": 7.86,
+      "line": 4
+    },
+    {
+      "text": "king",
+      "start": 7.86,
+      "end": 8.08,
+      "line": 4
+    },
+    {
+      "text": "stands",
+      "start": 8.08,
+      "end": 8.32,
+      "line": 4
+    },
+    {
+      "text": "up",
+      "start": 8.32,
+      "end": 8.62,
+      "line": 4
+    },
+    {
+      "text": "with",
+      "start": 8.62,
+      "end": 8.78,
+      "line": 4
+    },
+    {
+      "text": "a",
+      "start": 8.78,
+      "end": 8.88,
+      "line": 4
+    },
+    {
+      "text": "crown",
+      "start": 8.88,
+      "end": 9.04,
+      "line": 4
+    },
+    {
+      "text": "on",
+      "start": 9.04,
+      "end": 9.22,
+      "line": 4
+    },
+    {
+      "text": "his",
+      "start": 9.22,
+      "end": 9.3,
+      "line": 4
+    },
+    {
+      "text": "head.",
+      "start": 9.3,
+      "end": 9.46,
+      "line": 4
+    },
+    {
+      "text": "Kings",
+      "start": 9.8,
+      "end": 9.94,
+      "line": 5
+    },
+    {
+      "text": "strain",
+      "start": 9.94,
+      "end": 10.08,
+      "line": 5
+    },
+    {
+      "text": "at",
+      "start": 10.08,
+      "end": 10.3,
+      "line": 5
+    },
+    {
+      "text": "the",
+      "start": 10.3,
+      "end": 10.4,
+      "line": 5
+    },
+    {
+      "text": "bow,",
+      "start": 10.4,
+      "end": 10.86,
+      "line": 5
+    },
+    {
+      "text": "and",
+      "start": 10.86,
+      "end": 10.92,
+      "line": 5
+    },
+    {
+      "text": "some",
+      "start": 10.92,
+      "end": 10.98,
+      "line": 5
+    },
+    {
+      "text": "it",
+      "start": 10.98,
+      "end": 11.08,
+      "line": 5
+    },
+    {
+      "text": "throws",
+      "start": 11.08,
+      "end": 11.32,
+      "line": 5
+    },
+    {
+      "text": "down,",
+      "start": 11.32,
+      "end": 11.58,
+      "line": 5
+    },
+    {
+      "text": "Gasping",
+      "start": 11.94,
+      "end": 12.3,
+      "line": 6
+    },
+    {
+      "text": "for",
+      "start": 12.3,
+      "end": 12.42,
+      "line": 6
+    },
+    {
+      "text": "breath,",
+      "start": 12.42,
+      "end": 12.58,
+      "line": 6
+    },
+    {
+      "text": "with",
+      "start": 12.58,
+      "end": 12.8,
+      "line": 6
+    },
+    {
+      "text": "a",
+      "start": 12.8,
+      "end": 12.9,
+      "line": 6
+    },
+    {
+      "text": "loosened",
+      "start": 12.9,
+      "end": 13.28,
+      "line": 6
+    },
+    {
+      "text": "crown.",
+      "start": 13.28,
+      "end": 13.46,
+      "line": 6
+    },
+    {
+      "text": "Karna",
+      "start": 13.78,
+      "end": 13.9,
+      "line": 7
+    },
+    {
+      "text": "strings",
+      "start": 13.9,
+      "end": 14.06,
+      "line": 7
+    },
+    {
+      "text": "it",
+      "start": 14.06,
+      "end": 14.32,
+      "line": 7
+    },
+    {
+      "text": "at",
+      "start": 14.32,
+      "end": 14.4,
+      "line": 7
+    },
+    {
+      "text": "once",
+      "start": 14.4,
+      "end": 14.58,
+      "line": 7
+    },
+    {
+      "text": "and",
+      "start": 14.58,
+      "end": 14.84,
+      "line": 7
+    },
+    {
+      "text": "draws",
+      "start": 14.84,
+      "end": 15.1,
+      "line": 7
+    },
+    {
+      "text": "the",
+      "start": 15.1,
+      "end": 15.28,
+      "line": 7
+    },
+    {
+      "text": "bow,",
+      "start": 15.28,
+      "end": 15.42,
+      "line": 7
+    },
+    {
+      "text": "She",
+      "start": 15.62,
+      "end": 15.68,
+      "line": 8
+    },
+    {
+      "text": "won't",
+      "start": 15.68,
+      "end": 15.92,
+      "line": 8
+    },
+    {
+      "text": "choose",
+      "start": 15.92,
+      "end": 16.1,
+      "line": 8
+    },
+    {
+      "text": "a",
+      "start": 16.1,
+      "end": 16.28,
+      "line": 8
+    },
+    {
+      "text": "Suta,",
+      "start": 16.28,
+      "end": 16.52,
+      "line": 8
+    },
+    {
+      "text": "and",
+      "start": 16.52,
+      "end": 16.8,
+      "line": 8
+    },
+    {
+      "text": "she",
+      "start": 16.8,
+      "end": 16.9,
+      "line": 8
+    },
+    {
+      "text": "lets",
+      "start": 16.9,
+      "end": 17.08,
+      "line": 8
+    },
+    {
+      "text": "him",
+      "start": 17.08,
+      "end": 17.28,
+      "line": 8
+    },
+    {
+      "text": "know.",
+      "start": 17.28,
+      "end": 17.46,
+      "line": 8
+    },
+    {
+      "text": "Karna",
+      "start": 17.78,
+      "end": 17.94,
+      "line": 9
+    },
+    {
+      "text": "laughs,",
+      "start": 17.94,
+      "end": 18.08,
+      "line": 9
+    },
+    {
+      "text": "glances",
+      "start": 18.08,
+      "end": 18.28,
+      "line": 9
+    },
+    {
+      "text": "at",
+      "start": 18.28,
+      "end": 18.56,
+      "line": 9
+    },
+    {
+      "text": "the",
+      "start": 18.56,
+      "end": 18.66,
+      "line": 9
+    },
+    {
+      "text": "sun,",
+      "start": 18.66,
+      "end": 18.82,
+      "line": 9
+    },
+    {
+      "text": "throws",
+      "start": 18.82,
+      "end": 19.06,
+      "line": 9
+    },
+    {
+      "text": "the",
+      "start": 19.06,
+      "end": 19.18,
+      "line": 9
+    },
+    {
+      "text": "bow",
+      "start": 19.18,
+      "end": 19.3,
+      "line": 9
+    },
+    {
+      "text": "aside,",
+      "start": 19.3,
+      "end": 19.46,
+      "line": 9
+    },
+    {
+      "text": "Arjuna,",
+      "start": 20.04,
+      "end": 20.26,
+      "line": 10
+    },
+    {
+      "text": "disguised,",
+      "start": 20.26,
+      "end": 20.48,
+      "line": 10
+    },
+    {
+      "text": "rises",
+      "start": 20.48,
+      "end": 20.88,
+      "line": 10
+    },
+    {
+      "text": "with",
+      "start": 20.88,
+      "end": 21.06,
+      "line": 10
+    },
+    {
+      "text": "a",
+      "start": 21.06,
+      "end": 21.16,
+      "line": 10
+    },
+    {
+      "text": "lion's",
+      "start": 21.16,
+      "end": 21.46,
+      "line": 10
+    },
+    {
+      "text": "stride.",
+      "start": 21.46,
+      "end": 21.56,
+      "line": 10
+    },
+    {
+      "text": "He",
+      "start": 21.68,
+      "end": 21.88,
+      "line": 11
+    },
+    {
+      "text": "strings",
+      "start": 21.88,
+      "end": 22.02,
+      "line": 11
+    },
+    {
+      "text": "the",
+      "start": 22.02,
+      "end": 22.28,
+      "line": 11
+    },
+    {
+      "text": "bow",
+      "start": 22.28,
+      "end": 22.44,
+      "line": 11
+    },
+    {
+      "text": "in",
+      "start": 22.44,
+      "end": 22.64,
+      "line": 11
+    },
+    {
+      "text": "the",
+      "start": 22.64,
+      "end": 22.76,
+      "line": 11
+    },
+    {
+      "text": "twinkling",
+      "start": 22.76,
+      "end": 23.12,
+      "line": 11
+    },
+    {
+      "text": "of",
+      "start": 23.12,
+      "end": 23.3,
+      "line": 11
+    },
+    {
+      "text": "an",
+      "start": 23.3,
+      "end": 23.42,
+      "line": 11
+    },
+    {
+      "text": "eye,",
+      "start": 23.42,
+      "end": 23.6,
+      "line": 11
+    },
+    {
+      "text": "Takes",
+      "start": 23.6,
+      "end": 23.86,
+      "line": 12
+    },
+    {
+      "text": "five",
+      "start": 23.86,
+      "end": 24.08,
+      "line": 12
+    },
+    {
+      "text": "arrows,",
+      "start": 24.08,
+      "end": 24.4,
+      "line": 12
+    },
+    {
+      "text": "and",
+      "start": 24.4,
+      "end": 24.56,
+      "line": 12
+    },
+    {
+      "text": "the",
+      "start": 24.56,
+      "end": 24.66,
+      "line": 12
+    },
+    {
+      "text": "mark",
+      "start": 24.66,
+      "end": 24.84,
+      "line": 12
+    },
+    {
+      "text": "falls",
+      "start": 24.84,
+      "end": 25.08,
+      "line": 12
+    },
+    {
+      "text": "from",
+      "start": 25.08,
+      "end": 25.3,
+      "line": 12
+    },
+    {
+      "text": "the",
+      "start": 25.3,
+      "end": 25.38,
+      "line": 12
+    },
+    {
+      "text": "sky.",
+      "start": 25.38,
+      "end": 25.56,
+      "line": 12
+    },
+    {
+      "text": "She",
+      "start": 25.88,
+      "end": 25.94,
+      "line": 13
+    },
+    {
+      "text": "brings",
+      "start": 25.94,
+      "end": 26.04,
+      "line": 13
+    },
+    {
+      "text": "a",
+      "start": 26.04,
+      "end": 26.2,
+      "line": 13
+    },
+    {
+      "text": "white",
+      "start": 26.2,
+      "end": 26.36,
+      "line": 13
+    },
+    {
+      "text": "robe",
+      "start": 26.36,
+      "end": 26.6,
+      "line": 13
+    },
+    {
+      "text": "and",
+      "start": 26.6,
+      "end": 26.82,
+      "line": 13
+    },
+    {
+      "text": "a",
+      "start": 26.82,
+      "end": 26.92,
+      "line": 13
+    },
+    {
+      "text": "garland",
+      "start": 26.92,
+      "end": 27.22,
+      "line": 13
+    },
+    {
+      "text": "in",
+      "start": 27.22,
+      "end": 27.32,
+      "line": 13
+    },
+    {
+      "text": "hand,",
+      "start": 27.32,
+      "end": 27.46,
+      "line": 13
+    },
+    {
+      "text": "But",
+      "start": 27.48,
+      "end": 27.68,
+      "line": 14
+    },
+    {
+      "text": "angry",
+      "start": 27.68,
+      "end": 27.86,
+      "line": 14
+    },
+    {
+      "text": "kings",
+      "start": 27.86,
+      "end": 28.26,
+      "line": 14
+    },
+    {
+      "text": "charge,",
+      "start": 28.26,
+      "end": 28.46,
+      "line": 14
+    },
+    {
+      "text": "and",
+      "start": 28.46,
+      "end": 28.68,
+      "line": 14
+    },
+    {
+      "text": "Bhima",
+      "start": 28.68,
+      "end": 28.92,
+      "line": 14
+    },
+    {
+      "text": "takes",
+      "start": 28.92,
+      "end": 29.1,
+      "line": 14
+    },
+    {
+      "text": "his",
+      "start": 29.1,
+      "end": 29.26,
+      "line": 14
+    },
+    {
+      "text": "stand.",
+      "start": 29.26,
+      "end": 29.46,
+      "line": 14
+    },
+    {
+      "text": "Bhima",
+      "start": 29.78,
+      "end": 29.9,
+      "line": 15
+    },
+    {
+      "text": "tears",
+      "start": 29.9,
+      "end": 30.08,
+      "line": 15
+    },
+    {
+      "text": "up",
+      "start": 30.08,
+      "end": 30.3,
+      "line": 15
+    },
+    {
+      "text": "a",
+      "start": 30.3,
+      "end": 30.4,
+      "line": 15
+    },
+    {
+      "text": "tree,",
+      "start": 30.4,
+      "end": 30.66,
+      "line": 15
+    },
+    {
+      "text": "stands",
+      "start": 30.66,
+      "end": 30.84,
+      "line": 15
+    },
+    {
+      "text": "ready",
+      "start": 30.84,
+      "end": 31.06,
+      "line": 15
+    },
+    {
+      "text": "to",
+      "start": 31.06,
+      "end": 31.28,
+      "line": 15
+    },
+    {
+      "text": "fight,",
+      "start": 31.28,
+      "end": 31.46,
+      "line": 15
+    },
+    {
+      "text": "Karna",
+      "start": 31.56,
+      "end": 31.82,
+      "line": 16
+    },
+    {
+      "text": "charges",
+      "start": 31.82,
+      "end": 31.96,
+      "line": 16
+    },
+    {
+      "text": "Arjuna,",
+      "start": 31.96,
+      "end": 32.5,
+      "line": 16
+    },
+    {
+      "text": "and",
+      "start": 32.5,
+      "end": 32.82,
+      "line": 16
+    },
+    {
+      "text": "arrows",
+      "start": 32.82,
+      "end": 32.92,
+      "line": 16
+    },
+    {
+      "text": "hide",
+      "start": 32.92,
+      "end": 33.08,
+      "line": 16
+    },
+    {
+      "text": "them",
+      "start": 33.08,
+      "end": 33.28,
+      "line": 16
+    },
+    {
+      "text": "from",
+      "start": 33.28,
+      "end": 33.42,
+      "line": 16
+    },
+    {
+      "text": "sight.",
+      "start": 33.42,
+      "end": 33.62,
+      "line": 16
+    },
+    {
+      "text": "Krishna",
+      "start": 33.62,
+      "end": 34.06,
+      "line": 17
+    },
+    {
+      "text": "tells",
+      "start": 34.06,
+      "end": 34.3,
+      "line": 17
+    },
+    {
+      "text": "the",
+      "start": 34.3,
+      "end": 34.44,
+      "line": 17
+    },
+    {
+      "text": "kings",
+      "start": 34.44,
+      "end": 34.58,
+      "line": 17
+    },
+    {
+      "text": "she",
+      "start": 34.58,
+      "end": 34.78,
+      "line": 17
+    },
+    {
+      "text": "was",
+      "start": 34.78,
+      "end": 34.92,
+      "line": 17
+    },
+    {
+      "text": "justly",
+      "start": 34.92,
+      "end": 35.28,
+      "line": 17
+    },
+    {
+      "text": "won,",
+      "start": 35.28,
+      "end": 35.46,
+      "line": 17
+    },
+    {
+      "text": "And",
+      "start": 35.46,
+      "end": 35.66,
+      "line": 18
+    },
+    {
+      "text": "Draupadi",
+      "start": 35.66,
+      "end": 36.06,
+      "line": 18
+    },
+    {
+      "text": "follows",
+      "start": 36.06,
+      "end": 36.4,
+      "line": 18
+    },
+    {
+      "text": "him",
+      "start": 36.4,
+      "end": 36.56,
+      "line": 18
+    },
+    {
+      "text": "out,",
+      "start": 36.56,
+      "end": 36.96,
+      "line": 18
+    },
+    {
+      "text": "the",
+      "start": 36.96,
+      "end": 37.16,
+      "line": 18
+    },
+    {
+      "text": "fight",
+      "start": 37.16,
+      "end": 37.34,
+      "line": 18
+    },
+    {
+      "text": "done.",
+      "start": 37.34,
+      "end": 37.62,
+      "line": 18
+    }
+  ],
+  "missing": [],
+  "timeline": {
+    "seconds": 39.5,
+    "shots": [
+      {
+        "n": 1,
+        "sheet": 1,
+        "from": 0.0,
+        "to": 0.5,
+        "clip": "C6",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "bow-draw",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "sheet": 2,
+        "from": 0.5,
+        "to": 1.0,
+        "clip": "C5",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "body-fall",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "sheet": 3,
+        "from": 1.0,
+        "to": 1.5,
+        "clip": "C11",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "arrow-release",
+            "at": 0.3,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "sheet": 4,
+        "from": 1.5,
+        "to": 2.0,
+        "clip": "C15",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "flash",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "wood-crack",
+            "at": 0.2,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "sheet": 5,
+        "from": 2.0,
+        "to": 4.0,
+        "clip": "C2",
+        "src": [
+          0.05,
+          3.32
+        ],
+        "cut": "match"
+      },
+      {
+        "n": 6,
+        "sheet": 6,
+        "from": 4.0,
+        "to": 5.0,
+        "clip": "C1",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 7,
+        "sheet": 7,
+        "from": 5.0,
+        "to": 6.0,
+        "clip": "C2",
+        "src": [
+          3.32,
+          4.95
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 8,
+        "sheet": 8,
+        "from": 6.0,
+        "to": 7.0,
+        "clip": "C3",
+        "src": [
+          0.05,
+          2.5
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "silence-ringing",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 9,
+        "sheet": 9,
+        "from": 7.0,
+        "to": 8.0,
+        "clip": "C3",
+        "src": [
+          2.5,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "drum-hit",
+            "at": 0.2,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "sheet": 10,
+        "from": 8.0,
+        "to": 10.0,
+        "clip": "C4",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "whip",
+        "dir": "right",
+        "sfx": [
+          {
+            "id": "crowd-murmur",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 11,
+        "sheet": 11,
+        "from": 10.0,
+        "to": 12.0,
+        "clip": "C5",
+        "src": [
+          0.05,
+          2.5
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "impact-hit",
+            "at": 0.9,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 12,
+        "sheet": 12,
+        "from": 12.0,
+        "to": 14.0,
+        "clip": "C5",
+        "src": [
+          2.5,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "crowd-gasp",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 13,
+        "sheet": 13,
+        "from": 14.0,
+        "to": 16.0,
+        "clip": "C6",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "bow-draw-2",
+            "at": 0.1,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 14,
+        "sheet": 14,
+        "from": 16.0,
+        "to": 18.0,
+        "clip": "C7",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 15,
+        "sheet": 15,
+        "from": 18.0,
+        "to": 19.0,
+        "clip": "C8",
+        "src": [
+          0.05,
+          2.5
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 16,
+        "sheet": 16,
+        "from": 19.0,
+        "to": 20.0,
+        "clip": "C8",
+        "src": [
+          2.5,
+          4.95
+        ],
+        "cut": "whip",
+        "dir": "left",
+        "sfx": [
+          {
+            "id": "impact-hit",
+            "at": 0.3,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 17,
+        "sheet": 17,
+        "from": 20.0,
+        "to": 22.0,
+        "clip": "C9",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "cloth-rustle",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 18,
+        "sheet": 18,
+        "from": 22.0,
+        "to": 23.0,
+        "clip": "C10",
+        "src": [
+          0.05,
+          2.5
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 19,
+        "sheet": 19,
+        "from": 23.0,
+        "to": 24.0,
+        "clip": "C10",
+        "src": [
+          2.5,
+          4.95
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "bow-draw",
+            "at": 0.3,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 20,
+        "sheet": 20,
+        "from": 24.0,
+        "to": 25.0,
+        "clip": "C11",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "through",
+        "sfx": [
+          {
+            "id": "arrow-release",
+            "at": 0.5,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 21,
+        "sheet": 21,
+        "from": 25.0,
+        "to": 26.0,
+        "clip": "C12",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "bloom",
+        "sfx": [
+          {
+            "id": "arrow-hit",
+            "at": 0.2,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 22,
+        "sheet": 22,
+        "from": 26.0,
+        "to": 26.5,
+        "clip": "C13",
+        "src": [
+          0.62,
+          1.88
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "petals-rain",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 23,
+        "sheet": 23,
+        "from": 26.5,
+        "to": 27.5,
+        "clip": "C13",
+        "src": [
+          1.88,
+          4.38
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "crowd-cheer",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 24,
+        "sheet": 24,
+        "from": 27.5,
+        "to": 30.0,
+        "clip": "C14",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "wipe",
+        "sfx": [
+          {
+            "id": "war-horn",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 25,
+        "sheet": 25,
+        "from": 30.0,
+        "to": 31.5,
+        "clip": "C15",
+        "src": [
+          0.62,
+          4.38
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "wood-crack",
+            "at": 0.3,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 26,
+        "sheet": 26,
+        "from": 31.5,
+        "to": 34.0,
+        "clip": "C16",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "flash",
+        "sfx": [
+          {
+            "id": "arrow-volley",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 27,
+        "sheet": 27,
+        "from": 34.0,
+        "to": 35.5,
+        "clip": "C17",
+        "src": [
+          0.62,
+          4.38
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "silence-ringing",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 28,
+        "sheet": 28,
+        "from": 35.5,
+        "to": 37.5,
+        "clip": "C18",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 29,
+        "sheet": 29,
+        "from": 37.5,
+        "to": 39.5,
+        "clip": "C19",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "bell",
+            "at": 0.2,
+            "level": "soft"
+          }
+        ]
+      }
+    ]
+  },
+  "drop": 9.8,
+  "warnings": []
+}

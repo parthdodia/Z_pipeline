@@ -6,7 +6,7 @@ import { readJsonSafe, exists, dossierRel, ideaRel, finalFor, finalFolders, nich
 import { loadStatus } from "./status.mjs";
 import { spentOn } from "./credits.mjs";
 import { isCine, shotsRel, readShots, panelOf, clipOf, problemsOf, musicEdits, rapStyles } from "./cinematic.mjs";
-import { shotsHash, isRap, SECTIONS, prologueText } from "../../scripts/cinematic/lib.mjs";
+import { shotsHash, isRap, prologueText } from "../../scripts/cinematic/lib.mjs";
 
 const sheetOk = (n, slug) => { const d = readShots(n, slug); return !!d && loadStatus(n, slug)?.gates?.script?.hash === shotsHash(d); };
 const needCredits = (args) => { if (args.confirmCredits !== true || !(Number(args.estimate) > 0)) throw new HttpError(409, "Confirm the credit estimate first."); };
@@ -30,31 +30,49 @@ const SAFE = (doc) => isRap(doc)
   : "Square-safe: faces, hands, weapons and the action inside the middle square of the 9:16 picture. The top fifth is calm (sky, dust, dark) in every shot that carries a text card: the lettering goes there. No text in the picture.";
 const HANDS = "Hands (PRD L11): each hand has five fingers and holds exactly what the clip's \"holds\" says, in the way the thing is really held; each figure wears exactly its \"wear\"; what the text says they drop or lose leaves them in the clip that shows it.";
 
-/** The lyrics as ElevenLabs gets them: the sheet's lines under the style's notes for the singer. */
+/** The lyrics as ElevenLabs gets them: the sheet's lines under one note for the rapper (more notes made it skip lines). */
 function songText(doc, style, from = 1) {
-  const L = doc.lyrics.filter((l) => l.n >= from), out = [];
-  if (from > 1) out.push("[Verse - starts instantly, full beat, hard aggressive rap]", ...L.map((l) => l.text), "", "[One huge final drum hit]");
-  else {
-    for (const s of SECTIONS) out.push(style.sections[s], ...L.filter((l) => l.section === s).map((l) => l.text), "");
-    out.push(style.sections.end);
-  }
-  return out.join("\n");
+  const L = doc.lyrics.filter((l) => l.n >= from).map((l) => l.text);
+  return from > 1 ? ["[Verse - starts instantly, full beat, hard aggressive rap]", ...L, "", "[One huge final drum hit]"].join("\n") : [style.start, ...L, "", style.end].join("\n");
 }
-/** The run that makes a rap take, or the ending of one that skipped its last lines (owner, 2026-12-28; PRD L4, L5). */
+/** The run that makes a rap: the beat first, then the rap on that beat (owner, 2026-12-29; PRD L17). */
+function beatFirstPrompt({ n, slug }, C, doc, id, style) {
+  const music = "node_type \"music\", model_id \"eleven_music_v2_5\", generations_count 1";
+  const beat = { duration_seconds: C.rap.seconds - 2, instrumental: true, lyrics_type: "instrumental" };
+  const rap = { duration_seconds: C.rap.seconds, instrumental: false, lyrics_type: "custom", lyrics: songText(doc, style) };
+  const poll = "Poll mcp__elevenlabs__creative_get_flow_run_status with the flow_id and session_ids, pausing with node ui/tools/studio-tool.mjs wait <poll_after_seconds> between calls, until all_completed or has_failures is true. Do not copy the links anywhere: Studio records them.";
+  return [
+    `Make the rap of the reel "${slug}" with ElevenLabs Music, in two generations: the BEAT first, then the RAP on that beat. ONE of each (owner, 2026-12-28; another only when the owner asks). The pictures are cut to it.`,
+    "Everything is decided: send the prompts and the parameters below exactly as they stand. Change nothing, except where the owner's note for this run asks for it; never change a word of the lyrics (they are approved).",
+    "1. Call mcp__elevenlabs__account_get_usage once. Remaining credits = character_limit minus character_count; if fewer than the estimate below, stop and say so.",
+    `2. The beat. Call mcp__elevenlabs__creative_generate_in_flow ONCE: ${music}, no flow_id, model_parameters ${JSON.stringify(beat)}. Keep the flow_id and the node_id of the result. Never call it again to retry: every call is charged.`,
+    `The beat's prompt:\n${style.beatPrompt}`,
+    `3. ${poll}`,
+    `4. Run node ui/tools/cinematic_tool.mjs save-beat ${slug} <the beat's generation id> ${id}. It saves the beat as beat-N and checks its tempo. If it prints ERROR, stop here and report it: never pay for a rap on a bad beat.`,
+    `5. The rap. Call mcp__elevenlabs__creative_generate_in_flow ONCE more: ${music}, flow_id = the beat's flow_id, connect_from = [the beat's node_id], model_parameters ${JSON.stringify(rap)}. Never without connect_from: the rap must be made on the beat. Never call it again to retry.`,
+    `The rap's prompt:\n${style.rapPrompt}`,
+    `6. ${poll}`,
+    `7. Run node ui/tools/cinematic_tool.mjs save-rap ${slug} <the rap's generation id> ${id} beat-N, with the name step 4 gave.`,
+    "It downloads the take, checks every line of the lyrics against it, adds the build-up and sets the shot times. It can take a minute. Report its OK and WARN lines word for word.",
+    "8. Call mcp__elevenlabs__account_get_usage again.",
+  ].join("\n");
+}
+/** The run that makes a rap, or the ending of one that skipped its last lines (owner, 2026-12-28; PRD L4, L5). */
 function rapPrompt({ n, slug, args }, C) {
   const doc = readShots(n, slug), all = rapStyles(n), id = all.styles[args.style] ? args.style : all.default;
   const old = args.ending ? musicEdits(slug, doc).find((e) => e.tag === args.ending) : null;
-  const style = all.styles[old?.style ?? id] ?? all.styles[id], from = old ? Math.max(2, old.missing[0] - 2) : 1;
-  const seconds = old ? Math.max(12, 4 * (doc.lyrics.length - from + 1)) : C.rap.seconds;
+  if (!old) return beatFirstPrompt({ n, slug }, C, doc, id, all.styles[id]);
+  const style = all.styles[old.style] ?? all.styles[id], from = Math.max(2, old.missing[0] - 2);
+  const seconds = Math.max(12, 4 * (doc.lyrics.length - from + 1));
   const params = { duration_seconds: seconds, instrumental: false, lyrics_type: "custom", lyrics: songText(doc, style, from) };
   return [
-    old ? `Make the missing ending of ${old.tag} for the reel "${slug}" with ElevenLabs Music: one short take of its last lines. Studio joins it to the take.` : `Make the rap of the reel "${slug}" with ElevenLabs Music: ONE take (owner, 2026-12-28; another only when the owner asks). The pictures are cut to it.`,
+    `Make the missing ending of ${old.tag} for the reel "${slug}" with ElevenLabs Music: one short take of its last lines. Studio joins it to the take.`,
     "Everything is decided: send the prompt and the parameters below exactly as they stand. Change nothing, except where the owner's note for this run asks for it; never change a word of the lyrics (they are approved).",
     "1. Call mcp__elevenlabs__account_get_usage once. Remaining credits = character_limit minus character_count; if fewer than the estimate below, stop and say so.",
     `2. Call mcp__elevenlabs__creative_generate_in_flow ONCE: node_type "music", model_id "eleven_music_v2_5", generations_count 1, no flow_id, model_parameters ${JSON.stringify(params)}. Never call it again to retry: every call is charged.`,
-    `The prompt:\n${old ? style.endingPrompt : style.prompt}`,
+    `The prompt:\n${style.endingPrompt}`,
     "3. Poll mcp__elevenlabs__creative_get_flow_run_status with the flow_id and session_ids, pausing with node ui/tools/studio-tool.mjs wait <poll_after_seconds> between calls, until all_completed or has_failures is true. Do not copy the links anywhere: Studio records them.",
-    old ? `4. Run node ui/tools/cinematic_tool.mjs save-ending ${slug} ${old.tag} <generation id>.` : `4. Run node ui/tools/cinematic_tool.mjs save-rap ${slug} <generation id> ${id}.`,
+    `4. Run node ui/tools/cinematic_tool.mjs save-ending ${slug} ${old.tag} <generation id>.`,
     "It downloads the take, checks every line of the lyrics against it, adds the build-up and sets the shot times. It can take a minute. Report its OK and WARN lines word for word.",
     "5. Call mcp__elevenlabs__account_get_usage again.",
   ].join("\n");
@@ -100,7 +118,7 @@ export function cineStage(stage, h) {
     music: {
       label: "Make the music",
       tools: ({ slug, args }) => args?.prologue ? [...BASE, ...ELEVEN("creative_generate_speech"), ...both(`node ui/tools/cinematic_tool.mjs save-prologue ${slug} *`), ...both("node ui/tools/studio-tool.mjs wait *")] : [...BASE, ...ELEVEN("creative_generate_in_flow", "creative_get_model_guide"),
-        ...both(`node ui/tools/cinematic_tool.mjs save-music ${slug} *`), ...both(`node ui/tools/cinematic_tool.mjs save-rap ${slug} *`), ...both(`node ui/tools/cinematic_tool.mjs save-ending ${slug} *`), ...both("node ui/tools/studio-tool.mjs wait *")],
+        ...both(`node ui/tools/cinematic_tool.mjs save-music ${slug} *`), ...both(`node ui/tools/cinematic_tool.mjs save-beat ${slug} *`), ...both(`node ui/tools/cinematic_tool.mjs save-rap ${slug} *`), ...both(`node ui/tools/cinematic_tool.mjs save-ending ${slug} *`), ...both("node ui/tools/studio-tool.mjs wait *")],
       prompt: ({ n, slug, args }) => {
         if (args.prologue) return prologuePrompt({ n, slug }, C(n));
         if (isRap(readShots(n, slug))) return rapPrompt({ n, slug, args }, C(n));
@@ -119,7 +137,7 @@ export function cineStage(stage, h) {
       extra: (_c, args) => [
         "This run is not a skill and has no gate: stop when the takes are saved (or when a step fails). Never choose the music: the owner picks an edit at gate 2.",
         `The owner confirmed an estimate of about ${args.estimate} ElevenLabs credits for this run.`,
-        args.prologue ? "The Summary line says how long the prologue is, when the rap starts, whether every word was heard, and the credits spent (the generation's price)." : isRap(readShots(_c.n, _c.slug)) ? "The Summary line says how long the reel is, which lines of the lyrics are missing (or that all are there), and the credits spent (the generation's price). If lines are missing, say that Studio can make a separate ending; do not make it." : "The Summary line says, for each edit, whether it has a clear drop and a clear breath, and the credits spent (the generations' prices). If no edit has both, say that another take is needed.",
+        args.prologue ? "The Summary line says how long the prologue is, when the rap starts, whether every word was heard, and the credits spent (the generation's price)." : isRap(readShots(_c.n, _c.slug)) ? "The Summary line says how long the reel is, which lines of the lyrics are missing (or that all are there), and the credits spent (the generations' prices). If lines are missing, say that Studio can make a separate ending; do not make it." : "The Summary line says, for each edit, whether it has a clear drop and a clear breath, and the credits spent (the generations' prices). If no edit has both, say that another take is needed.",
       ].join("\n"),
       check: ({ n, slug }, args) => {
         if (!sheetOk(n, slug)) throw new HttpError(409, "Approve the shot sheet first (gate 1): the music is edited to its times.");
@@ -201,7 +219,7 @@ export function cineStage(stage, h) {
       label: "Make kit",
       tools: ({ slug }) => {
         const fin = finalFor(slug);
-        return [...BASE, ...files(`${fin.folder}/upload-details.txt`), ...files(`${fin.folder}/comment-options.json`), ...files("FinalCut/README.md"),
+        return [...BASE, ...both("node scripts/sources/show.mjs *"), ...files(`${fin.folder}/upload-details.txt`), ...files(`${fin.folder}/comment-options.json`), ...files("FinalCut/README.md"),
           ...py("scripts/publish/make_thumbnail.py *"), ...both("node scripts/publish/check_kit.mjs *")];
       },
       prompt: ({ n, slug }) => {
@@ -210,8 +228,10 @@ export function cineStage(stage, h) {
         const example = finalFolders().filter((f) => f.details && f.folder !== fin.folder).at(-1)?.folder ?? null;
         return [
           `Write the upload kit of the reel "${slug}" into ${fin.folder}/ (video ${last.file}). The reel has no script, no narration and no voiced storyboard, so do not run the publish skill; read .claude/skills/publish/SKILL.md for the rules of the texts, the comment options and the thumbnails, and keep them, with these differences:`,
-          `- The story comes from the fact sheet ${dossierRel(n, slug)}; the reel is ${shotsRel(n, slug)}. ${rap ? "The rap tells it in short lines" : "The video tells nothing in words"}, so the texts tell the whole story, in fresh words, for someone who does not know it.`,
-          `- The caption and the YouTube description must say what the reel leaves out: "captionMustSay" and "leftOut" in the shot sheet.`,
+          `- The story comes from the fact sheet ${dossierRel(n, slug)}; the reel is ${shotsRel(n, slug)}. ${rap ? "The rap tells it in short lines" : "The video tells nothing in words"}, so the texts retell what happens in it, in fresh words, for someone who does not know it.`,
+          `- The YouTube description and the Instagram caption carry the same story, word for word, about 150-170 words (niches/cinematic/niche.md, "Descriptions"): a two-sentence opening (what the event is remembered for, then what is overlooked), then short paragraphs that tell the story behind the title question and ANSWER it from the cited verses (who wants what, what is offered, why they choose as they do), then the outcome and a last line that comes back to the question; then the closing quote, the sources, the series line and the hashtags. Open the verses (scripts/sources/show.mjs): never restate the rap line by line. The lore description tells the same at its usual length. Good example: FinalCut/44-karna-vs-arjuna/upload-details.txt.`,
+          `- The comment choice line goes only under PINNED COMMENT and in comment-options.json, never in a description or caption.`,
+          `- Never tell, list or mention what the reel leaves out, changes or hides ("leftOut", "changed" and "captionMustSay" in the shot sheet), whatever the example kit does. Anything the owner should know about that goes in the owner's notes, in one line (owner, 2026-12-29).`,
           ...(rap ? [`- This version is a rap: its lyrics are on screen as captions (the "words" in art/videos/${slug}/music/${rap}.json). The texts must not copy the lyrics.`] : []),
           ...(spoken ? [`- It opens with a spoken prologue: "${spoken}" The hook question may build on it, in other words.`] : []),
           `- Instagram line 1: the hook as a question. The first comment is a two-sided question the story really leaves open.`,

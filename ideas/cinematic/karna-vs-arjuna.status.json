@@ -61,6 +61,9 @@
       "notes": [],
       "approvedAt": "2026-12-28T22:09:25.557Z",
       "hash": "sha1:4c05bcd60903b20bf40772591af8335d0da591bd"
+    },
+    "kit": {
+      "approvedAt": "2026-12-29T07:12:48.546Z"
     }
   },
   "history": [
@@ -178,13 +181,44 @@
       "at": "2026-12-28T22:09:25.558Z",
       "event": "gate 4: preview approved (full)",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-29T06:47:08.864Z",
+      "event": "Claude publish run ok ($1.00), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-29T06:54:47.011Z",
+      "event": "first comment picked: \"Honour or pride: why did Karna refuse the snake's second shot? Which reading?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-29T07:12:48.546Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-29T17:37:16.157Z",
+      "event": "marked uploaded 2026-12-29",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-29T17:37:16.187Z",
+      "event": "cleaned up after upload: 25 files, 321 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
     "music": "b6f416f8-84df-410d-ac50-c0f7799da23c",
-    "art": "0630ddff-77a7-4e3b-b5cb-d2bab200ac53"
+    "art": "0630ddff-77a7-4e3b-b5cb-d2bab200ac53",
+    "publish": "63d29247-83a6-48d8-ae6c-39812a5a1787"
   },
   "credits": {
     "spent": 672
+  },
+  "uploaded": {
+    "date": "2026-12-29",
+    "youtube": "https://youtube.com/shorts/l9QiCROg4L4",
+    "instagram": "https://www.instagram.com/reel/DhiLy9ZTV_d/"
   }
 }

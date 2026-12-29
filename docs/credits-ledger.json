@@ -6699,11 +6699,11 @@
       "niche": null,
       "ref": "balance-checks:2026-12-28",
       "kind": "claude",
-      "amount": 0.1335,
+      "amount": 0.1425,
       "category": "Balance checks",
-      "what": "24 OpenArt balance checks (on start, after jobs, on request)",
+      "what": "25 OpenArt balance checks (on start, after jobs, on request)",
       "source": "Studio OpenArt balance check (Haiku)",
-      "checks": 24
+      "checks": 25
     },
     {
       "date": "2026-12-28",
@@ -6938,6 +6938,155 @@
       "category": "Narration",
       "what": "Prologue narration for the rap reel (Cedric K, eleven_v4)",
       "source": "Chat"
+    },
+    {
+      "date": "2026-12-29",
+      "video": "dice-game",
+      "niche": "cinematic",
+      "ref": "my84x9ns-0ed6a5",
+      "kind": "claude",
+      "amount": 5.81,
+      "category": "Art runs",
+      "what": "Claude: Make the clips dice-game (new run), 191 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-29",
+      "video": "dice-game",
+      "niche": "cinematic",
+      "ref": "my84x9ns-0ed6a5",
+      "kind": "openart",
+      "amount": 630,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "I made all 18 dice-game clips (C1–C18, 630 credits) for gate 3; look first at C14 (a cloth appears on Dussasana mid-clip), C16 (lips move), ; balance 23029 -> 22399",
+      "source": "Studio art run"
+    },
+    {
+      "date": "2026-12-29",
+      "video": null,
+      "niche": null,
+      "ref": "balance-checks:2026-12-29",
+      "kind": "claude",
+      "amount": 0.0872,
+      "category": "Balance checks",
+      "what": "12 OpenArt balance checks (on start, after jobs, on request)",
+      "source": "Studio OpenArt balance check (Haiku)",
+      "checks": 12
+    },
+    {
+      "date": "2026-12-29",
+      "video": "karna-vs-arjuna",
+      "niche": "cinematic",
+      "ref": "my8cb2ly-80e1da",
+      "kind": "claude",
+      "amount": 1,
+      "category": "Upload kits",
+      "what": "Claude: Make kit karna-vs-arjuna (start), 33 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-29",
+      "video": "fish-eye",
+      "niche": "cinematic",
+      "ref": "my91kwbf-715e9f",
+      "kind": "claude",
+      "amount": 1.09,
+      "category": "Lore research",
+      "what": "Claude: Write the fact sheet fish-eye (start), 22 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-29",
+      "video": "dice-game",
+      "niche": "cinematic",
+      "ref": "my91r20c-765782",
+      "kind": "claude",
+      "amount": 1.11,
+      "category": "Upload kits",
+      "what": "Claude: Make kit dice-game (start), 39 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-29",
+      "video": "fish-eye",
+      "niche": "cinematic",
+      "ref": "my91p5l5-12ec4a",
+      "kind": "claude",
+      "amount": 1.3,
+      "category": "Script drafts",
+      "what": "Claude: Write the shot sheet fish-eye (start), 36 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-29",
+      "video": "fish-eye",
+      "niche": "cinematic",
+      "ref": "my9216xi-ed9860",
+      "kind": "claude",
+      "amount": 0.33,
+      "category": "Music (ElevenLabs runs)",
+      "what": "Claude: Make the music fish-eye (new run), 12 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-29",
+      "video": "fish-eye",
+      "niche": "cinematic",
+      "ref": "my9216xi-ed9860",
+      "kind": "elevenlabs",
+      "amount": 0.06,
+      "credits": 345,
+      "category": "Music",
+      "what": "the reel is 28.5 s, with lines 13–18 of the lyrics missing (12 of 18 lines rapped, 21 shots), at a cost of 344.9 ElevenLabs credits for the one take; please lis",
+      "source": "Studio ElevenLabs run"
+    },
+    {
+      "date": "2026-12-29",
+      "video": "fish-eye",
+      "niche": "cinematic",
+      "ref": "eblVYSUNtAQLUefdxyi6",
+      "kind": "elevenlabs",
+      "amount": 0.05,
+      "credits": 300,
+      "category": "Music",
+      "what": "Instrumental war-score beat (beat-1), 40 s",
+      "source": "Chat"
+    },
+    {
+      "date": "2026-12-29",
+      "video": "fish-eye",
+      "niche": "cinematic",
+      "ref": "PTqypLMOh1zDzaj7RZZO",
+      "kind": "elevenlabs",
+      "amount": 0.06,
+      "credits": 315,
+      "category": "Music",
+      "what": "Rap take rap-2 made on beat-1: all 18 lines heard",
+      "source": "Chat"
+    },
+    {
+      "date": "2026-12-29",
+      "video": "fish-eye",
+      "niche": "cinematic",
+      "ref": "my9340yz-827fde",
+      "kind": "claude",
+      "amount": 4.97,
+      "category": "Art runs",
+      "what": "Claude: Paint the boards fish-eye (new run), 114 turns",
+      "source": "Studio Claude run"
+    },
+    {
+      "date": "2026-12-29",
+      "video": "fish-eye",
+      "niche": "cinematic",
+      "ref": "my9340yz-827fde",
+      "kind": "openart",
+      "amount": 90,
+      "plan": "Starter",
+      "category": "Art runs",
+      "what": "Painted fish-eye boards 1-4 (panels C1-C19) for 90 credits; please look first at the bow strings in C8/C11, the bow in C10 and C2 (the C2-to; balance 22399 -> 22309",
+      "source": "Studio art run"
     }
   ]
 }

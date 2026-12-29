@@ -26,6 +26,7 @@ from rap_words import listen  # noqa: E402
 OPENERS = 4      # beats of build-up
 KEEP_GAP = 1.0   # a gap between two lines keeps at least this much, seconds
 CLIP = 5.0       # length of a clip
+LATE = 0.04      # full_grid hears a hit this much early (measured on a click track)
 SFX = os.path.join(ROOT, "renderer", "public", "sfx")
 
 
@@ -50,6 +51,23 @@ def beat_grid(x, bpm, spread=6):
             i = np.round(np.arange(ph, n - 1, p)).astype(int)
             best = max(best, (float(on[i].mean()), float(b), ph / 100))
     return best[1], best[2]
+
+
+def full_grid(x, bpm, spread=6):
+    """beat_grid for an instrumental, on every frequency: heavy off-beat war drums fool the low-drum measurement."""
+    hop, size = SR // 100, 2048
+    fr = np.lib.stride_tricks.sliding_window_view(x.mean(1), size)[::hop]
+    sp = np.log1p(100 * np.abs(np.fft.rfft(fr * np.hanning(size), axis=1)))
+    on = np.maximum(0, np.diff(sp, axis=0)).sum(1)
+    best = (-1, bpm, 0.0)
+    for b in np.arange(bpm - spread, bpm + spread + 0.01, 0.25):
+        p = 6000 / b
+        for ph in np.arange(0, p, 1):
+            i = np.round(np.arange(ph, len(on) - 1, p)).astype(int)
+            best = max(best, (float(on[i].mean()), float(b), ph / 100))
+    p = 60 / best[1]
+    ph = (best[2] + LATE) % p                            # a hit shows up before its frame starts
+    return best[1], 0.0 if p - ph < 0.02 else ph
 
 
 def sec(x, a, b):
@@ -260,7 +278,14 @@ def main():
         heard, words, missing = listen(os.path.join(a.music, f"{a.rap}.mp3"), text, names)
         if not words:
             die("no line of the lyrics was heard in this take")
-        bpm, phase = beat_grid(x, C["bpm"])
+        if doc.get("beat"):  # made on a beat: its drums give the grid (a rap over them can fool the measurement)
+            y = load_audio(os.path.join(a.music, doc["beat"]))
+            bpm, phase = full_grid(y, C["bpm"])
+            took = full_grid(x, C["bpm"])[0]
+            if abs(took - bpm) > 0.6:
+                warn.append(f"the take runs at {took:g} beats a minute, its beat at {bpm:g}: listen whether it kept the beat")
+        else:
+            bpm, phase = beat_grid(x, C["bpm"])
         if abs(bpm - C["bpm"]) > 0.6:
             warn.append(f"the take runs at {bpm:g} beats a minute, not {C['bpm']}")
         gone = [k for k, _ in missing]

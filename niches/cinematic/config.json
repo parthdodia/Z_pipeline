@@ -31,8 +31,8 @@
           44
         ],
         "maxSpeed": 2.5,
-        "seconds": 46,
-        "creditsPerTake": 345,
+        "seconds": 42,
+        "creditsPerTake": 615,
         "endingCredits": 120,
         "prologue": {
           "words": [6, 24],
@@ -151,7 +151,13 @@
       "Mahabharata",
       "{mainCharacter}"
     ],
-    "seriesLine": "The Mahabharata, one deed at a time, cut to music.",
+    "seriesLine": "The Mahabharata, one deed at a time.",
+    "story": {
+      "words": [
+        120,
+        200
+      ]
+    },
     "defaultTime": {
       "tz": "America/New_York",
       "time": "09:00"

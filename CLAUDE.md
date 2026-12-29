@@ -142,9 +142,9 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
 `format.style: "cinematic"`, `format.cinematic.track: "rap"`: 38-44 s, no narration; an ElevenLabs rap tells the story and the
 picture is cut to it (an instrumental with text cards only when I ask). Same five gates, other contents: (1) the **shot sheet**
 `ideas/<niche>/<slug>.shots.json`: 16-18 rhyming lines, each with its verse, and the shots of each line
-(`niches/cinematic/script-guide.md`), (2) six-panel boards and the rap pick; **the rap is made before the boards**, one take
-(another only when I ask), default style `indian` (`rap-styles.json`), (3) clips of 5 s, (4) the preview, full screen only,
-(5) the kit. A rap may open with a spoken **prologue** (owner, 2026-12-28, PRD L15): its words are in the shot sheet, **Record the prologue** makes it,
+(`niches/cinematic/script-guide.md`), (2) six-panel boards and the rap pick; **the rap is made before the boards**, the beat
+first and then the rap on that beat (owner, 2026-12-29), one of each (another only when I ask), default style `epic` (`rap-styles.json`), (3) clips of 5 s, (4) the preview, full screen only,
+(5) the kit, whose descriptions tell the story that answers the title question (owner, 2026-12-29; `niches/cinematic/niche.md` "Descriptions"). A rap may open with a spoken **prologue** (owner, 2026-12-28, PRD L15): its words are in the shot sheet, **Record the prologue** makes it,
 and the rap starts under its last words. The outcome and every change of clothes or armour are always shown. Code: `scripts/cinematic/`
 (`rap_take.py` checks the lyrics and times the shots), `ui/server/cinematic.mjs`, `cinematicRuns.mjs`. The rules on takes,
 joins, holds, voice, captions, labels and retention do not apply to it; facts, battle dress, credits, gates and "never invent"

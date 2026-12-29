@@ -122,7 +122,7 @@ No script, narration or renderer: a reel of 38-44 s cut to a rap that tells the 
 |---|---|---|---|
 | Fact sheet | Fact sheet | `ideas/cinematic/<slug>.sources.md` | - |
 | Shot sheet with the lyrics, a verse for every line (Claude, `scripts/cinematic/check-shots.mjs`) | Shot sheet | `ideas/cinematic/<slug>.shots.json` | **1** |
-| **Make the rap**: one ElevenLabs take (more only when asked), before the boards; checked against the lyrics, the shots timed to it (`rap_take.py`); missing last lines: **Make the ending and join it** | Music and boards | `art/videos/<slug>/music/rap-N.mp3`, `.wav`, `.json` | - |
+| **Make the rap**: the beat first, then one ElevenLabs rap on that beat (more only when asked), before the boards; checked against the lyrics, the shots timed to it (`rap_take.py`); missing last lines: **Make the ending and join it** | Music and boards | `art/videos/<slug>/music/rap-N.mp3`, `.wav`, `.json` | - |
 | Optional prologue: its words on the Shot sheet card (gate 1), then **Record the prologue**, one ElevenLabs take; `scripts/cinematic/prologue.py` adds the drone and drums and times the words, `assemble.py` starts the rap under its last words | Shot sheet; Music and boards | `art/videos/<slug>/voice/prologue-N.mp3`, `.wav`, `.json` | - |
 | Instrumental instead: edited to the shot times (`edit_music.py`) | Music and boards | `take-N.mp3`, `edit-N.wav` | - |
 | Boards: six panels a picture, one panel a clip (`ui/tools/cinematic_tool.mjs save-board`); a slideshow follows by itself | Music and boards | `art/videos/<slug>/boards/`, `panels/C1.png` | **2** (with the music pick) |

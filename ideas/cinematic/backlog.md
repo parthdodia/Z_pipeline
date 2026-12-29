@@ -15,7 +15,7 @@ Karna vs Arjuna (`karna-vs-arjuna`), planned in `docs/prd-cinematic-niche.md` se
 | Ocean churning | Gods and demons pull one snake | Adi Parva, to locate | This telling's order of what rises, not a later Purana's |
 | Cosmic form | Arjuna asks to see everything | Bhishma Parva, to locate | Sacred: dignity first, no monster imagery |
 | Indra heaven | A mortal walks into the city of the gods | Vana Parva, to locate | |
-| Fish eye | One arrow, one target, a whole hall watching | Adi Parva, to locate | How the target is really described |
+| Fish eye → started fish-eye | One arrow, one target, a whole hall watching | Adi Parva, to locate | How the target is really described |
 | Lac house | They wake, and the walls are burning | Adi Parva, to locate | The people who die in the house |
 | Snake sacrifice | Every snake on earth is falling into one fire | Adi Parva, to locate | |
 | Seven days | A king counts down to a snake | Adi Parva, to locate | |

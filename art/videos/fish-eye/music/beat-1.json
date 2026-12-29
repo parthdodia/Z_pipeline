@@ -1,0 +1,18 @@
+{
+  "audio": "beat-1.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 40,
+  "instrumental": true,
+  "style": "epic",
+  "prompt": "Instrumental, no vocals. A dark cinematic epic rap beat made from an ancient Indian war film score, tense like a suspense thriller, exactly 120 bpm, minor key, starting at full rhythm in the first half second with no intro. Huge booming war drums and deep kettledrums in a straight, heavy, marching hip hop groove with a hard backbeat on 2 and 4, a tense ticking pulse, a driving low cello and double bass ostinato, dark low brass swells, dissonant suspense strings, a deep drone, a lone mournful sarangi, restrained sub bass. Threatening and solemn, not a dance or party track. Steady, unbroken groove from start to end with space in the middle for a rapper's voice; the full orchestra gets bigger after 8 seconds, darker and more mournful after 24 seconds, triumphant and tragic for the last 6 seconds, closing on one giant final drum hit. Grand film-score mix.",
+  "made": {
+    "date": "2026-12-29",
+    "via": "ElevenLabs MCP creative_generate_in_flow (chat)",
+    "flowId": "JI6EUp0yKVCfp8HXooll",
+    "generationId": "eblVYSUNtAQLUefdxyi6",
+    "credits": 299.9,
+    "usd": 0.05,
+    "studioJob": "chat-2026-12-29-fish-eye"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-29 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

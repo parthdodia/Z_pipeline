@@ -120,8 +120,8 @@
                 "shots": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2, "description": "fewest and most shots, the four opening shots included" },
                 "lengthSec": { "type": "array", "items": { "type": "number", "minimum": 1 }, "minItems": 2, "maxItems": 2 },
                 "maxSpeed": { "type": "number", "minimum": 1, "maximum": 4, "description": "the fastest a clip may play" },
-                "seconds": { "type": "integer", "minimum": 20, "maximum": 180, "description": "length asked of ElevenLabs" },
-                "creditsPerTake": { "type": "number" },
+                "seconds": { "type": "integer", "minimum": 20, "maximum": 180, "description": "length asked of ElevenLabs for the rap; its beat, made first, is 2 s shorter" },
+                "creditsPerTake": { "type": "number", "description": "the beat and the rap together" },
                 "endingCredits": { "type": "number", "description": "a separate 16 s ending, made only when a take skips its last lines" },
                 "prologue": {
                   "type": "object", "additionalProperties": false, "required": ["words", "overlapSec", "tags", "credits"],
@@ -570,6 +570,11 @@
       "properties": {
         "loreDescription": {
           "type": "boolean"
+        },
+        "story": {
+          "type": "object", "additionalProperties": false, "required": ["words"],
+          "description": "Rap reels (owner, 2026-12-29; docs/prd-cinematic-niche.md L16): the YouTube description and the Instagram caption carry the same story, which answers the title question; words = fewest and most words of it. No comment question and no 'left out' remarks in any description (checked by scripts/publish/check_kit.mjs).",
+          "properties": { "words": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2 } }
         },
         "instagramHook": {
           "type": "boolean"
