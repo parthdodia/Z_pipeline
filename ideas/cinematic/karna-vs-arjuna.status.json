@@ -1,0 +1,190 @@
+{
+  "slug": "karna-vs-arjuna",
+  "niche": "cinematic",
+  "title": "Karna vs Arjuna",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-28T18:54:47.713Z",
+      "hash": "sha1:d09aca7d816a5b09b02373fb106c8000de9da865",
+      "basis": "sha1:e3174f50c4f33097ff3c008010a4f62ae51070f2"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-28T18:55:32.125Z",
+      "files": [
+        "C1.png",
+        "C2.png",
+        "C3.png",
+        "C4-v2.png",
+        "C5-v2.png",
+        "C6.png",
+        "C7.png",
+        "C8.png",
+        "C9.png",
+        "C10.png",
+        "C11.png",
+        "C12.png",
+        "C13.png",
+        "C14.png",
+        "C15.png",
+        "C16.png",
+        "C17.png",
+        "C18.png",
+        "C19.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-28T18:56:14.656Z",
+      "files": [
+        "c1.mp4",
+        "c2.mp4",
+        "c3.mp4",
+        "c4.mp4",
+        "c5.mp4",
+        "c6.mp4",
+        "c7-v2.mp4",
+        "c8.mp4",
+        "c9.mp4",
+        "c10.mp4",
+        "c11.mp4",
+        "c12-v2.mp4",
+        "c13.mp4",
+        "c14.mp4",
+        "c15.mp4",
+        "c16.mp4",
+        "c17.mp4",
+        "c18.mp4",
+        "c19.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-28T22:09:25.557Z",
+      "hash": "sha1:4c05bcd60903b20bf40772591af8335d0da591bd"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-27T00:37:22.413Z",
+      "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:39:38.603Z",
+      "event": "gate 1: shot sheet approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-27T03:42:39.615Z",
+      "event": "Claude music run ok ($0.50), claude-sonnet-5-5; 900 ElevenLabs credits (2 generations)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:42:39.668Z",
+      "event": "music edited to the shot sheet: edit-1.wav (weak drop or breath), edit-2.wav (weak drop or breath)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:53:47.258Z",
+      "event": "Claude art run ok ($2.30), claude-opus-5-5; 0 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T04:21:57.340Z",
+      "event": "Claude art run ok ($0.72), claude-opus-5-5; 0 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T04:30:55.338Z",
+      "event": "Claude art run ok ($2.53), claude-opus-5-5; 72 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T03:03:37.719Z",
+      "event": "cut: music: edit-2.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T03:17:10.604Z",
+      "event": "cut: music: edit-3.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T03:17:33.853Z",
+      "event": "gate 2: 18 panels and edit-3.wav approved (FORCE APPROVED by the owner, overriding: The music you picked has no clear breath.)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T03:24:54.459Z",
+      "event": "gate 2: 18 panels and edit-3.wav approved (FORCE APPROVED by the owner, overriding: The music you picked has no clear breath.)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T03:48:23.350Z",
+      "event": "Claude art run ok ($6.64), claude-opus-5-5; 600 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T03:54:37.485Z",
+      "event": "gate 3: 18 clips approved; rendering the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T14:29:07.169Z",
+      "event": "gate 3: 18 clips approved; rendering the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T15:33:47.004Z",
+      "event": "cut: music: rap-2.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T18:54:47.714Z",
+      "event": "gate 1: shot sheet approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T18:55:16.634Z",
+      "event": "cut: music: rap-4.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T18:55:32.125Z",
+      "event": "gate 2: 19 panels and rap-4.wav approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T18:56:14.656Z",
+      "event": "gate 3: 19 clips approved; rendering the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T19:02:36.316Z",
+      "event": "gate 4: preview approved (full)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T20:03:57.432Z",
+      "event": "cut: music: rap-5.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T21:00:31.135Z",
+      "event": "gate 4: preview approved (full)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T22:09:25.558Z",
+      "event": "gate 4: preview approved (full)",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "music": "b6f416f8-84df-410d-ac50-c0f7799da23c",
+    "art": "0630ddff-77a7-4e3b-b5cb-d2bab200ac53"
+  },
+  "credits": {
+    "spent": 672
+  }
+}

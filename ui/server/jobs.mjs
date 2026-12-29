@@ -85,7 +85,7 @@ const strip = (j) => { const { _spawn, ...x } = j; return x; };
 // at once, and a second voice or depth job waits until MIN_FREE_GB is free. Checks run in parallel as before.
 const MAX_PARALLEL = 3;
 const MIN_FREE_GB = 2;
-const HEAVY = new Set(["preview", "final"]);          // one at a time, globally
+const HEAVY = new Set(["preview", "final", "cine-preview", "cine-final"]);          // one at a time, globally
 const MEMORY = new Set(["voice", "depth"]);           // need free memory when something heavy already runs
 const owner = (j) => j.slug ?? j.niche ?? j.lane;      // one job per video (or niche, for niche-wide jobs)
 

@@ -4,11 +4,6 @@
   "title": "Abhimanyu: The Way In, Not the Way Out",
   "archived": false,
   "gates": {
-    "script": {
-      "approvedAt": "2026-12-23T18:47:38.884Z",
-      "hash": "sha1:4ab15a3b3d9225d37c6485f025cfa5c8a6ed54a8",
-      "basis": "sha1:6da89689b3d23df0b6b8d0fc6a45dce5a9b875a5"
-    },
     "art": {
       "paintings": {
         "scene-1-hook-face.png": "approved",
@@ -71,6 +66,11 @@
         "transition-mace.mp4",
         "transition-vow.mp4"
       ]
+    },
+    "script": {
+      "approvedAt": "2026-12-25T04:14:37.067Z",
+      "hash": "sha1:4ab15a3b3d9225d37c6485f025cfa5c8a6ed54a8",
+      "basis": "sha1:6da89689b3d23df0b6b8d0fc6a45dce5a9b875a5"
     }
   },
   "history": [
@@ -483,6 +483,31 @@
       "at": "2026-12-24T15:19:09.610Z",
       "event": "preview check: still abrupt at 52.47 s (clip-scene-7-camp into clip-scene-1-hook-face) with the longest fade: remake the take that lands there; abrupt change inside a take at 31.67 s: look at that take",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:12:32.225Z",
+      "event": "script narration edited after approval: back to draft; storyboard, voice, preview and kit are out of date",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-25T04:13:39.022Z",
+      "event": "fix my2h6e53-833580 (Script): \"Fix these check-script failures, changing as little as possible:\n- the Send line \"Both armies agreed before the war: car\"; cause: Paragraph 7 said \"armed-warriors against armed-warriors\", so it didn't match the Send line in Notes (\"Both armies agreed before the war: car-warrior against car-warrior.\"). The fact sheet and the Sources section both say \"car-warrior against car-warrior\". Paragraph 5 also said \"Six warriors cover one unarmed boy\". The fact sheet says \"six great car-warriors cover the carless youth\", and it never calls him unarmed.; changed: ideas/mahabharata/abhimanyu-chakravyuha.script.md",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:13:39.038Z",
+      "event": "Claude fix run ok ($0.24), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:14:37.071Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-25T04:16:16.157Z",
+      "event": "fix my2h6e53-833580 (script) undone: ideas/mahabharata/abhimanyu-chakravyuha.script.md put back as they were before it",
+      "by": "owner"
     }
   ],
   "claude": {

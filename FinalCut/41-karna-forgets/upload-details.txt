@@ -1,0 +1,134 @@
+THE LORE SCROLL - VIDEO 41: KARNA'S CURSES (Mahabharata: Curses and Choices)
+Video file: karna-forgets-v1.mp4 (this folder; 1080x1920; 53.8 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- Length is the sum of the voiced storyboard's scene durations (53.8 s), which matches the voice report. The three quick transitions play over the words (mode "over"), so they add no time. I did not open the MP4.
+- Every fact below comes from the approved fact sheet (`karna-forgets.sources.md`), one text only: Vyasa, Mahabharata, tr. Kisari Mohan Ganguli (1896), Project Gutenberg #15474 (Adi Parva 66, Udyoga Parva 62,
+  Karna Parva 90-91, Santi Parva 2, 3 and 5). The fact sheet is one page; I did not open the full passages for this kit, so the retelling stays inside what the sheet says. No later tellings are used, as in the video.
+- THE HONEST FRAMING: there are two curses from two people, and neither is what kills him. The wheel is the Brahmana's curse for the cow (12.2.6); the forgotten weapon is Parashurama's curse for the lie (12.3.7); Arjuna's arrow kills him while the wheel is still sunk (8.91.9, 8.91.15).
+  The text is not consistent: after the weapon escapes his memory Karna still calls on the brahmastra twice in the same fight (8.90.30, 8.91.6), and before the war he says Rama cursed him "so lightly" and that he still has it (5.62.1).
+  The video says only that it leaves his mind at that moment; the lore description adds this as a retelling note. Ganguli's "Rama, son of Jamadagni" is Parashurama (he writes "Rama (Parasurama)" at 1.66.13), not the Rama of the Ramayana.
+- TITLE: the hook as a question, with "Karna" and "Mahabharata" as the niche rule asks (53 characters, the point in the first 39, what a Short shows). It is the script's third title option. Alternatives below; the third matches the thumbnail's angle.
+- THUMBNAILS (retention kit): the vertical one is the video's first frame, painting 1 (Karna's face close, the golden mist rising from his brow, the sinking wheel at the lower left), with the screen hook "TWO CURSES|ONE|*FIGHT*" in the yatra lettering,
+  silver and bronze, and his name under it. The 16:9 one is the same picture and words on the dark panel. Both checked by eye: his face, eyes and the wheel stay clear; the words sit over his shoulder and the dust. No series name on them.
+  I split the hook across three lines because stars go around a whole line (the comma of the screen hook drops out in the lettering).
+- COMMENT CHOICE: "Drona turned him away; Karna lied his way in. Who was right?" Both sides are in the story (fact sheet 3 and 7-8). It is the third line of the Instagram caption, the last line of the YouTube description before its hashtags,
+  and the pinned comment (pin it yourself after uploading, on YouTube and Instagram). Seven options in seven ending styles, each with its fact-sheet lines, are in comment-options.json; pick one in Studio's Upload kit card before approving.
+- SERIES LINE (niche config `publish.seriesLine`): word for word on its own line, last line of the YouTube description before the choice line, and just before the hashtags in the Instagram caption. Never in the title or thumbnail.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll inside), the lore description 8, the YouTube description 3, as the retention kit asks; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule), on all three title lines. Say if you would rather have another.
+- CHANNEL LINE: "| The Lore Scroll" on the title lines as on the other kits.
+- The closing quote is the fact sheet's quote (Santi Parva 12.3.7, Ganguli), Parashurama's curse on Karna, not the video's last line (the video ends mid-sentence to loop into its first line, so that line is not quoted).
+  The video tells that curse in fresh words, unquoted, so the quote is not in the narration.
+- VOICE: the voice report flags words the voice may have said differently from the script: "Parashurama" heard as "Parshurama" (lie scene), "Barshurama" (worm scene) and "Bhashurama" (curse scene), and in the curse scene
+  "Karna" heard as "Gurna" and "Suta" as "sutra". It also flags "land at" heard as "landed" (last-fight scene). Whisper may have misheard rather than the voice misspoken; the report says names were all checked, and I approved nothing.
+  Captions show the script's words either way. Listen to the last-fight, lie, worm and curse scenes before uploading.
+- MUSIC: the ElevenLabs loop `music-eleven-take1-54s-loop` (made by you in Studio on 2026-12-22, Creator plan). Its sidecar has no CC BY `credit`, so there is no credit line.
+  The sidecar's licence note says to confirm ElevenLabs' Music Terms for commercial use before uploading: that check is yours.
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+LORE DESCRIPTION
+==================================================================
+
+Why Did Karna Forget the Brahma Weapon? | Mahabharata
+
+📜 Karna — The Weapon He Forgot | The Lore Scroll
+
+Karna is usually remembered for the chariot wheel the earth took from him in his last duel with Arjuna, as if one curse brought him down. Yet what's often overlooked is that the text gives him two curses, from two different people, for two different acts, and that it is Arjuna's arrow, not either curse, that finally kills him.
+
+THE REFUSAL
+Karna wants the Brahma weapon so he can stand against Arjuna. He asks Drona for it and is turned down: it is for a Brahmana who has kept his vows, or a Kshatriya of severe penance. So he travels to the Mahendra mountains, to Rama, the son of Jamadagni (the Parashurama of the epic; Ganguli writes "Rama (Parasurama)" at 1.66.13), bows his head and says he is a Brahmana of Bhrigu's line. Rama welcomes him and takes him in.
+
+THE COW
+During his stay Karna walks alone on the sea-coast with bow and sword and, without knowing it, kills the Homa cow of a Brahmana who keeps the daily fire rite. He tells the man and begs forgiveness, but the Brahmana is furious. He declares that when Karna faces his enemy the earth will swallow his chariot wheel, and that his enemy will then cut off his head. No gift of cattle, wealth or gems will undo it.
+
+THE WORM
+Pleased with his student, Rama teaches him all of the Brahma weapon, including the words that call it back. One day, weak from fasting, the teacher falls asleep with his head in Karna's lap. A worm bites deep into Karna's thigh. To keep from waking his teacher, Karna holds perfectly still until his blood runs onto Rama and rouses him.
+
+THE SECOND CURSE
+Rama says no Brahmana could endure such pain; this patience is a Kshatriya's. Shaking, Karna admits the truth: he is a Suta, Radha's son, and he lied because he wanted weapons. Rama smiles though he is full of wrath and curses him. Because Karna took the weapon by a lie, it will not stay in his memory when he faces a warrior equal to himself, up to his death.
+
+THE LAST FIGHT
+In the final duel with Arjuna, the unseen Kala tells Karna that the earth is devouring his wheel. In that moment the Brahma weapon escapes his memory and the earth begins to take his left wheel. Karna jumps down, heaves at the sunken wheel with both arms, weeping in anger, and begs Arjuna to wait. Krishna answers by naming Karna's own past deeds. With the wheel still stuck, Arjuna cuts down Karna's standard and then strikes off his head with the Anjalika arrow.
+
+AFTERWARDS
+Narada later lists many causes together: the Brahmana's curse, Rama's curse, Kunti's boon, Indra's trick, Bhishma's slight, Salya's keen speeches and Krishna's policy.
+
+Retelling note: the text is not consistent. After the weapon escapes his memory Karna still calls on the brahmastra twice in the same fight, and before the war he tells the Kurus that Rama cursed him "so lightly" and that he still has it, so this retelling says only that it leaves his memory at that moment. Salya's part in the list is not a curse. This retelling follows Ganguli's translation only; later and folk tellings are left out.
+
+"Since thou hast, from avarice of weapons, behaved here with falsehood, therefore, O wretch, this Brahma weapon shalt not dwell in thy remembrance." (Rama's curse on Karna, Santi Parva 12.3.7, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Adi Parva 66, Udyoga Parva 62, Karna Parva 90-91 and Santi Parva 2, 3 and 5, tr. Kisari Mohan Ganguli (1896, public domain), Project Gutenberg.
+
+#Mahabharata #Karna #Parashurama #Arjuna #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (53 characters; the hook as a question, point in the first 39; the niche rule adds "Mahabharata" and the main character's name)
+Why Did Karna Forget the Brahma Weapon? | Mahabharata
+
+Alternatives
+- Karna Lied to Learn a Weapon, Then Forgot It | Mahabharata   (the script's first title option; 58 characters)
+- Karna: The Weapon He Forgot | Mahabharata   (the script's second title option; 41 characters)
+- Karna: Two Curses, One Fight | Mahabharata   (matches the thumbnail's angle; 42 characters)
+
+DESCRIPTION
+📜 Karna — The Weapon He Forgot | The Lore Scroll
+
+Lore:
+Karna is remembered for the wheel that sank under him at the end, as though one curse did it. Yet what's often overlooked is that the text gives him a second one, from a teacher he had deceived, and both fall due in the same duel with Arjuna.
+
+Refused the Brahma weapon by Drona, Karna goes to Rama on the Mahendra mountains and passes himself off as a Brahmana. On the sea-coast he kills a Brahmana's sacrificial cow without meaning to and is told the earth will one day swallow his wheel. Later, weak from fasting, Rama sleeps against his knee while a worm gnaws his thigh, and Karna will not stir. His blood wakes the sage, who judges that no Brahmana could bear it, hears the truth, and condemns him to forget the weapon when he meets a warrior his equal. At the last fight the wheel sinks, the weapon slips from his memory, and Arjuna's arrow ends him.
+
+"Since thou hast, from avarice of weapons, behaved here with falsehood, therefore, O wretch, this Brahma weapon shalt not dwell in thy remembrance." (Rama's curse on Karna, Santi Parva 12.3.7, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Santi Parva 2-3 and Karna Parva 90-91, tr. Kisari Mohan Ganguli (1896).
+
+One curse. One choice. Kurukshetra was decided long before the war.
+
+Drona turned him away; Karna lied his way in. Who was right?
+
+#Mahabharata #Karna #Parashurama
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Karna, Karna curse, Karna's curses, Parashurama curses Karna, Parashurama, Brahma weapon, Brahmastra, Karna wheel, Karna and Arjuna, Mahabharata, Mahabharata stories, Karna Parva, Vyasa Mahabharata, Hindu mythology, Indian epics, Mahabharata curses and choices, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Drona turned him away; Karna lied his way in. Who was right?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: Mahabharata: Curses and Choices (paste the series line into the playlist description)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+- Publish time: Studio's Publish dialog pre-fills 9:00 ET
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Why did the Brahma weapon slip out of Karna's memory in his last fight with Arjuna?
+
+📜 Karna — The Weapon He Forgot
+
+Drona turned him away; Karna lied his way in. Who was right?
+
+Turned away by Drona, Karna tells Rama, the son of Jamadagni, that he is a Brahmana, and learns the Brahma weapon. On the sea-coast he unknowingly slays the cow of a Brahmana who keeps the daily fire rite, and is cursed: one day the earth will swallow his wheel. When his blood wakes the sleeping Rama, Karna admits he is a Suta, and Rama curses him in turn: the weapon will leave his memory against his equal. Both curses come due in the fight with Arjuna.
+
+"Since thou hast, from avarice of weapons, behaved here with falsehood, therefore, O wretch, this Brahma weapon shalt not dwell in thy remembrance." (Rama's curse on Karna, Santi Parva 12.3.7, tr. Ganguli)
+
+📜 Mahabharata, Santi Parva 2-3 and Karna Parva 90-91 (Ganguli tr.).
+
+One curse. One choice. Kurukshetra was decided long before the war.
+
+#Mahabharata #Karna #Parashurama #Arjuna #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll

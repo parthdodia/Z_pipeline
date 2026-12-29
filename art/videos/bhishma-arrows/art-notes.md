@@ -82,3 +82,37 @@ hindu/bow-black-horn). `wardrobe.make` and `locations.make` are empty: no wardro
 | scene-5-bed-v2.png | `koq3DiMqgm19hfccC2r1` | `E6J7A8fm7WxvBiJj7xXt` | Good. His body is pierced all over and raised on the shafts, with its own shadow on the earth; no separate ring. Soldiers bare-headed or in turbans; banners plain, sun disc, lotus (no eagle). The swans fly to the lower right, not the lower left. |
 | scene-6-breath-v2.png | `MSziDmbRO9uV4ElX2djO` | `vBNYklZ8aW8Qqv7bYr0K` | Good. Shafts lie loose and scattered, 3 still sliding out at his legs, the pillow of shafts under his head, light from the crown, sun at left. 9 mourners, not 10; he rests on the earth (a design choice). |
 | scene-4-arrows-v2.png | `TBqTB23bbjzz9vMYGjNl` | `KJAHPR6bQ6yrGCUKkDFc` | Edit from v1 (`resource:HTgaGvdrlaTh7ubdYNTF`): only Arjuna's face changed, now grim and set; everything else unchanged. |
+- 2026-12-25 clip clip-scene-1-hook-face: https://cdn.openart.ai/openart-ai/production/2026-12/create-video/p6budBkmDGYACOk1o7Qr/job_c0b69fd98b71ea0a50cac0ef5570d0ad_1798170725117_2d27ec14.mp4 — 7.209s, 173 frames, 12.3 MB
+- 2026-12-25 clip clip-scene-2-demand: https://cdn.openart.ai/openart-ai/production/2026-12/create-video/p6budBkmDGYACOk1o7Qr/job_d747668564937f10e9111cf4d5b6b771_1798170742658_532cc812.mp4 — 15.042s, 361 frames, 31.9 MB
+- 2026-12-25 clip clip-scene-4-arrows: https://cdn.openart.ai/openart-ai/production/2026-12/create-video/p6budBkmDGYACOk1o7Qr/job_97b2c09cb729169f54731900274879be_1798170745916_2b5bbc96.mp4 — 15.042s, 361 frames, 31.9 MB
+- 2026-12-25 clip clip-scene-6-breath: https://cdn.openart.ai/openart-ai/production/2026-12/create-video/p6budBkmDGYACOk1o7Qr/job_7d151f2d51027fcb880f3440035558b8_1798171015669_ace0070f.mp4 — 14.375s, 345 frames, 23.8 MB
+- 2026-12-25 clip transition-hook: https://cdn.openart.ai/openart-ai/production/2026-12/create-video/p6budBkmDGYACOk1o7Qr/job_b56e5001f8072700cf5ac7be5532f6ea_1798170987576_8b391f4c.mp4 — 5.042s, 121 frames, 9.6 MB
+- 2026-12-25 clip transition-oath: https://cdn.openart.ai/openart-ai/production/2026-12/create-video/p6budBkmDGYACOk1o7Qr/job_79623747c4ba95404779d0ead56ca934_1798170984085_fd9a2d8e.mp4 — 5.042s, 121 frames, 10.9 MB
+- 2026-12-25 clip transition-sun: https://cdn.openart.ai/openart-ai/production/2026-12/create-video/p6budBkmDGYACOk1o7Qr/job_be191db393a6c68fd02bbac6e402cbe5_1798170992092_f36809e5.mp4 — 5.042s, 121 frames, 10.8 MB
+
+## Takes and quick transitions run (2026-12-24/25, step 2 of 2; owner estimate ~457 credits)
+OpenArt Personal Project / folder bhishma-arrows. Prompts used exactly as written: takes in `prompts/takes.json`,
+transitions in `prompts/transitions.json`. References uploaded once and reused (the three end frames are the
+paintings' own uploads). Quoted 412 credits (takes 50 + 90 + 90 + 85, sheet 22, 3 transition clips 25 each); the
+balance went 1,243 -> 797 = **446 spent** (34 more than quoted, the same kind of surcharge as the paintings run; under the
+457 estimate). Per-job charges were not itemised by OpenArt, so the table gives the quote.
+
+| take | file | history ID | resource | quote | verdict |
+|---|---|---|---|---|---|
+| clip-scene-1-hook-face (7 s, 1 ref) | clips/clip-scene-1-hook-face.mp4 | `iNlPYdo4mx4C0VFfcVPk` | `nncWIhUBZhp3NnfvAN09` | 50 | Opens exactly on painting 1 and pulls back at once; beard, hair, haze and banners move. Flaw: the pull-back ends on a wide view where he reads as sitting up, half-sunk in the earth, arms out, rather than lying raised on the arrows (the shafts under his chest read as short stakes). Usable; judge it on the grid. |
+| clip-scene-2-demand (15 s, 2 refs) | clips/clip-scene-2-demand.mp4 | `IGJFy9HEUHcmH4EuB4kf` | `M1GmH76zh8HkoDRT82pe` | 90 | Good. Arc on the two men, push into Santanu's eye, one continuous move out onto painting 3's pavilion, crane-down on Devavrata with petals falling and the elders and chief reacting. Figures on model. The eye close-up is a plain morph, no cut. |
+| clip-scene-4-arrows (15 s, 2 refs) | clips/clip-scene-4-arrows.mp4 | `heXTzaHzQiz7pchQGI57` | `h1mKCUL2DHpf7bD2g0Ze` | 90 | Good. Low-angle push to his smiling face with arrows streaking past, an arrow-volley wipe, then the overhead bed of arrows with swans' shadows and bowed warriors, still descending at the end. No arrow seen striking. The wipe frame is the one to look at for a pop. |
+| clip-scene-6-breath (14 s, 2 refs, loop) | clips/clip-scene-6-breath.mp4 | `Af37ALvNFwgff2B4iWwJ` | `I2INEAdgClKcYInD4HRl` | 85 | Good, two flags. Opens on painting 6, pushes in on his closed eyes as the light rises, mourners bow, then opens onto the face. The last frame is close to take 1's first frame (face close, eyes open, arrows in the cuirass) but not exact: the framing is a little wider and the head sits a little right of take 1's. Studio's join check will measure it. A soft flare ring spreads around the crown where the light leaves (the prompt allowed only a thin line). Take 1's first frame used as Image 2: `clips/clip-scene-1-hook-face-first.png`. |
+
+Transition sheet: GPT Image 2.5 Flare image2image 4:5 4k medium png, 6 references, history `uq8SkQ9JSU0J2DjD4l0q`
+(resource `A9DfMrXRZPFmEDuReEuN`), quote 22 (as quoted: first quote at 2k was 12, re-quoted at 4k 22). Saved as
+`transitions/sheet-v1.png`, panels `sheet-v1-panel-1..6.png`. All six panels: no figures, no faces, painted look kept.
+Panel 2 has a starburst sun flare and panel 6 a sharply drawn disc.
+
+| transition | panel picked | why | clip history ID | resource | quote | verdict |
+|---|---|---|---|---|---|---|
+| transition-hook | 1 | Fletched shafts standing through bronze scales: the same material as take 1's closing view, so the slide along the shafts is natural. Panel 2 (shaft points in earth) has a starburst sun the style bans. | `NEhRejEHyT3TITtdJ1AS` | `UMA6zBU1GHPqRrEL0qIG` | 25 | Good. Slides along the shafts, drops into glittering river water, rises onto the landing and arrives on painting 2's framing at the end (Santanu hand on chest, the chief's finger up, boats, hut, car). Background movement only. |
+| transition-oath | 3 | Petals filling the frame under the thatch edge open the "petals turn to dust" motion directly. Panel 4 is a quiet place view with no petals thick enough. | `4svwvtM6QLotyQ6ql0Ez` | `ui2PBe45frgZkFsJMh4m` | 25 | Opens on its panel, petals thicken, a full-frame dust wipe, then painting 4's low view. Flag: it arrives at about 3.8 s and then holds nearly still for about 1.2 s (the prompt asked for the last 0.3 s with no hold). |
+| transition-sun | 6 | The sun sinking and first stars are already the motion's own opening; panel 5 (overhead, swan shadows) is the alternative if the owner wants a hand-over from take 4's overhead. | `BiIiKUiZenHBhISqxbqe` | `Omoo8ppSg6oLqS0xlTm6` | 25 | Opens on its panel, the sun sinks, stars appear, grey dawn mist, and the dawn field with the mourners and Bhishma arrives, the light line rising at the end. Flag: at about 2.5 s the mist and the scene are ghosted together, so the middle reads as a dissolve more than a travelling camera. Ends on painting 6's framing. |
+End frames: `transitions/end-hook.png`, `end-oath.png`, `end-sun.png` (copies of the next take's painting).
+Picks are defaults; the owner may change them at gate 3.

@@ -1,4 +1,6 @@
 // API routes and media serving.
+import { cineDetails, saveCut, savePrologue, cutRel, shotsRel } from "./cinematic.mjs";
+import { nicheGuide } from "./nicheGuide.mjs";
 import { createReadStream, statSync, existsSync, readFileSync, openSync, readSync, closeSync } from "node:fs";
 import { pipeline } from "node:stream";
 import { extname } from "node:path";
@@ -119,6 +121,7 @@ function videoDetails(n, slug, live = false) {
   // a video made before its niche's current rules sees the old format and intro/outro (owner, 2026-12-12)
   const cfgV = v.legacy ? legacyView(info.cfg) : info.cfg;
   const st = v.status;
+  const reel = v.cinematic ? cineDetails(n, slug) : null; // a wordless reel (docs/prd-cinematic-niche.md)
   const sc = exists(scriptRel(n, slug)) ? readScript(n, slug) : null;
   const pron = pronunciationsAll(n);   // shared by every niche (owner, 2026-12-19)
   const entryFor = (w) => Object.entries(pron).find(([k]) => k.toLowerCase() === w.toLowerCase())?.[1] ?? null;
@@ -230,7 +233,9 @@ function videoDetails(n, slug, live = false) {
       }),
       report: exists(reportRel(slug)) ? readText(reportRel(slug)) : null,
     } : null,
-    preview: exists(previewRel(slug)) ? {
+    reel,
+    preview: reel ? { path: reel.preview?.path ?? null, mtime: reel.preview?.mtime ?? 0, notes: st.gates.preview?.notes ?? [], mix: null, hasMusic: false, sfx: null }
+    : exists(previewRel(slug)) ? {
       path: previewRel(slug), mtime: mtime(previewRel(slug)), notes: st.gates.preview?.notes ?? [],
       // the music on its own (render.mjs --preview), played with the preview so its level can be set live
       mix: (() => {
@@ -269,11 +274,11 @@ function videoDetails(n, slug, live = false) {
       // ElevenLabs music for every niche (owner, 2026-12-23): what the Make the music button needs
       eleven: { estimate: 1050, voiced: !!voiced, needTake: isEleven(n) && !takeFor(slug).matches },
     },
-    paintingChoices: [...paintings(slug).map((p) => p.path)],
+    paintingChoices: reel ? reel.clips.map((c) => c.panelFile?.path).filter(Boolean) : [...paintings(slug).map((p) => p.path)],
     claude: { sessions: st.claude ?? {}, enabled: getSettings().claudeRuns, credits: getCredits() },
     lastRuns: {
       "check-dossier": last("check-dossier"), "check-script": last("check-script"), validate: last("validate"), voice: last("voice"),
-      preview: last("preview"), final: last("final"), "pron-scan": last("pron-scan"), thumbs: last("thumbs"), depth: last("depth"),
+      preview: last(reel ? "cine-preview" : "preview"), final: last(reel ? "cine-final" : "final"), "pron-scan": last("pron-scan"), thumbs: last("thumbs"), depth: last("depth"),
       joins: last("joins"), "sfx-vary": last("sfx-vary"), seekable: last("seekable"), rules: last("rules"),
     },
     // fix runs from the cards (docs/prd-in-app-fixes.md): what each changed, its escalations, Undo
@@ -415,6 +420,7 @@ export async function handleApi(req, res, url, port) {
       return json(res, 200, { niche: n, cards, backlog: backlogCards, needsYou: needsNow(), running: runningCount() });
     }
     if (a === "video" && b && c) return json(res, 200, videoDetails(b, c, q.get("live") === "1"));
+    if (a === "niches") return json(res, 200, { niches: nicheGuide() }); // Settings > Niches
     if (a === "backlog" && b) {
       if (!listNiches().includes(b)) throw new HttpError(404, "no such niche");
       // title (first heading), topic, series episode and whether work has begun, for the "Create next" list
@@ -424,7 +430,7 @@ export async function handleApi(req, res, url, port) {
         const ep = line(/^-\s*Series:.*?\bepisode\s+(\d+)/im);
         const rank = line(/^-\s*Rank:\s*(\d+)/im);
         return {
-          slug: s, path: ideaRel(b, s), text, hasScript: exists(scriptRel(b, s)), hasSources: exists(dossierRel(b, s)),
+          slug: s, path: ideaRel(b, s), text, hasScript: exists(scriptRel(b, s)) || exists(shotsRel(b, s)), hasSources: exists(dossierRel(b, s)),
           title: line(/^#\s+(.+)$/m), topic: line(/^-\s*Topic:\s*(.+)$/im), episode: ep ? +ep : null, rank: rank ? +rank : null,
           archived: readJsonSafe(`ideas/${b}/${s}.status.json`)?.archived === true,
         };
@@ -450,6 +456,8 @@ export async function handleApi(req, res, url, port) {
     if (a === "music" && b && c === "series") return json(res, 200, await setSeriesTune(b, body));
     if (a === "backlog" && b && c === "discard") return json(res, 200, discardBacklog(b, body));
     if (a === "discard" && b && c) { const r = discardVideo(b, c, body, jobsFor); broadcast("files", { paths: r.moved }); return json(res, 200, r); }
+    if (a === "cut" && b && c) { if (!listNiches().includes(b)) throw new HttpError(404, "no such niche"); const r = saveCut(b, c, body, jobsFor); broadcast("files", { paths: [cutRel(c)] }); return json(res, 200, r); }
+    if (a === "prologue" && b && c) { if (!listNiches().includes(b)) throw new HttpError(404, "no such niche"); const r = savePrologue(b, c, body, jobsFor); broadcast("files", { paths: [shotsRel(b, c)] }); return json(res, 200, r); }
     if (a === "gate" && b && c && d) return json(res, 200, { status: await gate(b, c, d, body, ctx) });
     if (a === "names" && b && c) { const r = editNames(b, c, body); broadcast("files", { paths: [addedRel(b, c)] }); return json(res, 200, r); }
     if (a === "art" && b && c === "aside") return json(res, 200, setAside(b, body));

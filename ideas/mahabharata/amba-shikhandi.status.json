@@ -1,14 +1,106 @@
 {
   "slug": "amba-shikhandi",
   "niche": "mahabharata",
-  "title": "Amba, whose life Bhishma ruined, returns as Shikhandi, and Bhishma ...",
+  "title": "Amba and Sikhandin: The Woman Who Walked Into Fire for Bhishma",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-25T04:00:54.760Z",
+      "hash": "sha1:a88c584463cc0d03d112443a5fcd00e5cfd1927b",
+      "basis": "sha1:0c7db36f65947a70db688f7793eb13f1e4796c1b"
+    }
+  },
   "history": [
     {
       "at": "2026-12-19T21:58:30.228Z",
       "event": "status file created from existing files (backfill)",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-24T21:17:02.196Z",
+      "event": "Claude research run ok ($1.40), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-24T21:17:18.517Z",
+      "event": "fact sheet written and checked; drafting the script",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T03:50:35.107Z",
+      "event": "Claude draft run ok ($0.82), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T03:58:23.430Z",
+      "event": "Claude draft run ok ($0.12), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:00:54.764Z",
+      "event": "gate 1: script approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-25T04:00:55.113Z",
+      "event": "checking Salwa, Amba on the web",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:00:55.315Z",
+      "event": "script approved; building the storyboard plan",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:02:30.303Z",
+      "event": "Claude names run ok ($0.38), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:02:30.458Z",
+      "event": "names approved by default after the web check (change any in Library > Pronunciations): Salwa → SHAAL-vuh (low confidence), Amba → UM-baa (medium confidence)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:10:19.293Z",
+      "event": "Claude storyboard run ok ($1.59), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:10:19.315Z",
+      "event": "storyboard plan built; record the narration with ElevenLabs next (Scene Planning card): the length is measured on the take, and art waits for it",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:27:08.848Z",
+      "event": "Claude narration run ok ($0.31), claude-sonnet-5-5; 350 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:27:08.877Z",
+      "event": "narration recorded: art/videos/amba-shikhandi/voice/narration-cedric-take1.json (55.44 s, 126 words, every word checked); measuring the length",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:27:32.225Z",
+      "event": "length measured: 53.3 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:35:16.581Z",
+      "event": "Claude art run ok ($2.03), claude-opus-5-5; 40 credits spent",
+      "by": "studio"
     }
-  ]
+  ],
+  "claude": {
+    "research": "4f62079b-56fe-4f37-bef3-515230e65463",
+    "draft": "a52195d7-e65e-457d-827f-a7e6ce5a8702",
+    "names": "530a343e-00b9-4059-9c0c-858b23e7570c",
+    "storyboard": "abadf5bd-4d66-4679-a149-9951120148eb",
+    "narration": "0f3472f3-a19c-4979-a639-0d5212b1d4bd",
+    "art": "ae3540da-b728-49b7-b848-da0cc312fc08"
+  },
+  "credits": {
+    "spent": 40
+  }
 }

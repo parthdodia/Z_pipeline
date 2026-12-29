@@ -604,12 +604,21 @@ if (R) {
   const N = notesKeys(sc?.notes);
   const maxSec = (N.long && R.longCut ? R.longCut.maxSec : F.maxSec) + (R.toleranceSec ?? 0);
   const voiced = /\.voiced\.storyboard\.json$/i.test(file);
+  // Force approve (owner, 2026-12-24): the owner may let a video run past its length caps (Studio writes
+  // lengthOverride into the status file); the caps are then warnings, never errors
+  let lengthForced = false;
+  try {
+    const stf = sb.meta?.niche && sb.meta?.slug ? join(ROOT, "ideas", sb.meta.niche, `${sb.meta.slug}.status.json`) : null;
+    lengthForced = !!(stf && existsSync(stf) && JSON.parse(readFileSync(stf, "utf8"))?.lengthOverride);
+  } catch { /* no status file: the caps apply */ }
+  const lenErrors = lengthForced ? warnings : errors;
+  const forcedNote = lengthForced ? " (the owner let this video run long: Force approve)" : "";
   // quick transitions: the narration keeps its cap; the transitions add at most transitionsMaxSec, the whole at most maxTotalSec
   if (transSec) {
-    if (R.transitionsMaxSec != null && transSec > R.transitionsMaxSec + 0.01) errors.push(`quick transitions add ${transSec.toFixed(1)}s; at most ${R.transitionsMaxSec}s`);
-    if (R.maxTotalSec != null && total > R.maxTotalSec + 0.05) (voiced && !planMode ? errors : warnings).push(`the whole video runs ${total.toFixed(1)}s (narration ${(total - transSec).toFixed(1)}s + transitions ${transSec.toFixed(1)}s); at most ${R.maxTotalSec}s: drop a transition`);
+    if (R.transitionsMaxSec != null && transSec > R.transitionsMaxSec + 0.01) lenErrors.push(`quick transitions add ${transSec.toFixed(1)}s; at most ${R.transitionsMaxSec}s${forcedNote}`);
+    if (R.maxTotalSec != null && total > R.maxTotalSec + 0.05) (voiced && !planMode ? lenErrors : warnings).push(`the whole video runs ${total.toFixed(1)}s (narration ${(total - transSec).toFixed(1)}s + transitions ${transSec.toFixed(1)}s); at most ${R.maxTotalSec}s: drop a transition${forcedNote}`);
   }
-  if (total - transSec > maxSec) (voiced && !planMode ? errors : warnings).push(`${transSec ? "the narration" : "total length"} ${(total - transSec).toFixed(1)}s is over ${maxSec}s (${N.long ? "the long cut" : `the 45-55 s target${R.toleranceSec ? ` + ${R.toleranceSec} s tolerance` : ""}`}); trim the script (gate 1) or the pauses`);
+  if (total - transSec > maxSec) (voiced && !planMode ? lenErrors : warnings).push(`${transSec ? "the narration" : "total length"} ${(total - transSec).toFixed(1)}s is over ${maxSec}s (${N.long ? "the long cut" : `the 45-55 s target${R.toleranceSec ? ` + ${R.toleranceSec} s tolerance` : ""}`}); trim the script (gate 1) or the pauses${forcedNote}`);
   const spoken = sb.scenes.filter((s) => !s.clip);
   const first = spoken[0];
   const hooked = sb.scenes.filter((s) => s.visual?.hook);

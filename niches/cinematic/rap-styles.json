@@ -1,0 +1,44 @@
+{
+  "default": "indian",
+  "styles": {
+    "indian": {
+      "label": "Indian (the default)",
+      "lead": "conch-4",
+      "prompt": "Indian epic war rap, desi hip hop from the streets of Mumbai, exactly 120 bpm, dark minor raga, no intro: the rapper and the full beat both start in the first half second. A deep, gritty Indian male rapper with a strong, natural Indian accent, rapping in English with the punchy, percussive cadence of Hindi gully rap, clear diction, every line on the beat, no singing, no ad-libs, no repeated lines and no instrumental gaps. The beat is Indian first: thundering dhol, nagara and dholak grooves with fast tabla rolls, a fierce shehnai riff, plucked sitar and tumbi licks, a crying sarangi, tanpura drone and a conch shell blast at the drop, with deep modern sub bass underneath. Loud and heavy from the first bar, never thinning out behind the vocal, growing even bigger at the drop. A tragic, triumphant finale on the last two lines, closing on one hard, definite final hit. Grand, like an Indian mythological war film; modern, punchy mix, vocal upfront.",
+      "endingPrompt": "The closing section of a dark cinematic war rap, exactly 120 bpm, minor key, no intro: the rapper and the full beat both start in the first half second. A deep, gritty Indian male rapper with a strong, natural Indian accent and the cadence of Hindi gully rap, in English, rapping every line clearly on the beat, two seconds each, no singing, no ad-libs, no repeated lines. Thundering dhol, nagara and dholak with tabla rolls, a fierce shehnai riff, a crying sarangi and deep sub bass. The last two lines are the powerful, tragic climax, then one giant final drum hit that rings out. Modern, punchy mix, vocal upfront.",
+      "sections": {
+        "verse1": "[Verse 1 - starts instantly, no intro, full beat, hard aggressive rap, Indian accent]",
+        "drop": "[Drop - the beat hits harder, the rap carries straight on with no break, full power dhol]",
+        "verse2": "[Verse 2 - dhol keeps driving, sarangi cries, pained, emotional rap]",
+        "finale": "[Finale - full beat, powerful, final]",
+        "end": "[End - one final huge nagara drum hit]"
+      }
+    },
+    "epic": {
+      "label": "Epic war score (suspense, orchestra and war drums)",
+      "lead": "conch-4",
+      "prompt": "Dark cinematic epic war score with a rap over it, like the soundtrack of an ancient Indian war film and a suspense thriller, exactly 120 bpm, minor key, no intro: the rapper and the full score both start in the first half second. A deep, gritty Indian male rapper with a natural Indian accent, rapping in English, tense, commanding and grave, clear diction, every line on the beat, no singing, no ad-libs, no repeated lines and no instrumental gaps. The music is orchestral and ominous: huge, slow, booming war drums and deep kettledrums like an army marching, a tense ticking pulse, a driving low cello and double bass ostinato, dark low brass swells, dissonant suspense strings, a deep drone and a lone mournful sarangi, over a restrained cinematic sub bass. Straight, heavy, marching rhythm, threatening and solemn; not a dance or party track. Suspense tightens through the first verse, then the full orchestra and war drums strike at the drop while the rapper carries straight on without a pause. A tragic, triumphant finale on the last two lines, closing on one giant, definite final drum hit. Grand film-score mix, vocal upfront and clear.",
+      "endingPrompt": "The closing section of a dark cinematic epic war score with a rap over it, like the soundtrack of an ancient Indian war film, exactly 120 bpm, minor key, no intro: the rapper and the full score both start in the first half second. A deep, gritty Indian male rapper with a natural Indian accent, in English, grave and commanding, rapping every line clearly on the beat, two seconds each, no singing, no ad-libs, no repeated lines. Huge booming war drums and kettledrums, a driving low string ostinato, dark brass swells, a mournful sarangi and a deep drone. Straight, heavy, marching rhythm; not a dance track. The last two lines are the powerful, tragic climax, then one giant final drum hit that rings out. Grand film-score mix, vocal upfront.",
+      "sections": {
+        "verse1": "[Verse 1 - starts instantly, no intro, tense suspense strings and war drums, hard menacing rap, Indian accent]",
+        "drop": "[Verse continues with no pause - full orchestra and huge war drums under the rap]",
+        "verse2": "[Verse 2 - war drums keep marching, mournful sarangi, grave, pained rap]",
+        "finale": "[Finale - full orchestra, powerful, tragic, final]",
+        "end": "[End - one final giant war drum hit]"
+      }
+    },
+    "war": {
+      "label": "War rap (American voice, as in rap-4)",
+      "lead": null,
+      "prompt": "Dark cinematic war rap, exactly 120 bpm, minor key, no intro: the rapper and the full beat both start in the first half second. A deep, gritty male rapper with clear diction and a tight, fast flow, rapping every line on the beat with no singing, no ad-libs, no repeated lines and no instrumental gaps. Loud, heavy production from the very first bar: thundering dhol and nagara war drums, huge distorted 808 sub bass, low brass stabs and a fierce shehnai riff, as loud as the vocal and never thinning out behind it, growing even bigger at the drop. Near the end the beat cuts dead for one giant drum hit, then a full-power triumphant and tragic finale on the last two lines, closing on a hard, definite final hit. Modern, punchy hip hop mix.",
+      "endingPrompt": "The closing section of a dark cinematic war rap, exactly 120 bpm, minor key, no intro: the rapper and the full beat both start in the first half second. A deep, gritty male rapper with a tight, fast flow, rapping every line clearly on the beat, two seconds each, no singing, no ad-libs, no repeated lines. Thundering dhol and nagara war drums, huge distorted 808 sub bass, low brass stabs and a fierce shehnai riff. The last two lines are the powerful, tragic climax, then one giant final drum hit that rings out. Modern, punchy mix, vocal upfront.",
+      "sections": {
+        "verse1": "[Verse 1 - starts instantly, no intro, full beat, hard aggressive rap]",
+        "drop": "[Drop - even bigger, full power]",
+        "verse2": "[Verse 2 - drums keep driving, pained, emotional rap]",
+        "finale": "[Beat stops - one huge drum hit]\n\n[Finale - full beat returns, slower, powerful, final]",
+        "end": "[End - one final huge drum hit]"
+      }
+    }
+  }
+}

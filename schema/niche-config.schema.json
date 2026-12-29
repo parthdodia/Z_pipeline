@@ -99,9 +99,74 @@
         "style": {
           "enum": [
             "beats",
-            "story"
+            "story",
+            "cinematic"
           ],
-          "description": "How scripts are written (owner, 2026-12-10). beats (the default): exactly format.beats beats with fixed roles. story: no fixed beats; the true story from the fact sheet told straight, one paragraph per scene, at most maxPaintings (or beats) paragraphs; no spoken comment question or \"you\" beat."
+          "description": "cinematic (owner, 2026-12-26; docs/prd-cinematic-niche.md): no script and no narration; a shot sheet cut to music (format.cinematic). How scripts are written (owner, 2026-12-10). beats (the default): exactly format.beats beats with fixed roles. story: no fixed beats; the true story from the fact sheet told straight, one paragraph per scene, at most maxPaintings (or beats) paragraphs; no spoken comment question or \"you\" beat."
+        },
+        "cinematic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["frame", "bpm", "fps", "targetSec", "scenes", "shots", "maxClips", "cards", "cardWords", "cardMinSec", "breathSec", "credits", "music"],
+          "description": "The numbers of a reel cut to music (format.style cinematic; owner, 2026-12-26; docs/prd-cinematic-niche.md), checked by scripts/cinematic/check-shots.mjs.",
+          "properties": {
+            "track": { "enum": ["rap", "instrumental"], "description": "What a new shot sheet is cut to unless the owner asks otherwise (owner, 2026-12-28; docs/prd-cinematic-niche.md section L)." },
+            "rap": {
+              "type": "object", "additionalProperties": false,
+              "required": ["lines", "shots", "lengthSec", "maxSpeed", "seconds", "creditsPerTake", "endingCredits"],
+              "description": "The numbers of a rap reel (PRD section L). Its styles and prompts: niches/<name>/rap-styles.json.",
+              "properties": {
+                "lines": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2, "description": "fewest and most rapped lines" },
+                "shots": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2, "description": "fewest and most shots, the four opening shots included" },
+                "lengthSec": { "type": "array", "items": { "type": "number", "minimum": 1 }, "minItems": 2, "maxItems": 2 },
+                "maxSpeed": { "type": "number", "minimum": 1, "maximum": 4, "description": "the fastest a clip may play" },
+                "seconds": { "type": "integer", "minimum": 20, "maximum": 180, "description": "length asked of ElevenLabs" },
+                "creditsPerTake": { "type": "number" },
+                "endingCredits": { "type": "number", "description": "a separate 16 s ending, made only when a take skips its last lines" },
+                "prologue": {
+                  "type": "object", "additionalProperties": false, "required": ["words", "overlapSec", "tags", "credits"],
+                  "description": "A short spoken opening before the rap, only when the shot sheet has one (owner, 2026-12-28; PRD L15). Voice: tts.",
+                  "properties": {
+                    "words": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2, "description": "fewest and most words" },
+                    "overlapSec": { "type": "number", "minimum": 0, "maximum": 1.6, "description": "how long the last words run over the rap's 2 s build-up, at most" },
+                    "tags": { "type": "string", "description": "how the voice speaks (eleven_v4 audio tags, never spoken)" },
+                    "credits": { "type": "number", "description": "the estimate for one recording" }
+                  }
+                },
+                "text": {
+                  "type": "object", "additionalProperties": false, "required": ["colour", "highlight"],
+                  "description": "The rapped words on screen (owner, 2026-12-28); without it, the theme's text and captionHighlight colours. A change clears gate 4 of a rap reel: preview and final are made again.",
+                  "properties": {
+                    "colour": { "type": "string" }, "highlight": { "type": "string", "description": "the word being rapped" },
+                    "outline": { "type": "string" }, "outlinePx": { "type": "number", "minimum": 0, "maximum": 12, "description": "at 1080 wide" },
+                    "changed": { "type": "string", "description": "when these last changed (a date, or a date and time): older previews and finals count as out of date" }
+                  }
+                }
+              }
+            },
+            "frame": { "enum": ["full", "square-framed"], "description": "full: 9:16. square-framed: the middle square on a dark frame, the title above and the card below." },
+            "bpm": { "type": "number", "minimum": 60, "maximum": 180, "description": "The music's tempo; every cut sits on a beat (60 / bpm seconds)." },
+            "fps": { "type": "integer", "minimum": 24, "maximum": 60 },
+            "targetSec": { "type": "number", "minimum": 10 },
+            "scenes": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2, "maxItems": 2, "description": "fewest and most story scenes" },
+            "shots": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2, "maxItems": 2, "description": "fewest and most shots on screen" },
+            "maxClips": { "type": "integer", "minimum": 1 },
+            "cards": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2, "maxItems": 2, "description": "fewest and most text cards" },
+            "cardWords": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2, "maxItems": 2, "description": "fewest and most words on a card" },
+            "cardMinSec": { "type": "number", "minimum": 0.5 },
+            "breathSec": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2, "maxItems": 2, "description": "the quiet part without drums, seconds" },
+            "credits": {
+              "type": "object", "additionalProperties": false,
+              "required": ["sheet", "board", "element2video", "image2video", "remakes"],
+              "description": "OpenArt prices used for the estimate (checked 2026-12-26), and how many clip remakes to allow for.",
+              "properties": { "sheet": { "type": "number" }, "board": { "type": "number" }, "element2video": { "type": "number" }, "image2video": { "type": "number" }, "remakes": { "type": "integer" } }
+            },
+            "music": {
+              "type": "object", "additionalProperties": false,
+              "required": ["takes", "seconds", "creditsPerTake"],
+              "properties": { "takes": { "type": "integer", "minimum": 1, "maximum": 4 }, "seconds": { "type": "integer", "minimum": 20, "maximum": 180 }, "creditsPerTake": { "type": "number" } }
+            }
+          }
         },
         "beats": {
           "type": "integer",

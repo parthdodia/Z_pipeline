@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { ForceApprove } from "../../components/force";
 import { media, fmtSec, post } from "../../api";
 import { useLive, useJobsFor } from "../../live";
 import { CopyButton, JobInline, Markdown, nextCls } from "../../components/ui";
@@ -191,6 +192,8 @@ export function PreviewTab({ v, reload, niche, slug }: TabProps) {
             {v.ok.previewOk
               ? <button disabled={!!busy} onClick={() => call("preview", { action: "clear" }, "Preview approval cleared")}>Clear approval</button>
               : <button className={`primary${nextCls(v, "approve-preview")}`} disabled={!!busy || !v.preview.path || stage.state === "stale"} onClick={approve}>{dirty ? `Approve at music level ${level.toFixed(2)}` : "Approve preview"}</button>}
+            {!v.ok.previewOk && v.preview.path && <ForceApprove gate="preview" what="the preview (gate 4)" call={call} busy={busy}
+              extra="It approves this render even if the voice or the preview is out of date; the final can then be rendered. Unsaved music or sound levels are not saved by it." />}
             <button className={`${v.ok.previewOk ? "primary" : ""}${nextCls(v, "render-final")}`} disabled={!v.ok.previewOk || dirty || sfxDirty}
               title={dirty ? "Save or reset the music level first" : v.ok.previewOk ? `Renders the next free -vN into FinalCut; never overwrites${mix ? `. Music at ${mix.level}` : ""}` : "Approve the preview first"}
               onClick={() => run("final", { slug })}>Render final</button>

@@ -80,6 +80,9 @@
       "approvedAt": "2026-12-23T21:17:02.888Z",
       "hash": "sha1:43a2c58660f2e52179fdad6d646fe4f84ce1358f",
       "musicVolume": 0.18
+    },
+    "kit": {
+      "approvedAt": "2026-12-26T23:29:05.557Z"
     }
   },
   "history": [
@@ -342,6 +345,31 @@
       "at": "2026-12-23T21:17:02.890Z",
       "event": "preview approved (music at 0.18)",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-25T03:48:36.111Z",
+      "event": "Claude publish run ok ($0.86), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-26T23:28:46.236Z",
+      "event": "first comment picked: \"Krishna said a falsehood beat the truth here; Arjuna refused the plan. Who was right?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-26T23:29:05.557Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T02:58:04.907Z",
+      "event": "marked uploaded 2026-12-27",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T02:58:04.947Z",
+      "event": "cleaned up after upload: 41 files, 299 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -352,7 +380,8 @@
     "narration": "41de6118-484c-4efd-ac6f-991fae361e45",
     "art": "e94c11e7-c131-4401-9435-8e2193eef715",
     "fill": "bc79b8f9-c6af-48a7-9576-5eec6aa05ec7",
-    "music": "dfef0a23-586d-404b-8c81-cf9224e6dd8b"
+    "music": "dfef0a23-586d-404b-8c81-cf9224e6dd8b",
+    "publish": "7042a7c4-fd23-4aa1-b839-7c28148793e6"
   },
   "credits": {
     "spent": 678
@@ -362,5 +391,10 @@
       "file": "music-eleven-take1-57s-loop.wav",
       "approvedAt": "2026-12-23T19:09:39.863Z"
     }
+  },
+  "uploaded": {
+    "date": "2026-12-27",
+    "youtube": "https://youtube.com/shorts/D6aed6vj7_0",
+    "instagram": "https://www.instagram.com/reel/DhdChXvzRdd/"
   }
 }

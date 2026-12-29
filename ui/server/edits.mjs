@@ -16,6 +16,7 @@ import { loadStatus, saveStatus, updateStatus, blank, event, now, statusRel } fr
 import { evaluate } from "./board.mjs";
 import * as boardMod from "./board.mjs";
 import { enqueue, runAndWait, musicPending } from "./jobs.mjs";
+import { isCine, cineGate, shotsRel } from "./cinematic.mjs";
 import { promptsReady, takesReady, isEleven, takeFor } from "./claude.mjs";
 
 const SCRIPT_SECTIONS = { title: "Title", titles: "Titles", hooks: "Hooks", "chosen hook": "Chosen hook", endings: "Endings", "chosen ending": "Chosen ending", narration: "Narration", quote: "Quote", sources: "Sources", notes: "Notes" };
@@ -664,17 +665,19 @@ export function startPaintStep(job, ctx) {
  * The script drafts itself after the fact sheet (owner, 2026-12-21): a research run that leaves a v3.0 fact sheet
  * starts its check; a passing check on a video with no script yet starts the draft (gate 1 is still the owner's).
  */
+/** A script, or a reel's shot sheet (niche cinematic). */
+const hasScript = (n, slug) => exists(isCine(n) ? shotsRel(n, slug) : scriptRel(n, slug));
 export function draftAfterResearch(job, ctx) {
   const a = job.args ?? {};
   if (job.state !== "ok" || !a.niche || !a.slug) return;
   if (job.command === "claude" && a.stage === "research") {
-    if (!exists(dossierRel(a.niche, a.slug)) || exists(scriptRel(a.niche, a.slug))) return;
+    if (!exists(dossierRel(a.niche, a.slug)) || hasScript(a.niche, a.slug)) return;
     if (!readDossier(a.niche, a.slug)?.factSheet) return; // older lore dossiers keep their own approval
     try { enqueue("check-dossier", { niche: a.niche, slug: a.slug, autoDraft: true }, ctx); } catch (e) { console.error("fact sheet check:", e.message); }
     return;
   }
   if (job.command === "check-dossier" && a.autoDraft) {
-    if (exists(scriptRel(a.niche, a.slug))) return;
+    if (hasScript(a.niche, a.slug)) return;
     try {
       enqueue("claude", { stage: "draft", niche: a.niche, slug: a.slug, mode: "start" }, ctx);
       updateStatus(a.niche, a.slug, (st) => event(st, "fact sheet written and checked; drafting the script", "studio"));
@@ -730,6 +733,7 @@ export function joinsAfterVoice(job, ctx) {
 export function afterAudio(job, ctx) {
   const a = job.args ?? {};
   if (job.command !== "claude" || !["narration", "music"].includes(a.stage) || !a.slug || !a.niche) return;
+  if (isCine(a.niche)) return; // a reel's music is edited and picked in cinematic.mjs
   const since = job.startedAt ? Date.parse(job.startedAt) - 1000 : 0;
   if (a.stage === "narration") {
     const dir = `art/videos/${a.slug}/voice`;
@@ -865,6 +869,28 @@ export async function gate(n, slug, which, body, ctx) {
   const v = evaluate(n, slug, ctx.jobsFor);
   const st = v.status;
   const fail = (msg) => { throw new HttpError(409, msg); };
+  // Force approve (owner, 2026-12-24): the owner's own click approves a gate past the checks that would refuse it
+  // (check-script errors, the length caps, a stale voice or preview, a missing comment pick...). Only the owner's
+  // click sends force; each forced approval is marked forced and names what it overrode in the history.
+  const force = action === "approve" && body?.force === true;
+  const overrode = [];
+  const check = (bad, msg) => { if (!bad) return; if (!force) fail(msg); overrode.push(msg); };
+  const forcedEvent = (text) => force && overrode.length ? `${text} (FORCE APPROVED by the owner, overriding: ${overrode.join("; ")})` : force ? `${text} (force approve: nothing needed overriding)` : text;
+
+  // wordless reels have their own gates; null = an action every video shares (preview notes, the kit)
+  if (isCine(n)) {
+    const r = cineGate(n, slug, which, body, v, { fail, check, force, forcedEvent, enqueue, ctx });
+    if (r) return r;
+  }
+
+  // the length caps (v3.1): the owner lets this video run long, or puts the caps back
+  if (which === "length") {
+    if (action === "clear") { delete st.lengthOverride; event(st, "length override removed: the caps apply again"); return saveStatus(st); }
+    if (action !== "force") fail("unknown length action");
+    st.lengthOverride = { at: now(), by: "owner" };
+    event(st, "FORCE: the owner lets this video run past its length caps (art, voice and render no longer refuse it for length)");
+    return saveStatus(st);
+  }
 
   if (which === "music") {
     st.music ??= {};
@@ -1068,12 +1094,14 @@ export async function gate(n, slug, which, body, ctx) {
     // pre-v3.0 videos: a script written from a long lore dossier is approved against the approved dossier
     if (v.legacy && ds && !ds.factSheet && !(ds.status === "approved" && st.gates.sources?.hash === ds.hash)) fail("Approve the lore dossier first (Lore tab).");
     const job = await runAndWait("check-script", { niche: n, slug });
-    if (job.state !== "ok") fail(`check-script failed: ${job.results.error.join("; ") || job.summary}`);
+    check(job.state !== "ok", `check-script failed: ${job.results?.error?.join("; ") || job.summary}`);
     const sc = readScript(n, slug);
     backup(rel);
     atomicWrite(rel, setSection(sc.md, "status", "approved", "Status"));
-    st.gates.script = { approvedAt: now(), hash: readScript(n, slug).hash, ...(ds ? { basis: ds.hash } : {}) };
-    event(st, v.legacy ? "script approved" : "gate 1: script approved");
+    st.gates.script = { approvedAt: now(), hash: readScript(n, slug).hash, ...(ds ? { basis: ds.hash } : {}), ...(force ? { forced: true } : {}) };
+    // a forced script also lets the video run past its length caps (owner, 2026-12-24)
+    if (force && !st.lengthOverride) { st.lengthOverride = { at: now(), by: "owner (force approve script)" }; overrode.push("the length caps"); }
+    event(st, forcedEvent(v.legacy ? "script approved" : "gate 1: script approved"));
     const saved = saveStatus(st);
     // no gate until the scenes: the names web check and the storyboard plan start now (serial Claude lane).
     // A video made before v3.0 keeps its names gate: its plan starts when every name is approved (startPlanWhenNamesDone).
@@ -1096,12 +1124,12 @@ export async function gate(n, slug, which, body, ctx) {
       event(st, "gate 2 (scenes) approval cleared");
       return saveStatus(st);
     }
-    if (!v.ok.sbOk && exists(sbRel(slug))) fail("The storyboard plan does not match the approved script yet (Scene Planning).");
+    check(!v.ok.sbOk && exists(sbRel(slug)), "The storyboard plan does not match the approved script yet (Scene Planning).");
     const pics = paintings(slug);
-    if (!pics.length) fail("No paintings yet.");
+    if (!pics.length) fail("No paintings yet."); // nothing to approve, even with force
     const plan = planStatus(slug, a);
     const unpainted = (plan?.items ?? []).filter((i) => !i.files.length).map((i) => i.id);
-    if (unpainted.length) fail(`The plan still needs these paintings: ${unpainted.join(", ")}`);
+    check(unpainted.length, `The plan still needs these paintings: ${unpainted.join(", ")}`);
     a.paintings ??= {};
     for (const p of pics) a.paintings[p.file] = "approved";
     // the cast's sheets and wardrobes as they stand (a pre-step inside this gate, not a gate of their own)
@@ -1141,8 +1169,8 @@ export async function gate(n, slug, which, body, ctx) {
       placesReviewed.push(x.ref);
     }
     if (placesReviewed.length) event(st, `location sheets reviewed with the scenes: ${placesReviewed.join(", ")}`);
-    st.gates.scenes = { approvedAt: now(), files: pics.map((p) => p.file) };
-    event(st, `gate 2: scenes approved (${pics.length} paintings)`);
+    st.gates.scenes = { approvedAt: now(), files: pics.map((p) => p.file), ...(force ? { forced: true } : {}) };
+    event(st, forcedEvent(`gate 2: scenes approved (${pics.length} paintings)`));
     const saved = saveStatus(st);
     queueBriefs(n, slug, ctx); // clip briefs for every beat, before the clips
     return saved;
@@ -1159,7 +1187,7 @@ export async function gate(n, slug, which, body, ctx) {
       event(st, "gate 3 (clips) approval cleared");
       return saveStatus(st);
     }
-    if (!v.ok.scenesOk) fail("Approve the scenes first (gate 2).");
+    if (!v.ok.scenesOk) fail(force ? "Force approve the scenes first (gate 2): the clips gate follows it." : "Approve the scenes first (gate 2).");
     const vids = clips(slug);
     a.clips ??= {};
     if (action === "clip") {
@@ -1169,13 +1197,13 @@ export async function gate(n, slug, which, body, ctx) {
       event(st, `gate 3: clip approved: ${file}`);
     } else if (action === "approve") {
       const want = (planStatus(slug, a)?.items ?? []).filter((i) => i.clip && !i.clips.length).map((i) => i.id);
-      if (want.length && vids.length) fail(`These beats have no clip yet: ${want.join(", ")}. Make them, or set the beat's clip aside in the plan.`);
+      check(want.length && vids.length, `These beats have no clip yet: ${want.join(", ")}. Make them, or set the beat's clip aside in the plan.`);
       for (const c of vids) a.clips[c.file] = "approved";
-      event(st, vids.length ? `gate 3: clips approved (${vids.length})` : "gate 3: approved without clips");
+      event(st, forcedEvent(vids.length ? `gate 3: clips approved (${vids.length})` : "gate 3: approved without clips"));
     } else fail("unknown clips action");
     if (vids.every((c) => a.clips[c.file] === "approved")) {
       a.approvedAt = now();
-      st.gates.clips = { approvedAt: a.approvedAt, files: vids.map((c) => c.file) };
+      st.gates.clips = { approvedAt: a.approvedAt, files: vids.map((c) => c.file), ...(force ? { forced: true } : {}) };
     }
     const saved = saveStatus(st);
     if (st.gates.clips) startFill(n, slug, ctx);
@@ -1211,7 +1239,7 @@ export async function gate(n, slug, which, body, ctx) {
       const i = Number(body.index);
       if (!(i >= 0 && i < p.notes.length)) fail("no such note");
       p.notes.splice(i, 1);
-    } else if (action === "clear") { delete p.approvedAt; delete p.hash; event(st, "preview approval cleared"); }
+    } else if (action === "clear") { delete p.approvedAt; delete p.hash; delete p.forced; event(st, "preview approval cleared"); }
     else if (action === "music-level") {
       // not while the voice or a render runs: they read (or write) the voiced storyboard
       if (ctx.jobsFor(slug).running) fail("A job is running for this video; save the level when it is done.");
@@ -1226,13 +1254,15 @@ export async function gate(n, slug, which, body, ctx) {
       else if (what.changed) event(st, what.text);
     }
     else if (action === "approve") {
-      if (!v.ok.voiceOk) fail("The voice run is missing or out of date.");
-      if (!previewCurrent(slug)) fail("Render the preview first (it must match the voiced storyboard).");
+      if (!exists(previewRel(slug)) || !exists(voicedRel(slug))) fail("Render the preview first: there is nothing to approve yet.");
+      check(!v.ok.voiceOk, "The voice run is missing or out of date.");
+      check(!previewCurrent(slug), "Render the preview first (it must match the voiced storyboard).");
       p.approvedAt = now();
+      if (force) p.forced = true; else delete p.forced;
       p.hash = voicedMixHash(slug); // the music level is checked by saving it (which clears this approval)
       const level = readJsonSafe(voicedRel(slug))?.audio?.musicVolume;
       if (level != null) p.musicVolume = level; else delete p.musicVolume;
-      event(st, `preview approved${level != null ? ` (music at ${level})` : ""}`);
+      event(st, forcedEvent(`preview approved${level != null ? ` (music at ${level})` : ""}`));
     } else fail("unknown preview action");
     return saveStatus(st);
   }
@@ -1240,12 +1270,13 @@ export async function gate(n, slug, which, body, ctx) {
   if (which === "kit") {
     if (action === "clear") { delete st.gates.kit; event(st, "kit approval cleared"); return saveStatus(st); }
     const fin = finalFor(slug);
-    if (!fin?.details || fin.thumbs.length < 2) fail("The kit needs upload-details.txt and both thumbnails.");
-    if (!v.ok.finalOk) fail("The final is missing or out of date.");
+    if (!fin?.details) fail("The kit needs upload-details.txt (Make kit first).");
+    check(fin.thumbs.length < 2, "The kit needs both thumbnails.");
+    check(!v.ok.finalOk, "The final is missing or out of date.");
     const co = readCommentOptions(slug);
-    if (co && !co.chosen) fail("Pick the first comment on the Upload kit card first.");
-    st.gates.kit = { approvedAt: now() };
-    event(st, "kit approved");
+    check(co && !co.chosen, "Pick the first comment on the Upload kit card first.");
+    st.gates.kit = { approvedAt: now(), ...(force ? { forced: true } : {}) };
+    event(st, forcedEvent("kit approved"));
     return saveStatus(st);
   }
 
@@ -1482,7 +1513,7 @@ export function cleanAfterUpload(slug) {
   assertSlug(slug);
   let files = 0, bytes = 0;
   const drop = (rel) => { const a = abs(rel); bytes += statSync(a).size; unlinkSync(a); files++; };
-  const outRe = new RegExp(`^${slug.replace(/[-]/g, "\\-")}-(preview(\\.|-music\\.|-sfx\\.)|preview-render\\.log$|final-render\\.log$)`);
+  const outRe = new RegExp(`^${slug.replace(/[-]/g, "\\-")}-(preview(\\.|-music\\.|-sfx\\.|-square\\.)|animatic(-\\d+)?\\.|preview-render\\.log$|final-render\\.log$)`);
   if (existsSync(abs("out"))) for (const f of readdirSync(abs("out"))) if (outRe.test(f) && statSync(abs(`out/${f}`)).isFile()) drop(`out/${f}`);
   const walk = (rel) => {
     if (!existsSync(abs(rel))) return;
@@ -1701,7 +1732,7 @@ export function discardVideo(n, slug, body, jobsFor = () => ({})) {
   const moving = [
     ...pick(`ideas/${n}`, (f) => f.startsWith(`${slug}.`)),
     ...pick("storyboards", (f) => f.startsWith(`${slug}.`)),
-    ...pick("out", (f) => f.startsWith(`${slug}-preview`) || f.startsWith(`.${slug}-`)),
+    ...pick("out", (f) => f.startsWith(`${slug}-preview`) || f.startsWith(`${slug}-animatic`) || f.startsWith(`.${slug}-`)),
     ...[`art/videos/${slug}`, `renderer/public/assets/${slug}`, `archive/renderer-assets/${slug}`, `ui/state/fill-keep/${slug}.json`].filter((p) => exists(p)),
   ];
   if (!moving.length) throw new HttpError(404, "Nothing to discard: no files for this video.");

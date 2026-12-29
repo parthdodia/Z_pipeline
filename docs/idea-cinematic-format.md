@@ -1,5 +1,7 @@
 # Idea (draft): cinematic, no-narration format
 
+Replaced by [prd-cinematic-niche.md](prd-cinematic-niche.md) (2026-12-26); kept for its notes on video models and sound.
+
 Status: **draft idea, not approved, nothing built** (2026-12-17). Discussed only; come back to it later.
 Nothing here changes the pipeline or any niche until the owner approves a PRD.
 

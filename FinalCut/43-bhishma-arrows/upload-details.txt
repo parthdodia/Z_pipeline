@@ -1,0 +1,134 @@
+THE LORE SCROLL - VIDEO 43: BHISHMA'S BED OF ARROWS (Mahabharata: Curses and Choices)
+Video file: bhishma-arrows-v1.mp4 (this folder; 1080x1920; 51.6 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- Length is the sum of the voiced storyboard's six scene durations (51.6 s), which matches the voice report. I did not open the MP4.
+- Every fact below comes from the approved fact sheet (`bhishma-arrows.sources.md`), one text only: Vyasa, Mahabharata, tr. Kisari Mohan Ganguli (1883-1896), Project Gutenberg #15474 (Adi Parva 100, Bhishma Parva 120-122,
+  Santi Parva 51-52, Anusasana Parva 167-168). The fact sheet is one page; I did not open the full passages for this kit, so the retelling stays inside what the sheet says. No later tellings are used, as in the video.
+- THE HONEST FRAMING: the text ties the boon to the vow, never the vow to the war ("the vow that caused everything" is not stated), so neither description says it. The Adi Parva gives one boon (death at will); in the Bhishma Parva
+  Bhishma himself recalls two (he could not be slain in battle, and his death depended on his choice). The lore description says so in its retelling note. Ganguli never writes "Uttarayana", only "northern solstice" and "northward course".
+- TITLE: the hook as a question, with "Bhishma" and "Mahabharata" as the niche rule asks (56 characters, the point in the first 40, what a Short shows). It is the script's third title option with "a" changed to "his", so the lore
+  description's first line does not repeat the narration's "on a bed of arrows" (the kit check refuses 5 shared words). Alternatives below; the third matches the thumbnail's angle.
+- THUMBNAILS (retention kit): the vertical one is the video's first frame, painting 1 (Bhishma's face close, looking up, the arrows standing in his armour), with the screen hook "DEATH WAITED|FOR HIS|*WORD*" in the yatra lettering,
+  silver and bronze, and his name under it. The 16:9 one is the same picture and words on the dark panel. Both checked by eye: his face and eyes stay clear in the upper half; the words sit over his chest and the arrow shafts, below his beard.
+  I split the hook across three lines because stars go around a whole line. No series name on them.
+- COMMENT CHOICE: "Would you have given up the throne for your father, as Devavrata did?" Both sides are in the story (fact sheet 4, 10, 12). It is the third line of the Instagram caption, the last line of the YouTube description before its hashtags,
+  and the pinned comment (pin it yourself after uploading, on YouTube and Instagram). Seven options in six ending styles, each with its fact-sheet lines, are in comment-options.json; pick one in Studio's Upload kit card before approving.
+- SERIES LINE (niche config `publish.seriesLine`): word for word on its own line, last line of the YouTube description before the choice line, and just before the hashtags in the Instagram caption. Never in the title or thumbnail.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll inside), the lore description 7, the YouTube description 3, as the retention kit asks; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 (the niche brief sets no emoji rule), on all three title lines. Say if you would rather have another.
+- CHANNEL LINE: "| The Lore Scroll" on the title lines as on the other kits.
+- The closing quote is the fact sheet's quote (Adi Parva 1.100.26, Ganguli), Santanu's boon. The video does not quote it (it tells the boon in one line, "His father gave him the hour"), and its last line runs on into the first
+  to loop, so that line is not quoted. I did not re-check the quote against the library; the fact sheet carries it.
+- VOICE: the voice report flags words the voice may have said differently from the script: "Bhishma" heard as "Bhisma" (hook scene) and "Pishma," (oath scene), "Santanu" as "something who" (demand scene), "Devavrata" as "Devavrada" (oath scene),
+  "Sikhandin" as "sickened and" (arrows scene), and "life-breath" as "life breath" (last scene; punctuation only). Whisper may have misheard rather than the voice misspoken; the report says names were all checked, and I approved nothing.
+  Captions show the script's words either way. Listen to the hook, demand, oath and arrows scenes before uploading.
+- MUSIC: the ElevenLabs loop `music-eleven-take1-52s-loop` (made in Studio on 2026-12-24, Creator plan). Its sidecar has no CC BY `credit`, so there is no credit line.
+  The sidecar's licence note says to confirm ElevenLabs' Music Terms for commercial use before uploading: that check is yours.
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+LORE DESCRIPTION
+==================================================================
+
+Why Did Bhishma Wait on His Bed of Arrows? | Mahabharata
+
+📜 Bhishma — The Man Who Chose His Death | The Lore Scroll
+
+Bhishma is remembered for the arrows: the old warrior pierced on the field who picks the hour of his own death, as though the boon were the whole story. Yet what's often overlooked is how far back it reaches. The text gives it as a reward for a vow made for his father, long before the war, and it never says that vow caused the war.
+
+THE CHIEF'S CONDITION
+King Santanu longs for Satyavati, a woman of celestial form, beauty and fragrance, the daughter of a fisherman chief who rows passengers across the river. The chief will have it only one way: her son must be made king, and no one else. Santanu will not grant it. He goes home grieving, pale and emaciated.
+
+THE SON WHO WENT
+His son Devavrata learns the cause from an old minister and goes himself, with aged Kshatriya chiefs, to ask the chief for Satyavati on his father's behalf. Before the assembled chiefs he promises that her son shall be king. The chief still doubts the children Devavrata may have, so Devavrata answers that he has already renounced the throne and, from this day, takes the vow of Brahmacharya: if he dies without a son, he will still reach heaven. The gods and Apsaras rain flowers on his head and name him Bhishma, "the terrible"; the kings repeat it, and the chief's hair stands on end with glee. Santanu, gratified, grants his son the boon of death at will.
+
+THE TENTH DAY
+In the war, on the tenth day of battle, Bhishma declares that this is the proper hour to wish for his death. Sikhandin, Drupada's son, strikes him with nine arrows that reach his chest but scarcely pain him. Then Arjuna, with Sikhandin set before him, cuts off all his bows and pierces him. Smiling, Bhishma tells Dussasana that the arrows cutting through his mail are Arjuna's, not Sikhandin's.
+
+THE FALL
+With not two fingers' breadth of his body unpierced, he falls from his chariot a little before sunset, his head to the east. The arrows hold him up: his body never touches the ground. He sees the sun still on its southern course and refuses to release his life; to the swan-shaped Rishis he says he will keep it until the northern course begins, by his father's boon.
+
+THE PILLOW AND THE WAIT
+The kings bring soft pillows; he laughs and refuses them. Arjuna props his head on three arrows from the Gandiva, and Bhishma says he will sleep on this bed until the sun turns north. Krishna asks him to speak on duty to the grieving Yudhishthira and frees him of pain.
+
+THE LEAVE-TAKING
+When eight and fifty nights have passed, in the month of Magha with the sun turned north, Yudhishthira comes at the hour with Bhishma's sacred fires, and Krishna gives him leave to die. Bhishma takes his leave, his body becomes free of arrows, and his life-breath departs through the crown of the head.
+
+Retelling note: the Adi Parva gives one boon from Santanu (death at will); in the Bhishma Parva Bhishma himself recalls two (he could not be slain in battle, and his death depended on his choice). The text ties the boon to the vow, never the vow to the war. Ganguli never writes "Uttarayana", only "northern solstice" and "northward course". This retelling follows Ganguli's translation only; later and folk tellings are left out.
+
+"Death shall never come to thee as long as thou desirest to live." (Santanu's boon to Bhishma, Adi Parva 1.100.26, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Adi Parva 100, Bhishma Parva 120-122, Santi Parva 51-52 and Anusasana Parva 167-168, tr. Kisari Mohan Ganguli (1883-1896, public domain), Project Gutenberg.
+
+#Mahabharata #Bhishma #Arjuna #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (56 characters; the hook as a question, point in the first 40; the niche rule adds "Mahabharata" and the main character's name)
+Why Did Bhishma Wait on His Bed of Arrows? | Mahabharata
+
+Alternatives
+- Bhishma Could Choose the Day He Died | Mahabharata   (the hook candidate, shortened; 50 characters)
+- Bhishma: The Man Who Held Off Death on a Bed of Arrows | Mahabharata   (the script's second title option; 68 characters, over the Short's comfortable length)
+- Bhishma: Death Waited for His Word | Mahabharata   (matches the thumbnail's angle; 48 characters)
+
+DESCRIPTION
+📜 Bhishma — The Man Who Chose His Death | The Lore Scroll
+
+Lore:
+Bhishma is remembered as the old warrior who lay pierced after the tenth day of the war and named his own hour to die, as if the boon explained it all. Yet what's often overlooked is that the text ties that boon to a promise made years earlier for his father's sake, and never ties the promise to the war.
+
+A fisherman chief will accept no king but Satyavati's son, so Santanu turns away heartsick, and the matter is taken up by Devavrata, who goes to the chief in person. Before the assembled chiefs he renounces the throne and vows Brahmacharya; the gods name him Bhishma, "the terrible", and Santanu grants him death at will. In the war Bhishma declares the hour right, smiles at Arjuna's arrows, and tells Dussasana whose they are. Held off the ground by the arrows, he refuses to release his life while the sun keeps its southern course, and he waits fifty-eight nights for the turn northward.
+
+"Death shall never come to thee as long as thou desirest to live." (Santanu's boon to Bhishma, Adi Parva 1.100.26, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Adi Parva 100, Bhishma Parva 120-122 and Anusasana Parva 167-168, tr. Kisari Mohan Ganguli (1883-1896).
+
+One curse. One choice. Kurukshetra was decided long before the war.
+
+Would you have given up the throne for your father, as Devavrata did?
+
+#Mahabharata #Bhishma #Arjuna
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Bhishma, Bhishma bed of arrows, Bhishma vow, Bhishma boon, Bhishma Pitamaha, Bhishma and Arjuna, Bhishma and Sikhandin, Devavrata, Santanu, Mahabharata, Mahabharata stories, Bhishma Parva, Vyasa Mahabharata, Hindu mythology, Indian epics, Mahabharata curses and choices, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Would you have given up the throne for your father, as Devavrata did?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. It is aimed at
+  realistic-looking content; this video is clearly painted, but the decision is yours.
+- Category: Education (or Film & Animation)
+- Language: English
+- Playlist: Mahabharata: Curses and Choices (paste the series line into the playlist description)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+- Publish time: Studio's Publish dialog pre-fills 9:00 ET
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+If death could come only at his command, why did Bhishma lie pierced for 58 nights?
+
+📜 Bhishma — The Man Who Chose His Death
+
+Would you have given up the throne for your father, as Devavrata did?
+
+A fisherman chief insists that no one but his daughter's son be king, so Santanu's son Devavrata renounces the throne and takes the vow of Brahmacharya. The gods name him Bhishma, "the terrible", and his father rewards him with the boon of death at will. When the tenth day of the war comes, Bhishma names the hour for his death, and Arjuna, with Sikhandin set before him, brings him down. The arrows hold him off the ground. He refuses to release his life while the sun keeps its southern course, and once it has turned north, fifty-eight nights later, his life-breath departs through the crown of the head.
+
+"Death shall never come to thee as long as thou desirest to live." (Santanu's boon to Bhishma, Adi Parva 1.100.26, tr. Ganguli)
+
+📜 Mahabharata, Adi Parva 100, Bhishma Parva 120-122 and Anusasana Parva 167-168 (Ganguli tr.).
+
+One curse. One choice. Kurukshetra was decided long before the war.
+
+#Mahabharata #Bhishma #Arjuna #HinduMythology #IndianMythology #EpicMythology #BedOfArrows #TheLoreScroll

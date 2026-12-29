@@ -1,5 +1,9 @@
 {
   "words": {
+    "Amba": {
+      "say": "UM-baa",
+      "status": "approved"
+    },
     "Arjuna": {
       "say": "UR-jun",
       "status": "approved"
@@ -73,6 +77,10 @@
     },
     "Parashurama": {
       "say": "pur-shoo-RAAM",
+      "status": "approved"
+    },
+    "Salwa": {
+      "say": "SHAAL-vuh",
       "status": "approved"
     },
     "Sikhandin": {

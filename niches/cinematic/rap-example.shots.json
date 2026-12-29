@@ -1,0 +1,996 @@
+{
+  "version": 2,
+  "slug": "karna-vs-arjuna",
+  "niche": "cinematic",
+  "title": "Karna vs Arjuna",
+  "mainCharacter": "Karna",
+  "storyLine": "Karna's one great arrow misses by a hand's breadth, and then the earth itself turns against him.",
+  "bpm": 120,
+  "track": "rap",
+  "style": "indian",
+  "scenes": [
+    {
+      "id": 1,
+      "title": "The aim"
+    },
+    {
+      "id": 2,
+      "title": "The storm of arrows"
+    },
+    {
+      "id": 3,
+      "title": "The snake arrow"
+    },
+    {
+      "id": 4,
+      "title": "Arjuna answers"
+    },
+    {
+      "id": 5,
+      "title": "The wheel"
+    },
+    {
+      "id": 6,
+      "title": "The last arrow"
+    },
+    {
+      "id": 7,
+      "title": "The light"
+    }
+  ],
+  "lyrics": [
+    {
+      "n": 1,
+      "text": "Karna won't aim twice, he's got death on the tip,",
+      "section": "verse1",
+      "facts": [
+        "S1 8.90.8",
+        "S1 8.90.7"
+      ]
+    },
+    {
+      "n": 2,
+      "text": "Snake on the arrow and fire in its grip.",
+      "section": "verse1",
+      "facts": [
+        "S1 8.90.7"
+      ]
+    },
+    {
+      "n": 3,
+      "text": "Chariots charge and the dust starts to climb,",
+      "section": "verse1",
+      "facts": [
+        "S1 8.90.3"
+      ]
+    },
+    {
+      "n": 4,
+      "text": "Arrow on arrow on arrow, no time.",
+      "section": "verse1",
+      "facts": [
+        "S1 8.90.3"
+      ]
+    },
+    {
+      "n": 5,
+      "text": "Karna won't aim again, so he lets the thing fly,",
+      "section": "drop",
+      "facts": [
+        "S1 8.90.8"
+      ]
+    },
+    {
+      "n": 6,
+      "text": "It burns a straight line down the middle of sky.",
+      "section": "drop",
+      "facts": [
+        "S1 8.90.9"
+      ]
+    },
+    {
+      "n": 7,
+      "text": "Krishna bears down and the car starts to sink,",
+      "section": "drop",
+      "facts": [
+        "S1 8.90.10"
+      ]
+    },
+    {
+      "n": 8,
+      "text": "White horses kneeling as quick as a blink.",
+      "section": "drop",
+      "facts": [
+        "S1 8.90.10"
+      ]
+    },
+    {
+      "n": 9,
+      "text": "It shatters the crown but it misses the head,",
+      "section": "drop",
+      "facts": [
+        "S1 8.90.13",
+        "S1 8.90.15"
+      ]
+    },
+    {
+      "n": 10,
+      "text": "Arjuna ties up his hair in white thread.",
+      "section": "drop",
+      "facts": [
+        "S1 8.90.14"
+      ]
+    },
+    {
+      "n": 11,
+      "text": "The snake doubles back and six arrows cut through,",
+      "section": "drop",
+      "facts": [
+        "S1 8.90.18",
+        "S1 8.90.19"
+      ]
+    },
+    {
+      "n": 12,
+      "text": "Now Karna's gold armour is breaking up too.",
+      "section": "drop",
+      "facts": [
+        "S1 8.90.21"
+      ]
+    },
+    {
+      "n": 13,
+      "text": "The earth takes his wheel and it won't let it go,",
+      "section": "verse2",
+      "facts": [
+        "S1 8.90.27"
+      ]
+    },
+    {
+      "n": 14,
+      "text": "He heaves with both arms and the tears start to flow.",
+      "section": "verse2",
+      "facts": [
+        "S1 8.90.33",
+        "S1 8.90.34"
+      ]
+    },
+    {
+      "n": 15,
+      "text": "Arjuna draws, and it's bright as the sun,",
+      "section": "verse2",
+      "facts": [
+        "S1 8.91.12",
+        "S1 8.91.13"
+      ]
+    },
+    {
+      "n": 16,
+      "text": "The wheel hasn't moved, and he looses just one.",
+      "section": "verse2",
+      "facts": [
+        "S1 8.91.9",
+        "S1 8.91.14"
+      ]
+    },
+    {
+      "n": 17,
+      "text": "Karna has fallen, his battle is done,",
+      "section": "finale",
+      "facts": [
+        "S1 8.91.15"
+      ]
+    },
+    {
+      "n": 18,
+      "text": "His light leaves the field and it enters the sun.",
+      "section": "finale",
+      "facts": [
+        "S1 8.91.17"
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "id": "C1",
+      "mode": "element2video",
+      "figures": [
+        "Karna"
+      ],
+      "wear": [
+        "Karna: gold head-gear, earrings, bright gold armour"
+      ],
+      "action": "Karna holds a blazing snake-mouthed arrow at full draw, string at his ear, trembling with strain, embers streaming off the arrowhead; then he releases it.",
+      "board": 1,
+      "panel": 1,
+      "holds": [
+        "Karna: the bow in his left hand, the snake-mouthed arrow on the string"
+      ],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C2",
+      "mode": "element2video",
+      "figures": [
+        "Arjuna",
+        "Krishna"
+      ],
+      "wear": [
+        "Arjuna: gold gem-set diadem, bronze armour, the bow Gandiva",
+        "Krishna: charioteer, peacock feather (design choice)",
+        "four white horses in gold trappings"
+      ],
+      "action": "Seen over a blazing arrowhead in the near foreground: Arjuna stands on his chariot far away, banner snapping, horses stamping; the camera slides slowly along the arrow.",
+      "board": 1,
+      "panel": 2,
+      "holds": [
+        "Arjuna: the bow Gandiva",
+        "Krishna: the reins"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C3",
+      "mode": "image2video",
+      "figures": [
+        "Karna",
+        "Arjuna"
+      ],
+      "wear": [
+        "Karna: gold head-gear, earrings, bright gold armour",
+        "Arjuna: gold gem-set diadem, bronze armour, the bow Gandiva",
+        "four white horses in gold trappings"
+      ],
+      "action": "Two Indian war chariots thunder toward each other low across the plain, wheels throwing dust; in the last second dust fills the whole frame.",
+      "board": 1,
+      "panel": 3,
+      "holds": [
+        "Karna and Arjuna: their bows"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C4",
+      "mode": "element2video",
+      "figures": [
+        "Karna"
+      ],
+      "wear": [
+        "Karna: gold head-gear, earrings, bright gold armour"
+      ],
+      "action": "Karna shoots arrow after arrow from left to right, drawing and loosing without a pause, chariot rocking under him.",
+      "board": 1,
+      "panel": 4,
+      "holds": [
+        "Karna: the bow in his left hand, arrows drawn with his right"
+      ],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C5",
+      "mode": "element2video",
+      "figures": [
+        "Arjuna"
+      ],
+      "wear": [
+        "Arjuna: bronze arm guards, the bow Gandiva; his head stays out of frame"
+      ],
+      "action": "Close on Arjuna's hands, arms and bow, his head out of frame: he draws and looses arrow after arrow from right to left without a pause.",
+      "board": 1,
+      "panel": 5,
+      "holds": [
+        "Arjuna: the bow Gandiva, arrows drawn one after another"
+      ],
+      "direction": "right-to-left"
+    },
+    {
+      "id": "C6",
+      "mode": "image2video",
+      "figures": [
+        "Karna",
+        "Arjuna"
+      ],
+      "wear": [
+        "two small distant figures on their chariots"
+      ],
+      "action": "Thousands of arrows close over the sky like a net and the daylight goes out; far below, two small archers lower their bows and face each other in the dark.",
+      "board": 1,
+      "panel": 6,
+      "holds": [
+        "both: their bows, lowered"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C7",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "action": "The camera rides just behind a burning snake-mouthed arrow as it draws a line of fire across a dark sky toward a tiny golden glint.",
+      "board": 2,
+      "panel": 1,
+      "holds": [],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C8",
+      "mode": "element2video",
+      "figures": [
+        "Krishna"
+      ],
+      "wear": [
+        "Krishna: charioteer, peacock feather (design choice)",
+        "four white horses in gold trappings"
+      ],
+      "action": "Krishna drives both feet down on the chariot floor; the chariot sinks into the earth and the white horses fold their knees to the ground.",
+      "board": 2,
+      "panel": 2,
+      "holds": [
+        "Krishna: the reins; his feet press the floor"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C9",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "action": "A burning arrow strikes a gold gem-set diadem and only the diadem: it bursts into gold pieces and gems, flying toward the camera like a falling sun.",
+      "board": 2,
+      "panel": 3,
+      "holds": [],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C10",
+      "mode": "element2video",
+      "figures": [
+        "Arjuna"
+      ],
+      "wear": [
+        "Arjuna: white cloth bound on his hair, no diadem, bronze armour, the bow Gandiva"
+      ],
+      "action": "Arjuna winds a white cloth around his hair and ties it, calm and unmoved, his chariot still around him; then he lets his hands fall and looks straight ahead. In the last second the loose white end of the cloth sweeps over the whole frame.",
+      "board": 2,
+      "panel": 4,
+      "holds": [
+        "Arjuna: the white cloth, in both hands; the bow stays beside him"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C11",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "action": "A serpent of fire slants down the sky toward the camera; six arrows cut it into falling streamers of sparks.",
+      "board": 2,
+      "panel": 5,
+      "holds": [],
+      "direction": "right-to-left"
+    },
+    {
+      "id": "C12",
+      "mode": "element2video",
+      "figures": [
+        "Karna"
+      ],
+      "wear": [
+        "Karna: his gold head-gear and armour breaking away"
+      ],
+      "action": "Karna's gold head-gear and armour break away in bright pieces under a storm of arrows; he sways, his fingers loosen and the bow slides from his hand.",
+      "board": 2,
+      "panel": 6,
+      "holds": [
+        "Karna: the bow, until his fingers open and it slides away"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C13",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "action": "The left wheel of an Indian war chariot sinks slowly into cracked earth, spokes turning a last quarter turn, dust running into the crack.",
+      "board": 3,
+      "panel": 1,
+      "holds": [],
+      "direction": "none"
+    },
+    {
+      "id": "C14",
+      "mode": "element2video",
+      "figures": [
+        "Karna"
+      ],
+      "wear": [
+        "Karna: bareheaded, no earrings, no armour, dark dhoti and shoulder cloth"
+      ],
+      "action": "Karna stands on the ground and heaves at the sunken chariot wheel with both arms, both hands stay on the rim the whole time; then, still holding it, he looks up.",
+      "board": 3,
+      "panel": 2,
+      "holds": [
+        "Karna: both hands on the wheel rim, no weapon"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C15",
+      "mode": "element2video",
+      "figures": [
+        "Karna"
+      ],
+      "wear": [
+        "Karna: bareheaded, no earrings, no armour, dark dhoti and shoulder cloth"
+      ],
+      "action": "Close on Karna's face, tears of rage running, jaw tight, hair moving in the wind.",
+      "board": 3,
+      "panel": 3,
+      "holds": [
+        "Karna: no weapon"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C16",
+      "mode": "element2video",
+      "figures": [
+        "Arjuna"
+      ],
+      "wear": [
+        "Arjuna: white cloth bound on his hair, no diadem, bronze armour, the bow Gandiva"
+      ],
+      "action": "Arjuna draws an arrow as bright as the sun to his ear, its light burning on his face; then he releases it.",
+      "board": 3,
+      "panel": 4,
+      "holds": [
+        "Arjuna: the bow Gandiva and the sun-bright arrow"
+      ],
+      "direction": "right-to-left"
+    },
+    {
+      "id": "C18",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "action": "White light blazes in every direction over a battlefield, then thins to sky; one light rises from the far field and enters the low sun, which is left alone.",
+      "board": 3,
+      "panel": 6,
+      "holds": [],
+      "direction": "none"
+    },
+    {
+      "id": "C19",
+      "mode": "image2video",
+      "figures": [
+        "Karna"
+      ],
+      "wear": [
+        "Karna: bareheaded, no earrings, no armour, dark dhoti and shoulder cloth"
+      ],
+      "action": "Karna, both hands on the sunken wheel, looks up; blinding light floods the frame; as it fades he falls back from the wheel and lies still in the dust.",
+      "board": 4,
+      "panel": 1,
+      "holds": [
+        "Karna: both hands on the wheel rim until the light, then empty"
+      ],
+      "direction": "none"
+    }
+  ],
+  "shots": [
+    {
+      "n": 1,
+      "line": 0,
+      "clip": "C3",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "chariot",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "line": 0,
+      "clip": "C4",
+      "cut": "hard",
+      "punch": true
+    },
+    {
+      "n": 3,
+      "line": 0,
+      "clip": "C2",
+      "cut": "hard",
+      "punch": true
+    },
+    {
+      "n": 4,
+      "line": 0,
+      "clip": "C5",
+      "cut": "flash",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "bow-draw",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "line": 1,
+      "scene": 1,
+      "size": "close",
+      "see": "Karna at full draw, the string at his ear, a blazing snake-mouthed arrow aimed just past us, the low sun exactly behind its tip.",
+      "facts": [
+        "S1 8.90.7"
+      ],
+      "clip": "C1",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "bow-draw",
+          "at": 0.1,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "line": 1,
+      "scene": 1,
+      "size": "wide",
+      "see": "Over the arrowhead: Arjuna, small and sharp, standing on his chariot behind white horses.",
+      "facts": [
+        "S1 8.90.7",
+        "S1 8.90.9"
+      ],
+      "design": "The camera angle over the arrowhead.",
+      "clip": "C2",
+      "cut": "hard"
+    },
+    {
+      "n": 7,
+      "line": 2,
+      "scene": 1,
+      "size": "close",
+      "see": "Closer on the snake-mouthed arrow, embers streaming from it.",
+      "facts": [
+        "S1 8.90.7"
+      ],
+      "clip": "C1",
+      "cut": "hard",
+      "punch": true
+    },
+    {
+      "n": 8,
+      "line": 2,
+      "scene": 1,
+      "size": "wide",
+      "see": "Arjuna on his chariot beyond the burning point, his banner snapping.",
+      "facts": [
+        "S1 8.90.7",
+        "S1 8.90.9"
+      ],
+      "design": "The camera angle over the arrowhead.",
+      "clip": "C2",
+      "cut": "hard"
+    },
+    {
+      "n": 9,
+      "line": 3,
+      "scene": 2,
+      "size": "wide",
+      "see": "Low on the ground: two war chariots race at each other through the dust.",
+      "facts": [
+        "S1 8.90.3"
+      ],
+      "design": "The two chariots charging side on; the text speaks of beautiful manoeuvres.",
+      "clip": "C3",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "chariot",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "line": 3,
+      "scene": 2,
+      "size": "medium",
+      "see": "Karna shoots again and again, left to right, too fast to count.",
+      "facts": [
+        "S1 8.90.3"
+      ],
+      "clip": "C4",
+      "cut": "whip",
+      "dir": "right",
+      "sfx": [
+        {
+          "id": "arrow-release",
+          "at": 0.4,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "line": 4,
+      "scene": 2,
+      "size": "detail",
+      "see": "Arjuna answers at the same speed, right to left: only his hands, the bow Gandiva and the arrows.",
+      "facts": [
+        "S1 8.90.3"
+      ],
+      "clip": "C5",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "arrow-whoosh",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "line": 4,
+      "scene": 2,
+      "size": "wide",
+      "see": "Arrows close over the sky like a net and the daylight goes out.",
+      "facts": [
+        "S1 8.90.2",
+        "S1 8.90.3",
+        "S1 8.90.5"
+      ],
+      "clip": "C6",
+      "cut": "flash",
+      "sfx": [
+        {
+          "id": "arrow-volley",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "line": 5,
+      "scene": 3,
+      "size": "close",
+      "see": "Karna lets the arrow go.",
+      "facts": [
+        "S1 8.90.8"
+      ],
+      "clip": "C1",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "astra-launch",
+          "at": 1,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "line": 6,
+      "scene": 3,
+      "size": "detail",
+      "see": "Riding with the arrow as it burns a line across the sky.",
+      "facts": [
+        "S1 8.90.9"
+      ],
+      "clip": "C7",
+      "cut": "through",
+      "sfx": [
+        {
+          "id": "arrow-whoosh-2",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "line": 7,
+      "scene": 3,
+      "size": "medium",
+      "see": "Krishna presses the chariot down with his feet and it sinks.",
+      "facts": [
+        "S1 8.90.9",
+        "S1 8.90.10"
+      ],
+      "clip": "C8",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "ground-crack",
+          "at": 0.3,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "line": 8,
+      "scene": 3,
+      "size": "wide",
+      "see": "The white horses fold their knees to the ground.",
+      "facts": [
+        "S1 8.90.9",
+        "S1 8.90.10"
+      ],
+      "clip": "C8",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "horse-neigh",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "line": 9,
+      "scene": 3,
+      "size": "detail",
+      "see": "The arrow strikes only the diadem: gold and gems burst like a falling sun.",
+      "facts": [
+        "S1 8.90.11",
+        "S1 8.90.12",
+        "S1 8.90.13"
+      ],
+      "clip": "C9",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "impact-hit",
+          "at": 0.4,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "line": 10,
+      "scene": 3,
+      "size": "close",
+      "see": "Arjuna, bareheaded and unmoved, binds his hair with a white cloth.",
+      "facts": [
+        "S1 8.90.14"
+      ],
+      "clip": "C10",
+      "cut": "wipe"
+    },
+    {
+      "n": 19,
+      "line": 11,
+      "scene": 4,
+      "size": "wide",
+      "see": "The snake flies back on its own, slanting down the sky; six arrows cut it apart like a broken streamer of fire.",
+      "facts": [
+        "S1 8.90.17",
+        "S1 8.90.18",
+        "S1 8.90.19"
+      ],
+      "design": "Its body as fire, so no wound is seen.",
+      "clip": "C11",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "snake-hiss",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "line": 12,
+      "scene": 4,
+      "size": "close",
+      "see": "Karna's head-gear and bright armour break away in shining pieces.",
+      "facts": [
+        "S1 8.90.21"
+      ],
+      "clip": "C12",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "arrow-hit-armor",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "line": 13,
+      "scene": 5,
+      "size": "detail",
+      "see": "The earth slowly swallows the left wheel of Karna's chariot.",
+      "facts": [
+        "S1 8.90.27"
+      ],
+      "clip": "C13",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "cart-creak",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "line": 14,
+      "scene": 5,
+      "size": "medium",
+      "see": "Karna, bareheaded and without armour, heaves at the wheel with both arms.",
+      "facts": [
+        "S1 8.90.33"
+      ],
+      "clip": "C14",
+      "cut": "hard"
+    },
+    {
+      "n": 23,
+      "line": 14,
+      "scene": 5,
+      "size": "close",
+      "see": "His face: tears of rage.",
+      "facts": [
+        "S1 8.90.34"
+      ],
+      "clip": "C15",
+      "cut": "hard"
+    },
+    {
+      "n": 24,
+      "line": 15,
+      "scene": 6,
+      "size": "medium",
+      "see": "Arjuna draws the Anjalika, an arrow as bright as the sun.",
+      "facts": [
+        "S1 8.91.11",
+        "S1 8.91.12",
+        "S1 8.91.13"
+      ],
+      "clip": "C16",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "bow-draw-2",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "line": 16,
+      "scene": 6,
+      "size": "medium",
+      "see": "Karna, both hands still on the wheel, looks up.",
+      "facts": [
+        "S1 8.91.8",
+        "S1 8.91.9"
+      ],
+      "design": "That he looks up; the text only says the wheel was still sunk.",
+      "clip": "C14",
+      "cut": "hard"
+    },
+    {
+      "n": 26,
+      "line": 16,
+      "scene": 6,
+      "size": "close",
+      "see": "Arjuna lets the arrow go.",
+      "facts": [
+        "S1 8.91.14",
+        "S1 8.91.15"
+      ],
+      "clip": "C16",
+      "cut": "flash",
+      "sfx": [
+        {
+          "id": "arrow-release-3",
+          "at": 0.4,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "line": 17,
+      "scene": 7,
+      "size": "medium",
+      "see": "The sun-bright arrow reaches Karna at the wheel: light swallows the frame, and he falls. The strike itself is not shown.",
+      "facts": [
+        "S1 8.91.15",
+        "S1 8.91.17"
+      ],
+      "design": "The beheading is left out: light and dust hide it, and he is seen only falling and lying still.",
+      "clip": "C19",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "boom",
+          "at": 0.8,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "line": 18,
+      "scene": 7,
+      "size": "wide",
+      "see": "A light rises from the field and enters the sun.",
+      "facts": [
+        "S1 8.91.17"
+      ],
+      "clip": "C18",
+      "cut": "hard"
+    }
+  ],
+  "outcome": {
+    "what": "Arjuna's last arrow kills Karna. The strike is hidden in light; he is seen falling and lying still.",
+    "clip": "C19",
+    "facts": [
+      "S1 8.91.15"
+    ],
+    "design": "The beheading is left out: light hides it."
+  },
+  "changes": [
+    {
+      "who": "Arjuna",
+      "what": "the diadem is broken from his head, and he ties up his hair in a white cloth",
+      "clip": "C10",
+      "facts": [
+        "S1 8.90.13",
+        "S1 8.90.14"
+      ]
+    },
+    {
+      "who": "Karna",
+      "what": "head-gear, earrings and armour break away; the bow leaves his hand",
+      "clip": "C12",
+      "facts": [
+        "S1 8.90.21",
+        "S1 8.90.23"
+      ]
+    }
+  ],
+  "continuity": [
+    "Karna wears head-gear, earrings and armour up to shot 15 and none of them after it (8.90.21).",
+    "Arjuna wears the diadem up to shot 11 and a white cloth on his hair from shot 12 (8.90.13-14).",
+    "Karna's standard bears an elephant's rope, not a sun or an elephant (8.91.9); our older paintings of it can't be reused.",
+    "Karna acts left to right, Arjuna right to left, in every shot."
+  ],
+  "changed": [
+    "The wheel sinks once in the reel; in the text Karna deals with it more than once (8.90.33, 8.91.6, 8.91.8)."
+  ],
+  "leftOut": [
+    "Krishna's answer listing Karna's own wrongs, Draupadi in the assembly first (8.91.1-8.91.4).",
+    "Arjuna not wishing to strike a helpless Karna, and Krishna urging him on (8.90.23-8.90.24).",
+    "Karna's arrow that makes Arjuna reel and drop his bow (8.91.8).",
+    "The beheading (8.91.15-8.91.16): the reel shows only light.",
+    "Shalya on Karna's chariot: kept small or out of frame, as he has no sheet.",
+    "Karna's standard being cut down (8.91.9-8.91.10)."
+  ],
+  "captionMustSay": "When Karna asks Arjuna to wait, Krishna answers with Karna's own wrongs, Draupadi in the assembly first. The reel leaves that out, so the caption tells it."
+}

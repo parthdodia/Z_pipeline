@@ -17,11 +17,11 @@ Abhimanyu says his father taught him to break into the array. If danger comes, h
 
 He breaks in. Behind him, Jayadratha, by Mahadeva's boon, fills the path and stops every Pandava who follows.
 
-Karna cuts his bow. His horses and charioteers die. Six car-warriors cover one carless boy with arrows.
+Karna cuts his bow. His horses and charioteers die. Six warriors cover one unarmed boy with arrows.
 
 Both he and Duhsasana's son fall. Duhsasana's son rises first, and strikes him as he rises.
 
-Both armies agreed before the war: car-warrior against car-warrior. Arjuna returns and cannot find him. None but the boy could break that array. This is what Arjuna taught him:
+Both armies agreed before the war: armed-warriors against armed-warriors. Arjuna returns and cannot find him. None but the boy could break that array. This is what Arjuna taught him:
 
 ## Quote
 - no spoken quote (optional in the story format). The fact sheet's quote, "I shall not be able, however, to come out if any kind of danger overtakes me.", is told in P3 in fresh words, unquoted. — [S1 7.33.4]

@@ -591,6 +591,8 @@ import { FIX_AREAS, fixArgs, fixScope, fixTools, fixPrompt, fixSystem, snapshotF
 import { mkdirSync } from "node:fs";
 import { getSettings, getCredits, setCredits, DEFAULT_MODELS } from "./settings.mjs";
 import { recordJob, spentOn } from "./credits.mjs";
+import { cineStageFor, cineResearchNote, CINE_STAGES } from "./cinematicRuns.mjs";
+import { isCine, shotsRel } from "./cinematic.mjs";
 
 // ---------- tool rules ----------
 const both = (cmd) => [`Bash(${cmd})`, `PowerShell(${cmd})`];
@@ -1105,14 +1107,22 @@ function assertServerCurrent() {
 /** Build the argv for a Claude job. args: { stage, niche, slug, mode: start|resume|fresh, message?, estimate?, confirmCredits? } */
 export function buildClaude(args, ctx) {
   assertServerCurrent();
-  const st = STAGES[args.stage];
+  let st = STAGES[args.stage];
   if (!st) throw new HttpError(400, `unknown Claude stage: ${args.stage}`);
   if (!getSettings().claudeRuns) throw new HttpError(409, "Claude runs are turned off in Settings.");
   const n = args.niche;
+  // wordless reels (niche cinematic; docs/prd-cinematic-niche.md) have their own runs under the same stage names
+  const cine = listNiches().includes(n) && isCine(n);
+  if (cine) {
+    if (!CINE_STAGES.has(args.stage)) throw new HttpError(400, `This step does not exist for a cinematic video: ${args.stage}`);
+    st = cineStageFor(n, args.stage, { BASE, files, both, py, OPENART, ELEVEN }) ?? { ...st, extra: (c, a) => `${STAGES.research.extra(c, a)}\n${cineResearchNote}` };
+    if (args.stage === "art") st = { ...st, label: args.part === "clips" ? "Make the clips" : "Paint the boards" };
+  }
   if (!listNiches().includes(n)) throw new HttpError(400, "unknown niche");
   const slug = assertSlug(args.slug);
   // a fix run is always a fresh run with its own instructions (no saved session)
-  const mode = args.stage === "fix" ? "start" : ["start", "resume", "fresh", "edit", "sheets", "paintings", "paintings-submit", "clips", "clips-submit", "transitions", "transitions-submit"].includes(args.mode) ? args.mode : "start";
+  // (boards, clips and music of a reel are fresh runs too: the shot sheet and art-notes hold everything they need)
+  const mode = args.stage === "fix" ? "start" : cine && ["art", "music"].includes(args.stage) ? "fresh" : ["start", "resume", "fresh", "edit", "sheets", "paintings", "paintings-submit", "clips", "clips-submit", "transitions", "transitions-submit"].includes(args.mode) ? args.mode : "start";
   const focused = ["sheets", "paintings", "paintings-submit", "clips", "clips-submit", "transitions", "transitions-submit"].includes(mode);
   const message = typeof args.message === "string" ? args.message.trim().slice(0, 8000) : "";
   if ((mode === "resume" || mode === "edit") && !message) throw new HttpError(400, "Write what should change.");
@@ -1133,7 +1143,7 @@ export function buildClaude(args, ctx) {
     }
   }
   const v = ctx.evaluate(n, slug);
-  const c = { n, slug };
+  const c = { n, slug, args };
   if (args.stage === "fix") {
     c.fix = fixArgs(args, n, slug);
     c.pid = c.fix.area === "pipeline" ? newProposalId() : null;
@@ -1252,7 +1262,7 @@ export function buildClaude(args, ctx) {
     "--disallowedTools", ...DENY,
   );
   // Keep a copy of the files this run may rewrite (Studio backups, last 20 per file).
-  const mayRewrite = { research: [dossierRel(n, slug)], draft: [scriptRel(n, slug), ideaRel(n, slug)], names: [namesRel(n, slug)], storyboard: [sbRel(slug)], sbsync: [sbRel(slug)], labels: [sbRel(slug)], fill: [sbRel(slug)], briefs: [sbRel(slug)], art: [`art/videos/${slug}/art-notes.md`, "art/README.md"],
+  const mayRewrite = { research: [dossierRel(n, slug)], draft: [cine ? shotsRel(n, slug) : scriptRel(n, slug), ideaRel(n, slug)], names: [namesRel(n, slug)], storyboard: [sbRel(slug)], sbsync: [sbRel(slug)], labels: [sbRel(slug)], fill: [sbRel(slug)], briefs: [sbRel(slug)], art: [`art/videos/${slug}/art-notes.md`, "art/README.md"],
     publish: finalFor(slug) ? [`${finalFor(slug).folder}/upload-details.txt`, `${finalFor(slug).folder}/comment-options.json`, "FinalCut/README.md"] : [] }[args.stage] ?? [];
   for (const f of mayRewrite) if (exists(f)) backup(f);
   const what = c.fix ? `${c.fix.kind === "check" ? "check" : "fix"}${c.fix.at != null ? ` at ${c.fix.at.toFixed(1)} s` : ""}${c.pid ? ` ${c.pid}` : ""}` : focused ? `${mode === "paintings" ? "write painting prompts" : mode === "paintings-submit" ? "paint from the prompts" : mode === "clips" && takesFor(n, slug) ? "write take prompts" : mode === "clips-submit" ? "make takes from the prompts" : mode === "transitions" ? (transitionsBoardRun(slug, n) ? "make the transitions storyboard" : "plan the quick transitions") : mode === "transitions-submit" ? "make the transition clips" : `generate ${mode}`}${targets.length ? ` (${targets.length})` : ""}` : mode === "edit" ? `${codeEdit ? "edit in code" : "edit"}${targets.length ? ` ${targets.map((t) => t.split(":")[1]).join(", ")}` : ""}` : mode === "resume" && sessionId ? "changes" : mode === "fresh" ? "new run" : "start";

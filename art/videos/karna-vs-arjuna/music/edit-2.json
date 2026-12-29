@@ -1,0 +1,114 @@
+{
+  "take": "art/videos/karna-vs-arjuna/music/take-2.mp3",
+  "edit": "edit-2.wav",
+  "seconds": 44,
+  "bpm": 120,
+  "takeBpm": 120.0,
+  "speed": 1.00001,
+  "parts": [
+    {
+      "id": "hook",
+      "from": 0,
+      "to": 4
+    },
+    {
+      "id": "build",
+      "from": 4,
+      "to": 12
+    },
+    {
+      "id": "drop",
+      "from": 12,
+      "to": 20
+    },
+    {
+      "id": "turn",
+      "from": 20,
+      "to": 28
+    },
+    {
+      "id": "breath",
+      "from": 28,
+      "to": 34
+    },
+    {
+      "id": "build2",
+      "from": 34,
+      "to": 40
+    },
+    {
+      "id": "climax",
+      "from": 40,
+      "to": 44
+    }
+  ],
+  "drop": 12,
+  "breath": 28,
+  "climax": 40,
+  "dropJumpDb": 2.7,
+  "breathDb": -5.5,
+  "clearDrop": false,
+  "clearBreath": false,
+  "pieces": [
+    {
+      "part": "hook",
+      "at": 0,
+      "to": 4,
+      "takeFrom": 8.006,
+      "levelDb": -11.1,
+      "continues": false
+    },
+    {
+      "part": "build",
+      "at": 4,
+      "to": 12,
+      "takeFrom": 12.006,
+      "levelDb": -8.0,
+      "continues": true
+    },
+    {
+      "part": "drop",
+      "at": 12,
+      "to": 20,
+      "takeFrom": 24.006,
+      "levelDb": -3.0,
+      "continues": false
+    },
+    {
+      "part": "turn",
+      "at": 20,
+      "to": 28,
+      "takeFrom": 32.006,
+      "levelDb": -0.4,
+      "continues": true
+    },
+    {
+      "part": "breath",
+      "at": 28,
+      "to": 34,
+      "takeFrom": 51.007,
+      "levelDb": -20.0,
+      "continues": false
+    },
+    {
+      "part": "build2",
+      "at": 34,
+      "to": 40,
+      "takeFrom": 18.006,
+      "levelDb": -5.7,
+      "continues": false
+    },
+    {
+      "part": "climax",
+      "at": 40,
+      "to": 44,
+      "takeFrom": 24.006,
+      "levelDb": -3.2,
+      "continues": true
+    }
+  ],
+  "warnings": [
+    "no clear drop: it is only 2.7 dB louder than the build before it (3 needed)",
+    "no clear breath: it is only 5.5 dB quieter than the drop (9 needed)"
+  ]
+}

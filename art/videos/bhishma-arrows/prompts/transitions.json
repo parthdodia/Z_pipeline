@@ -1,0 +1,90 @@
+{
+  "made": "2026-12-24T12:00:00Z",
+  "settings": {
+    "sheet": {
+      "model": "gpt-image-2-5-flare",
+      "mode": "image2image",
+      "aspectRatio": "4:5",
+      "resolution": "4k",
+      "quality": "medium"
+    },
+    "clip": {
+      "model": "vivix-w1",
+      "mode": "image2video",
+      "seconds": 5,
+      "resolution": "720p",
+      "aspectRatio": "9:16"
+    }
+  },
+  "sheet": {
+    "prompt": "One single image: a 3 x 2 grid of six tall 9:16 panels (three across, two down), separated by thin solid black gutters, no text, no numbers, no borders beyond the gutters. Each panel is an opening frame for a short camera transition in a stylized 2D animated feature about the Mahabharata, painted in exactly the style of the attached paintings. No faces in focus, no hands, no blood, no wounds, no new characters anywhere.\nPanel 1 (top left): very close, low along feathered arrow shafts with gold-and-white fletching standing up through dark-bronze armour scales (as in the first attached painting), warm late-afternoon dust haze, the hazy battlefield plain soft behind; no face.\nPanel 2 (top middle): low at ground level beneath the same shafts, their points driven into pale packed earth, a band of shadow under them, low golden sun flaring across drifting dust; no figure.\nPanel 3 (top right): thick marigold and jasmine petals filling the frame, falling through warm golden light, the edge of a thatched reed roof blurred at the top (as in the third attached painting); no figure in focus.\nPanel 4 (bottom left): marigold and jasmine petals swirling low over woven reed mats, the river glittering beyond swaying reed screens, warm light; no figure.\nPanel 5 (bottom middle): high overhead over the dusty pale battlefield at last light, long raking red-gold shadows, a fallen red banner with a sun disc and the shadows of flying swans crossing the earth (as in the fifth attached painting); no figure in focus.\nPanel 6 (bottom right): the low red sun sinking at the far edge of the flat plain, dust haze glowing, the sky above deepening to violet with the first faint stars; no figure.\nSTYLE in every panel: angular, planar-shaded design; every form simplified into a few large, flat, hard-edged planes, like carved wood, 2 to 3 tones per surface, crisp designed shadow shapes; visible dry-brush painterly texture inside the flat planes, streaky brushstrokes, slightly ragged painted edges, no outlines; warm golden key light and soft cool violet-indigo shadow planes. Not a 3D render, not photorealistic. Do not copy any attached painting's figures or composition; take only the style, palette and places.",
+    "references": [
+      {
+        "image": "art/videos/bhishma-arrows/scene-1-hook-face-v2.png"
+      },
+      {
+        "image": "art/videos/bhishma-arrows/scene-2-demand.png"
+      },
+      {
+        "image": "art/videos/bhishma-arrows/scene-3-oath.png"
+      },
+      {
+        "image": "art/videos/bhishma-arrows/scene-4-arrows-v2.png"
+      },
+      {
+        "image": "art/videos/bhishma-arrows/scene-5-bed-v2.png"
+      },
+      {
+        "image": "art/videos/bhishma-arrows/scene-6-breath-v2.png"
+      }
+    ],
+    "file": null
+  },
+  "transitions": [
+    {
+      "name": "transition-hook",
+      "after": "hook",
+      "next": "demand",
+      "options": [
+        1,
+        2
+      ],
+      "panel": "art/videos/bhishma-arrows/transitions/sheet-v1-panel-1.png",
+      "endFrame": "art/videos/bhishma-arrows/transitions/end-hook.png",
+      "motion": "the camera slides along the arrow shafts and drops through the glittering surface of a wide river, bright ripples sweeping past, rising onto a sandy ferry landing with moored boats; no faces, no figure in focus",
+      "reason": "a jump back in time from the bed of arrows to the river where the boon was earned (1.100.14); over the words at a join between takes (owner, 2026-12-24, takes first)",
+      "sfx": "whoosh",
+      "prompt": "Bhishma lies on his bed of arrows at Kurukshetra, waiting for the hour he may choose to die. The story now jumps back decades, to the river bank where the fisherman chief, whose daughter rows the ferry, made the demand that led to Bhishma's vow and his father's boon. The camera opens exactly on the start panel: the feathered arrow shafts in warm afternoon dust. It slides fast along the shafts, never stopping, then dives through the glittering surface of a wide river, bright ripples and light sweeping past the lens, and rises out of the water onto a sandy ferry landing in bronze-gold morning light: moored wooden boats tied at posts, a thatched landing hut, reeds and grass in the foreground, a small boat rowed far out on the river, and on the sand King Santanu in saffron and crimson silk turning away with one hand raised, facing the bare-chested fisherman chief in a grey dhoti with his finger raised, a car with two horses behind. That end frame arrives only in the clip's last 0.3 seconds, with the camera still travelling as it reaches it: no hold, no settle, no slowing to a stop. Background movement only: water, ripples, light, dust and reeds move; the arrows stay fixed, the boats stay moored, nothing floats on its own; no new faces, no new actions, no hands in close view, no wounds, no blood. Flat 2D planes with dry-brush texture as in the start panel, not a 3D render, no glow or starburst effects, no text."
+    },
+    {
+      "name": "transition-oath",
+      "after": "oath",
+      "next": "arrows",
+      "options": [
+        3,
+        4
+      ],
+      "panel": "art/videos/bhishma-arrows/transitions/sheet-v1-panel-3.png",
+      "endFrame": "art/videos/bhishma-arrows/transitions/end-oath.png",
+      "motion": "pale flower petals drift thick across the lens and turn to rolling battle dust that parts on an open field of cars and banners under a hard noon sky; no faces, no figure in focus",
+      "reason": "a jump in time from the vow to the tenth day of the war (1.100.25 to 6.120.8): the gods' flowers become the dust of the field; over the words at a join between takes (owner, 2026-12-24, takes first)",
+      "sfx": "whoosh-heavy",
+      "prompt": "Devavrata has sworn to give up the throne and never marry; the gods rain flowers on his head and name him Bhishma, the terrible. The story leaps ahead to the tenth day of the great war at Kurukshetra, where Bhishma, now old, says the hour of his death has come. The camera opens exactly on the start panel: marigold and jasmine petals falling through warm light. It pushes forward fast through the thickening petals, never stopping, as they swirl across the lens and turn into rolling golden battle dust, which parts on a low view of the battlefield under a dust-lit sky: at the right the old white-bearded Bhishma in dark-bronze scale armour and a white dhoti standing tall in his war car with its large wheel, at the left two archers in their cars, an ape banner on a pole, white horses, a line of gold-fletched arrows in flight, foot soldiers soft in the dust behind. That end frame arrives only in the clip's last 0.3 seconds, with the camera still travelling as it reaches it: no hold, no settle, no slowing to a stop. Background movement only: petals fall by their own weight (the gods rain them, Mahabharata 1.100.25), dust rolls, light shifts; no new faces, no new actions, nothing floats on its own, no hands in close view, no wounds, no blood. Flat 2D planes with dry-brush texture as in the start panel, not a 3D render, no glow or starburst effects, no text."
+    },
+    {
+      "name": "transition-sun",
+      "after": "sun",
+      "next": "hour",
+      "options": [
+        5,
+        6
+      ],
+      "panel": "art/videos/bhishma-arrows/transitions/sheet-v1-panel-6.png",
+      "endFrame": "art/videos/bhishma-arrows/transitions/end-sun.png",
+      "motion": "the camera holds high over the silent field as the southern sun sinks and the sky darkens into stars turning slowly, then a grey-gold dawn brightens on the same ground; no faces, no figure in focus",
+      "reason": "a jump in time: fifty-eight nights pass before the sun turns north (13.167.7); only the light passes; over the words at a join between takes (owner, 2026-12-24, takes first)",
+      "sfx": "wind-gentle",
+      "prompt": "Bhishma lies on his bed of arrows; the sun is still in the south, so he will not let his life go. Fifty-eight nights pass on the field before the sun turns north, the hour his father's boon lets him choose. The camera opens exactly on the start panel and keeps travelling slowly forward and down over the silent battlefield, never stopping, as the red southern sun sinks, the light drains from the field, the sky darkens to violet and fills with stars that wheel slowly overhead, and then a grey-gold dawn brightens over the same flat plain, mist drifting low: the camera arrives on a wide, slightly high view of the dawn field, the low sun at the left horizon, two pale banners hanging on poles, a line of bowed kings and sages in white and ochre with joined palms, a few holding small fire bowls, and in the foreground the old white-bearded Bhishma lying on his back among scattered fallen arrows, head on three shafts, a thin line of white-gold light rising from the crown of his head. That end frame arrives only in the clip's last 0.3 seconds, with the camera still travelling as it reaches it: no hold, no settle, no slowing to a stop. Background movement only: light, shadows, stars, dust and mist move; the arrows lie still, nothing floats on its own; no new faces, no new actions, no hands in close view, no wounds, no blood. Flat 2D planes with dry-brush texture as in the start panel, not a 3D render, no glow or starburst effects beyond the single thin line of light, no text."
+    }
+  ]
+}

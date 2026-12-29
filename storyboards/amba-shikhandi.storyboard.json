@@ -1,0 +1,395 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Amba and Sikhandin: The Woman Who Walked Into Fire for Bhishma",
+    "slug": "amba-shikhandi",
+    "niche": "mahabharata",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "audio": {
+    "voice": null,
+    "music": null,
+    "tts": {
+      "engine": "elevenlabs-take",
+      "voice": "aeRRtStOTA4yfgjsd8Bd",
+      "voiceName": "Cedric K (ElevenLabs)",
+      "model": "eleven_v4",
+      "speed": 1.05,
+      "lang": "en-gb",
+      "align": "whisper",
+      "take": "art/videos/amba-shikhandi/voice/narration-cedric-take1.json"
+    }
+  },
+  "captions": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "A woman walks into her own fire to destroy Bhishma.",
+      "durationSec": 4.3,
+      "source": "P1 (hook): she builds a pyre on the banks of the Yamuna, lights it herself and enters the fire, saying it is 'for Bhishma's destruction' — [S1 5.190.4]",
+      "visual": {
+        "type": "painting",
+        "hook": "SHE CAME BACK",
+        "snap": {
+          "word": "walks",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "1-hook-fire",
+          "brief": "Bronze-gold dusk on the bank of the Yamuna, in the sight of the ascetics of Vatsabhumi (5.190.4; the bank itself is a one-off place, a design choice). The opener (a face, close): Amba's face and shoulders fill the upper two-thirds of the frame at eye level, the face turned three-quarters toward the camera, the eyes wide open and the sharpest thing in the upper third, fierce and fixed past the lens, the jaw set, the mouth closed in resolve ('(I do so) for Bhishma's destruction', 5.190.4). A young woman of about thirty (her age is not stated), warm light golden-brown skin, a long oval face thinned and hollow-cheeked from twelve years of fasting (5.189.5), large dark eyes under straight dark brows, a narrow straight nose, her black hair matted into a thick coil piled high on her head (an ascetic's hair), no jewellery, no crown; she wears the rough pale-green and straw-coloured kusha-grass wrap and shoulder cloth of an ascetic (hindu/garment-kusha-grass). She has built the pyre of forest wood herself and lit it herself and is stepping into it: flames climb around her waist and shoulders, and tongues of fire rise behind her head and curl across the frame, lighting her face from below in gold and orange (5.190.4). The middle band below her chin (grass cloth, flames, logs) stays clear for the screen hook 'SHE CAME BACK'; the bottom fifth holds only burning logs, embers and ash; the top fifth is dark violet dusk sky and smoke. Far behind her, soft and blurred, the dark Yamuna water and a few old ascetics in bark cloth standing with their palms joined, small and unnamed (she made the pyre 'in the very sight of those great Rishis', 5.190.4). Fact: after Siva's promise she procured wood from the forest, made a large funeral pyre on the banks of the Yamuna, set fire to it herself and entered the blazing fire with a heart burning with wrath, saying 'for Bhishma's destruction' [S1 5.190.4]. Flags: her age, face, hair, skin and the kusha-grass dress are design choices (the text states none); the number of ascetics is a design choice. Violence by its moment: she steps into the fire, no burning body, no wound. Object rule: the logs stay where they are piled; only flames, sparks, smoke, hair, grass cloth and water move.",
+          "figures": [
+            "Amba"
+          ],
+          "wear": {
+            "Amba": [
+              "hindu/garment-kusha-grass"
+            ]
+          },
+          "clip": true,
+          "opener": "face",
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "element",
+            "from": "the camera pushes into the flames until their gold-white glare fills the whole frame",
+            "to": "Painting 2 opens inside the same glare, cooling into pale gold dust large across the frame, parting on the self-choice ground"
+          },
+          "animate": "She steps forward into the fire, grass cloth and matted hair stirring, her eyes never leaving the distance; flames climb around her shoulders, sparks lift, smoke leans, the ascetics behind her stand with joined palms, the river glints. The camera pushes brisk toward the flames until their glare fills the frame, then it cools into pale dust onto painting 2. One continuous shot.",
+          "move": "push",
+          "setting": "Dusk on the bank of the Yamuna, a pyre of forest wood lit by her own hand; a one-off place, a design choice (5.190.4).",
+          "handover": "continuous",
+          "handoverReason": "the fire fills the frame and the shot carries back in time inside one take through that glare (a quick transition in the first 2 s is refused, and the hook scene is only 4.3 s)"
+        }
+      }
+    },
+    {
+      "id": "sisters",
+      "narration": "Bhishma will name who she becomes. He carries off three sisters. Amba has chosen Salwa. Bhishma lets her go.",
+      "durationSec": 7.8,
+      "source": "P2 (re-hook): Bhishma names Sikhandin as Amba reborn and tells the story himself; he carries the three daughters of the ruler of Kasi from their self-choice; the eldest says she had chosen Salwa in her heart; he lets her go — [S1 5.174.2-5.174.6, 5.175.1-5.175.2, 5.176.1, 5.195.14]",
+      "visual": {
+        "type": "painting",
+        "title": "AMBA",
+        "caption": "ELDEST DAUGHTER OF KASI",
+        "snap": {
+          "word": "carries",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "2-sisters",
+          "brief": "Bronze-gold midday at the self-choice of the three princesses of Kasi (a one-off place, a design choice: a broad open ground of pale packed earth beside the city of the ruler of Kasi, striped silk canopies and tiers of seats, banners, a gate far behind; 5.174.3). A high, wide view looking down across the ground, composed for a crane-down that comes down to one car: the camera begins high over the ground and the whole field of kings rising in uproar below it, then descends toward the lower middle. In the lower middle, large enough to read faces, Bhishma's single war car racing across the ground (he came 'on a single car', 5.174.3) with two white horses at full gallop, wheels throwing dust. Bhishma standing in it, the same man as the old Bhishma of the series seen decades earlier in his prime (a design choice: about forty, the same long straight nose, strong high brow and long jaw, olive-brown skin, no white in the hair; a short black beard and moustache, black hair tied in a low knot, bare head): in a dark-bronze scale cuirass on an indigo lining (hindu/cuirass-bronze-scale) and an ivory silk dhoti with a gold hem (hindu/dhoti-ivory-silk), his great black-horn bow drawn to the ear and loosing at the pursuers (hindu/bow-black-horn), his face fierce and calm, laughing a little ('laughingly, with easiness', 5.174.6). In the car behind him the three princesses, taken up 'adorned with ornaments' (5.174.3-4): Amba, the eldest, in front and nearest the camera, light golden-brown skin, a long oval face, large dark eyes, long black hair loose and streaming, in a crimson silk wrap with a gold border and a deep forest-green silk shawl (hindu/dhoti-crimson, hindu/shawl-green-silk) with a pearl-and-gold necklace and a stack of thin gold bangles (hindu/necklace-pearl-gold, hindu/bangles-gold), one hand gripping the car rail, her face turned back toward the kings, frightened and set; beside her, a little behind and crouched against the rail, her two younger sisters, unnamed in the voice, one in saffron-yellow silk with gold jewellery, one in cream-white silk with a gold border and pearls, clinging to each other, faces turned down. Around the car and behind it, on every side of the ground, the kings rise in a rout: car-warriors in their cars, some on elephants, some on steeds, weapons unsheathed, a ragged ring of pursuing cars in the dust (5.174.4-5), each in different mail (one in blackened iron scales, one in red-lacquered plates, one in silver lamellar, one in dark leather; none like Bhishma's bronze), the nearest standards cut in half and falling, golden arrows in flight; banners, tiered seats and canopies behind. Faces above the bottom fifth, which holds only the car's wheel, galloping hooves and trampled earth; the top fifth stays dust-lit sky for the label. Fact: challenging all the assembled kings, Bhishma took the three daughters of the ruler of Kasi up on his car and carried them off by force, stopped the kings' onrush with a shower of arrows and cut down their standards laughing (5.174.4-5.174.6); afterwards Amva, the eldest, told him she had chosen the ruler of the Salwas in her heart, and he let her go (5.175.2, 5.176.1) [S1]. Flags: the beat has one painting and it shows the carrying-off; her telling him and his letting her go are not painted; Bhishma's age and look, all three princesses' looks and dress, the kings' mail and the ground are design choices (the text gives none); the other two sisters are named Amvika and Amvalika in the text. Violence by its moment: arrows in flight and cut standards, no blood, no wound. Object rule: the bow stays in his hands; only dust, hair, silk, banners, horses' manes and arrows in flight move.",
+          "figures": [
+            "Amba",
+            "Bhishma"
+          ],
+          "wear": {
+            "Amba": [
+              "hindu/dhoti-crimson",
+              "hindu/shawl-green-silk",
+              "hindu/necklace-pearl-gold",
+              "hindu/bangles-gold"
+            ],
+            "Bhishma": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-ivory-silk",
+              "hindu/bow-black-horn"
+            ]
+          },
+          "clip": true,
+          "transition": "doorway",
+          "bridge": {
+            "kind": "cloth",
+            "from": "Amba's long green shawl streams across the lens in the wind of the gallop until its deep green fills the whole frame",
+            "to": "Painting 3 opens on the same deep-green silk, large across the foreground, as Amba's shoulder before the gate hall of Salwa's city"
+          },
+          "animate": "Bhishma draws and looses, laughing, his beard and cloth snapping; Amba grips the rail and looks back at the kings, hair and green shawl streaming, her sisters clinging low; the pursuing cars lunge through the dust, standards fall, arrows streak, banners snap. The camera cranes down brisk from the high field to the car and Amba's face, then her shawl sweeps across the lens onto painting 3.",
+          "move": "crane-down",
+          "setting": "The self-choice ground beside the city of the ruler of Kasi, midday; a one-off place, a design choice (5.174.3).",
+          "handover": "continuous",
+          "handoverReason": "she is let go and rides straight on to Salwa; the green shawl carries the shot to the next take"
+        }
+      }
+    },
+    {
+      "id": "refused",
+      "narration": "Salwa laughs and casts her off like a snake's skin. Bhishma took her by force, he says.",
+      "durationSec": 7,
+      "source": "P3: Salwa laughs and refuses her as one 'forcibly ravished by Bhishma'; he casts her off 'like a snake casting off his slough' — [S1 5.176.2-5.176.6]",
+      "visual": {
+        "type": "painting",
+        "title": "SALWA",
+        "caption": "KING OF THE SALWAS",
+        "snap": {
+          "word": "laughs",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "3-refused",
+          "brief": "Warm bronze-gold afternoon in the gate court of the city of the ruler of the Salwas (a one-off place, a design choice: a paved court of pale sandstone with carved pillars and a deep gate-hall behind; 5.176.2). Medium shot at eye level, composed for a short arc around the two. At the centre-left Amba, the same young woman as the hook but in her princess's dress, before the twelve years of fasting (a design choice: about eighteen, a full young face, long black hair loose to the waist): in a crimson silk wrap with a gold border and the deep forest-green silk shawl, now dusty from the road, with the pearl-and-gold necklace and the stack of gold bangles (hindu/dhoti-crimson, hindu/shawl-green-silk, hindu/necklace-pearl-gold, hindu/bangles-gold); her right hand touches her own head in her oath ('I swear ... by touching my own head', 5.176.5), her left hand held out open toward him, her face lifted and wet with tears, pleading and fierce ('I was weeping all the while', 5.176.3-5.176.4). At the right, facing her, Salwa, a tall broad-shouldered king of about thirty-five, deep umber-brown skin, a square jaw, a short trimmed black beard and heavy brows, black hair under a tall tiered gold crown (hindu/crown-gold-tiered), in a turmeric-yellow silk dhoti with a patterned gold hem and a yellow silk upper cloth with gold bell tassels (hindu/dhoti-yellow-silk, hindu/upper-cloth-yellow-silk) and a round gold collar set with sapphires (hindu/necklace-gold-sapphire): his head tipped back, laughing, one hand swept out palm-down to send her away ('go back thither unto Bhishma's presence', 5.176.2), the other resting at his belt. Behind Amba, small and unnamed, her escort: two old Brahmanas in white cloth with grey beards and her nurse in plain ochre cotton, standing with heads bowed, unable to help (5.176.1). Behind Salwa, courtiers and guards in the gate-hall, spears grounded, faces blank. Faces above the bottom fifth, which holds only pale paving and the hem of her wrap; the top fifth stays warm hazy sky and carved stone for the label. Fact: Amva went to Salwa with an escort of old Brahmanas and her nurse; Salwa said with a laugh that he no longer desired one forcibly ravished by Bhishma and told her to go back to him; she swore by touching her own head that she had thought of no other husband; Salwa still rejected her 'like a snake casting off his slough' [S1 5.176.1-5.176.5]. Flags: her age, dress and looks, Salwa's age, looks and dress, the court and the escort's faces are design choices (the text gives none); the snake-skin is the text's simile and is not painted. Object rule: nothing is held; only cloth, hair, tassels, dust and banners move.",
+          "figures": [
+            "Amba",
+            "Salwa"
+          ],
+          "wear": {
+            "Amba": [
+              "hindu/dhoti-crimson",
+              "hindu/shawl-green-silk",
+              "hindu/necklace-pearl-gold",
+              "hindu/bangles-gold"
+            ],
+            "Salwa": [
+              "hindu/dhoti-yellow-silk",
+              "hindu/upper-cloth-yellow-silk",
+              "hindu/crown-gold-tiered",
+              "hindu/necklace-gold-sapphire"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "the camera lifts away from the court as a monsoon downpour sweeps across the lens until grey rain fills the whole frame",
+            "to": "Painting 4 opens inside the same grey rain, thinning into the mist of a forest at first light"
+          },
+          "animate": "Salwa throws his head back laughing and sweeps his hand out; Amba's hand stays at her head as she pleads, tears on her face, her shawl and hair lifting; the Brahmanas bow lower, the nurse shields her eyes, tassels sway, dust turns in the light. The camera arcs about forty degrees round the two, Salwa's laughing face and her wet eyes in turn, then lifts away as rain sweeps across the lens.",
+          "move": "short-arc",
+          "setting": "The gate court of the city of the ruler of the Salwas, afternoon; a one-off place, a design choice (5.176.2).",
+          "handover": "quick",
+          "handoverReason": "twelve years pass and the place changes: from Salwa's court to the forest where she fasts (5.189.5)"
+        }
+      }
+    },
+    {
+      "id": "siva",
+      "narration": "Twelve years she fasts. Siva promises: she will slay Bhishma and become a man.",
+      "durationSec": 5.8,
+      "source": "P4: twelve years of fasting, then Siva appears and promises 'Thou shalt slay Bhishma, and even obtain manhood', reborn in Drupada's line — [S1 5.189.5, 5.190.2-5.190.4]",
+      "visual": {
+        "type": "painting",
+        "title": "SIVA",
+        "caption": "THE PROMISE",
+        "snap": {
+          "word": "promises",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "4-siva",
+          "brief": "Grey-gold first light in a forest of the ascetics of Vatsabhumi, mist between the trunks (5.190.1; a one-off place, a design choice: a clearing of trodden earth beside a few bark huts and tall sal trees). The god's appearance (5.190.2): at eye level, medium shot, composed for a push toward the god's eyes. In the middle of the clearing Amba, the ascetic of the hook (about thirty, warm light golden-brown skin, a gaunt long oval face, large dark eyes, her black hair matted into a thick coil on her head, in the pale-green and straw kusha-grass wrap and shoulder cloth, hindu/garment-kusha-grass), thin as a reed from twelve years of fasting, kneeling on one knee with her palms joined at her chest and her face raised to him, tears on her cheeks, begging for her vengeance ('she begged of the deity my defeat', 5.190.3). Before her, taller than any man and the brightest thing in the frame, Siva, the divine lord of Uma, 'showed himself in his own form' (5.190.2): a tall, broad-shouldered, powerful god with pale ash-grey-white skin, long matted black hair piled in a high coil with a thin crescent moon in it, a third eye closed in the middle of his forehead, calm and stern (the moon and the third eye are later iconography, design choices), bare-chested, a tawny tiger-skin wrap at his waist and a long rosary of brown rudraksha beads at his neck (hindu/wrap-tiger-skin, hindu/rudraksha-mala), the great trident in his right hand held upright, its three tines catching the light (trident, 5.190.2), his left hand open, palm out, in the gesture of the promise ('Thou shalt slay him', 5.190.3-5.190.4); a soft golden glow lights the mist around him. Around the clearing, small and unnamed, a ring of old ascetics in bark cloth with grey beards and matted hair, some kneeling with their palms pressed together, some shading their eyes, one lying flat on the earth (5.190.2: 'in the midst of those great Rishis'). Faces above the bottom fifth, which holds only grass and trodden earth; the top fifth stays pale mist and tree crowns for the label. Fact: the ascetics of Vatsabhumi dissuaded her in vain; the divine lord of Uma, bearing the trident, showed himself in his own form to the female ascetic in the midst of the Rishis; asked her boon, she begged the deity for Bhishma's defeat, and he said 'Thou shalt slay Bhishma, and even obtain manhood' and that she would be born in Drupada's race remembering this life [S1 5.190.1-5.190.4]. Flags: her age, gauntness and look, the god's skin, hair, moon, third eye and tiger skin, the number of ascetics and the clearing are design choices; the text gives the trident and 'in his own form' only; the bull he is said to ride is left out. Object rule: the trident stays upright in his hand; only mist, glow, hair, grass cloth, leaves and the ring of ascetics' cloths move.",
+          "figures": [
+            "Amba",
+            "Siva"
+          ],
+          "wear": {
+            "Amba": [
+              "hindu/garment-kusha-grass"
+            ],
+            "Siva": [
+              "trident",
+              "hindu/wrap-tiger-skin",
+              "hindu/rudraksha-mala"
+            ]
+          },
+          "clip": true,
+          "transition": "push-eye",
+          "bridge": {
+            "kind": "face",
+            "from": "the camera pushes into the god's calm, stern eyes until one fills the whole frame",
+            "to": "Painting 5 opens on an old man's steady dark eyes under heavy white brows, large in the frame"
+          },
+          "animate": "Siva raises his open hand in the promise, the glow brightening round him, the trident steady; Amba trembles, her joined hands pressed to her chest, and lifts her tearful face; the ascetics bow lower, mist drifts, leaves shake loose, a bird lifts from a sal tree. The camera pushes brisk on Siva's stern eyes until one fills the frame, onto painting 5. One continuous shot.",
+          "move": "push",
+          "setting": "A forest clearing of the ascetics of Vatsabhumi at first light; a one-off place, a design choice (5.190.1).",
+          "handover": "continuous",
+          "handoverReason": "the god's eyes carry the shot on to the man whose death he promises, inside one take"
+        }
+      }
+    },
+    {
+      "id": "vow",
+      "narration": "Drupada raises a daughter as a son, Sikhandin. Bhishma learns the truth: Amba, reborn. He vows never to shoot at one who was a woman before.",
+      "durationSec": 10.5,
+      "source": "P5 (reversal): Drupada hides his daughter's sex and names her Sikhandin; Bhishma learns the truth through spies and Narada and names Sikhandin as Amva (Amba) reborn; he vows never to shoot at one who was a woman before — [S1 5.191.2-5.191.5, 5.195.3, 5.195.14-5.195.15]",
+      "visual": {
+        "type": "painting",
+        "title": "SIKHANDIN",
+        "caption": "AMBA REBORN",
+        "snap": {
+          "word": "vows",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "5-vow",
+          "brief": "Warm bronze-gold daylight in an assembly of kings at the Kuru court (a design choice: the text has Bhishma tell this 'with all these lords of earth' listening, 5.174.2, and names no hall; an open pillared hall of dark carved wood, a high beamed roof, woven mats, tiers of seated lords). The reversal: Bhishma's vow (5.195.15). Seen from low: the camera near the floor looking up, medium shot, composed for a low-angle push toward his face. At the centre, tall and upright, Bhishma, the old man of the series (about eighty, weathered olive-brown skin with deep lines at the brow and the corners of the eyes, a long straight nose, a strong high brow and long jaw, heavy white eyebrows, a full white beard to the collarbone, long white hair swept back and tied in a low knot, bare head, no crown): in an ivory silk dhoti with a broad gold hem and a cream silk upper cloth with an indigo-and-gold zigzag border over one shoulder (hindu/dhoti-ivory-silk, hindu/upper-cloth-cream-silk), no armour, no weapon, no jewellery; his right hand raised palm out in his vow, his left hand pressed flat to his chest, his chin lifted, his eyes steady and grave and the brightest thing in the upper frame, looking out over the lords (5.195.15: 'I will not look at him even for a moment'). Below and to the left, smaller in the middle distance, the young king he speaks to, Duryodhana (5.174.1, left unnamed in the voice): a stocky man of about thirty, fair-brown skin, a heavy black moustache and a hard, thoughtful face, a tall gold crown set with rubies (hindu/crown-gold-ruby), a crimson silk dhoti and a gold collar, seated forward on a low seat, one hand at his chin, 'reflecting for a moment' (5.195.16). On both sides and behind him, rows of seated lords of the earth, unnamed, in turbans and silk, leaning in to listen, their faces grave. Faces above the bottom fifth, which holds only woven mats and the hem of his dhoti; the top fifth stays dark carved beams in shadow for the label. Fact: Bhishma tells Duryodhana that Sikhandin was born a woman to Drupada and became a man, that spies and Narada told him so, and that the eldest daughter of the ruler of Kasi, Amva, was born in Drupada's line as Sikhandin; it is his vow, known over all the world, that he will not shoot a weapon at one who was a woman before, and he will not look at him even for a moment [S1 5.195.14-5.195.15]. Flags: the hall, the lords and Duryodhana's look are design choices (the text names no place and gives no looks); Drupada raising his daughter as a son and Sikhandin are not shown in this painting (the beat has one painting; the vow is the turn); his old-man's dress is a design choice. Object rule: nothing is held; only cloth, beard, hair, lamp flames and the lords' shawls move.",
+          "figures": [
+            "Bhishma"
+          ],
+          "wear": {
+            "Bhishma": [
+              "hindu/dhoti-ivory-silk",
+              "hindu/upper-cloth-cream-silk"
+            ]
+          },
+          "clip": true,
+          "transition": "pull-out",
+          "bridge": {
+            "kind": "element",
+            "from": "smoke from the hall's oil lamps drifts across the lens and thickens until it fills the whole frame",
+            "to": "Painting 6 opens inside the same drifting smoke, now pale battle dust, parting on the open plain and the war car"
+          },
+          "animate": "Bhishma holds his raised hand steady and speaks his vow, his beard and cloth stirring; Duryodhana shifts forward with his hand at his chin, the lords murmur and lean in, lamp flames waver. The camera pushes brisk up from low toward Bhishma's grave eyes, holding the judgement in frame, then lamp smoke drifts across the lens onto painting 6.",
+          "move": "low-angle-push",
+          "heroMove": true,
+          "setting": "An assembly of kings at the Kuru court, daylight; a design choice, the text names no hall (5.174.2).",
+          "handover": "quick",
+          "handoverReason": "a jump in time and place: from the vow in the hall to the tenth day of the war"
+        }
+      }
+    },
+    {
+      "id": "tenth",
+      "narration": "On the tenth day, Arjuna attacks, Sikhandin before him. These arrows are not Sikhandin's, Bhishma says. He falls, held up by arrows.",
+      "durationSec": 8.9,
+      "source": "P6: on the tenth day Arjuna attacks with Sikhandin to the fore; Bhishma says 'These are not Sikhandin's'; he falls, his body held off the ground by arrows — [S1 6.120.9-6.120.13, 6.120.18-6.120.19]",
+      "visual": {
+        "type": "painting",
+        "title": "THE TENTH DAY",
+        "caption": "ARJUNA, SIKHANDIN IN FRONT",
+        "snap": {
+          "word": "attacks",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "6-arrows",
+          "brief": "Bronze-gold midday on Kurukshetra (hindu/kurukshetra), the tenth day (6.120.9-6.120.14). Medium-wide at eye level from the side, composed for a push toward Bhishma. At the centre-right, tall in his war car, Bhishma, the old man of painting 5 (weathered olive-brown skin, long straight nose, strong high brow and long jaw, full white beard to the collarbone, long white hair tied in a low knot, bare head): a dark-bronze scale cuirass on an indigo lining (hindu/cuirass-bronze-scale) and an ivory silk dhoti with a gold hem (hindu/dhoti-ivory-silk), his left hand gripping the car rail and his right hand holding the snapped half of his great black-horn bow (hindu/bow-black-horn; Arjuna cut all his bows, 6.120.11), the other half falling; he is smiling, calm and unafraid, his chin lifted, looking straight toward Arjuna ('said unto Dussasana with a smile', 6.120.13); nine arrows stand together through the mail at his chest (Sikhandin's nine arrows, 6.120.9) and he stands unmoved, and further arrows stand through the mail at his sides, clean, no blood, no wound. Across the lower left, from the left edge toward him, a long line of gold-fletched arrows streaks in one continuous file ('coursing towards me in one continuous line', 6.120.13), the nearest shafts huge and sharp in the foreground. In the left middle distance, Sikhandin in front, in his own car, a lean young warrior of about thirty, light-brown skin, a narrow stern face, a thin moustache, black hair in a knot (a design choice: nothing like Amba's face), a dark-brown riveted iron cuirass (hindu/cuirass-iron-riveted) and a cream cotton dhoti (hindu/dhoti-cream-cotton), drawing a pale ash-wood bow (hindu/bow-ash-wood) at Bhishma. Directly behind Sikhandin and just above his shoulder, Arjuna in a white-horsed car with an ape on its banner (6.120.17, 6.120.14): a young-looking warrior of light-brown skin, clean-shaven, long black hair half-knotted, a gold-lacquered lamellar cuirass with a round sun-disc boss, an indigo silk dhoti, a plain gold armlet (hindu/cuirass-gold-lamellar, hindu/dhoti-indigo-silk, hindu/armlet-gold-plain), drawing a long dark bow with its crimson quiver at the hip (hindu/bow-and-quiver) over Sikhandin's shoulder, his face fierce and set; Arjuna's car is cropped so no charioteer shows. Beyond, soft in dust, Kaurava and Pandava cars and foot soldiers in mail fighting, banners, spears. Faces above the bottom fifth, which holds only the car's wheel, trampled earth and arrow shafts; the top fifth stays dust-lit sky for the label. Fact: on the tenth day Sikhandin struck Bhishma in the chest with nine arrows and he stood unmoved like a mountain; Arjuna, placing Sikhandin to the fore, cut off all his bows and pierced him; Bhishma said with a smile that these arrows, coursing in one continuous line and cutting through his mail, were not Sikhandin's; pierced in every part, he fell from his car, his body held off the ground by the arrows [S1 6.120.9-6.120.14, 6.120.18-6.120.19]. Flags: Bhishma's armour and look, Sikhandin's look and armour, and the library bow standing for Gandiva are design choices; Krishna, Arjuna's charioteer, is left out; the fall itself is the next painting. Violence by its moment: arrows in flight and standing in mail, no wound, no blood. Object rule: the half-bow stays in his hand; only dust, beard, hair, cloth, banners and arrows in flight move.",
+          "figures": [
+            "Bhishma",
+            "Arjuna",
+            "Sikhandin"
+          ],
+          "wear": {
+            "Bhishma": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-ivory-silk",
+              "hindu/bow-black-horn"
+            ],
+            "Arjuna": [
+              "hindu/cuirass-gold-lamellar",
+              "hindu/dhoti-indigo-silk",
+              "hindu/armlet-gold-plain",
+              "hindu/bow-and-quiver"
+            ],
+            "Sikhandin": [
+              "hindu/cuirass-iron-riveted",
+              "hindu/dhoti-cream-cotton",
+              "hindu/bow-ash-wood"
+            ]
+          },
+          "clip": true,
+          "transition": "match-cut",
+          "bridge": {
+            "kind": "swing",
+            "from": "a volley of Arjuna's arrows streaks across the lens like a wipe, the shafts filling the whole frame",
+            "to": "Painting 7 opens on arrow shafts, large across the foreground, standing up through the body of the fallen Bhishma"
+          },
+          "animate": "Bhishma stands smiling as arrows streak at him in one line, beard and cloth stirring, the broken bow half falling; Sikhandin draws, Arjuna looses over his shoulder, the cars lunge, dust rolls, banners snap. The camera pushes brisk toward his smile, then a volley sweeps across the lens onto painting 7. One continuous shot.",
+          "move": "push",
+          "location": "hindu/kurukshetra",
+          "handover": "continuous",
+          "handoverReason": "the volley that pierces him is the same shafts that hold him off the ground"
+        }
+      }
+    },
+    {
+      "id": "fell",
+      "narration": "Siva promised Amba she would slay him. The arrows that fell him are not hers. It begins when",
+      "durationSec": 7.4,
+      "source": "P7 (send line, loop): Siva's promise that she would slay him; the arrows that bring him down are Arjuna's, not Sikhandin's; the loop runs into the hook — [S1 5.190.4, 6.120.8, 6.120.11, 6.120.13]",
+      "visual": {
+        "type": "painting",
+        "snap": {
+          "word": "fell",
+          "motion": "push-in"
+        },
+        "plan": {
+          "id": "7-fall",
+          "brief": "Gold-red low sunlight, a little before sunset, Kurukshetra (hindu/kurukshetra), just after the fall (6.120.18-6.120.19). Seen from directly overhead, held high and descending slowly (fate looking down, never a spiral): at the centre Bhishma, the old man of painting 5, lies on his back with his head to the east, toward the upper left of the frame (6.120.18); his whole body is pierced through by arrows, not two fingers' breadth unpierced (6.120.18): dozens of feathered shafts pass clean through the bronze scales, his arms, thighs and legs, their fletched ends standing up out of the front of his body and their points coming out beneath his back and legs and driven into the earth, so that the arrows that pierce him are the bed: they hold his body off the ground, raised about a forearm's length, never touching it ('Pierced all over with arrows, his body touched not the ground', 6.120.19); no blood, no open wounds, the shafts simply pass through (violence by its moment); from above, the gold-and-white fletching bristles up from every part of his body toward the camera and his raised body throws a clear shadow onto the earth beneath it; he wears the dark-bronze scale cuirass on its indigo lining and the ivory silk dhoti with a gold hem (hindu/cuirass-bronze-scale, hindu/dhoti-ivory-silk); his white beard and white hair spread on the shafts, his arms lying open; his eyes are open and fixed upward, calm, looking past the camera toward the low southern sun, the brightest face in the frame. A long raking gold-red light from the lower left edge of the frame throws every arrow's shadow long across the pale earth. At a respectful distance, small and unnamed, kings and soldiers stand back with their heads bowed (6.120.18), bare-headed or in simple cloth turbans, no helmets with brims, crests or cheek-guards (nothing Roman or European); broken cars, fallen banners (plain cloth or a sun disc or a lotus, never an eagle or any bird) and still bodies of warriors lie on the dusty earth. Far in the lower left, small, a lean young warrior in a dark-brown riveted iron cuirass and cream dhoti stands in his car with his pale ash-wood bow lowered (Sikhandin, a design choice: the text does not place him after the fall; hindu/cuirass-iron-riveted, hindu/dhoti-cream-cotton, hindu/bow-ash-wood). The top fifth is dust-lit pale ground; the bottom fifth holds only earth, shafts and shadows. Fact: pierced in every limb by Arjuna's arrows, he fell from his car with his head to the east a little before sunset; his body, pierced all over with arrows, touched not the ground; he lay on a bed of arrows [S1 6.120.18-6.120.19]; his own words give the arrows to Arjuna and not to Sikhandin [S1 6.120.13]. Flags: the overhead view, the number of shafts, the height of his body and Sikhandin's place in the picture are design choices; the dead warriors lie still, no blood. Object rule: nothing is held except the lowered bow; only dust, cloth, hair and the beard move; Bhishma only breathes.",
+          "figures": [
+            "Bhishma",
+            "Sikhandin"
+          ],
+          "wear": {
+            "Bhishma": [
+              "hindu/cuirass-bronze-scale",
+              "hindu/dhoti-ivory-silk"
+            ],
+            "Sikhandin": [
+              "hindu/cuirass-iron-riveted",
+              "hindu/dhoti-cream-cotton",
+              "hindu/bow-ash-wood"
+            ]
+          },
+          "clip": true,
+          "transition": "loop",
+          "loopShift": "flicker-on",
+          "bridge": {
+            "kind": "shape",
+            "from": "the camera sinks until the upright arrow shafts standing out of his body fill the whole frame",
+            "to": "take 1's first frame: the same upright shapes as the tongues of fire rising round Amba's face"
+          },
+          "animate": "Bhishma lies still on the shafts, chest rising slowly, eyes open on the sky; dust drifts over the field, cloth and banners stir, the standing kings keep their heads bowed, far below Sikhandin lowers his bow. The camera descends slowly from directly overhead, never spinning, until the upright shafts fill the frame and turn into rising flames, then it opens in painting 1, the loop.",
+          "move": "overhead",
+          "location": "hindu/kurukshetra",
+          "handover": "continuous",
+          "handoverReason": "the loop: the last take lands on the first frame, the hook"
+        }
+      }
+    }
+  ],
+  "wardrobe": {
+    "make": [
+      {
+        "ref": "trident",
+        "for": "Siva",
+        "folder": "weapons",
+        "description": "A tall iron trident with three sharp tines, a long dark-wood shaft bound in gold at the grip and under the tines, a small cloth streamer tied below the tines, laid horizontally",
+        "basis": "[S1 5.190.2] ('bearing the trident'); its look is a design choice"
+      },
+      {
+        "ref": "hindu/wrap-tiger-skin",
+        "folder": "clothing",
+        "description": "Knee-length wrap of tawny tiger skin with black stripes, tied at the waist with a plain cord, the lower edge a little ragged",
+        "basis": "design choice (later iconography; the text gives only the trident and 'in his own form' [S1 5.190.2])"
+      }
+    ]
+  },
+  "locations": {
+    "make": []
+  },
+  "transitions": [
+    {
+      "after": "refused",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "light-passing",
+      "motion": "the camera lifts over the gate court's carved pillars as the sun swings across the sky, shadows sweeping round the paving and the light turning from summer glare to monsoon grey to a cold clear dawn, then sinks through grey-green forest mist onto a trodden clearing still moving as the clip ends; no faces, no figure in focus",
+      "reason": "twelve years pass and the place changes, from Salwa's court to the forest where she fasts (5.189.5); only the light and the seasons pass; over the words at a join between takes (owner, 2026-12-24, takes first)"
+    },
+    {
+      "after": "vow",
+      "sec": 2.5,
+      "mode": "over",
+      "kind": "dust-push",
+      "motion": "lamp smoke in the hall's dark beams thickens and is torn by wind into pale rolling battle dust that parts on an open plain under a hard noon sky, banners snapping and arrow shafts standing in the earth, the camera still travelling as the clip ends; no faces, no figure in focus",
+      "reason": "a jump in time and place from the vow in the hall to the tenth day of the war (5.195.15 to 6.120.9); over the words at a join between takes (owner, 2026-12-24, takes first)"
+    }
+  ]
+}

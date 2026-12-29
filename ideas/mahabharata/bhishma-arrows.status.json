@@ -11,29 +11,60 @@
     },
     "art": {
       "paintings": {
-        "scene-1-hook-face.png": "approved",
         "scene-2-demand.png": "approved",
         "scene-3-oath.png": "approved",
-        "scene-4-arrows.png": "approved",
-        "scene-5-bed.png": "approved",
-        "scene-6-breath.png": "approved"
+        "scene-1-hook-face-v2.png": "approved",
+        "scene-4-arrows-v2.png": "approved",
+        "scene-5-bed-v2.png": "approved",
+        "scene-6-breath-v2.png": "approved"
       },
       "sheets": {
         "bhishma": "bhishma-sheet-v1.png",
         "the-fisherman-chief": "the-fisherman-chief-sheet-v1.png",
         "arjuna": "arjuna-sheet-v1.png"
-      }
+      },
+      "clips": {
+        "clip-scene-1-hook-face.mp4": "approved",
+        "clip-scene-2-demand.mp4": "approved",
+        "clip-scene-4-arrows.mp4": "approved",
+        "clip-scene-6-breath.mp4": "approved",
+        "transition-hook.mp4": "approved",
+        "transition-oath.mp4": "approved",
+        "transition-sun.mp4": "approved"
+      },
+      "approvedAt": "2026-12-25T04:01:59.428Z"
     },
     "scenes": {
-      "approvedAt": "2026-12-24T17:24:33.044Z",
+      "approvedAt": "2026-12-24T21:19:55.545Z",
       "files": [
-        "scene-1-hook-face.png",
+        "scene-1-hook-face-v2.png",
         "scene-2-demand.png",
         "scene-3-oath.png",
-        "scene-4-arrows.png",
-        "scene-5-bed.png",
-        "scene-6-breath.png"
+        "scene-4-arrows-v2.png",
+        "scene-5-bed-v2.png",
+        "scene-6-breath-v2.png"
       ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-25T04:01:59.428Z",
+      "files": [
+        "clip-scene-1-hook-face.mp4",
+        "clip-scene-2-demand.mp4",
+        "clip-scene-4-arrows.mp4",
+        "clip-scene-6-breath.mp4",
+        "transition-hook.mp4",
+        "transition-oath.mp4",
+        "transition-sun.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-28T03:00:48.910Z",
+      "hash": "sha1:d53e8bb951482438e4ff91ef9ffef5acd96ed383",
+      "musicVolume": 0.18
+    },
+    "kit": {
+      "approvedAt": "2026-12-28T14:27:37.015Z"
     }
   },
   "history": [
@@ -136,6 +167,196 @@
       "at": "2026-12-24T17:24:33.044Z",
       "event": "gate 2: scenes approved (6 paintings)",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-24T21:16:39.103Z",
+      "event": "painting set aside: scene-1-hook-face.png → art/videos/bhishma-arrows/old/scene-1-hook-face.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T21:16:39.127Z",
+      "event": "painting set aside: scene-4-arrows.png → art/videos/bhishma-arrows/old/scene-4-arrows.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T21:16:39.140Z",
+      "event": "painting set aside: scene-5-bed.png → art/videos/bhishma-arrows/old/scene-5-bed.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T21:16:39.151Z",
+      "event": "painting set aside: scene-6-breath.png → art/videos/bhishma-arrows/old/scene-6-breath.png",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-24T21:19:55.545Z",
+      "event": "gate 2: scenes approved (6 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-25T03:49:46.579Z",
+      "event": "Claude art run ok ($1.77), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T03:49:48.126Z",
+      "event": "take prompts written for clip-scene-1-hook-face, clip-scene-2-demand, clip-scene-4-arrows, clip-scene-6-breath and 3 quick transition(s); making the takes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T03:59:35.626Z",
+      "event": "Claude art run ok ($1.38), claude-sonnet-5-5; 446 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:00:19.215Z",
+      "event": "take check: 3 take(s) need a remake before gate 3: clip-scene-1-hook-face (landing); clip-scene-2-demand (landing); clip-scene-4-arrows (landing)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:01:59.428Z",
+      "event": "gate 3: clips approved (7)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-25T04:02:00.110Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:08:47.692Z",
+      "event": "Claude fill run ok ($1.51), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:28:14.494Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-25T04:36:10.042Z",
+      "event": "Claude music run ok ($0.38), claude-sonnet-5-5; 1050 ElevenLabs credits (2 generations)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T04:36:10.063Z",
+      "event": "ElevenLabs music: music-eleven-take1-52s-loop.wav, music-eleven-take2-52s-loop.wav; music-eleven-take1-52s-loop.wav put in use (pick another on the Music card), run voice again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-26T23:44:44.425Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-27T03:28:18.609Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:28:59.278Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-27T03:29:38.105Z",
+      "event": "render doctor: the preview render failed for a reason Studio has no ready fix for; an automatic pipeline fix run started (my5ahzz7-8d83cb)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:31:16.334Z",
+      "event": "fix my5ahzz7-8d83cb (Pipeline proposal): \"AUTOMATIC RENDER FIX (owner, 2026-12-22: render failures are fixed without asking). The preview render of bhishma-arrows\"; cause: `markUploaded` (`ui/server/edits.mjs:1479`) deleted karna-forgets' media while the bhishma-arrows render was copying the whole `renderer/public` folder; it only waits for jobs on the same video.; changed: nothing",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:31:16.348Z",
+      "event": "Claude fix run ok ($1.04), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:31:16.356Z",
+      "event": "render doctor: the automatic fix run my5ahzz7-8d83cb found the cause and wrote a code change (p-20261227-032936-ulr7); it waits for the owner's Apply on the Proposals page, then render again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:40:39.862Z",
+      "event": "preview check: longest fade set for the join(s) at 51.47 s; joins re-timed and the preview rendered again; abrupt change inside a take at 12 s: look at that take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:40:39.893Z",
+      "event": "joins re-timed before the render: the clips, the voice or the join overrides changed since they were last timed",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:41:21.110Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-27T03:41:38.436Z",
+      "event": "render doctor: the preview render failed (joins out of date); fixed by itself and rendering again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:42:32.872Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-27T03:49:21.777Z",
+      "event": "render doctor: the preview render passed after the automatic voice/joins fixes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-27T03:50:02.192Z",
+      "event": "preview check: still abrupt at 51.47 s (clip-scene-6-breath into clip-scene-1-hook-face) with the longest fade: remake the take that lands there; abrupt change inside a take at 12 s: look at that take",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T02:59:47.667Z",
+      "event": "preview approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T02:59:59.793Z",
+      "event": "music level 0.08 → 0.18 (set at the preview; the final uses it); preview approval cleared (approve again at this level)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T03:00:24.035Z",
+      "event": "preview approved (music at 0.18)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T03:00:48.916Z",
+      "event": "preview approved (music at 0.18)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T03:46:51.644Z",
+      "event": "Claude publish run ok ($0.88), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T14:23:08.586Z",
+      "event": "first comment picked: \"Would you have given up the throne for your father, as Devavrata did?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T14:27:37.015Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T14:28:37.849Z",
+      "event": "marked uploaded 2026-12-28",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T14:28:37.882Z",
+      "event": "cleaned up after upload: 33 files, 244 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -144,9 +365,17 @@
     "names": "1c00176f-2adb-4a94-9aa0-9e8c52424bee",
     "storyboard": "a2ad4458-1dd2-41b2-a591-7861638c1cca",
     "narration": "7c866491-723a-4333-b174-e1acb250ce46",
-    "art": "21aa789d-483a-4677-bdbd-085b900f6ef0"
+    "art": "92f79bf3-666c-4db6-90ec-a7436b7ce464",
+    "fill": "ba875f85-2504-401a-8d0c-3ca85519a862",
+    "music": "cea4de34-7106-44b2-b64d-7e192b1e1a97",
+    "publish": "482ffcc6-0abc-4e32-9d1a-2c2dc004928e"
   },
   "credits": {
-    "spent": 192
+    "spent": 638
+  },
+  "uploaded": {
+    "date": "2026-12-28",
+    "youtube": "https://youtube.com/shorts/AVHF-DekPpc",
+    "instagram": "https://www.instagram.com/p/Dhfts_sOMHM/"
   }
 }

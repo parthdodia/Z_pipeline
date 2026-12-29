@@ -1,4 +1,5 @@
 // Stage inference: files first, approvals from status.json, out-of-date from hashes and mtimes.
+import { isCine, evaluateCine } from "./cinematic.mjs";
 import { join } from "node:path";
 import { uncheckedNames, mp4Seconds, ROOT } from "../../scripts/lib.mjs";
 import {
@@ -46,7 +47,7 @@ export function slugsIn(n) {
   const set = new Set();
   for (const f of listDir(`ideas/${n}`, (d) => d.isFile())) {
     if (f === "backlog.md" || f.startsWith(".")) continue;
-    const m = f.match(/^([a-z0-9-]+)(\.script\.md|\.sources\.md|\.status\.json|\.md)$/);
+    const m = f.match(/^([a-z0-9-]+)(\.script\.md|\.shots\.json|\.sources\.md|\.status\.json|\.md)$/);
     if (m) set.add(m[1]);
   }
   for (const s of storyboardSlugs()) if (readJsonSafe(sbRel(s))?.meta?.niche === n) set.add(s);
@@ -85,6 +86,7 @@ const S = (state, detail, extra = {}) => ({ state, detail, ...extra });
 
 /** Evaluate one video. jobsFor(slug) -> { running: bool, failed: job|null } */
 export function evaluate(n, slug, jobsFor = () => ({})) {
+  if (isCine(n)) return evaluateCine(n, slug, jobsFor, STAGES); // wordless reels (docs/prd-cinematic-niche.md)
   const info = niche(n);
   const sc = exists(scriptRel(n, slug)) ? safeRead(() => readScript(n, slug)) : null;
   const ds = exists(dossierRel(n, slug)) ? safeRead(() => readDossier(n, slug)) : null;
@@ -246,7 +248,7 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
     if (!info.painted) stages.art = S("skipped", "This niche has no paintings");
     else if (sb && !sbUsesPaintings && !pics.length) stages.art = S("skipped", "Storyboard uses no paintings");
     else if (!sb && !pics.length) { scenesOk = false; stages.art = S("waiting", "Waits for the storyboard plan: it decides which paintings to make."); }
-    else if (plan && !sbOk) { scenesOk = false; stages.art = S("waiting", `Waits for the storyboard plan to match the approved script (${plan.items.length} paintings planned).`); }
+    else if (plan && !sbOk && !g.scenes?.forced) { scenesOk = false; stages.art = S("waiting", `Waits for the storyboard plan to match the approved script (${plan.items.length} paintings planned).`); }
     else if (!lenOk && !pics.length) { scenesOk = false; stages.art = S("waiting", lenWait); }
     else if (!pics.length) {
       scenesOk = false;
@@ -255,7 +257,9 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
       const map = g.art?.paintings ?? {};
       const pending = pics.filter((p) => map[p.file] !== "approved");
       const missing = plan ? plan.items.filter((i) => !i.files.length) : [];
-      if (missing.length) { scenesOk = false; stages.art = S("todo", `${plan.made} of ${plan.items.length} planned paintings made; still to paint: ${missing.map((i) => i.id).join(", ")}`); }
+      // Force approve (owner, 2026-12-24): forced scenes stay approved while no new painting arrives
+      if (g.scenes?.forced && !pending.length) stages.art = S("done", `${pics.length} paintings force approved ${day(g.scenes.approvedAt)}`);
+      else if (missing.length) { scenesOk = false; stages.art = S("todo", `${plan.made} of ${plan.items.length} planned paintings made; still to paint: ${missing.map((i) => i.id).join(", ")}`); }
       else if (pending.length) { scenesOk = false; stages.art = S("needs-you", g.scenes?.approvedAt || g.art?.approvedAt ? `${pending.length} new painting${pending.length === 1 ? "" : "s"} since gate 2. Check the grid and approve the scenes again.` : `Gate 2: ${pics.length} paintings ready. Check the grid (set aside, repaint note or edit any), then approve the scenes.`); }
       else stages.art = S("done", `${pics.length} paintings approved${g.scenes?.approvedAt ? ` ${day(g.scenes.approvedAt)}` : ""}`);
     }
@@ -332,6 +336,8 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
   const finalSettles = voiceOk && !!g.preview?.approvedAt && !!lastFinal && !!voicedHash &&
     lastFinal.mtime > Date.parse(g.preview.approvedAt) && mtime(voicedRel(slug)) <= lastFinal.mtime;
   if (!exists(previewRel(slug))) stages.preview = S(voiceOk ? "todo" : "waiting", "Render the preview.");
+  // Force approve (owner, 2026-12-24): a forced preview stays approved while the voiced storyboard is as it was then
+  else if (g.preview?.forced && g.preview.approvedAt && voicedHash && g.preview.hash === voicedMixHash(slug)) { previewOk = true; stages.preview = S("done", `Force approved ${day(g.preview.approvedAt)}`); }
   else if (finalSettles && !(previewCurrent(slug) && (g.preview.hash === voicedHash || g.preview.hash === voicedMixHash(slug)))) {
     previewOk = true;
     stages.preview = S("done", `Approved ${day(g.preview.approvedAt)}; ${lastFinal.file} was rendered after it with Studio's automatic join and music fit`);
@@ -354,7 +360,9 @@ export function evaluate(n, slug, jobsFor = () => ({})) {
   // Kit
   let kitOk = false;
   const kitFiles = fin && fin.details && fin.thumbs.length === 2;
-  if (!kitFiles) stages.kit = S(finalOk ? "todo" : "waiting", "Make the upload kit from the Final Kit card (Claude) or with /publish in Claude Code.");
+  // Force approve (owner, 2026-12-24): a forced kit needs only its upload details, and stays approved until they change
+  if (g.kit?.forced && g.kit.approvedAt && fin?.details && Math.max(...[fin.details, ...fin.thumbs].map(mtime)) <= Date.parse(g.kit.approvedAt) + 2000) { kitOk = true; stages.kit = S("done", `Force approved ${day(g.kit.approvedAt)}`); }
+  else if (!kitFiles) stages.kit = S(finalOk ? "todo" : "waiting", "Make the upload kit from the Final Kit card (Claude) or with /publish in Claude Code.");
   else if (!finalOk) stages.kit = S("stale", "Made for an older final.");
   else if (g.kit?.approvedAt) {
     const changed = Math.max(...[fin.details, ...fin.thumbs].map(mtime)) > Date.parse(g.kit.approvedAt) + 2000;

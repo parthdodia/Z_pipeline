@@ -78,6 +78,9 @@
       "approvedAt": "2026-12-23T17:24:20.197Z",
       "hash": "sha1:46e08c61783f6fc80547d3fced39a654838fafdc",
       "musicVolume": 0.18
+    },
+    "kit": {
+      "approvedAt": "2026-12-25T03:40:46.659Z"
     }
   },
   "history": [
@@ -335,6 +338,31 @@
       "at": "2026-12-23T17:24:20.200Z",
       "event": "preview approved (music at 0.18)",
       "by": "owner"
+    },
+    {
+      "at": "2026-12-24T21:24:39.831Z",
+      "event": "Claude publish run ok ($0.82), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-25T03:36:50.852Z",
+      "event": "first comment picked: \"Drona turned him away; Karna lied his way in. Who was right?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-25T03:40:46.659Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-27T03:29:32.409Z",
+      "event": "marked uploaded 2026-12-26",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-27T03:29:32.460Z",
+      "event": "cleaned up after upload: 43 files, 275 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -345,7 +373,8 @@
     "narration": "954f8d0f-ccaa-4212-a669-9f492b80dce6",
     "art": "cc2d8d64-79aa-467e-a8e1-6d1b730b0090",
     "fill": "3325a2b4-fa28-413b-a89d-12cc586c0efd",
-    "music": "ebc8d915-1db4-4d24-bbc8-b7134f17861b"
+    "music": "ebc8d915-1db4-4d24-bbc8-b7134f17861b",
+    "publish": "75b0e0d1-ef26-4926-8cdb-6d7a4fb815c3"
   },
   "credits": {
     "spent": 725
@@ -356,5 +385,10 @@
       "file": "music-hindu-score-s9774-54s-loop.wav",
       "approvedAt": "2026-12-23T01:37:56.073Z"
     }
+  },
+  "uploaded": {
+    "date": "2026-12-26",
+    "youtube": "https://youtube.com/shorts/hXWbJ_pKGI4",
+    "instagram": "https://www.instagram.com/reel/DhX47j-TqU9/"
   }
 }

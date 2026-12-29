@@ -1,4 +1,5 @@
 import { FixBox, useStartFix, useFixJob } from "../../components/fix";
+import { ForceApprove } from "../../components/force";
 import { Fragment, useState } from "react";
 import { media, post, put, upload } from "../../api";
 import { useLive, useJobsFor } from "../../live";
@@ -171,7 +172,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         <div className="callout gold">
           <b>Art waits for the narration.</b>{" "}
           <span className="small">{v.eleven && !v.eleven.matches ? "Record it first: its length is measured on the take, so no credits go on paintings that would not fit." : v.length.over ? "It runs over this video's cap: trim the script first." : "Its length is measured first, so no credits go on paintings that would not fit."}</span>
-          <LengthLine v={v} niche={niche} slug={slug} />
+          <LengthLine v={v} niche={niche} slug={slug} reload={reload} />
         </div>
       )}
       <div className="panel">
@@ -202,6 +203,8 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
               ? <button disabled={!!busy} onClick={() => call("scenes", { action: "clear" }, "Gate 2 approval cleared")}>Clear</button>
               : <button className={`primary${nextCls(v, "approve-scenes")}`} disabled={!!busy || stage.state !== "needs-you"} title={stage.state !== "needs-you" ? stage.detail : "Approve every painting on screen (set aside, repaint-note or edit any first)"}
                   onClick={() => call("scenes", { action: "approve" }, "Gate 2: scenes approved")}>Make clips from these</button>}
+            {stage.state !== "done" && a.paintings?.length > 0 && <ForceApprove gate="scenes" what="the scenes (gate 2)" call={call} busy={busy}
+              extra="Every painting on screen is approved, even if the plan still wants paintings or no longer matches the script." />}
           </div>
           {clipsStage && clipsStage.state !== "skipped" && (
             <div className="row">
@@ -212,6 +215,8 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                 ? <button disabled={!!busy} onClick={() => call("clips", { action: "clear" }, "Gate 3 approval cleared")}>Clear</button>
                 : <button className={`primary${nextCls(v, "approve-clips")}`} disabled={!!busy || clipsStage.state !== "needs-you"} title={clipsStage.state !== "needs-you" ? clipsStage.detail : "Approve every clip on screen; fill then runs automatically"}
                     onClick={() => call("clips", { action: "approve" }, "Gate 3: clips approved; filling the storyboard")}>Approve the clips</button>}
+              {clipsStage.state !== "done" && <ForceApprove gate="clips" what="the clips (gate 3)" call={call} busy={busy}
+                extra="Every clip on screen is approved, even if some beats have no clip; fill then runs by itself." />}
             </div>
           )}
           {fillStage?.state !== "skipped" && <span className="small faint">After gate 3 the storyboard is filled automatically ({fillStage?.detail}).</span>}

@@ -1,4 +1,5 @@
 import { FixBox } from "../../components/fix";
+import { ForceApprove } from "../../components/force";
 import { ThumbEditor, type Place } from "../../components/thumbEditor";
 import { useEffect, useState } from "react";
 import { api, media, post, put, today } from "../../api";
@@ -184,7 +185,7 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
   const [up, setUp] = useState({ date: today(), youtube: "", instagram: "" });
   const kitStage = v.stages.find((s: any) => s.key === "kit");
   const lastThumbs = jobs.find((j) => j.command === "thumbs");
-  const lastFinal = jobs.find((j) => j.command === "final");
+  const lastFinal = jobs.find((j) => j.command === "final" || j.command === "cine-final");
   const versions = f?.versions ?? [];
   const current = versions.find((x: any) => x.file === ver) ?? versions[versions.length - 1];
   return (
@@ -281,6 +282,8 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
                 : <button className={`primary${nextCls(v, "approve-kit")}`} disabled={!!busy || !f?.details || (f?.thumbs?.length ?? 0) < 2 || (!!f?.comment && !f.comment.chosen)}
                     title={f?.comment && !f.comment.chosen ? "Pick the first comment first" : undefined}
                     onClick={() => call("kit", { action: "approve" }, "Kit approved")}>Approve kit</button>}
+              {!v.ok.kitOk && f?.details && <ForceApprove gate="kit" what="the upload kit (gate 5)" call={call} busy={busy}
+                extra="It approves the kit even without both thumbnails, a picked first comment or a current final. Publishing still waits for your own Publish click." />}
             </span>
           </div>
           <ClaudeRun v={v} niche={niche} slug={slug} stage="publish" label={f?.details ? "Remake kit" : "Make kit"} chat={`/publish storyboards/${slug}.voiced.storyboard.json`} disabledReason={versions.length ? null : "Render the final first"} />

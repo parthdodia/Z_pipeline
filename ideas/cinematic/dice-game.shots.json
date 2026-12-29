@@ -1,0 +1,749 @@
+{
+  "version": 2,
+  "slug": "dice-game",
+  "niche": "cinematic",
+  "title": "The Dice Game: Draupadi's Question",
+  "mainCharacter": "Draupadi",
+  "storyLine": "Yudhishthira stakes his wealth, his brothers, himself and then Draupadi and loses them all; she sends one question into the hall, the elders stay silent, robes of many hues cover her, and her own two boons set her husbands free.",
+  "bpm": 120,
+  "track": "rap",
+  "style": "indian",
+  "prologue": { "text": "He gambled away his own wife. What she asked next... silenced the whole hall.", "facts": ["S1 2.64.28", "S1 2.64.30", "S1 2.66.5", "S1 2.66.10"], "clip": "C1" },
+  "scenes": [
+    { "id": 1, "title": "The throw" },
+    { "id": 2, "title": "Everything staked" },
+    { "id": 3, "title": "The question" },
+    { "id": 4, "title": "The silent elders" },
+    { "id": 5, "title": "Not won" },
+    { "id": 6, "title": "The robes" },
+    { "id": 7, "title": "The boons" },
+    { "id": 8, "title": "The road home" }
+  ],
+  "lyrics": [
+    {
+      "n": 1,
+      "text": "Sakuni throws and he wins every throw,",
+      "section": "verse1",
+      "facts": ["S1 2.59.4", "S1 2.64.3", "S1 2.64.9"]
+    },
+    {
+      "n": 2,
+      "text": "The pearls and the herds and the city all go.",
+      "section": "verse1",
+      "facts": ["S1 2.59.2", "S1 2.64.4", "S1 2.64.6"]
+    },
+    {
+      "n": 3,
+      "text": "The king stakes his brothers, himself the same way,",
+      "section": "verse1",
+      "facts": ["S1 2.64.10", "S1 2.64.23", "S1 2.64.24"]
+    },
+    {
+      "n": 4,
+      "text": "And loses Draupadi, the last stake in play.",
+      "section": "verse1",
+      "facts": ["S1 2.64.27", "S1 2.64.28", "S1 2.64.30"]
+    },
+    {
+      "n": 5,
+      "text": "Did he lose himself first? She gets no answer there,",
+      "section": "drop",
+      "facts": ["S1 2.66.5", "S1 2.66.6", "S1 2.66.10"]
+    },
+    {
+      "n": 6,
+      "text": "A prince drags Draupadi in by her hair.",
+      "section": "drop",
+      "facts": ["S1 2.66.12", "S1 2.66.13"]
+    },
+    {
+      "n": 7,
+      "text": "The elders looked silently on when she cried,",
+      "section": "drop",
+      "facts": ["S1 2.66.16", "S1 2.66.17"]
+    },
+    {
+      "n": 8,
+      "text": "And Bhishma himself says he cannot decide.",
+      "section": "drop",
+      "facts": ["S1 2.66.18"]
+    },
+    {
+      "n": 9,
+      "text": "Vikarna alone tells them she is not won,",
+      "section": "drop",
+      "facts": ["S1 2.66.24", "S1 2.66.25", "S1 2.66.26"]
+    },
+    {
+      "n": 10,
+      "text": "Then Karna says take off their robes, every one.",
+      "section": "drop",
+      "facts": ["S1 2.66.29"]
+    },
+    {
+      "n": 11,
+      "text": "Then Dharma sends robe after robe through the hall,",
+      "section": "drop",
+      "facts": ["S1 2.66.31", "S1 2.66.32"]
+    },
+    {
+      "n": 12,
+      "text": "The prince who was pulling sits, shamed by it all.",
+      "section": "drop",
+      "facts": ["S1 2.66.29", "S1 2.66.34"]
+    },
+    {
+      "n": 13,
+      "text": "A jackal howls, then the blind king says ask me,",
+      "section": "verse2",
+      "facts": ["S1 2.70.9", "S1 2.70.10", "S1 2.72.4"]
+    },
+    {
+      "n": 14,
+      "text": "Her first boon, the king who had lost her goes free.",
+      "section": "verse2",
+      "facts": ["S1 2.70.11", "S1 2.70.12"]
+    },
+    {
+      "n": 15,
+      "text": "Her second frees Bhima, Arjuna, all four,",
+      "section": "verse2",
+      "facts": ["S1 2.70.13", "S1 2.70.14"]
+    },
+    {
+      "n": 16,
+      "text": "Then offered a third, she will ask for no more.",
+      "section": "verse2",
+      "facts": ["S1 2.70.14", "S1 2.70.15"]
+    },
+    {
+      "n": 17,
+      "text": "Draupadi freed them, no sword in her hand,",
+      "section": "finale",
+      "facts": ["S1 2.70.11", "S1 2.70.13", "S1 2.71.1"]
+    },
+    {
+      "n": 18,
+      "text": "And cloud-coloured chariots roll home through the land.",
+      "section": "finale",
+      "facts": ["S1 2.72.6"]
+    }
+  ],
+  "clips": [
+    {
+      "id": "C1",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "holds": [],
+      "direction": "left-to-right",
+      "action": "A man's hand in a gold-edged sleeve flings two dice from the left across a gold-inlaid board in the crystal-arched hall; the dice tumble toward the camera, light running along the arches behind them.",
+      "board": 1,
+      "panel": 1
+    },
+    {
+      "id": "C2",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "holds": [],
+      "direction": "right-to-left",
+      "action": "A long string of ocean pearls decked with pure gold slides across the board from right to left into a waiting hand, swinging as it goes.",
+      "board": 1,
+      "panel": 2
+    },
+    {
+      "id": "C3",
+      "mode": "element2video",
+      "figures": ["Yudhishthira", "Bhima", "Arjuna"],
+      "wear": [
+        "Yudhishthira: white silk dhoti, green silk shawl (library items; his dress is not stated), the narrow white band on his hair, ear-rings and royal ornaments",
+        "Bhima and Arjuna: standing behind him in ear-rings, nishkas and royal ornaments (2.64.8; the colours of their dress are a design choice); the twins small and out of focus beside them"
+      ],
+      "holds": [
+        "Yudhishthira: one hand on the board's edge, then laid flat on his own chest",
+        "Bhima and Arjuna: hands empty"
+      ],
+      "direction": "right-to-left",
+      "action": "Yudhishthira, seated at the board, lays his hand flat on his own chest; behind him his brothers stand still in their ornaments, only breathing.",
+      "board": 1,
+      "panel": 3
+    },
+    {
+      "id": "C4",
+      "mode": "element2video",
+      "figures": ["Sakuni", "Yudhishthira"],
+      "wear": [
+        "Sakuni: dark court robes edged with gold, a gold circlet (his look is not stated: a design choice)",
+        "Yudhishthira: as in C3"
+      ],
+      "holds": [
+        "Sakuni: the dice in his left fist, one finger of his right hand lifted",
+        "Yudhishthira: both hands on the board's edge"
+      ],
+      "direction": "left-to-right",
+      "action": "Sakuni leans across the board, the dice in one fist, and lifts a single finger of his other hand at Yudhishthira, who sits still.",
+      "board": 1,
+      "panel": 4
+    },
+    {
+      "id": "C5",
+      "mode": "image2video",
+      "figures": ["Yudhishthira"],
+      "wear": [
+        "Yudhishthira: white silk dhoti, green silk shawl (library items), small and far"
+      ],
+      "holds": [
+        "Yudhishthira: hands slack on his knees"
+      ],
+      "direction": "none",
+      "action": "A slow crane down through the crystal-arched hall: on their high seats the kings and elders all keep their faces turned down and none speaks; at the centre Yudhishthira sits frozen, hands slack; dust drifts in the light.",
+      "board": 1,
+      "panel": 5
+    },
+    {
+      "id": "C6",
+      "mode": "element2video",
+      "figures": ["Dussasana", "Draupadi"],
+      "wear": [
+        "Dussasana: dark red silk court dress, gold belt, blood-red eyes (the eyes: 2.66.12; the rest is a design choice)",
+        "Draupadi: one plain piece of cloth that fully covers her (its colour is a design choice), long curly blue-black hair (2.64.28), no jewels"
+      ],
+      "holds": [
+        "Dussasana: his right fist closed in her long hair, his left hand empty",
+        "Draupadi: both hands held against her cloth"
+      ],
+      "direction": "left-to-right",
+      "action": "Seen small and far down the hall between the arches, Dussasana strides forward with his fist in Draupadi's long blue hair while she, bent forward, lifts her head and looks at the seated elders; the camera pulls back with them.",
+      "board": 1,
+      "panel": 6
+    },
+    {
+      "id": "C7",
+      "mode": "element2video",
+      "figures": ["Draupadi"],
+      "wear": [
+        "Draupadi: one plain piece of cloth that fully covers her, long curly blue-black hair loose, no jewels"
+      ],
+      "holds": [
+        "Draupadi: both hands held against her cloth"
+      ],
+      "direction": "none",
+      "action": "Close on Draupadi: her long hair loose, her face lifted, she turns her head slowly across the hall as she speaks, eyes burning; then she shakes her head once and her face grows calm.",
+      "board": 2,
+      "panel": 1
+    },
+    {
+      "id": "C8",
+      "mode": "element2video",
+      "figures": ["Bhishma", "Drona", "Kripa", "Vidura"],
+      "wear": [
+        "Bhishma: ivory silk dhoti and white shawl, no armour (his look: sheet; his dress here: design)",
+        "Drona: plain white court cloth (his look: sheet)",
+        "Kripa and Vidura: plain white court cloth, kept small (no sheet)"
+      ],
+      "holds": [
+        "all four: hands resting on their knees"
+      ],
+      "direction": "none",
+      "action": "The four elders sit in a row behind the kings, their eyes on someone out of frame; none rises or speaks, only their beards and cloths stir.",
+      "board": 2,
+      "panel": 2
+    },
+    {
+      "id": "C9",
+      "mode": "element2video",
+      "figures": ["Bhishma"],
+      "wear": [
+        "Bhishma: ivory silk dhoti and white shawl, no armour"
+      ],
+      "holds": [
+        "Bhishma: hands empty"
+      ],
+      "direction": "none",
+      "action": "Close on Bhishma: he lifts one open hand to the height of his chest, lets it fall, and turns his eyes away.",
+      "board": 2,
+      "panel": 3
+    },
+    {
+      "id": "C10",
+      "mode": "element2video",
+      "figures": ["Vikarna"],
+      "wear": [
+        "Vikarna: dark blue court cloth edged with gold, gold armlets (his look is not stated: a design choice); young, a prince"
+      ],
+      "holds": [
+        "Vikarna: one hand raised, the other empty"
+      ],
+      "direction": "none",
+      "action": "Vikarna rises among the seated kings, one hand raised, and speaks to them one after another; the kings around him sit still.",
+      "board": 2,
+      "panel": 4
+    },
+    {
+      "id": "C11",
+      "mode": "element2video",
+      "figures": ["Karna"],
+      "wear": [
+        "Karna: dark red court cloth, gold belt, gold armlets, no armour (his dress here is a design choice)"
+      ],
+      "holds": [
+        "Karna: hands empty"
+      ],
+      "direction": "left-to-right",
+      "action": "Karna, seated, flings one arm out across the hall toward the Pandavas in a hard commanding sweep, then brings it back to his knee.",
+      "board": 2,
+      "panel": 5
+    },
+    {
+      "id": "C12",
+      "mode": "element2video",
+      "figures": ["Yudhishthira", "Bhima", "Arjuna"],
+      "wear": [
+        "the Pandavas before: upper garments, ear-rings, nishkas and ornaments (2.64.8)",
+        "the Pandavas after: bare-chested, ornaments and ear-rings still on"
+      ],
+      "holds": [
+        "each: his upper garment, thrown to the floor; then hands empty"
+      ],
+      "direction": "right-to-left",
+      "action": "The Pandavas, seated in a row, pull off their upper garments, throw them down and sit again, ornaments glinting; the last thrown cloth sweeps across the lens.",
+      "board": 2,
+      "panel": 6
+    },
+    {
+      "id": "C13",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "holds": [],
+      "direction": "none",
+      "action": "Robes of many hues, crimson, saffron, green, lapis blue and white, pour down through the crystal arches in endless ribbons and heap up on the hall floor; the camera rises with them. No person is in the picture.",
+      "board": 3,
+      "panel": 1
+    },
+    {
+      "id": "C14",
+      "mode": "element2video",
+      "figures": ["Dussasana"],
+      "wear": [
+        "Dussasana: dark red silk court dress, gold belt, as in C6"
+      ],
+      "holds": [
+        "Dussasana: hands empty; heaped silks of many hues lie around him"
+      ],
+      "direction": "none",
+      "action": "Dussasana's arms drop; he sinks down to sit among heaped silks of many hues, shoulders slumped, face turned away; the kings behind him sit still.",
+      "board": 3,
+      "panel": 2
+    },
+    {
+      "id": "C15",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "holds": [],
+      "direction": "none",
+      "action": "A jackal howls with its head thrown back beside a burning homa fire in a dim palace chamber, sparks rising.",
+      "board": 3,
+      "panel": 3
+    },
+    {
+      "id": "C16",
+      "mode": "element2video",
+      "figures": ["Dhritarashtra"],
+      "wear": [
+        "Dhritarashtra: old and blind, eyes closed, grey beard, plain white robe and shawl, a gold circlet (his dress is a design choice)"
+      ],
+      "holds": [
+        "Dhritarashtra: hands empty"
+      ],
+      "direction": "right-to-left",
+      "action": "The blind old king, seated, jabs a finger sharply to his right and scolds a son out of frame, then turns his face to his left and holds out an open hand, palm up.",
+      "board": 3,
+      "panel": 4
+    },
+    {
+      "id": "C17",
+      "mode": "element2video",
+      "figures": ["Yudhishthira", "Bhima", "Arjuna"],
+      "wear": [
+        "Yudhishthira, Bhima, Arjuna: bare-chested, ear-rings, nishkas and ornaments on; their upper garments lie where they were thrown (the text never says they put them back on)",
+        "the twins: small, out of focus, dressed the same (no sheet)"
+      ],
+      "holds": [
+        "Yudhishthira: hands empty",
+        "Bhima, Arjuna and the twins: their bows, taken up and then lowered"
+      ],
+      "direction": "none",
+      "action": "Yudhishthira lifts his head and stands; Bhima, Arjuna and the twins straighten beside him and take up their bows; Yudhishthira lays an arm over Bhima's shoulders and holds him, the bows lowered.",
+      "board": 3,
+      "panel": 5
+    },
+    {
+      "id": "C18",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "holds": [],
+      "direction": "none",
+      "action": "Cars the hue of clouds roll out through the high gate of the crystal hall into open light, small and far, a little dust rising; in the foreground a single die lies at rest on the floor.",
+      "board": 3,
+      "panel": 6
+    }
+  ],
+  "shots": [
+    {
+      "n": 1,
+      "line": 0,
+      "clip": "C1",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [{ "id": "dice-roll", "at": 0, "level": "main" }]
+    },
+    {
+      "n": 2,
+      "line": 0,
+      "clip": "C4",
+      "cut": "hard",
+      "punch": true
+    },
+    {
+      "n": 3,
+      "line": 0,
+      "clip": "C13",
+      "cut": "whip",
+      "dir": "right",
+      "punch": true
+    },
+    {
+      "n": 4,
+      "line": 0,
+      "clip": "C7",
+      "cut": "flash",
+      "punch": true
+    },
+    {
+      "n": 5,
+      "line": 1,
+      "scene": 1,
+      "size": "close",
+      "see": "Sakuni's hand throws the dice across the gold-inlaid board; they tumble toward us under the crystal arches of the hall.",
+      "facts": ["S1 2.59.4", "S1 2.64.3", "S1 2.55.8"],
+      "design": "How the dice and the board look, and the light in the hall, are not stated: design choices.",
+      "clip": "C1",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [{ "id": "dice-roll-2", "at": 0.1, "level": "main" }]
+    },
+    {
+      "n": 6,
+      "line": 2,
+      "scene": 1,
+      "size": "detail",
+      "see": "A string of ocean pearls decked with pure gold slides across the board toward Sakuni's side.",
+      "facts": ["S1 2.59.2"],
+      "design": "The herds and the city are not shown; the pearls, the first stake, stand for the whole loss.",
+      "clip": "C2",
+      "cut": "hard",
+      "sfx": [{ "id": "coins", "at": 0.3, "level": "main" }]
+    },
+    {
+      "n": 7,
+      "line": 3,
+      "scene": 2,
+      "size": "medium",
+      "see": "Yudhishthira, seated at the board, lays a hand flat on his own chest; behind him his brothers stand in their ornaments.",
+      "facts": ["S1 2.64.8", "S1 2.64.10", "S1 2.64.24"],
+      "design": "The hand on the chest, and where the brothers stand: the text only says each was staked.",
+      "clip": "C3",
+      "cut": "hard"
+    },
+    {
+      "n": 8,
+      "line": 3,
+      "scene": 2,
+      "size": "close",
+      "see": "The dice tumble again: every throw ends in Sakuni's cry, 'Lo! I have won.'",
+      "facts": ["S1 2.64.3", "S1 2.64.25"],
+      "clip": "C1",
+      "cut": "flash",
+      "punch": true,
+      "sfx": [{ "id": "dice-roll-3", "at": 0.1, "level": "main" }]
+    },
+    {
+      "n": 9,
+      "line": 4,
+      "scene": 2,
+      "size": "medium",
+      "see": "Sakuni leans across the board and lifts one finger at Yudhishthira: one stake is still unwon.",
+      "facts": ["S1 2.64.27", "S1 2.64.28"],
+      "design": "Sakuni's look and dress are not stated.",
+      "clip": "C4",
+      "cut": "hard",
+      "sfx": [{ "id": "tension-drone", "at": 0, "level": "soft" }]
+    },
+    {
+      "n": 10,
+      "line": 5,
+      "scene": 3,
+      "size": "wide",
+      "see": "The whole hall keeps its faces down; at the centre Yudhishthira sits frozen and gives no answer.",
+      "facts": ["S1 2.66.6", "S1 2.66.10"],
+      "design": "Where he sits in the hall.",
+      "clip": "C5",
+      "cut": "hard",
+      "sfx": [{ "id": "silence-ringing", "at": 0, "level": "main" }]
+    },
+    {
+      "n": 11,
+      "line": 6,
+      "scene": 3,
+      "size": "medium",
+      "see": "Down the hall between the arches Dussasana strides in with his fist in Draupadi's long blue hair; she holds her head up and looks at the elders.",
+      "facts": ["S1 2.66.12", "S1 2.66.13", "S1 2.66.15"],
+      "design": "Seen from a distance with her face in profile and one plain cloth fully covering her. The text also says her season had come and her navel was exposed (2.66.11, 2.66.14): left out. No blow, no tearing of cloth is shown.",
+      "clip": "C6",
+      "cut": "whip",
+      "dir": "right",
+      "sfx": [{ "id": "footsteps", "at": 0.2, "level": "main" }]
+    },
+    {
+      "n": 12,
+      "line": 7,
+      "scene": 4,
+      "size": "close",
+      "see": "Draupadi, her hair loose, lifts her face and asks the hall why it looks silently on.",
+      "facts": ["S1 2.66.16", "S1 2.66.17"],
+      "clip": "C7",
+      "cut": "hard"
+    },
+    {
+      "n": 13,
+      "line": 7,
+      "scene": 4,
+      "size": "medium",
+      "see": "Bhishma, Drona, Kripa and Vidura sit in a row behind the kings; not one rises.",
+      "facts": ["S1 2.59.1", "S1 2.66.16"],
+      "design": "Kripa and Vidura have no sheet: kept small.",
+      "clip": "C8",
+      "cut": "hard"
+    },
+    {
+      "n": 14,
+      "line": 8,
+      "scene": 4,
+      "size": "close",
+      "see": "Bhishma lifts one open hand, lets it fall, and turns his eyes away.",
+      "facts": ["S1 2.66.18"],
+      "design": "The hand and the turned eyes: the text gives only his words.",
+      "clip": "C9",
+      "cut": "hard"
+    },
+    {
+      "n": 15,
+      "line": 9,
+      "scene": 5,
+      "size": "medium",
+      "see": "Vikarna stands among the seated kings, a hand raised, and speaks to them; they stay still.",
+      "facts": ["S1 2.66.24", "S1 2.66.25", "S1 2.66.26"],
+      "design": "His look and dress are not stated.",
+      "clip": "C10",
+      "cut": "hard",
+      "sfx": [{ "id": "crowd-murmur-2", "at": 1.2, "level": "soft" }]
+    },
+    {
+      "n": 16,
+      "line": 10,
+      "scene": 5,
+      "size": "close",
+      "see": "Karna, seated, flings one arm out toward the Pandavas: take their robes, and hers.",
+      "facts": ["S1 2.66.27", "S1 2.66.29"],
+      "design": "His dress is not stated.",
+      "clip": "C11",
+      "cut": "hard"
+    },
+    {
+      "n": 17,
+      "line": 10,
+      "scene": 5,
+      "size": "medium",
+      "see": "The Pandavas pull off their upper garments, throw them down and sit; the last cloth sweeps across the lens.",
+      "facts": ["S1 2.66.29"],
+      "clip": "C12",
+      "cut": "wipe",
+      "sfx": [{ "id": "cloth-rustle", "at": 0.3, "level": "main" }]
+    },
+    {
+      "n": 18,
+      "line": 11,
+      "scene": 6,
+      "size": "wide",
+      "see": "Robes of many hues pour through the hall in endless ribbons and heap on the floor; no one is in the picture.",
+      "facts": ["S1 2.66.31", "S1 2.66.32"],
+      "design": "Only the cloth is shown, never her body; Dharma is unseen, as in the text.",
+      "clip": "C13",
+      "cut": "through",
+      "sfx": [{ "id": "endless-cloth", "at": 0, "level": "main" }]
+    },
+    {
+      "n": 19,
+      "line": 12,
+      "scene": 6,
+      "size": "medium",
+      "see": "Dussasana's arms fall; tired and ashamed, he sinks down among the heaped silks.",
+      "facts": ["S1 2.66.34"],
+      "clip": "C14",
+      "cut": "hard",
+      "sfx": [{ "id": "breathing", "at": 0.2, "level": "main" }]
+    },
+    {
+      "n": 20,
+      "line": 13,
+      "scene": 7,
+      "size": "detail",
+      "see": "A jackal howls beside the fire of the homa-chamber.",
+      "facts": ["S1 2.70.9"],
+      "design": "The library has no jackal sound: the wolf howl stands in for it. How the chamber looks is not stated.",
+      "clip": "C15",
+      "cut": "hard",
+      "sfx": [{ "id": "wolf-howl", "at": 0, "level": "main" }]
+    },
+    {
+      "n": 21,
+      "line": 13,
+      "scene": 7,
+      "size": "medium",
+      "see": "The blind old king, seated, jabs a finger at his son out of frame and scolds him.",
+      "facts": ["S1 2.70.10", "S1 2.72.4"],
+      "design": "Duryodhana is kept out of frame.",
+      "clip": "C16",
+      "cut": "hard"
+    },
+    {
+      "n": 22,
+      "line": 14,
+      "scene": 7,
+      "size": "close",
+      "see": "He turns his face the other way and holds out an open hand: ask a boon.",
+      "facts": ["S1 2.70.10"],
+      "clip": "C16",
+      "cut": "hard"
+    },
+    {
+      "n": 23,
+      "line": 14,
+      "scene": 7,
+      "size": "medium",
+      "see": "Yudhishthira lifts his head and stands: the first boon frees him.",
+      "facts": ["S1 2.70.11", "S1 2.70.12"],
+      "design": "That he lifts his head and stands: the text says only that the boon is granted.",
+      "clip": "C17",
+      "cut": "hard",
+      "sfx": [{ "id": "bell", "at": 0, "level": "soft" }]
+    },
+    {
+      "n": 24,
+      "line": 15,
+      "scene": 7,
+      "size": "wide",
+      "see": "Beside him Bhima, Arjuna and the twins straighten and take up their bows: the second boon frees them with their cars and bows.",
+      "facts": ["S1 2.70.13", "S1 2.70.14"],
+      "design": "The twins have no sheet: kept small.",
+      "clip": "C17",
+      "cut": "flash",
+      "sfx": [{ "id": "conch", "at": 0, "level": "main" }]
+    },
+    {
+      "n": 25,
+      "line": 16,
+      "scene": 7,
+      "size": "close",
+      "see": "Draupadi, calm now, shakes her head slowly: no third boon.",
+      "facts": ["S1 2.70.15"],
+      "design": "Her calm and the shake of the head: the text gives only her words.",
+      "clip": "C7",
+      "cut": "hard"
+    },
+    {
+      "n": 26,
+      "line": 17,
+      "scene": 8,
+      "size": "wide",
+      "see": "The five stand together with their bows lowered: Yudhishthira lays an arm over Bhima's shoulders and calms him; no weapon is raised.",
+      "facts": ["S1 2.71.5"],
+      "clip": "C17",
+      "cut": "hard"
+    },
+    {
+      "n": 27,
+      "line": 17,
+      "scene": 8,
+      "size": "medium",
+      "see": "Draupadi, her face and shoulders steady: her own two boons freed them.",
+      "facts": ["S1 2.70.11", "S1 2.70.13", "S1 2.71.1"],
+      "clip": "C7",
+      "cut": "bloom"
+    },
+    {
+      "n": 28,
+      "line": 18,
+      "scene": 8,
+      "size": "wide",
+      "see": "Cars the hue of clouds roll out through the hall's high gate into open light; in the foreground one die lies at rest.",
+      "facts": ["S1 2.72.6"],
+      "design": "The die on the floor is our echo of the first shot, so the replay feels continuous. In the text Sakuni recalls them for a second game after they set out (2.75.4-2.75.9): left out, told in the caption.",
+      "clip": "C18",
+      "cut": "hard",
+      "sfx": [{ "id": "wind-gentle", "at": 0, "level": "soft" }]
+    }
+  ],
+  "outcome": {
+    "what": "Draupadi's own two boons, not any warrior, free Yudhishthira, Bhima, Arjuna and the twins; the five brothers stand free and ride out with her on cloud-hued cars.",
+    "clip": "C17",
+    "facts": ["S1 2.70.11", "S1 2.70.13", "S1 2.72.6"],
+    "design": "Nothing violent happens in the hall, so nothing is hidden; the oaths that follow are left out and told in the caption."
+  },
+  "changes": [
+    {
+      "who": "The Pandavas",
+      "what": "throw down their upper garments and sit bare-chested, ornaments still on",
+      "clip": "C12",
+      "facts": ["S1 2.66.29"]
+    },
+    {
+      "who": "Draupadi",
+      "what": "her attire is dragged at and replaced, robe after robe, by Dharma; shown only as silk pouring through the hall, never on her body",
+      "clip": "C13",
+      "facts": ["S1 2.66.29", "S1 2.66.32"]
+    }
+  ],
+  "continuity": [
+    "The hall is the crystal-arched palace of a thousand columns, gold and lapis lazuli (2.55.8), in every hall shot; its light is one design choice (late bronze light through crystal). Only the homa-chamber (C15) and the gate (C18) are elsewhere.",
+    "Draupadi: one plain piece of cloth that fully covers her, long curly blue-black hair, no jewels, in every shot she is in (2.64.28, 2.66.14); her body is never uncovered and the robes are only ever cloth. She is shown after the robes (shots 25, 27) in the same cloth.",
+    "The Pandavas wear ear-rings, nishkas and ornaments (2.64.8) in every shot; from shot 17 their upper garments lie on the floor where they were thrown and stay there (the text never says they put them back on).",
+    "Sakuni, Dussasana and Karna act left to right; Yudhishthira and the Pandavas act right to left.",
+    "The elders sit behind the kings (2.59.1) in every hall shot.",
+    "New character sheets are needed at gate 2: Draupadi, Sakuni, Dussasana, Vikarna and Dhritarashtra. Sheets exist for Yudhishthira, Bhima, Arjuna, Karna, Bhishma and Drona (Bhishma's is the old Bhishma). Kripa, Vidura and the twins have none and stay small.",
+    "The last frame echoes the first: a die in the same foreground place and light, now at rest."
+  ],
+  "changed": [
+    "The silence of the hall is shown once, in one wide shot; in the text it returns several times (2.66.10, 2.66.25, 2.66.34).",
+    "Yudhishthira's embrace of Bhima (2.71.5) comes in the text after Karna's remark about the boat (2.71.1) and Dhritarashtra's counsel (2.72.2-2.72.5); the reel shows it right after the boons, as the picture of the five free.",
+    "The die at rest in the last frame is our echo of the first shot; in the text Sakuni's recall for a second game comes after they set out (2.75.4-2.75.9).",
+    "Her cloth is painted fully covering her; the text says her season had come and her navel was exposed (2.66.11, 2.66.14)."
+  ],
+  "leftOut": [
+    "The elders' cry of 'Fie!', the sweat of Bhishma, Drona and Kripa, Vidura's head in his hands, Dhritarashtra's repeated 'Hath the stake been won?' and the laughter of Karna and Dussasana at the staking (2.64.30).",
+    "The usher and his two journeys, and Yudhishthira's message that she come weeping before her father-in-law (2.66.2-2.66.11).",
+    "Duryodhana's orders (2.66.1, 2.66.12), the insults 'slave' and 'unchaste' by Dussasana and Karna and Sakuni's applause (2.66.14, 2.66.17, 2.66.29).",
+    "Draupadi's cry to Krishna, and Krishna said to arrive on foot (2.66.30-2.66.31).",
+    "Bhima's oath to tear open Dussasana's breast (2.66.33) and his oath to break Duryodhana's thigh after Duryodhana bared it (2.70.4-2.70.5); Bhima's rage after the boons (2.71.2-2.71.4).",
+    "Vidura's warning and Arjuna's answer (2.70.6, 2.70.8); the howling of asses and the birds' cries (2.70.9).",
+    "That her first boon also frees her son Prativindhya from being called a slave's child (2.70.11).",
+    "Karna's praise: she was a boat that brought them to shore (2.71.1) is cited for the freeing but not shown.",
+    "Dhritarashtra's counsel to Yudhishthira and the return of their wealth (2.72.2-2.72.5).",
+    "Sakuni's recall for a second game: twelve years in the forest and a thirteenth unrecognised (2.75.4-2.75.9)."
+  ],
+  "captionMustSay": "The ending looks like a rescue; it is not the end. Sakuni at once recalls the Pandavas for a second game and wins it: twelve years in the forest and a thirteenth unrecognised (Mahabharata 2.75). In the hall Karna and Dussasana laughed and insulted Draupadi, and Karna, not Duryodhana, ordered the robes taken; Bhima swore to tear open Dussasana's breast and to break Duryodhana's thigh, oaths the war keeps. Only Vikarna, of the sons of Dhritarashtra, spoke for her; Bhishma, Drona, Kripa and Vidura sat silent or could not decide, and the blind king freed the Pandavas only after the omens. Source: Vyasa's Mahabharata, Sabha Parva, Kisari Mohan Ganguli's translation (1896)."
+}

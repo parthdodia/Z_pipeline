@@ -1,0 +1,51 @@
+{
+  "current": "Drona turned him away; Karna lied his way in. Who was right?",
+  "options": [
+    {
+      "id": 1,
+      "style": "Which was fairer?",
+      "text": "One curse for a lie, one for an accident. Which was fairer?",
+      "from": "fact sheet 3, 7, 8; what survives 1 (two separate curses)"
+    },
+    {
+      "id": 2,
+      "style": "Which would you choose?",
+      "text": "Weapon gone from your mind, or wheel gone into the earth: which would you choose to lose?",
+      "from": "fact sheet 3, 8, 9"
+    },
+    {
+      "id": 3,
+      "style": "Who was right?",
+      "text": "Drona turned him away; Karna lied his way in. Who was right?",
+      "from": "fact sheet 1, 2, 7"
+    },
+    {
+      "id": 4,
+      "style": "Worse fate",
+      "text": "Worse fate: forgetting the weapon at the last fight, or watching the earth swallow the wheel?",
+      "from": "fact sheet 3, 8, 9"
+    },
+    {
+      "id": 5,
+      "style": "A reading",
+      "text": "Did the curses kill Karna, or Arjuna's arrow? Which reading?",
+      "from": "fact sheet 3, 8, 11; what survives (killed by the arrow, not the curse itself)"
+    },
+    {
+      "id": 6,
+      "style": "Would you have...?",
+      "text": "Would you have lied to Parashurama to learn the weapon, after Drona said no?",
+      "from": "fact sheet 1, 2"
+    },
+    {
+      "id": 7,
+      "style": "Braver",
+      "text": "Braver: Karna holding still with a worm in his thigh, or begging Arjuna to wait?",
+      "from": "fact sheet 5, 10"
+    }
+  ],
+  "chosen": {
+    "id": 3,
+    "at": "2026-12-25T03:36:50.838Z"
+  }
+}

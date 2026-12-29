@@ -1,4 +1,5 @@
 import { FixBox, useStartFix } from "../../components/fix";
+import { ForceApprove } from "../../components/force";
 import { useState } from "react";
 import { put, fmtSec } from "../../api";
 import { useLive, useJobsFor } from "../../live";
@@ -147,6 +148,8 @@ function ScriptTabV3({ v, reload, niche, slug }: TabProps) {
             {stage.state === "done"
               ? <button disabled={!!busy} onClick={() => call("script", { action: "clear" }, "Script back to draft")}>Back to draft</button>
               : <button className={`primary${nextCls(v, "approve-script")}`} disabled={!!busy} onClick={() => call("script", { action: "approve" }, "Script approved")}>{busy ? "Checking…" : "Approve script"}</button>}
+            {stage.state !== "done" && <ForceApprove gate="script" what="the script" call={call} busy={busy}
+              extra="It skips check-script's errors, and lets this video run past its length caps (art, voice and render stop refusing it for length)." />}
           </div>
           <p className="small faint" style={{ marginTop: 8 }}>"This story, in this order, is right." Approve runs check-script first and refuses on errors. Then, without asking: Claude looks up the names on the web (Studio approves every name: the web check's respelling, or as written; change any in Library &gt; Pronunciations) and builds the storyboard plan. The next gate is the scenes.</p>
         </div>

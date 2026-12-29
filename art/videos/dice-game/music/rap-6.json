@@ -1,0 +1,1430 @@
+{
+  "audio": "rap-6.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 40,
+  "instrumental": false,
+  "style": "epic",
+  "song": "sha1:b778d40d0130d1f0c519f246c615c06604ee2fde",
+  "beat": "beat-1.mp3",
+  "prompt": "Rap performed on the supplied instrumental (beat-1.mp3 as the audio input), keeping its war drums, groove, key and exact 120 bpm tempo; gritty Indian male rapper, one line every two seconds, no breaks",
+  "made": {
+    "date": "2026-12-28",
+    "via": "ElevenLabs MCP creative_generate_in_flow (chat)",
+    "flowId": "BAgNDraxdQ5VbCIBlZvC",
+    "generationId": "Z9TQ2Cl6UYeW2xJ4JdUu",
+    "credits": 314.9,
+    "usd": 0.06
+  },
+  "license": "ElevenLabs Music, generated 2026-12-28 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md).",
+  "timing": "sha1:dd1e01952610303c24a445d7caeb815a9027d261",
+  "leadIn": {
+    "beats": 4,
+    "from": "rising hits of the library sound war-drums-4"
+  },
+  "cutOut": [],
+  "ending": "cut at 36.14 s of the take, then a hit of the library sound war-drums-4",
+  "edit": "rap-6.wav",
+  "seconds": 40.0,
+  "bpm": 120.0,
+  "words": [
+    {
+      "text": "Sakuni",
+      "start": 1.98,
+      "end": 2.34,
+      "line": 1
+    },
+    {
+      "text": "throws",
+      "start": 2.34,
+      "end": 2.56,
+      "line": 1
+    },
+    {
+      "text": "and",
+      "start": 2.56,
+      "end": 2.82,
+      "line": 1
+    },
+    {
+      "text": "he",
+      "start": 2.82,
+      "end": 2.92,
+      "line": 1
+    },
+    {
+      "text": "wins",
+      "start": 2.92,
+      "end": 3.08,
+      "line": 1
+    },
+    {
+      "text": "every",
+      "start": 3.08,
+      "end": 3.34,
+      "line": 1
+    },
+    {
+      "text": "throw,",
+      "start": 3.34,
+      "end": 3.62,
+      "line": 1
+    },
+    {
+      "text": "The",
+      "start": 3.86,
+      "end": 3.92,
+      "line": 2
+    },
+    {
+      "text": "pearls",
+      "start": 3.92,
+      "end": 4.22,
+      "line": 2
+    },
+    {
+      "text": "and",
+      "start": 4.22,
+      "end": 4.32,
+      "line": 2
+    },
+    {
+      "text": "the",
+      "start": 4.32,
+      "end": 4.44,
+      "line": 2
+    },
+    {
+      "text": "herds",
+      "start": 4.44,
+      "end": 4.6,
+      "line": 2
+    },
+    {
+      "text": "and",
+      "start": 4.6,
+      "end": 4.8,
+      "line": 2
+    },
+    {
+      "text": "the",
+      "start": 4.8,
+      "end": 4.9,
+      "line": 2
+    },
+    {
+      "text": "city",
+      "start": 4.9,
+      "end": 5.08,
+      "line": 2
+    },
+    {
+      "text": "all",
+      "start": 5.08,
+      "end": 5.38,
+      "line": 2
+    },
+    {
+      "text": "go.",
+      "start": 5.38,
+      "end": 5.56,
+      "line": 2
+    },
+    {
+      "text": "The",
+      "start": 5.84,
+      "end": 5.92,
+      "line": 3
+    },
+    {
+      "text": "king",
+      "start": 5.92,
+      "end": 6.08,
+      "line": 3
+    },
+    {
+      "text": "stakes",
+      "start": 6.08,
+      "end": 6.36,
+      "line": 3
+    },
+    {
+      "text": "his",
+      "start": 6.36,
+      "end": 6.44,
+      "line": 3
+    },
+    {
+      "text": "brothers,",
+      "start": 6.44,
+      "end": 6.62,
+      "line": 3
+    },
+    {
+      "text": "himself",
+      "start": 6.62,
+      "end": 6.86,
+      "line": 3
+    },
+    {
+      "text": "the",
+      "start": 6.86,
+      "end": 7.16,
+      "line": 3
+    },
+    {
+      "text": "same",
+      "start": 7.16,
+      "end": 7.38,
+      "line": 3
+    },
+    {
+      "text": "way,",
+      "start": 7.38,
+      "end": 7.62,
+      "line": 3
+    },
+    {
+      "text": "And",
+      "start": 7.62,
+      "end": 7.92,
+      "line": 4
+    },
+    {
+      "text": "loses",
+      "start": 7.92,
+      "end": 8.2,
+      "line": 4
+    },
+    {
+      "text": "Draupadi,",
+      "start": 8.2,
+      "end": 8.68,
+      "line": 4
+    },
+    {
+      "text": "the",
+      "start": 8.68,
+      "end": 8.9,
+      "line": 4
+    },
+    {
+      "text": "last",
+      "start": 8.9,
+      "end": 9.06,
+      "line": 4
+    },
+    {
+      "text": "stake",
+      "start": 9.06,
+      "end": 9.26,
+      "line": 4
+    },
+    {
+      "text": "in",
+      "start": 9.26,
+      "end": 9.4,
+      "line": 4
+    },
+    {
+      "text": "play.",
+      "start": 9.4,
+      "end": 9.6,
+      "line": 4
+    },
+    {
+      "text": "Did",
+      "start": 9.78,
+      "end": 9.84,
+      "line": 5
+    },
+    {
+      "text": "he",
+      "start": 9.84,
+      "end": 9.9,
+      "line": 5
+    },
+    {
+      "text": "lose",
+      "start": 9.9,
+      "end": 10.06,
+      "line": 5
+    },
+    {
+      "text": "himself",
+      "start": 10.06,
+      "end": 10.18,
+      "line": 5
+    },
+    {
+      "text": "first?",
+      "start": 10.18,
+      "end": 10.82,
+      "line": 5
+    },
+    {
+      "text": "She",
+      "start": 10.82,
+      "end": 10.92,
+      "line": 5
+    },
+    {
+      "text": "gets",
+      "start": 10.92,
+      "end": 11.04,
+      "line": 5
+    },
+    {
+      "text": "no",
+      "start": 11.04,
+      "end": 11.2,
+      "line": 5
+    },
+    {
+      "text": "answer",
+      "start": 11.2,
+      "end": 11.34,
+      "line": 5
+    },
+    {
+      "text": "there,",
+      "start": 11.34,
+      "end": 11.64,
+      "line": 5
+    },
+    {
+      "text": "A",
+      "start": 11.7,
+      "end": 11.9,
+      "line": 6
+    },
+    {
+      "text": "prince",
+      "start": 11.9,
+      "end": 12.1,
+      "line": 6
+    },
+    {
+      "text": "drags",
+      "start": 12.1,
+      "end": 12.38,
+      "line": 6
+    },
+    {
+      "text": "Draupadi",
+      "start": 12.38,
+      "end": 12.82,
+      "line": 6
+    },
+    {
+      "text": "in",
+      "start": 12.82,
+      "end": 13.08,
+      "line": 6
+    },
+    {
+      "text": "by",
+      "start": 13.08,
+      "end": 13.28,
+      "line": 6
+    },
+    {
+      "text": "her",
+      "start": 13.28,
+      "end": 13.42,
+      "line": 6
+    },
+    {
+      "text": "hair.",
+      "start": 13.42,
+      "end": 13.6,
+      "line": 6
+    },
+    {
+      "text": "The",
+      "start": 13.92,
+      "end": 13.98,
+      "line": 7
+    },
+    {
+      "text": "elders",
+      "start": 13.98,
+      "end": 14.18,
+      "line": 7
+    },
+    {
+      "text": "looked",
+      "start": 14.18,
+      "end": 14.38,
+      "line": 7
+    },
+    {
+      "text": "silently",
+      "start": 14.38,
+      "end": 14.62,
+      "line": 7
+    },
+    {
+      "text": "on",
+      "start": 14.62,
+      "end": 15.1,
+      "line": 7
+    },
+    {
+      "text": "when",
+      "start": 15.1,
+      "end": 15.26,
+      "line": 7
+    },
+    {
+      "text": "she",
+      "start": 15.26,
+      "end": 15.4,
+      "line": 7
+    },
+    {
+      "text": "cried,",
+      "start": 15.4,
+      "end": 15.58,
+      "line": 7
+    },
+    {
+      "text": "And",
+      "start": 15.58,
+      "end": 15.92,
+      "line": 8
+    },
+    {
+      "text": "Bhishma",
+      "start": 15.92,
+      "end": 16.24,
+      "line": 8
+    },
+    {
+      "text": "himself",
+      "start": 16.24,
+      "end": 16.56,
+      "line": 8
+    },
+    {
+      "text": "says",
+      "start": 16.56,
+      "end": 16.74,
+      "line": 8
+    },
+    {
+      "text": "he",
+      "start": 16.74,
+      "end": 16.88,
+      "line": 8
+    },
+    {
+      "text": "cannot",
+      "start": 16.88,
+      "end": 17.1,
+      "line": 8
+    },
+    {
+      "text": "decide.",
+      "start": 17.1,
+      "end": 17.54,
+      "line": 8
+    },
+    {
+      "text": "Vikarna",
+      "start": 18.06,
+      "end": 18.28,
+      "line": 9
+    },
+    {
+      "text": "alone",
+      "start": 18.28,
+      "end": 18.58,
+      "line": 9
+    },
+    {
+      "text": "tells",
+      "start": 18.58,
+      "end": 18.78,
+      "line": 9
+    },
+    {
+      "text": "them",
+      "start": 18.78,
+      "end": 18.94,
+      "line": 9
+    },
+    {
+      "text": "she",
+      "start": 18.94,
+      "end": 19.08,
+      "line": 9
+    },
+    {
+      "text": "is",
+      "start": 19.08,
+      "end": 19.2,
+      "line": 9
+    },
+    {
+      "text": "not",
+      "start": 19.2,
+      "end": 19.36,
+      "line": 9
+    },
+    {
+      "text": "won,",
+      "start": 19.36,
+      "end": 19.6,
+      "line": 9
+    },
+    {
+      "text": "Then",
+      "start": 19.72,
+      "end": 19.92,
+      "line": 10
+    },
+    {
+      "text": "Karna",
+      "start": 19.92,
+      "end": 20.14,
+      "line": 10
+    },
+    {
+      "text": "says",
+      "start": 20.14,
+      "end": 20.36,
+      "line": 10
+    },
+    {
+      "text": "take",
+      "start": 20.36,
+      "end": 20.6,
+      "line": 10
+    },
+    {
+      "text": "off",
+      "start": 20.6,
+      "end": 20.78,
+      "line": 10
+    },
+    {
+      "text": "their",
+      "start": 20.78,
+      "end": 20.94,
+      "line": 10
+    },
+    {
+      "text": "robes,",
+      "start": 20.94,
+      "end": 21.14,
+      "line": 10
+    },
+    {
+      "text": "every",
+      "start": 21.14,
+      "end": 21.38,
+      "line": 10
+    },
+    {
+      "text": "one.",
+      "start": 21.38,
+      "end": 21.62,
+      "line": 10
+    },
+    {
+      "text": "Then",
+      "start": 21.74,
+      "end": 21.94,
+      "line": 11
+    },
+    {
+      "text": "Dharma",
+      "start": 21.94,
+      "end": 22.5,
+      "line": 11
+    },
+    {
+      "text": "sends",
+      "start": 22.5,
+      "end": 22.56,
+      "line": 11
+    },
+    {
+      "text": "robe",
+      "start": 22.56,
+      "end": 22.64,
+      "line": 11
+    },
+    {
+      "text": "after",
+      "start": 22.64,
+      "end": 22.82,
+      "line": 11
+    },
+    {
+      "text": "robe",
+      "start": 22.82,
+      "end": 23.12,
+      "line": 11
+    },
+    {
+      "text": "through",
+      "start": 23.12,
+      "end": 23.3,
+      "line": 11
+    },
+    {
+      "text": "the",
+      "start": 23.3,
+      "end": 23.44,
+      "line": 11
+    },
+    {
+      "text": "hall,",
+      "start": 23.44,
+      "end": 23.64,
+      "line": 11
+    },
+    {
+      "text": "The",
+      "start": 23.88,
+      "end": 23.94,
+      "line": 12
+    },
+    {
+      "text": "prince",
+      "start": 23.94,
+      "end": 24.08,
+      "line": 12
+    },
+    {
+      "text": "who",
+      "start": 24.08,
+      "end": 24.3,
+      "line": 12
+    },
+    {
+      "text": "was",
+      "start": 24.3,
+      "end": 24.4,
+      "line": 12
+    },
+    {
+      "text": "pulling",
+      "start": 24.4,
+      "end": 24.62,
+      "line": 12
+    },
+    {
+      "text": "sits,",
+      "start": 24.62,
+      "end": 24.82,
+      "line": 12
+    },
+    {
+      "text": "shamed",
+      "start": 24.82,
+      "end": 25.14,
+      "line": 12
+    },
+    {
+      "text": "by",
+      "start": 25.14,
+      "end": 25.34,
+      "line": 12
+    },
+    {
+      "text": "it",
+      "start": 25.34,
+      "end": 25.48,
+      "line": 12
+    },
+    {
+      "text": "all.",
+      "start": 25.48,
+      "end": 25.6,
+      "line": 12
+    },
+    {
+      "text": "A",
+      "start": 25.88,
+      "end": 25.94,
+      "line": 13
+    },
+    {
+      "text": "jackal",
+      "start": 25.94,
+      "end": 26.22,
+      "line": 13
+    },
+    {
+      "text": "howls,",
+      "start": 26.22,
+      "end": 26.32,
+      "line": 13
+    },
+    {
+      "text": "then",
+      "start": 26.32,
+      "end": 26.56,
+      "line": 13
+    },
+    {
+      "text": "the",
+      "start": 26.56,
+      "end": 26.66,
+      "line": 13
+    },
+    {
+      "text": "blind",
+      "start": 26.66,
+      "end": 26.82,
+      "line": 13
+    },
+    {
+      "text": "king",
+      "start": 26.82,
+      "end": 27.06,
+      "line": 13
+    },
+    {
+      "text": "says",
+      "start": 27.06,
+      "end": 27.12,
+      "line": 13
+    },
+    {
+      "text": "ask",
+      "start": 27.12,
+      "end": 27.22,
+      "line": 13
+    },
+    {
+      "text": "me,",
+      "start": 27.22,
+      "end": 27.6,
+      "line": 13
+    },
+    {
+      "text": "Her",
+      "start": 27.88,
+      "end": 27.94,
+      "line": 14
+    },
+    {
+      "text": "first",
+      "start": 27.94,
+      "end": 28.06,
+      "line": 14
+    },
+    {
+      "text": "boon,",
+      "start": 28.06,
+      "end": 28.28,
+      "line": 14
+    },
+    {
+      "text": "the",
+      "start": 28.28,
+      "end": 28.44,
+      "line": 14
+    },
+    {
+      "text": "king",
+      "start": 28.44,
+      "end": 28.6,
+      "line": 14
+    },
+    {
+      "text": "who",
+      "start": 28.6,
+      "end": 28.8,
+      "line": 14
+    },
+    {
+      "text": "had",
+      "start": 28.8,
+      "end": 28.9,
+      "line": 14
+    },
+    {
+      "text": "lost",
+      "start": 28.9,
+      "end": 29.04,
+      "line": 14
+    },
+    {
+      "text": "her",
+      "start": 29.04,
+      "end": 29.2,
+      "line": 14
+    },
+    {
+      "text": "goes",
+      "start": 29.2,
+      "end": 29.36,
+      "line": 14
+    },
+    {
+      "text": "free.",
+      "start": 29.36,
+      "end": 29.6,
+      "line": 14
+    },
+    {
+      "text": "Her",
+      "start": 29.72,
+      "end": 29.92,
+      "line": 15
+    },
+    {
+      "text": "second",
+      "start": 29.92,
+      "end": 30.1,
+      "line": 15
+    },
+    {
+      "text": "frees",
+      "start": 30.1,
+      "end": 30.4,
+      "line": 15
+    },
+    {
+      "text": "Bhima,",
+      "start": 30.4,
+      "end": 30.78,
+      "line": 15
+    },
+    {
+      "text": "Arjuna,",
+      "start": 30.78,
+      "end": 31.14,
+      "line": 15
+    },
+    {
+      "text": "all",
+      "start": 31.14,
+      "end": 31.34,
+      "line": 15
+    },
+    {
+      "text": "four,",
+      "start": 31.34,
+      "end": 31.56,
+      "line": 15
+    },
+    {
+      "text": "Then",
+      "start": 31.56,
+      "end": 31.98,
+      "line": 16
+    },
+    {
+      "text": "offered",
+      "start": 31.98,
+      "end": 32.16,
+      "line": 16
+    },
+    {
+      "text": "a",
+      "start": 32.16,
+      "end": 32.38,
+      "line": 16
+    },
+    {
+      "text": "third,",
+      "start": 32.38,
+      "end": 32.56,
+      "line": 16
+    },
+    {
+      "text": "she",
+      "start": 32.56,
+      "end": 32.8,
+      "line": 16
+    },
+    {
+      "text": "will",
+      "start": 32.8,
+      "end": 32.92,
+      "line": 16
+    },
+    {
+      "text": "ask",
+      "start": 32.92,
+      "end": 33.08,
+      "line": 16
+    },
+    {
+      "text": "for",
+      "start": 33.08,
+      "end": 33.28,
+      "line": 16
+    },
+    {
+      "text": "no",
+      "start": 33.28,
+      "end": 33.42,
+      "line": 16
+    },
+    {
+      "text": "more.",
+      "start": 33.42,
+      "end": 33.72,
+      "line": 16
+    },
+    {
+      "text": "Draupadi",
+      "start": 34.04,
+      "end": 34.24,
+      "line": 17
+    },
+    {
+      "text": "freed",
+      "start": 34.24,
+      "end": 34.3,
+      "line": 17
+    },
+    {
+      "text": "them,",
+      "start": 34.3,
+      "end": 34.56,
+      "line": 17
+    },
+    {
+      "text": "no",
+      "start": 34.56,
+      "end": 34.94,
+      "line": 17
+    },
+    {
+      "text": "sword",
+      "start": 34.94,
+      "end": 35.16,
+      "line": 17
+    },
+    {
+      "text": "in",
+      "start": 35.16,
+      "end": 35.32,
+      "line": 17
+    },
+    {
+      "text": "her",
+      "start": 35.32,
+      "end": 35.44,
+      "line": 17
+    },
+    {
+      "text": "hand,",
+      "start": 35.44,
+      "end": 35.7,
+      "line": 17
+    },
+    {
+      "text": "And",
+      "start": 35.7,
+      "end": 36.08,
+      "line": 18
+    },
+    {
+      "text": "cloud-coloured",
+      "start": 36.08,
+      "end": 36.34,
+      "line": 18
+    },
+    {
+      "text": "chariots",
+      "start": 36.34,
+      "end": 36.82,
+      "line": 18
+    },
+    {
+      "text": "roll",
+      "start": 36.82,
+      "end": 37.06,
+      "line": 18
+    },
+    {
+      "text": "home",
+      "start": 37.06,
+      "end": 37.38,
+      "line": 18
+    },
+    {
+      "text": "through",
+      "start": 37.38,
+      "end": 37.56,
+      "line": 18
+    },
+    {
+      "text": "the",
+      "start": 37.56,
+      "end": 37.68,
+      "line": 18
+    },
+    {
+      "text": "land.",
+      "start": 37.68,
+      "end": 37.9,
+      "line": 18
+    }
+  ],
+  "missing": [],
+  "timeline": {
+    "seconds": 40.0,
+    "shots": [
+      {
+        "n": 1,
+        "sheet": 1,
+        "from": 0.0,
+        "to": 0.5,
+        "clip": "C1",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "dice-roll",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "sheet": 2,
+        "from": 0.5,
+        "to": 1.0,
+        "clip": "C4",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "hard",
+        "punch": true
+      },
+      {
+        "n": 3,
+        "sheet": 3,
+        "from": 1.0,
+        "to": 1.5,
+        "clip": "C13",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "whip",
+        "dir": "right",
+        "punch": true
+      },
+      {
+        "n": 4,
+        "sheet": 4,
+        "from": 1.5,
+        "to": 2.0,
+        "clip": "C7",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "flash",
+        "punch": true
+      },
+      {
+        "n": 5,
+        "sheet": 5,
+        "from": 2.0,
+        "to": 4.0,
+        "clip": "C1",
+        "src": [
+          0.05,
+          3.32
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "dice-roll-2",
+            "at": 0.1,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "sheet": 6,
+        "from": 4.0,
+        "to": 6.0,
+        "clip": "C2",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "coins",
+            "at": 0.3,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "sheet": 7,
+        "from": 6.0,
+        "to": 7.0,
+        "clip": "C3",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 8,
+        "sheet": 8,
+        "from": 7.0,
+        "to": 8.0,
+        "clip": "C1",
+        "src": [
+          3.32,
+          4.95
+        ],
+        "cut": "flash",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "dice-roll-3",
+            "at": 0.1,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 9,
+        "sheet": 9,
+        "from": 8.0,
+        "to": 10.0,
+        "clip": "C4",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "tension-drone",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "sheet": 10,
+        "from": 10.0,
+        "to": 12.0,
+        "clip": "C5",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "silence-ringing",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 11,
+        "sheet": 11,
+        "from": 12.0,
+        "to": 14.0,
+        "clip": "C6",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "whip",
+        "dir": "right",
+        "sfx": [
+          {
+            "id": "footsteps",
+            "at": 0.2,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 12,
+        "sheet": 12,
+        "from": 14.0,
+        "to": 14.5,
+        "clip": "C7",
+        "src": [
+          0.05,
+          0.66
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 13,
+        "sheet": 13,
+        "from": 14.5,
+        "to": 15.5,
+        "clip": "C8",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 14,
+        "sheet": 14,
+        "from": 15.5,
+        "to": 18.0,
+        "clip": "C9",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 15,
+        "sheet": 15,
+        "from": 18.0,
+        "to": 20.0,
+        "clip": "C10",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "crowd-murmur-2",
+            "at": 1.2,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 16,
+        "sheet": 16,
+        "from": 20.0,
+        "to": 21.0,
+        "clip": "C11",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 17,
+        "sheet": 17,
+        "from": 21.0,
+        "to": 22.0,
+        "clip": "C12",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "wipe",
+        "sfx": [
+          {
+            "id": "cloth-rustle",
+            "at": 0.3,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 18,
+        "sheet": 18,
+        "from": 22.0,
+        "to": 24.0,
+        "clip": "C13",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "through",
+        "sfx": [
+          {
+            "id": "endless-cloth",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 19,
+        "sheet": 19,
+        "from": 24.0,
+        "to": 26.0,
+        "clip": "C14",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "breathing",
+            "at": 0.2,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 20,
+        "sheet": 20,
+        "from": 26.0,
+        "to": 27.0,
+        "clip": "C15",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "wolf-howl",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 21,
+        "sheet": 21,
+        "from": 27.0,
+        "to": 28.0,
+        "clip": "C16",
+        "src": [
+          0.05,
+          2.5
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 22,
+        "sheet": 22,
+        "from": 28.0,
+        "to": 29.0,
+        "clip": "C16",
+        "src": [
+          2.5,
+          4.95
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 23,
+        "sheet": 23,
+        "from": 29.0,
+        "to": 30.0,
+        "clip": "C17",
+        "src": [
+          0.05,
+          1.45
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "bell",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 24,
+        "sheet": 24,
+        "from": 30.0,
+        "to": 31.5,
+        "clip": "C17",
+        "src": [
+          1.45,
+          3.55
+        ],
+        "cut": "flash",
+        "sfx": [
+          {
+            "id": "conch",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 25,
+        "sheet": 25,
+        "from": 31.5,
+        "to": 34.0,
+        "clip": "C7",
+        "src": [
+          0.66,
+          3.73
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 26,
+        "sheet": 26,
+        "from": 34.0,
+        "to": 35.0,
+        "clip": "C17",
+        "src": [
+          3.55,
+          4.95
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 27,
+        "sheet": 27,
+        "from": 35.0,
+        "to": 36.0,
+        "clip": "C7",
+        "src": [
+          3.73,
+          4.95
+        ],
+        "cut": "bloom"
+      },
+      {
+        "n": 28,
+        "sheet": 28,
+        "from": 36.0,
+        "to": 40.0,
+        "clip": "C18",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "wind-gentle",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      }
+    ]
+  },
+  "drop": 9.78,
+  "warnings": []
+}

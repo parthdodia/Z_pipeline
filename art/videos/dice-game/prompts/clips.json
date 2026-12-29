@@ -1,0 +1,158 @@
+{
+  "clips": [
+    {
+      "id": "C1",
+      "mode": "image2video",
+      "prompt": "In the crystal-arched hall of a thousand columns, decked with gold and lapis lazuli, Yudhishthira plays at dice against Sakuni, who casts for Duryodhana. Each time Sakuni takes up the dice and casts them, he cries 'Lo, I have won!'\n\nACTION, already moving in the first frame and going on to the last: a man's right hand in a dark sleeve edged with gold has just flung two small ivory dice from the left; the two dice tumble and bounce across the gold-inlaid gaming board from left to right and toward the camera, spinning over and over, still tumbling in the last frame. The open hand, five fingers, draws back slowly to the left after the throw; it holds nothing. Only the hand and sleeve of a person are in the picture.\nCAMERA: low at board level, a brisk push-in that follows the dice and never stops.\nAROUND IT: light runs along the crystal arches behind, dust motes swirl in the air stirred by the throw, the gold-edged sleeve swings.\nDIRECTION: the dice travel left to right.\nFRAMING: the hand and dice stay in the upper two thirds of the vertical frame; the lower third is only the board's edge, the polished floor and shadow. No text, letters or captions anywhere.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, warm golden key light, violet-indigo shadows, strong rim light. Not a 3D render, not a photograph. Indian palace only, no Gothic cathedral.",
+      "references": ["art/videos/dice-game/panels/C1.png"],
+      "endFrame": null
+    },
+    {
+      "id": "C2",
+      "mode": "image2video",
+      "prompt": "Yudhishthira's first stake is a string of pearls of great value, procured from the ocean and decked with pure gold. Sakuni takes up the dice, casts them and says 'Lo, I have won!'\n\nACTION, already moving in the first frame and going on to the last: the long double string of large white pearls with gold clasps slides across the gold-inlaid board from right to left, its gold tassel end swinging, into the open waiting hand at the left edge; at the end the five fingers begin to close around the pearls. The pearls stay a string of pearls: none comes loose, nothing floats.\nCAMERA: a slow sideways track from right to left with the pearls, never stopping.\nAROUND IT: light glints and runs along the pearls, dust drifts in shafts of bronze light, the dark gold-edged sleeve stirs.\nDIRECTION: the pearls travel right to left.\nFRAMING: hand and pearls in the upper two thirds; the lower third is the board's dark edge and floor. No text anywhere.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, warm golden light, violet-indigo shadows. Not a 3D render, not a photograph.",
+      "references": ["art/videos/dice-game/panels/C2.png"],
+      "endFrame": null
+    },
+    {
+      "id": "C3",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing. Images 2, 3 and 4 are character sheets for faces and builds only (Yudhishthira, Bhima, Arjuna): do not copy their layout, plain background or poses.\n\nIn the dice hall Yudhishthira stakes his brothers one by one and loses each. Then he stakes himself: 'I alone, the eldest of all my brothers, am still unwon', and Sakuni casts and says 'Lo! I have won.'\n\nACTION, already moving in the first frame and going on to the last: Yudhishthira, seated cross-legged at the gaming board, facing left, lifts his right hand from the board's edge and lays it flat on his own chest, five fingers spread, and keeps it there while his head bows a little. Behind him Bhima and Arjuna stand still, only breathing, their hands empty and hanging at their sides; two younger brothers small and out of focus beyond them.\nWEAR: Yudhishthira: white silk dhoti, green silk shawl, a narrow white band in his low hair knot, gold ear-rings, a gold nishka (necklace of gold coins), royal gold ornaments. Bhima: huge bearded man, rust-red dhoti, crimson upper cloth over one shoulder, gold ear-rings, gold nishka. Arjuna: young, clean-shaven, long hair, indigo dhoti, cream upper cloth, gold ear-rings, gold nishka.\nCAMERA: a slow, steady push-in on Yudhishthira, never stopping.\nAROUND IT: dust drifts in the bronze light through the crystal arches, the edge of the green shawl stirs, ornaments glint as they breathe.\nDIRECTION: Yudhishthira faces and acts to the left.\nNo lip movement: every mouth stays closed. Faces and hands in the upper two thirds of the vertical frame; the lower third is carpet and the board's edge. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, strong rim light. Not a 3D render, not a photograph. Indian dress only, no European tunics or crowns.",
+      "references": [
+        "art/videos/dice-game/panels/C3.png",
+        "art/characters/yudhishthira/yudhishthira-sheet-v1.png",
+        "art/characters/bhima/bhima-sheet-v1.png",
+        "art/characters/arjuna/arjuna-sheet-v1.png"
+      ],
+      "endFrame": null
+    },
+    {
+      "id": "C4",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing. Image 2 is Yudhishthira's character sheet for his face only: do not copy its layout or background.\n\nHaving won all the Pandavas and Yudhishthira himself, Sakuni tells him there is still one stake dear to him that is unwon: stake Draupadi, princess of Panchala, and by her win yourself back. Yudhishthira stakes her.\n\nACTION, already moving in the first frame and going on to the last: Sakuni, on the left, facing right, leans further across the gaming board, his left fist closed around the two ivory dice, the index finger of his right hand lifted and jabbing toward Yudhishthira, the other fingers curled. On the right Yudhishthira sits still facing left, both hands resting on the board's edge the whole time, his jaw tight, breathing.\nWEAR: Sakuni: a lean man of about fifty, narrow face, sharp nose, thin pointed black beard streaked with grey, a plain gold circlet, dark charcoal court robes edged with gold. Yudhishthira: green silk shawl, white silk dhoti, white band in his hair knot, gold ear-rings and gold nishka.\nHANDS: the dice stay inside Sakuni's closed fist; Yudhishthira's hands stay on the board.\nCAMERA: a slow arc from the side toward Sakuni, never stopping.\nAROUND IT: dust drifts in the bronze light, the gold edge of Sakuni's sleeve sways, light flickers along the crystal arches.\nDIRECTION: Sakuni leans and points left to right; Yudhishthira faces left.\nNo lip movement. Faces and hands in the upper two thirds; the lower third is the board and the carpet. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, strong rim light. Not a 3D render, not a photograph. Indian dress only.",
+      "references": [
+        "art/videos/dice-game/panels/C4.png",
+        "art/characters/yudhishthira/yudhishthira-sheet-v1.png"
+      ],
+      "endFrame": null
+    },
+    {
+      "id": "C5",
+      "mode": "image2video",
+      "prompt": "Draupadi sends her question back into the hall: whom did he lose first, himself or me? Yudhishthira gives no answer, and all the assembly sit with faces downward, uttering not a word.\n\nACTION, already moving in the first frame and going on to the last: on their raised seats the kings and the four old men behind them lower their faces and keep them turned down; none speaks, none rises. At the centre Yudhishthira, small and far, in his white dhoti and green shawl, sits frozen at the gaming board, hands slack on his knees.\nCAMERA: a slow crane down and forward through the vast hall toward Yudhishthira, never stopping.\nAROUND IT: dust drifts through shafts of bronze light, the light shifts slowly along the crystal arches and gold-and-lapis columns, the edges of the kings' cloths stir.\nNo lip movement. Faces stay in the upper two thirds of the frame; the lower third is the empty polished floor. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, warm golden light, violet-indigo shadows. Not a 3D render, not a photograph. Indian palace hall, not a Gothic cathedral.",
+      "references": ["art/videos/dice-game/panels/C5.png"],
+      "endFrame": null
+    },
+    {
+      "id": "C6",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing.\n\nPrince Dussasana, his eyes blood-red, seizes Queen Draupadi by her long, blue, wavy locks and drags her into the assembly, clad in one piece of cloth, her body bent. Dragged before the hall, she lifts her face toward the elders.\n\nACTION, already moving in the first frame and going on to the last: seen small and far down the hall between the crystal arches, Dussasana strides forward from left to right, his right fist closed in Draupadi's long blue-black hair, his left hand empty and swinging; Draupadi, bent forward beside him, both her hands held against the cloth at her chest, lifts her head and looks in profile toward the seated elders on the right. No blow, no tearing of cloth.\nWEAR: Dussasana: a powerful man of about thirty-five, short cropped curly black hair, thick black moustache, no beard, eyes reddened with anger (no blood), dark red silk court dress with a gold belt. Draupadi: one plain saffron-ochre cloth that covers her fully from shoulders to ankles, very long curly blue-black hair, no jewels.\nHANDS: his fist stays closed in her hair; her hands stay on her cloth.\nCAMERA: a steady tracking pull-back that moves with them from left to right, never stopping.\nAROUND IT: her hair and cloth sway, dust lifts from the polished floor at their feet, light runs along the arches; the seated elders on the right stay still, breathing.\nDIRECTION: Dussasana moves left to right.\nNo lip movement. Figures in the upper two thirds; the lower third is the long empty floor. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, strong rim light. Not a 3D render, not a photograph. Indian dress and palace only.",
+      "references": ["art/videos/dice-game/panels/C6.png"],
+      "endFrame": null
+    },
+    {
+      "id": "C7",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing.\n\nDragged before the assembly, Draupadi cries: why do these foremost of the Kuru elders look silently on this great crime? Later, offered a third boon by the blind king, she says she does not deserve a third.\n\nACTION, already moving in the first frame and going on to the last: close on Draupadi, seen slightly from below; her face lifted, eyes burning, she turns her head slowly from left to right across the hall; then she shakes her head once and her face grows calm and steady. Her mouth stays closed: no lip movement.\nWEAR: one plain saffron-ochre cloth that covers her fully, long curly blue-black hair loose and dishevelled, no jewels.\nHANDS: both hands, five fingers each, stay held flat against the cloth at her chest the whole time.\nCAMERA: a slow push-in from slightly below, never stopping.\nAROUND IT: her loose hair lifts and stirs in a draught, the folds of her cloth move as she breathes, dust glints in the bronze light, the crystal arches shimmer behind her.\nFRAMING: her face in the upper half of the vertical frame; the lower third is only her cloth and shadow. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, warm golden key light, violet-indigo shadows. Not a 3D render, not a photograph.",
+      "references": ["art/videos/dice-game/panels/C7.png"],
+      "endFrame": null
+    },
+    {
+      "id": "C8",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing. Images 2 and 3 are character sheets for faces only (Bhishma, Drona): do not copy their layout, background or clothes.\n\nBhishma, Drona, Kripa and Vidura sit behind the kings with cheerless hearts. Draupadi asks why the foremost of the Kuru elders look silently on; not one of them rises.\n\nACTION, already moving in the first frame and going on to the last: the four elders sit in a row on a raised bench, Bhishma nearest, then Drona, then Kripa and Vidura smaller and softer; their eyes stay fixed on someone out of frame to the left; they breathe, blink, one slowly lowers his gaze; none rises, none speaks.\nWEAR: Bhishma: very old, full white beard, long white hair swept back, ivory silk dhoti and white shawl, no armour. Drona: lean, grey-streaked topknot, short grey beard, plain white court cloth. Kripa and Vidura: grey hair and beards, plain white court cloth.\nHANDS: all four keep their hands resting on their knees, five fingers each.\nCAMERA: a slow lateral track along the row, never stopping.\nAROUND IT: their beards and the edges of their cloths stir in a draught, dust drifts in the light through the crystal arches.\nNo lip movement. Faces in the upper half; the lower third is knees, cloth and the bench. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, strong rim light. Not a 3D render, not a photograph.",
+      "references": [
+        "art/videos/dice-game/panels/C8.png",
+        "art/characters/bhishma/bhishma-sheet-v1.png",
+        "art/characters/drona/drona-sheet-v1.png"
+      ],
+      "endFrame": null
+    },
+    {
+      "id": "C9",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing. Image 2 is Bhishma's character sheet for his face only: do not copy its layout, background or clothes.\n\nBhishma answers Draupadi: morality is subtle, and he is unable to decide the point she has put.\n\nACTION, already moving in the first frame and going on to the last: close on Bhishma facing the camera; he lifts his right hand open, palm up, five fingers, to the height of his chest, then lets it fall, and turns his eyes away to the side. His mouth stays closed: no lip movement.\nWEAR: very old, full white beard and moustache, long white hair swept back, ivory silk dhoti and plain white shawl, no armour, no weapon.\nHANDS: empty.\nCAMERA: a slow push-in, never stopping.\nAROUND IT: his white beard and shawl stir in a draught, dust glints in the warm rim light, the crystal arches glow behind him.\nFRAMING: face in the upper half; the lower third is his shawl and shadow. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture. Not a 3D render, not a photograph.",
+      "references": [
+        "art/videos/dice-game/panels/C9.png",
+        "art/characters/bhishma/bhishma-sheet-v1.png"
+      ],
+      "endFrame": null
+    },
+    {
+      "id": "C10",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing.\n\nVikarna, a son of Dhritarashtra, appeals again and again to the kings to answer Draupadi's question, and they answer him not one word. At last he says: I regard Draupadi as not won.\n\nACTION, already moving in the first frame and going on to the last: Vikarna stands among the seated kings, his right hand raised open, five fingers, and turns from one king to the next as he appeals to them; his left hand stays empty at his side. The kings around him sit still on their raised seats, only breathing. No lip movement.\nWEAR: Vikarna: a slim young prince of about eighteen, clean-shaven, short neat black hair, dark blue court cloth edged with gold, gold armlets. The seated kings are other kings of the assembly in their own dress.\nCAMERA: a slow arc around Vikarna, never stopping.\nAROUND IT: the edge of his blue cloth sways as he turns, dust drifts in shafts of bronze light through the crystal arches.\nFaces and hands in the upper two thirds; the lower third is the seats and the floor. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, strong rim light. Not a 3D render, not a photograph. Indian dress only, no European crowns.",
+      "references": ["art/videos/dice-game/panels/C10.png"],
+      "endFrame": null
+    },
+    {
+      "id": "C11",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing. Image 2 is Karna's character sheet for his face only: do not copy its layout, background, armour or clothes.\n\nKarna, in anger, waving his arms, answers Vikarna and tells Dussasana: take off the robes of the Pandavas and the attire of Draupadi.\n\nACTION, already moving in the first frame and going on to the last: Karna, seated, facing right, flings his right arm out hard to the right across the hall in a commanding sweep, hand open, five fingers, toward the Pandavas out of frame; then he brings the arm back down to rest on his knee. His face set and cold, mouth closed: no lip movement.\nWEAR: dark red court cloth over one shoulder, gold belt, gold armlets, his ear-rings; no armour.\nHANDS: empty.\nCAMERA: a brisk push-in, never stopping.\nAROUND IT: his red cloth whips with the sweep of his arm, dust swirls in the bronze light, the crystal arches glow behind.\nDIRECTION: Karna acts left to right.\nFace and hand in the upper two thirds; the lower third is his red cloth and the seat. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, strong rim light. Not a 3D render, not a photograph.",
+      "references": [
+        "art/videos/dice-game/panels/C11.png",
+        "art/characters/karna/karna-sheet-v1.png"
+      ],
+      "endFrame": null
+    },
+    {
+      "id": "C12",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing. Images 2, 3 and 4 are character sheets for faces only (Yudhishthira, Bhima, Arjuna): do not copy their layout, background or clothes.\n\nAt Karna's words the Pandavas take off their upper garments and, throwing them down, sit in the assembly.\n\nACTION, already moving in the first frame and going on to the last: the Pandavas, seated in a row facing left, Yudhishthira nearest, then Bhima and Arjuna, the twins small beyond, each pulls his upper garment off over his shoulder with both hands and throws it down to the floor, then sits upright bare-chested, ear-rings and nishkas glinting. In the last second Bhima's crimson cloth is flung toward the lens and sweeps across it from right to left, filling the whole frame with crimson cloth.\nWEAR: before: Yudhishthira a green silk shawl over a white silk dhoti; Bhima a crimson upper cloth over a rust-red dhoti; Arjuna a cream upper cloth over an indigo dhoti. After: bare-chested, dhotis on, gold ear-rings, gold nishkas and royal ornaments still on.\nHANDS: each holds only his own upper garment until he throws it; then hands empty.\nCAMERA: a slow sideways track along the row, never stopping.\nAROUND IT: the cloths fly and ripple, dust lifts where they land, light glints on the gold.\nDIRECTION: the Pandavas face and act to the left.\nNo lip movement. Faces in the upper half; the lower third is falling cloth and the floor. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, strong rim light. Not a 3D render, not a photograph.",
+      "references": [
+        "art/videos/dice-game/panels/C12.png",
+        "art/characters/yudhishthira/yudhishthira-sheet-v1.png",
+        "art/characters/bhima/bhima-sheet-v1.png",
+        "art/characters/arjuna/arjuna-sheet-v1.png"
+      ],
+      "endFrame": null
+    },
+    {
+      "id": "C13",
+      "mode": "image2video",
+      "prompt": "As Dussasana drags at Draupadi's attire, Dharma, unseen, covers her: each time one cloth is taken off, another of the same kind appears, hundreds upon hundreds of robes of many hues. At last a mass of clothes lies gathered in the assembly.\n\nACTION, already moving in the first frame and going on to the last: long silk robes of many hues, crimson, saffron, green, lapis blue and white, pour down through the crystal arches in endless rippling ribbons and heap up in soft mounds on the hall floor. No person is in the picture until the very end.\nCAMERA: a low camera that rises with the falling silks, then flies forward through the curtain of falling cloth and comes out of it onto the end frame: a man in red standing among heaped silks of many hues in the hall.\nAROUND IT: gold light shines through the silks, the ribbons ripple and fold, dust and light sparkle in the air.\nThe lower third is only the heaped silk on the floor. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, warm golden light, violet-indigo shadows. Not a 3D render, not a photograph.",
+      "references": ["art/videos/dice-game/panels/C13.png"],
+      "endFrame": "art/videos/dice-game/panels/C14.png"
+    },
+    {
+      "id": "C14",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing.\n\nHundreds of robes of many hues came off Draupadi as Dussasana dragged at her attire. When a mass of clothes had been gathered in the assembly, Dussasana, tired and ashamed, sat down.\n\nACTION, already moving in the first frame and going on to the last: Dussasana's arms drop to his sides, hands open and empty, five fingers each; his knees bend and he sinks down to sit among the heaped silks, shoulders slumped, face turned away to the right. The kings behind him sit still on their raised seats, only breathing. No lip movement.\nWEAR: Dussasana: short cropped curly black hair, thick black moustache, no beard, a dark red silk court dress with a gold belt and a dark red upper cloth over one shoulder, gold necklace and armlets.\nCAMERA: a slow push down toward him as he sinks, never stopping.\nAROUND IT: the heaped silks shift and settle around him, a last ribbon of cloth slides down a heap, dust drifts in the bronze light.\nFace in the upper half; the lower third is the heaped silks. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, strong rim light. Not a 3D render, not a photograph. Indian dress and crowns only.",
+      "references": ["art/videos/dice-game/panels/C14.png"],
+      "endFrame": null
+    },
+    {
+      "id": "C15",
+      "mode": "image2video",
+      "prompt": "Just then a jackal begins to cry loudly in the homa-chamber of King Dhritarashtra's palace, and the asses bray back to it. Vidura and Gandhari understand the frightful omen and tell the king.\n\nACTION, already moving in the first frame and going on to the last: a lean golden-grey Indian jackal sits beside the square brick fire altar, its head thrown back, howling the whole time; it stays seated in place.\nCAMERA: a slow push-in toward the jackal, never stopping.\nAROUND IT: the homa fire flares and flickers, sparks rise into the dark, firelight dances on the carved stone walls and the polished floor.\nThe jackal's head and the flames in the upper half; the lower third is stone floor and dark. No people. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, warm firelight, violet-indigo shadows. Not a 3D render, not a photograph.",
+      "references": ["art/videos/dice-game/panels/C15.png"],
+      "endFrame": null
+    },
+    {
+      "id": "C16",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing.\n\nThe old blind king Dhritarashtra rebukes his son: thou wicked-minded Duryodhana, destruction hath already overtaken thee. Then he turns to Draupadi and says: ask of me any boon.\n\nACTION, already moving in the first frame and going on to the last: seated on his carved throne, eyes closed the whole time (he is blind), he jabs the index finger of his right hand sharply toward the left edge of the frame, scolding a son who is out of frame; then he turns his face the other way, to the right, and holds out his open left hand, palm up, five fingers. His mouth stays closed: no lip movement.\nWEAR: old and heavy-set, grey hair loose to the shoulders, grey beard, a plain gold circlet, a plain white robe and white shawl; no armour, no metal vest.\nHANDS: empty.\nCAMERA: a slow push-in, never stopping.\nAROUND IT: his white shawl and beard stir, dust drifts in the light, the carved throne gleams.\nDIRECTION: the jab goes right to left.\nFace and hands in the upper two thirds; the lower third is his white robe and the throne's base. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, strong rim light. Not a 3D render, not a photograph. Indian dress only, no European crown.",
+      "references": ["art/videos/dice-game/panels/C16.png"],
+      "endFrame": null
+    },
+    {
+      "id": "C17",
+      "mode": "element2video",
+      "prompt": "Image 1 is the scene and its framing. Images 2, 3 and 4 are character sheets for faces only (Yudhishthira, Bhima, Arjuna): do not copy their layout, background, armour or clothes.\n\nDraupadi's first boon frees Yudhishthira; her second frees Bhima, Arjuna and the twins, with their cars and bows. Yudhishthira then embraces Bhima to calm him: be not so, stay in silence and peace.\n\nACTION, already moving in the first frame and going on to the last: Yudhishthira lifts his head and rises to stand tall, his hands empty; beside him Bhima, Arjuna and the twins straighten up and take up their Indian recurved bows, then lower them; Yudhishthira lays his arm over Bhima's shoulders and holds him; the bows stay lowered, never drawn, no arrows.\nWEAR: all bare-chested, gold ear-rings, gold nishkas and royal ornaments on; Yudhishthira white silk dhoti, Bhima rust-red dhoti, Arjuna indigo dhoti; the twins small and out of focus, dressed the same. Their thrown-down upper garments (green, crimson, cream) stay lying on the floor where they fell.\nHANDS: Yudhishthira's hands empty, then his arm on Bhima's shoulders; each of the others holds his own bow by its grip.\nCAMERA: a slow pull-back, never stopping.\nAROUND IT: dust lifts from the floor as they rise, light through the crystal arches brightens on them, ornaments glint.\nDIRECTION: the Pandavas face left.\nNo lip movement. Faces and hands in the upper two thirds; the lower third is the floor and the thrown cloths. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, strong rim light. Not a 3D render, not a photograph. Indian recurved bows only, no European longbows.",
+      "references": [
+        "art/videos/dice-game/panels/C17.png",
+        "art/characters/yudhishthira/yudhishthira-sheet-v1.png",
+        "art/characters/bhima/bhima-sheet-v1.png",
+        "art/characters/arjuna/arjuna-sheet-v1.png"
+      ],
+      "endFrame": null
+    },
+    {
+      "id": "C18",
+      "mode": "image2video",
+      "prompt": "Freed by Draupadi's boons, Yudhishthira sets out with his brothers and Draupadi. Ascending their cars, all of the hue of the clouds, they set out with cheerful hearts for Indraprastha.\n\nACTION, already moving in the first frame and going on to the last: through the high gate of the crystal hall, out in the open bright light, the Indian chariots, soft grey-white and blue like clouds, with big spoked wooden wheels, drawn by pale horses with a charioteer seated at the front of each car holding the reins, roll away into the distance, small and far, a little dust rising behind the wheels. In the foreground a single small ivory die lies completely still on the polished floor.\nCAMERA: a slow, low push-in toward the gate, never stopping.\nAROUND IT: dust rises behind the wheels, clouds drift in the sky, the light shimmers on the polished floor; the die never moves.\nIndian chariots only: no Roman or Greek chariots, no carriages or wagons. No text.\nSTYLE: hand-painted 2D bronze-gold animated feature, flat hard-edged planes, dry-brush texture, warm bronze light. Not a 3D render, not a photograph.",
+      "references": ["art/videos/dice-game/panels/C18.png"],
+      "endFrame": null
+    }
+  ]
+}

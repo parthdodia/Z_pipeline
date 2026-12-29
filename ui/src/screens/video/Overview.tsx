@@ -20,7 +20,7 @@ export function OverviewTab({ v, reload, niche, slug }: TabProps) {
           <div className="panel-head"><h3>Stages</h3></div>
           <table className="t">
             <tbody>
-              {v.stages.map((s: any) => (
+              {v.stages.filter((s: any) => !v.reel || s.state !== "skipped").map((s: any) => (
                 <tr key={s.key}><td style={{ width: 110 }}><strong>{s.label}</strong></td><td style={{ width: 110 }}><StateBadge s={s} /></td><td className="muted">{s.detail}</td></tr>
               ))}
             </tbody>
@@ -35,7 +35,7 @@ export function OverviewTab({ v, reload, niche, slug }: TabProps) {
             </Link>
           ))}
         </div>
-        {!st.uploaded && <div className="panel"><RulesPanel v={v} niche={niche} slug={slug} /></div>}
+        {!st.uploaded && !v.reel && <div className="panel"><RulesPanel v={v} niche={niche} slug={slug} /></div>}
         {(v.fixes?.length ?? 0) > 0 && <div className="panel"><FixHistory v={v} niche={niche} slug={slug} reload={reload} /></div>}
       </div>
       <div className="col">
@@ -56,7 +56,7 @@ export function OverviewTab({ v, reload, niche, slug }: TabProps) {
               : <button disabled={!!busy} onClick={() => call("archive", { action: "archive" }, "Archived (tick Archive in the top bar to see it)")}>Archive</button>}
           </div>
         </div>
-        {v.nicheInfo?.locked && (
+        {v.nicheInfo?.locked && !v.reel && (
           // v3.0: the look and the voice are locked per niche (config.json); only the voice speed can change per video (Sound card)
           <div className="panel">
             <div className="panel-head"><h3>Style and voice</h3><span className="badge plain">locked by the niche</span></div>

@@ -18,7 +18,7 @@
   },
   "audio": {
     "voice": null,
-    "music": null,
+    "music": "assets/bhishma-arrows/music-eleven-take1-52s-loop.wav",
     "tts": {
       "engine": "elevenlabs-take",
       "voice": "aeRRtStOTA4yfgjsd8Bd",
@@ -28,7 +28,9 @@
       "lang": "en-gb",
       "align": "whisper",
       "take": "art/videos/bhishma-arrows/voice/narration-cedric-take1.json"
-    }
+    },
+    "musicLoop": true,
+    "musicVolume": 0.18
   },
   "captions": [],
   "scenes": [
@@ -38,7 +40,31 @@
       "durationSec": 6.2,
       "source": "P1 (hook): the boon, death will come only by his command; he lies on a bed of arrows and will hold his life until the sun turns north — [S1 1.100.26, 6.120.19-6.120.22]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/bhishma-arrows/clip-scene-1-hook-face.mp4",
+        "clipSec": 7.209,
+        "fit": "stretch",
+        "endSrc": "assets/bhishma-arrows/scene-2-demand.png",
+        "lead": {
+          "src": "assets/bhishma-arrows/scene-1-hook-face-v2.png",
+          "depth": "assets/bhishma-arrows/scene-1-hook-face-v2.depth.png",
+          "dolly": {
+            "x": 0.55,
+            "y": 0.26
+          }
+        },
+        "seam": 4.6,
+        "sfx": [
+          {
+            "sound": "drum-hit-3",
+            "at": 0,
+            "volume": 0.55
+          },
+          {
+            "sound": "wind-gentle-2",
+            "volume": 0.2
+          }
+        ],
         "hook": "DEATH WAITED FOR HIS WORD",
         "snap": {
           "word": "choose",
@@ -69,7 +95,10 @@
           "location": "hindu/kurukshetra",
           "handover": "quick",
           "handoverReason": "a jump back in time: from the waiting man to the river where the boon was earned"
-        }
+        },
+        "from": 0.333,
+        "blend": 1,
+        "tone": 0.892
       }
     },
     {
@@ -78,7 +107,31 @@
       "durationSec": 8.1,
       "source": "P2 (re-hook): the boon is the reward for the vow; the fisherman chief asks that his daughter's son be made king and no one else; Santanu goes home grieving rather than grant it — [S1 1.100.14-1.100.16, 1.100.26]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/bhishma-arrows/clip-scene-2-demand.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/bhishma-arrows/scene-3-oath.png",
+        "lead": {
+          "src": "assets/bhishma-arrows/scene-2-demand.png",
+          "depth": "assets/bhishma-arrows/scene-2-demand.depth.png",
+          "dolly": {
+            "x": 0.18,
+            "y": 0.21
+          }
+        },
+        "seam": 8.1,
+        "sfx": [
+          {
+            "sound": "riverbank-2",
+            "volume": 0.3
+          },
+          {
+            "sound": "horse-snort-2",
+            "word": "grieving",
+            "volume": 0.4
+          }
+        ],
         "title": "SANTANU",
         "caption": "KING OF HASTINAPURA",
         "snap": {
@@ -123,7 +176,35 @@
       "durationSec": 8.1,
       "source": "P3: Devavrata goes himself with the aged chiefs to ask for her hand; before the assembled kings he says he has given up the throne and takes the vow of Brahmacharya; the gods rain flowers and call him Bhishma, 'the terrible' — [S1 1.100.19-1.100.26]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/bhishma-arrows/clip-scene-2-demand.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/bhishma-arrows/scene-4-arrows-v2.png",
+        "lead": {
+          "src": "assets/bhishma-arrows/scene-3-oath.png",
+          "depth": "assets/bhishma-arrows/scene-3-oath.depth.png",
+          "dolly": {
+            "x": 0.48,
+            "y": 0.47
+          }
+        },
+        "seam": 12.792,
+        "sfx": [
+          {
+            "sound": "petals-rain-3",
+            "volume": 0.3
+          },
+          {
+            "sound": "crowd-murmur-2",
+            "volume": 0.15
+          },
+          {
+            "sound": "bell-3",
+            "word": "swears",
+            "volume": 0.4
+          }
+        ],
         "title": "THE VOW",
         "snap": {
           "word": "swears",
@@ -158,7 +239,8 @@
           "setting": "The court of the chief of the fishermen, a one-off place, a design choice (1.100.20).",
           "handover": "quick",
           "handoverReason": "a jump in time: from the vow to the tenth day of the war, the gods' flowers fading into battle dust"
-        }
+        },
+        "from": 8.1
       }
     },
     {
@@ -167,7 +249,36 @@
       "durationSec": 9.7,
       "source": "P4 (reversal): on the tenth day Bhishma says this is the proper hour to wish his death; Arjuna, placing Sikhandin in front, pierces him; he says with a smile that these arrows are Arjuna's, not Sikhandin's — [S1 6.120.8-6.120.14]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/bhishma-arrows/clip-scene-4-arrows.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/bhishma-arrows/scene-5-bed-v2.png",
+        "lead": {
+          "src": "assets/bhishma-arrows/scene-4-arrows-v2.png",
+          "depth": "assets/bhishma-arrows/scene-4-arrows-v2.depth.png",
+          "dolly": {
+            "x": 0.72,
+            "y": 0.13
+          }
+        },
+        "seam": 10.5,
+        "sfx": [
+          {
+            "sound": "battle-2",
+            "volume": 0.2
+          },
+          {
+            "sound": "arrow-volley-3",
+            "word": "pierces",
+            "volume": 0.5
+          },
+          {
+            "sound": "boom-3",
+            "word": "smiles",
+            "volume": 0.5
+          }
+        ],
         "title": "SIKHANDIN",
         "caption": "DRUPADA'S SON",
         "snap": {
@@ -222,7 +333,31 @@
       "durationSec": 5.8,
       "source": "P5: falling, he sees the sun in the southern solstice and will not let his life go; the swan-shaped Rishis leave toward the south — [S1 6.120.19-6.120.22]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/bhishma-arrows/clip-scene-4-arrows.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/bhishma-arrows/scene-6-breath-v2.png",
+        "lead": {
+          "src": "assets/bhishma-arrows/scene-5-bed-v2.png",
+          "depth": "assets/bhishma-arrows/scene-5-bed-v2.depth.png",
+          "dolly": {
+            "x": 0.38,
+            "y": 0.27
+          }
+        },
+        "seam": 12.6,
+        "sfx": [
+          {
+            "sound": "wind-gentle-3",
+            "volume": 0.2
+          },
+          {
+            "sound": "wings-flap-2",
+            "word": "south",
+            "volume": 0.4
+          }
+        ],
         "snap": {
           "word": "south",
           "motion": "push-in"
@@ -251,7 +386,8 @@
           "location": "hindu/kurukshetra",
           "handover": "quick",
           "handoverReason": "a jump in time: fifty-eight nights pass before the sun turns north"
-        }
+        },
+        "from": 10.5
       }
     },
     {
@@ -260,7 +396,37 @@
       "durationSec": 12.8,
       "source": "P6 (send line, loop): he gave up the throne for his father; Santanu's boon gave him the hour; after eight and fifty nights, with the sun turned north, his life-breath leaves through the crown of his head; the loop runs into the hook — [S1 1.100.24, 1.100.26, 13.167.7, 13.168.1-13.168.2]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/bhishma-arrows/clip-scene-6-breath.mp4",
+        "clipSec": 14.375,
+        "fit": "stretch",
+        "endSrc": "assets/bhishma-arrows/scene-1-hook-face-v2.png",
+        "lead": {
+          "src": "assets/bhishma-arrows/scene-6-breath-v2.png",
+          "depth": "assets/bhishma-arrows/scene-6-breath-v2.depth.png",
+          "dolly": {
+            "x": 0.2,
+            "y": 0.58
+          }
+        },
+        "seam": 11.625,
+        "sfx": [
+          {
+            "sound": "bell-2",
+            "word": "north",
+            "volume": 0.35
+          },
+          {
+            "sound": "divine-voice-swell-2",
+            "word": "leaves",
+            "volume": 0.45
+          },
+          {
+            "sound": "reverse-swell",
+            "word": "because",
+            "volume": 0.5
+          }
+        ],
         "title": "58 NIGHTS LATER",
         "snap": {
           "word": "leaves",
@@ -303,6 +469,11 @@
   "transitions": [
     {
       "after": "hook",
+      "sfx": "whoosh-3",
+      "rate": 2,
+      "src": "assets/bhishma-arrows/transition-hook.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/bhishma-arrows/transitions/sheet-v1-panel-1.png",
       "sec": 2.5,
       "mode": "over",
       "kind": "water-push",
@@ -311,19 +482,31 @@
     },
     {
       "after": "oath",
+      "sfx": "riser-2",
+      "rate": 2,
+      "src": "assets/bhishma-arrows/transition-oath.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/bhishma-arrows/transitions/sheet-v1-panel-3.png",
       "sec": 2.5,
       "mode": "over",
       "kind": "dust-push",
       "motion": "pale flower petals drift thick across the lens and turn to rolling battle dust that parts on an open field of cars and banners under a hard noon sky; no faces, no figure in focus",
-      "reason": "a jump in time from the vow to the tenth day of the war (1.100.25 to 6.120.8): the gods' flowers become the dust of the field; over the words at a join between takes (owner, 2026-12-24, takes first)"
+      "reason": "a jump in time from the vow to the tenth day of the war (1.100.25 to 6.120.8): the gods' flowers become the dust of the field; over the words at a join between takes (owner, 2026-12-24, takes first)",
+      "until": 3.783
     },
     {
       "after": "sun",
+      "sfx": "whoosh-heavy-3",
+      "rate": 2,
+      "src": "assets/bhishma-arrows/transition-sun.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/bhishma-arrows/transitions/sheet-v1-panel-6.png",
       "sec": 2.5,
       "mode": "over",
       "kind": "light-passing",
       "motion": "the camera holds high over the silent field as the southern sun sinks and the sky darkens into stars turning slowly, then a grey-gold dawn brightens on the same ground; no faces, no figure in focus",
-      "reason": "a jump in time: fifty-eight nights pass before the sun turns north (13.167.7); only the light passes; over the words at a join between takes (owner, 2026-12-24, takes first)"
+      "reason": "a jump in time: fifty-eight nights pass before the sun turns north (13.167.7); only the light passes; over the words at a join between takes (owner, 2026-12-24, takes first)",
+      "until": 4.283
     }
   ]
 }

@@ -1,0 +1,863 @@
+{
+  "audio": "rap-3.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 46,
+  "instrumental": false,
+  "style": "indian",
+  "song": "sha1:e991cd3348f779f804a85a2a3f904c4be4cee0d5",
+  "prompt": "Indian epic war rap, desi hip hop from the streets of Mumbai, exactly 120 bpm, dark minor raga, no intro: the rapper and the full beat both start in the first half second. A deep, gritty Indian male r",
+  "made": {
+    "date": "2026-12-28",
+    "via": "ElevenLabs MCP creative_generate_in_flow (Studio music run)",
+    "flowId": "7Wg7quHnxFevwvtZzI7g",
+    "generationId": "LqRAwBwPqpsxSVRrdLEZ",
+    "credits": 344.9,
+    "usd": 0.06,
+    "studioJob": "my7w4njh-0f9f21"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-28 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md).",
+  "timing": "sha1:dd1e01952610303c24a445d7caeb815a9027d261",
+  "leadIn": {
+    "beats": 4,
+    "from": "the take's own drums at 7.90 s"
+  },
+  "cutOut": [
+    [
+      7.9,
+      19.9
+    ]
+  ],
+  "ending": "cut at 39.72 s of the take, then a hit of the library sound war-drums-4",
+  "edit": "rap-3.wav",
+  "seconds": 30.0,
+  "bpm": 120.0,
+  "words": [
+    {
+      "text": "Sakuni",
+      "start": 0.6,
+      "end": 0.96,
+      "line": 1
+    },
+    {
+      "text": "casts,",
+      "start": 0.96,
+      "end": 1.2,
+      "line": 1
+    },
+    {
+      "text": "and",
+      "start": 1.2,
+      "end": 1.42,
+      "line": 1
+    },
+    {
+      "text": "he",
+      "start": 1.42,
+      "end": 1.5,
+      "line": 1
+    },
+    {
+      "text": "cries,",
+      "start": 1.5,
+      "end": 1.88,
+      "line": 1
+    },
+    {
+      "text": "'Lo,",
+      "start": 1.88,
+      "end": 2.1,
+      "line": 1
+    },
+    {
+      "text": "I",
+      "start": 2.1,
+      "end": 2.18,
+      "line": 1
+    },
+    {
+      "text": "have",
+      "start": 2.18,
+      "end": 2.3,
+      "line": 1
+    },
+    {
+      "text": "won!'",
+      "start": 2.3,
+      "end": 2.44,
+      "line": 1
+    },
+    {
+      "text": "Yudhishthira's",
+      "start": 2.6,
+      "end": 3.02,
+      "line": 2
+    },
+    {
+      "text": "pearls,",
+      "start": 3.02,
+      "end": 3.28,
+      "line": 2
+    },
+    {
+      "text": "herds,",
+      "start": 3.28,
+      "end": 3.52,
+      "line": 2
+    },
+    {
+      "text": "city:",
+      "start": 3.52,
+      "end": 3.9,
+      "line": 2
+    },
+    {
+      "text": "undone.",
+      "start": 3.9,
+      "end": 4.0,
+      "line": 2
+    },
+    {
+      "text": "He",
+      "start": 4.66,
+      "end": 4.76,
+      "line": 3
+    },
+    {
+      "text": "stakes",
+      "start": 4.76,
+      "end": 4.86,
+      "line": 3
+    },
+    {
+      "text": "his",
+      "start": 4.86,
+      "end": 5.04,
+      "line": 3
+    },
+    {
+      "text": "brothers,",
+      "start": 5.04,
+      "end": 5.22,
+      "line": 3
+    },
+    {
+      "text": "then",
+      "start": 5.22,
+      "end": 5.4,
+      "line": 3
+    },
+    {
+      "text": "himself,",
+      "start": 5.4,
+      "end": 5.64,
+      "line": 3
+    },
+    {
+      "text": "and",
+      "start": 5.64,
+      "end": 5.92,
+      "line": 3
+    },
+    {
+      "text": "he",
+      "start": 5.92,
+      "end": 6.02,
+      "line": 3
+    },
+    {
+      "text": "loses.",
+      "start": 6.02,
+      "end": 6.2,
+      "line": 3
+    },
+    {
+      "text": "Sakuni",
+      "start": 6.58,
+      "end": 6.7,
+      "line": 4
+    },
+    {
+      "text": "says,",
+      "start": 6.7,
+      "end": 7.14,
+      "line": 4
+    },
+    {
+      "text": "'Stake",
+      "start": 7.14,
+      "end": 7.34,
+      "line": 4
+    },
+    {
+      "text": "Draupadi.'",
+      "start": 7.34,
+      "end": 7.68,
+      "line": 4
+    },
+    {
+      "text": "The",
+      "start": 7.68,
+      "end": 7.76,
+      "line": 4
+    },
+    {
+      "text": "king",
+      "start": 7.76,
+      "end": 7.94,
+      "line": 4
+    },
+    {
+      "text": "chooses.",
+      "start": 7.94,
+      "end": 8.26,
+      "line": 4
+    },
+    {
+      "text": "A",
+      "start": 11.04,
+      "end": 11.4,
+      "line": 13
+    },
+    {
+      "text": "jackal",
+      "start": 11.4,
+      "end": 11.76,
+      "line": 13
+    },
+    {
+      "text": "howls;",
+      "start": 11.76,
+      "end": 12.42,
+      "line": 13
+    },
+    {
+      "text": "the",
+      "start": 12.42,
+      "end": 12.52,
+      "line": 13
+    },
+    {
+      "text": "blind",
+      "start": 12.52,
+      "end": 12.7,
+      "line": 13
+    },
+    {
+      "text": "king",
+      "start": 12.7,
+      "end": 12.92,
+      "line": 13
+    },
+    {
+      "text": "turns",
+      "start": 12.92,
+      "end": 13.2,
+      "line": 13
+    },
+    {
+      "text": "on",
+      "start": 13.2,
+      "end": 13.4,
+      "line": 13
+    },
+    {
+      "text": "his",
+      "start": 13.4,
+      "end": 13.48,
+      "line": 13
+    },
+    {
+      "text": "son.",
+      "start": 13.48,
+      "end": 13.6,
+      "line": 13
+    },
+    {
+      "text": "'Ask",
+      "start": 13.6,
+      "end": 13.8,
+      "line": 14
+    },
+    {
+      "text": "a",
+      "start": 13.8,
+      "end": 14.0,
+      "line": 14
+    },
+    {
+      "text": "boon.'",
+      "start": 14.0,
+      "end": 14.72,
+      "line": 14
+    },
+    {
+      "text": "Her",
+      "start": 14.72,
+      "end": 14.78,
+      "line": 14
+    },
+    {
+      "text": "first",
+      "start": 14.78,
+      "end": 14.94,
+      "line": 14
+    },
+    {
+      "text": "frees",
+      "start": 14.94,
+      "end": 15.28,
+      "line": 14
+    },
+    {
+      "text": "Yudhishthira,",
+      "start": 15.28,
+      "end": 15.7,
+      "line": 14
+    },
+    {
+      "text": "the",
+      "start": 15.7,
+      "end": 15.78,
+      "line": 14
+    },
+    {
+      "text": "eldest",
+      "start": 15.78,
+      "end": 16.36,
+      "line": 14
+    },
+    {
+      "text": "one.",
+      "start": 16.36,
+      "end": 16.42,
+      "line": 14
+    },
+    {
+      "text": "Her",
+      "start": 16.42,
+      "end": 16.5,
+      "line": 15
+    },
+    {
+      "text": "second",
+      "start": 16.5,
+      "end": 16.68,
+      "line": 15
+    },
+    {
+      "text": "frees",
+      "start": 16.68,
+      "end": 17.12,
+      "line": 15
+    },
+    {
+      "text": "Bhima,",
+      "start": 17.12,
+      "end": 17.34,
+      "line": 15
+    },
+    {
+      "text": "Arjuna",
+      "start": 17.34,
+      "end": 17.5,
+      "line": 15
+    },
+    {
+      "text": "and",
+      "start": 17.5,
+      "end": 17.64,
+      "line": 15
+    },
+    {
+      "text": "the",
+      "start": 17.64,
+      "end": 17.76,
+      "line": 15
+    },
+    {
+      "text": "twins:",
+      "start": 17.76,
+      "end": 18.08,
+      "line": 15
+    },
+    {
+      "text": "all",
+      "start": 18.08,
+      "end": 18.18,
+      "line": 15
+    },
+    {
+      "text": "four.",
+      "start": 18.18,
+      "end": 18.44,
+      "line": 15
+    },
+    {
+      "text": "'I",
+      "start": 18.44,
+      "end": 18.66,
+      "line": 16
+    },
+    {
+      "text": "do",
+      "start": 18.66,
+      "end": 18.78,
+      "line": 16
+    },
+    {
+      "text": "not",
+      "start": 18.78,
+      "end": 18.88,
+      "line": 16
+    },
+    {
+      "text": "deserve",
+      "start": 18.88,
+      "end": 19.1,
+      "line": 16
+    },
+    {
+      "text": "a",
+      "start": 19.1,
+      "end": 19.28,
+      "line": 16
+    },
+    {
+      "text": "third,'",
+      "start": 19.28,
+      "end": 19.42,
+      "line": 16
+    },
+    {
+      "text": "she",
+      "start": 19.42,
+      "end": 19.64,
+      "line": 16
+    },
+    {
+      "text": "says.",
+      "start": 19.64,
+      "end": 19.82,
+      "line": 16
+    },
+    {
+      "text": "No",
+      "start": 19.82,
+      "end": 20.16,
+      "line": 16
+    },
+    {
+      "text": "more.",
+      "start": 20.16,
+      "end": 20.46,
+      "line": 16
+    },
+    {
+      "text": "Draupadi",
+      "start": 20.88,
+      "end": 21.0,
+      "line": 17
+    },
+    {
+      "text": "frees",
+      "start": 21.0,
+      "end": 21.18,
+      "line": 17
+    },
+    {
+      "text": "them",
+      "start": 21.18,
+      "end": 21.46,
+      "line": 17
+    },
+    {
+      "text": "with",
+      "start": 21.46,
+      "end": 21.68,
+      "line": 17
+    },
+    {
+      "text": "two",
+      "start": 21.68,
+      "end": 21.9,
+      "line": 17
+    },
+    {
+      "text": "boons,",
+      "start": 21.9,
+      "end": 22.48,
+      "line": 17
+    },
+    {
+      "text": "not",
+      "start": 22.48,
+      "end": 23.18,
+      "line": 17
+    },
+    {
+      "text": "a",
+      "start": 23.18,
+      "end": 23.4,
+      "line": 17
+    },
+    {
+      "text": "sword.",
+      "start": 23.4,
+      "end": 23.76,
+      "line": 17
+    },
+    {
+      "text": "Cloud-hued",
+      "start": 24.28,
+      "end": 25.16,
+      "line": 18
+    },
+    {
+      "text": "cars",
+      "start": 25.16,
+      "end": 25.56,
+      "line": 18
+    },
+    {
+      "text": "carry",
+      "start": 25.56,
+      "end": 26.0,
+      "line": 18
+    },
+    {
+      "text": "her",
+      "start": 26.0,
+      "end": 26.06,
+      "line": 18
+    },
+    {
+      "text": "home",
+      "start": 26.06,
+      "end": 26.5,
+      "line": 18
+    },
+    {
+      "text": "with",
+      "start": 26.5,
+      "end": 27.2,
+      "line": 18
+    },
+    {
+      "text": "her",
+      "start": 27.2,
+      "end": 27.42,
+      "line": 18
+    },
+    {
+      "text": "lords.",
+      "start": 27.42,
+      "end": 28.1,
+      "line": 18
+    }
+  ],
+  "missing": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "timeline": {
+    "seconds": 30.0,
+    "shots": [
+      {
+        "n": 1,
+        "sheet": 1,
+        "from": 0.0,
+        "to": 0.5,
+        "clip": "C1",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "dice-roll",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "sheet": 2,
+        "from": 0.5,
+        "to": 1.0,
+        "clip": "C4",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "hard",
+        "punch": true
+      },
+      {
+        "n": 3,
+        "sheet": 3,
+        "from": 1.0,
+        "to": 1.5,
+        "clip": "C13",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "whip",
+        "dir": "right",
+        "punch": true
+      },
+      {
+        "n": 4,
+        "sheet": 4,
+        "from": 1.5,
+        "to": 2.0,
+        "clip": "C7",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "flash",
+        "punch": true
+      },
+      {
+        "n": 5,
+        "sheet": 5,
+        "from": 2.0,
+        "to": 3.0,
+        "clip": "C1",
+        "src": [
+          0.05,
+          2.5
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "dice-roll-2",
+            "at": 0.1,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "sheet": 6,
+        "from": 3.0,
+        "to": 4.5,
+        "clip": "C2",
+        "src": [
+          0.62,
+          4.38
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "coins",
+            "at": 0.3,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "sheet": 7,
+        "from": 4.5,
+        "to": 5.5,
+        "clip": "C3",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 8,
+        "sheet": 8,
+        "from": 5.5,
+        "to": 6.5,
+        "clip": "C1",
+        "src": [
+          2.5,
+          4.95
+        ],
+        "cut": "flash",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "dice-roll-3",
+            "at": 0.1,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 9,
+        "sheet": 9,
+        "from": 6.5,
+        "to": 9.0,
+        "clip": "C4",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "tension-drone",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "sheet": 20,
+        "from": 9.0,
+        "to": 11.5,
+        "clip": "C15",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "wolf-howl",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 11,
+        "sheet": 21,
+        "from": 11.5,
+        "to": 14.0,
+        "clip": "C16",
+        "src": [
+          0.05,
+          3.55
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 12,
+        "sheet": 22,
+        "from": 14.0,
+        "to": 15.0,
+        "clip": "C16",
+        "src": [
+          3.55,
+          4.95
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 13,
+        "sheet": 23,
+        "from": 15.0,
+        "to": 16.5,
+        "clip": "C17",
+        "src": [
+          0.05,
+          1.52
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "bell",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 14,
+        "sheet": 24,
+        "from": 16.5,
+        "to": 18.5,
+        "clip": "C17",
+        "src": [
+          1.52,
+          3.48
+        ],
+        "cut": "flash",
+        "sfx": [
+          {
+            "id": "conch",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 15,
+        "sheet": 25,
+        "from": 18.5,
+        "to": 21.0,
+        "clip": "C7",
+        "src": [
+          0.05,
+          2.77
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 16,
+        "sheet": 26,
+        "from": 21.0,
+        "to": 22.5,
+        "clip": "C17",
+        "src": [
+          3.48,
+          4.95
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 17,
+        "sheet": 27,
+        "from": 22.5,
+        "to": 24.5,
+        "clip": "C7",
+        "src": [
+          2.77,
+          4.95
+        ],
+        "cut": "bloom"
+      },
+      {
+        "n": 18,
+        "sheet": 28,
+        "from": 24.5,
+        "to": 30.0,
+        "clip": "C18",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "wind-gentle",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      }
+    ]
+  },
+  "drop": null,
+  "warnings": [
+    "not rapped: line 5 \"'Himself first, or me?' she asks. None answer there.\"; line 6 \"Dussasana drags her in by her long blue hair.\"; line 7 \"'Why do you elders look silently on?' she cried.\"; line 8 \"Bhishma says it's subtle; he cannot decide.\"; line 9 \"Only Vikarna says, 'She is not won.'\"; line 10 \"Karna says, 'Take their robes, hers too.' It's begun.\"; line 11 \"Unseen, Dharma sends robe on robe, hundreds in all.\"; line 12 \"Dussasana, tired and ashamed, sits down in the hall.\""
+  ]
+}

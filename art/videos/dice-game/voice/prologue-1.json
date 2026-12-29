@@ -1,0 +1,112 @@
+{
+  "audio": "prologue-1.mp3",
+  "text": "He gambled away his own wife. What she asked next... silenced the whole hall.",
+  "model": "eleven_v4",
+  "voiceName": "Cedric K (ElevenLabs)",
+  "mix": "prologue-1-mix.wav",
+  "seconds": 5.5,
+  "sounds": [
+    "tension-drone-2",
+    "drum-hit-2",
+    "drum-hit-3",
+    "reverse-swell"
+  ],
+  "withRap": "prologue-1-with-rap-6.wav",
+  "made": {
+    "date": "2026-12-28",
+    "via": "ElevenLabs MCP creative_generate_speech (chat)",
+    "flowId": "dmnwz9yJC8lkVyT9tHgJ",
+    "generationId": "mG2kUrGA61CUunNKPA7i",
+    "credits": 61.5,
+    "usd": 0.01
+  },
+  "edit": "prologue-1.wav",
+  "voiceEnd": 6.88,
+  "words": [
+    {
+      "text": "He",
+      "start": 0.4,
+      "end": 0.6,
+      "line": -2
+    },
+    {
+      "text": "gambled",
+      "start": 0.6,
+      "end": 1.2,
+      "line": -2
+    },
+    {
+      "text": "away",
+      "start": 1.2,
+      "end": 1.5,
+      "line": -2
+    },
+    {
+      "text": "his",
+      "start": 1.5,
+      "end": 1.88,
+      "line": -2
+    },
+    {
+      "text": "own",
+      "start": 1.88,
+      "end": 2.28,
+      "line": -2
+    },
+    {
+      "text": "wife.",
+      "start": 2.28,
+      "end": 2.8,
+      "line": -2
+    },
+    {
+      "text": "What",
+      "start": 3.46,
+      "end": 3.6,
+      "line": -1
+    },
+    {
+      "text": "she",
+      "start": 3.6,
+      "end": 3.86,
+      "line": -1
+    },
+    {
+      "text": "asked",
+      "start": 3.86,
+      "end": 4.06,
+      "line": -1
+    },
+    {
+      "text": "next...",
+      "start": 4.06,
+      "end": 5.2,
+      "line": -1
+    },
+    {
+      "text": "silenced",
+      "start": 5.2,
+      "end": 5.52,
+      "line": -1
+    },
+    {
+      "text": "the",
+      "start": 5.52,
+      "end": 5.88,
+      "line": -1
+    },
+    {
+      "text": "whole",
+      "start": 5.88,
+      "end": 6.14,
+      "line": -1
+    },
+    {
+      "text": "hall.",
+      "start": 6.14,
+      "end": 6.56,
+      "line": -1
+    }
+  ],
+  "warnings": []
+}

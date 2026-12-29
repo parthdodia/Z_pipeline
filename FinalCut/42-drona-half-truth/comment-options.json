@@ -1,0 +1,51 @@
+{
+  "current": "Krishna said a falsehood beat the truth here; Arjuna refused the plan. Who was right?",
+  "options": [
+    {
+      "id": 1,
+      "style": "Who was right?",
+      "text": "Krishna said a falsehood beat the truth here; Arjuna refused the plan. Who was right?",
+      "from": "fact sheet 2-3, 8"
+    },
+    {
+      "id": 2,
+      "style": "A reading",
+      "text": "Ashvatthama is dead, then \"elephant\", said indistinctly. A lie or a strategy? Which reading do you take?",
+      "from": "fact sheet 4, 8-9; characters (Krishna argues a lie to save lives is no sin)"
+    },
+    {
+      "id": 3,
+      "style": "Braver",
+      "text": "Arjuna refused the plan; Yudhishthira accepted it with great difficulty. Who was braver?",
+      "from": "fact sheet 3"
+    },
+    {
+      "id": 4,
+      "style": "Which hits harder?",
+      "text": "Drona fought on after Bhima's shout, then put down his weapons after Yudhishthira's word. Which hits harder, the shout or the word?",
+      "from": "fact sheet 4-5, 9, 11"
+    },
+    {
+      "id": 5,
+      "style": "Would you have...?",
+      "text": "Drona trusted only Yudhishthira to answer. Would you have spoken the word, or refused like Arjuna?",
+      "from": "fact sheet 3, 7, 9"
+    },
+    {
+      "id": 6,
+      "style": "One word",
+      "text": "Krishna called a falsehood better than truth; Yudhishthira later called himself sinful. One word for what he did?",
+      "from": "fact sheet 8; 12.27.5 (survives vs reconstruction, 'garb of truth')"
+    },
+    {
+      "id": 7,
+      "style": "Team A or team B",
+      "text": "Team Krishna (a falsehood is better than truth here) or team Arjuna (refuse the plan)?",
+      "from": "fact sheet 2-3, 8"
+    }
+  ],
+  "chosen": {
+    "id": 1,
+    "at": "2026-12-26T23:28:46.223Z"
+  }
+}

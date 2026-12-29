@@ -212,8 +212,17 @@ const ART_STATE = (i: any): [string, string] =>
  * Pipeline v3.1 (owner, 2026-12-16): the measured spoken length against the video's cap. Art is refused until it is
  * measured, fresh and within the cap; Suggest trims asks Claude for a shorter script (it comes back to gate 1).
  */
-export function LengthLine({ v, niche, slug }: { v: any; niche: string; slug: string }) {
-  const { run } = useLive();
+export function LengthLine({ v, niche, slug, reload }: { v: any; niche: string; slug: string; reload?: () => void }) {
+  const { run, toast } = useLive();
+  // Force approve (owner, 2026-12-24): the owner may let the video run past its cap; art, voice and render then go on
+  const setOverride = async (on: boolean) => {
+    if (on && !window.confirm(`Let this video run long?\n\nThe voice runs ${fmtSec(L.seconds)}, over the ${L.cap} s cap. Art, voice and render will stop refusing it for length (the history records it). Put the cap back here at any time.`)) return;
+    try {
+      await post(`/gate/${niche}/${slug}/length`, { action: on ? "force" : "clear" });
+      toast(on ? "This video may run long" : "The length cap applies again", "ok");
+      if (reload) reload(); else window.location.reload();
+    } catch (e: any) { toast(e.message, "err"); }
+  };
   const trimJob = useClaudeJob(slug, "draft");
   const L = v.length;
   if (!L) return null;
@@ -230,7 +239,10 @@ export function LengthLine({ v, niche, slug }: { v: any; niche: string; slug: st
     <div className="row small" style={{ gap: 8, margin: "6px 0", flexWrap: "wrap" }}>
       <span className={`badge ${tone}`}>Length</span>
       <span>{text} · cap {L.cap} s{L.long ? " (long cut)" : ` (target ${L.target} s)`}</span>
-      {L.over && !L.stale && <span className="small" style={{ color: "var(--bad, #e07a6a)" }}>about {L.trimWords} words too long: art waits until it fits</span>}
+      {L.over && !L.stale && !L.forced && <span className="small" style={{ color: "var(--bad, #e07a6a)" }}>about {L.trimWords} words too long: art waits until it fits</span>}
+      {L.over && !L.stale && !L.forced && <button className="small danger" title="Your override: let this video run past its cap" onClick={() => setOverride(true)}>Force: let it run long</button>}
+      {L.forced && <span className="badge needs" title="Force approve: art, voice and render do not refuse it for length">Running long by your choice</span>}
+      {L.forced && <button className="small ghost" onClick={() => setOverride(false)}>Put the cap back</button>}
       {(L.missing || L.stale) && <span className="small muted">art waits for the measurement</span>}
       {!needTake && <button className={`small${nextCls(v, "measure")}`} onClick={() => run("measure", { slug })}>{L.missing ? "Measure length" : "Measure again"}</button>}
       {E && (
@@ -245,7 +257,7 @@ export function LengthLine({ v, niche, slug }: { v: any; niche: string; slug: st
             disabledReason={!v.ok?.scriptOk ? "Approve the script first (gate 1)" : v.storyboard?.drift ? "Update the words first" : null} />}
         </div>
       )}
-      {L.over && !L.stale && L.trimMessage && !trimming && !trimmed && (
+      {L.over && !L.stale && !L.forced && L.trimMessage && !trimming && !trimmed && (
         <button className={`small primary${nextCls(v, "suggest-trims")}`} title="A Claude run shortens the script and measures it with the real voice until it fits; the shorter script comes back to you at gate 1 (Script card), then Update the words"
           onClick={() => run("claude", { stage: "draft", niche, slug, mode: "resume", message: L.trimMessage })}>Suggest trims (Claude)</button>
       )}
@@ -402,7 +414,7 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
         </div>
         <p className="small muted">{fill ? fillStage?.detail : stage.detail}</p>
         {sb.drift && <ScriptUpdate v={v} niche={niche} slug={slug} drift={sb.drift} reload={reload} />}
-        {!fill && <LengthLine v={v} niche={niche} slug={slug} />}
+        {!fill && <LengthLine v={v} niche={niche} slug={slug} reload={reload} />}
         <div className="row">
           <button onClick={() => run("validate", { slug })}>Validate</button>
           {legacy && !fill && (stage.state === "done"

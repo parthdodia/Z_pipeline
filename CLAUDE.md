@@ -138,6 +138,19 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
   marked new until gate 2); paintings reuse the description in words, at most 3 a video take the sheet as a reference.
   Rules: `art/README.md` "Camera moves" and "Location sheets".
 
+### Rap reels (niche `cinematic`; owner, 2026-12-26 and 2026-12-28; `docs/prd-cinematic-niche.md`, section L)
+`format.style: "cinematic"`, `format.cinematic.track: "rap"`: 38-44 s, no narration; an ElevenLabs rap tells the story and the
+picture is cut to it (an instrumental with text cards only when I ask). Same five gates, other contents: (1) the **shot sheet**
+`ideas/<niche>/<slug>.shots.json`: 16-18 rhyming lines, each with its verse, and the shots of each line
+(`niches/cinematic/script-guide.md`), (2) six-panel boards and the rap pick; **the rap is made before the boards**, one take
+(another only when I ask), default style `indian` (`rap-styles.json`), (3) clips of 5 s, (4) the preview, full screen only,
+(5) the kit. A rap may open with a spoken **prologue** (owner, 2026-12-28, PRD L15): its words are in the shot sheet, **Record the prologue** makes it,
+and the rap starts under its last words. The outcome and every change of clothes or armour are always shown. Code: `scripts/cinematic/`
+(`rap_take.py` checks the lyrics and times the shots), `ui/server/cinematic.mjs`, `cinematicRuns.mjs`. The rules on takes,
+joins, holds, voice, captions, labels and retention do not apply to it; facts, battle dress, credits, gates and "never invent"
+do. Studio only: no `/draft`, `/storyboard`, `/art` or `/produce`. Settings > Niches describes every niche from its own files
+(`ui/server/nicheGuide.mjs`).
+
 ## Files
 - `niches/<name>/config.json`: rules the code enforces (length, colours, voice, sources, banned phrases, format,
   publish). `niche.md` and `style-sheet.md`: the human brief and feel. Keep the three in agreement.
@@ -204,6 +217,11 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
 ## Rules
 - **Never skip a gate.** Five, each my explicit OK: script, scenes, clips, final preview, upload kit. Claude (in chat
   or a Studio run) stops at a gate and never approves anything for the owner.
+- **Force approve** (owner, 2026-12-24): every gate card has my own **Force approve** button, which approves past the
+  checks (check-script errors, a stale voice or preview, missing thumbnails or comment pick) and is marked `forced`
+  in the status file with what it overrode. Forcing the script, or **Force: let it run long** on the length line, sets
+  `lengthOverride`: art, voice and render (`validate-storyboard`) stop refusing the video for length. It is my click
+  only; Claude never sends `force` or writes `lengthOverride`.
 - **Never invent** facts, statistics, studies, quotes, links or image paths. Unverifiable means cut it or ask.
 - **Scripts tell the lore as a captivating story** (owner, 2026-11-30): fresh words, the scene, the stakes and the
   feelings the text states, the source's own vivid details; never the fact sheet's lines copied in a row. The words

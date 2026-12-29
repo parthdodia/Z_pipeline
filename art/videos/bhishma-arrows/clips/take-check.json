@@ -1,0 +1,169 @@
+{
+  "checkedAt": "2026-12-25T04:00:19+00:00",
+  "slug": "bhishma-arrows",
+  "limits": {
+    "opening": 0.022,
+    "landing": 0.016,
+    "bridge": 0.02,
+    "brightness": 0.1
+  },
+  "ok": false,
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-face",
+      "file": "art/videos/bhishma-arrows/clips/clip-scene-1-hook-face.mp4",
+      "problems": [
+        "landing: never reaches take clip-scene-2-demand's opening in its last 4 s (best difference 0.031 at 6.5 s, limit 0.016)"
+      ],
+      "warnings": [],
+      "opening": {
+        "score": -1,
+        "ok": false
+      },
+      "landing": {
+        "score": 0.0314,
+        "at": 6.54,
+        "against": "take clip-scene-2-demand's opening",
+        "ok": false
+      },
+      "bridge": {
+        "score": 0.0347,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.067,
+        "ok": true
+      },
+      "ok": false
+    },
+    {
+      "name": "clip-scene-2-demand",
+      "file": "art/videos/bhishma-arrows/clips/clip-scene-2-demand.mp4",
+      "problems": [
+        "landing: never reaches take clip-scene-4-arrows's opening in its last 4 s (best difference 0.060 at 15.0 s, limit 0.016)"
+      ],
+      "warnings": [],
+      "opening": {
+        "score": 0.0028,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0603,
+        "at": 14.96,
+        "against": "take clip-scene-4-arrows's opening",
+        "ok": false
+      },
+      "bridge": {
+        "score": 0.0615,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.008,
+        "ok": true
+      },
+      "ok": false
+    },
+    {
+      "name": "clip-scene-4-arrows",
+      "file": "art/videos/bhishma-arrows/clips/clip-scene-4-arrows.mp4",
+      "problems": [
+        "landing: never reaches take clip-scene-6-breath's opening in its last 4 s (best difference 0.067 at 12.0 s, limit 0.016)"
+      ],
+      "warnings": [],
+      "opening": {
+        "score": -1,
+        "ok": false
+      },
+      "landing": {
+        "score": 0.0669,
+        "at": 11.96,
+        "against": "take clip-scene-6-breath's opening",
+        "ok": false
+      },
+      "bridge": {
+        "score": 0.0232,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.073,
+        "ok": true
+      },
+      "ok": false
+    },
+    {
+      "name": "clip-scene-6-breath",
+      "file": "art/videos/bhishma-arrows/clips/clip-scene-6-breath.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": -1,
+        "ok": false
+      },
+      "landing": {
+        "score": 0.0022,
+        "at": 14.29,
+        "against": "take clip-scene-1-hook-face's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.056,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.04,
+        "ok": true
+      },
+      "ok": true
+    }
+  ],
+  "transitions": [
+    {
+      "name": "transition-hook",
+      "after": "hook",
+      "file": "art/videos/bhishma-arrows/clips/transition-hook.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0006,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0016,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-oath",
+      "after": "oath",
+      "file": "art/videos/bhishma-arrows/clips/transition-oath.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.001,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0008,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-sun",
+      "after": "sun",
+      "file": "art/videos/bhishma-arrows/clips/transition-sun.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0013,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0008,
+        "ok": true
+      },
+      "ok": true
+    }
+  ]
+}

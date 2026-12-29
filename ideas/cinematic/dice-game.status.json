@@ -1,0 +1,127 @@
+{
+  "slug": "dice-game",
+  "niche": "cinematic",
+  "title": "The Dice Game: Draupadi's Question",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-29T03:09:43.013Z",
+      "hash": "sha1:9fb696d321fdbdc2b2fb13c66c9be83194819e89",
+      "basis": "sha1:ddc5441efb4d1816c02203bd4d0e39d071ac7af0"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-29T03:13:04.702Z",
+      "files": [
+        "C1.png",
+        "C2.png",
+        "C3.png",
+        "C4.png",
+        "C5.png",
+        "C6.png",
+        "C7.png",
+        "C8.png",
+        "C9.png",
+        "C10.png",
+        "C11.png",
+        "C12.png",
+        "C13.png",
+        "C14.png",
+        "C15.png",
+        "C16.png",
+        "C17.png",
+        "C18.png"
+      ]
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-28T22:24:18.935Z",
+      "event": "started from backlog: Dice game",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T22:26:32.911Z",
+      "event": "Claude research run ok ($1.22), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T22:26:53.364Z",
+      "event": "fact sheet written and checked; drafting the script",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T22:40:22.111Z",
+      "event": "Claude draft run ok ($2.17), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T22:45:12.626Z",
+      "event": "gate 1: shot sheet approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T22:50:46.599Z",
+      "event": "Claude music run ok ($0.28), claude-sonnet-5-5; 345 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T22:50:46.671Z",
+      "event": "rap timed to the shot sheet: rap-1.wav (skips line 1, 2, 6, 10, 11, 12)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T22:57:07.265Z",
+      "event": "Claude music run ok ($0.25), claude-sonnet-5-5; 345 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T22:57:09.891Z",
+      "event": "rap timed to the shot sheet: rap-1.wav (skips line 1, 2, 6, 10, 11, 12), rap-2.wav (skips line 6, 9, 10, 17, 18)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T23:06:03.427Z",
+      "event": "Claude art run ok ($3.44), claude-opus-5-5; 74 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T23:10:02.228Z",
+      "event": "cut: music: rap-2.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-28T23:12:47.195Z",
+      "event": "Claude music run ok ($0.16), claude-sonnet-5-5; 345 ElevenLabs credits (1 generation)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-28T23:12:47.277Z",
+      "event": "rap timed to the shot sheet: rap-1.wav (skips line 1, 2, 6, 10, 11, 12), rap-2.wav (skips line 6, 9, 10, 17, 18), rap-3.wav (skips line 5, 6, 7, 8, 9, 10, 11, 12)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-29T03:09:43.013Z",
+      "event": "gate 1: shot sheet approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-29T03:12:46.221Z",
+      "event": "cut: music: rap-6.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-29T03:13:04.702Z",
+      "event": "gate 2: 18 panels and rap-6.wav approved",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "research": "92c19b91-a178-4ce1-9b47-62e2011ad3d9",
+    "draft": "f44e1df5-f3b3-49b8-a52c-58b6264699be",
+    "music": "f6bbc3f0-68ad-43ef-a14a-f167282c7048",
+    "art": "196870b1-75ef-4226-9932-56c82c5374ec"
+  },
+  "credits": {
+    "spent": 74
+  }
+}

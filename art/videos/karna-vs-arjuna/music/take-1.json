@@ -1,0 +1,17 @@
+{
+  "audio": "take-1.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 60,
+  "instrumental": true,
+  "prompt": "Epic cinematic Indian war music, purely instrumental, no vocals, no choir words. Exactly 120 bpm, tragic and heroic mood, dark minor raga colours of burning gold, dust and a low red sun. It opens with",
+  "made": {
+    "date": "2026-12-27",
+    "via": "ElevenLabs MCP creative_generate_in_flow (Studio music run)",
+    "flowId": "9mZ7tTU0alb4XB9GP3XR",
+    "generationId": "6nMz6rkQEshC9cTYPP7F",
+    "credits": 449.9,
+    "usd": 0.08,
+    "studioJob": "my5av6z1-4220be"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-27 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

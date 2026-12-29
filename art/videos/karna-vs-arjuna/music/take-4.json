@@ -1,0 +1,17 @@
+{
+  "audio": "take-4.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 66,
+  "instrumental": true,
+  "prompt": "Epic orchestral trailer score with Indian war drums, purely instrumental, no vocals, exactly 120 bpm, tragic and heroic, dark minor raga. One continuous through-composed piece with extreme dynamics that never loops or repeats a section. It starts very quiet and sparse: a low tanpura drone, a soft heartbeat drum and a lone distant shehnai. The tension rises without a break as dhol and nagara enter one by one, strings climb higher and the rhythm gets denser and faster, up to a one-beat silence. Then a massive drop: thundering drums, heavy low brass, racing staccato strings and the shehnai theme at full power, by far the loudest part. Near the end it falls to one lonely high string note and a heartbeat, then swells quickly into an even bigger final climax and ends on one huge drum hit that rings out. Raw, modern film score, wide dynamic range, no guitar, no synth pop, no dance beat.",
+  "made": {
+    "date": "2026-12-27",
+    "via": "ElevenLabs MCP creative_generate_in_flow (chat)",
+    "flowId": "QIOZARqPOlahsfj5ErAS",
+    "generationId": "W8nJczztcHmGgNJNuKoG",
+    "credits": 359.9,
+    "usd": 0.07,
+    "studioJob": null
+  },
+  "license": "ElevenLabs Music, generated 2026-12-27 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

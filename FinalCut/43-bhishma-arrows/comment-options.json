@@ -1,0 +1,51 @@
+{
+  "current": "Would you have given up the throne for your father, as Devavrata did?",
+  "options": [
+    {
+      "id": 1,
+      "style": "Which would you choose?",
+      "text": "Give up a throne, or hold off death 58 nights: which would you choose?",
+      "from": "fact sheet 4, 10, 12"
+    },
+    {
+      "id": 2,
+      "style": "Who was right?",
+      "text": "The chief wanted the throne for Satyavati's son; Devavrata gave it up. Who was right?",
+      "from": "fact sheet 1, 2, 4"
+    },
+    {
+      "id": 3,
+      "style": "Worse fate",
+      "text": "Worse fate: 58 nights on arrows, or giving up the throne?",
+      "from": "fact sheet 4, 9, 12"
+    },
+    {
+      "id": 4,
+      "style": "Braver",
+      "text": "Braver: swearing Brahmacharya before the chiefs, or smiling as Arjuna's arrows land?",
+      "from": "fact sheet 3, 4, 8"
+    },
+    {
+      "id": 5,
+      "style": "A reading",
+      "text": "Boon or will: what held Bhishma on the arrows? Which reading?",
+      "from": "fact sheet 6, 10; what survives (the boon is attested; his refusal to let go is his own word)"
+    },
+    {
+      "id": 6,
+      "style": "Would you have...?",
+      "text": "Would you have given up the throne for your father, as Devavrata did?",
+      "from": "fact sheet 1, 2, 4"
+    },
+    {
+      "id": 7,
+      "style": "Which hits harder?",
+      "text": "Which hits harder: Bhishma smiling at Arjuna's arrows, or laughing off the soft pillows?",
+      "from": "fact sheet 8, 11"
+    }
+  ],
+  "chosen": {
+    "id": 6,
+    "at": "2026-12-28T14:23:08.579Z"
+  }
+}

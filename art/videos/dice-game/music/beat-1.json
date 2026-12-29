@@ -1,0 +1,17 @@
+{
+  "audio": "beat-1.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 40,
+  "instrumental": true,
+  "bpm": 120,
+  "usedFor": "rap-6 (audio input)",
+  "made": {
+    "date": "2026-12-28",
+    "via": "ElevenLabs MCP creative_generate_in_flow (chat)",
+    "flowId": "BAgNDraxdQ5VbCIBlZvC",
+    "generationId": "gLYxEwnm2Yqv0ddeGOsr",
+    "credits": 299.9,
+    "usd": 0.05
+  },
+  "license": "ElevenLabs Music, generated 2026-12-28 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

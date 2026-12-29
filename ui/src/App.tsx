@@ -51,7 +51,7 @@ function NeedsYouMenu() {
   );
 }
 // a stage opens its card (and sub-view): kit/uploaded -> Final Kit, names -> Script, clips -> the scenes & clips grid
-export const tabFor = (stage: string) => (stage === "kit" || stage === "uploaded" || stage === "final" ? "final" : stage === "names" ? "script" : stage === "clips" ? "art" : stage);
+export const tabFor = (stage: string) => (stage === "kit" || stage === "uploaded" || stage === "final" ? "final" : stage === "names" ? "script" : stage); // "clips" opens the Art card, or a reel's own Clips card (groupOf in Video.tsx)
 
 function TopBar() {
   const { meta, niche, setNiche, archive, setArchive, jobs } = useLive();

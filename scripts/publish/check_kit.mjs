@@ -19,8 +19,16 @@ if (!file || !existsSync(file)) { console.error("Usage: node scripts/publish/che
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "../..");
 const meta = JSON.parse(readFileSync(join(dirname(file), "video.json"), "utf8"));
 const scriptFile = join(ROOT, "ideas", meta.niche, `${meta.slug}.script.md`);
-if (!existsSync(scriptFile)) { console.error(`no script at ${scriptFile}`); process.exit(1); }
-const narration = parseScript(scriptFile).narration ?? "";
+// a reel (niche cinematic) has a shot sheet instead: its words are the rap it plays, else its lyrics or text cards
+const shotsFile = scriptFile.replace(/\.script\.md$/, ".shots.json");
+if (!existsSync(scriptFile) && !existsSync(shotsFile)) { console.error(`no script at ${scriptFile}`); process.exit(1); }
+const narration = existsSync(scriptFile) ? parseScript(scriptFile).narration ?? "" : reelWords();
+function reelWords() {
+  const read = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null), dir = join(ROOT, "art", "videos", meta.slug);
+  const rap = read(join(dir, "cut.json"))?.music?.match(/^rap-\d+/)?.[0], words = rap && read(join(dir, "music", `${rap}.json`))?.words;
+  const doc = read(shotsFile);
+  return words?.length ? words.map((w) => w.text).join(" ") : (doc.lyrics ?? doc.cards ?? []).map((c) => c.text).join(". ");
+}
 
 const norm = (t) => t.toLowerCase().replace(/[‘’]/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, " ").split(/\s+/).filter(Boolean)
   // tense changes do not make words fresh: "will snap" and "snaps" count as the same phrase

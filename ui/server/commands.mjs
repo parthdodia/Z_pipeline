@@ -10,6 +10,7 @@ import { buildClaude, buildIdeasRun } from "./claude.mjs";
 import { MUSIC_KEYS, MUSIC_STYLES, MUSIC_SCRIPT } from "./files.mjs";
 import { listNiches, exists, readJsonSafe, sbRel, voicedRel, scriptRel, finalFor, readScript, lengthInfo, backup } from "./files.mjs";
 import { loadStatus } from "./status.mjs";
+import { isCine, shotsRel, readShots, panelOf, clipOf, musicEdits, cutRel } from "./cinematic.mjs";
 import { buildYoutubeUpload, buildInstagramUpload } from "./publish.mjs";
 const THUMB_STYLES = ["cinzel-gold", "griffy-fire", "rune", "rune-doom", "epic", "carved", "doom", "yatra"];
 const THUMB_PALETTES = ["gold-silver", "silver-bronze"];
@@ -57,6 +58,19 @@ export const python = () => {
   if (!existsSync(PY)) throw new HttpError(409, "Python venv not found at .venv\\Scripts\\python.exe (see README: First run)");
   return PY;
 };
+/** A reel with its shot sheet; returns the sheet. */
+function cineArgs(a) {
+  assertNiche(a.niche); assertSlug(a.slug);
+  if (!isCine(a.niche)) throw new HttpError(400, "not a cinematic video");
+  const doc = readShots(a.niche, a.slug);
+  if (!doc) throw new HttpError(409, "No shot sheet yet.");
+  return doc;
+}
+function cineReady(a) {
+  const doc = cineArgs(a), no = doc.clips.filter((c) => !clipOf(a.slug, c.id)).map((c) => c.id);
+  if (no.length) throw new HttpError(409, `Clips not made yet: ${no.join(", ")}`);
+  if (!readJsonSafe(cutRel(a.slug))?.music) throw new HttpError(409, "Pick the music first (Music and boards card).");
+}
 const assertNiche = (n) => {
   if (typeof n !== "string" || !listNiches().includes(n)) throw new HttpError(400, `unknown niche: ${n}`);
   return n;
@@ -323,7 +337,48 @@ export const COMMANDS = {
     label: (a) => `Check against today's rules ${a.slug}`, lane: "check",
     build: (a) => {
       assertNiche(a.niche); assertSlug(a.slug);
+      if (isCine(a.niche)) { cineArgs(a); return { cmd: NODE, argv: ["scripts/cinematic/check-shots.mjs", shotsRel(a.niche, a.slug)], niche: a.niche, slug: a.slug }; }
       return { cmd: NODE, argv: ["ui/tools/rules_check.mjs", a.niche, a.slug], niche: a.niche, slug: a.slug };
+    },
+  },
+  // Wordless reels (niche cinematic; docs/prd-cinematic-niche.md): the shot sheet check, the music edits, the
+  // slideshow (gate 2), the preview (gate 4) and the final. No credits.
+  "cine-check": {
+    label: (a) => `Check shot sheet ${a.slug}`, lane: "check",
+    build: (a) => { cineArgs(a); return { cmd: NODE, argv: ["scripts/cinematic/check-shots.mjs", shotsRel(a.niche, a.slug)], niche: a.niche, slug: a.slug }; },
+  },
+  "cine-music": {
+    label: (a) => `Edit the music to the shot times ${a.slug}`, lane: "render",
+    build: (a) => { cineArgs(a); python(); return { cmd: NODE, argv: ["ui/tools/cinematic_tool.mjs", "edit-music", a.slug], niche: a.niche, slug: a.slug }; },
+  },
+  "cine-reverse": {
+    label: (a) => `Play ${a.clip} backwards ${a.slug}`, lane: "render",
+    build: (a) => {
+      const doc = cineArgs(a);
+      if (!doc.clips.some((c) => c.id === a.clip) || !clipOf(a.slug, a.clip)) throw new HttpError(404, "no such clip");
+      python();
+      return { cmd: NODE, argv: ["ui/tools/cinematic_tool.mjs", "reverse-clip", a.slug, a.clip], niche: a.niche, slug: a.slug };
+    },
+  },
+  "cine-animatic": {
+    label: (a) => `Slideshow ${a.slug}${a.music ? ` (${a.music})` : ""}`, lane: "render",
+    build: (a) => {
+      const doc = cineArgs(a);
+      if (a.music && !musicEdits(a.slug, doc).some((e) => e.file === a.music)) throw new HttpError(404, "no such music edit");
+      if (!a.music && !doc.clips.some((c) => panelOf(a.slug, c.id))) throw new HttpError(409, "No panels and no music yet: nothing to show.");
+      return { cmd: python(), argv: ["scripts/cinematic/assemble.py", a.slug, "--niche", a.niche, "--animatic", ...(a.music ? ["--music", a.music] : [])], niche: a.niche, slug: a.slug };
+    },
+  },
+  "cine-preview": {
+    label: (a) => `Render preview ${a.slug}`, lane: "render",
+    build: (a) => { cineReady(a); return { cmd: python(), argv: ["scripts/cinematic/assemble.py", a.slug, "--niche", a.niche, "--preview"], niche: a.niche, slug: a.slug }; },
+  },
+  "cine-final": {
+    label: (a) => `Render final ${a.slug}`, lane: "render",
+    build: (a, ctx) => {
+      cineReady(a);
+      if (!ctx.evaluate(a.niche, a.slug).ok.previewOk) throw new HttpError(409, "The preview must be approved (and current) before the final render.");
+      return { cmd: python(), argv: ["scripts/cinematic/assemble.py", a.slug, "--niche", a.niche, "--final"], niche: a.niche, slug: a.slug };
     },
   },
   // A pipeline proposal (a fix run's new copies of pipeline files): the owner applies, reverts or discards it

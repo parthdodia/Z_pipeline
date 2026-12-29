@@ -1,0 +1,1501 @@
+{
+  "audio": "rap-2.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 48,
+  "instrumental": false,
+  "lyrics": "art/videos/karna-vs-arjuna/rap-lyrics.txt",
+  "note": "Skips the two opening lyric lines and the last one.",
+  "made": {
+    "date": "2026-12-27",
+    "via": "ElevenLabs MCP creative_generate_in_flow (chat)",
+    "flowId": "QIOZARqPOlahsfj5ErAS",
+    "generationId": "DXUNcYdTVKqLNSAgcUu1",
+    "credits": 359.9,
+    "usd": 0.07
+  },
+  "license": "ElevenLabs Music, generated 2026-12-27 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md).",
+  "edit": "rap-2.wav",
+  "seconds": 47,
+  "bpm": 120,
+  "drop": 16,
+  "dropJumpDb": 3.5,
+  "clearDrop": true,
+  "timeline": {
+    "seconds": 47,
+    "shots": [
+      {
+        "n": 1,
+        "from": 0,
+        "to": 2,
+        "clip": "C1",
+        "src": [
+          0,
+          3.4
+        ],
+        "cut": "match",
+        "sfx": [
+          {
+            "id": "bow-draw",
+            "at": 0.2,
+            "level": "soft"
+          }
+        ],
+        "card": "KARNA NEVER AIMS TWICE"
+      },
+      {
+        "n": 2,
+        "from": 2,
+        "to": 4,
+        "clip": "C2",
+        "src": [
+          0,
+          3.3
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 3,
+        "from": 4,
+        "to": 5,
+        "clip": "C2",
+        "src": [
+          3.3,
+          5
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 4,
+        "from": 5,
+        "to": 8,
+        "clip": "C4",
+        "src": [
+          0,
+          5
+        ],
+        "cut": "whip",
+        "dir": "right",
+        "sfx": [
+          {
+            "id": "arrow-release",
+            "at": 0.5,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "from": 8,
+        "to": 10,
+        "clip": "C3",
+        "src": [
+          0,
+          5
+        ],
+        "cut": "wipe",
+        "sfx": [
+          {
+            "id": "chariot",
+            "at": 0,
+            "level": "soft"
+          }
+        ],
+        "card": "CHARIOTS CHARGE AND THE DUST STARTS TO CLIMB"
+      },
+      {
+        "n": 6,
+        "from": 10,
+        "to": 12,
+        "clip": "C5",
+        "src": [
+          0,
+          5
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "arrow-whoosh",
+            "at": 0,
+            "level": "soft"
+          }
+        ],
+        "card": "ARROW ON ARROW ON ARROW, NO TIME"
+      },
+      {
+        "n": 7,
+        "from": 12,
+        "to": 14,
+        "clip": "C6",
+        "src": [
+          0,
+          2.5
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "arrow-volley",
+            "at": 0,
+            "level": "soft"
+          }
+        ],
+        "card": "THEY BLOT OUT THE SUN TILL THE DAY TURNS TO NIGHT"
+      },
+      {
+        "n": 8,
+        "from": 14,
+        "to": 16,
+        "clip": "C6",
+        "src": [
+          2.5,
+          5
+        ],
+        "cut": "flash",
+        "card": "A NET MADE OF ARROWS AND NOTHING IN SIGHT"
+      },
+      {
+        "n": 9,
+        "from": 16,
+        "to": 17.5,
+        "clip": "C1",
+        "src": [
+          3.55,
+          5.04
+        ],
+        "cut": "flash",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "astra-launch",
+            "at": 1.05,
+            "level": "main"
+          }
+        ],
+        "card": "KARNA WON'T AIM AGAIN, SO HE LETS THE THING FLY"
+      },
+      {
+        "n": 10,
+        "from": 17.5,
+        "to": 20,
+        "clip": "C7",
+        "src": [
+          0.75,
+          3.1
+        ],
+        "cut": "through",
+        "sfx": [
+          {
+            "id": "arrow-whoosh-2",
+            "at": 0,
+            "level": "soft"
+          }
+        ],
+        "card": "IT BURNS A STRAIGHT LINE DOWN THE MIDDLE OF SKY"
+      },
+      {
+        "n": 11,
+        "from": 20,
+        "to": 22,
+        "clip": "C8",
+        "src": [
+          0,
+          2.5
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "ground-crack",
+            "at": 0.3,
+            "level": "soft"
+          }
+        ],
+        "card": "KRISHNA BEARS DOWN AND THE CAR STARTS TO SINK"
+      },
+      {
+        "n": 12,
+        "from": 22,
+        "to": 24,
+        "clip": "C8",
+        "src": [
+          2.5,
+          5
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "horse-neigh",
+            "at": 0,
+            "level": "soft"
+          }
+        ],
+        "card": "WHITE HORSES KNEELING AS QUICK AS A BLINK"
+      },
+      {
+        "n": 13,
+        "from": 24,
+        "to": 26,
+        "clip": "C9",
+        "src": [
+          0,
+          4.2
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "impact-hit",
+            "at": 0.4,
+            "level": "main"
+          }
+        ],
+        "card": "IT SHATTERS THE CROWN BUT IT MISSES THE HEAD"
+      },
+      {
+        "n": 14,
+        "from": 26,
+        "to": 27.5,
+        "clip": "C10",
+        "src": [
+          0,
+          3.8
+        ],
+        "cut": "wipe",
+        "card": "ARJUNA TIES UP HIS HAIR IN WHITE THREAD"
+      },
+      {
+        "n": 15,
+        "from": 27.5,
+        "to": 29.5,
+        "clip": "C11",
+        "src": [
+          0,
+          5
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "snake-hiss",
+            "at": 0,
+            "level": "soft"
+          }
+        ],
+        "card": "THE SNAKE DOUBLES BACK AND SIX ARROWS CUT THROUGH"
+      },
+      {
+        "n": 16,
+        "from": 29.5,
+        "to": 32,
+        "clip": "C12",
+        "src": [
+          0,
+          5
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "arrow-hit-armor",
+            "at": 0,
+            "level": "soft"
+          }
+        ],
+        "card": "NOW KARNA'S GOLD ARMOUR IS BREAKING UP TOO"
+      },
+      {
+        "n": 17,
+        "from": 32,
+        "to": 33.5,
+        "clip": "C13",
+        "src": [
+          1,
+          5
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "cart-creak",
+            "at": 0,
+            "level": "soft"
+          }
+        ],
+        "card": "THE EARTH TAKES HIS WHEEL AND IT WON'T LET IT GO"
+      },
+      {
+        "n": 18,
+        "from": 33.5,
+        "to": 35.5,
+        "clip": "C14",
+        "src": [
+          0,
+          5
+        ],
+        "cut": "hard",
+        "card": "HE HEAVES WITH BOTH ARMS AND THE TEARS START TO FLOW"
+      },
+      {
+        "n": 19,
+        "from": 35.5,
+        "to": 37.5,
+        "clip": "C15",
+        "src": [
+          0,
+          5
+        ],
+        "cut": "hard",
+        "card": "HE SAYS, “WAIT A MOMENT.” THE WHEEL'S STILL IN DEEP"
+      },
+      {
+        "n": 20,
+        "from": 37.5,
+        "to": 39.5,
+        "clip": "C17",
+        "src": [
+          0,
+          5
+        ],
+        "cut": "wipe",
+        "sfx": [
+          {
+            "id": "wood-crack",
+            "at": 0.4,
+            "level": "soft"
+          }
+        ],
+        "card": "HIS STANDARD IS CUT AND IT DROPS IN A HEAP"
+      },
+      {
+        "n": 21,
+        "from": 39.5,
+        "to": 41.5,
+        "clip": "C16",
+        "src": [
+          0,
+          3.55
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "bow-draw-2",
+            "at": 0,
+            "level": "soft"
+          }
+        ],
+        "card": "ARJUNA DRAWS, AND IT'S BRIGHT AS THE SUN"
+      },
+      {
+        "n": 22,
+        "from": 41.5,
+        "to": 42.5,
+        "clip": "C16",
+        "src": [
+          3.55,
+          5.04
+        ],
+        "cut": "flash",
+        "sfx": [
+          {
+            "id": "arrow-release-3",
+            "at": 0.5,
+            "level": "soft"
+          }
+        ],
+        "card": "ONE ARROW FLIES AND THE BATTLE IS DONE"
+      },
+      {
+        "n": 23,
+        "from": 42.5,
+        "to": 43.5,
+        "clip": "C18",
+        "src": [
+          0,
+          1.2
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "boom",
+            "at": 0,
+            "level": "soft"
+          }
+        ],
+        "card": "ONE ARROW FLIES AND THE BATTLE IS DONE"
+      },
+      {
+        "n": 24,
+        "from": 43.5,
+        "to": 45.5,
+        "clip": "C18",
+        "src": [
+          1.2,
+          3.4
+        ],
+        "cut": "hard",
+        "card": "NO CROWN AND NO GOLD, NO MORE WAR TO BE WON"
+      },
+      {
+        "n": 25,
+        "from": 45.5,
+        "to": 47,
+        "clip": "C18",
+        "src": [
+          3.4,
+          5.04
+        ],
+        "cut": "hard",
+        "card": "HIS LIGHT ENTERED THE SUN"
+      }
+    ]
+  },
+  "words": [
+    {
+      "text": "Chariots",
+      "start": 7.9,
+      "end": 8.28,
+      "line": 3
+    },
+    {
+      "text": "charge",
+      "start": 8.28,
+      "end": 8.6,
+      "line": 3
+    },
+    {
+      "text": "and",
+      "start": 8.6,
+      "end": 8.84,
+      "line": 3
+    },
+    {
+      "text": "the",
+      "start": 8.84,
+      "end": 8.92,
+      "line": 3
+    },
+    {
+      "text": "dust",
+      "start": 8.92,
+      "end": 9.08,
+      "line": 3
+    },
+    {
+      "text": "starts",
+      "start": 9.08,
+      "end": 9.28,
+      "line": 3
+    },
+    {
+      "text": "to",
+      "start": 9.28,
+      "end": 9.42,
+      "line": 3
+    },
+    {
+      "text": "climb,",
+      "start": 9.42,
+      "end": 9.68,
+      "line": 3
+    },
+    {
+      "text": "Arrow",
+      "start": 10.04,
+      "end": 10.2,
+      "line": 4
+    },
+    {
+      "text": "on",
+      "start": 10.2,
+      "end": 10.54,
+      "line": 4
+    },
+    {
+      "text": "arrow",
+      "start": 10.54,
+      "end": 10.66,
+      "line": 4
+    },
+    {
+      "text": "on",
+      "start": 10.66,
+      "end": 11.04,
+      "line": 4
+    },
+    {
+      "text": "arrow,",
+      "start": 11.04,
+      "end": 11.4,
+      "line": 4
+    },
+    {
+      "text": "no",
+      "start": 11.4,
+      "end": 11.46,
+      "line": 4
+    },
+    {
+      "text": "time.",
+      "start": 11.46,
+      "end": 11.68,
+      "line": 4
+    },
+    {
+      "text": "They",
+      "start": 11.9,
+      "end": 11.96,
+      "line": 5
+    },
+    {
+      "text": "blot",
+      "start": 11.96,
+      "end": 12.06,
+      "line": 5
+    },
+    {
+      "text": "out",
+      "start": 12.06,
+      "end": 12.24,
+      "line": 5
+    },
+    {
+      "text": "the",
+      "start": 12.24,
+      "end": 12.38,
+      "line": 5
+    },
+    {
+      "text": "sun",
+      "start": 12.38,
+      "end": 12.58,
+      "line": 5
+    },
+    {
+      "text": "till",
+      "start": 12.58,
+      "end": 12.74,
+      "line": 5
+    },
+    {
+      "text": "the",
+      "start": 12.74,
+      "end": 12.9,
+      "line": 5
+    },
+    {
+      "text": "day",
+      "start": 12.9,
+      "end": 13.06,
+      "line": 5
+    },
+    {
+      "text": "turns",
+      "start": 13.06,
+      "end": 13.26,
+      "line": 5
+    },
+    {
+      "text": "to",
+      "start": 13.26,
+      "end": 13.4,
+      "line": 5
+    },
+    {
+      "text": "night,",
+      "start": 13.4,
+      "end": 13.64,
+      "line": 5
+    },
+    {
+      "text": "A",
+      "start": 13.9,
+      "end": 13.96,
+      "line": 6
+    },
+    {
+      "text": "net",
+      "start": 13.96,
+      "end": 14.04,
+      "line": 6
+    },
+    {
+      "text": "made",
+      "start": 14.04,
+      "end": 14.22,
+      "line": 6
+    },
+    {
+      "text": "of",
+      "start": 14.22,
+      "end": 14.4,
+      "line": 6
+    },
+    {
+      "text": "arrows",
+      "start": 14.4,
+      "end": 14.66,
+      "line": 6
+    },
+    {
+      "text": "and",
+      "start": 14.66,
+      "end": 14.88,
+      "line": 6
+    },
+    {
+      "text": "nothing",
+      "start": 14.88,
+      "end": 15.1,
+      "line": 6
+    },
+    {
+      "text": "in",
+      "start": 15.1,
+      "end": 15.34,
+      "line": 6
+    },
+    {
+      "text": "sight.",
+      "start": 15.34,
+      "end": 15.6,
+      "line": 6
+    },
+    {
+      "text": "Karna",
+      "start": 15.82,
+      "end": 16.02,
+      "line": 7
+    },
+    {
+      "text": "won't",
+      "start": 16.02,
+      "end": 16.14,
+      "line": 7
+    },
+    {
+      "text": "aim",
+      "start": 16.14,
+      "end": 16.24,
+      "line": 7
+    },
+    {
+      "text": "again,",
+      "start": 16.24,
+      "end": 16.54,
+      "line": 7
+    },
+    {
+      "text": "so",
+      "start": 16.54,
+      "end": 16.8,
+      "line": 7
+    },
+    {
+      "text": "he",
+      "start": 16.8,
+      "end": 16.92,
+      "line": 7
+    },
+    {
+      "text": "lets",
+      "start": 16.92,
+      "end": 17.04,
+      "line": 7
+    },
+    {
+      "text": "the",
+      "start": 17.04,
+      "end": 17.22,
+      "line": 7
+    },
+    {
+      "text": "thing",
+      "start": 17.22,
+      "end": 17.36,
+      "line": 7
+    },
+    {
+      "text": "fly,",
+      "start": 17.36,
+      "end": 17.66,
+      "line": 7
+    },
+    {
+      "text": "It",
+      "start": 17.88,
+      "end": 17.94,
+      "line": 8
+    },
+    {
+      "text": "burns",
+      "start": 17.94,
+      "end": 18.08,
+      "line": 8
+    },
+    {
+      "text": "a",
+      "start": 18.08,
+      "end": 18.24,
+      "line": 8
+    },
+    {
+      "text": "straight",
+      "start": 18.24,
+      "end": 18.4,
+      "line": 8
+    },
+    {
+      "text": "line",
+      "start": 18.4,
+      "end": 18.6,
+      "line": 8
+    },
+    {
+      "text": "down",
+      "start": 18.6,
+      "end": 18.78,
+      "line": 8
+    },
+    {
+      "text": "the",
+      "start": 18.78,
+      "end": 18.9,
+      "line": 8
+    },
+    {
+      "text": "middle",
+      "start": 18.9,
+      "end": 19.12,
+      "line": 8
+    },
+    {
+      "text": "of",
+      "start": 19.12,
+      "end": 19.34,
+      "line": 8
+    },
+    {
+      "text": "sky.",
+      "start": 19.34,
+      "end": 19.52,
+      "line": 8
+    },
+    {
+      "text": "Krishna",
+      "start": 20.18,
+      "end": 20.24,
+      "line": 9
+    },
+    {
+      "text": "bears",
+      "start": 20.24,
+      "end": 20.38,
+      "line": 9
+    },
+    {
+      "text": "down",
+      "start": 20.38,
+      "end": 20.64,
+      "line": 9
+    },
+    {
+      "text": "and",
+      "start": 20.64,
+      "end": 20.76,
+      "line": 9
+    },
+    {
+      "text": "the",
+      "start": 20.76,
+      "end": 20.88,
+      "line": 9
+    },
+    {
+      "text": "car",
+      "start": 20.88,
+      "end": 20.94,
+      "line": 9
+    },
+    {
+      "text": "starts",
+      "start": 20.94,
+      "end": 21.06,
+      "line": 9
+    },
+    {
+      "text": "to",
+      "start": 21.06,
+      "end": 21.38,
+      "line": 9
+    },
+    {
+      "text": "sink,",
+      "start": 21.38,
+      "end": 21.58,
+      "line": 9
+    },
+    {
+      "text": "White",
+      "start": 22.04,
+      "end": 22.1,
+      "line": 10
+    },
+    {
+      "text": "horses",
+      "start": 22.1,
+      "end": 22.42,
+      "line": 10
+    },
+    {
+      "text": "kneeling",
+      "start": 22.42,
+      "end": 22.58,
+      "line": 10
+    },
+    {
+      "text": "as",
+      "start": 22.58,
+      "end": 22.88,
+      "line": 10
+    },
+    {
+      "text": "quick",
+      "start": 22.88,
+      "end": 23.04,
+      "line": 10
+    },
+    {
+      "text": "as",
+      "start": 23.04,
+      "end": 23.26,
+      "line": 10
+    },
+    {
+      "text": "a",
+      "start": 23.26,
+      "end": 23.38,
+      "line": 10
+    },
+    {
+      "text": "blink.",
+      "start": 23.38,
+      "end": 23.58,
+      "line": 10
+    },
+    {
+      "text": "It",
+      "start": 23.88,
+      "end": 23.94,
+      "line": 11
+    },
+    {
+      "text": "shatters",
+      "start": 23.94,
+      "end": 24.18,
+      "line": 11
+    },
+    {
+      "text": "the",
+      "start": 24.18,
+      "end": 24.38,
+      "line": 11
+    },
+    {
+      "text": "crown",
+      "start": 24.38,
+      "end": 24.58,
+      "line": 11
+    },
+    {
+      "text": "but",
+      "start": 24.58,
+      "end": 24.78,
+      "line": 11
+    },
+    {
+      "text": "it",
+      "start": 24.78,
+      "end": 24.9,
+      "line": 11
+    },
+    {
+      "text": "misses",
+      "start": 24.9,
+      "end": 25.08,
+      "line": 11
+    },
+    {
+      "text": "the",
+      "start": 25.08,
+      "end": 25.42,
+      "line": 11
+    },
+    {
+      "text": "head,",
+      "start": 25.42,
+      "end": 25.62,
+      "line": 11
+    },
+    {
+      "text": "Arjuna",
+      "start": 26.06,
+      "end": 26.28,
+      "line": 12
+    },
+    {
+      "text": "ties",
+      "start": 26.28,
+      "end": 26.6,
+      "line": 12
+    },
+    {
+      "text": "up",
+      "start": 26.6,
+      "end": 26.78,
+      "line": 12
+    },
+    {
+      "text": "his",
+      "start": 26.78,
+      "end": 26.92,
+      "line": 12
+    },
+    {
+      "text": "hair",
+      "start": 26.92,
+      "end": 27.08,
+      "line": 12
+    },
+    {
+      "text": "in",
+      "start": 27.08,
+      "end": 27.22,
+      "line": 12
+    },
+    {
+      "text": "white",
+      "start": 27.22,
+      "end": 27.36,
+      "line": 12
+    },
+    {
+      "text": "thread.",
+      "start": 27.36,
+      "end": 27.6,
+      "line": 12
+    },
+    {
+      "text": "The",
+      "start": 27.9,
+      "end": 27.96,
+      "line": 13
+    },
+    {
+      "text": "snake",
+      "start": 27.96,
+      "end": 28.1,
+      "line": 13
+    },
+    {
+      "text": "doubles",
+      "start": 28.1,
+      "end": 28.36,
+      "line": 13
+    },
+    {
+      "text": "back",
+      "start": 28.36,
+      "end": 28.58,
+      "line": 13
+    },
+    {
+      "text": "and",
+      "start": 28.58,
+      "end": 28.76,
+      "line": 13
+    },
+    {
+      "text": "six",
+      "start": 28.76,
+      "end": 28.92,
+      "line": 13
+    },
+    {
+      "text": "arrows",
+      "start": 28.92,
+      "end": 29.14,
+      "line": 13
+    },
+    {
+      "text": "cut",
+      "start": 29.14,
+      "end": 29.36,
+      "line": 13
+    },
+    {
+      "text": "through,",
+      "start": 29.36,
+      "end": 29.58,
+      "line": 13
+    },
+    {
+      "text": "Now",
+      "start": 29.82,
+      "end": 29.9,
+      "line": 14
+    },
+    {
+      "text": "Karna's",
+      "start": 29.9,
+      "end": 30.28,
+      "line": 14
+    },
+    {
+      "text": "gold",
+      "start": 30.28,
+      "end": 30.44,
+      "line": 14
+    },
+    {
+      "text": "armour",
+      "start": 30.44,
+      "end": 30.64,
+      "line": 14
+    },
+    {
+      "text": "is",
+      "start": 30.64,
+      "end": 30.9,
+      "line": 14
+    },
+    {
+      "text": "breaking",
+      "start": 30.9,
+      "end": 31.12,
+      "line": 14
+    },
+    {
+      "text": "up",
+      "start": 31.12,
+      "end": 31.38,
+      "line": 14
+    },
+    {
+      "text": "too.",
+      "start": 31.38,
+      "end": 31.6,
+      "line": 14
+    },
+    {
+      "text": "The",
+      "start": 31.8,
+      "end": 32.0,
+      "line": 15
+    },
+    {
+      "text": "earth",
+      "start": 32.0,
+      "end": 32.08,
+      "line": 15
+    },
+    {
+      "text": "takes",
+      "start": 32.08,
+      "end": 32.28,
+      "line": 15
+    },
+    {
+      "text": "his",
+      "start": 32.28,
+      "end": 32.44,
+      "line": 15
+    },
+    {
+      "text": "wheel",
+      "start": 32.44,
+      "end": 32.64,
+      "line": 15
+    },
+    {
+      "text": "and",
+      "start": 32.64,
+      "end": 32.82,
+      "line": 15
+    },
+    {
+      "text": "it",
+      "start": 32.82,
+      "end": 32.92,
+      "line": 15
+    },
+    {
+      "text": "won't",
+      "start": 32.92,
+      "end": 33.12,
+      "line": 15
+    },
+    {
+      "text": "let",
+      "start": 33.12,
+      "end": 33.3,
+      "line": 15
+    },
+    {
+      "text": "it",
+      "start": 33.3,
+      "end": 33.38,
+      "line": 15
+    },
+    {
+      "text": "go,",
+      "start": 33.38,
+      "end": 33.62,
+      "line": 15
+    },
+    {
+      "text": "He",
+      "start": 33.62,
+      "end": 33.92,
+      "line": 16
+    },
+    {
+      "text": "heaves",
+      "start": 33.92,
+      "end": 34.18,
+      "line": 16
+    },
+    {
+      "text": "with",
+      "start": 34.18,
+      "end": 34.24,
+      "line": 16
+    },
+    {
+      "text": "both",
+      "start": 34.24,
+      "end": 34.42,
+      "line": 16
+    },
+    {
+      "text": "arms",
+      "start": 34.42,
+      "end": 34.62,
+      "line": 16
+    },
+    {
+      "text": "and",
+      "start": 34.62,
+      "end": 34.8,
+      "line": 16
+    },
+    {
+      "text": "the",
+      "start": 34.8,
+      "end": 34.88,
+      "line": 16
+    },
+    {
+      "text": "tears",
+      "start": 34.88,
+      "end": 35.02,
+      "line": 16
+    },
+    {
+      "text": "start",
+      "start": 35.02,
+      "end": 35.26,
+      "line": 16
+    },
+    {
+      "text": "to",
+      "start": 35.26,
+      "end": 35.4,
+      "line": 16
+    },
+    {
+      "text": "flow.",
+      "start": 35.4,
+      "end": 35.6,
+      "line": 16
+    },
+    {
+      "text": "He",
+      "start": 35.6,
+      "end": 35.78,
+      "line": 17
+    },
+    {
+      "text": "says,",
+      "start": 35.78,
+      "end": 35.9,
+      "line": 17
+    },
+    {
+      "text": "\"Wait",
+      "start": 35.9,
+      "end": 36.1,
+      "line": 17
+    },
+    {
+      "text": "a",
+      "start": 36.1,
+      "end": 36.22,
+      "line": 17
+    },
+    {
+      "text": "moment.\"",
+      "start": 36.22,
+      "end": 36.72,
+      "line": 17
+    },
+    {
+      "text": "The",
+      "start": 36.72,
+      "end": 36.9,
+      "line": 17
+    },
+    {
+      "text": "wheel's",
+      "start": 36.9,
+      "end": 37.16,
+      "line": 17
+    },
+    {
+      "text": "still",
+      "start": 37.16,
+      "end": 37.3,
+      "line": 17
+    },
+    {
+      "text": "in",
+      "start": 37.3,
+      "end": 37.42,
+      "line": 17
+    },
+    {
+      "text": "deep,",
+      "start": 37.42,
+      "end": 37.62,
+      "line": 17
+    },
+    {
+      "text": "His",
+      "start": 37.62,
+      "end": 37.88,
+      "line": 18
+    },
+    {
+      "text": "standard",
+      "start": 37.88,
+      "end": 38.16,
+      "line": 18
+    },
+    {
+      "text": "is",
+      "start": 38.16,
+      "end": 38.38,
+      "line": 18
+    },
+    {
+      "text": "cut",
+      "start": 38.38,
+      "end": 38.56,
+      "line": 18
+    },
+    {
+      "text": "and",
+      "start": 38.56,
+      "end": 38.78,
+      "line": 18
+    },
+    {
+      "text": "it",
+      "start": 38.78,
+      "end": 38.86,
+      "line": 18
+    },
+    {
+      "text": "drops",
+      "start": 38.86,
+      "end": 39.08,
+      "line": 18
+    },
+    {
+      "text": "in",
+      "start": 39.08,
+      "end": 39.32,
+      "line": 18
+    },
+    {
+      "text": "a",
+      "start": 39.32,
+      "end": 39.4,
+      "line": 18
+    },
+    {
+      "text": "heap.",
+      "start": 39.4,
+      "end": 39.64,
+      "line": 18
+    },
+    {
+      "text": "Arjuna",
+      "start": 40.2,
+      "end": 40.42,
+      "line": 19
+    },
+    {
+      "text": "draws,",
+      "start": 40.42,
+      "end": 40.58,
+      "line": 19
+    },
+    {
+      "text": "and",
+      "start": 40.58,
+      "end": 40.82,
+      "line": 19
+    },
+    {
+      "text": "it's",
+      "start": 40.82,
+      "end": 40.94,
+      "line": 19
+    },
+    {
+      "text": "bright",
+      "start": 40.94,
+      "end": 41.08,
+      "line": 19
+    },
+    {
+      "text": "as",
+      "start": 41.08,
+      "end": 41.26,
+      "line": 19
+    },
+    {
+      "text": "the",
+      "start": 41.26,
+      "end": 41.38,
+      "line": 19
+    },
+    {
+      "text": "sun,",
+      "start": 41.38,
+      "end": 41.66,
+      "line": 19
+    },
+    {
+      "text": "One",
+      "start": 41.66,
+      "end": 42.1,
+      "line": 20
+    },
+    {
+      "text": "arrow",
+      "start": 42.1,
+      "end": 42.28,
+      "line": 20
+    },
+    {
+      "text": "flies",
+      "start": 42.28,
+      "end": 42.58,
+      "line": 20
+    },
+    {
+      "text": "and",
+      "start": 42.58,
+      "end": 42.82,
+      "line": 20
+    },
+    {
+      "text": "the",
+      "start": 42.82,
+      "end": 42.9,
+      "line": 20
+    },
+    {
+      "text": "battle",
+      "start": 42.9,
+      "end": 43.16,
+      "line": 20
+    },
+    {
+      "text": "is",
+      "start": 43.16,
+      "end": 43.38,
+      "line": 20
+    },
+    {
+      "text": "done.",
+      "start": 43.38,
+      "end": 43.66,
+      "line": 20
+    },
+    {
+      "text": "No",
+      "start": 43.66,
+      "end": 44.36,
+      "line": 21
+    },
+    {
+      "text": "crown",
+      "start": 44.36,
+      "end": 44.58,
+      "line": 21
+    },
+    {
+      "text": "and",
+      "start": 44.58,
+      "end": 44.76,
+      "line": 21
+    },
+    {
+      "text": "no",
+      "start": 44.76,
+      "end": 44.9,
+      "line": 21
+    },
+    {
+      "text": "gold,",
+      "start": 44.9,
+      "end": 45.36,
+      "line": 21
+    },
+    {
+      "text": "no",
+      "start": 45.36,
+      "end": 45.72,
+      "line": 21
+    },
+    {
+      "text": "more",
+      "start": 45.72,
+      "end": 45.88,
+      "line": 21
+    },
+    {
+      "text": "war",
+      "start": 45.88,
+      "end": 46.1,
+      "line": 21
+    },
+    {
+      "text": "to",
+      "start": 46.1,
+      "end": 46.3,
+      "line": 21
+    },
+    {
+      "text": "be",
+      "start": 46.3,
+      "end": 46.42,
+      "line": 21
+    },
+    {
+      "text": "won,",
+      "start": 46.42,
+      "end": 46.66,
+      "line": 21
+    }
+  ]
+}

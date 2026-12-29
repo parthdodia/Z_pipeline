@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-24",
+  "names": {
+    "Amba": {
+      "say": "UM-baa",
+      "ipa": "/ɐm.bɑː/",
+      "asWritten": false,
+      "confidence": "medium",
+      "note": "Sanskrit/Hindi name (अम्बा, Ambā), stress on the first syllable and a long final 'aa' (not silent); Wiktionary gives Classical Sanskrit /ɐm.bɑː/ and the Namedrop Mahabharata guide gives /AHM-ba/, so stress and syllables agree but the first vowel is written differently (short 'uh' in the IPA, 'ahm' in the respelling guide), hence medium.",
+      "sources": [
+        { "title": "Wiktionary: अम्बा", "url": "https://en.wiktionary.org/wiki/अम्बा" },
+        { "title": "Namedrop: Mahabharata name pronunciations", "url": "https://pronounce.namedrop.io/name-pronunciations-by-franchise/mahabharata" }
+      ]
+    },
+    "Salwa": {
+      "say": "SHAAL-vuh",
+      "ipa": null,
+      "asWritten": false,
+      "confidence": "low",
+      "note": "Anglicised spelling of Sanskrit Śālva (शाल्व, also Shalva/Salva); none of the pages I opened (Wikipedia Salwa kingdom, Wisdomlib, Kosha dictionary) gives a pronunciation or IPA, so this respelling is inferred from the Devanagari (a palatal 'sh', long 'aa', 'v' for the Sanskrit व), and the owner should check it and may prefer a plain 'SAL-vuh' reading.",
+      "sources": [
+        { "title": "Wikipedia: Salwa kingdom (spelling variants Salwa / Shalva, no pronunciation given)", "url": "https://en.wikipedia.org/wiki/Salwa_kingdom" },
+        { "title": "Wisdomlib: Shalva, Śalva, Sālva, Salva, Śālva (spelling variants, no pronunciation given)", "url": "https://www.wisdomlib.org/definition/shalva" },
+        { "title": "Kosha Sanskrit dictionary: साल्व (Apte; 'more usually read शाल्व', no pronunciation given)", "url": "https://kosha.sanskrit.today/word/sa/%E0%A4%B8%E0%A4%BE%E0%A4%B2%E0%A5%8D%E0%A4%B5" }
+      ]
+    }
+  }
+}

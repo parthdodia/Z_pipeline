@@ -204,7 +204,10 @@ export function lengthInfo(n, slug, speedOverride = null) {
   // quick transitions (docs/prd-quick-transitions.md): seconds is the narration; totalSec adds the transition pauses
   const transitionsSec = m?.transitionsSec ?? 0;
   const totalSec = m?.totalSec ?? seconds;
-  return { slug, seconds, transitionsSec, totalSec, words: m?.words ?? null, at: m?.at ?? null, cap, target: R.targetSec, long: N.long, missing: !m, stale, over, trimWords, ok: !!m && !stale && !over };
+  // Force approve (owner, 2026-12-24): the owner let this video run past its cap (status lengthOverride); it still
+  // has to be measured and current, but being over no longer holds anything up
+  const forced = !!readJsonSafe(`ideas/${n}/${slug}.status.json`)?.lengthOverride;
+  return { slug, seconds, transitionsSec, totalSec, words: m?.words ?? null, at: m?.at ?? null, cap, target: R.targetSec, long: N.long, missing: !m, stale, over, forced, trimWords, ok: !!m && !stale && (!over || forced) };
 }
 
 /** The Request changes message Studio sends for "Suggest trims" (a draft run; the trims come back to gate 1). */

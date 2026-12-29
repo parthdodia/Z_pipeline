@@ -80,6 +80,10 @@
             "basis": {
               "$ref": "#/definitions/hash",
               "description": "Hash of the fact sheet (older videos: the lore dossier) the script was approved against."
+            },
+            "forced": {
+              "type": "boolean",
+              "description": "The owner approved this gate with Force approve, past its checks (owner, 2026-12-24)."
             }
           }
         },
@@ -147,6 +151,10 @@
                 "type": "string",
                 "pattern": "^[a-z0-9-]+-wardrobe-v[0-9]+\\.png$"
               }
+            },
+            "forced": {
+              "type": "boolean",
+              "description": "The owner approved this gate with Force approve, past its checks (owner, 2026-12-24)."
             }
           }
         },
@@ -166,6 +174,10 @@
             },
             "basis": {
               "$ref": "#/definitions/hash"
+            },
+            "forced": {
+              "type": "boolean",
+              "description": "The owner approved this gate with Force approve, past its checks (owner, 2026-12-24)."
             }
           },
           "description": "v2.x approval kept as history; v3.0 has no gate for it."
@@ -191,6 +203,10 @@
               "items": {
                 "$ref": "#/definitions/note"
               }
+            },
+            "forced": {
+              "type": "boolean",
+              "description": "The owner approved this gate with Force approve, past its checks (owner, 2026-12-24)."
             }
           }
         },
@@ -203,6 +219,10 @@
           "properties": {
             "approvedAt": {
               "$ref": "#/definitions/stamp"
+            },
+            "forced": {
+              "type": "boolean",
+              "description": "The owner approved this gate with Force approve, past its checks (owner, 2026-12-24)."
             }
           }
         },
@@ -223,6 +243,10 @@
             },
             "by": {
               "type": "string"
+            },
+            "forced": {
+              "type": "boolean",
+              "description": "The owner approved this gate with Force approve, past its checks (owner, 2026-12-24)."
             }
           }
         },
@@ -242,6 +266,10 @@
               "items": {
                 "type": "string"
               }
+            },
+            "forced": {
+              "type": "boolean",
+              "description": "The owner approved this gate with Force approve, past its checks (owner, 2026-12-24)."
             }
           }
         },
@@ -261,6 +289,10 @@
               "items": {
                 "type": "string"
               }
+            },
+            "forced": {
+              "type": "boolean",
+              "description": "The owner approved this gate with Force approve, past its checks (owner, 2026-12-24)."
             }
           }
         }
@@ -444,6 +476,22 @@
           "minimum": 0.5,
           "maximum": 2,
           "description": "Voice speed for this video only; passed to make_voice.py --speed. The niche's config speed is used when absent."
+        }
+      }
+    },
+    "lengthOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at"
+      ],
+      "description": "The owner lets this video run past its length caps (Force: let it run long; owner, 2026-12-24).",
+      "properties": {
+        "at": {
+          "$ref": "#/definitions/stamp"
+        },
+        "by": {
+          "type": "string"
         }
       }
     }

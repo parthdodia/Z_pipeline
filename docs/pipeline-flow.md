@@ -113,6 +113,23 @@ finishes): about five sessions a week for 4-5 videos.
 | 4 | Sound, preview, final | `/produce <storyboard>` | Sound, Preview cards | `out/<slug>-preview.mp4`, `FinalCut/<NN>-<name>/<slug>-vN.mp4` | **4 preview** |
 | 5 | Kit, upload, results | `/publish <voiced storyboard>` | Final Kit card, Uploaded page | `upload-details.txt`, two thumbnails | **5 kit** |
 
+### Rap reels (niche `cinematic`, `format.style: "cinematic"`; owner, 2026-12-26, rap by default 2026-12-28)
+
+No script, narration or renderer: a reel of 38-44 s cut to a rap that tells the story. Plan and reasons:
+[prd-cinematic-niche.md](prd-cinematic-niche.md), section L. An instrumental with text cards only when the owner asks. Everything runs from Studio's cards; the same stages and gates:
+
+| Step | Studio card | Files | Gate |
+|---|---|---|---|
+| Fact sheet | Fact sheet | `ideas/cinematic/<slug>.sources.md` | - |
+| Shot sheet with the lyrics, a verse for every line (Claude, `scripts/cinematic/check-shots.mjs`) | Shot sheet | `ideas/cinematic/<slug>.shots.json` | **1** |
+| **Make the rap**: one ElevenLabs take (more only when asked), before the boards; checked against the lyrics, the shots timed to it (`rap_take.py`); missing last lines: **Make the ending and join it** | Music and boards | `art/videos/<slug>/music/rap-N.mp3`, `.wav`, `.json` | - |
+| Optional prologue: its words on the Shot sheet card (gate 1), then **Record the prologue**, one ElevenLabs take; `scripts/cinematic/prologue.py` adds the drone and drums and times the words, `assemble.py` starts the rap under its last words | Shot sheet; Music and boards | `art/videos/<slug>/voice/prologue-N.mp3`, `.wav`, `.json` | - |
+| Instrumental instead: edited to the shot times (`edit_music.py`) | Music and boards | `take-N.mp3`, `edit-N.wav` | - |
+| Boards: six panels a picture, one panel a clip (`ui/tools/cinematic_tool.mjs save-board`); a slideshow follows by itself | Music and boards | `art/videos/<slug>/boards/`, `panels/C1.png` | **2** (with the music pick) |
+| Clips: Vivix W1, 5 s each; **Reverse** plays one backwards for free (`reverse_clip.py`) | Clips | `art/videos/<slug>/clips/c1.mp4` (`c1-v2.mp4` a remake) | **3** |
+| Preview, full 9:16, the lyrics as captions (`assemble.py`) | Preview | `out/<slug>-preview.mp4` | **4** |
+| Final and kit | Final Kit | `FinalCut/<NN>-<slug>/` | **5** |
+
 ---
 
 ## 0. Niche (once per channel)

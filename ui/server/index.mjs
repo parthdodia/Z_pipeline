@@ -22,6 +22,7 @@ import { afterTune, archiveSuperseded, autoApproveNames, afterPlan, afterMeasure
 import { ctx, setNeedsCache } from "./router.mjs";
 import { listNiches, exists, readJsonSafe, listDir } from "./files.mjs";
 import { slugsIn, evaluate } from "./board.mjs";
+import { afterCine } from "./cinematic.mjs";
 import { updateStatus, event } from "./status.mjs";
 
 const args = process.argv.slice(2);
@@ -201,6 +202,8 @@ setOnFinish((job) => {
   if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "paintings") { try { startPaintStep(job, ctx); } catch (e) { console.error("paint step:", e.message); } }
   // two-step takes (owner, 2026-12-21): the take prompts are written; the takes start by themselves
   if (job.command === "claude" && job.args?.stage === "art" && job.args?.mode === "clips") { try { startTakeStep(job, ctx); } catch (e) { console.error("take step:", e.message); } }
+  // wordless reels: a slideshow follows the music and the boards by itself (no credits)
+  try { afterCine(job, ctx, enqueue); } catch (e) { console.error("after a cinematic run:", e.message); }
   // the fact sheet chains into its check, a passing check into the script draft (owner, 2026-12-21)
   try { draftAfterResearch(job, ctx); } catch (e) { console.error("draft after research:", e.message); }
   // PRD part J: after Fill, transition clips made with the takes but not yet in the storyboard are added by themselves

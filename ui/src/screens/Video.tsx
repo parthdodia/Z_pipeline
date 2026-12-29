@@ -10,6 +10,7 @@ import { ArtTab } from "./video/Art";
 import { StoryboardTab } from "./video/Storyboard";
 import { VoiceTab, PreviewTab } from "./video/VoicePreview";
 import { FinalTab } from "./video/Final";
+import { ShotsTab, BoardsTab, ReelClipsTab, ReelPreviewTab } from "./video/Reel";
 
 /**
  * Video page timeline: one card per step again (owner, 2026-12-11; the v3.0 grouped cards felt cramped):
@@ -17,7 +18,8 @@ import { FinalTab } from "./video/Final";
  * are unchanged. Art holds the character sheets, the scenes (gate 2) and the clips (gate 3); a card's state
  * is the first of its stages that is not done yet.
  */
-const GROUPS: { key: string; label?: string; stages: string[]; subs?: { key: string; label: string; stages: string[] }[] }[] = [
+type Group = { key: string; label?: string; stages: string[]; subs?: { key: string; label: string; stages: string[] }[] };
+const GROUPS: Group[] = [
   { key: "idea", stages: ["idea"] },
   { key: "sources", label: "Fact sheet", stages: ["sources"] },
   { key: "script", stages: ["script", "names"] },
@@ -28,8 +30,19 @@ const GROUPS: { key: string; label?: string; stages: string[]; subs?: { key: str
   { key: "preview", label: "Preview", stages: ["preview"] },
   { key: "final", label: "Final Kit", stages: ["final", "kit", "uploaded"] },
 ];
+/** The cards of a wordless reel (niche cinematic, owner 2026-12-26; docs/prd-cinematic-niche.md; video/Reel.tsx). */
+const REEL: Group[] = [
+  { key: "idea", stages: ["idea"] },
+  { key: "sources", label: "Fact sheet", stages: ["sources"] },
+  { key: "script", label: "Shot sheet", stages: ["script"] },
+  { key: "art", label: "Music and boards", stages: ["storyboard", "art"] },
+  { key: "clips", label: "Clips", stages: ["clips"] },
+  { key: "preview", label: "Preview", stages: ["preview"] },
+  { key: "final", label: "Final Kit", stages: ["final", "kit", "uploaded"] },
+];
+const groupsOf = (v: any) => (v?.reel ? REEL : GROUPS);
 /** The card a stage (or an old link's tab) belongs to. */
-export const groupOf = (tab: string) => GROUPS.find((g) => g.key === tab || g.stages.includes(tab))?.key ?? tab;
+export const groupOf = (tab: string, groups: Group[] = GROUPS) => groups.find((g) => g.key === tab || g.stages.includes(tab))?.key ?? tab;
 /** The sub-view a stage opens inside its card. */
 const subOf = (tab: string) => { for (const g of GROUPS) for (const s of g.subs ?? []) if (s.key === tab || s.stages.includes(tab)) return s.key; return null; };
 const openIn = (stages: any[]) => stages.find((s) => s.state !== "done" && s.state !== "skipped");
@@ -39,7 +52,7 @@ function cardsFor(v: any) {
   const needs = v.needsYou ?? 0;
   return [
     { key: "overview", label: "Overview", cls: "overview", st: needs ? `${needs} need${needs === 1 ? "s" : ""} you` : "Summary", title: v.next },
-    ...GROUPS.map((g) => {
+    ...groupsOf(v).map((g) => {
       const mine = stages.filter((s) => g.stages.includes(s.key));
       if (!mine.length) return null;
       const shown = openIn(mine) ?? mine[mine.length - 1];
@@ -88,8 +101,8 @@ export default function VideoPage() {
   if (!v) return <div className="muted">Loading…</div>;
   const go = (t: string) => nav(`/video/${niche}/${slug}/${t}`);
   // a stage key in the link (…/clips, …/names, …/kit) opens its card, and its sub-view inside that card
-  const view = tab === "overview" ? "overview" : groupOf(tab);
-  const group = GROUPS.find((g) => g.key === view);
+  const view = tab === "overview" ? "overview" : groupOf(tab, groupsOf(v));
+  const group = groupsOf(v).find((g) => g.key === view);
   const sub = group?.subs ? (subOf(tab) ?? group.subs[0].key) : null;
   const p = { v, reload, niche, slug };
   return (
@@ -134,12 +147,13 @@ export default function VideoPage() {
       {view === "overview" && <OverviewTab {...p} />}
       {view === "idea" && <IdeaTab {...p} />}
       {view === "sources" && <LoreTab {...p} />}
-      {view === "script" && <ScriptTab {...p} />}
-      {view === "art" && <ArtTab {...p} />}
+      {view === "script" && (v.reel ? <ShotsTab {...p} /> : <ScriptTab {...p} />)}
+      {view === "art" && (v.reel ? <BoardsTab {...p} /> : <ArtTab {...p} />)}
+      {view === "clips" && v.reel && <ReelClipsTab {...p} />}
       {view === "storyboard" && <StoryboardTab {...p} mode="plan" />}
       {view === "fill" && <StoryboardTab {...p} mode="fill" />}
       {view === "voice" && <VoiceTab {...p} />}
-      {view === "preview" && <PreviewTab {...p} />}
+      {view === "preview" && (v.reel ? <ReelPreviewTab {...p} /> : <PreviewTab {...p} />)}
       {view === "final" && <FinalTab {...p} />}
       </div>
     </div>
