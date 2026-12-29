@@ -1,0 +1,1207 @@
+{
+  "version": 2,
+  "slug": "amba",
+  "niche": "cinematic",
+  "title": "Amba Came Back",
+  "mainCharacter": "Amba",
+  "screenHook": "AMBA AAYI",
+  "storyLine": "Bhishma carries Amba off, Salwa refuses her, and she burns her life for one promise from Siva; born again as Sikhandin, she stands before Bhishma, who will not shoot, while Arjuna's arrows bring him down.",
+  "bpm": 120,
+  "track": "rap",
+  "style": "chant",
+  "scenes": [
+    {
+      "id": 1,
+      "title": "The question"
+    },
+    {
+      "id": 2,
+      "title": "Carried off from Kasi"
+    },
+    {
+      "id": 3,
+      "title": "Two doors close"
+    },
+    {
+      "id": 4,
+      "title": "The crowd answers"
+    },
+    {
+      "id": 5,
+      "title": "Twelve years"
+    },
+    {
+      "id": 6,
+      "title": "The promise and the birth"
+    },
+    {
+      "id": 7,
+      "title": "The tenth day"
+    },
+    {
+      "id": 8,
+      "title": "Why Bhishma fell"
+    }
+  ],
+  "lyrics": [
+    {
+      "n": 1,
+      "text": "Kaun wapas aayi? Amba aayi!",
+      "section": "chorus",
+      "speaker": "both",
+      "facts": [
+        "S1 5.190.4",
+        "S1 5.195.14"
+      ]
+    },
+    {
+      "n": 2,
+      "text": "Bhishma Kashi aaya, Amba utha le gaya",
+      "section": "verse1",
+      "speaker": "lead",
+      "facts": [
+        "S1 5.174.3",
+        "S1 5.174.4"
+      ]
+    },
+    {
+      "n": 3,
+      "text": "Amba boli, Shalva ko dil de diya",
+      "section": "verse1",
+      "speaker": "lead",
+      "facts": [
+        "S1 5.175.1",
+        "S1 5.175.2"
+      ]
+    },
+    {
+      "n": 4,
+      "text": "Bhishma ne chhoda, Shalva ne thukraya",
+      "section": "verse1",
+      "speaker": "lead",
+      "facts": [
+        "S1 5.176.1",
+        "S1 5.176.2"
+      ]
+    },
+    {
+      "n": 5,
+      "text": "Do darwaaze band, ek sawaal reh gaya",
+      "section": "verse1",
+      "speaker": "lead",
+      "facts": [
+        "S1 5.176.6",
+        "S1 5.177.2",
+        "S1 5.181.3"
+      ],
+      "design": "The two closed doors are a figure of speech for the two men who will not have her; 'one question' is ours. The text has her decide on vengeance here."
+    },
+    {
+      "n": 6,
+      "text": "Kaun wapas aayi? Amba aayi!",
+      "section": "chorus",
+      "speaker": "both",
+      "facts": [
+        "S1 5.190.4",
+        "S1 5.195.14"
+      ]
+    },
+    {
+      "n": 7,
+      "text": "Naam badal ke? Amba aayi!",
+      "section": "chorus",
+      "speaker": "both",
+      "facts": [
+        "S1 5.191.5",
+        "S1 5.195.14"
+      ]
+    },
+    {
+      "n": 8,
+      "text": "Aag se nikli? Amba aayi!",
+      "section": "chorus",
+      "speaker": "both",
+      "facts": [
+        "S1 5.190.4",
+        "S1 5.195.14"
+      ],
+      "design": "'Out of the fire' is a figure of speech: she enters the pyre, dies and is born again."
+    },
+    {
+      "n": 9,
+      "text": "Bhishma gira kyun? Amba aayi!",
+      "section": "chorus",
+      "speaker": "both",
+      "facts": [
+        "S1 5.190.3",
+        "S1 6.108.19",
+        "S1 6.120.11",
+        "S1 6.120.13"
+      ],
+      "design": "Amba as the cause of the fall, not the shooter: the arrows that fell him are Arjuna's."
+    },
+    {
+      "n": 10,
+      "text": "Barah saal tap, nadi kinare khadi",
+      "section": "verse2",
+      "speaker": "lead",
+      "facts": [
+        "S1 5.189.5"
+      ]
+    },
+    {
+      "n": 11,
+      "text": "Bhookh, thand, aag, ek zidd badi",
+      "section": "verse2",
+      "speaker": "lead",
+      "facts": [
+        "S1 5.189.5",
+        "S1 5.190.2",
+        "S1 5.190.4"
+      ],
+      "design": "The cold is not named in the text (she stands a year in the river). The fire is only a word here; its picture belongs to line 8."
+    },
+    {
+      "n": 12,
+      "text": "Shiva bole, Bhishma tere haath girega",
+      "section": "verse2",
+      "speaker": "lead",
+      "facts": [
+        "S1 5.190.3",
+        "S1 5.190.4"
+      ]
+    },
+    {
+      "n": 13,
+      "text": "Drupada ghar janm, sab yaad rahega",
+      "section": "verse2",
+      "speaker": "lead",
+      "facts": [
+        "S1 5.190.4",
+        "S1 5.191.4"
+      ]
+    },
+    {
+      "n": 14,
+      "text": "Shikhandi banke Kurukshetra aayi",
+      "section": "verse2",
+      "speaker": "lead",
+      "facts": [
+        "S1 5.195.13",
+        "S1 5.195.14",
+        "S1 6.120.11"
+      ]
+    },
+    {
+      "n": 15,
+      "text": "Bhishma ne dekha, pehchaan purani aayi",
+      "section": "verse2",
+      "speaker": "lead",
+      "facts": [
+        "S1 5.191.5",
+        "S1 6.108.19"
+      ],
+      "design": "The look across the field is ours: the text says he already knew, from his spies and Narada."
+    },
+    {
+      "n": 16,
+      "text": "Usne dhanush jhukaya, teer nahi chalaya",
+      "section": "verse2",
+      "speaker": "lead",
+      "facts": [
+        "S1 5.195.15",
+        "S1 6.108.19",
+        "S1 6.120.12"
+      ],
+      "design": "The lowered bow is ours. The text: he vows not to shoot at Sikhandin; he still fought the others that day."
+    },
+    {
+      "n": 17,
+      "text": "Peeche Arjun khada, baan barsaya",
+      "section": "verse2",
+      "speaker": "lead",
+      "facts": [
+        "S1 6.108.19",
+        "S1 6.120.11",
+        "S1 6.120.12",
+        "S1 6.120.13"
+      ]
+    },
+    {
+      "n": 18,
+      "text": "Bhishma gira kyun? Amba aayi!",
+      "section": "chorus",
+      "speaker": "both",
+      "facts": [
+        "S1 5.190.3",
+        "S1 6.108.19",
+        "S1 6.120.13",
+        "S1 6.120.18"
+      ],
+      "design": "Amba as the cause of the fall, not the shooter: the arrows that fell him are Arjuna's."
+    }
+  ],
+  "clips": [
+    {
+      "id": "C1",
+      "mode": "element2video",
+      "figures": [
+        "Sikhandin"
+      ],
+      "wear": [
+        "Sikhandin: hindu/cuirass-iron-riveted over hindu/dhoti-cream-cotton"
+      ],
+      "action": "Sikhandin rides out of a wall of battle dust, standing at the front of an Indian war chariot, bow upright; the horses plunge past the camera and the dust tears open around him.",
+      "board": 1,
+      "panel": 1,
+      "holds": [
+        "Sikhandin: hindu/bow-ash-wood upright in his left hand, right hand on the car's rail"
+      ],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C2",
+      "mode": "element2video",
+      "figures": [
+        "Amba"
+      ],
+      "wear": [
+        "Amba: the ascetic (sheet amba, but gaunt, hollow cheeks, matted hair in a thick coil on her head, no loose hair, no jewellery): hindu/garment-kusha-grass"
+      ],
+      "action": "Amba the ascetic, gaunt and still, lifts her head until her dark eyes look straight into the camera; wind moves the loose threads of her grass garment, dust and light drift behind her. Her mouth stays closed.",
+      "board": 1,
+      "panel": 2,
+      "holds": [
+        "Amba: hands empty, out of frame"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C3",
+      "mode": "element2video",
+      "figures": [
+        "Bhishma",
+        "Amba",
+        "Amvika and Amvalika"
+      ],
+      "wear": [
+        "Bhishma, many years younger (sheet bhishma for the face only: black hair and beard in words): hindu/cuirass-bronze-scale over hindu/dhoti-ivory-silk",
+        "Amba: the princess (sheet amba, loose waist-length black hair): hindu/dhoti-crimson, hindu/shawl-green-silk, hindu/necklace-pearl-gold, hindu/bangles-gold",
+        "Amvika and Amvalika: two younger princesses with ornaments, other faces and other colours than Amba (ochre; pale blue)"
+      ],
+      "action": "One Indian war chariot charges out of the gate of Kasi with Bhishma at the front and three princesses standing behind him, Amba nearest the camera, looking back in tears; kings with drawn weapons run in from both sides and gold banners fall, cut through.",
+      "board": 1,
+      "panel": 3,
+      "holds": [
+        "Bhishma: hindu/bow-black-horn in his left hand",
+        "Amba: both hands on the car's rail",
+        "Amvika and Amvalika: holding the rail and each other's hands"
+      ],
+      "direction": "right-to-left"
+    },
+    {
+      "id": "C4",
+      "mode": "element2video",
+      "figures": [
+        "Amba",
+        "Bhishma"
+      ],
+      "wear": [
+        "Amba: the princess (sheet amba, loose waist-length black hair): hindu/dhoti-crimson, hindu/shawl-green-silk, hindu/necklace-pearl-gold, hindu/bangles-gold",
+        "Bhishma, many years younger (sheet bhishma for the face only: black hair and beard in words): hindu/dhoti-ivory-silk and a plain upper cloth, no armour (a palace)"
+      ],
+      "action": "In a lamp-lit palace hall Amba steps forward to Bhishma, eyes lowered, lays her right hand on her heart and raises her head to him; he listens and slowly bows his head. No lips move.",
+      "board": 1,
+      "panel": 4,
+      "holds": [
+        "Amba: hands joined, then the right hand laid on her heart",
+        "Bhishma: hands empty"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C5",
+      "mode": "image2video",
+      "figures": [
+        "Amba, small, from behind",
+        "an old nurse",
+        "three old Brahmanas"
+      ],
+      "wear": [
+        "Amba: the princess (sheet amba, loose waist-length black hair): hindu/dhoti-crimson, hindu/shawl-green-silk, hindu/necklace-pearl-gold, hindu/bangles-gold",
+        "nurse: plain undyed cloth",
+        "Brahmanas: white cotton, sacred threads"
+      ],
+      "action": "Tall palace gates stand open to the morning; Amba walks out quickly with her old nurse and three old Brahmanas behind her, her green shawl streaming, the camera following through the gate.",
+      "board": 1,
+      "panel": 5,
+      "holds": [
+        "Amba: holding her shawl closed at the throat",
+        "Brahmanas: plain walking staffs"
+      ],
+      "direction": "right-to-left"
+    },
+    {
+      "id": "C6",
+      "mode": "element2video",
+      "figures": [
+        "Amba",
+        "Salwa"
+      ],
+      "wear": [
+        "Amba: the princess (sheet amba, loose waist-length black hair): hindu/dhoti-crimson, hindu/shawl-green-silk, hindu/necklace-pearl-gold, hindu/bangles-gold",
+        "Salwa (no sheet; a design choice): a king of about thirty, round face, short curled beard, copper-red robe, a low gold crown; no armour (a palace)"
+      ],
+      "action": "On a raised seat king Salwa laughs, turns his face away and waves Amba off with one hand; she stands below him with open hands, and her hands slowly close.",
+      "board": 1,
+      "panel": 6,
+      "holds": [
+        "Amba: both hands open towards him",
+        "Salwa: one hand raised, waving her away"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C7",
+      "mode": "image2video",
+      "figures": [
+        "Amba"
+      ],
+      "wear": [
+        "Amba: the princess (sheet amba, loose waist-length black hair): hindu/dhoti-crimson, hindu/shawl-green-silk, hindu/necklace-pearl-gold, hindu/bangles-gold"
+      ],
+      "action": "At dusk a city gate swings shut behind Amba; she stops alone on the empty road, then walks on towards the camera and the dark forest, shawl and hair blowing.",
+      "board": 2,
+      "panel": 1,
+      "holds": [
+        "Amba: hands empty, fists closed at her sides"
+      ],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C8",
+      "mode": "element2video",
+      "figures": [
+        "Sikhandin"
+      ],
+      "wear": [
+        "Sikhandin: hindu/cuirass-iron-riveted over hindu/dhoti-cream-cotton (the cuirass is strapped on during the clip)"
+      ],
+      "action": "Very close: Sikhandin's hands pull the strap of an iron cuirass tight, close the buckle and lift an ash-wood bow into the light.",
+      "board": 2,
+      "panel": 2,
+      "holds": [
+        "Sikhandin: pulling the last strap tight with his right hand; the ash bow leans beside him"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C9",
+      "mode": "image2video",
+      "figures": [
+        "Amba, small, from behind"
+      ],
+      "wear": [
+        "Amba: the ascetic (sheet amba, but gaunt, hollow cheeks, matted hair in a thick coil on her head, no loose hair, no jewellery): hindu/garment-kusha-grass"
+      ],
+      "action": "Far off on the bank of the Yamuna at dusk, Amba stands with her back to the camera before a high stack of wood with a low flame at its foot; the smoke rises straight up, the river carries the light, and the camera climbs with the sparks into the dark sky. She does not go in and nothing touches her.",
+      "board": 2,
+      "panel": 3,
+      "holds": [
+        "Amba: a burning brand in her right hand, held low"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C10",
+      "mode": "element2video",
+      "figures": [
+        "Amba"
+      ],
+      "wear": [
+        "Amba: the ascetic (sheet amba, but gaunt, hollow cheeks, matted hair in a thick coil on her head, no loose hair, no jewellery): hindu/garment-kusha-grass"
+      ],
+      "action": "Amba stands to the waist in the wide river Yamuna, palms joined, eyes open and set; the water pushes past her, rain and light sweep over the river, birds cross low, and she does not move while the camera arcs around her.",
+      "board": 2,
+      "panel": 4,
+      "holds": [
+        "Amba: palms joined at her chest"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C11",
+      "mode": "image2video",
+      "figures": [
+        "Amba's feet and one hand"
+      ],
+      "wear": [
+        "Amba the ascetic: the hem of hindu/garment-kusha-grass"
+      ],
+      "action": "Close to the ground: thin, dusty feet stand on their front toes on river sand; the camera rises to an open, bony palm where one fallen leaf lies trembling in the wind.",
+      "board": 2,
+      "panel": 5,
+      "holds": [
+        "Amba: one dry leaf on her open palm"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C12",
+      "mode": "image2video",
+      "figures": [
+        "Siva",
+        "Amba, small, from behind",
+        "seated rishis"
+      ],
+      "wear": [
+        "Siva (no sheet; a design choice): calm, ash-pale, matted locks, a hide at the waist, seen from below in white light, face half in light",
+        "Amba: the ascetic (sheet amba, but gaunt, hollow cheeks, matted hair in a thick coil on her head, no loose hair, no jewellery): hindu/garment-kusha-grass",
+        "rishis: bark cloth, white beards"
+      ],
+      "action": "White light opens over the river hermitage and Siva stands in it, still and calm, trident upright; Amba bows with joined palms, the seated rishis shield their eyes, leaves and ash stream away from the light.",
+      "board": 2,
+      "panel": 6,
+      "holds": [
+        "Siva: the trident upright in his right hand",
+        "Amba: palms joined above her head"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C13",
+      "mode": "image2video",
+      "figures": [
+        "the queen of Drupada",
+        "a newborn girl"
+      ],
+      "wear": [
+        "queen (no sheet; mostly out of frame): cream silk, gold bangles",
+        "newborn: wrapped in white cloth"
+      ],
+      "action": "Lamplight: a newborn in white cloth in a queen's arms opens her dark eyes and looks straight up into the camera; the queen's hand draws the cloth closer.",
+      "board": 3,
+      "panel": 1,
+      "holds": [
+        "queen: the child held in both arms"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C14",
+      "mode": "element2video",
+      "figures": [
+        "Sikhandin",
+        "Arjuna"
+      ],
+      "wear": [
+        "Sikhandin: hindu/cuirass-iron-riveted over hindu/dhoti-cream-cotton",
+        "Arjuna: hindu/cuirass-gold-lamellar over hindu/dhoti-indigo-silk, hindu/armlet-gold-plain, a diadem"
+      ],
+      "action": "Across the field of Kurukshetra Sikhandin's chariot races ahead of the Pandava line, Arjuna's chariot with white horses close behind it; elephants, banners and dust fill the plain, the camera low beside the wheels.",
+      "board": 3,
+      "panel": 2,
+      "holds": [
+        "Sikhandin: hindu/bow-ash-wood, half drawn",
+        "Arjuna: the great bow Gandiva in his left hand (as in the eklavya and karna videos)"
+      ],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C15",
+      "mode": "element2video",
+      "figures": [
+        "Bhishma"
+      ],
+      "wear": [
+        "Bhishma: hindu/cuirass-bronze-scale over hindu/dhoti-ivory-silk, bare head, white hair and beard"
+      ],
+      "action": "Bhishma, old and white-bearded on his chariot, turns his head, looks across the field and goes still; his eyes widen, then grow calm, and the hand with the arrow sinks. Dust and banners race behind him.",
+      "board": 3,
+      "panel": 3,
+      "holds": [
+        "Bhishma: hindu/bow-black-horn upright in his left hand, an arrow in his right"
+      ],
+      "direction": "none"
+    },
+    {
+      "id": "C16",
+      "mode": "element2video",
+      "figures": [
+        "Bhishma"
+      ],
+      "wear": [
+        "Bhishma: hindu/cuirass-bronze-scale over hindu/dhoti-ivory-silk, bare head, white hair and beard"
+      ],
+      "action": "Bhishma stands upright on his chariot and lowers his bow to his side, looking ahead; then arrows strike his bronze mail one after another and stand in it, and he does not move. No blood.",
+      "board": 3,
+      "panel": 4,
+      "holds": [
+        "Bhishma: hindu/bow-black-horn in his left hand, sinking to his side; right hand empty"
+      ],
+      "direction": "right-to-left"
+    },
+    {
+      "id": "C17",
+      "mode": "element2video",
+      "figures": [
+        "Arjuna",
+        "Sikhandin"
+      ],
+      "wear": [
+        "Arjuna: hindu/cuirass-gold-lamellar over hindu/dhoti-indigo-silk, hindu/armlet-gold-plain, a diadem",
+        "Sikhandin: hindu/cuirass-iron-riveted over hindu/dhoti-cream-cotton"
+      ],
+      "action": "Sikhandin stands dark in the foreground with his bow held low; behind him Arjuna, face full of grief, draws Gandiva and looses arrow after arrow in one unbroken line over Sikhandin's shoulder.",
+      "board": 3,
+      "panel": 5,
+      "holds": [
+        "Arjuna: Gandiva drawn and loosed again and again",
+        "Sikhandin: hindu/bow-ash-wood held low, not shooting"
+      ],
+      "direction": "left-to-right"
+    },
+    {
+      "id": "C18",
+      "mode": "element2video",
+      "figures": [
+        "Bhishma"
+      ],
+      "wear": [
+        "Bhishma: hindu/cuirass-bronze-scale over hindu/dhoti-ivory-silk, bare head, white hair and beard, arrows standing all over the mail"
+      ],
+      "action": "The cut bow drops from Bhishma's hand and he falls headlong from his chariot, turning slowly; the arrows through his body meet the earth first and hold him above it, and he lies still on them, eyes open, as the dust settles before sunset. No blood.",
+      "board": 3,
+      "panel": 6,
+      "holds": [
+        "Bhishma: hands empty; the bow, cut in two by Arjuna's arrows, falls from his left hand at the start"
+      ],
+      "direction": "left-to-right"
+    }
+  ],
+  "shots": [
+    {
+      "n": 1,
+      "line": 0,
+      "clip": "C17",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "arrow-release",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "line": 0,
+      "clip": "C3",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "horse-neigh",
+          "at": 0,
+          "level": "soft"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "line": 0,
+      "clip": "C14",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "chariot",
+          "at": 0,
+          "level": "soft"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "line": 0,
+      "clip": "C18",
+      "cut": "flash",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "wood-crack",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "line": 1,
+      "scene": 1,
+      "size": "medium",
+      "see": "A warrior rides out of the battle dust at the front of a war chariot.",
+      "facts": [
+        "S1 6.120.11",
+        "S1 5.195.14"
+      ],
+      "design": "The dust and the entrance.",
+      "clip": "C1",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "conch",
+          "at": 0,
+          "level": "soft"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "line": 1,
+      "scene": 1,
+      "size": "close",
+      "see": "The answer: a gaunt ascetic woman lifts her head and looks at us.",
+      "facts": [
+        "S1 5.189.5",
+        "S1 5.195.14"
+      ],
+      "design": "Her face set against the warrior's: the text says he is Amva born again, not that they look alike.",
+      "clip": "C2",
+      "cut": "whip",
+      "dir": "left",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "impact-hit",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "line": 2,
+      "scene": 2,
+      "size": "wide",
+      "see": "Bhishma's single chariot carries off three princesses, Amba nearest to us, through the kings' drawn weapons.",
+      "facts": [
+        "S1 5.174.3",
+        "S1 5.174.4",
+        "S1 5.174.6"
+      ],
+      "design": "Amba nearest the camera; colours. All three sisters are shown, though the line names only her.",
+      "clip": "C3",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "chariot-2",
+          "at": 0,
+          "level": "soft"
+        },
+        {
+          "id": "crowd-gasp",
+          "at": 0.6,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "line": 3,
+      "scene": 3,
+      "size": "medium",
+      "see": "Before the wedding Amba tells Bhishma that her heart has chosen Salwa.",
+      "facts": [
+        "S1 5.175.1",
+        "S1 5.175.2"
+      ],
+      "design": "The hand on her heart; the lamp-lit hall.",
+      "clip": "C4",
+      "cut": "match"
+    },
+    {
+      "n": 9,
+      "line": 4,
+      "scene": 3,
+      "size": "wide",
+      "see": "Bhishma lets her go: she leaves through the palace gates with her nurse and old Brahmanas.",
+      "facts": [
+        "S1 5.176.1"
+      ],
+      "design": "The gates and the morning light.",
+      "clip": "C5",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "gate-open",
+          "at": 0,
+          "level": "soft"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "line": 4,
+      "scene": 3,
+      "size": "medium",
+      "see": "Salwa laughs and waves her away.",
+      "facts": [
+        "S1 5.176.2"
+      ],
+      "design": "Salwa's looks and his gesture.",
+      "clip": "C6",
+      "cut": "hard",
+      "punch": true
+    },
+    {
+      "n": 11,
+      "line": 5,
+      "scene": 3,
+      "size": "wide",
+      "see": "A city gate shuts behind her; she stands alone on the road.",
+      "facts": [
+        "S1 5.176.6",
+        "S1 5.177.2"
+      ],
+      "design": "The gate that shuts and the dusk; the text has her leave his city in tears.",
+      "clip": "C7",
+      "cut": "wipe",
+      "sfx": [
+        {
+          "id": "door-slam",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "line": 6,
+      "scene": 4,
+      "size": "medium",
+      "see": "The warrior comes on through the dust.",
+      "facts": [
+        "S1 6.120.11",
+        "S1 5.195.14"
+      ],
+      "design": "The same picture as line 1: the chorus repeats.",
+      "clip": "C1",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "war-horn",
+          "at": 0,
+          "level": "soft"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "line": 6,
+      "scene": 4,
+      "size": "close",
+      "see": "The answer: Amba's eyes.",
+      "facts": [
+        "S1 5.189.5",
+        "S1 5.195.14"
+      ],
+      "design": "The same picture as line 1.",
+      "clip": "C2",
+      "cut": "flash",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "impact-hit-2",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "line": 7,
+      "scene": 4,
+      "size": "detail",
+      "see": "A new name: hands strap on a warrior's iron mail and lift a bow.",
+      "facts": [
+        "S1 5.191.5",
+        "S1 5.195.13"
+      ],
+      "design": "The arming; his mail and bow are design choices.",
+      "clip": "C8",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "armor-clank",
+          "at": 0.2,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "line": 8,
+      "scene": 4,
+      "size": "wide",
+      "see": "Seen from far off and from behind, Amba stands before a low-burning pyre on the river bank; the camera leaves with the sparks.",
+      "facts": [
+        "S1 5.190.4"
+      ],
+      "design": "Dusk and distance: the text says she lights it herself and enters it; the reel does not show her enter.",
+      "clip": "C9",
+      "cut": "bloom",
+      "sfx": [
+        {
+          "id": "embers",
+          "at": 0,
+          "level": "soft"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "line": 9,
+      "scene": 4,
+      "size": "medium",
+      "see": "The cut bow drops and Bhishma begins to fall from his chariot.",
+      "facts": [
+        "S1 6.120.11",
+        "S1 6.120.18"
+      ],
+      "design": "The bow falling at the same moment.",
+      "clip": "C18",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "wood-crack-2",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "line": 9,
+      "scene": 4,
+      "size": "close",
+      "see": "The answer: Amba's eyes.",
+      "facts": [
+        "S1 5.190.3",
+        "S1 5.195.14"
+      ],
+      "design": "The same picture as line 1: she is the cause, not the archer.",
+      "clip": "C2",
+      "cut": "flash",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "impact-hit-3",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "line": 10,
+      "scene": 5,
+      "size": "wide",
+      "see": "Amba stands in the waters of the Yamuna, palms joined, not moving.",
+      "facts": [
+        "S1 5.189.5"
+      ],
+      "design": "Joined palms, the rain. The line says at the river's edge; the text says in the water, and that is shown.",
+      "clip": "C10",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "river",
+          "at": 0,
+          "level": "soft"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "line": 11,
+      "scene": 5,
+      "size": "detail",
+      "see": "Thin feet on their front toes; one fallen leaf on her palm.",
+      "facts": [
+        "S1 5.189.5"
+      ],
+      "design": "The leaf held in her hand; the text says she ate only that one.",
+      "clip": "C11",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "leaves-rustle",
+          "at": 0,
+          "level": "soft"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "line": 12,
+      "scene": 6,
+      "size": "wide",
+      "see": "Siva, trident in hand, stands in white light before her and the rishis.",
+      "facts": [
+        "S1 5.190.2",
+        "S1 5.190.3"
+      ],
+      "design": "The light and Siva's looks; the text gives the trident and that he came in his own form.",
+      "clip": "C12",
+      "cut": "through",
+      "sfx": [
+        {
+          "id": "divine-appear",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "line": 13,
+      "scene": 6,
+      "size": "close",
+      "see": "A newborn girl in the queen's arms opens her eyes and looks at us.",
+      "facts": [
+        "S1 5.191.4",
+        "S1 5.190.4"
+      ],
+      "design": "The knowing look, for the promise that she will remember.",
+      "clip": "C13",
+      "cut": "match"
+    },
+    {
+      "n": 22,
+      "line": 14,
+      "scene": 7,
+      "size": "wide",
+      "see": "Sikhandin's chariot races ahead of Arjuna's across Kurukshetra.",
+      "facts": [
+        "S1 5.195.13",
+        "S1 6.120.11"
+      ],
+      "design": "Two chariots; the text says Arjuna keeps Sikhandin before him.",
+      "clip": "C14",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "cavalry",
+          "at": 0,
+          "level": "soft"
+        },
+        {
+          "id": "elephant-trumpet",
+          "at": 0.5,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "line": 15,
+      "scene": 7,
+      "size": "close",
+      "see": "Old Bhishma looks across the field and goes still.",
+      "facts": [
+        "S1 5.191.5",
+        "S1 6.108.19"
+      ],
+      "design": "The moment of recognition; he had known for years.",
+      "clip": "C15",
+      "cut": "hard",
+      "sfx": [
+        {
+          "id": "time-slow",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "line": 16,
+      "scene": 7,
+      "size": "medium",
+      "see": "Bhishma lowers his bow and does not shoot.",
+      "facts": [
+        "S1 5.195.15",
+        "S1 6.108.19"
+      ],
+      "design": "The lowered bow; the vow is the text's.",
+      "clip": "C16",
+      "cut": "hard"
+    },
+    {
+      "n": 25,
+      "line": 17,
+      "scene": 7,
+      "size": "wide",
+      "see": "Behind Sikhandin, Arjuna looses arrow after arrow in one line; Sikhandin's bow stays low.",
+      "facts": [
+        "S1 6.120.11",
+        "S1 6.120.12",
+        "S1 6.120.13"
+      ],
+      "design": "Sikhandin not shooting in this shot: in the text his nine arrows came just before and hardly hurt (6.120.9, 6.120.11).",
+      "clip": "C17",
+      "cut": "whip",
+      "dir": "right",
+      "sfx": [
+        {
+          "id": "arrow-volley",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "line": 17,
+      "scene": 7,
+      "size": "medium",
+      "see": "The arrows stand in Bhishma's mail; he does not move.",
+      "facts": [
+        "S1 6.120.10",
+        "S1 6.120.13"
+      ],
+      "design": "No blood.",
+      "clip": "C16",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [
+        {
+          "id": "arrow-hit-armor",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "line": 18,
+      "scene": 8,
+      "size": "wide",
+      "see": "Bhishma has fallen; the arrows hold his body off the ground.",
+      "facts": [
+        "S1 6.120.18",
+        "S1 6.120.19"
+      ],
+      "design": "No blood; the low sun is the text's 'a little before sunset'.",
+      "clip": "C18",
+      "cut": "bloom",
+      "sfx": [
+        {
+          "id": "boom",
+          "at": 0,
+          "level": "main"
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "line": 18,
+      "scene": 8,
+      "size": "close",
+      "see": "The answer: Amba's eyes.",
+      "facts": [
+        "S1 5.190.4",
+        "S1 5.195.14"
+      ],
+      "design": "The same picture as line 1, so the end leads back to the question.",
+      "clip": "C2",
+      "cut": "hard",
+      "punch": true
+    }
+  ],
+  "outcome": {
+    "what": "Bhishma falls from his chariot, pierced by Arjuna's arrows, and the arrows hold his body off the ground; the last picture is Amba, the cause.",
+    "clip": "C18",
+    "facts": [
+      "S1 6.120.13",
+      "S1 6.120.18",
+      "S1 6.120.19"
+    ],
+    "design": "No blood. That he lives on, on the bed of arrows, is not told here."
+  },
+  "changes": [
+    {
+      "who": "Amba",
+      "what": "the princess's silk and ornaments become the ascetic's grass garment, the loose hair a matted coil",
+      "clip": "C10",
+      "facts": [
+        "S1 5.189.5"
+      ]
+    },
+    {
+      "who": "Amba",
+      "what": "she is born again as Drupada's daughter",
+      "clip": "C13",
+      "facts": [
+        "S1 5.191.4"
+      ]
+    },
+    {
+      "who": "Sikhandin",
+      "what": "the iron cuirass is strapped on and the ash bow taken up",
+      "clip": "C8",
+      "facts": [
+        "S1 5.195.13"
+      ]
+    },
+    {
+      "who": "Bhishma",
+      "what": "arrows stand in his mail from the volley on",
+      "clip": "C16",
+      "facts": [
+        "S1 6.120.10",
+        "S1 6.120.13"
+      ]
+    },
+    {
+      "who": "Bhishma",
+      "what": "his bow, cut by Arjuna, falls and his hands are empty",
+      "clip": "C18",
+      "facts": [
+        "S1 6.120.11"
+      ]
+    }
+  ],
+  "continuity": [
+    "Nobody but Arjuna shoots at Bhishma in any shot; Sikhandin never looses an arrow and Amba never holds a bow.",
+    "The pyre is seen once, in line 8, from far off, and never in the build-up. She is not shown entering it.",
+    "Every 'Amba aayi!' of lines 1, 6, 9 and 18 is the same clip (C2): Amba the ascetic, never Sikhandin.",
+    "Sikhandin does not look like Amba (sheet's design choice): narrow face, thin moustache, low knot. The cut from her face to him tells the rebirth.",
+    "Amba has loose hair and ornaments in C3-C7, a matted coil and no ornaments in C2 and C9-C12.",
+    "Bhishma is black-haired in C3-C4 and white-haired in C15-C18. The text gives no count of years.",
+    "Every fighter wears armour and no two are alike: bronze scale (Bhishma), riveted iron (Sikhandin), gold lamellar (Arjuna). No armour in the palaces.",
+    "The Pandava side moves left to right, Bhishma faces right to left.",
+    "Faces and hands stay in the upper two thirds; the lyrics stand in the lower third."
+  ],
+  "changed": [
+    "The chorus of lines 6-9 jumps ahead to the rebirth, the pyre and the fall, then lines 10-17 tell them in order.",
+    "Line 8 (the pyre) comes before line 12 (Siva's promise); in the text the promise comes first (S1 5.190.3-5.190.4).",
+    "Line 2 names only Amba; the text and the picture have three sisters (S1 5.174.3-5.174.4).",
+    "Line 10 says at the river's edge; the text has her stand a year in the water (S1 5.189.5).",
+    "Line 11 names cold, which the text does not (S1 5.189.5).",
+    "Line 12 has Siva say Bhishma will fall by her hand, as in the text ('Thou shalt slay him', S1 5.190.3); what happens is Arjuna's arrows with Sikhandin before him (S1 6.120.11-6.120.13).",
+    "Line 15 makes the recognition a moment on the field; he already knew (S1 5.191.5).",
+    "Line 16 says he lowered his bow and did not shoot; the text says he would not shoot at Sikhandin, and he fought the others until his bows were cut (S1 5.195.15, 6.120.10-6.120.11)."
+  ],
+  "leftOut": [
+    "Rama, son of Jamadagni, fights Bhishma for her and cannot win (S1 5.181.2-5.189.1).",
+    "Ganga's curse that makes half of her a river (S1 5.189.8-5.189.9).",
+    "Drupada's own prayer for a son against Bhishma, and the Yaksha Sthuna who exchanges sexes with Sikhandin (S1 5.191.2, 5.195.3).",
+    "Sikhandin's nine arrows, which hardly hurt Bhishma (S1 6.120.9-6.120.11).",
+    "Bhishma tells the Pandavas himself how he can be brought down, and chooses the hour of his death (S1 6.108.19-6.108.20, 6.120.8)."
+  ],
+  "captionMustSay": "For the owner at gate 1. (1) Line 16 is the weakest against the text: he lowered his bow only as our picture of his vow not to shoot at Sikhandin. (2) Leaving out the nine arrows and Bhishma's own advice makes the fall look simpler, and Bhishma less willing, than the text. (3) Sikhandin becomes a man in the text; the lyrics keep 'aayi' (she came) because they are about Amba."
+}
