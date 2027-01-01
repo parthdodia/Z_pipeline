@@ -1476,7 +1476,7 @@ export function markUploaded(n, slug, body, ctx) {
   const st = v.status;
   st.uploaded = out;
   // what the video is, kept with it for the results table (epic, hook type, send mode, run number)
-  if (n === channel()) st.paradox = Object.fromEntries(Object.entries({ ...videoFacts(n, slug), ...st.paradox }).filter(([, x]) => x != null));
+  if (n === channel()) st.paradox = Object.fromEntries(Object.entries(videoFacts(n, slug)).filter(([, x]) => x != null));
   event(st, `marked uploaded ${date}`);
   // owner, 2026-12-17: an uploaded video keeps only its FinalCut folder and its art; the preview renders and the
   // renderer's asset copies go (they slow every render and fill the disk)

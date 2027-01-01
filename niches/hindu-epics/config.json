@@ -20,6 +20,16 @@
       "maxTotalSec": 65
     },
     "maxHookWords": 12,
+    "paradox": {
+      "paragraphs": [7, 9],
+      "folkTales": [
+        { "match": ["Barbarika", "Barbarik", "Barbareek"], "label": "TRADITION, NOT VYASA" },
+        { "match": ["bone dice", "dice of bone", "dice from his father's bones", "father's bones"], "label": "TRADITION, NOT VYASA" },
+        { "match": ["vajra gaze", "vajra body", "diamond body", "iron body"], "label": "TRADITION, NOT VYASA" },
+        { "match": ["squirrel"], "label": "TRADITION, NOT VALMIKI" }
+      ],
+      "verdictPhrases": ["teaches us", "reminds us", "shows us that", "the moral", "the lesson", "deserved", "deserves", "was right to", "was wrong to", "is right to", "is wrong to"]
+    },
     "maxOnScreenWords": 8,
     "maxSentenceWords": 22,
     "visualTypes": [
@@ -131,6 +141,7 @@
   "publish": {
     "passBar": { "platform": "instagram", "window": "48h", "skipRatePctBelow": 40, "minAvgWatchSec": 18, "minShares": 2, "failsInARow": 2, "sequelViews": 1000, "sequelHours": 72, "reviewAt": [10, 30] },
     "titleMustInclude": [
+      "{epic}",
       "{mainCharacter}"
     ],
     "seriesLine": "Ramayana and Mahabharata: one choice, one price, and the reason the text gives.",

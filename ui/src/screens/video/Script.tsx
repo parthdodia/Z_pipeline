@@ -99,6 +99,10 @@ function ScriptTabV3({ v, reload, niche, slug }: TabProps) {
   const ed = (k: string) => editing === k && <SectionEditor path={s.path} section={k} initial={SECTIONS.find((x) => x.key === k)!.raw(s)} onDone={() => { setEditing(null); reload(); }} />;
   return (
     <div className="col">
+    {v.facts?.run && <div className="row small" style={{ gap: 6 }}>
+      <span className="badge plain">Video {v.facts.run} of the run</span>
+      {[v.facts.epic, v.facts.hookType && `${v.facts.hookType} hook`, v.facts.sendMode && (v.facts.sendMode === "spoken" ? "send line spoken" : "send line in the caption only"), v.facts.sendTo && `for ${v.facts.sendTo}`].filter(Boolean).map((x: string) => <span key={x} className="badge plain">{x}</span>)}
+    </div>}
     {v.facts?.hookType && !v.status?.uploaded && <HookTypeWarning type={v.facts.hookType} />}
     {v.dossier?.factSheet && <FactFlags text={v.dossier.text ?? ""} />}
     <div className="grid2" style={{ gridTemplateColumns: "1.4fr 1fr" }}>

@@ -1,13 +1,13 @@
 // The one channel (docs/prd-hindu-epics-single-niche.md): which niche takes new videos, which video names are free,
 // what each video is (epic, hook type, send mode), and how the 30-video run is doing against the pass bar.
 import { exists, readText, readJsonSafe, listDir, listNiches, openNiches, niche, backlog, ideaRel, scriptRel, dossierRel, finalFor, saveWithBackup } from "./files.mjs";
-import { loadStatus } from "./status.mjs";
+import { EPICS, HOOK_TYPES, SEND_MODES, sendModeFor } from "../../scripts/paradox.mjs";
+import { loadStatus, updateStatus, event } from "./status.mjs";
 import { slugsIn } from "./board.mjs";
 import { HttpError } from "./security.mjs";
 import { resultsRel, judge, likeRatePct, PLATFORMS, WINDOWS, BASELINE } from "../../scripts/results.mjs";
 
-export const EPICS = ["ramayana", "mahabharata"];
-export const HOOK_TYPES = ["paradox", "bodily", "family"];
+export { EPICS, HOOK_TYPES };
 
 /** The niche new videos go to. */
 export const channel = () => openNiches()[0] ?? listNiches()[0];
@@ -42,10 +42,11 @@ export function nameCheck(slug) {
 
 // ---------- what a video is ----------
 const OLD_EPIC = { ramayan: "ramayana", mahabharata: "mahabharata" };
-/** Epic, hook type, send-to, send mode and run number: as saved at upload, else the script's Notes, the idea file, the backlog row. */
+/** Epic, hook type, send-to, send mode and run number: as saved at upload; before it, the script's Notes, the idea file, the
+ * backlog row, and what Studio set when the draft started (run, send mode). */
 export function videoFacts(n, slug, rows = null) {
   const st = loadStatus(n, slug);
-  if (st?.paradox) return { epic: null, hookType: null, sendTo: null, sendMode: null, run: null, ...st.paradox };
+  if (st?.uploaded && st.paradox) return { epic: null, hookType: null, sendTo: null, sendMode: null, run: null, ...st.paradox };
   const notes = exists(scriptRel(n, slug)) ? readText(scriptRel(n, slug)).split(/^##\s+Notes\b.*$/m)[1]?.split(/^##\s/m)[0] ?? "" : "";
   const idea = exists(ideaRel(n, slug)) ? readText(ideaRel(n, slug)).split(/^##\s/m)[0] : "";
   const row = (rows ?? backlog(n).cards).find((c) => c.started === slug);
@@ -54,8 +55,24 @@ export function videoFacts(n, slug, rows = null) {
   return {
     epic: one(line("Epic"), EPICS) ?? one(row?.epic, EPICS) ?? OLD_EPIC[n] ?? null,
     hookType: one(line("Hook type"), HOOK_TYPES) ?? one(row?.hookType, HOOK_TYPES),
-    sendTo: line("Send to"), sendMode: one(line("Send mode"), ["spoken", "caption"]), run: null,
+    sendTo: line("Send to"), sendMode: one(line("Send mode"), SEND_MODES) ?? st?.paradox?.sendMode ?? null, run: st?.paradox?.run ?? null,
   };
+}
+
+/**
+ * A video's place in the run, and with it whether its send line is spoken: set once, when its draft starts, and kept. The
+ * lowest free number, so a discarded video's place is used again and spoken and caption stay even.
+ */
+export function assignRun(n, slug) {
+  if (!niche(n).cfg?.format?.paradox) return null;
+  const had = loadStatus(n, slug)?.paradox;
+  if (had?.run) return had;
+  const used = new Set(slugsIn(n).map((s) => loadStatus(n, s)?.paradox?.run).filter(Boolean));
+  let run = 1;
+  while (used.has(run)) run++;
+  const sendMode = sendModeFor(run);
+  updateStatus(n, slug, (st) => { st.paradox = { ...st.paradox, run, sendMode }; event(st, `video ${run} of the run: send line ${sendMode === "spoken" ? "spoken" : "in the caption only"}`, "studio"); });
+  return { run, sendMode };
 }
 
 /** Which epic comes next, at two Ramayana videos for each Mahabharata one. Counts videos with a fact sheet or a script. */

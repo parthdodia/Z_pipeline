@@ -3,7 +3,7 @@ name: draft
 description: Write the script for one video, only from its fact sheet, in the niche's format (the story format: the true story told straight; or the 10 beats); then wait at gate 1.
 argument-hint: <niche> <idea-file or "idea in quotes">
 disable-model-invocation: true
-allowed-tools: Read Bash(node scripts/check-script.mjs *) Bash(node scripts/check-niche.mjs *)
+allowed-tools: Read Bash(node scripts/check-script.mjs *) Bash(node scripts/check-niche.mjs *) Bash(node ui/tools/studio-tool.mjs run-number *)
 ---
 
 **Old videos keep their old rules (owner, 2026-12-08).** v3.0 is for new videos only. For a video made before it (its script has `## Hooks` hook options, or, before it has a script, its `ideas/<niche>/<slug>.sources.md` is the long lore dossier rather than a 1-page fact sheet), follow [legacy-v2.md](legacy-v2.md) in this folder, the skill as it was before v3.0, instead of these steps. Never rewrite an old video in the v3.0 format.
@@ -87,6 +87,24 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
    - The length is measured after the plan (Studio, `make_voice.py --measure`) and art waits until it fits the cap
      (55 s; long cut 60 s). If I ask you to trim ("Suggest trims"), cut repeats, footnotes and answers with no new
      question after them first; keep the hook, re-hook, reversal, send and loop lines and the screen hook.
+
+   **The Epic Paradox** (niche `hindu-epics`, config `format.paradox`; `docs/prd-hindu-epics-single-niche.md` section 7).
+   `niches/hindu-epics/script-guide.md` is the format; where it differs from the rules above, it wins:
+   - **7-9 paragraphs** (7 by default), 104-126 words; aim for 104-120, because Cedric K reads 126 words in 51-57 s.
+     Paragraph 1 is the hook and then the setup, in one paragraph.
+   - **The hook is a statement** that names a figure from the fact sheet's `## Characters`, spelled as it is there.
+   - **Carry line,** in the last two paragraphs: one or two short sentences that state the paradox as a fact. No moral and
+     no verdict on the person; they must make sense to someone who hasn't seen the video.
+   - **Send line:** one short sentence naming one kind of person ("Send this to a brother."). This replaces the
+     retention rules' "never a call to action" for this niche. Never "share this", never "everyone".
+   - **Send mode** comes from the run number, never from you. A Studio run is told it in its prompt; in a chat, run
+     `node ui/tools/studio-tool.mjs run-number $0 <slug>`. `spoken`: the send line is in the last paragraph, before the
+     loop line. `caption`: the narration has no send line; write it in the Notes anyway, for the caption and pinned comment.
+   - **Folk tales** (the squirrel, the Lakshmana line and the others in `format.paradox.folkTales`): name them as a later
+     tradition in the voice, and add the Notes line `Tradition label: TRADITION, NOT VALMIKI` (Ramayana) or
+     `Tradition label: TRADITION, NOT VYASA` (Mahabharata).
+   - **Notes lines** besides Re-hook, Reversal and Loop: `Epic:`, `Hook type:`, `Carry:`, `Send to:`, `Send:`,
+     `Send mode:`, as in the guide's section 4. Hook type is the one really doing the work, not always the idea's.
 
    **The 10 beats** (niches without `format.style` `"story"`; config `format.beats`, `wordsMin`, `wordsMax`; the niche's script-guide, section 2):
    - 10 beats, about 14 words each, 130-160 words in total; no beat over 22 words.
@@ -175,7 +193,7 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
 8. Show me: the three titles, the 10 beats numbered with their word counts (mark the quote beat and the "you"
    beat; story format: the paragraphs numbered, as scenes), the total and estimated length, sources (each sentence's fact-sheet line, from the fact pass), and
    any warnings. v3.1 videos: also the screen hook, and mark the hook, the re-hook, the reversal, the send line and
-   the loop in the numbered paragraphs; say short or long cut (and for the long cut, the second reversal that earns it). This is **gate 1 (script)**. Ask me to approve or request changes. **Stop and wait.**
+   the loop in the numbered paragraphs; say short or long cut (and for the long cut, the second reversal that earns it). The Epic Paradox: also mark the carry line, and give the epic, the hook type with one line on why, who it is sent to, and the send line with its mode. This is **gate 1 (script)**. Ask me to approve or request changes. **Stop and wait.**
 9. Only after I say it's approved: set `## Status` to `approved` and rerun the check. Nothing else waits for me
    until the scenes gate: Studio then runs the names web check and builds the storyboard plan
    (`/storyboard ideas/$0/<slug>.script.md`) by itself. Never approve anything for me.

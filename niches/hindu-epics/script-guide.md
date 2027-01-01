@@ -70,13 +70,15 @@ Send to: a brother
 Send: "<the send line>"
 Send mode: spoken
 Loop: "<last words>" → "<first words>"
+Tradition label: TRADITION, NOT VALMIKI      (only when the script tells a folk tale; TRADITION, NOT VYASA for the Mahabharata)
 ```
 
 - **Epic:** `ramayana` or `mahabharata`.
 - **Hook type:** `paradox` (two facts that can't both be true), `bodily` (what happens to a body), or `family` (what it
   costs a parent, child, sibling or spouse). Choose the one that is really doing the work, and say why in one line.
-- **Send mode:** `spoken` puts the send line in paragraph 7. `caption` keeps it out of the voice; it goes only in the
-  caption and the pinned comment. Studio decides which, alternating between videos, to test whether speaking it helps.
+- **Send mode:** `spoken` puts the send line in paragraph 7. `caption` keeps it out of the voice. Studio decides which,
+  alternating between videos, to test whether speaking it helps. Every video has the send line in the Instagram caption
+  and the pinned comment, so the voice is the only difference.
 
 ## 5. The voice
 

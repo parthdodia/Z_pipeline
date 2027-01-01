@@ -31,10 +31,15 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
      bookend video plays over them, and the renderer shows the hook's picture as the intro video fades
      out and holds the last story picture under the outro video's fade-in. Never give them a painting,
      clip or plan (Studio shows the bookend video as their thumbnail; the validator warns otherwise).
-   - The hook is alone in its own scene.
+   - The hook is alone in its own scene (not in `hindu-epics`, below).
    - A pause asked for in the script's Notes is a scene with `"narration": ""` (about 1.6 s).
    - **One scene per beat** (v3.0; in story-format niches, `format.style` `"story"`, one scene per paragraph): each beat of the script (one paragraph of `## Narration`) is one scene,
      about 14 words (5-6 seconds).
+   - **The Epic Paradox** (niche `hindu-epics`, config `format.paradox`): one scene per paragraph, 7-9 in all. Paragraph 1
+     is one scene, `hook`, holding the hook and the setup; its painting shows the hook. The strongest change of picture
+     goes to the reversal. The scene with the script's Notes `Carry:` line stays clean (no title or caption). When the
+     Notes plan a `Tradition label:`, put that text word for word as the `caption` of the scene that tells the folk tale
+     (validate-storyboard refuses a plan without it); it is the only source-like text allowed on screen.
    - Scene ids are short beat words (`hook`, `price`, `jar`, `verdict-1`); they also name the
      paintings.
 4. **Planned paintings** (painted niches). No paintings exist yet: every `painting` scene is a
@@ -182,7 +187,7 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
      SHRAVAN"), never a new claim. Leave some scenes clean: the hook (the strongest painting speaks
      alone), the death or climax line, and any scene where text would cover a face. A label can change
      when a painting returns (the verdict sees the same picture differently). One exception: when the
-     niche's style sheet asks for the verse on screen (ramayan) and the fact sheet (or dossier) has a `## The
+     niche's style sheet asks for the verse on screen (ramayan; `hindu-epics` Ramayana videos) and the fact sheet (or dossier) has a `## The
      verse` with a verse, the scene of its beat (usually the moment the words are spoken or named)
      shows it, copied exactly from the fact sheet: `title` = the first half-verse ending `।`, `caption` =
      the second ending `॥`. The renderer sets Devanagari in its own font and size.

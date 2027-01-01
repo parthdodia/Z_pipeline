@@ -594,7 +594,7 @@ import { getSettings, getCredits, setCredits, DEFAULT_MODELS } from "./settings.
 import { recordJob, spentOn } from "./credits.mjs";
 import { cineStageFor, cineResearchNote, CINE_STAGES } from "./cinematicRuns.mjs";
 import { isCine, shotsRel, panelOf } from "./cinematic.mjs";
-import { assertOpen } from "./channel.mjs";
+import { assertOpen, assignRun, videoFacts } from "./channel.mjs";
 
 // ---------- tool rules ----------
 const both = (cmd) => [`Bash(${cmd})`, `PowerShell(${cmd})`];
@@ -681,6 +681,8 @@ export const STAGES = {
         ? `A script already exists at ${scriptRel(n, slug)}. Revise that file (keep its slug); do not start a second script.`
         : `Use the slug "${slug}": write the script to ${scriptRel(n, slug)}.`,
       approvedDossier(n, slug) ? `Write the script, in the niche's format (config format.style: "story" is the true story told straight, no fixed beats; otherwise the beats), only from the fact sheet ${dossierRel(n, slug)}: no new research (there are no web tools in this run); every Sources line cites its [S#] ids. If the script needs a fact the fact sheet lacks, say so and stop. Do not edit the fact sheet. Stop at gate 1.` : null,
+      // The Epic Paradox: the run number and send mode are set here, once, so the modes alternate
+      ((r) => r && `This is video ${r.run} of the run, so the Notes line is exactly "Send mode: ${r.sendMode}"${r.sendMode === "spoken" ? " (the send line is spoken in the last paragraph)" : " (no send line in the narration; it goes only in the caption and the pinned comment)"}. ${((f) => `The idea says epic: ${f.epic ?? "not set"}, hook type: ${f.hookType ?? "not set"} (a lead: pick the one doing the work).`)(videoFacts(n, slug))}`)(assignRun(n, slug)),
     ].filter(Boolean).join("\n"),
     check: ({ n, slug }) => {
       if (!exists(ideaRel(n, slug)) && !exists(scriptRel(n, slug))) throw new HttpError(409, "No idea file for this video.");

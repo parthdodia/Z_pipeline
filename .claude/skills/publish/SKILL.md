@@ -74,8 +74,19 @@ a `## Screen hook`); older videos keep the rules below unchanged. Where these di
   (`--lines` from `## Screen hook`, one starred word), so the cover and the opening match. The 16:9 thumbnail
   keeps step 7's rules.
 
+**The Epic Paradox kit** (niche `hindu-epics`, config `format.paradox`; `check_kit.mjs` refuses a kit without these). On
+top of the retention kit:
+- **YouTube title:** the hook as a question, then the epic after a bar; `"{epic}"` in `titleMustInclude` is the epic in the
+  script's Notes: "Why Did Bharata Refuse a Kingdom? | Ramayana". The main character's name is in it too.
+- **The send line** (the Notes' `Send:`, word for word) goes on its own line in **every** video, whether or not the voice
+  speaks it: in the Instagram caption just before the series line, and under `PINNED COMMENT:` on the line after the
+  choice line. Not in `comment-options.json` and not in the YouTube description. The voice is the only thing that differs
+  between spoken and caption videos, so the test stays fair.
+- **Hashtags:** the epic's own first (`#Ramayana` or `#Mahabharata`), then the main figure.
+- The choice line may ask who was right; the carry line and the descriptions never judge.
+
 **The verse block** (only when the fact sheet, or an older video's dossier, has a `## The verse` section with a verse; the
-ramayan niche, owner 2026-11-26). Copy it from the fact sheet exactly, never from memory and never
+ramayan niche, owner 2026-11-26, and `hindu-epics` Ramayana videos). Copy it from the fact sheet exactly, never from memory and never
 retyped from another site:
 ```
 <the verse in Devanagari, its two lines as two lines, ending ॥>

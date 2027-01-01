@@ -20,7 +20,9 @@ This project turns a niche description into finished vertical shorts. Everything
 - **Studio:** no niche choice. New ideas and "Get more ideas" are refused in a closed niche, and a video name used in any
   niche, or by a discarded video, is refused (`ui/server/channel.mjs`). Uploaded shows the results table, judged by
   `publish.passBar`; the owner enters the numbers, and only the owner retires a hook type (`ideas/hindu-epics/channel.json`).
-- Build status (phases C-D) is in PRD section 11; the 30-video run waits for phase D. No new niches.
+- **Script checks** (`scripts/paradox.mjs`, config `format.paradox`): Notes lines Epic, Hook type, Carry, Send to, Send, Send
+  mode. The draft step gives each video its run number (odd: send line spoken; even: caption only); never change either.
+- Build status (phase D) is in PRD section 11; the 30-video run waits for phase D. No new niches.
 - Before and after any pipeline change: `node experiments/hindu-epics-baseline/checks.mjs compare`.
 
 ## Scope: personal project, not Covenant House

@@ -75,13 +75,14 @@ export const retentionOf = (F) => F?.retention ?? null;
 export const lengthCapSec = (R, long = false) => (long && R?.longCut ? R.longCut.maxSec : (R?.targetSec ?? 50) + 5) + (R?.toleranceSec ?? 0);
 
 /**
- * The script's Notes lines the retention checks read ("Key: value", one per line): Re-hook, Reversal, Send, Cut, Loop.
+ * The script's Notes lines the retention checks read ("Key: value", one per line): Re-hook, Reversal, Send, Cut, Loop;
+ * and for The Epic Paradox (scripts/paradox.mjs) Epic, Hook type, Carry, Send to, Send mode.
  * Values in quotation marks lose them ("Send: \"...\"" -> ...); Reversal accepts "¶6", "6" or "paragraph 6".
  */
 export function notesKeys(notes) {
   const out = {};
   for (const line of String(notes ?? "").split(/\r?\n/)) {
-    const m = line.replace(/^\s*[-*]\s*/, "").match(/^(Re-hook|Reversal|Send|Cut|Loop)\s*:\s*(.+)$/i);
+    const m = line.replace(/^\s*[-*]\s*/, "").match(/^(Re-hook|Reversal|Send to|Send mode|Send|Cut|Loop|Epic|Hook type|Carry)\s*:\s*(.+)$/i);
     if (!m) continue;
     const key = m[1].toLowerCase(), val = fixQuotes(m[2]).trim();
     out[key] = val.replace(/^"(.*)"$/, "$1").trim();
@@ -866,10 +867,13 @@ export function labelProblems(visual, { sourceOnly = new Set() } = {}) {
   const out = [];
   const t = String(visual?.title ?? "").trim(), c = String(visual?.caption ?? "").trim();
   if (isDevanagari(t + c)) return out;
+  // the folk-tale label (owner, 2027-01-01): these two texts are the only exception to "never a source on screen"
+  const tradition = (x) => /^TRADITION, NOT (VYASA|VALMIKI)$/i.test(x);
   for (const [field, text] of [["title", t], ["caption", c]]) {
     if (!text) continue;
     const max = LABEL_MAX[field];
     if (text.length > max) out.push({ level: "error", field, msg: `${field} "${text}" is ${text.length} characters; one row holds ${max}: ${field === "title" ? "shorten it (a name, place or time)" : "shorten it, or leave it out"}` });
+    if (tradition(text)) continue;
     if (SOURCE_TERMS.test(text) || CITATION.test(text))
       out.push({ level: "error", field, msg: `${field} "${text}" looks like a source citation; sources go in the description, never on screen (a label is a name, place, time or moment)` });
     else {

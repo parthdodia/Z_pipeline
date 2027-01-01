@@ -285,11 +285,10 @@ The `/new-niche` skill is retired: moved to `archive/` and removed from Studio's
 | 0 Safety | **Done 2027-01-01.** 191 check results and two reference renders saved: [experiments/hindu-epics-baseline](../experiments/hindu-epics-baseline/README.md) |
 | A Config and content | **Done 2027-01-01.** `niches/hindu-epics/`, the archived flags, the joint backlog, the 7 moved ideas (`scripts/migrate-hindu-epics.mjs`). All 191 saved checks unchanged |
 | B Studio | **Done 2027-01-01.** One channel in Studio, closed niches refused by the server, names unique across every niche, the results table, pass bar and baseline entry (`ui/server/channel.mjs`, `ui/src/components/runResults.tsx`). Tests: `experiments/hindu-epics-baseline/results.test.mjs`. The run number, and the send mode set from it, come with the draft step in C |
-| C, D | Not started |
+| C Script | **Done 2027-01-01.** The 7.3 checks (`scripts/paradox.mjs`), `{epic}` and the send line in the kit check, the folk-tale label (P4), run number and send mode set when the draft starts, and the research, draft, storyboard and publish skills. Tests: `experiments/hindu-epics-baseline/script-rules.test.mjs`. The send line is in the Instagram caption and pinned comment of every video, so the voice is the test's only difference |
+| D | Not started |
 
-**Until they are built:** the checker doesn't know the new Notes
-lines, `{epic}` in titles or the 7-paragraph minimum, and would refuse a script whose send line is only in the caption
-(C). Videos still show the old lettering and sound-effect density (D). So the 30-video run waits for phase D.
+**Until D is built:** videos still show the old lettering and sound-effect density, so the 30-video run waits for it.
 
 Each phase is its own commit on branch `feature/hindu-epics`, pushed after its checks pass. To undo a phase, revert its
 commit. No phase spends credits, generates media or posts.

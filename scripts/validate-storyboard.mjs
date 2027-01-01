@@ -13,6 +13,7 @@ import {
   storyboardLabelProblems, retentionOf, notesKeys, hookTextProblems, normalizeForQuote,
   cameraMovesOf, cameraMoveProblems, locationsOf, locationsMake, locationProblems, locationRefsIn, locationsToDo,
 } from "./lib.mjs";
+import { traditionLabelIn } from "./paradox.mjs";
 
 const args = process.argv.slice(2);
 const file = args.find((a) => !a.startsWith("--") && args[args.indexOf(a) - 1] !== "--script");
@@ -629,6 +630,10 @@ if (R) {
     else if (normalizeForQuote(shown) !== normalizeForQuote(sc.screenHook)) errors.push(`the first scene's screen hook "${shown}" differs from the approved script's "${sc.screenHook}"`);
     for (const p of hookTextProblems(shown || sc.screenHook, { spokenHook: first?.narration ?? "", title: sc.title })) (p.level === "error" ? errors : warnings).push(p.msg);
   } else if (sc) warnings.push("the script has no '## Screen hook'; the first frame has no hook text");
+  // The Epic Paradox: a folk tale the script planned a label for shows it in one scene
+  const folk = F.paradox ? traditionLabelIn(sc?.notes) : null;
+  if (folk && !sb.scenes.some((s) => [s.visual?.title, s.visual?.caption].some((x) => String(x ?? "").trim().toUpperCase() === folk)))
+    errors.push(`the script plans the label "${folk}", and no scene shows it: make it the caption of the scene that tells the folk tale`);
   const planned = sb.scenes.filter((s) => s.visual?.plan);
   const firstPlan = planned[0]?.visual.plan, lastPlan = planned.at(-1)?.visual.plan;
   for (const s of planned) {

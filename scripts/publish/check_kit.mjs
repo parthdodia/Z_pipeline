@@ -9,11 +9,13 @@
 // (words the YouTube title must hold; "{mainCharacter}" = the first name in the fact sheet's ## Characters) and
 // seriesLine (word for word as the closing line of the YouTube description, before the choice line and hashtags, and
 // of the Instagram caption, before its hashtags).
+// "{epic}" = the epic in the script's Notes (Ramayana or Mahabharata). In The Epic Paradox (format.paradox) the send line
+// is in the Instagram caption and the pinned comment of every video, spoken or not: only the voice differs in the test.
 // story (owner, 2026-12-29; rap reels): one story of a set length for YouTube and Instagram, no comment question, nothing
 // about what the reel leaves out.
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { parseScript, parseDossier } from "../lib.mjs";
+import { parseScript, parseDossier, notesKeys } from "../lib.mjs";
 
 const RUN = 5;
 const file = process.argv[2];
@@ -31,6 +33,10 @@ function reelWords() {
   const doc = read(shotsFile);
   return words?.length ? words.map((w) => w.text).join(" ") : (doc.lyrics ?? doc.cards ?? []).map((c) => c.text).join(". ");
 }
+
+const ncfg = (() => { try { return JSON.parse(readFileSync(join(ROOT, "niches", meta.niche, "config.json"), "utf8")); } catch { return {}; } })();
+const N = existsSync(scriptFile) ? notesKeys(parseScript(scriptFile).notes) : {};
+const sendLine = ncfg.format?.paradox ? N.send ?? "" : "";
 
 const norm = (t) => t.toLowerCase().replace(/[‘’]/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, " ").split(/\s+/).filter(Boolean)
   // tense changes do not make words fresh: "will snap" and "snaps" count as the same phrase
@@ -67,7 +73,7 @@ for (const [name, text] of Object.entries(parts)) {
   // the title lines ("<emoji> <Name> — <title> | The Lore Scroll", the bare title) carry the title, not the story
   const title = (meta.title ?? "").toLowerCase();
   const body = text.split("\n").filter((l) => !/^\s*["“]/.test(l) && !/^\s*#/.test(l) && !/ — /.test(l)
-    && !(title && l.trim().toLowerCase() === title)).join("\n");
+    && !(title && l.trim().toLowerCase() === title) && !(sendLine && l.trim() === sendLine)).join("\n");
   const hits = [];
   for (const sentence of body.split(/(?<=[.!?:;])\s+|\n+/)) {
     if (/^\s*["“]/.test(sentence)) continue; // a quote set into a sentence ("in her own words: "...")
@@ -81,7 +87,6 @@ for (const [name, text] of Object.entries(parts)) {
   } else console.log(`OK    ${name}: no ${RUN}-word run from the script`);
 }
 // ---------- niche kit rules ----------
-const ncfg = (() => { try { return JSON.parse(readFileSync(join(ROOT, "niches", meta.niche, "config.json"), "utf8")); } catch { return {}; } })();
 const PUB = ncfg.publish ?? {};
 const low = (s) => String(s).toLowerCase().replace(/[‘’]/g, "'");
 if (PUB.titleMustInclude?.length) {
@@ -98,10 +103,13 @@ if (PUB.titleMustInclude?.length) {
         const names = first ? first.replace(/^[-*]\s*/, "").split(":")[0].replace(/\([^)]*\)/g, "").split("/").map((x) => x.trim()).filter(Boolean) : [];
         if (!names.length) missing.push("the main character (no ## Characters in the fact sheet)");
         else if (!names.some((nm) => low(ytTitle).includes(low(nm)))) missing.push(`the main character (${names.join(" or ")})`);
+      } else if (want === "{epic}") {
+        if (!N.epic) missing.push("the epic (no 'Epic:' line in the script's Notes)");
+        else if (!low(ytTitle).includes(low(N.epic))) missing.push(`the epic (${N.epic[0].toUpperCase() + N.epic.slice(1)})`);
       } else if (!low(ytTitle).includes(low(want))) missing.push(`"${want}"`);
     }
     if (missing.length) { bad++; console.log(`ERROR YouTube title "${ytTitle}" lacks ${missing.join(" and ")} (niche config publish.titleMustInclude: searchable titles)`); }
-    else console.log(`OK    YouTube title: has ${PUB.titleMustInclude.map((w) => (w === "{mainCharacter}" ? "the main character" : `"${w}"`)).join(" and ")}`);
+    else console.log(`OK    YouTube title: has ${PUB.titleMustInclude.map((w) => (w === "{mainCharacter}" ? "the main character" : w === "{epic}" ? "the epic" : `"${w}"`)).join(" and ")}`);
   }
 }
 if (PUB.seriesLine) {
@@ -117,6 +125,14 @@ if (PUB.seriesLine) {
     const r = tail(text, extra);
     if (r === "ok") console.log(`OK    ${name}: closes with the series line`);
     else { bad++; console.log(`ERROR ${name}: ${r === "missing" ? "the series line is missing" : "the series line is not the closing line"}; put "${PUB.seriesLine}" on its own line ${where} (niche config publish.seriesLine)`); }
+  }
+}
+if (ncfg.format?.paradox) {
+  const pinned = kit.match(/\nPINNED COMMENT\b[^\n]*\n+((?:[^\n]+\n?)+)/)?.[1] ?? "";
+  if (!sendLine) { bad++; console.log("ERROR send line: the script's Notes have no 'Send:' line"); }
+  else for (const [name, text] of [["Instagram caption", parts["Instagram caption"]], ["pinned comment", pinned]]) {
+    if ((text ?? "").split("\n").some((l) => l.trim() === sendLine)) console.log(`OK    ${name}: has the send line`);
+    else { bad++; console.log(`ERROR ${name}: the send line is missing; put "${sendLine}" on its own line, word for word`); }
   }
 }
 if (PUB.story) { // rap reels (owner, 2026-12-29; docs/prd-cinematic-niche.md L16)

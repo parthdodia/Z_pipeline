@@ -40,6 +40,8 @@
 //   node ui/tools/studio-tool.mjs measure-script <slug>
 //       Speak the script's current ## Narration on a temporary copy of the storyboard (make_voice.py --measure)
 //       and print its length against the video's cap. Writes nothing in the project (Suggest trims checks its cuts).
+//   node ui/tools/studio-tool.mjs run-number <niche> <slug>
+//       The Epic Paradox: the video's place in the run and its send mode (odd spoken, even caption). Set once, then only read.
 import { existsSync, mkdirSync, copyFileSync, writeFileSync, statSync, readFileSync, renameSync } from "node:fs";
 import { join, resolve, relative, isAbsolute, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -384,7 +386,15 @@ if (cmd === "save-image") {
     rmSync(out, { force: true });
     rmSync(tmp, { recursive: true, force: true });
   }
+} else if (cmd === "run-number") {
+  const [niche, slug] = rest;
+  if (!SLUG.test(niche ?? "") || !SLUG.test(slug ?? "")) die("run-number needs a niche and a slug");
+  if (!existsSync(join(ROOT, "niches", niche, "config.json"))) die(`no niche "${niche}"`);
+  if (![`${slug}.md`, `${slug}.sources.md`].some((f) => existsSync(join(ROOT, "ideas", niche, f)))) die(`no idea or fact sheet for "${slug}" in ${niche}`);
+  const { assignRun } = await import("../server/channel.mjs");
+  const r = assignRun(niche, slug);
+  console.log(r ? `Video ${r.run} of the run. Send mode: ${r.sendMode}` : `${niche} has no run numbers`);
 } else {
-  console.error("Usage:\n  node ui/tools/studio-tool.mjs measure-script <slug>\n  node ui/tools/studio-tool.mjs save-image <slug> <name.png> <https-url> [--character <name>]\n  node ui/tools/studio-tool.mjs copy-art <slug> <file> [...]\n  node ui/tools/studio-tool.mjs name-items <character> <cut-vN> 01=<item-id> [...]\n  node ui/tools/studio-tool.mjs wait <seconds>\n  node ui/tools/studio-tool.mjs file-info <art/.../image.png>\n  node ui/tools/studio-tool.mjs upload <signed-url> <art/.../image.png> [...]\n  node ui/tools/studio-tool.mjs save-images <slug> <name.png>=<https-url> [...]\n  node ui/tools/studio-tool.mjs kit-cards <slug> [<plan id> ...]");
+  console.error("Usage:\n  node ui/tools/studio-tool.mjs run-number <niche> <slug>\n  node ui/tools/studio-tool.mjs measure-script <slug>\n  node ui/tools/studio-tool.mjs save-image <slug> <name.png> <https-url> [--character <name>]\n  node ui/tools/studio-tool.mjs copy-art <slug> <file> [...]\n  node ui/tools/studio-tool.mjs name-items <character> <cut-vN> 01=<item-id> [...]\n  node ui/tools/studio-tool.mjs wait <seconds>\n  node ui/tools/studio-tool.mjs file-info <art/.../image.png>\n  node ui/tools/studio-tool.mjs upload <signed-url> <art/.../image.png> [...]\n  node ui/tools/studio-tool.mjs save-images <slug> <name.png>=<https-url> [...]\n  node ui/tools/studio-tool.mjs kit-cards <slug> [<plan id> ...]");
   process.exit(1);
 }

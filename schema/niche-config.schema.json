@@ -492,6 +492,26 @@
             }
           }
         },
+        "paradox": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["paragraphs"],
+          "description": "The Epic Paradox script rules (owner, 2027-01-01; docs/prd-hindu-epics-single-niche.md 7; scripts/paradox.mjs), on top of retention: Notes lines Epic, Hook type, Carry, Send to, Send and Send mode; a hook that is a statement naming a figure from the fact sheet; paragraphs = fewest and most. folkTales: words that mark a tale Vyasa or Valmiki doesn't tell, and the on-screen label it needs. verdictPhrases only warn.",
+          "properties": {
+            "paragraphs": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2 },
+            "folkTales": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["match", "label"],
+                "properties": {
+                  "match": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+                  "label": { "enum": ["TRADITION, NOT VYASA", "TRADITION, NOT VALMIKI"] }
+                }
+              }
+            },
+            "verdictPhrases": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
         "retention": {
           "type": "object",
           "additionalProperties": false,
@@ -639,7 +659,7 @@
             "type": "string",
             "minLength": 1
           },
-          "description": "Searchable titles (owner, 2026-12-19; docs/prd-mahabharata-niche.md E1; mahabharata): words the YouTube title must contain, checked by scripts/publish/check_kit.mjs. \"{mainCharacter}\" stands for the video's main character: the first character the fact sheet's characters section names."
+          "description": "Searchable titles (owner, 2026-12-19; docs/prd-mahabharata-niche.md E1; mahabharata): words the YouTube title must contain, checked by scripts/publish/check_kit.mjs. \"{mainCharacter}\" stands for the video's main character: the first character the fact sheet's characters section names; \"{epic}\" for the epic in the script's Notes."
         },
         "seriesLine": {
           "type": "string",

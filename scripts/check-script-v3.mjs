@@ -7,9 +7,10 @@
 // the punch of the hook and whether the loop really closes are the owner's call at the script gate.
 // Niches with format.style "story" (owner, 2026-12-10) skip the beats: see the story branch below.
 // Exit 1 on errors.
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseScript, loadNiche, words, wordCount, sentences, estimateSeconds, bookendSeconds, findPhrases, hasClaim, report, dossierPathFor, parseDossier, citedIds, normalizeForQuote, fixQuotes, videoFormat, retentionOf, notesKeys, containsLine, hookTextProblems, pastTenseShare } from "./lib.mjs";
+import { paradoxProblems } from "./paradox.mjs";
 
 const file = process.argv[2];
 if (!file || !existsSync(resolve(file))) { console.error("Usage: node scripts/check-script.mjs <ideas/<niche>/<slug>.script.md>"); process.exit(1); }
@@ -56,7 +57,7 @@ else if (F.style === "story") {
   // 1. paragraphs = scenes
   if (P.length > maxScenes)
     errors.push(`the story has ${P.length} paragraphs; each paragraph is one scene and one painting, at most ${maxScenes} (join some, with a blank line between paragraphs)`);
-  if (P.length < 5) warnings.push(`${P.length} paragraph(s): each paragraph is one scene and one painting; a story usually needs 6-${maxScenes} so the picture keeps changing`);
+  if (P.length < 5 && !F.paradox) warnings.push(`${P.length} paragraph(s): each paragraph is one scene and one painting; a story usually needs 6-${maxScenes} so the picture keeps changing`);
   // 2. length
   if (F.wordsMin && total < F.wordsMin) errors.push(`${total} words; the format needs at least ${F.wordsMin}`);
   if (F.wordsMax && total > F.wordsMax) errors.push(`${total} words; the format allows at most ${F.wordsMax}`);
@@ -96,7 +97,13 @@ else if (F.style === "story") {
     if (!N.reversal) errors.push(`no 'Reversal: ¶N' line in '## Notes': name the paragraph where the story turns a second time${N.long ? " (the long cut needs one)" : ""}`);
     else if (!N.reversalAt || N.reversalAt < 2 || N.reversalAt > P.length) errors.push(`'Reversal: ${N.reversal}' does not name a paragraph from 2 to ${P.length}`);
     else if (N.reversalAt > maxAt) errors.push(`the reversal is in paragraph ${N.reversalAt} of ${P.length}; it must come by paragraph ${maxAt} (about 30 seconds), or the middle sags`);
-    if (!N.send) errors.push(`no 'Send: "..."' line in '## Notes': one line in the last two paragraphs a viewer would send to a friend (a debate or identity line, never a call to action)`);
+    // The Epic Paradox (config format.paradox) has its own send line rules, and a carry line (scripts/paradox.mjs)
+    if (F.paradox) {
+      let assigned = null;
+      try { assigned = JSON.parse(readFileSync(resolve(file).replace(/\.script\.md$/, ".status.json"), "utf8")).paradox ?? null; } catch { /* no status file: nothing assigned */ }
+      const r = paradoxProblems({ P, N, notes: s.notes, hook, characters: dossier?.characters ?? null, cfg: F.paradox, assigned });
+      errors.push(...r.errors); warnings.push(...r.warnings);
+    } else if (!N.send) errors.push(`no 'Send: "..."' line in '## Notes': one line in the last two paragraphs a viewer would send to a friend (a debate or identity line, never a call to action)`);
     else if (!containsLine(P.slice(-2).join(" "), N.send)) errors.push(`the Send line "${N.send.slice(0, 50)}" is not in the last two paragraphs (word for word)`);
     if (!N.loop) errors.push(`no 'Loop: "<last words>" → "<first words>"' line in '## Notes': every new video loops`);
     for (const p of hookTextProblems(s.screenHook, { spokenHook: hook, title: s.title }))

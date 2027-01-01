@@ -75,7 +75,12 @@ it, so it holds only what the sources say. It has **no gate**: the owner may rea
      Chernobog / Belobog): every line labelled Attested, Later source or Reconstruction, and cited.
    - Anything you could not verify is left out. Never copy long passages of a modern translation.
    - Characters: only what the text states; everything else is listed as not stated.
-   - **The verse** (only when `niches/$0/niche.md` asks for it, as the ramayan niche does): add this
+   - **The Epic Paradox** (niche `hindu-epics`): the fact sheet must carry the **reason the text gives** as its own story
+     line, with the passage where it is said. If no passage states it, say so plainly in your message: the topic fails its
+     own test and the owner decides. The **main character comes first** under Characters, spelled as viewers know the name
+     (Eklavya, with the text's Ekalavya in brackets): the script's hook and the YouTube title are checked against these
+     names. A folk tale or later telling is a `Later source` line, never mixed into the epic's own story lines.
+   - **The verse** (only when `niches/$0/niche.md` asks for it, as the ramayan niche does, and `hindu-epics` for its Ramayana videos only): add this
      section after "The quote" (the verse is usually also the quote):
      ```
      ## The verse

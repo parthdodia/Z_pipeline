@@ -218,7 +218,7 @@ export function lengthInfo(n, slug, speedOverride = null) {
 export function trimMessage(L) {
   return [
     `The measured voice runs ${L.seconds.toFixed(1)} s; this video's cap is ${L.cap} s (${L.long ? "the long cut" : `target ${L.target} s`}). Cut about ${L.trimWords} words from ## Narration.`,
-    "Cut repeats, footnotes and answers with no new question after them first. Keep the hook (first sentence), the Re-hook in paragraph 2, the reversal, the Send line and the loop line word for word, and keep their Notes lines true; keep the Screen hook.",
+    "Cut repeats, footnotes and answers with no new question after them first. Keep the hook (first sentence), the Re-hook in paragraph 2, the reversal, the Carry line (when the Notes have one), the Send line and the loop line word for word, and keep their Notes lines true; keep the Screen hook.",
     "Write only from the fact sheet, change no facts, and keep one paragraph per scene, the same number of paragraphs as now, so the owner can use Update the words instead of remaking the scene plan. Prefer tightening a sentence to dropping a beat.",
     `Update the ## Sources lines (and Notes) that quote a changed sentence. Set ## Status to draft and run check-script until it passes. Then measure it: node ui/tools/studio-tool.mjs measure-script ${L.slug} (it speaks the new narration with the real voice and pauses). If it is still over the cap, cut more and measure again; aim for the target, but never cut a beat to reach it. Stop at gate 1.`,
     "In your Summary give the measured length before and after, then a table with one row per changed paragraph (old words | new words | words saved), and anything the cuts lost (a detail, an image) so the owner can choose.",
