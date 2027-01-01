@@ -92,7 +92,7 @@ export interface Card {
   /** made before v3.0: keeps the rules it was made under (owner, 2026-12-08) */
   legacy?: boolean;
 }
-export interface BacklogCard { line: number; group: string; topic: string; everyoneKnows: string; reason: string; source: string; hook: string; myth: string; watch: string; started: string | null; niche?: string }
+export interface BacklogCard { line: number; group: string; topic: string; everyoneKnows: string; reason: string; source: string; hook: string; myth: string; watch: string; epic: string; hookType: string; started: string | null; niche?: string }
 export interface Job {
   id: string; command: string; args: any; label: string; lane: string; niche: string | null; slug: string | null;
   state: "queued" | "running" | "ok" | "failed" | "cancelled"; createdAt: string; startedAt: string | null; endedAt: string | null;
@@ -111,7 +111,9 @@ export interface Credits {
   checking?: boolean; error?: string | null; errorAt?: string | null;
 }
 export interface Meta {
-  niches: { name: string; color: string; painted: boolean }[];
+  /** the one niche new videos go to; the others are older formats (archived) */
+  channel: string;
+  niches: { name: string; color: string; painted: boolean; archived: boolean }[];
   columns: { key: string; label: string }[];
   stages: { key: string; label: string; column: string; gate?: string }[];
   gates?: { key: string; label: string; stages: string[] }[];

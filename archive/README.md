@@ -44,6 +44,9 @@ music; the "Needed to render" column below describes the old folders.
 **To use one again,** move its folder back to `renderer/public/assets/<name>/`. After a video is
 uploaded, its own folder can be moved here the same way (its final stays in `FinalCut/`).
 
+## skills/ (2027-01-01)
+`new-niche/`: the retired `/new-niche` skill. One channel, no new niches (`docs/prd-hindu-epics-single-niche.md`).
+
 ## discarded/ (owner, 2026-11-30)
 Videos taken off the board with Studio's **Discard** button: `discarded/<niche>/<slug>-<time>/` holds every file the
 video had, at the same relative paths, and `manifest.json` lists them. To restore one, move each listed file or

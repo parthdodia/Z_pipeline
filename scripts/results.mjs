@@ -11,6 +11,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 export const PLATFORMS = ["youtube", "instagram"];
 export const WINDOWS = ["48h", "7d"];
+/** A third, optional reading (docs/prd-hindu-epics-single-niche.md 9.1): an older video's numbers as they stand on its
+ * own date, to compare the new format with. Written only when the owner enters it; never judged against the pass bar. */
+export const BASELINE = "baseline";
 /** field: [what it is, lowest, highest, whole number] */
 export const FIELDS = {
   views: ["views", 0, Infinity, true],
@@ -22,7 +25,7 @@ export const FIELDS = {
   follows: ["follows or subscribers gained", -Infinity, Infinity, true],
 };
 export const resultsRel = (n, slug) => `ideas/${n}/${slug}.results.json`;
-const emptyWindow = () => ({ date: null, ...Object.fromEntries(Object.keys(FIELDS).map((k) => [k, null])) });
+export const emptyWindow = () => ({ date: null, ...Object.fromEntries(Object.keys(FIELDS).map((k) => [k, null])) });
 
 /** An empty record with what the status file knows: the upload date and the links. */
 export const emptyRecord = (n, slug, uploaded) => ({
@@ -30,13 +33,22 @@ export const emptyRecord = (n, slug, uploaded) => ({
   platforms: Object.fromEntries(PLATFORMS.map((p) => [p, { url: uploaded?.[p] ?? null, ...Object.fromEntries(WINDOWS.map((w) => [w, emptyWindow()])) }])),
 });
 
+/** Likes per 100 views, calculated, never typed; null without both numbers. */
+export const likeRatePct = (x) => (x?.likes != null && x.views > 0 ? Math.round((x.likes / x.views) * 1000) / 10 : null);
+
+/** One reading against the pass bar (config publish.passBar): all three are needed, and a missing number is never a fail. */
+export function judge(x, bar) {
+  if (x?.skipRatePct == null || x.avgWatchSec == null || x.shares == null) return "no data";
+  return x.skipRatePct < bar.skipRatePctBelow && x.avgWatchSec >= bar.minAvgWatchSec && x.shares >= bar.minShares ? "pass" : "fail";
+}
+
 /** What is wrong with a record, as sentences; [] when it is right. */
 export function recordProblems(r) {
   const out = [];
   for (const p of Object.keys(r?.platforms ?? {})) if (!PLATFORMS.includes(p)) out.push(`unknown platform ${p}`);
   for (const p of PLATFORMS) {
     if (!r?.platforms?.[p]) { out.push(`${p} is missing`); continue; }
-    for (const w of WINDOWS) {
+    for (const w of r.platforms[p][BASELINE] === undefined ? WINDOWS : [...WINDOWS, BASELINE]) {
       const x = r.platforms[p][w];
       if (!x || typeof x !== "object") { out.push(`${p} ${w} is missing`); continue; }
       for (const k of Object.keys(x)) if (k !== "date" && !FIELDS[k]) out.push(`${p} ${w}: unknown field ${k}`);

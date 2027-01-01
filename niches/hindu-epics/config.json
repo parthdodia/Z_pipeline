@@ -129,6 +129,7 @@
     ]
   },
   "publish": {
+    "passBar": { "platform": "instagram", "window": "48h", "skipRatePctBelow": 40, "minAvgWatchSec": 18, "minShares": 2, "failsInARow": 2, "sequelViews": 1000, "sequelHours": 72, "reviewAt": [10, 30] },
     "titleMustInclude": [
       "{mainCharacter}"
     ],

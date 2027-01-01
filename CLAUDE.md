@@ -17,7 +17,10 @@ This project turns a niche description into finished vertical shorts. Everything
   quick transitions, camera moves, locations, ElevenLabs voice and music) and differs where its own files say so: a
   **carry line** and a **send line** for one kind of person (spoken in half the videos), 7-9 paragraphs, sparse sound
   effects, no source on screen except the folk-tale label.
-- Build status (phases B-D) is in PRD section 11; the 30-video run waits for phase D. No new niches.
+- **Studio:** no niche choice. New ideas and "Get more ideas" are refused in a closed niche, and a video name used in any
+  niche, or by a discarded video, is refused (`ui/server/channel.mjs`). Uploaded shows the results table, judged by
+  `publish.passBar`; the owner enters the numbers, and only the owner retires a hook type (`ideas/hindu-epics/channel.json`).
+- Build status (phases C-D) is in PRD section 11; the 30-video run waits for phase D. No new niches.
 - Before and after any pipeline change: `node experiments/hindu-epics-baseline/checks.mjs compare`.
 
 ## Scope: personal project, not Covenant House
@@ -34,6 +37,12 @@ This project turns a niche description into finished vertical shorts. Everything
     `scripts/voice/make_voice.py`).
 - Git: set the author with a local `git config user.name/user.email` using a personal identity the owner provides,
   never a CHI email. Do not push to the CovenantHouseInternational GitHub org or any CHI remote.
+- **GitHub account: always `parthdodia`, for every GitHub operation in this project** (owner, 2027-01-01), never `pdodia98`
+  or `developer-CHI`. Git gets its GitHub sign-in from `gh`, whose active account on this PC may be another one, so give
+  each `git push`/`fetch`/`pull` and `gh` command the right account for that command only, in Git Bash:
+  `GH_TOKEN="$(gh auth token --user parthdodia)" git push`. Never print the token or switch the PC's active account. The
+  local setting `credential.https://github.com.username` is `parthdodia`, so a command without it fails instead of using
+  the wrong account.
 - Project notes and status live in `docs/`.
 
 ## Workflow: pipeline v3.0 + v3.1 (five gates; everything else runs without asking)
@@ -164,7 +173,7 @@ first and then the rap on that beat (owner, 2026-12-29), one of each (another on
 and the rap starts under its last words. The outcome and every change of clothes or armour are always shown. Code: `scripts/cinematic/`
 (`rap_take.py` checks the lyrics and times the shots), `ui/server/cinematic.mjs`, `cinematicRuns.mjs`. The rules on takes,
 joins, holds, voice, captions, labels and retention do not apply to it; facts, battle dress, credits, gates and "never invent"
-do. Studio only: no `/draft`, `/storyboard`, `/art` or `/produce`. Settings > Niches describes every niche from its own files
+do. Studio only: no `/draft`, `/storyboard`, `/art` or `/produce`. Settings > Channel describes the channel and every older niche from its own files
 (`ui/server/nicheGuide.mjs`).
 
 ## Files

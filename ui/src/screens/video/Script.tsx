@@ -7,6 +7,7 @@ import { CheckLines, JobInline, nextCls } from "../../components/ui";
 import { ClaudeRun, RequestChanges } from "../../components/claude";
 import { useGate, type TabProps } from "../Video";
 import { NamesSection } from "./Names";
+import { HookTypeWarning } from "../../components/runResults";
 import { ScriptTabLegacy } from "./ScriptLegacy";
 
 const SECTIONS: { key: string; label: string; raw: (s: any) => string }[] = [
@@ -98,6 +99,7 @@ function ScriptTabV3({ v, reload, niche, slug }: TabProps) {
   const ed = (k: string) => editing === k && <SectionEditor path={s.path} section={k} initial={SECTIONS.find((x) => x.key === k)!.raw(s)} onDone={() => { setEditing(null); reload(); }} />;
   return (
     <div className="col">
+    {v.facts?.hookType && !v.status?.uploaded && <HookTypeWarning type={v.facts.hookType} />}
     {v.dossier?.factSheet && <FactFlags text={v.dossier.text ?? ""} />}
     <div className="grid2" style={{ gridTemplateColumns: "1.4fr 1fr" }}>
       <div className="col">

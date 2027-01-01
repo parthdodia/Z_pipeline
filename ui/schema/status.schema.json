@@ -391,7 +391,7 @@
             "maximum": 100,
             "description": "YouTube Shorts 'viewed vs swiped away' (% viewed)."
           },
-          "window": { "enum": ["48h", "7d"], "description": "Which reading this is; it is also kept in <slug>.results.json (Muse review, 2026-12-29)." },
+          "window": { "enum": ["48h", "7d", "baseline"], "description": "Which reading this is (baseline: an older video's numbers to compare the new format with); it is also kept in <slug>.results.json (Muse review, 2026-12-29)." },
           "avgWatchSec": { "type": "number", "minimum": 0, "maximum": 600 },
           "skipRatePct": { "type": "number", "minimum": 0, "maximum": 100 },
           "shares": { "type": "integer", "minimum": 0 },
@@ -404,6 +404,18 @@
             "description": "The beat where viewers drop off most (from the retention graph); read by /draft."
           }
         }
+      }
+    },
+    "paradox": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the video is, for the results table (docs/prd-hindu-epics-single-niche.md 9.1): copied from the approved script at upload.",
+      "properties": {
+        "epic": { "enum": ["ramayana", "mahabharata"] },
+        "hookType": { "enum": ["paradox", "bodily", "family"] },
+        "sendTo": { "type": "string", "maxLength": 200 },
+        "sendMode": { "enum": ["spoken", "caption"] },
+        "run": { "type": "integer", "minimum": 1, "description": "Place in the 30-video run." }
       }
     },
     "claude": {

@@ -16,6 +16,7 @@ import {
 import { legacyView, videoFormat, takesOf, storyboardLabelProblems, LABEL_MAX } from "../../scripts/lib.mjs";
 import { evaluate, board, needsYouTotal, COLUMNS, STAGES, GATES, uploadedVideos, frozenAfterUpload } from "./board.mjs";
 import { slugsIn } from "./board.mjs";
+import { channel, nameCheck, videoFacts, epicMix, runResults, channelChoice } from "./channel.mjs";
 import {
   enqueue, listJobs, getJob, cancel, retry, dismiss, readLog, jobsFor, failedCount, lastRun, runningCount, musicPending,
 } from "./jobs.mjs";
@@ -136,6 +137,7 @@ function videoDetails(n, slug, live = false) {
   };
   return {
     ...v,
+    facts: videoFacts(n, slug),
     nicheInfo: { name: n, painted: info.painted, color: info.color, visualTypes: info.cfg?.format?.visualTypes ?? [],
       // one take (owner, 2026-12-12; every niche from 2026-12-15): transitions, snaps and punch-ins are shown and
       // editable; a video made before its niche switched keeps drift (format.videoLimits[slug].camera)
@@ -332,7 +334,7 @@ function library(n) {
     niches: listNiches().map((x) => {
       const i = niche(x);
       return {
-        name: x, error: i.error, color: i.color,
+        name: x, error: i.error, color: i.color, archived: !!i.cfg?.archived,
         files: ["config.json", "niche.md", "style-sheet.md", "script-guide.md"].filter((f) => exists(`niches/${x}/${f}`)).map((f) => `niches/${x}/${f}`),
         music: i.cfg?.music ?? null,
       };
@@ -396,12 +398,13 @@ export async function handleApi(req, res, url, port) {
     if (a === "ping") return json(res, 200, { app: "pipeline-studio" });
     if (a === "events") return subscribe(req, res);
     if (a === "meta") return json(res, 200, {
-      niches: listNiches().map((n) => ({ name: n, color: niche(n).color, painted: niche(n).painted })),
+      channel: channel(),
+      niches: listNiches().map((n) => ({ name: n, color: niche(n).color, painted: niche(n).painted, archived: !!niche(n).cfg?.archived })),
       columns: COLUMNS, stages: STAGES, gates: GATES, settings: getSettings(), credits: getCredits(),
       needsYou: needsNow(), running: runningCount(),
     });
     if (a === "board") {
-      const n = q.get("niche") || "lore";
+      const n = q.get("niche") || channel();
       // "all": every niche on one board (owner, 2026-12-11); backlog cards then carry their niche
       if (n !== "all" && !listNiches().includes(n)) throw new HttpError(404, "no such niche");
       const names = n === "all" ? listNiches() : [n];
@@ -415,7 +418,7 @@ export async function handleApi(req, res, url, port) {
           const rules = r ? { at: r.endedAt, errors: r.results?.error?.length ?? 0, warns: r.results?.warn?.length ?? 0, id: r.id } : null;
           return { ...c, budget: { spent: spentOn(c.slug), cap: c.legacy ? null : cap }, rules };
         }));
-        backlogCards.push(...backlog(x).cards.map((c) => ({ ...c, niche: x })));
+        if (!niche(x).cfg?.archived) backlogCards.push(...backlog(x).cards.map((c) => ({ ...c, niche: x })));
       }
       return json(res, 200, { niche: n, cards, backlog: backlogCards, needsYou: needsNow(), running: runningCount() });
     }
@@ -424,20 +427,23 @@ export async function handleApi(req, res, url, port) {
     if (a === "backlog" && b) {
       if (!listNiches().includes(b)) throw new HttpError(404, "no such niche");
       // title (first heading), topic, series episode and whether work has begun, for the "Create next" list
+      const rows = backlog(b).cards;
       const ideas = slugsIn(b).filter((s) => exists(ideaRel(b, s))).map((s) => {
         const text = readText(ideaRel(b, s));
         const line = (re) => text.match(re)?.[1]?.trim() ?? null;
         const ep = line(/^-\s*Series:.*?\bepisode\s+(\d+)/im);
         const rank = line(/^-\s*Rank:\s*(\d+)/im);
         return {
-          slug: s, path: ideaRel(b, s), text, hasScript: exists(scriptRel(b, s)) || exists(shotsRel(b, s)), hasSources: exists(dossierRel(b, s)),
+          slug: s, path: ideaRel(b, s), text, ...(({ epic, hookType }) => ({ epic, hookType }))(videoFacts(b, s, rows)), hasScript: exists(scriptRel(b, s)) || exists(shotsRel(b, s)), hasSources: exists(dossierRel(b, s)),
           title: line(/^#\s+(.+)$/m), topic: line(/^-\s*Topic:\s*(.+)$/im), episode: ep ? +ep : null, rank: rank ? +rank : null,
           archived: readJsonSafe(`ideas/${b}/${s}.status.json`)?.archived === true,
         };
       });
-      return json(res, 200, { ...backlog(b), worksheet: worksheet(b), ideas });
+      return json(res, 200, { ...backlog(b), worksheet: worksheet(b), ideas, mix: niche(b).cfg?.archived ? null : epicMix(b) });
     }
     if (a === "library" && b) return json(res, 200, library(b));
+    if (a === "name" && b) return json(res, 200, nameCheck(assertSlug(b)));
+    if (a === "run-results") return json(res, 200, runResults());
     if (a === "uploaded" && !b) return json(res, 200, { videos: uploadedVideos() });
     if (a === "youtube" && b && c) return json(res, 200, youtubePlan(b, c, ctx));
     if (a === "instagram" && b && c) return json(res, 200, instagramPlan(b, c, ctx));
@@ -452,6 +458,7 @@ export async function handleApi(req, res, url, port) {
   }
   if (method === "PUT" && a === "file") return json(res, 200, await saveFile(body, ctx));
   if (method === "POST") {
+    if (a === "channel") { const r = channelChoice(body); broadcast("files", { paths: [] }); return json(res, 200, r); }
     if (a === "ideas" && b) return json(res, 200, newIdea(b, body));
     if (a === "music" && b && c === "series") return json(res, 200, await setSeriesTune(b, body));
     if (a === "backlog" && b && c === "discard") return json(res, 200, discardBacklog(b, body));

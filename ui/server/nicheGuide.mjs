@@ -65,13 +65,13 @@ function cinematicSteps(cfg) {
 export function nicheGuide() {
   return listNiches().map((n) => {
     const { cfg, error, color } = niche(n);
-    if (!cfg) return { name: n, color, error };
+    if (!cfg) return { name: n, color, error, archived: false };
     const md = exists(`niches/${n}/niche.md`) ? readText(`niches/${n}/niche.md`) : "";
     const F = cfg.format, cine = isCinematic(cfg), R = retentionOf(F);
     const slugs = slugsIn(n), st = slugs.map((s) => loadStatus(n, s));
     const el = cfg.tts?.engine === "elevenlabs-take";
     return {
-      name: n, color, error: null, cinematic: cine,
+      name: n, color, error: null, archived: !!cfg.archived, cinematic: cine,
       what: under(md, /one-line description/i), audience: bullets(under(md, /audience/i)), pillars: bullets(under(md, /content pillars/i)),
       sources: cfg.accuracy?.acceptableSources ?? null,
       kind: cine ? (F.cinematic.track === "rap" ? "Rap reel" : "Wordless reel cut to music") : F.style === "story" ? "Narrated story" : "Narrated, 10 beats",

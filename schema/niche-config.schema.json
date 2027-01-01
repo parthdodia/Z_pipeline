@@ -580,6 +580,23 @@
       "additionalProperties": false,
       "description": "Upload kit options (owner, 2026-12-14; /publish). loreDescription false: no LORE DESCRIPTION box (the long whole-story retelling; Shorts viewers rarely open the description). instagramHook true: the Instagram caption opens on a one-line hook in fresh words (only that line shows before 'more'), then the title line.",
       "properties": {
+        "passBar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["platform", "window", "skipRatePctBelow", "minAvgWatchSec", "minShares", "failsInARow", "sequelViews", "sequelHours", "reviewAt"],
+          "description": "How an uploaded video is judged (owner, 2027-01-01; docs/prd-hindu-epics-single-niche.md 9.2): on this platform and reading, all three numbers must pass; a missing number is \"no data\". failsInARow: fails of one hook type before Studio warns. Over sequelViews views: a sequel within sequelHours. reviewAt: how many uploads open a review.",
+          "properties": {
+            "platform": { "enum": ["youtube", "instagram"] },
+            "window": { "enum": ["48h", "7d"] },
+            "skipRatePctBelow": { "type": "number", "minimum": 0, "maximum": 100 },
+            "minAvgWatchSec": { "type": "number", "minimum": 0 },
+            "minShares": { "type": "integer", "minimum": 0 },
+            "failsInARow": { "type": "integer", "minimum": 1 },
+            "sequelViews": { "type": "integer", "minimum": 1 },
+            "sequelHours": { "type": "integer", "minimum": 1 },
+            "reviewAt": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 1 }
+          }
+        },
         "loreDescription": {
           "type": "boolean"
         },

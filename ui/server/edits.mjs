@@ -13,8 +13,9 @@ import {
   DISCARDED_HEADING, sfxLibrary, lengthInfo,
 } from "./files.mjs";
 import { loadStatus, saveStatus, updateStatus, blank, event, now, statusRel } from "./status.mjs";
-import { emptyRecord, recordProblems, resultsRel, FIELDS, WINDOWS } from "../../scripts/results.mjs";
+import { emptyRecord, recordProblems, resultsRel, emptyWindow, FIELDS, WINDOWS, BASELINE } from "../../scripts/results.mjs";
 import { evaluate } from "./board.mjs";
+import { assertOpen, nameCheck, videoFacts, channel, EPICS, HOOK_TYPES } from "./channel.mjs";
 import * as boardMod from "./board.mjs";
 import { enqueue, runAndWait, musicPending } from "./jobs.mjs";
 import { isCine, cineGate, shotsRel } from "./cinematic.mjs";
@@ -1474,6 +1475,8 @@ export function markUploaded(n, slug, body, ctx) {
   if (!v.ok.kitOk) throw new HttpError(409, "Approve the kit first.");
   const st = v.status;
   st.uploaded = out;
+  // what the video is, kept with it for the results table (epic, hook type, send mode, run number)
+  if (n === channel()) st.paradox = Object.fromEntries(Object.entries({ ...videoFacts(n, slug), ...st.paradox }).filter(([, x]) => x != null));
   event(st, `marked uploaded ${date}`);
   // owner, 2026-12-17: an uploaded video keeps only its FinalCut folder and its art; the preview renders and the
   // renderer's asset copies go (they slow every render and fill the disk)
@@ -1652,13 +1655,13 @@ export function addResult(n, slug, body, ctx) {
   // 48 hours or 7 days (Muse review, 2026-12-29): the same reading also goes into <slug>.results.json
   const num = (x) => (x === undefined || x === null || x === "" ? null : Number(x));
   if (body?.window) {
-    if (!WINDOWS.includes(body.window)) throw new HttpError(400, `window: ${WINDOWS.join(" or ")}`);
+    if (![...WINDOWS, BASELINE].includes(body.window)) throw new HttpError(400, `window: ${WINDOWS.join(", ")} or ${BASELINE}`);
     r.window = body.window;
     for (const k of ["avgWatchSec", "skipRatePct", "shares", "saves", "follows"]) if (num(body[k]) !== null) r[k] = num(body[k]);
     if (r.skipRatePct === undefined && r.viewedVsSwipedPct !== undefined) r.skipRatePct = Math.round((100 - r.viewedVsSwipedPct) * 10) / 10;
     if (r.follows === undefined && r.subsGained !== undefined) r.follows = r.subsGained;
     syncRecord(n, slug, st.uploaded, (rec) => {
-      const slot = rec.platforms[platform][r.window];
+      const slot = (rec.platforms[platform][r.window] ??= emptyWindow());
       slot.date = date;
       for (const k of Object.keys(FIELDS)) if (r[k] !== undefined) slot[k] = r[k];
     });
@@ -1708,14 +1711,20 @@ export function discardBacklog(n, body) {
 // ---------- new idea / start from backlog ----------
 export function newIdea(n, body) {
   nicheOk(n);
+  assertOpen(n);
   const slug = assertSlug(String(body?.slug ?? ""));
   const rel = ideaRel(n, slug);
-  if (exists(rel) || exists(scriptRel(n, slug)) || exists(statusRel(n, slug))) throw new HttpError(409, `${slug} already exists in ${n}`);
+  // names are unique across every niche, discarded videos included: art, storyboards and finals are stored by name alone
+  const name = nameCheck(slug);
+  if (name.taken) throw new HttpError(409, `The name ${slug} is already used by ${name.taken}. Free: ${name.suggest}`);
   const one = (k, max = 500) => text(String(body?.[k] ?? ""), max).replace(/\s+/g, " ").trim();
   const topic = one("topic"), forWho = one("for"), point = one("point");
   if (!topic) throw new HttpError(400, "topic is required");
   const ws = text(String(body?.worksheet ?? ""), 20000).replace(/\s+$/, "");
-  const md = `- Topic: ${topic}\n- For: ${forWho}\n- One point: ${point}\n${ws ? `\n## Worksheet\n${ws}\n` : ""}`;
+  const pickOne = (k, allowed) => { const v = one(k).toLowerCase(); if (v && !allowed.includes(v)) throw new HttpError(400, `${k}: ${allowed.join(" or ")}`); return v; };
+  const epic = pickOne("epic", EPICS), hookType = pickOne("hookType", HOOK_TYPES);
+  if (!epic) throw new HttpError(400, "epic is required: ramayana or mahabharata");
+  const md = `- Topic: ${topic}\n- For: ${forWho}\n- One point: ${point}\n- Epic: ${epic}\n${hookType ? `- Hook type: ${hookType}\n` : ""}${ws ? `\n## Worksheet\n${ws}\n` : ""}`;
   // Check the backlog row before writing anything.
   let fromBacklog = null, backlogEdit = null;
   if (body?.backlogLine !== undefined && body?.backlogLine !== null) {

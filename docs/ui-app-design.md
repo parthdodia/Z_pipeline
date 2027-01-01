@@ -64,7 +64,7 @@ speed. Their Needs-you items are grouped as "Older videos"; the Week view's gate
 | First build session | **Dashboard + actions** (phases 1 and 2); Claude stages (phase 3) next |
 | Launch | **Double-click** `start-studio.bat` in the project root: starts the server, opens the browser |
 | Look | **Clean studio dark**: neutral dark, sans-serif, gold only as the accent |
-| Niches | **All niches, lore first**: niche switcher, lore default |
+| Niches (replaced 2027-01-01: one channel, no switcher; `docs/prd-hindu-epics-single-niche.md` 10) | **All niches, lore first**: niche switcher, lore default |
 | Editing | **Edit everything** (with the safety rules in §6) |
 | Alerts | **In-app badge + chime** and **Windows notification** |
 | Access | **This PC only** (127.0.0.1), no login |

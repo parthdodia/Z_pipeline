@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { post, type BacklogCard } from "../api";
+import { api, post, type BacklogCard } from "../api";
 import { useData, useLive } from "../live";
 import { FileEditor, Modal } from "../components/ui";
 import { ClaudeJobView } from "../components/claude";
 
-interface BacklogData { path: string | null; cards: BacklogCard[]; groups: string[]; worksheet: string | null; ideas: IdeaFile[] }
-interface IdeaFile { slug: string; path: string; text: string; hasScript: boolean; hasSources: boolean; title: string | null; topic: string | null; episode: number | null; rank: number | null; archived: boolean }
+interface BacklogData { path: string | null; cards: BacklogCard[]; groups: string[]; worksheet: string | null; ideas: IdeaFile[]; mix: { ramayana: number; mahabharata: number; next: string } | null }
+const EPICS = ["ramayana", "mahabharata"], HOOK_TYPES = ["paradox", "bodily", "family"];
+const cap = (x?: string | null) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : "");
+interface IdeaFile { slug: string; path: string; text: string; hasScript: boolean; hasSources: boolean; title: string | null; topic: string | null; episode: number | null; rank: number | null; archived: boolean; epic: string | null; hookType: string | null }
 
 /**
  * Discard a backlog idea (not started yet): the row leaves the backlog and its topic goes on the
@@ -78,20 +80,33 @@ function StartForm({ niche, card, worksheet, onClose }: { niche: string; card: B
   const nav = useNavigate();
   const [f, setF] = useState({
     slug: card ? slugify(card.topic) : "", topic: card ? [card.topic, card.reason && `: ${card.reason}`].filter(Boolean).join("") : "",
-    for: "", point: "", worksheet: prefill(worksheet ?? "", card),
+    for: "", point: "", epic: card?.epic ?? "", hookType: card?.hookType ?? "", worksheet: prefill(worksheet ?? "", card),
   });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const ok = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(f.slug) && f.topic.trim();
+  const slugOk = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(f.slug);
+  // names are unique across every video ever made here (the server refuses a used one): say so while typing
+  const [name, setName] = useState<{ slug: string; taken: string | null; suggest: string } | null>(null);
+  useEffect(() => {
+    if (!slugOk) { setName(null); return; }
+    let live = true;
+    const t = setTimeout(() => api<any>(`/name/${f.slug}`).then((r) => live && setName(r)).catch(() => {}), 250);
+    return () => { live = false; clearTimeout(t); };
+  }, [f.slug, slugOk]);
+  const taken = name?.slug === f.slug ? name.taken : null;
+  const ok = slugOk && !taken && f.topic.trim() && f.epic;
   return (
     <Modal title={card ? `Start this video: ${card.topic}` : "New idea"} onClose={onClose}>
       <div className="col">
         {card && <div className="callout small">Backlog row: everyone knows “{card.everyoneKnows}”. Source to open: {card.source || "–"}. Nothing in the backlog is verified; /draft checks it against the source.</div>}
         <div className="row">
-          <label className="field" style={{ flex: 1 }}>Slug (file name)<input value={f.slug} onChange={(e) => setF({ ...f, slug: e.target.value })} placeholder="pandora-jar" /></label>
+          <label className="field" style={{ flex: 1 }}>Slug (file name)<input value={f.slug} onChange={(e) => setF({ ...f, slug: e.target.value })} placeholder="shiva-bow-test" /></label>
+          <label className="field">Epic<select value={f.epic} onChange={(e) => setF({ ...f, epic: e.target.value })}><option value="">Choose</option>{EPICS.map((x) => <option key={x} value={x}>{cap(x)}</option>)}</select></label>
+          <label className="field">Hook type<select value={f.hookType} onChange={(e) => setF({ ...f, hookType: e.target.value })}><option value="">Decide at the script</option>{HOOK_TYPES.map((x) => <option key={x} value={x}>{cap(x)}</option>)}</select></label>
         </div>
+        {taken && <div className="callout stale small row">The name {f.slug} is already used by {taken}. <button className="small" onClick={() => setF({ ...f, slug: name!.suggest })}>Use {name!.suggest}</button></div>}
         <label className="field">Topic<input value={f.topic} onChange={(e) => setF({ ...f, topic: e.target.value })} /></label>
-        <label className="field">For (who is watching)<input value={f.for} onChange={(e) => setF({ ...f, for: e.target.value })} placeholder="mythology fans who know her only as the one who opened the box" /></label>
+        <label className="field">For (who is watching)<input value={f.for} onChange={(e) => setF({ ...f, for: e.target.value })} placeholder="people who know the scene but not the reason" /></label>
         <label className="field">One point to remember<input value={f.point} onChange={(e) => setF({ ...f, point: e.target.value })} /></label>
         <label className="field">Worksheet (from niches/{niche}/script-guide.md §11)<textarea rows={16} value={f.worksheet} onChange={(e) => setF({ ...f, worksheet: e.target.value })} /></label>
         {err && <div className="callout err">{err}</div>}
@@ -117,10 +132,10 @@ type NextRow = { key: string; title: string; desc: string; tag: string | null; i
 /**
  * The ideas not started yet, best first (owner, 2026-12-21): idea files with no fact sheet or script, by their
  * `- Rank: N` line, then their series episode (the posting order the owner set), then name; then the backlog's
- * open rows in the file's order. Create starts the fact sheet run for an idea file, or the start form for a
+ * open rows in the file's order. The epic the 2-to-1 mix asks for next comes first. Create starts the fact sheet run for an idea file, or the start form for a
  * backlog row.
  */
-function CreateNext({ niche, ideas, cards, onStart }: { niche: string; ideas: IdeaFile[]; cards: BacklogCard[]; onStart: (c: BacklogCard) => void }) {
+function CreateNext({ niche, ideas, cards, next, onStart }: { next: string | null; niche: string; ideas: IdeaFile[]; cards: BacklogCard[]; onStart: (c: BacklogCard) => void }) {
   const { run, meta, toast } = useLive();
   const nav = useNavigate();
   const claudeOn = meta?.settings.claudeRuns !== false;
@@ -128,10 +143,12 @@ function CreateNext({ niche, ideas, cards, onStart }: { niche: string; ideas: Id
   const rows: NextRow[] = [
     ...ideas.filter((i) => !i.hasSources && !i.hasScript && !i.archived)
       .sort((a, b) => (a.rank ?? big) - (b.rank ?? big) || (a.episode ?? big) - (b.episode ?? big) || a.slug.localeCompare(b.slug))
-      .map((i) => ({ key: i.slug, title: i.title ?? i.slug, desc: i.topic ?? '', tag: i.episode ? `Episode ${i.episode}` : 'Idea file', idea: i })),
+      .map((i) => ({ key: i.slug, title: i.title ?? i.slug, desc: i.topic ?? '', tag: [cap(i.epic), cap(i.hookType)].filter(Boolean).join(' · ') || 'Idea file', idea: i })),
     ...cards.filter((c) => !c.started)
-      .map((c) => ({ key: `b${c.line}`, title: c.topic, desc: c.reason || c.everyoneKnows || c.hook, tag: c.group, card: c })),
+      .map((c) => ({ key: `b${c.line}`, title: c.topic, desc: c.reason || c.everyoneKnows || c.hook, tag: [cap(c.epic), cap(c.hookType)].filter(Boolean).join(' · ') || c.group, card: c })),
   ];
+  const epicOf = (r: NextRow) => r.idea?.epic ?? r.card?.epic;
+  if (next) rows.sort((a, b) => Number(epicOf(b) === next) - Number(epicOf(a) === next));
   const create = async (r: NextRow) => {
     if (r.card) return onStart(r.card);
     const slug = r.idea!.slug;
@@ -195,10 +212,11 @@ export default function Ideas() {
   return (
     <div className="col" style={{ gap: 14 }}>
       <div className="row">
-        <h2 style={{ margin: 0 }}>Ideas: {niche}</h2>
+        <h2 style={{ margin: 0 }}>Ideas</h2>
+        {data.mix && <span className="small muted" title="Two Ramayana videos for each Mahabharata one, counted from videos with a fact sheet or a script. A hint: start any idea you like."><span className="badge needs">Next: {cap(data.mix.next)}</span> begun so far: {data.mix.ramayana} Ramayana, {data.mix.mahabharata} Mahabharata</span>}
         <button className="primary right" onClick={() => setForm({ card: null })}>New idea</button>
       </div>
-      <CreateNext niche={niche} ideas={data.ideas} cards={data.cards} onStart={(c) => setForm({ card: c })} />
+      <CreateNext niche={niche} next={data.mix?.next ?? null} ideas={data.ideas} cards={data.cards} onStart={(c) => setForm({ card: c })} />
       <div className="panel">
         <div className="panel-head"><h3>Idea files</h3></div>
         {!data.ideas.length && <div className="empty">No idea files yet.</div>}
@@ -217,7 +235,7 @@ export default function Ideas() {
           {data.path && !editBacklog && <button className="right" onClick={() => setEditBacklog(true)}>Edit backlog</button>}
         </div>
         {editBacklog && data.path && <BacklogEditor path={data.path} onDone={() => { setEditBacklog(false); reload(); }} />}
-        {!data.cards.length && <div className="empty">No backlog table for this niche (ideas/{niche}/backlog.md).</div>}
+        {!data.cards.length && <div className="empty">No backlog table yet (ideas/{niche}/backlog.md).</div>}
         {groups.map(([group, cards]) => (
           <div key={group} style={{ marginBottom: 14 }}>
             <div className="row" style={{ alignItems: "flex-start" }}>
@@ -228,7 +246,7 @@ export default function Ideas() {
             <div className="grid3">
               {cards.map((c) => (
                 <div key={c.line} className="mini-card col" style={{ gap: 4, opacity: c.started ? 0.55 : 1 }}>
-                  <div className="row"><strong>{c.topic}</strong>{c.myth && <span className="badge plain">{c.myth}</span>}<DiscardIdea niche={niche} card={c} onDone={reload} /></div>
+                  <div className="row"><strong>{c.topic}</strong>{c.epic ? <span className="badge plain">{cap(c.epic)}</span> : c.myth && <span className="badge plain">{c.myth}</span>}{c.hookType && <span className="badge plain">{cap(c.hookType)}</span>}<DiscardIdea niche={niche} card={c} onDone={reload} /></div>
                   {c.everyoneKnows && <div className="small"><span className="faint">Everyone knows:</span> {c.everyoneKnows}</div>}
                   {c.reason && <div className="small"><span className="faint">Reason (to verify):</span> {c.reason}</div>}
                   {c.source && <div className="small"><span className="faint">Source:</span> {c.source}</div>}

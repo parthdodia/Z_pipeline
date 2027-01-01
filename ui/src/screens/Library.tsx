@@ -61,7 +61,7 @@ function PronRow({ niche, word, entry, clips, shared = false }: { niche: string;
         <td><span className={`badge ${badge}`}>{entry.status}</span>
           {entry.from && <span className="badge plain" style={{ marginLeft: 4 }}>from {entry.from}</span>}
           {entry.differs?.length > 0 && <span className="badge needs" style={{ marginLeft: 4 }} title={entry.differs.map((d: any) => `${d.niche}: ${d.status === "as-written" ? "as written" : d.say}`).join("; ")}>
-            other niches differ</span>}</td>
+            older formats differ</span>}</td>
         <td style={{ whiteSpace: "nowrap", textAlign: "right" }}>
           <button className="small" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Close" : "Edit"}</button>{" "}
           {shared ? null : !ask
@@ -193,7 +193,7 @@ function LocationLibrary({ data, setZoom }: { data: any; setZoom: (z: Zoom) => v
   const list = libs.flatMap((l) => l.places.map((p: any) => media(p.path)));
   return (
     <div className="col">
-      <p className="small muted">Shared by every niche. A plan sets a painting at a place with <code>location: "&lt;mythology&gt;/&lt;id&gt;"</code>; the painting prompt reuses its description, and up to 3 paintings a video take the sheet itself as a reference.</p>
+      <p className="small muted">Shared by every video. A plan sets a painting at a place with <code>location: "&lt;mythology&gt;/&lt;id&gt;"</code>; the painting prompt reuses its description, and up to 3 paintings a video take the sheet itself as a reference.</p>
       {libs.map((l) => (
         <div key={l.mythology} className="panel">
           <div className="panel-head"><h3>{l.mythology}</h3><span className="small muted">{l.places.length}</span></div>
@@ -216,7 +216,7 @@ function LocationLibrary({ data, setZoom }: { data: any; setZoom: (z: Zoom) => v
 }
 
 const TABS = [
-  { key: "characters", label: "Characters" }, { key: "wardrobes", label: "Wardrobe library" }, { key: "locations", label: "Locations" }, { key: "niches", label: "Niches" }, { key: "music", label: "Music" },
+  { key: "characters", label: "Characters" }, { key: "wardrobes", label: "Wardrobe library" }, { key: "locations", label: "Locations" }, { key: "niches", label: "Channel files" }, { key: "music", label: "Music" },
   { key: "sources", label: "Sources" }, { key: "finalcut", label: "FinalCut index" }, { key: "pronunciations", label: "Pronunciations" }, { key: "tests", label: "Test renders" },
 ];
 
@@ -325,8 +325,8 @@ export default function Library() {
             if (!shared.length) return null;
             return (
               <>
-                <h4 style={{ marginTop: 16 }}>Shared from other niches ({shared.length})</h4>
-                <p className="small muted">Checked in another niche and used by this niche's voice as they are, so they are never looked up again. This niche's own entry always wins; otherwise an approved respelling beats "as written". Edit approves a respelling for this niche only.</p>
+                <h4 style={{ marginTop: 16 }}>From the older formats ({shared.length})</h4>
+                <p className="small muted">Checked for an older video and used by the voice as they are, so they are never looked up again. This niche's own entry always wins; otherwise an approved respelling beats "as written". Edit approves a respelling for this niche only.</p>
                 <table className="t">
                   <thead><tr><th>Word</th><th>Says</th><th>Status</th><th></th></tr></thead>
                   <tbody>{shared.map(([w, e]: [string, any]) => <PronRow key={w} niche={niche} word={w} entry={e} clips={[]} shared />)}</tbody>
@@ -382,9 +382,9 @@ function Niches({ data }: { data: any }) {
   return (
     <div className="grid2" style={{ gridTemplateColumns: "280px 1fr" }}>
       <div className="panel">
-        {data.niches.map((n: any) => (
-          <div key={n.name} style={{ marginBottom: 12 }}>
-            <div className="row"><span className="dot" style={{ background: n.color }} /><strong>{n.name}</strong>{n.error && <span className="badge fail">config error</span>}</div>
+        {[...data.niches].sort((a: any, b: any) => Number(a.archived) - Number(b.archived)).map((n: any) => (
+          <div key={n.name} style={{ marginBottom: 12, opacity: n.archived ? 0.6 : 1 }}>
+            <div className="row"><span className="dot" style={{ background: n.color }} /><strong>{n.name}</strong>{n.archived && <span className="badge plain">older format</span>}{n.error && <span className="badge fail">config error</span>}</div>
             {n.files.map((f: string) => (
               <div key={f}><button className={`small ghost ${open === f ? "primary" : ""}`} onClick={() => { setOpen(f); setEdit(false); }}>{f.split("/").pop()}</button></div>
             ))}

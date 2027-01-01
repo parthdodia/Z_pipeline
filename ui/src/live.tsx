@@ -1,4 +1,4 @@
-// Live state: SSE (files / job / alert / needs), jobs, niche + archive choice, toasts, chime.
+// Live state: SSE (files / job / alert / needs), jobs, archive choice, toasts, chime.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, post, lsGet, lsSet, type Job, type Meta, type NeedsYou } from "./api";
 
@@ -6,7 +6,8 @@ interface Toast { id: number; text: string; kind: "info" | "ok" | "err" }
 interface Live {
   meta: Meta | null;
   reloadMeta: () => void;
-  niche: string; setNiche: (n: string) => void;
+  /** the channel's niche: new videos go there (no choice any more; docs/prd-hindu-epics-single-niche.md) */
+  niche: string;
   archive: boolean; setArchive: (b: boolean) => void;
   filesVersion: number;
   jobs: Record<string, Job>;
@@ -41,7 +42,7 @@ function chime(ok = true) {
 
 export function LiveProvider({ children }: { children: ReactNode }) {
   const [meta, setMeta] = useState<Meta | null>(null);
-  const [niche, setNicheState] = useState(() => lsGet("studio.niche", "lore"));
+  const niche = meta?.channel ?? "hindu-epics";
   const [archive, setArchiveState] = useState(() => lsGet("studio.archive", "0") === "1");
   const [filesVersion, setFilesVersion] = useState(0);
   const [jobs, setJobs] = useState<Record<string, Job>>({});
@@ -121,7 +122,6 @@ export function LiveProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Live>(() => ({
     meta, reloadMeta, niche,
-    setNiche: (n) => { lsSet("studio.niche", n); setNicheState(n); },
     archive, setArchive: (b) => { lsSet("studio.archive", b ? "1" : "0"); setArchiveState(b); },
     filesVersion, jobs, jobsReady, jobLines, needsYou, run, toast, toasts,
   }), [meta, reloadMeta, niche, archive, filesVersion, jobs, jobsReady, jobLines, needsYou, run, toast, toasts]);

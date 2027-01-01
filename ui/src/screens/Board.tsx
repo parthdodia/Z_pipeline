@@ -1,6 +1,6 @@
 import { useState, type MouseEvent } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { media, fmtSec, post, lsGet, lsSet, type BacklogCard, type Card, type NeedsYou } from "../api";
+import { Link, useNavigate } from "react-router-dom";
+import { media, fmtSec, post, type BacklogCard, type Card, type NeedsYou } from "../api";
 import { useData, useLive } from "../live";
 import { CardBadges } from "../components/ui";
 import { DiscardIdea } from "./Ideas";
@@ -22,16 +22,12 @@ const COLUMN_HINT: Record<string, string> = {
 const STRIP_SKIP = new Set(["names", "uploaded"]);
 
 /**
- * The board (owner, 2026-12-11: it looked empty): every niche at once by default, with a niche filter, a
- * summary row, a column per step and picture cards with a progress strip. The niche filter is remembered.
+ * The board (owner, 2026-12-11: it looked empty): a summary row, a column per step and picture cards with a progress
+ * strip. One channel since 2027-01-01: its videos, plus unfinished videos of the older formats (marked on their card).
  */
 export default function Board() {
-  const { archive, meta, setNiche, run, toast } = useLive();
-  const [params, setParams] = useSearchParams();
-  const niches = meta?.niches ?? [];
-  const show = params.get("n") ?? lsGet("studio.boardNiche", "all");
-  const pick = (n: string) => { lsSet("studio.boardNiche", n); setParams(n === "all" ? {} : { n }, { replace: true }); };
-  const { data, error, reload } = useData<BoardData>(`/board?niche=${encodeURIComponent(show)}`);
+  const { archive, meta, niche: channel, run, toast } = useLive();
+  const { data, error, reload } = useData<BoardData>("/board?niche=all");
   // uploaded videos leave the board; they are listed on the Uploaded page (top bar)
   const columns = (meta?.columns ?? []).filter((c) => c.key !== "uploaded");
   if (error) return <div className="callout err">{error}</div>;
@@ -44,21 +40,12 @@ export default function Board() {
   const running = cards.filter((c) => c.running).length;
   const spent = cards.reduce((t, c) => t + (c.budget?.spent ?? 0), 0);
   const openBacklog = data.backlog.filter((b) => !b.started);
-  const colorOf = (n?: string) => niches.find((x) => x.name === n)?.color ?? "var(--gold)";
   return (
     <div className="col board-page" style={{ gap: 14 }}>
       <div className="board-top">
         <div className="col" style={{ gap: 2 }}>
           <h2 style={{ margin: 0 }}>Board</h2>
           <span className="small muted">Every video in progress, by step. Click a card to open it.</span>
-        </div>
-        <div className="niche-pills" role="tablist" aria-label="Niche">
-          {[{ name: "all", color: "var(--muted)" }, ...niches].map((n) => (
-            <button key={n.name} role="tab" aria-selected={show === n.name} className={`pill ${show === n.name ? "on" : ""}`} onClick={() => pick(n.name)}>
-              {n.name !== "all" && <span className="dot" style={{ background: n.color }} />}
-              {n.name === "all" ? "All niches" : n.name}
-            </button>
-          ))}
         </div>
       </div>
       <div className="stat-row">
@@ -76,8 +63,8 @@ export default function Board() {
       </div>
       {!cards.length && (
         <div className="callout gold row">
-          <span className="small">No {show === "all" ? "" : `${show} `}videos in progress{openBacklog.length ? `; ${openBacklog.length} idea${openBacklog.length === 1 ? "" : "s"} wait in the backlog` : ""}.</span>
-          <Link className="right small" to="/ideas" onClick={() => show !== "all" && setNiche(show)}>Start a video from Ideas →</Link>
+          <span className="small">No videos in progress{openBacklog.length ? `; ${openBacklog.length} idea${openBacklog.length === 1 ? "" : "s"} wait in the backlog` : ""}.</span>
+          <Link className="right small" to="/ideas">Start a video from Ideas →</Link>
         </div>
       )}
       <div className="board" style={{ gridTemplateColumns: `repeat(${columns.length || 1}, minmax(190px, 1fr))` }}>
@@ -93,18 +80,17 @@ export default function Board() {
                 <span className={`count ${here.length ? "has" : ""}`}>{here.length}</span>
               </div>
               <div className="column-body">
-                {here.map((c) => <VideoCard key={`${c.niche}/${c.slug}`} c={c} showNiche={show === "all"} onDone={reload} />)}
+                {here.map((c) => <VideoCard key={`${c.niche}/${c.slug}`} c={c} old={c.niche !== channel} onDone={reload} />)}
                 {!here.length && <div className="column-empty">Nothing at this step</div>}
                 {col.key === "idea" && openBacklog.length > 0 && (
                   <details className="backlog-group">
                     <summary>Backlog ({openBacklog.length})</summary>
                     {openBacklog.slice(0, 40).map((b) => {
-                      const bn = b.niche ?? show;
+                      const bn = b.niche ?? channel;
                       return (
                         <div key={`${bn}/${b.line}`} className="mini-card row" style={{ gap: 4 }}>
-                          <Link to={`/ideas?start=${b.line}`} onClick={() => setNiche(bn)} style={{ color: "var(--text)", flex: 1, minWidth: 0 }} title={b.reason}>
-                            {show === "all" && <span className="dot" style={{ background: colorOf(bn) }} />}
-                            <strong>{b.topic}</strong>{b.myth && <span className="faint"> · {b.myth}</span>}
+                          <Link to={`/ideas?start=${b.line}`} style={{ color: "var(--text)", flex: 1, minWidth: 0 }} title={b.reason}>
+                            <strong>{b.topic}</strong>{b.epic && <span className="faint"> · {b.epic}</span>}
                           </Link>
                           <DiscardIdea niche={bn} card={b} onDone={reload} />
                         </div>
@@ -132,7 +118,7 @@ function Stat({ n, label, note, tone, link }: { n: number; label: string; note?:
   );
 }
 
-function VideoCard({ c, showNiche, onDone }: { c: Card; showNiche: boolean; onDone: () => void }) {
+function VideoCard({ c, old, onDone }: { c: Card; old: boolean; onDone: () => void }) {
   // what the video needs from the owner, said on the card (the first stage waiting for them)
   const need = c.stages.find((s) => s.state === "needs-you" || s.state === "stale");
   const strip = c.stages.filter((s) => !STRIP_SKIP.has(s.key));
@@ -142,7 +128,7 @@ function VideoCard({ c, showNiche, onDone }: { c: Card; showNiche: boolean; onDo
       <div className="thumb" style={c.thumb ? { backgroundImage: `url("${media(c.thumb)}")` } : undefined}>
         {!c.thumb && <span className="initial">{c.title.slice(0, 1)}</span>}
         <div className="shade" />
-        {showNiche && <span className="niche-tag">{c.niche.charAt(0).toUpperCase() + c.niche.slice(1)}</span>}
+        {old && <span className="niche-tag" title={`Made under the ${c.niche} rules, and keeps them`}>Older format</span>}
         {c.lengthSec ? <span className="len">{c.lengthIsEstimate ? "~" : ""}{fmtSec(c.lengthSec)}</span> : null}
         <div className="title">{c.title}</div>
       </div>

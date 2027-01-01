@@ -284,9 +284,10 @@ The `/new-niche` skill is retired: moved to `archive/` and removed from Studio's
 |---|---|
 | 0 Safety | **Done 2027-01-01.** 191 check results and two reference renders saved: [experiments/hindu-epics-baseline](../experiments/hindu-epics-baseline/README.md) |
 | A Config and content | **Done 2027-01-01.** `niches/hindu-epics/`, the archived flags, the joint backlog, the 7 moved ideas (`scripts/migrate-hindu-epics.mjs`). All 191 saved checks unchanged |
-| B, C, D | Not started |
+| B Studio | **Done 2027-01-01.** One channel in Studio, closed niches refused by the server, names unique across every niche, the results table, pass bar and baseline entry (`ui/server/channel.mjs`, `ui/src/components/runResults.tsx`). Tests: `experiments/hindu-epics-baseline/results.test.mjs`. The run number, and the send mode set from it, come with the draft step in C |
+| C, D | Not started |
 
-**Until they are built:** Studio doesn't refuse new ideas in a closed niche yet (B). The checker doesn't know the new Notes
+**Until they are built:** the checker doesn't know the new Notes
 lines, `{epic}` in titles or the 7-paragraph minimum, and would refuse a script whose send line is only in the caption
 (C). Videos still show the old lettering and sound-effect density (D). So the 30-video run waits for phase D.
 

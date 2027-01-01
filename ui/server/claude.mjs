@@ -594,6 +594,7 @@ import { getSettings, getCredits, setCredits, DEFAULT_MODELS } from "./settings.
 import { recordJob, spentOn } from "./credits.mjs";
 import { cineStageFor, cineResearchNote, CINE_STAGES } from "./cinematicRuns.mjs";
 import { isCine, shotsRel, panelOf } from "./cinematic.mjs";
+import { assertOpen } from "./channel.mjs";
 
 // ---------- tool rules ----------
 const both = (cmd) => [`Bash(${cmd})`, `PowerShell(${cmd})`];
@@ -630,7 +631,7 @@ const rooted = (glob) => files(`/${glob}`);
 const DENY = [
   ...rooted("ideas/**/*.status.json"), ...rooted("storyboards/*.voiced.storyboard.json"), ...rooted("storyboards/*.voice-report.md"),
   ...rooted("niches/**/pronunciations.json"), ...rooted("ui/**"), ...rooted("scripts/**"), ...rooted("schema/**"), ...rooted("renderer/src/**"),
-  "Skill(pronounce)", "Skill(produce)", "Skill(new-niche)",
+  "Skill(pronounce)", "Skill(produce)",
   ...py("scripts/voice/make_voice.py *"), ...both("node scripts/render.mjs *"),
 ];
 
@@ -1290,6 +1291,7 @@ export function buildIdeasRun(args) {
   if (!getSettings().claudeRuns) throw new HttpError(409, "Claude runs are turned off in Settings.");
   const n = String(args.niche ?? "");
   if (!listNiches().includes(n)) throw new HttpError(400, "unknown niche");
+  assertOpen(n);
   const bl = backlog(n);
   if (!bl.path) throw new HttpError(404, `No backlog for ${n} (ideas/${n}/backlog.md).`);
   const group = String(args.group ?? "");
@@ -1297,13 +1299,14 @@ export function buildIdeasRun(args) {
   const count = Number(args.count ?? 5);
   if (!Number.isInteger(count) || count < 1 || count > 10) throw new HttpError(400, "count: 1 to 10");
   const rel = bl.path;
+  const paradox = bl.cards.some((c) => c.epic); // the channel's tables have Epic and Hook type columns
   const guide = exists(`niches/${n}/script-guide.md`) ? `niches/${n}/script-guide.md` : null;
   const prompt = [
     `Get more ideas for the "${n}" niche: add ${count} new idea rows to the end of the table under the heading "${group}" in ${rel}. Change nothing else in the file (no other table, row, heading or note).`,
     `Read first: ${rel} (every row in every table, the "Already on the channel" notes and the "${DISCARDED_HEADING.replace(/^#+\s*/, "")}" list), niches/${n}/niche.md${guide ? `, and section 1 of ${guide} (what makes a topic work)` : ""}.`,
     "Each new idea is a famous story, event or choice from this part of the story whose WHY is a good question, and the answer is a reason the source text itself gives (a character's own words, or the narration). Favour moments most viewers know and few could explain. No duplicates or near-duplicates of any row in any table, any discarded idea, or any video already on the channel.",
     "Check each idea in the local source library before adding it: node scripts/sources/search.mjs \"<words>\" (add --work <id> for the niche's main text, e.g. ramayan-griffith), then node scripts/sources/show.mjs <id> <ref> to read the passage. Use the web only for a part of the text the library does not have, and then name the page in Source. Never invent a ref, quote or reason: if you cannot find the passage, mark the Source \"to locate\" or leave the idea out. A search that finds nothing does not prove the text lacks something.",
-    "Row format: the same columns as the table, in the same order. Topic: two or three plain words, unique in the file; Studio turns them into the video's slug (\"Kaikeyi exile\" -> kaikeyi-exile). Myth: as in the other rows. Everyone knows: the famous moment. The reason: the why the text gives (it stays \"to verify\" until the lore dossier checks it). Source to open: the work and refs, ending \"; read\" if you opened the passage with show.mjs, \"; found\" if only search hits, \"; to locate\" otherwise. Hook idea: a \"Why ...?\" question that names the character, 16 words or fewer, in *italics*. Watch out for: other versions to name, sensitivity, or sheet reuse; may be empty. No | characters inside a cell; keep it one valid markdown table.",
+    "Row format: the same columns as the table, in the same order. Topic: two or three plain words, unique in the file; Studio turns them into the video's slug (\"Kaikeyi exile\" -> kaikeyi-exile). Myth: as in the other rows. Everyone knows: the famous moment. The reason: the why the text gives (it stays \"to verify\" until the lore dossier checks it). Source to open: the work and refs, ending \"; read\" if you opened the passage with show.mjs, \"; found\" if only search hits, \"; to locate\" otherwise. " + (paradox ? "Epic: ramayana or mahabharata, as in the other rows of this table. Hook idea: a statement (never a question) of 12 words or fewer that names the character and holds the paradox, in *italics*. Hook type: paradox, bodily or family (the script guide says which is which)." : "Hook idea: a \"Why ...?\" question that names the character, 16 words or fewer, in *italics*.") + " Watch out for: other versions to name, sensitivity, or sheet reuse; may be empty. No | characters inside a cell; keep it one valid markdown table.",
     `End with one line that starts with "Summary:" and lists the topics you added.`,
   ].join("\n\n");
   const system = [

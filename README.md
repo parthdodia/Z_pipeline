@@ -20,7 +20,7 @@ then each upstream stage is added on top.
 ```
 CLAUDE.md                    standing orders Claude reads automatically
 README.md                    this file
-.claude/skills/              /new-niche, /draft, /pronounce, /art, /storyboard, /produce, /publish
+.claude/skills/              /research, /draft, /pronounce, /art, /storyboard, /produce, /publish
 
 FinalCut/<NN>-<name>/        ONE FOLDER PER FINISHED VIDEO (channel number): final MP4,
                                upload-details.txt, thumbnails, video.json; index in FinalCut/README.md
@@ -31,7 +31,7 @@ niches/<name>/               everything niche-specific (the code never changes p
   pronunciations.json          how the voice says names (/pronounce)
   voice/, video/               intro and outro voice clips and videos
   music/                       background music for every video of the niche
-niches/_template/            copy this to start a niche (or run /new-niche)
+niches/_template/            the niche template (no new niches since 2027-01-01)
 ideas/<niche>/               <slug>.md ideas and <slug>.script.md scripts;
                                <slug>.status.json = the owner's approvals (LoreScroll Studios)
 art/                         painted art (rules: art/README.md, prompts: art/prompt-templates.md)
@@ -193,7 +193,6 @@ the hook; the outro video starts with the sign-off voice, and its scene lasts as
 Start Claude Code in this folder (`claude`), then:
 
 ```
-/new-niche <name>                      once per niche: interview -> niche files
 /draft <niche> "<your idea>"           3 hooks + script, waits for your approval
 /pronounce                             check every non-English name (before any voice step)
 /art ideas/<niche>/<slug>.script.md    character sheets, then scene paintings (paid OpenArt credits), waits at each

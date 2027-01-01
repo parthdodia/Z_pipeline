@@ -103,7 +103,7 @@ finishes): about five sessions a week for 4-5 videos.
 
 | # | Stage | Chat command | Studio | Output | Gate |
 |---|---|---|---|---|---|
-| 0 | Niche (once) | `/new-niche <name>` | - | `niches/<name>/` | - |
+| 0 | Niche (retired 2027-01-01: one channel, `hindu-epics`) | - | - | `niches/<name>/` | - |
 | 1a | Fact sheet | `/research <niche> <idea>` | Fact sheet card | `ideas/<niche>/<slug>.sources.md` | - |
 | 1 | Script (10 beats) | `/draft <niche> <idea>` | Script card | `ideas/<niche>/<slug>.script.md` | **1 script** |
 | 1b | Names (web check) | `/pronounce` | Script card, review line | `niches/<niche>/pronunciations.json` | - |
@@ -558,6 +558,11 @@ duration with the YouTube sign-in it already has for uploads, after the owner ap
 **Day-7 results log** (Uploaded page, by hand; no YouTube API, no new auth): about 7 days after upload, record
 YouTube views, average view duration (or viewed-vs-swiped), Instagram likes, and a **weakest beat** note (status
 file `results`). The next script draft reads the weakest-beat notes: that is the retention loop.
+**The results table** (Uploaded page, 2027-01-01; `publish.passBar`): a new video passes on Instagram at 48 hours with a skip
+rate under 40%, an average watch of 18 s or more and 2 shares or more; a missing number is "no data". It warns after two
+fails in a row of one hook type, gives a sequel date past 1,000 views, and asks for a review at 10 and 30 videos. The older
+Ramayana and Mahabharata videos take a third reading, `baseline`, to compare with; it is never judged.
+
 **48 hours and 7 days** (2026-12-29): every uploaded video has a record, `ideas/<niche>/<slug>.results.json`, with views,
 average watch seconds, skip rate, likes, shares, saves and follows for each platform and reading; `null` = not written down.
 **Log results** on the Uploaded page (or Final Kit) fills it; it can also be edited by hand. `node scripts/results.mjs` checks
@@ -752,7 +757,7 @@ npm run render -- ../storyboards/<slug>.voiced.storyboard.json
 | `docs/` | this manual, `project-status.md` (log), `credits-ledger.json`, references |
 | `scripts/`, `schema/`, `renderer/src/` | pipeline code (changed only on request) |
 | `ui/`, `start-studio.bat` | LoreScroll Studios; its state in `ui/state/` |
-| `.claude/skills/` | `/new-niche`, `/research`, `/draft`, `/pronounce`, `/storyboard` (plan; `fill`), `/art`, `/produce`, `/publish` |
+| `.claude/skills/` | `/research`, `/draft`, `/pronounce`, `/storyboard` (plan; `fill`), `/art`, `/produce`, `/publish` |
 
 ## Where we are (2026-12-08): v3.0
 

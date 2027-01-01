@@ -15,7 +15,6 @@ function NeedsYouMenu() {
   const { needsYou, meta } = useLive();
   // stage keys shown by the names used everywhere else in Studio; v3.0: grouped by gate, gates batched by type
   const label = (k: string) => meta?.stages.find((s) => s.key === k)?.label ?? k;
-  const many = (meta?.niches.length ?? 0) > 1;
   const [open, setOpen] = useState(false);
   const nav = useNavigate();
   const n = needsYou?.total ?? 0;
@@ -33,7 +32,7 @@ function NeedsYouMenu() {
               {g.items.map((i) => (
                 <div key={`${i.slug}/${i.stage}`} className="job-row" onClick={() => { setOpen(false); nav(`/video/${i.niche}/${i.slug}/${tabFor(i.stage)}`); }}>
                   <div className="col" style={{ gap: 2 }}>
-                    <strong className="small">{i.title} · {label(i.stage)}{many && <span className="faint" style={{ fontWeight: 400 }}> · {i.niche}</span>}</strong>
+                    <strong className="small">{i.title} · {label(i.stage)}{meta && i.niche !== meta.channel && <span className="faint" style={{ fontWeight: 400 }}> · older format</span>}</strong>
                     <span className="small muted">{i.detail}</span>
                   </div>
                 </div>
@@ -54,7 +53,7 @@ function NeedsYouMenu() {
 export const tabFor = (stage: string) => (stage === "kit" || stage === "uploaded" || stage === "final" ? "final" : stage === "names" ? "script" : stage); // "clips" opens the Art card, or a reel's own Clips card (groupOf in Video.tsx)
 
 function TopBar() {
-  const { meta, niche, setNiche, archive, setArchive, jobs } = useLive();
+  const { meta, archive, setArchive, jobs } = useLive();
   const running = Object.values(jobs).filter((j) => j.state === "running" || j.state === "queued");
   const c = meta?.credits;
   return (
@@ -68,12 +67,6 @@ function TopBar() {
         <NavLink to="/proposals">Proposals</NavLink>
         <NavLink to="/uploaded">Uploaded</NavLink>
       </nav>
-      <label className="row small muted" style={{ gap: 6 }}>
-        Niche
-        <select value={niche} onChange={(e) => setNiche(e.target.value)} aria-label="Niche">
-          {(meta?.niches ?? [{ name: niche }]).map((n) => <option key={n.name} value={n.name}>{n.name}</option>)}
-        </select>
-      </label>
       <div className="spacer" />
       <Link to="/jobs" className="row small" style={{ gap: 6, color: running.length ? "var(--run)" : "var(--muted)" }} title={running.map((j) => j.label).join("\n")}>
         <span className="dot" style={{ background: running.length ? "var(--run)" : "var(--panel-3)" }} />

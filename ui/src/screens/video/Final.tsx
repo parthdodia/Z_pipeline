@@ -466,7 +466,7 @@ function Results({ v, niche, slug, reload }: { v: any; niche: string; slug: stri
       <div className="row" style={{ flexWrap: "wrap" }}>
         <label className="field">Date<input type="date" value={r.date} onChange={(e) => setR({ ...r, date: e.target.value })} /></label>
         <label className="field">Platform<select value={r.platform} onChange={(e) => setR({ ...r, platform: e.target.value })}><option value="youtube">YouTube</option><option value="instagram">Instagram</option></select></label>
-        <label className="field">Reading<select value={r.window} onChange={(e) => setR({ ...r, window: e.target.value })}><option value="48h">48 hours</option><option value="7d">7 days</option></select></label>
+        <label className="field">Reading<select value={r.window} onChange={(e) => setR({ ...r, window: e.target.value })}><option value="48h">48 hours</option><option value="7d">7 days</option>{/^(ramayan|mahabharata)$/.test(niche) && <option value="baseline">Baseline (numbers today)</option>}</select></label>
         {num("views", "Views", 100)}{num("avgWatchSec", "Avg watch, s")}{num("skipRatePct", "Skip rate %")}{num("shares", "Shares")}{num("saves", "Saves")}{num("avgViewPct", "Avg viewed %")}{num("likes", "Likes")}{num("comments", "Comments")}{num("follows", "Follows gained")}
         <label className="field" style={{ flex: 1, minWidth: 180 }}>Notes<input value={r.notes} onChange={(e) => setR({ ...r, notes: e.target.value })} placeholder="e.g. most viewers left at 0:08" /></label>
       </div>

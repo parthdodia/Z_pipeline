@@ -69,7 +69,8 @@ export default function CreditUsage() {
   const artTotal = art.reduce((s, e) => s + e.amount, 0);
   const aiTotal = ai.reduce((s, e) => s + e.amount, 0);
   const allArt = data.entries.filter((e) => e.kind === "openart").reduce((s, e) => s + e.amount, 0);
-  const niches = [...new Set(data.videos.map((v) => v.niche))];
+  const isOld = (x: string) => !!meta && x !== meta.channel;
+  const groups = [{ label: "The Epic Paradox", videos: data.videos.filter((v) => !isOld(v.niche)) }, { label: "Older formats", videos: data.videos.filter((v) => isOld(v.niche)) }].filter((g) => g.videos.length);
   const r = data.reconcile;
   const artRows = show === "all"
     ? group(art, forOf, (es) => [...new Set(es.map((e) => e.category))].join(", "))
@@ -82,9 +83,9 @@ export default function CreditUsage() {
         <label className="field">Show
           <select value={show} onChange={(e) => setShow(e.target.value)} aria-label="Which lore">
             <option value="all">All videos and tests</option>
-            {niches.map((n) => (
-              <optgroup key={n} label={n}>
-                {data.videos.filter((v) => v.niche === n).map((v) => <option key={v.slug} value={v.slug}>{v.title}</option>)}
+            {groups.map((g) => (
+              <optgroup key={g.label} label={g.label}>
+                {g.videos.map((v) => <option key={v.slug} value={v.slug}>{v.title}</option>)}
               </optgroup>
             ))}
             <option value="experiments">Tests and experiments (not a video)</option>

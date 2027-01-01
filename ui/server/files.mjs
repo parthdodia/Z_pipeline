@@ -1231,7 +1231,7 @@ export function backlog(n) {
     const pick = (re) => { const i = col(h, re); return i; };
     const idx = {
       known: pick(/everyone knows/i), reason: pick(/reason/i), source: pick(/source/i),
-      hook: pick(/hook/i), myth: pick(/^myth/i), watch: pick(/watch out/i),
+      hook: pick(/hook(?! type)/i), hookType: pick(/^hook type$/i), epic: pick(/^epic$/i), myth: pick(/^myth/i), watch: pick(/watch out/i),
     };
     t.rows.forEach((r, k) => {
       const rawTopic = r[iTopic] ?? "";
@@ -1241,7 +1241,7 @@ export function backlog(n) {
         line: t.lines[k], group: t.heading,
         topic: stripMd(rawTopic.replace(/→ started [a-z0-9-]+/, "")),
         everyoneKnows: get(idx.known), reason: get(idx.reason), source: get(idx.source),
-        hook: get(idx.hook), myth: get(idx.myth), watch: get(idx.watch), started,
+        hook: get(idx.hook), myth: get(idx.myth), watch: get(idx.watch), epic: get(idx.epic), hookType: get(idx.hookType), started,
       });
     });
   }
