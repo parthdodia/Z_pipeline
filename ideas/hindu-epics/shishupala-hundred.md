@@ -3,7 +3,7 @@
 - Topic: Krishna promised Shishupala's mother to forgive her son a hundred offences; in open court Shishupala goes past the count
 - For: Indian and diaspora viewers who know the names, and mythology fans new to the Mahabharata
 - One point: the promise was to his mother, and the count ran out in front of everyone
-- Series: Mahabharata: Curses and Choices, episode 14
+- Series: The Epic Paradox (first planned as Mahabharata: Curses and Choices, episode 14)
 
 ## From the series plan (leads, not facts; /research checks every one)
 - Hook: "Krishna forgave him 100 times. Then he counted."

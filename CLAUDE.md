@@ -6,6 +6,20 @@ This project turns a niche description into finished vertical shorts. Everything
 `docs/legacy-rules.md` (all of them are uploaded; only for a re-render or remake). The longer CLAUDE.md this replaced
 (2026-12-21): `docs/archive/CLAUDE-full-2026-12-20.md`.
 
+## One channel: The Epic Paradox (owner, 2027-01-01; `docs/prd-hindu-epics-single-niche.md`)
+- **New videos are made only in the niche `hindu-epics`:** narrated Ramayana and Mahabharata shorts, one known figure, one
+  paradox, the reason the text gives. Rules: `niches/hindu-epics/` (`niche.md`, `script-guide.md`, `style-sheet.md`,
+  `config.json`); topics: `ideas/hindu-epics/backlog.md` (two Ramayana for each Mahabharata).
+- **Closed niches** (config `archived: true`): ramayan, mahabharata, lore, slavic, gods-doomsday, cinematic. Never start a
+  video or add ideas there. Their existing videos keep their own rules and every step still works (Abhimanyu and Amba
+  finish in mahabharata). Don't move or delete those folders: old videos, shared names and shared music read them.
+- Where a rule below names a niche, it describes that niche's own videos. `hindu-epics` uses mahabharata's features (takes,
+  quick transitions, camera moves, locations, ElevenLabs voice and music) and differs where its own files say so: a
+  **carry line** and a **send line** for one kind of person (spoken in half the videos), 7-9 paragraphs, sparse sound
+  effects, no source on screen except the folk-tale label.
+- Build status (phases B-D) is in PRD section 11; the 30-video run waits for phase D. No new niches.
+- Before and after any pipeline change: `node experiments/hindu-epics-baseline/checks.mjs compare`.
+
 ## Scope: personal project, not Covenant House
 - This is a personal project. It is not a Covenant House (CHI) project.
 - Keep every file this project needs inside `c:\projects\Z_pipeline`: notes, .md files, Claude settings, skills and
@@ -52,7 +66,7 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
 `kind: "elevenlabs"` entry in `docs/credits-ledger.json`.
 
 ### Stages and commands
-1. `/new-niche <name>`: interview me, write `niches/<name>/` (niche.md, style-sheet.md, config.json) from
+1. `/new-niche <name>` (retired 2027-01-01: one channel, no new niches): interview me, write `niches/<name>/` (niche.md, style-sheet.md, config.json) from
    `_template` (10 beats or story format, fact sheet, five gates, 1,200-credit cap, at most 10 paintings and 10 clips).
 2. `/research <niche> <idea>`: the 1-page fact sheet (no gate) -> `ideas/<niche>/<slug>.sources.md`: the story in
    8-12 short fact lines with their [S#] sources; the sources (primary texts first, translator/year/licence); what
@@ -140,7 +154,7 @@ art; Studio saves and checks the result (`ui/tools/eleven_tool.mjs`). Sound effe
   marked new until gate 2); paintings reuse the description in words, at most 3 a video take the sheet as a reference.
   Rules: `art/README.md` "Camera moves" and "Location sheets".
 
-### Rap reels (niche `cinematic`; owner, 2026-12-26 and 2026-12-28; `docs/prd-cinematic-niche.md`, section L)
+### Rap reels (closed 2027-01-01, kept for the uploaded reels; niche `cinematic`; owner, 2026-12-26 and 2026-12-28; `docs/prd-cinematic-niche.md`, section L)
 `format.style: "cinematic"`, `format.cinematic.track: "rap"`: 38-44 s, no narration; an ElevenLabs rap tells the story and the
 picture is cut to it (an instrumental with text cards only when I ask). Same five gates, other contents: (1) the **shot sheet**
 `ideas/<niche>/<slug>.shots.json`: 16-18 rhyming lines, each with its verse, and the shots of each line

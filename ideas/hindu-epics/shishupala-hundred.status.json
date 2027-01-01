@@ -1,6 +1,6 @@
 {
   "slug": "shishupala-hundred",
-  "niche": "mahabharata",
+  "niche": "hindu-epics",
   "title": "Krishna promised Shishupala's mother to forgive her son a hundred o...",
   "archived": false,
   "gates": {},
@@ -8,6 +8,11 @@
     {
       "at": "2026-12-19T21:58:32.707Z",
       "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    },
+    {
+      "at": "2027-01-01T20:21:06.843Z",
+      "event": "moved from mahabharata to hindu-epics (single channel, owner 2027-01-01)",
       "by": "studio"
     }
   ]

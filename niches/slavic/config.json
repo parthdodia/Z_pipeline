@@ -1,5 +1,6 @@
 {
   "name": "slavic",
+  "archived": true,
   "format": {
     "minSec": 40,
     "maxSec": 55,

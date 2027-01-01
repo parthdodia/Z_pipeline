@@ -3,7 +3,7 @@
 - Topic: Dragged into the court after the dice game, Draupadi asks whether Yudhishthira lost himself or her first, and the elders cannot answer
 - For: Indian and diaspora viewers who know the names, and mythology fans new to the Mahabharata
 - One point: the war starts in that silence
-- Series: Mahabharata: Curses and Choices, episode 10
+- Series: The Epic Paradox (first planned as Mahabharata: Curses and Choices, episode 10)
 
 ## From the series plan (leads, not facts; /research checks every one)
 - Hook: "Dragged into court, Draupadi asked one question."

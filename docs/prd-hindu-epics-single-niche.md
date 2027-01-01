@@ -13,7 +13,7 @@ but stay in place, so every old video can still be opened.
 
 **Why.** The owner's check of 42 Instagram reels on 2027-01-01 found narrated Hindu epic reels repeatedly at 787-1,462
 views, and most Slavic, Norse, Greek, doomsday and rap reels under 160. Ramayana had a 1.8-2.4% like rate, Mahabharata
-0.6-0.9%. These figures come from the brief. They can't be checked in the repo, because all 35 uploaded videos have an
+0.6-0.9%. These figures come from the brief. They can't be checked in the repo, because all 37 uploaded videos have an
 empty results file. Section 9 fixes that.
 
 **Goals**
@@ -270,7 +270,7 @@ On the Uploaded page:
 | Ideas | One list with Epic and Hook type, and the 2-to-1 hint |
 | Library | No niche choice. Characters, wardrobes, locations, names and music in one place |
 | Settings > Niches | Becomes **Channel**: how the format works. Old niches in a closed "Archived formats" list |
-| Uploaded | All 35 old videos stay, with an "Older formats" filter; results table added |
+| Uploaded | All 37 old videos stay, with an "Older formats" filter; results table added |
 | Credit usage | Old videos stay, grouped under "Older formats" |
 | Video page | Links keep `/video/<niche>/<slug>`, so old links work |
 
@@ -283,7 +283,12 @@ The `/new-niche` skill is retired: moved to `archive/` and removed from Studio's
 | Phase | Status |
 |---|---|
 | 0 Safety | **Done 2027-01-01.** 191 check results and two reference renders saved: [experiments/hindu-epics-baseline](../experiments/hindu-epics-baseline/README.md) |
-| A, B, C, D | Not started |
+| A Config and content | **Done 2027-01-01.** `niches/hindu-epics/`, the archived flags, the joint backlog, the 7 moved ideas (`scripts/migrate-hindu-epics.mjs`). All 191 saved checks unchanged |
+| B, C, D | Not started |
+
+**Until they are built:** Studio doesn't refuse new ideas in a closed niche yet (B). The checker doesn't know the new Notes
+lines, `{epic}` in titles or the 7-paragraph minimum, and would refuse a script whose send line is only in the caption
+(C). Videos still show the old lettering and sound-effect density (D). So the 30-video run waits for phase D.
 
 Each phase is its own commit on branch `feature/hindu-epics`, pushed after its checks pass. To undo a phase, revert its
 commit. No phase spends credits, generates media or posts.
@@ -302,7 +307,7 @@ and updates to `CLAUDE.md` and `docs/pipeline-flow.md`.
 *Done when:* `check-niche.mjs` passes for all seven niches and the saved check output is unchanged.
 
 **Phase B: Studio.** Section 10, closed-niche rules, unique names, and the results table and baseline entry.
-*Done when:* a new idea can only be started in Hindu Epics, all 35 uploaded videos still open, and Abhimanyu and Amba
+*Done when:* a new idea can only be started in Hindu Epics, all 37 uploaded videos still open, and Abhimanyu and Amba
 can still be rendered and published.
 
 **Phase C: Script.** The checks in 7.3 and the draft, storyboard and publish skills.

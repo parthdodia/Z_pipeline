@@ -98,6 +98,10 @@ export function niche(name) {
   };
 }
 
+/** The niches that take new videos (owner, 2027-01-01; docs/prd-hindu-epics-single-niche.md 4.2). listNiches() still has
+ * the closed ones (config archived: true), so their videos, names and music keep working. */
+export const openNiches = () => listNiches().filter((n) => !niche(n).cfg?.archived);
+
 // ---------- markdown sections (raw, line-preserving) ----------
 /** Split a markdown file into the part before the first "## " and its "## " sections. */
 export function splitSections(md) {

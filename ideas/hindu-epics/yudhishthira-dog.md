@@ -3,7 +3,7 @@
 - Topic: Yudhishthira reaches heaven's gate and will not enter without the dog that followed him; the dog is Dharma
 - For: Indian and diaspora viewers who know the names, and mythology fans new to the Mahabharata
 - One point: the final test was passed by loyalty
-- Series: Mahabharata: Curses and Choices, episode 15
+- Series: The Epic Paradox (first planned as Mahabharata: Curses and Choices, episode 15)
 
 ## From the series plan (leads, not facts; /research checks every one)
 - Hook: "He reached heaven and refused to enter alone."

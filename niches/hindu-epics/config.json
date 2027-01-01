@@ -1,0 +1,160 @@
+{
+  "name": "hindu-epics",
+  "format": {
+    "minSec": 40,
+    "maxSec": 55,
+    "wordsPerSecond": 2.6,
+    "style": "story",
+    "beats": 10,
+    "wordsMin": 104,
+    "wordsMax": 126,
+    "retention": {
+      "targetSec": 50,
+      "maxHookWords": 12,
+      "toleranceSec": 3,
+      "longCut": {
+        "maxSec": 60,
+        "wordsMax": 138
+      },
+      "transitionsMaxSec": 7.5,
+      "maxTotalSec": 65
+    },
+    "maxHookWords": 12,
+    "maxOnScreenWords": 8,
+    "maxSentenceWords": 22,
+    "visualTypes": [
+      "text",
+      "stat",
+      "painting",
+      "clip"
+    ],
+    "maxPaintings": 9,
+    "maxClips": 10,
+    "camera": "one-take",
+    "budgetCredits": 1200,
+    "maxStillSec": 4,
+    "transitions": {
+      "max": 3,
+      "sec": 2.5,
+      "rate": 2,
+      "clipCredits": 25,
+      "sheetCredits": 22,
+      "anywhere": false,
+      "minGapSec": 4,
+      "mode": "over",
+      "clipCreditsPerSec": 5
+    },
+    "cameraMoves": true,
+    "locations": {
+      "maxRefs": 3,
+      "sheetCredits": 20,
+      "refCredits": 14,
+      "recurring": [
+        "hindu/hastinapura-sabha",
+        "hindu/kurukshetra",
+        "hindu/dwaraka",
+        "hindu/forest-hermitage",
+        "hindu/prabhasa",
+        "hindu/ayodhya",
+        "hindu/mithila",
+        "hindu/lanka"
+      ]
+    },
+    "takes": {
+      "model": "vivix-w1",
+      "mode": "element2video",
+      "resolution": "720p",
+      "paintings": 2,
+      "seconds": 15,
+      "credits": 90
+    },
+    "verseOnScreen": true
+  },
+  "theme": {
+    "background": "#0b0805",
+    "text": "#e8d3a8",
+    "accent": "#d9a85a",
+    "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
+    "captionHighlight": "#f3cf6a",
+    "look": "bronze"
+  },
+  "tts": {
+    "engine": "elevenlabs-take",
+    "voice": "aeRRtStOTA4yfgjsd8Bd",
+    "voiceName": "Cedric K (ElevenLabs)",
+    "model": "eleven_v4",
+    "speed": 1.05,
+    "lang": "en-gb",
+    "align": "whisper"
+  },
+  "accuracy": {
+    "sourcesRequired": true,
+    "acceptableSources": "Chosen by epic. Ramayana: Valmiki is the baseline, in Griffith's translation (1870-74; the local library, id ramayan-griffith, books 1-6), with the Sanskrit in ramayana-sanskrit; other published translations (e.g. valmiki.iitk.ac.in, Wisdom Library) to check a gap or a difference. Mahabharata: Vyasa is the baseline, in Kisari Mohan Ganguli's translation (1883-96, public domain; id mahabharata-ganguli); other published translations (M. N. Dutt, critical-edition summaries from the BORI edition) only to flag where they disagree, named when used. Later tellings (Ramcharitmanas, Adhyatma Ramayana, Kamba Ramayanam, the Puranas, regional and folk versions) are always named in the script and never presented as Valmiki or Vyasa. Encyclopedias and university or museum pages for context. TV serials, films, blogs, fan wikis and AI summaries never count as a source."
+  },
+  "language": {
+    "bannedPhrases": [
+      "in today's video",
+      "let's dive in",
+      "game-changer",
+      "unlock the secrets",
+      "you won't believe",
+      "delve",
+      "in this fast-paced world",
+      "smash that like button",
+      "myth busted",
+      "debunk",
+      "ancient secret",
+      "the real story",
+      "fake",
+      "dark truth",
+      "nobody tells you",
+      "hidden secret",
+      "the lesson here",
+      "this teaches us",
+      "karma will"
+    ],
+    "blockedTopics": [
+      "Babri",
+      "Ram Mandir",
+      "BJP",
+      "Congress",
+      "election",
+      "Hindutva",
+      "caste system today",
+      "reservation",
+      "B.R. Chopra",
+      "Star Plus",
+      "archaeological proof",
+      "carbon dating"
+    ]
+  },
+  "publish": {
+    "titleMustInclude": [
+      "{mainCharacter}"
+    ],
+    "seriesLine": "Ramayana and Mahabharata: one choice, one price, and the reason the text gives.",
+    "defaultTime": {
+      "tz": "America/New_York",
+      "time": "09:00"
+    }
+  },
+  "thumbnail": {
+    "style": "yatra",
+    "byMythology": {
+      "hindu": "yatra",
+      "*": "yatra"
+    },
+    "palette": "silver-bronze"
+  },
+  "sfx": {
+    "auto": true,
+    "note": "Our own ElevenLabs library only (owner, 2026-12-21). Used sparsely here (owner, 2027-01-01): one cue per scene; in the first 3 s only one impact, and only for a bodily hook."
+  },
+  "music": {
+    "file": "niches/lore/music/lore-ambience.wav",
+    "volume": 0.126,
+    "license": "own: synthesized by scripts/music/make_ambience.py, 2026-11-22 (shared with the lore niche; only a placeholder: every video gets its own ElevenLabs loop, owner 2026-12-23)",
+    "style": "hindu",
+    "perVideo": true
+  }
+}

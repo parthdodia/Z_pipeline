@@ -1,0 +1,212 @@
+{
+  "words": {
+    "ādikavi": {
+      "say": "aa-dee-k-uh-vee",
+      "status": "approved"
+    },
+    "Amba": {
+      "say": "UM-baa",
+      "status": "approved"
+    },
+    "Arjuna": {
+      "say": "UR-jun",
+      "status": "approved"
+    },
+    "Ashvatthama": {
+      "say": "ush-vut-TAA-maa",
+      "status": "approved"
+    },
+    "Ayodhya": {
+      "say": "uh-YOHD-yuh",
+      "status": "approved"
+    },
+    "Bhishma": {
+      "say": "BEESH-muh",
+      "status": "approved"
+    },
+    "Brahma": {
+      "say": "BRUHM-HAA",
+      "status": "approved"
+    },
+    "Brahmacharya": {
+      "say": "brah-muh-CHAR-yuh",
+      "status": "approved"
+    },
+    "Brahmana": {
+      "say": "BRAA-mun",
+      "status": "approved"
+    },
+    "Chakravyuha": {
+      "say": "CHUCK-ruh-vyoo",
+      "status": "approved"
+    },
+    "Dasharatha": {
+      "say": "DUH-shuh-ruth",
+      "status": "approved"
+    },
+    "Devavrata": {
+      "say": "day-vuh-VRUT",
+      "status": "approved"
+    },
+    "Dhrishtadyumna": {
+      "say": "DRISH-tud-yoom-nuh",
+      "status": "approved"
+    },
+    "Drona": {
+      "say": "DROHN",
+      "status": "approved"
+    },
+    "Duhsasana": {
+      "say": "duh-SHAA-sun",
+      "status": "approved"
+    },
+    "Eklavya": {
+      "say": "AYK-luv-yuh",
+      "status": "approved"
+    },
+    "Indra": {
+      "say": "IN-druh",
+      "status": "approved"
+    },
+    "Indrasana": {
+      "say": "in-DRAA-sun",
+      "status": "approved"
+    },
+    "It": {
+      "status": "as-written"
+    },
+    "Jayadratha": {
+      "say": "juh-yuh-drut",
+      "status": "approved"
+    },
+    "Kanda": {
+      "say": "KAAND",
+      "status": "approved"
+    },
+    "Karna": {
+      "say": "KUR-nuh",
+      "status": "approved"
+    },
+    "Kausalya": {
+      "say": "kow-SHUL-yaa",
+      "status": "approved"
+    },
+    "King": {
+      "status": "as-written"
+    },
+    "Krishna": {
+      "say": "KRISH-nuh",
+      "status": "approved"
+    },
+    "Kumbhakarna": {
+      "say": "KUMBH-karn",
+      "status": "approved"
+    },
+    "Lanka": {
+      "say": "LUNG-kaa",
+      "status": "approved"
+    },
+    "Lord": {
+      "status": "as-written"
+    },
+    "Mahadeva": {
+      "say": "muh-HAA-dayv",
+      "status": "approved"
+    },
+    "MAN": {
+      "status": "as-written"
+    },
+    "Maricha": {
+      "say": "maa-REE-chaa",
+      "status": "approved"
+    },
+    "Nidrasana": {
+      "say": "nid-RAA-sun",
+      "status": "approved"
+    },
+    "Nishada": {
+      "say": "ni-SHAAD",
+      "status": "approved"
+    },
+    "Pandava": {
+      "say": "PAAN-duv",
+      "status": "approved"
+    },
+    "Parashurama": {
+      "say": "pur-shoo-RAAM",
+      "status": "approved"
+    },
+    "Rama": {
+      "status": "as-written"
+    },
+    "Ramayan": {
+      "say": "raa-MAA-yun",
+      "status": "approved"
+    },
+    "Ramayana": {
+      "say": "raa-MAA-yun",
+      "status": "approved"
+    },
+    "Ravana": {
+      "say": "RAA-vun",
+      "status": "approved"
+    },
+    "Salwa": {
+      "say": "SHAAL-vuh",
+      "status": "approved"
+    },
+    "Saraswati": {
+      "say": "suh-RUSS-vuh-tee",
+      "status": "approved"
+    },
+    "Sarju": {
+      "say": "SUR-joo",
+      "status": "approved"
+    },
+    "Shravan": {
+      "say": "SHRAH-vun",
+      "status": "approved"
+    },
+    "Sikhandin": {
+      "say": "shih-KUN-din",
+      "status": "approved"
+    },
+    "Sita": {
+      "say": "SEE-taa",
+      "status": "approved"
+    },
+    "Suta": {
+      "say": "SOO-tuh",
+      "status": "approved"
+    },
+    "Tamasa": {
+      "say": "tum-SAA",
+      "status": "approved"
+    },
+    "The": {
+      "status": "as-written"
+    },
+    "Then": {
+      "status": "as-written"
+    },
+    "Uttara": {
+      "say": "UT-tur",
+      "status": "approved"
+    },
+    "Valmiki": {
+      "say": "vaal-MEE-kee",
+      "status": "approved"
+    },
+    "Vishnu": {
+      "say": "VISH-noo",
+      "status": "approved"
+    },
+    "Wonderful": {
+      "status": "as-written"
+    },
+    "Yudhishthira": {
+      "say": "yoo-DISH-teer",
+      "status": "approved"
+    }
+  }
+}

@@ -3,6 +3,7 @@
 | File | What it is | Read it when |
 |---|---|---|
 | [pipeline-flow.md](pipeline-flow.md) | **The manual**: stages, gates, settings, commands, Studio buttons, which Claude model where, pre-publish checklist, lessons, what was decided against, where we are | Making a video |
+| [prd-hindu-epics-single-niche.md](prd-hindu-epics-single-niche.md) | **PRD, approved 2027-01-01, being built**: one channel, The Epic Paradox; the merged niche, closed old niches, script format, results and pass bar, build phases and their status | Anything about the channel's format, or continuing the build |
 | [ui-app-design.md](ui-app-design.md) | **LoreScroll Studios** design: local web UI (board, buttons, approvals, Claude runs), decisions, data model, screens, security, build plan | Building or changing the UI |
 | [prd-mobile-studio.md](prd-mobile-studio.md) | **PRD, draft 2027-01-01 (not built)**: Studio on the Galaxy S23 Ultra through Tailscale: phone layout, PIN, what stays on the PC, keeping the PC awake, and the IT approval it needs first | Building or setting up phone access |
 | [publishing-automation.md](publishing-automation.md) | **Publishing from Studio**: Publish to YouTube and Post to Instagram after gate 5, one-time Google and Meta setup, API limits, the day-7 plan | Setting up or using Publish |

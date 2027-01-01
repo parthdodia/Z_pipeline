@@ -13,6 +13,10 @@
   ],
   "additionalProperties": false,
   "properties": {
+    "archived": {
+      "type": "boolean",
+      "description": "Closed to new videos (owner, 2027-01-01; docs/prd-hindu-epics-single-niche.md 4.2). Videos that already exist keep working: render, kit, publish, results, fixes."
+    },
     "name": {
       "type": "string",
       "pattern": "^[a-z0-9-]+$"

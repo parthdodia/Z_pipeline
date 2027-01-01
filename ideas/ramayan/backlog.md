@@ -1,5 +1,7 @@
 # Ramayan idea backlog: "Ramayan: the Why" (draft)
 
+> **Closed 2027-01-01.** New videos start from [ideas/hindu-epics/backlog.md](../hindu-epics/backlog.md). Kept as history.
+
 Status: **draft ideas, not scripts.** Saved 2026-11-26; reorganised into the seven phases (kandas)
 of Valmiki's Ramayana the same day. Refs are Griffith's Valmiki (local library, `ramayan-griffith`,
 books 1-6; his numbering). In the Source column, "read" means the passage was opened on

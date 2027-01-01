@@ -3,7 +3,7 @@
 - Topic: Arjuna vows to kill Jayadratha before sunset or die; the sky darkens, Jayadratha steps out to watch, and the sun was never down
 - For: Indian and diaspora viewers who know the names, and mythology fans new to the Mahabharata
 - One point: the sun was never down
-- Series: Mahabharata: Curses and Choices, episode 11
+- Series: The Epic Paradox (first planned as Mahabharata: Curses and Choices, episode 11)
 
 ## From the series plan (leads, not facts; /research checks every one)
 - Hook: "Arjuna had until sunset, or he would die."

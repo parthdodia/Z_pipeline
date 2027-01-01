@@ -1,6 +1,6 @@
 {
   "slug": "indra-armour",
-  "niche": "mahabharata",
+  "niche": "hindu-epics",
   "title": "Indra comes to Karna disguised as a beggar and asks for his armour ...",
   "archived": false,
   "gates": {},
@@ -8,6 +8,11 @@
     {
       "at": "2026-12-19T21:58:31.902Z",
       "event": "status file created from existing files (backfill)",
+      "by": "studio"
+    },
+    {
+      "at": "2027-01-01T20:21:06.860Z",
+      "event": "moved from mahabharata to hindu-epics (single channel, owner 2027-01-01)",
       "by": "studio"
     }
   ]

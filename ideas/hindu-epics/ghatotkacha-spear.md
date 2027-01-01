@@ -3,7 +3,7 @@
 - Topic: In the night battle Ghatotkacha is winning; Duryodhana begs Karna, and Karna spends the spear he was saving for Arjuna
 - For: Indian and diaspora viewers who know the names, and mythology fans new to the Mahabharata
 - One point: Krishna smiles at a death on his own side
-- Series: Mahabharata: Curses and Choices, episode 13
+- Series: The Epic Paradox (first planned as Mahabharata: Curses and Choices, episode 13)
 
 ## From the series plan (leads, not facts; /research checks every one)
 - Hook: "Karna saved one spear for Arjuna. He spent it."

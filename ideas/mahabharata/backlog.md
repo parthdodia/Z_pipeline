@@ -1,4 +1,6 @@
 # Mahabharata: Curses and Choices — 15 videos
+
+> **Closed 2027-01-01.** New videos start from [ideas/hindu-epics/backlog.md](../hindu-epics/backlog.md). Kept as history.
 Prepared 2026-12-19. Draft plan only, nothing generated or spent.
 **Owner decisions (2026-12-19, `docs/prd-mahabharata-niche.md`):** niche `mahabharata` set up; post in the order below
 but with **13 (Indra's bargain) before 12 (Ghatotkacha)**; video 1 is centred on the curse (Dwarka only the payoff,

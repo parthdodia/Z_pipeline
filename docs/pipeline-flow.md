@@ -138,6 +138,22 @@ No script, narration or renderer: a reel of 38-44 s cut to a rap that tells the 
 code enforces), `pronunciations.json`, `voice/` and `video/` (intro and outro), `music/`. Keep
 `niche.md`, `style-sheet.md` and `config.json` in agreement. Check: `node scripts/check-niche.mjs <name>`.
 
+**From 2027-01-01 there is one open niche, `hindu-epics` ("The Epic Paradox")**, for every new video
+(`docs/prd-hindu-epics-single-niche.md`). The others are closed (config `archived: true`): no new videos, but every step
+of an existing one still works. Their settings below are kept for those videos.
+
+**Hindu Epics settings** (`niches/hindu-epics/config.json`):
+
+| Setting | Value |
+|---|---|
+| Length | 45-55 s, 104-126 words (aim for 104-120), 7-9 paragraphs; long cut 60 s / 138 words |
+| Voice | ElevenLabs Cedric K, speed 1.05, one take of the whole script |
+| Art | 7-9 paintings, two-painting takes, at most 3 quick transitions, camera moves, location sheets; 1,200-credit cap |
+| Sources | Griffith for the Ramayana, Ganguli for the Mahabharata; later tellings named |
+| Music and sound | an ElevenLabs loop per video at 0.126 (-18 dB); our own sound effects, one cue per scene |
+| The verse | Ramayana videos only, when the fact sheet has one |
+| Topics | `ideas/hindu-epics/backlog.md`, two Ramayana for each Mahabharata |
+
 Lore settings (`niches/lore/config.json`):
 
 | Setting | Value |
