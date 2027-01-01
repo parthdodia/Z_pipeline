@@ -3,7 +3,7 @@
 // their music level from the Preview card (setMusicLevel) and the sound effects from its Sounds panel (setSfx).
 import { renameSync, existsSync, mkdirSync, statSync, readdirSync, rmdirSync, unlinkSync } from "node:fs";
 import { join, extname, basename, dirname } from "node:path";
-import { parseScript, schemaErrors, mp4Seconds, planOf, labelProblems, isLabelScene, isUploaded } from "../../scripts/lib.mjs";
+import { parseScript, schemaErrors, mp4Seconds, planOf, labelProblems, isLabelScene, isUploaded, notesKeys, sfxLimitProblems } from "../../scripts/lib.mjs";
 import { getSettings } from "./settings.mjs";
 import { HttpError, assertSlug, assertWord, assertSay, safePath, toRel } from "./security.mjs";
 import {
@@ -390,6 +390,13 @@ function setSfx(slug, body) {
     }
   }
   if (!what.length) return { changed: false, text: "sounds unchanged" };
+  // The Epic Paradox's limits (config sfx.maxPerScene, sfx.openingSec): said here, not at the render
+  const nc = niche(voiced.meta?.niche)?.cfg?.sfx;
+  if (edits.length && (nc?.maxPerScene || nc?.openingSec)) {
+    const sr = scriptRel(voiced.meta.niche, slug);
+    const over = sfxLimitProblems(voiced, nc, { hookType: exists(sr) ? notesKeys(parseScript(abs(sr)).notes)["hook type"] : "", sounds: Object.fromEntries(lib) });
+    if (over.length) throw new HttpError(409, `Not saved: ${over.join("; ")}`);
+  }
   for (const [rel, obj] of [[sbRel(slug), sb], [voicedRel(slug), voiced]]) {
     const errs = schemaErrors("storyboard.schema.json", obj);
     if (errs.length) throw new HttpError(422, `Not saved (${rel}): ${errs.slice(0, 3).join("; ")}`);

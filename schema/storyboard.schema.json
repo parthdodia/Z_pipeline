@@ -72,6 +72,12 @@
         "captionHighlight": {
           "type": "string"
         },
+        "lettering": {
+          "enum": [
+            "cream-gold"
+          ],
+          "description": "The Epic Paradox (owner, 2027-01-01): the screen hook in Yatra One in the bottom third, the labels in Shirorekha Mandir, flat cream and gold, no glow (renderer/src/lettering.ts). The screen hook then marks one word in *stars*, drawn in gold. Absent: the theme font, as before."
+        },
         "look": {
           "enum": [
             "flat",

@@ -8,7 +8,8 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { figureNames, sendModeFor } from "../../scripts/paradox.mjs";
-import { labelProblems } from "../../scripts/lib.mjs";
+import { hookLines } from "../../ui/server/router.mjs";
+import { hookTextProblems, labelProblems, sfxLimitProblems } from "../../scripts/lib.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const TMP = realpathSync.native(mkdtempSync(join(tmpdir(), "epic-rules-"))); // the long path: check_kit reads its own folder from its URL
@@ -39,7 +40,7 @@ const P = [
   "Send this to a mother. The sea takes his city, and far away the old grief still speaks, where",
 ];
 const NOTES = { Epic: "mahabharata", "Hook type": "family", "Re-hook": '"She gives his end a date."', Reversal: "¶5", Carry: '"Her curse was the help he needed."', "Send to": "a mother", Send: '"Send this to a mother."', "Send mode": "spoken", Loop: '"still speaks, where" → "Gandhari curses Krishna"' };
-const script = ({ p = P, notes = {}, extra = "" } = {}) => `# The Mother's Price
+const script = ({ p = P, notes = {}, extra = "", hook = "A *CURSE* HE WANTED" } = {}) => `# The Mother's Price
 
 ## Titles
 1. [Claim] A
@@ -47,7 +48,7 @@ const script = ({ p = P, notes = {}, extra = "" } = {}) => `# The Mother's Price
 3. [Question] C
 
 ## Screen hook
-HE SMILED AT IT
+${hook}
 
 ## Narration
 ${p.join("\n\n")}
@@ -97,6 +98,8 @@ const broken = {
   "send line names someone else": [{ notes: { "Send to": "a brother" } }, /doesn't name the 'Send to' person/],
   "send to everyone": [{ notes: { "Send to": "everyone" } }, /is not one kind of person/],
   "send mode differs from Studio's": [{ status: { paradox: { run: 2, sendMode: "caption" } } }, /differs from Studio's/],
+  "no gold word in the screen hook": [{ hook: "A CURSE HE WANTED" }, /exactly one word in stars/],
+  "two gold words": [{ hook: "A *CURSE* HE *WANTED*" }, /exactly one word in stars/],
   "six paragraphs": [{ p: [P[0], `${P[1]} ${P[2]}`, ...P.slice(3)], notes: { Reversal: "¶4" } }, /6 paragraphs; this format has 7-9/],
   "ten paragraphs": [{ p: [...P.slice(0, 3), "She waits.", "He waits.", "They wait.", ...P.slice(3)] }, /10 paragraphs; this format has 7-9/],
   "too few words": [{ p: P.map((x, i) => (i === 3 ? "He will fall." : i === 2 ? "You chose this." : x)) }, /needs at least 104/],
@@ -161,4 +164,37 @@ test("the kit: the epic and the figure in the title, the send line in the captio
   for (const [o, want] of [[{ title: "Why Did Gandhari Curse Krishna?" }, /lacks the epic \(Mahabharata\)/], [{ title: "Why Did Krishna Smile? | Mahabharata" }, /lacks the main character/], [{ send: "", pinned: "Send this to a mother." }, /ERROR Instagram caption: the send line is missing/], [{ pinned: "" }, /ERROR pinned comment: the send line is missing/]]) {
     const r = await kit(o); assert.equal(r.code, 1, r.out); assert.match(r.out, want);
   }
+});
+
+// ---------- phase D: the gold word and the sound limits ----------
+test("a starred first word is not read as a bullet; older niches need no stars", async () => {
+  const r = await check({ hook: "*CURSE* ME, HE SMILED" }); assert.equal(r.code, 0, r.out);
+  assert.deepEqual(hookTextProblems("SHE CAME BACK"), []);
+});
+test("sounds: one a scene, the whoosh included; the first 3 s only for a bodily hook", () => {
+  const S = { maxPerScene: 1, openingSec: 3 }, sounds = { hit: { loop: false }, rain: { loop: true } };
+  const sb = (a, b = [], transitions) => ({ transitions, scenes: [{ id: "a", durationSec: 9, narration: "one two three four five six seven eight nine", visual: { sfx: a } }, { id: "b", durationSec: 6, visual: { sfx: b } }] });
+  const run = (board, hookType = "paradox", cfg = S) => sfxLimitProblems(board, cfg, { hookType, sounds });
+  assert.deepEqual(run(sb([{ sound: "rain", at: 3 }], [{ sound: "hit" }])), []);
+  assert.deepEqual(run(sb([{ sound: "hit", at: 0 }]), "bodily"), []);
+  assert.deepEqual(run(sb([{ sound: "hit", word: "eight" }])), []);
+  assert.match(run(sb([{ sound: "hit", at: 0 }])).join(), /only a bodily hook/);
+  assert.match(run(sb([{ sound: "hit", word: "two" }])).join(), /only a bodily hook/);
+  assert.match(run(sb([{ sound: "rain", at: 0 }]), "bodily").join(), /is a bed/);
+  assert.match(run(sb([], [{ sound: "hit" }, { sound: "rain" }])).join(), /scene b: 2 sounds/);
+  assert.match(run(sb([{ sound: "rain", at: 4 }], [], [{ after: "a", sec: 2, sfx: "hit" }])).join(), /scene a: 2 sounds .*on its transition/);
+  assert.deepEqual(run(sb([{ sound: "hit", at: 0 }, { sound: "rain" }]), "paradox", { auto: true }), [], "older niches have no limits");
+});
+
+test("the cover's lines: the marked word is the gold one or none is, and make_thumbnail.py takes them all", async () => {
+  const want = { "HE REFUSED THE *THRONE*": "HE REFUSED THE|*THRONE*", "*CURSE* ME, HE SMILED": "*CURSE*|ME, HE SMILED", "SHE CAME BACK": "SHE CAME|*BACK*" };
+  for (const [hook, lines] of Object.entries(want)) assert.equal(hookLines(hook), lines);
+  const hooks = ["ONE *CURSE* SHE WAITED YEARS FOR", "HIS *BROTHERS* DIED FIRST", "*KUMBHAKARNA'S* ONE WAKING DAY", "SHE WAITED SIXTEEN LONG YEARS *BLIND*", ...Object.keys(want)];
+  const py = join(ROOT, ".venv/Scripts/python.exe"), img = join(TMP, "p.png");
+  await new Promise((ok, no) => execFile(py, ["-c", "import sys; from PIL import Image; Image.new('RGB', (1080, 1920), (90, 60, 40)).save(sys.argv[1])", img], (e) => (e ? no(e) : ok())));
+  await Promise.all(hooks.map(async (hook, i) => {
+    const lines = hookLines(hook), gold = lines.match(/\*([^*]+)\*/)?.[1];
+    if (hook.includes("*") && gold) assert.equal(gold, hook.match(/\*([^*]+)\*/)[1]);
+    await new Promise((ok, no) => execFile(py, [join(ROOT, "scripts/publish/make_thumbnail.py"), img, join(TMP, `thumb${i}`), "--style", "yatra", "--palette", "cream-gold", "--lines", lines], (e, out, err) => (e ? no(new Error(`${lines}: ${out}${err}`)) : ok())));
+  }));
 });

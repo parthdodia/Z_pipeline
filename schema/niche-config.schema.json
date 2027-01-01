@@ -712,6 +712,12 @@
         "captionHighlight": {
           "type": "string"
         },
+        "lettering": {
+          "enum": [
+            "cream-gold"
+          ],
+          "description": "The Epic Paradox (owner, 2027-01-01): the screen hook in Yatra One in the bottom third, the labels in Shirorekha Mandir, flat cream and gold, no glow (renderer/src/lettering.ts). The screen hook then marks one word in *stars*, drawn in gold. Absent: the theme font, as before."
+        },
         "look": {
           "enum": [
             "flat",
@@ -985,6 +991,16 @@
         },
         "note": {
           "type": "string"
+        },
+        "maxPerScene": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The most sounds in one scene, a quick transition's whoosh after it included (The Epic Paradox: 1). Without it, up to the schema's 4."
+        },
+        "openingSec": {
+          "type": "number",
+          "minimum": 0,
+          "description": "In the video's first seconds only one one-shot impact is allowed, and only when the script's Hook type is bodily (The Epic Paradox: 3)."
         }
       }
     },
@@ -1025,9 +1041,10 @@
         "palette": {
           "enum": [
             "gold-silver",
-            "silver-bronze"
+            "silver-bronze",
+            "cream-gold"
           ],
-          "description": "The LoreScroll fonts' colours (owner, 2026-12-17): silver-bronze (silver word, bronze-gold lines, warm glow; the default since 2026-12-23) or gold-silver (gold word, silver lines, blue glow, navy panel). Also colours yatra."
+          "description": "cream-gold (The Epic Paradox, owner 2027-01-01): flat gold word, flat cream lines, dark outline, no glow. The LoreScroll fonts' colours (owner, 2026-12-17): silver-bronze (silver word, bronze-gold lines, warm glow; the default since 2026-12-23) or gold-silver (gold word, silver lines, blue glow, navy panel). Also colours yatra."
         }
       }
     },

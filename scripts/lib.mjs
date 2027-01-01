@@ -96,11 +96,42 @@ export function notesKeys(notes) {
 export const containsLine = (text, needle) => !!needle && normalizeForQuote(text).includes(normalizeForQuote(needle));
 
 /**
+ * The Epic Paradox's sound limits (niche config sfx.maxPerScene and sfx.openingSec; owner, 2027-01-01): problems as
+ * strings. A quick transition's whoosh counts for the scene it follows. sounds: the catalog's entries by id. A cue on a
+ * word is timed from the captions, before the voice run from the word's place in the scene.
+ */
+export function sfxLimitProblems(sb, S, { hookType = "", sounds = {} } = {}) {
+  const out = [], nw = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{N}']/gu, ""), opening = [];
+  let start = 0;
+  for (const s of sb.scenes ?? []) {
+    const cues = s.visual?.sfx ?? [], whoosh = (sb.transitions ?? []).find((t) => t.after === s.id && t.sfx), dur = s.durationSec || 0;
+    const n = cues.length + (whoosh ? 1 : 0);
+    if (S?.maxPerScene && n > S.maxPerScene) out.push(`scene ${s.id}: ${n} sounds (${[...cues.map((c) => c.sound), ...(whoosh ? [`${whoosh.sfx} on its transition`] : [])].join(", ")}); this niche has at most ${S.maxPerScene} a scene`);
+    for (const c of cues) {
+      let at = start + (c.at ?? 0);
+      if (c.word) {
+        const cap = (sb.captions ?? []).find((x) => x.start >= start - 0.05 && x.start < start + dur && nw(x.text) === nw(c.word));
+        const ws = String(s.narration ?? "").split(/\s+/), k = ws.findIndex((w) => nw(w) === nw(c.word));
+        at += cap ? cap.start - start : Math.max(0, k) / Math.max(1, ws.length) * dur;
+      }
+      if (S?.openingSec && at < S.openingSec) opening.push(c.sound);
+    }
+    if (whoosh && S?.openingSec && start + dur - (whoosh.sec ?? 0) < S.openingSec) opening.push(whoosh.sfx);
+    start += dur;
+  }
+  if (opening.length && hookType.toLowerCase() !== "bodily") out.push(`${opening.join(", ")} in the first ${S.openingSec} s: only a bodily hook gets a sound there (this script's hook type is ${hookType || "not set"})`);
+  else if (opening.length > 1) out.push(`${opening.join(", ")} in the first ${S.openingSec} s: one impact at most`);
+  else if (opening.length && sounds[opening[0]]?.loop) out.push(`${opening[0]} in the first ${S.openingSec} s is a bed; only one impact (a one-shot) goes there`);
+  return out;
+}
+
+/**
  * The on-screen hook (v3.1, owner 2026-12-16): 3-6 words, shown on the first frame for about 3 s, a paradox, not the
  * title, not the spoken hook again, and a label in every other way (no sources). [{ level, msg }].
  */
 export const HOOK_TEXT_WORDS = [3, 6];
-export function hookTextProblems(text, { spokenHook = "", title = "" } = {}) {
+// lettering (theme.lettering, The Epic Paradox): one word is marked *LIKE THIS* and drawn in gold.
+export function hookTextProblems(text, { spokenHook = "", title = "", lettering = null } = {}) {
   const out = [];
   const t = fixQuotes(String(text ?? "")).trim();
   if (!t) return [{ level: "error", msg: "no screen hook: write 3-6 words for the first frame (a paradox, not the title)" }];
@@ -108,6 +139,7 @@ export function hookTextProblems(text, { spokenHook = "", title = "" } = {}) {
   if (n < HOOK_TEXT_WORDS[0] || n > HOOK_TEXT_WORDS[1]) out.push({ level: "error", msg: `screen hook "${t}" is ${n} word(s); it holds ${HOOK_TEXT_WORDS[0]}-${HOOK_TEXT_WORDS[1]}` });
   if (SOURCE_TERMS.test(t) || CITATION.test(t)) out.push({ level: "error", msg: `screen hook "${t}" looks like a source; sources go in the description, never on screen` });
   if (title && normalizeForQuote(t) === normalizeForQuote(title)) out.push({ level: "error", msg: `screen hook "${t}" is the title; it is a 3-6 word paradox, not the title` });
+  if (lettering && ((t.match(/\*/g) ?? []).length !== 2 || !/(^|\s)\*[^*\s]+\*(?=$|[\s.,!?])/.test(t))) out.push({ level: "error", msg: `screen hook "${t}": put exactly one word in stars, the noun drawn in gold (HE REFUSED THE *THRONE*)` });
   const sw = words(spokenHook), hw = words(t);
   for (let i = 0; i + 3 <= hw.length; i++) {
     const run = hw.slice(i, i + 3).join(" ");
@@ -727,7 +759,7 @@ export function parseScript(path) {
     // ## Quote: the quote line(s) with their [S#] citation, or "no-quote-survives" (Mokosh rule)
     quote: body("quote"),
     // v3.1 (owner, 2026-12-16): the 3-6 words on the first frame, and the Notes keys (Re-hook, Reversal, Send, Cut, Loop)
-    screenHook: body("screen hook").replace(/^\s*[-*]\s*/, "").replace(/^"(.*)"$/, "$1").trim(),
+    screenHook: body("screen hook").replace(/^\s*(?:-\s*|\*\s+)/, "").replace(/^"(.*)"$/, "$1").trim(), // a *starred* first word is not a bullet
     notes: body("notes"),
     sources: listItems("sources").filter((s) => !/^none\b/i.test(s)),
     status: body("status").toLowerCase().split(/\s/)[0] || "",

@@ -150,7 +150,8 @@ of an existing one still works. Their settings below are kept for those videos.
 | Voice | ElevenLabs Cedric K, speed 1.05, one take of the whole script |
 | Art | 7-9 paintings, two-painting takes, at most 3 quick transitions, camera moves, location sheets; 1,200-credit cap |
 | Sources | Griffith for the Ramayana, Ganguli for the Mahabharata; later tellings named |
-| Music and sound | an ElevenLabs loop per video at 0.126 (-18 dB); our own sound effects, one cue per scene |
+| Lettering | `theme.lettering: "cream-gold"`: screen hook in Yatra One, bottom third (the character stays in the top two thirds of painting 1), one *starred* word in gold; labels in Shirorekha Mandir; no glow. Captions stay Cinzel. Thumbnails: Yatra One, palette `cream-gold` |
+| Music and sound | an ElevenLabs loop per video at 0.126 (-18 dB), asked to swell at the reversal; our own sound effects, one a scene at most (a transition's whoosh counts), none in the first 3 s except one impact under a bodily hook |
 | Script checks | `format.paradox` (`scripts/paradox.mjs`): the hook is a statement naming a fact-sheet figure; Notes lines Epic, Hook type, Carry, Send to, Send, Send mode; a folk tale needs its on-screen label |
 | Run number | set once when the draft starts (`assignRun`; in a chat `studio-tool run-number`): odd videos speak the send line, even ones don't. It is in every Instagram caption and pinned comment |
 | Kit checks | the title names the main character and the epic (`{epic}`); the send line is in the caption and the pinned comment |

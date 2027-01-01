@@ -40,6 +40,11 @@ gate 3) → `/produce`. For a niche without paintings there is no art and no fil
      goes to the reversal. The scene with the script's Notes `Carry:` line stays clean (no title or caption). When the
      Notes plan a `Tradition label:`, put that text word for word as the `caption` of the scene that tells the folk tale
      (validate-storyboard refuses a plan without it); it is the only source-like text allowed on screen.
+     Copy the screen hook with its *stars* (the gold word). It sits in the bottom third, so painting 1's brief keeps the
+     head, main body and key object in the top two thirds and the bottom third calm; its `animate` holds that framing for
+     the first 3 s. **Sounds (fill):** at most one cue a scene, or none; the reversal and loop sounds replace the scene's
+     own, a quick transition's whoosh counts for the scene it follows, and the first 3 s are silent except one one-shot
+     impact when the Notes say `Hook type: bodily`. This wins over "Sound effects" and "Retention sounds" in step 3.
    - Scene ids are short beat words (`hook`, `price`, `jar`, `verdict-1`); they also name the
      paintings.
 4. **Planned paintings** (painted niches). No paintings exist yet: every `painting` scene is a

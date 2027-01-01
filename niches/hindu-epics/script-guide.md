@@ -55,6 +55,7 @@ With 8 or 9 paragraphs, the extra ones go to the choice. The reversal must still
 - **Loop line.** Returns to the hook's consequence in new words, or leaves a half-sentence the hook completes. Read the
   last and first lines aloud together.
 - **Screen hook.** 3-6 words, never the title and never three words in a row from the spoken hook.
+  Put exactly one word in stars, the noun drawn in gold: `HE REFUSED THE *THRONE*`.
 
 The sample lines here and in the PRD show the shape only. Check every claim in them before using one in a script.
 

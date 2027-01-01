@@ -22,7 +22,11 @@ This project turns a niche description into finished vertical shorts. Everything
   `publish.passBar`; the owner enters the numbers, and only the owner retires a hook type (`ideas/hindu-epics/channel.json`).
 - **Script checks** (`scripts/paradox.mjs`, config `format.paradox`): Notes lines Epic, Hook type, Carry, Send to, Send, Send
   mode. The draft step gives each video its run number (odd: send line spoken; even: caption only); never change either.
-- Build status (phase D) is in PRD section 11; the 30-video run waits for phase D. No new niches.
+- **Look and sound:** `theme.lettering: "cream-gold"` (`renderer/src/lettering.ts`): screen hook in Yatra One in the bottom third,
+  the character in the top two thirds of painting 1,
+  its *starred* word gold; labels in Shirorekha Mandir. One sound a scene, the first 3 s silent unless the hook is bodily
+  (`sfx.maxPerScene`, `sfx.openingSec`; `sfxLimitProblems` in scripts/lib.mjs). Only new config fields switch these on.
+- All phases are built (PRD section 11); the 30-video run can start. No new niches.
 - Before and after any pipeline change: `node experiments/hindu-epics-baseline/checks.mjs compare`.
 
 ## Scope: personal project, not Covenant House

@@ -21,6 +21,11 @@ mostly because uploaded videos' media is deleted after upload. What matters is "
 - Maricha is rendered without sound: its voice and music were deleted after upload, and only the picture is compared.
 - Abhimanyu's inputs are frozen as a spare; it has no reference render.
 
+## Test stills of the new lettering
+    node experiments/hindu-epics-baseline/lettering.mjs
+
+Writes `out/baseline-hindu-epics/stills/`: three screen hooks, three labels and a verse, in test words over Amba's pictures.
+
 ## Control: the same code rendered twice
 The first 300 frames were rendered a second time (`*-control.mp4`) and compared with the full reference:
 - Typical (median) frame: **0.0, identical**, for both videos. So rendering gives the same picture every time.

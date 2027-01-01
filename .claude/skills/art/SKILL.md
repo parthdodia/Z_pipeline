@@ -9,8 +9,9 @@ disable-model-invocation: true
 
 Script: `$0`
 
-Read `art/README.md` (folders, character rules) and `art/prompt-templates.md` (exact prompt
-wording) first. Paid credits are spent here, so say the cost before every generation round.
+Read `art/README.md` (folders, character rules), `art/prompt-templates.md` (exact prompt
+wording) and the niche's `niches/<niche>/style-sheet.md` first; every prompt follows its character rules and its "Check in
+every painting and clip" list (hindu-epics: Shiva and Vishnu only as light or silhouette, hands, bowstrings, no gore). Paid credits are spent here, so say the cost before every generation round.
 
 **v3.0 (2026-12-08): two gates here, and a hard budget.** Gate 2 (scenes): all the paintings in one grid, one
 OK from me (character sheets are a pre-step inside it). Gate 3 (clips): all the clips in one grid, one OK. Every

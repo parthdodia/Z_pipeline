@@ -142,7 +142,9 @@ export function runResults() {
     videos: base.length, missing: base.filter((b) => PLATFORMS.some((p) => !b.readings[p])).map(({ niche: x, slug, title, readings }) => ({ niche: x, slug, title, needs: PLATFORMS.filter((p) => !readings[p]) })),
     averages: EPICS.flatMap((e) => PLATFORMS.map((p) => ({ platform: p, ...summary(e, base.filter((b) => b.epic === e && b.readings[p]).map((b) => b.readings[p])) }))).filter((g) => g.videos),
   };
-  return { niche: n, bar, rows, baseline, ...(bar ? analyse(rows, bar, choices(n)) : { averages: null, hookTypes: [], sequels: [], review: null }) };
+  // shown by run number, judged in the order they were posted: a draft's number says nothing about when it went out
+  const posted = [...rows].sort((a, b) => a.date.localeCompare(b.date) || (a.run ?? Infinity) - (b.run ?? Infinity));
+  return { niche: n, bar, rows, baseline, ...(bar ? analyse(posted, bar, choices(n)) : { averages: null, hookTypes: [], sequels: [], review: null }) };
 }
 
 /** The owner's answers on the results table: retire or keep a hook type (or use it again), and a review seen. */

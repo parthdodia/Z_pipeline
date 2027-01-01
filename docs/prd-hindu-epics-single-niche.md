@@ -224,12 +224,12 @@ Every change here is switched on by a new config field. A video without that fie
 
 | # | Area | Requirement |
 |---|---|---|
-| P1 | Screen hook | Yatra One, cream `#F3E5C3`, one noun in gold `#E8B64C`, dark outline, no glow, in the top third. Mark the noun in the script as `HE REFUSED THE *THRONE*`; the word count ignores the asterisks. Today it is Cinzel, slightly above the middle |
+| P1 | Screen hook | Yatra One, cream `#F3E5C3`, one noun in gold `#E8B64C`, dark outline, no glow, in the bottom third (owner, 2027-01-01, after the test stills; first planned for the top third). Mark the noun in the script as `HE REFUSED THE *THRONE*`; the word count ignores the asterisks. Today it is Cinzel, slightly above the middle |
 | P2 | Labels | Shirorekha Mandir, same flat colours. Copy the font to `renderer/public/fonts/`. Devanagari stays in Nirmala UI |
 | P3 | Captions | No change: Cinzel, word highlight `#f3cf6a`, groups of 4 words, above the platform buttons |
 | P4 | Folk-tale label | `TRADITION, NOT VYASA` or `TRADITION, NOT VALMIKI`. The label check allows exactly these two texts; every other source on screen is still refused |
 | P5 | Cover and thumbnail | Painting 1 plus the screen hook, Yatra One, in a new flat `cream-gold` palette |
-| P6 | Painting 1 | Close on a face, eye or impossible object, large in frame, with the camera already moving |
+| P6 | Painting 1 | Close on a face, eye or impossible object, large in frame, with the camera already moving. Head and main body in the top two thirds, the bottom third calm for the screen hook |
 | P7 | Art guards | Written into the style sheet: hands, bowstrings tied at both tips, no extra limbs, Shiva and Vishnu as light or silhouette, no gore close-ups, no disrobing, no TV or film costumes |
 | S1 | Sound effects | At most one cue per scene. In the first 3 s, only one impact, and only for a `bodily` hook. The reversal, transition and loop sounds count towards the limit |
 | S2 | Music | The music prompt asks for the swell at the reversal. No lyrics, no recognisable film or serial themes |
@@ -286,9 +286,9 @@ The `/new-niche` skill is retired: moved to `archive/` and removed from Studio's
 | A Config and content | **Done 2027-01-01.** `niches/hindu-epics/`, the archived flags, the joint backlog, the 7 moved ideas (`scripts/migrate-hindu-epics.mjs`). All 191 saved checks unchanged |
 | B Studio | **Done 2027-01-01.** One channel in Studio, closed niches refused by the server, names unique across every niche, the results table, pass bar and baseline entry (`ui/server/channel.mjs`, `ui/src/components/runResults.tsx`). Tests: `experiments/hindu-epics-baseline/results.test.mjs`. The run number, and the send mode set from it, come with the draft step in C |
 | C Script | **Done 2027-01-01.** The 7.3 checks (`scripts/paradox.mjs`), `{epic}` and the send line in the kit check, the folk-tale label (P4), run number and send mode set when the draft starts, and the research, draft, storyboard and publish skills. Tests: `experiments/hindu-epics-baseline/script-rules.test.mjs`. The send line is in the Instagram caption and pinned comment of every video, so the voice is the test's only difference |
-| D | Not started |
+| D Look and sound | **Done 2027-01-01.** `theme.lettering` (`renderer/src/lettering.ts`), the `cream-gold` thumbnail palette, the starred screen-hook word, the sound limits (`sfx.maxPerScene`, `sfx.openingSec`), the music swell at the reversal, and the art skill now reads the style sheet's guards. Test stills: `experiments/hindu-epics-baseline/lettering.mjs`. Reference renders: Amba (1,600 frames) and Maricha (2,154) are byte-for-byte identical before and after |
 
-**Until D is built:** videos still show the old lettering and sound-effect density, so the 30-video run waits for it.
+**All phases are built, so the 30-video run can start.**
 
 Each phase is its own commit on branch `feature/hindu-epics`, pushed after its checks pass. To undo a phase, revert its
 commit. No phase spends credits, generates media or posts.

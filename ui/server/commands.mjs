@@ -13,7 +13,7 @@ import { loadStatus } from "./status.mjs";
 import { isCine, shotsRel, readShots, panelOf, clipOf, pictureOf, musicEdits, cutRel } from "./cinematic.mjs";
 import { buildYoutubeUpload, buildInstagramUpload } from "./publish.mjs";
 const THUMB_STYLES = ["cinzel-gold", "griffy-fire", "rune", "rune-doom", "epic", "carved", "doom", "yatra"];
-const THUMB_PALETTES = ["gold-silver", "silver-bronze"];
+const THUMB_PALETTES = ["gold-silver", "silver-bronze", "cream-gold"];
 
 export function thumbArgv(a) {
   assertSlug(a.slug);

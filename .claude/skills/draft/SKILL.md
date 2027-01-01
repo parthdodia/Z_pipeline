@@ -100,6 +100,7 @@ Niche: `$0`. Idea: everything after the niche name in: $ARGUMENTS
    - **Send mode** comes from the run number, never from you. A Studio run is told it in its prompt; in a chat, run
      `node ui/tools/studio-tool.mjs run-number $0 <slug>`. `spoken`: the send line is in the last paragraph, before the
      loop line. `caption`: the narration has no send line; write it in the Notes anyway, for the caption and pinned comment.
+   - **Screen hook:** exactly one word in stars, the noun drawn in gold: `HE REFUSED THE *THRONE*`.
    - **Folk tales** (the squirrel, the Lakshmana line and the others in `format.paradox.folkTales`): name them as a later
      tradition in the voice, and add the Notes line `Tradition label: TRADITION, NOT VALMIKI` (Ramayana) or
      `Tradition label: TRADITION, NOT VYASA` (Mahabharata).

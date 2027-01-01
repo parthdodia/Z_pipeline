@@ -46,7 +46,7 @@ const THUMB_STYLES: [string, string][] = [
   ["doom", "Doom"], ["griffy-fire", "Griffy fire (Slavic)"], ["cinzel-gold", "Cinzel gold (Ramayan)"],
   ["yatra", "Yatra One (clearest at small size)"],
 ];
-const THUMB_PALETTES: [string, string][] = [["", "Default for this niche"], ["gold-silver", "Gold and silver"], ["silver-bronze", "Silver and bronze"]];
+const THUMB_PALETTES: [string, string][] = [["", "Default for this niche"], ["gold-silver", "Gold and silver"], ["silver-bronze", "Silver and bronze"], ["cream-gold", "Cream and gold (flat)"]];
 const FIXED_COLOURS = ["griffy-fire", "cinzel-gold"];
 
 function DetailSection({ path, sec, onSaved }: { path: string; sec: any; onSaved: () => void }) {

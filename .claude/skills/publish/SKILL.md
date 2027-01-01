@@ -82,6 +82,8 @@ top of the retention kit:
   speaks it: in the Instagram caption just before the series line, and under `PINNED COMMENT:` on the line after the
   choice line. Not in `comment-options.json` and not in the YouTube description. The voice is the only thing that differs
   between spoken and caption videos, so the test stays fair.
+- **Thumbnails:** painting 1 with the screen hook's words, its *starred* word as the starred line; the niche config gives
+  Yatra One in the flat `cream-gold` palette, so pass no `--style` or `--palette`.
 - **Hashtags:** the epic's own first (`#Ramayana` or `#Mahabharata`), then the main figure.
 - The choice line may ask who was right; the carry line and the descriptions never judge.
 
@@ -216,6 +218,7 @@ summary so the owner can change it.
      added automatically), `carved` (Egyptian, Greek), `doom` (any other); lore's Slavic stories keep `griffy-fire`.
      **`yatra` (owner, 2026-12-23):** Yatra One (Google Fonts, SIL OFL, `renderer/public/fonts/yatra-one`), a bold brush
      sans that reads fastest in the phone grid; any mythology, epic's sizes and panel layout.
+     `cream-gold` (The Epic Paradox, 2027-01-01): flat gold word, flat cream lines, no glow.
      Colours: `silver-bronze` (silver starred word, bronze-gold lines, warm glow; the default since 2026-12-23) or
      `gold-silver` (gold starred word, silver lines, blue glow, navy panel); config `thumbnail.palette`, or `--palette` for one video
      (gold-silver stands out on fiery or golden paintings, silver-bronze on snow, stone and interiors). 16:9: the

@@ -17,7 +17,7 @@ function approvedDossier(n, slug) {
   if (d.factSheet) return d;
   return d.status === "approved" && loadStatus(n, slug)?.gates?.sources?.hash === d.hash ? d : null;
 }
-import { planOf, isPlaceholder, storyboardLabelProblems, LABEL_MAX, videoFormat, takesOf, characterFolder, cameraMovesOf, locationsOf, retentionOf } from "../../scripts/lib.mjs";
+import { planOf, isPlaceholder, storyboardLabelProblems, LABEL_MAX, videoFormat, takesOf, characterFolder, cameraMovesOf, locationsOf, retentionOf, parseScript, notesKeys } from "../../scripts/lib.mjs";
 
 /** Camera-led takes (owner, 2026-12-16) for this video, or null (a clip per painting; older videos). */
 const takesFor = (n, slug) => takesOf(videoFormat(niche(n).cfg?.format, slug));
@@ -620,6 +620,14 @@ export function takeFor(slug) {
   const chars = (sb?.scenes ?? []).filter((x) => !x.clip && String(x.narration ?? "").trim()).map((x) => String(x.narration).trim()).join("\n\n").length;
   return { take, matches: !!t && normWords(t.text) === normWords(said), durationSec: t?.durationSec ?? null, chars };
 }
+/** The Epic Paradox (PRD S2): the music swells where the story turns, the Notes' Reversal paragraph, as a rough share of
+ * the video (the model follows a loose arc, not seconds; the loop may start a little into the take). */
+const swellAt = (n, slug) => {
+  const at = notesKeys(parseScript(abs(scriptRel(n, slug))).notes).reversalAt, sc = (readJsonSafe(voicedRel(slug))?.scenes ?? []).filter((s) => !s.clip && s.narration);
+  if (!at || !sc[at - 1]) return "tension builds through the first half, one restrained swell just past the middle, where the story turns";
+  const total = sc.reduce((a, s) => a + s.durationSec, 0), t = sc.slice(0, at - 1).reduce((a, s) => a + s.durationSec, 0);
+  return `tension builds from the start, one restrained swell about ${Math.round(t / total * 20) * 5}% of the way through, where the story turns`;
+};
 /** Studio's record of the ElevenLabs results a run saw (read by ui/tools/eleven_tool.mjs save-take / save-music). */
 export const ELEVEN_STATE = (jobId) => `ui/state/eleven/${jobId}.json`;
 
@@ -975,6 +983,7 @@ export const STAGES = {
       `Approved clips are already in renderer/public/assets/${slug}/ (fetch_clip.mjs copied them); read their clipSec from art-notes.md or the clip's frames note.`,
       ...(niche(n).cfg?.sfx?.auto ? [
         "Sound effects (this niche has sfx.auto; owner, 2026-12-21): give every painting and clip scene its sfx cues (skill step 3, \"Sound effects\") from the library, which is all our own ElevenLabs sounds, 4 versions of each (<id>, <id>-2, <id>-3, <id>-4): .venv/Scripts/python.exe scripts/sfx/make_sfx.py --list (one line per sound: bed or one-shot, what it is, and each version's character words). Pick the version whose character fits the scene and never repeat one in a video (.venv/Scripts/python.exe -I scripts/sfx/vary.py <slug>). Never make a sound in code and never fetch recordings. When the story needs a sound the library lacks, use the nearest one and end your summary with a line: NEEDS A SOUND: <id>: <what it is>.",
+        ...(niche(n).cfg.sfx.maxPerScene ? [`This niche keeps sounds sparse (config sfx): at most ${niche(n).cfg.sfx.maxPerScene} cue a scene, and none at all is fine; the reversal and loop sounds count towards it (they replace the scene's own sound), and a quick transition's whoosh counts for the scene it follows. In the video's first ${niche(n).cfg.sfx.openingSec} s: nothing, except one one-shot impact when the script's Notes say "Hook type: bodily"; any other cue in scene 1 starts after that. validate-storyboard refuses more. This wins over the skill's "up to 4" and its hook hit.`] : []),
         "The owner tweaks the sounds in the Sounds panel under the Preview card, so no gate waits on them. List each scene's cues in your table.",
       ] : []),
       `Use every approved clip, not only the plan's "clip": true candidates (owner's rule): every scene whose plan id has an approved clip (the newest approved version) becomes a clip scene; the painting is used only where no clip of it is approved.${(() => {
@@ -1037,10 +1046,11 @@ export const STAGES = {
     ],
     prompt: ({ n, slug }) => {
       const style = niche(n)?.cfg?.music?.style ?? null;
+      const swell = niche(n)?.cfg?.format?.paradox ? swellAt(n, slug) : null;
       return [
         `Make the background music for the video "${slug}" with ElevenLabs Music: two instrumental takes of 70 seconds, from one prompt.`,
         `1. Read the approved script ${scriptRel(n, slug)} (its story, mood and where the reversal and the payoff fall) and niches/${n}/style-sheet.md. Earlier prompts the owner liked are in the .json files of art/videos/*/music/ (read one or two).`,
-        `2. Write one prompt (under 900 characters): the instruments and the feel${style ? ` (this niche's music style: ${style})` : ""}, slow and restrained so it sits under a narrator, "instrumental, no vocals", continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, and a loose arc only (tension builds through the middle, a restrained peak about two thirds in, then it eases back to the opening texture at the opening's level). Never second-by-second cues: the model does not follow them. No artist, film or song names.`,
+        `2. Write one prompt (under 900 characters): the instruments and the feel${style ? ` (this niche's music style: ${style})` : ""}, slow and restrained so it sits under a narrator, "instrumental, no vocals", continuous from the first second to the last with no silences, no fade-in and no fade-out, steady loudness, warm low end and a restrained midrange, and a loose arc only (${swell ?? "tension builds through the middle, a restrained peak about two thirds in"}, then it eases back to the opening texture at the opening's level). Never second-by-second cues: the model does not follow them. No artist, film or song names.${swell ? " Nothing that recalls a film or TV-serial theme." : ""}`,
         "3. Call mcp__elevenlabs__account_get_usage once. Remaining credits = character_limit minus character_count; if fewer than the estimate below, stop and say so.",
         "4. Call mcp__elevenlabs__creative_generate_in_flow ONCE: node_type \"music\", model_id \"eleven_music_v2_5\", generations_count 2, model_parameters {\"duration_seconds\": 70, \"instrumental\": true, \"lyrics_type\": \"instrumental\"}, your prompt, no flow_id. Never call it again to retry: every call is charged.",
         "5. Poll mcp__elevenlabs__creative_get_flow_run_status with the flow_id and session_ids, pausing with node ui/tools/studio-tool.mjs wait <poll_after_seconds> between calls, until all_completed or has_failures is true. Do not copy the links anywhere: Studio records them from the result.",

@@ -10,7 +10,7 @@ import { resolve, join } from "node:path";
 import {
   ROOT, schemaErrors, loadNiche, legacyView, videoFormat, isLegacyStoryboard, parseScript, isLegacyScript, words, wordCount, findPhrases, hasClaim, uncheckedNames, report, seekProblem, mp4Seconds,
   planOf, itemsToMake, missingLibraryItems, wardrobeMake, makeProblems, makeToDo, parseDossier, takesOf, takeGroups, transitionLook,
-  storyboardLabelProblems, retentionOf, notesKeys, hookTextProblems, normalizeForQuote,
+  storyboardLabelProblems, retentionOf, notesKeys, hookTextProblems, sfxLimitProblems, normalizeForQuote,
   cameraMovesOf, cameraMoveProblems, locationsOf, locationsMake, locationProblems, locationRefsIn, locationsToDo,
 } from "./lib.mjs";
 import { traditionLabelIn } from "./paradox.mjs";
@@ -408,7 +408,7 @@ if (planMode) {
 if (total < F.minSec || (total > F.maxSec && !retentionOf(F))) warnings.push(`total length ${total.toFixed(1)}s is outside ${F.minSec}-${F.maxSec}s`);
 
 if (cfg) {
-  for (const k of ["background", "text", "accent", "fontFamily", "captionHighlight", "look"])
+  for (const k of ["background", "text", "accent", "fontFamily", "captionHighlight", "look", "lettering"])
     if (cfg.theme[k] !== undefined && sb.theme[k] !== cfg.theme[k])
       errors.push(`theme.${k} is "${sb.theme[k]}" but niche ${cfg.name} says "${cfg.theme[k]}"`);
   const tts = sb.audio?.tts ?? {};
@@ -628,8 +628,13 @@ if (R) {
     const shown = first?.visual?.hook ?? "";
     if (!shown) errors.push(`the first scene has no screen hook: set visual.hook to the script's '## Screen hook' ("${sc.screenHook}")`);
     else if (normalizeForQuote(shown) !== normalizeForQuote(sc.screenHook)) errors.push(`the first scene's screen hook "${shown}" differs from the approved script's "${sc.screenHook}"`);
-    for (const p of hookTextProblems(shown || sc.screenHook, { spokenHook: first?.narration ?? "", title: sc.title })) (p.level === "error" ? errors : warnings).push(p.msg);
+    for (const p of hookTextProblems(shown || sc.screenHook, { spokenHook: first?.narration ?? "", title: sc.title, lettering: cfg?.theme?.lettering })) (p.level === "error" ? errors : warnings).push(p.msg);
   } else if (sc) warnings.push("the script has no '## Screen hook'; the first frame has no hook text");
+  // The Epic Paradox: one sound a scene, and only a bodily hook's impact in the first seconds (config sfx.maxPerScene)
+  if (cfg?.sfx?.maxPerScene || cfg?.sfx?.openingSec) {
+    let sounds = {}; try { sounds = JSON.parse(readFileSync(join(pub, "sfx/catalog.json"), "utf8")).sounds ?? {}; } catch { /* reported above */ }
+    errors.push(...sfxLimitProblems(sb, cfg.sfx, { hookType: notesKeys(sc?.notes ?? "")["hook type"], sounds }));
+  }
   // The Epic Paradox: a folk tale the script planned a label for shows it in one scene
   const folk = F.paradox ? traditionLabelIn(sc?.notes) : null;
   if (folk && !sb.scenes.some((s) => [s.visual?.title, s.visual?.caption].some((x) => String(x ?? "").trim().toUpperCase() === folk)))

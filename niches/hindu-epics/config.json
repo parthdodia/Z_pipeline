@@ -86,7 +86,8 @@
     "accent": "#d9a85a",
     "fontFamily": "Cinzel, Georgia, 'Times New Roman', serif",
     "captionHighlight": "#f3cf6a",
-    "look": "bronze"
+    "look": "bronze",
+    "lettering": "cream-gold"
   },
   "tts": {
     "engine": "elevenlabs-take",
@@ -156,10 +157,12 @@
       "hindu": "yatra",
       "*": "yatra"
     },
-    "palette": "silver-bronze"
+    "palette": "cream-gold"
   },
   "sfx": {
     "auto": true,
+    "maxPerScene": 1,
+    "openingSec": 3,
     "note": "Our own ElevenLabs library only (owner, 2026-12-21). Used sparsely here (owner, 2027-01-01): one cue per scene; in the first 3 s only one impact, and only for a bodily hook."
   },
   "music": {

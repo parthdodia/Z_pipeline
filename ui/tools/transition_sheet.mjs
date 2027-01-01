@@ -99,6 +99,7 @@ function nicheFormat(sb) {
   const f = n && join(ROOT, "niches", n, "config.json");
   return f && existsSync(f) ? readJson(f).format ?? {} : {};
 }
+const nicheSfx = (sb) => { const f = join(ROOT, "niches", sb?.meta?.niche ?? "-", "config.json"); return existsSync(f) ? readJson(f).sfx ?? {} : {}; };
 
 if (cmd === "save-sheet") {
   const [url] = rest;
@@ -205,6 +206,9 @@ if (cmd === "save-sheet") {
     const merged = [...(sb.transitions ?? []).filter((t) => !ids.has(t.after)), ...list.map((e) => ({ ...(sb.transitions ?? []).find((t) => t.after === e.after), ...e }))]
       .sort((a, b) => order.indexOf(a.after) - order.indexOf(b.after));
     list.splice(0, list.length, ...merged);
+    // one sound a scene (niche config sfx.maxPerScene): the scene's own sound stays, the whoosh after it goes
+    const most = nicheSfx(sb)?.maxPerScene;
+    if (most) for (const t of list) if (t.sfx && ((sb.scenes ?? []).find((s) => s.id === t.after)?.visual?.sfx ?? []).length >= most) { console.log(`transition after ${t.after}: no whoosh, its scene has its sound`); delete t.sfx; }
     if (list.length) sb.transitions = list;
     else delete sb.transitions;
     writeJson(p, sb);

@@ -6,9 +6,6 @@ Painting and clip rules for every video are in `art/README.md`; join rules are i
 **Painted look:** full-screen paintings in the bronze-gold style: angular planes like carved wood, warm golden key light,
 violet-indigo shadows.
 
-> **Phase D (not built yet):** the new hook, label and thumbnail lettering described under "On-screen text" needs renderer
-> changes. Until then videos show the current Cinzel style.
-
 ## Characters
 - Every design is our own. Never based on a TV serial's or film's casting, costumes or posters.
 - Recurring figures keep one sheet across the channel, so viewers recognise them: Rama, Sita, Lakshmana, Bharata, Hanuman,
@@ -33,6 +30,9 @@ violet-indigo shadows.
   design choice".
 
 ## Opening frame
+- **The screen hook sits in the bottom third, so the character's head and main body, and the action, stay in the top two
+  thirds** (owner, 2027-01-01). The brief says so, and keeps the bottom third calm: cloth, ground, water, smoke or dark
+  background, never a face, a hand or the key object. The first take keeps that framing for its first 3 seconds.
 - Painting 1 is close on a face, an eye or an impossible object (`plan.opener`). The face is large enough to read on a
   phone with the sound off.
 - The camera is already moving in the first frame.
@@ -64,8 +64,9 @@ description comes from the fact sheet where the text says anything; the rest is 
 - The shortest sentences come just before the payoff.
 
 ## On-screen text
-- **Screen hook:** 3-6 words in the top third, from the first frame for 3 seconds. Yatra One, flat cream `#F3E5C3`, one
-  noun in gold `#E8B64C`, dark outline, no glow. Captions start after it.
+- **Screen hook:** 3-6 words in the bottom third, from the first frame for 3 seconds. Yatra One, flat cream `#F3E5C3`, one
+  noun in gold `#E8B64C`, dark outline, no glow. Captions start after it. The script marks the gold word in stars:
+  `HE REFUSED THE *THRONE*`.
 - **Labels:** Shirorekha Mandir in the same colours. A one-row tag for about 3 seconds: a name, place, time or moment.
   Title at most 18 characters, caption at most 30, at most two names, no full stops.
 - **Never a source on screen.** The one exception is the folk-tale label: `TRADITION, NOT VYASA` or `TRADITION, NOT
@@ -81,9 +82,10 @@ description comes from the fact sheet where the text says anything; the rest is 
   of faces.
 
 ## Cover and thumbnail
-- Painting 1 plus the screen hook, in the same lettering, on every video.
+- Painting 1 plus the screen hook, in the same lettering (Yatra One, palette `cream-gold`), on every video.
 
 ## Music and sound
 - An ElevenLabs loop in the hindu style, low under the voice, swelling at the reversal. No lyrics.
 - One sound effect per scene at most, only for what is in the picture or the text: a bowstring, a conch, fire, rain, a
-  murmuring hall. In the first 3 seconds only one impact, and only when the hook is bodily.
+  murmuring hall. The reversal, loop and quick-transition sounds count towards it. In the first 3 seconds only one impact,
+  and only when the hook is bodily. validate-storyboard checks both (config `sfx.maxPerScene`, `sfx.openingSec`).

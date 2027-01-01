@@ -38,6 +38,7 @@ owner; cinzel-gold before):
   (the default since 2026-12-23, owner; gold-silver before):
     silver-bronze  silver (marble) big word, bronze-gold lines, warm glow, warm brown outline and panel
     gold-silver    gold big word, silver lines, blue glow, navy outline, shading and 16:9 panel
+    cream-gold     flat gold big word, flat cream lines, dark outline, no glow or shadow (The Epic Paradox, 2027-01-01)
   Their 16:9 is the panel layout. Sizes are fixed per font (about 6 letters in the big word, 13 per line).
 Place and size (owner, 2026-12-18, set by dragging in Studio's thumbnail editor): --v-place / --w-place "x,y,size"
 put the text block's centre at x, y (shares of the picture) at size times the standard (0.4-2.0), for the vertical
@@ -85,6 +86,9 @@ PALETTES = {
                         pglow=(25, 50, 140)),
     "silver-bronze": dict(big=((255, 255, 255), (230, 228, 222), (175, 170, 160)), normal=((238, 196, 136), (205, 145, 80)),
                           glow=((210, 130, 50), 0.09, 1.1), **WARM),
+    # The Epic Paradox (owner, 2027-01-01): the screen hook's flat colours (renderer/src/lettering.ts), no glow or shadow
+    "cream-gold": dict(big=((232, 182, 76), (232, 182, 76)), normal=((243, 229, 195), (243, 229, 195)), glow=None,
+                       outline=(20, 10, 4), shade=(12, 6, 4), panel=(22, 12, 8), pglow=(22, 12, 8), flat=True),
 }
 # LoreScroll fonts: file, (big, other lines, name) vertical and 16:9, extra settings
 LORE_FONTS = {
@@ -130,6 +134,7 @@ class Line:
                  path: Path = FONT, is_name: bool = False, outline=WARM["outline"]):
         self.text, self.colours, self.glow, self.weight, self.path = text, colours, glow, weight, path
         self.outline = outline
+        self.flat = False
         self.base, self.k_spacing, self.k_stroke, self.is_name = size, spacing, stroke, is_name
         self.scale(1.0)
 
@@ -162,8 +167,9 @@ class Line:
             g = render(self.stroke + 6).filter(ImageFilter.GaussianBlur(self.size * blur))
             canvas.paste(Image.new("RGB", (W, H), colour), (0, 0), g.point(lambda v: min(255, int(v * strength))))
         outline = render(self.stroke)
-        shadow = outline.filter(ImageFilter.GaussianBlur(max(4, self.size * 0.05)))
-        canvas.paste(Image.new("RGB", (W, H), (0, 0, 0)), (int(self.size * 0.03), int(self.size * 0.05)), shadow.point(lambda v: int(v * 0.8)))
+        shadow = outline.filter(ImageFilter.GaussianBlur(max(4, self.size * 0.05))) if not self.flat else None
+        if shadow:
+            canvas.paste(Image.new("RGB", (W, H), (0, 0, 0)), (int(self.size * 0.03), int(self.size * 0.05)), shadow.point(lambda v: int(v * 0.8)))
         canvas.paste(Image.new("RGB", (W, H), self.outline), (0, 0), outline)
         fill = render(0)
         box = fill.getbbox()
@@ -199,6 +205,8 @@ def build_lines(spec: str, name: str | None, style: dict, which: str) -> list[Li
         # a real line, readable in the grid (a small letter-spaced label was ~9 px there)
         lines.append(Line(t(name.upper()), label, style["normal"] if style.get("lore") else WHITE,
                           0.12 if path == FONT else 0.04, k(label, 0.10), path=path, is_name=True, outline=ol))
+    for ln in lines:
+        ln.flat = bool(style.get("flat"))
     return lines
 
 

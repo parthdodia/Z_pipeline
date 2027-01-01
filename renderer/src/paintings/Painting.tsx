@@ -8,6 +8,7 @@ import { AbsoluteFill, cancelRender, continueRender, delayRender, interpolate, s
 import type { Theme, Visual } from "../types";
 import { snapProgress, type RunCamera } from "../camera";
 import { HOOK_TEXT_SEC } from "../HookText";
+import { CREAM, GOLD, flat } from "../lettering";
 
 /** A painting with its file (a planned one without src is drawn as a placeholder card by SceneView). */
 export type PaintingVisual = Extract<Visual, { type: "painting" }> & { src: string };
@@ -299,6 +300,24 @@ export const SceneTitle = ({ title: t, caption: c, theme, position = "top", afte
   const textIn = interpolate(f, [6, 20], [0, 1], clamp) * (verse ? 1 : interpolate(f, [holdF, holdF + LABEL_FADE_SEC * fps], [1, 0], clamp));
   const shadow = "0 3px 8px rgba(0,0,0,.9), 0 0 30px rgba(0,0,0,.7)";
   const middle = position === "middle";
+  // The Epic Paradox (theme.lettering): Shirorekha Mandir, flat cream and gold; a verse keeps its Devanagari font. The
+  // font has its own headline bar, so no rule under the title
+  // (a letter is at most about 0.67 of its size wide on average: each line is as large as fits one row, up to its own limit)
+  const fit = (s: string, most: number) => Math.floor(Math.min(most, 850 / (0.67 * s.length)));
+  const epic = (s: string, color: string, size: number, top: number) => (
+    <div style={{ fontFamily: `"Shirorekha Mandir", ${theme.fontFamily ?? "serif"}`, fontSize: size, lineHeight: 1.1, marginTop: top, textTransform: "uppercase", whiteSpace: verse ? undefined : "nowrap", ...devaStyle(s, theme, 46), ...flat(color, size > 60 ? 5 : 4), ...(verse ? { fontWeight: 700 } : {}) }}>
+      {s.replace(/[‘’]/g, "'")}
+    </div>
+  );
+  if (theme.lettering) return (
+    <AbsoluteFill style={{
+      padding: middle ? "0 130px 0 86px" : "170px 130px 0 86px", justifyContent: middle ? "center" : "flex-start", alignItems: "center", textAlign: "center",
+      opacity: textIn, transform: `translateY(${lerp(24, 0, interpolate(f, [6, 20], [0, 1], clamp))}px)`,
+    }}>
+      {title && epic(title, GOLD, fit(title, 78), 0)}
+      {caption && epic(caption, CREAM, fit(caption, title ? 54 : 66), title ? 12 : 0)}
+    </AbsoluteFill>
+  );
   return (
     <AbsoluteFill style={{
       padding: middle ? "0 130px 0 86px" : "150px 130px 0 86px", justifyContent: middle ? "center" : "flex-start", alignItems: "center", textAlign: "center",

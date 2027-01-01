@@ -13,6 +13,7 @@ import { OneTakeTrack, oneTakeSchedule, TakeTrack, takeSchedule, transitionSched
 import { InsertTrack, insertSchedule } from "./clips/Insert";
 import { SceneTitle } from "./paintings/Painting";
 import { HOOK_TEXT_SEC, HookText } from "./HookText";
+import { LETTERING_FACES } from "./lettering";
 import { LoopShiftLayer } from "./LoopShift";
 import { musicLevelAt, musicLevels, speechSpans } from "./music";
 import { SoundEffects } from "./sfx";
@@ -196,7 +197,7 @@ export const Video = (sb: Storyboard) => {
         fontFamily: sb.theme.fontFamily ?? "Inter, Arial, sans-serif",
       }}
     >
-      <style>{FONT_FACES}</style>
+      <style>{sb.theme.lettering ? FONT_FACES + LETTERING_FACES : FONT_FACES}</style>
       {takes ? <TakeTrack takes={takes} theme={sb.theme} transitions={transitions} /> : oneTake && <OneTakeTrack items={oneTake} theme={sb.theme} />}
       {inserts.length > 0 && <InsertTrack items={inserts} theme={sb.theme} />}
       {oneTake && sb.scenes.map((scene, i) => {

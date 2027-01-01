@@ -106,7 +106,7 @@ else if (F.style === "story") {
     } else if (!N.send) errors.push(`no 'Send: "..."' line in '## Notes': one line in the last two paragraphs a viewer would send to a friend (a debate or identity line, never a call to action)`);
     else if (!containsLine(P.slice(-2).join(" "), N.send)) errors.push(`the Send line "${N.send.slice(0, 50)}" is not in the last two paragraphs (word for word)`);
     if (!N.loop) errors.push(`no 'Loop: "<last words>" → "<first words>"' line in '## Notes': every new video loops`);
-    for (const p of hookTextProblems(s.screenHook, { spokenHook: hook, title: s.title }))
+    for (const p of hookTextProblems(s.screenHook, { spokenHook: hook, title: s.title, lettering: cfg?.theme?.lettering }))
       (p.level === "error" ? errors : warnings).push(p.msg + (s.has("screen hook") ? "" : " (add a '## Screen hook' section)"));
     const past = pastTenseShare(s.narration);
     if (past > 0.5) warnings.push(`the story reads in the past tense (${Math.round(past * 100)}% of its verbs); new scripts are told in the present tense ("she walks into the hut")`);

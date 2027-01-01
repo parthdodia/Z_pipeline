@@ -148,6 +148,8 @@ export type Theme = {
   fontFamily?: string;
   captionHighlight?: string;
   look?: "flat" | "bronze";
+  /** The Epic Paradox lettering for the screen hook and labels (lettering.ts); absent: the theme font, as before. */
+  lettering?: "cream-gold";
 };
 
 export type CaptionWord = { text: string; start: number; end: number };

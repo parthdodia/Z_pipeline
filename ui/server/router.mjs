@@ -72,8 +72,23 @@ const testedSays = (n, w) => [...new Set(listJobs().filter((j) => j.command === 
 
 const MOTIONS = ["push-in", "pull-out", "pan-left", "pan-right", "rise", "fall"];
 
-/** The screen hook as thumbnail lines: capitals, the last word big (when short), the rest in lines of up to 13. */
-function hookLines(hook) {
+// Yatra One's letter widths, as shares of the text size (A-Z, then the rest at their usual width)
+const YATRA_W = Object.fromEntries([..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((c, i) => [c, [657, 694, 706, 766, 632, 582, 813, 742, 290, 353, 680, 607, 871, 742, 803, 649, 803, 679, 726, 647, 721, 647, 1108, 710, 591, 835][i] / 1000]));
+const yatraWidth = (t) => [...t].reduce((a, c) => a + (YATRA_W[c] ?? (c === "'" ? 0.16 : c === " " ? 0.35 : 0.6)), 0);
+// the widest line make_thumbnail.py takes in yatra, in text sizes: the big word, any other line (16:9 is the tighter)
+const BIG_ROOM = 5.2, LINE_ROOM = 9.9;
+/**
+ * The screen hook as thumbnail lines: capitals, the last word big (when short), the rest in lines of up to 13. The Epic
+ * Paradox marks its gold word itself: that word is the big line when the whole fits three rows, else nothing is big, so the
+ * cover never turns another word gold than the first frame does.
+ */
+export function hookLines(hook) {
+  const m = String(hook).toUpperCase().trim().replace(/[.!?]+$/, "").match(/^([^*]*)\*([^*]+)\*([^*]*)$/);
+  if (m) {
+    const rowsOf = (t) => t.split(/\s+/).filter(Boolean).reduce((r, w) => (r.length && yatraWidth(`${r.at(-1)} ${w}`) <= LINE_ROOM ? [...r.slice(0, -1), `${r.at(-1)} ${w}`] : [...r, w]), []);
+    const after = m[3].replace(/^[.,!?]+/, ""), rows = [...rowsOf(m[1]), `*${m[2].trim()}*`, ...rowsOf(after)];
+    return (yatraWidth(m[2].trim()) <= BIG_ROOM && rows.length <= 3 ? rows : rowsOf(m[1] + m[2] + m[3])).join("|");
+  }
   const words = String(hook).toUpperCase().replace(/[.!?]+$/, "").split(/\s+/).filter(Boolean);
   if (!words.length) return null;
   const big = words.length > 1 && words[words.length - 1].length <= 8 ? words.pop() : null;
