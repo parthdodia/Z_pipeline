@@ -59,6 +59,9 @@
       "notes": [],
       "approvedAt": "2026-12-29T06:50:15.157Z",
       "hash": "sha1:9c8a0bbac91fb57528501eaf57de879dacebecc2"
+    },
+    "kit": {
+      "approvedAt": "2026-12-29T20:46:13.436Z"
     }
   },
   "history": [
@@ -161,6 +164,26 @@
       "at": "2026-12-29T18:39:53.658Z",
       "event": "Claude publish run ok ($1.11), claude-sonnet-5-5",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-29T20:44:26.891Z",
+      "event": "first comment picked: \"Which hits harder: the hall's silence, or the robes pouring down?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-29T20:46:13.437Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T03:08:17.382Z",
+      "event": "marked uploaded 2026-12-30",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T03:08:17.418Z",
+      "event": "cleaned up after upload: 19 files, 220 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -172,5 +195,10 @@
   },
   "credits": {
     "spent": 704
+  },
+  "uploaded": {
+    "date": "2026-12-30",
+    "youtube": "https://youtube.com/shorts/6zWoV0QkkLw",
+    "instagram": "https://www.instagram.com/reel/DhktbfvTk2s/"
   }
 }

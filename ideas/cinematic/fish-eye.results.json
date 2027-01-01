@@ -1,0 +1,53 @@
+{
+  "slug": "fish-eye",
+  "niche": "cinematic",
+  "uploaded": "2027-01-01",
+  "platforms": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/MPnbWR3ZLlw",
+      "48h": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      },
+      "7d": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      }
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/p/Dhp2_HHzncc/",
+      "48h": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      },
+      "7d": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "made": "2026-12-31T12:00:00Z",
+  "board": true,
+  "settings": {
+    "sheet": {
+      "model": "gpt-image-2-5-flare",
+      "mode": "image2image",
+      "aspectRatio": "4:5",
+      "resolution": "4k",
+      "quality": "medium"
+    },
+    "clip": {
+      "model": "vivix-w1",
+      "mode": "image2video",
+      "seconds": 5,
+      "resolution": "720p",
+      "aspectRatio": "9:16"
+    }
+  },
+  "sheet": {
+    "prompt": "One image: a storyboard sheet, a 3 x 2 grid of six equal tall vertical 9:16 panels separated by thin solid black gutters, no text, no numbers, no captions, no borders other than the black gutters. Every panel is painted in the exact style of the reference paintings: a warm bronze-gold Indian epic painting, flat angular brush planes, soft hazy light, the same palette of ochre, sandstone, deep red and gold. These are empty establishing frames for camera moves: no face in focus anywhere, no hands, no blood, no weapons in anyone's grip, any people only tiny, far and soft. Reading order, left to right, top row then bottom row. Panel 1: seen from high above the carved pale-sandstone pillars of a royal gate court (the gate court of the first reference), looking down onto the sunlit stone paving, long afternoon shadows of the pillars lying across the empty paving, a red-and-gold banner hanging from a pole in the foreground edge, temple towers soft in warm haze behind. Panel 2: close up the side of a tall carved sandstone pillar of the same gate court with the red-and-gold banner hanging beside it, against a warm hazy golden sky with drifting cloud, the shadow of the pillar falling across the paving below; no people. Panel 3: inside a great hall of dark carved wood (the hall of the third reference), looking up into the high dark carved beams, a tall brass oil lamp on its stand in the lower corner with small flames, thick grey-gold smoke rising from it into the beams, shafts of daylight through the pillars. Panel 4: a tall brass oil lamp close up in the same hall, its flames bright, smoke curling up and thickening across the frame, the dark pillars and the seated lords far behind blurred into warm shapes. Panel 5: the same royal gate court at low angle from the paving, the empty pale stone stretching away to the carved pillars and the dark gate hall, the sun a pale disc in golden haze above, dust motes turning in the light. Panel 6: the same dark wooden hall, its smoke thickening into a pale golden haze that fills most of the frame, through it the faint bright opening between two pillars toward open daylight. Keep the six panels the same size and the gutters thin and black.",
+    "references": [
+      {
+        "image": "art/videos/amba-shikhandi/scene-3-refused.png"
+      },
+      {
+        "image": "art/videos/amba-shikhandi/scene-4-siva.png"
+      },
+      {
+        "image": "art/videos/amba-shikhandi/scene-5-vow.png"
+      },
+      {
+        "image": "art/videos/amba-shikhandi/scene-6-arrows.png"
+      }
+    ],
+    "file": "art/videos/amba-shikhandi/transitions/sheet-v1.png"
+  },
+  "transitions": [
+    {
+      "name": "transition-refused",
+      "after": "refused",
+      "next": "siva",
+      "options": [
+        1,
+        2
+      ],
+      "panel": "art/videos/amba-shikhandi/transitions/sheet-v1-panel-1.png",
+      "endFrame": "art/videos/amba-shikhandi/transitions/end-refused.png",
+      "motion": "the camera lifts over the gate court's carved pillars as the sun swings across the sky, shadows sweeping round the paving and the light turning from summer glare to monsoon grey to a cold clear dawn, then sinks through grey-green forest mist onto a trodden clearing still moving as the clip ends; no faces, no figure in focus",
+      "reason": "twelve years pass and the place changes, from Salwa's court to the forest where she fasts (5.189.5); only the light and the seasons pass; over the words at a join between takes (owner, 2026-12-24, takes first)",
+      "sfx": "wind-howl-2",
+      "prompt": "Amba, the eldest princess of Kasi, has just been laughed at and cast off by Salwa, king of the Salwas, in the gate court of his city, as one carried off by force by Bhishma. Grief turns to vengeance: for twelve years she will fast in the forests of the ascetics, until the god Siva comes to her. This clip is only time and place passing, heavy and solemn; no person acts. The clip opens on the start frame, the empty sunlit gate court of carved pale-sandstone pillars and stone paving with its red-and-gold banner. The camera lifts at once and keeps travelling up and over the carved pillars; the sun swings across the sky, the pillars' shadows sweep round the paving, the banner snaps in rising wind, the light turns from summer glare to the grey of monsoon rain sweeping across, to cold clear dawn; the court falls away below and grey-green mist rolls in, the camera sinking forward through it between tall sal trees. No new faces, no figure in focus, no hands; the banner stays on its pole, the stones and pillars stay where they stand; only light, shadow, rain, mist, leaves and cloth move. The camera never slows: still moving forward and down, it arrives on the end frame only in the last 0.3 seconds: a misty forest clearing at first light, tall sal trees and two thatched huts, Amba kneeling as a gaunt ascetic with matted hair coiled high in a kusha-grass wrap, palms joined, face raised to the tall pale god Siva who stands with his trident upright and his left hand raised, a ring of old bark-clad ascetics kneeling and one lying flat in reverence, all in warm golden mist. No hold, no settle on the end frame."
+    },
+    {
+      "name": "transition-vow",
+      "after": "vow",
+      "next": "tenth",
+      "options": [
+        3,
+        4
+      ],
+      "panel": "art/videos/amba-shikhandi/transitions/sheet-v1-panel-3.png",
+      "endFrame": "art/videos/amba-shikhandi/transitions/end-vow.png",
+      "motion": "lamp smoke in the hall's dark beams thickens and is torn by wind into pale rolling battle dust that parts on an open plain under a hard noon sky, banners snapping and arrow shafts standing in the earth, the camera still travelling as the clip ends; no faces, no figure in focus",
+      "reason": "a jump in time and place from the vow in the hall to the tenth day of the war (5.195.15 to 6.120.9); over the words at a join between takes (owner, 2026-12-24, takes first)",
+      "sfx": "whoosh-3",
+      "prompt": "In the Kuru assembly old Bhishma has just told the lords that Sikhandin is Amba reborn, and has spoken his vow, known over all the world: he will never shoot at one who was a woman before. That vow will decide his death on the tenth day of the great war at Kurukshetra. The mood is grave and fated; no person acts in this clip. The clip opens on the start frame, the dark carved wooden hall with its brass oil lamp and smoke rising into the high beams. The camera drives forward and up into the smoke at once; the lamp smoke thickens and rolls across the lens, a hard wind tears it into pale golden rolling dust, and the dust parts as the camera keeps travelling out over an open battle plain under a bright sky, banners snapping on their poles, arrow shafts standing still in the trampled earth, far chariots soft in the dust. No new faces, no figure in focus, no hands, no blow landing; the lamp stays on its stand, the arrows in the earth stay put; only smoke, dust, flame, banners and cloud move. The camera never slows: still moving forward, it arrives on the end frame only in the last 0.3 seconds: Kurukshetra at midday, on the right old white-bearded Bhishma standing in his golden war car in a bronze scale cuirass, smiling, golden-fletched arrows standing in his mail, his black bow broken in two; on the left Sikhandin in a riveted brown cuirass drawing a pale bow, and behind him Arjuna in gold lamellar armour drawing a dark bow over his shoulder; a long line of gold arrows streaking low across the foreground, foot soldiers in the dust between. No hold, no settle on the end frame."
+    }
+  ]
+}

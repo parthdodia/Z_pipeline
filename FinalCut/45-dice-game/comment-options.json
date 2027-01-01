@@ -1,0 +1,51 @@
+{
+  "current": "Which hits harder: the hall's silence, or the robes pouring down?",
+  "options": [
+    {
+      "id": 1,
+      "style": "Who was right?",
+      "text": "Vikarna said she was not won; Karna said she was. Who was right?",
+      "from": "fact sheet 8 (Vikarna holds Draupadi not won; Karna says take off the robes); what survives (Vikarna: 2.66.26; Karna: 2.66.28-29; the hall never rules)"
+    },
+    {
+      "id": 2,
+      "style": "A reading",
+      "text": "Lost himself first, or still hers to stake? Which reading of the dice?",
+      "from": "fact sheet 4, 6, 7; what survives (Bhishma cannot decide, 2.66.18; Vikarna says he had lost himself first, 2.66.26)"
+    },
+    {
+      "id": 3,
+      "style": "Braver",
+      "text": "Braver: Vikarna speaking alone against the hall, or Draupadi refusing a third boon?",
+      "from": "fact sheet 8, 12"
+    },
+    {
+      "id": 4,
+      "style": "Would you have...?",
+      "text": "Would you have asked for a third boon when the king offered it?",
+      "from": "fact sheet 12"
+    },
+    {
+      "id": 5,
+      "style": "Which hits harder?",
+      "text": "Which hits harder: the hall's silence, or the robes pouring down?",
+      "from": "fact sheet 6, 7, 9"
+    },
+    {
+      "id": 6,
+      "style": "One word",
+      "text": "One word for the elders' silence in that hall. What is yours?",
+      "from": "fact sheet 6, 7"
+    },
+    {
+      "id": 7,
+      "style": "Team A or team B",
+      "text": "Team Bhishma, who could not decide, or team Vikarna, who spoke alone?",
+      "from": "fact sheet 7, 8"
+    }
+  ],
+  "chosen": {
+    "id": 5,
+    "at": "2026-12-29T20:44:26.876Z"
+  }
+}

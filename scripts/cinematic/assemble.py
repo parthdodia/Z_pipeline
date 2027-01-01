@@ -241,6 +241,7 @@ class Reel:
         self.prologue = self.read_prologue()
         if self.prologue:
             self.put_prologue_first()
+        self.keep_paintings()
         self.starts = self.clip_starts()
 
     def rap_timeline(self):
@@ -312,6 +313,16 @@ class Reel:
         self.total += by
         self.caption(p["words"] + [{**w, "start": w["start"] + by, "end": w["end"] + by} for w in self.rap["words"]])
 
+    def keep_paintings(self):
+        """Clips the owner keeps as their painting (cut.json "stills", PRD L21): the camera pushes in, 8% a second."""
+        keep = {c for c in self.cut.get("stills") or [] if c in self.clips}
+        if self.animatic or not keep:
+            return
+        gone = sorted(c for c in keep if not panel_file(self.slug, c))
+        if gone:
+            die(f"no painting for {', '.join(gone)} (art/videos/{self.slug}/panels/)")
+        self.shots = [{**s, "still": True, "push": 0.08 * (s["to"] - s["from"])} if s["clip"] in keep and not s.get("still") else s for s in self.shots]
+
     def clip_starts(self):
         """Where each shot starts in its clip: the owner's pick, else the clip's moving middle, shot after shot."""
         out, picks = {}, self.cut.get("starts") or {}
@@ -345,7 +356,7 @@ class Reel:
         """The shot's k frames before transitions, as 1080x1920 arrays."""
         hold = int((s.get("fx") or {}).get("freezeFrames") or 0)  # a chant's answer: the picture freezes, zooms in, plays on
         punch = 0.08 if s.get("punch") and not hold else 0.0
-        push = 0.16 if s.get("still") else 0.05 if self.animatic else 0.0  # a painted panel is pushed into, slowly
+        push = s.get("push", 0.16) if s.get("still") else 0.05 if self.animatic else 0.0  # a painted panel is pushed into, slowly
         if self.animatic or s.get("still"):
             f = panel_file(self.slug, s["clip"])
             if f:

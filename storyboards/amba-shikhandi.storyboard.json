@@ -18,7 +18,7 @@
   },
   "audio": {
     "voice": null,
-    "music": null,
+    "music": "assets/amba-shikhandi/music-eleven-take1-53s-loop.wav",
     "tts": {
       "engine": "elevenlabs-take",
       "voice": "aeRRtStOTA4yfgjsd8Bd",
@@ -28,7 +28,8 @@
       "lang": "en-gb",
       "align": "whisper",
       "take": "art/videos/amba-shikhandi/voice/narration-cedric-take1.json"
-    }
+    },
+    "musicLoop": true
   },
   "captions": [],
   "scenes": [
@@ -38,7 +39,31 @@
       "durationSec": 4.3,
       "source": "P1 (hook): she builds a pyre on the banks of the Yamuna, lights it herself and enters the fire, saying it is 'for Bhishma's destruction' — [S1 5.190.4]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/amba-shikhandi/clip-scene-1-hook-fire.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/amba-shikhandi/scene-2-sisters.png",
+        "lead": {
+          "src": "assets/amba-shikhandi/scene-1-hook-fire-v2.png",
+          "depth": "assets/amba-shikhandi/scene-1-hook-fire-v2.depth.png",
+          "dolly": {
+            "x": 0.5,
+            "y": 0.28
+          }
+        },
+        "seam": 5,
+        "sfx": [
+          {
+            "sound": "drum-hit-4",
+            "at": 0,
+            "volume": 0.55
+          },
+          {
+            "sound": "pyre-3",
+            "volume": 0.3
+          }
+        ],
         "hook": "SHE CAME BACK",
         "snap": {
           "word": "walks",
@@ -68,7 +93,8 @@
           "setting": "Dusk on the bank of the Yamuna, a pyre of forest wood lit by her own hand; a one-off place, a design choice (5.190.4).",
           "handover": "continuous",
           "handoverReason": "the fire fills the frame and the shot carries back in time inside one take through that glare (a quick transition in the first 2 s is refused, and the hook scene is only 4.3 s)"
-        }
+        },
+        "blend": 0.5
       }
     },
     {
@@ -77,7 +103,31 @@
       "durationSec": 7.8,
       "source": "P2 (re-hook): Bhishma names Sikhandin as Amba reborn and tells the story himself; he carries the three daughters of the ruler of Kasi from their self-choice; the eldest says she had chosen Salwa in her heart; he lets her go — [S1 5.174.2-5.174.6, 5.175.1-5.175.2, 5.176.1, 5.195.14]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/amba-shikhandi/clip-scene-1-hook-fire.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/amba-shikhandi/scene-3-refused.png",
+        "lead": {
+          "src": "assets/amba-shikhandi/scene-2-sisters.png",
+          "depth": "assets/amba-shikhandi/scene-2-sisters.depth.png",
+          "dolly": {
+            "x": 0.42,
+            "y": 0.45
+          }
+        },
+        "seam": 12.033,
+        "sfx": [
+          {
+            "sound": "chariot-2",
+            "volume": 0.3
+          },
+          {
+            "sound": "arrow-volley-3",
+            "word": "carries",
+            "volume": 0.4
+          }
+        ],
         "title": "AMBA",
         "caption": "ELDEST DAUGHTER OF KASI",
         "snap": {
@@ -116,7 +166,8 @@
           "setting": "The self-choice ground beside the city of the ruler of Kasi, midday; a one-off place, a design choice (5.174.3).",
           "handover": "continuous",
           "handoverReason": "she is let go and rides straight on to Salwa; the green shawl carries the shot to the next take"
-        }
+        },
+        "from": 5
       }
     },
     {
@@ -125,9 +176,32 @@
       "durationSec": 7,
       "source": "P3: Salwa laughs and refuses her as one 'forcibly ravished by Bhishma'; he casts her off 'like a snake casting off his slough' — [S1 5.176.2-5.176.6]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/amba-shikhandi/clip-scene-3-refused.mp4",
+        "clipSec": 8.042,
+        "fit": "stretch",
+        "endSrc": "assets/amba-shikhandi/scene-4-siva.png",
+        "lead": {
+          "src": "assets/amba-shikhandi/scene-3-refused.png",
+          "depth": "assets/amba-shikhandi/scene-3-refused.depth.png",
+          "dolly": {
+            "x": 0.27,
+            "y": 0.28
+          }
+        },
+        "seam": 5.983,
+        "sfx": [
+          {
+            "sound": "wind-gentle-3",
+            "volume": 0.18
+          },
+          {
+            "sound": "lament-single-2",
+            "word": "casts",
+            "volume": 0.35
+          }
+        ],
         "title": "SALWA",
-        "caption": "KING OF THE SALWAS",
         "snap": {
           "word": "laughs",
           "motion": "push-in"
@@ -165,7 +239,9 @@
           "setting": "The gate court of the city of the ruler of the Salwas, afternoon; a one-off place, a design choice (5.176.2).",
           "handover": "quick",
           "handoverReason": "twelve years pass and the place changes: from Salwa's court to the forest where she fasts (5.189.5)"
-        }
+        },
+        "from": 0.583,
+        "blend": 0.5
       }
     },
     {
@@ -174,9 +250,31 @@
       "durationSec": 5.8,
       "source": "P4: twelve years of fasting, then Siva appears and promises 'Thou shalt slay Bhishma, and even obtain manhood', reborn in Drupada's line — [S1 5.189.5, 5.190.2-5.190.4]",
       "visual": {
-        "type": "painting",
-        "title": "SIVA",
-        "caption": "THE PROMISE",
+        "type": "clip",
+        "src": "assets/amba-shikhandi/clip-scene-4-siva.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/amba-shikhandi/scene-5-vow.png",
+        "lead": {
+          "src": "assets/amba-shikhandi/scene-4-siva.png",
+          "depth": "assets/amba-shikhandi/scene-4-siva.depth.png",
+          "dolly": {
+            "x": 0.58,
+            "y": 0.16
+          }
+        },
+        "seam": 7,
+        "sfx": [
+          {
+            "sound": "forest-day-4",
+            "volume": 0.2
+          },
+          {
+            "sound": "divine-appear-2",
+            "word": "Siva",
+            "volume": 0.5
+          }
+        ],
         "snap": {
           "word": "promises",
           "motion": "push-in"
@@ -219,9 +317,37 @@
       "durationSec": 10.5,
       "source": "P5 (reversal): Drupada hides his daughter's sex and names her Sikhandin; Bhishma learns the truth through spies and Narada and names Sikhandin as Amva (Amba) reborn; he vows never to shoot at one who was a woman before — [S1 5.191.2-5.191.5, 5.195.3, 5.195.14-5.195.15]",
       "visual": {
-        "type": "painting",
-        "title": "SIKHANDIN",
-        "caption": "AMBA REBORN",
+        "type": "clip",
+        "src": "assets/amba-shikhandi/clip-scene-4-siva.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/amba-shikhandi/scene-6-arrows.png",
+        "lead": {
+          "src": "assets/amba-shikhandi/scene-5-vow.png",
+          "depth": "assets/amba-shikhandi/scene-5-vow.depth.png",
+          "dolly": {
+            "x": 0.52,
+            "y": 0.07
+          }
+        },
+        "seam": 14.992,
+        "sfx": [
+          {
+            "sound": "lamp-light-3",
+            "at": 0.3,
+            "volume": 0.3
+          },
+          {
+            "sound": "cloth-rustle-3",
+            "word": "vows",
+            "volume": 0.35
+          },
+          {
+            "sound": "sub-drop-2",
+            "word": "reborn",
+            "volume": 0.5
+          }
+        ],
         "snap": {
           "word": "vows",
           "motion": "push-in"
@@ -251,7 +377,8 @@
           "setting": "An assembly of kings at the Kuru court, daylight; a design choice, the text names no hall (5.174.2).",
           "handover": "quick",
           "handoverReason": "a jump in time and place: from the vow in the hall to the tenth day of the war"
-        }
+        },
+        "from": 7
       }
     },
     {
@@ -260,9 +387,37 @@
       "durationSec": 8.9,
       "source": "P6: on the tenth day Arjuna attacks with Sikhandin to the fore; Bhishma says 'These are not Sikhandin's'; he falls, his body held off the ground by arrows — [S1 6.120.9-6.120.13, 6.120.18-6.120.19]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/amba-shikhandi/clip-scene-6-arrows.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/amba-shikhandi/scene-7-fall.png",
+        "lead": {
+          "src": "assets/amba-shikhandi/scene-6-arrows.png",
+          "depth": "assets/amba-shikhandi/scene-6-arrows.depth.png",
+          "dolly": {
+            "x": 0.82,
+            "y": 0.3
+          }
+        },
+        "seam": 10,
+        "sfx": [
+          {
+            "sound": "battle-3",
+            "volume": 0.18
+          },
+          {
+            "sound": "arrow-volley-2",
+            "word": "attacks",
+            "volume": 0.5
+          },
+          {
+            "sound": "arrow-whoosh-2",
+            "word": "arrows",
+            "volume": 0.45
+          }
+        ],
         "title": "THE TENTH DAY",
-        "caption": "ARJUNA, SIKHANDIN IN FRONT",
         "snap": {
           "word": "attacks",
           "motion": "push-in"
@@ -314,7 +469,35 @@
       "durationSec": 7.4,
       "source": "P7 (send line, loop): Siva's promise that she would slay him; the arrows that bring him down are Arjuna's, not Sikhandin's; the loop runs into the hook — [S1 5.190.4, 6.120.8, 6.120.11, 6.120.13]",
       "visual": {
-        "type": "painting",
+        "type": "clip",
+        "src": "assets/amba-shikhandi/clip-scene-6-arrows.mp4",
+        "clipSec": 15.042,
+        "fit": "stretch",
+        "endSrc": "assets/amba-shikhandi/scene-1-hook-fire-v2.png",
+        "lead": {
+          "src": "assets/amba-shikhandi/scene-7-fall.png",
+          "depth": "assets/amba-shikhandi/scene-7-fall.depth.png",
+          "dolly": {
+            "x": 0.39,
+            "y": 0.27
+          }
+        },
+        "seam": 14.875,
+        "sfx": [
+          {
+            "sound": "wind-3",
+            "volume": 0.2
+          },
+          {
+            "sound": "heartbeat-3",
+            "volume": 0.15
+          },
+          {
+            "sound": "reverse-swell-3",
+            "word": "when",
+            "volume": 0.5
+          }
+        ],
         "snap": {
           "word": "fell",
           "motion": "push-in"
@@ -350,7 +533,8 @@
           "location": "hindu/kurukshetra",
           "handover": "continuous",
           "handoverReason": "the loop: the last take lands on the first frame, the hook"
-        }
+        },
+        "from": 10
       }
     }
   ],
@@ -381,7 +565,13 @@
       "mode": "over",
       "kind": "light-passing",
       "motion": "the camera lifts over the gate court's carved pillars as the sun swings across the sky, shadows sweeping round the paving and the light turning from summer glare to monsoon grey to a cold clear dawn, then sinks through grey-green forest mist onto a trodden clearing still moving as the clip ends; no faces, no figure in focus",
-      "reason": "twelve years pass and the place changes, from Salwa's court to the forest where she fasts (5.189.5); only the light and the seasons pass; over the words at a join between takes (owner, 2026-12-24, takes first)"
+      "reason": "twelve years pass and the place changes, from Salwa's court to the forest where she fasts (5.189.5); only the light and the seasons pass; over the words at a join between takes (owner, 2026-12-24, takes first)",
+      "rate": 2,
+      "src": "assets/amba-shikhandi/transition-refused-v2.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/amba-shikhandi/transitions/sheet-v1-panel-1.png",
+      "sfx": "riser-3",
+      "until": 4.575
     },
     {
       "after": "vow",
@@ -389,7 +579,13 @@
       "mode": "over",
       "kind": "dust-push",
       "motion": "lamp smoke in the hall's dark beams thickens and is torn by wind into pale rolling battle dust that parts on an open plain under a hard noon sky, banners snapping and arrow shafts standing in the earth, the camera still travelling as the clip ends; no faces, no figure in focus",
-      "reason": "a jump in time and place from the vow in the hall to the tenth day of the war (5.195.15 to 6.120.9); over the words at a join between takes (owner, 2026-12-24, takes first)"
+      "reason": "a jump in time and place from the vow in the hall to the tenth day of the war (5.195.15 to 6.120.9); over the words at a join between takes (owner, 2026-12-24, takes first)",
+      "rate": 2,
+      "src": "assets/amba-shikhandi/transition-vow-v2.mp4",
+      "clipSec": 5.042,
+      "panel": "art/videos/amba-shikhandi/transitions/sheet-v1-panel-3.png",
+      "sfx": "whoosh-3",
+      "until": 4.033
     }
   ]
 }

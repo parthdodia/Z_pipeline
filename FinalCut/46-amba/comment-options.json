@@ -1,0 +1,51 @@
+{
+  "current": "Amba blamed Bhishma for her ruin, though Salwa was the one who cast her off: was she right?",
+  "options": [
+    {
+      "id": 1,
+      "style": "Who was right?",
+      "text": "Amba blamed Bhishma for her ruin, though Salwa was the one who cast her off: was she right?",
+      "from": "fact sheet 3, 4 (Salwa refuses her, 5.176.2-5.176.6; she asks whom to blame and settles on Bhishma, 5.177.1-5.177.2)"
+    },
+    {
+      "id": 2,
+      "style": "Braver",
+      "text": "Braver: twelve years of fasting for vengeance, or walking into the pyre she lit herself?",
+      "from": "fact sheet 7, 9 (5.189.5, 5.190.4)"
+    },
+    {
+      "id": 3,
+      "style": "Team A or team B",
+      "text": "Team Amba, who would not rest until Bhishma fell, or team Bhishma, who kept his vow to the end?",
+      "from": "fact sheet 4, 11 (5.177.2, 5.195.15, 6.108.19)"
+    },
+    {
+      "id": 4,
+      "style": "A reading",
+      "text": "Bhishma would not shoot at one who was a woman before: honour, or a blind spot?",
+      "from": "fact sheet 11 (his vow, 5.195.15, 6.108.19)"
+    },
+    {
+      "id": 5,
+      "style": "One word",
+      "text": "One word for Amba stepping into the pyre she lit herself. What is yours?",
+      "from": "fact sheet 9 (5.190.4)"
+    },
+    {
+      "id": 6,
+      "style": "Would you have...?",
+      "text": "Would you have asked Siva for Bhishma's defeat, as Amba did?",
+      "from": "fact sheet 8 (5.190.2-5.190.3)"
+    },
+    {
+      "id": 7,
+      "style": "Worse fate",
+      "text": "Worse fate: cast off by the man you chose, or reborn remembering every wrong?",
+      "from": "fact sheet 3, 8 (5.176.5, 5.190.4)"
+    }
+  ],
+  "chosen": {
+    "id": 1,
+    "at": "2026-12-31T03:06:33.488Z"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "lac-house",
+  "niche": "cinematic",
+  "title": "The House of Lac",
+  "archived": false,
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-31T03:24:18.722Z",
+      "hash": "sha1:b5f48239c45c22900df8a0cfe18326f6d559218a",
+      "basis": "sha1:4afd640b3b45cac1fcd073eeba526fd044e6516f"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-31T03:09:07.928Z",
+      "event": "started from backlog: Lac house",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T03:11:11.241Z",
+      "event": "Claude research run ok ($0.98), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T03:11:29.031Z",
+      "event": "fact sheet written and checked; drafting the script",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T03:22:07.011Z",
+      "event": "Claude draft run ok ($1.85), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T03:24:18.723Z",
+      "event": "gate 1: shot sheet approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T03:27:19.681Z",
+      "event": "Claude music run ok ($0.35), claude-sonnet-5-5; 615 ElevenLabs credits (2 generations)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T03:27:19.745Z",
+      "event": "rap timed to the shot sheet: rap-1.wav",
+      "by": "studio"
+    }
+  ],
+  "claude": {
+    "research": "deede1d2-51de-4562-b908-eb1beecbcb37",
+    "draft": "19838b78-c34b-4465-89ab-3832975225d5",
+    "music": "d0f8981e-f232-4eb1-af10-289ba6f0d43e"
+  }
+}

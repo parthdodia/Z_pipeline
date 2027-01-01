@@ -8,6 +8,61 @@
       "approvedAt": "2026-12-25T04:00:54.760Z",
       "hash": "sha1:a88c584463cc0d03d112443a5fcd00e5cfd1927b",
       "basis": "sha1:0c7db36f65947a70db688f7793eb13f1e4796c1b"
+    },
+    "art": {
+      "paintings": {
+        "scene-1-hook-fire.png": "approved",
+        "scene-2-sisters.png": "approved",
+        "scene-3-refused.png": "approved",
+        "scene-4-siva.png": "approved",
+        "scene-5-vow.png": "approved",
+        "scene-6-arrows.png": "approved",
+        "scene-7-fall.png": "approved",
+        "scene-1-hook-fire-v2.png": "approved"
+      },
+      "sheets": {
+        "amba": "amba-sheet-v1.png",
+        "bhishma": "bhishma-sheet-v1.png",
+        "arjuna": "arjuna-sheet-v1.png",
+        "sikhandin": "sikhandin-sheet-v1.png"
+      },
+      "clips": {
+        "clip-scene-1-hook-fire.mp4": "approved",
+        "clip-scene-3-refused.mp4": "approved",
+        "clip-scene-4-siva.mp4": "approved",
+        "clip-scene-6-arrows.mp4": "approved",
+        "transition-refused-v2.mp4": "approved",
+        "transition-refused.mp4": "approved",
+        "transition-vow-v2.mp4": "approved",
+        "transition-vow.mp4": "approved"
+      },
+      "approvedAt": "2026-12-31T18:37:43.432Z"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-31T18:08:33.204Z",
+      "files": [
+        "scene-1-hook-fire-v2.png",
+        "scene-1-hook-fire.png",
+        "scene-2-sisters.png",
+        "scene-3-refused.png",
+        "scene-4-siva.png",
+        "scene-5-vow.png",
+        "scene-6-arrows.png",
+        "scene-7-fall.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-31T18:37:43.432Z",
+      "files": [
+        "clip-scene-1-hook-fire.mp4",
+        "clip-scene-3-refused.mp4",
+        "clip-scene-4-siva.mp4",
+        "clip-scene-6-arrows.mp4",
+        "transition-refused-v2.mp4",
+        "transition-refused.mp4",
+        "transition-vow-v2.mp4",
+        "transition-vow.mp4"
+      ]
     }
   },
   "history": [
@@ -90,6 +145,191 @@
       "at": "2026-12-25T04:35:16.581Z",
       "event": "Claude art run ok ($2.03), claude-opus-5-5; 40 credits spent",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-31T17:48:46.337Z",
+      "event": "Claude art run ok ($2.28), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T17:48:49.058Z",
+      "event": "painting prompts written for 1-hook-fire, 2-sisters, 3-refused, 4-siva, 5-vow, 6-arrows, 7-fall; painting them",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T17:54:49.403Z",
+      "event": "Claude art run ok ($1.31), claude-sonnet-5-5; 162 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:02:49.305Z",
+      "event": "Claude art run ok ($1.04), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:02:52.325Z",
+      "event": "painting prompts written for 1-hook-fire; painting them",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:06:54.810Z",
+      "event": "wardrobe library items reviewed with the scenes: hindu/wrap-tiger-skin",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T18:06:54.812Z",
+      "event": "gate 2: scenes approved (7 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T18:08:13.924Z",
+      "event": "Claude art run ok ($0.64), claude-sonnet-5-5; 38 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:08:33.204Z",
+      "event": "gate 2: scenes approved (8 paintings)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T18:12:31.039Z",
+      "event": "Claude art run ok ($1.72), claude-opus-5-5; 44 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:12:39.139Z",
+      "event": "length measured: 53.3 s (cap 58 s)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:16:28.751Z",
+      "event": "Claude art run ok ($1.62), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:16:31.367Z",
+      "event": "take prompts written for clip-scene-1-hook-fire, clip-scene-3-refused, clip-scene-4-siva, clip-scene-6-arrows and 2 quick transition(s); making the takes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:21:25.858Z",
+      "event": "Claude art run ok ($0.88), claude-sonnet-5-5; 195 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:21:44.774Z",
+      "event": "take check: 1 take(s) need a remake before gate 3: clip-scene-3-refused (landing)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:25:39.642Z",
+      "event": "Claude art run ok ($1.30), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:25:42.675Z",
+      "event": "take prompts written for clip-scene-1-hook-fire, clip-scene-6-arrows and 2 quick transition(s); making the takes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:32:49.941Z",
+      "event": "Claude art run ok ($0.98), claude-sonnet-5-5; 230 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:33:10.688Z",
+      "event": "take check: 1 take(s) need a remake before gate 3: clip-scene-1-hook-fire (opening, landing)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:37:43.432Z",
+      "event": "gate 3: clips approved (8)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T18:37:45.384Z",
+      "event": "clips approved; filling the storyboard",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:43:05.094Z",
+      "event": "Claude fill run ok ($1.24), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:47:18.832Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T18:56:01.963Z",
+      "event": "Claude music run ok ($0.44), claude-sonnet-5-5; 1050 ElevenLabs credits (2 generations)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:56:01.979Z",
+      "event": "ElevenLabs music: music-eleven-take1-53s-loop.wav, music-eleven-take2-53s-loop.wav; music-eleven-take1-53s-loop.wav put in use (pick another on the Music card), run voice again",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T18:57:29.396Z",
+      "event": "music approved: music-eleven-take1-53s-loop.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T18:58:30.200Z",
+      "event": "joins re-timed by today's join rule (Recheck joins: match_takes.py --write); render the preview again",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T19:20:25.661Z",
+      "event": "preview check: smooth, no abrupt changes",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T21:23:13.237Z",
+      "event": "storyboard visuals edited (refused); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T21:23:13.616Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T21:23:56.930Z",
+      "event": "storyboard visuals edited (vow); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T21:24:03.223Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T21:25:28.349Z",
+      "event": "storyboard visuals edited (siva); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T21:25:28.759Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T21:26:06.230Z",
+      "event": "storyboard visuals edited (tenth); approval cleared (the plan changed)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T21:26:09.363Z",
+      "event": "pictures / on-screen text changes copied into the voiced storyboard (voice kept; render the preview again)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T21:26:12.801Z",
+      "event": "storyboard visuals edited (tenth); approval cleared (the plan changed)",
+      "by": "owner"
     }
   ],
   "claude": {
@@ -98,9 +338,17 @@
     "names": "530a343e-00b9-4059-9c0c-858b23e7570c",
     "storyboard": "abadf5bd-4d66-4679-a149-9951120148eb",
     "narration": "0f3472f3-a19c-4979-a639-0d5212b1d4bd",
-    "art": "ae3540da-b728-49b7-b848-da0cc312fc08"
+    "art": "99de4dc4-8510-498d-a808-a6afe0fb08ea",
+    "fill": "bf8c2472-a665-476a-8e85-b0951f0bb24b",
+    "music": "d16dc459-8e95-4e74-92aa-e34fab243e19"
   },
   "credits": {
-    "spent": 40
+    "spent": 709
+  },
+  "music": {
+    "approved": {
+      "file": "music-eleven-take1-53s-loop.wav",
+      "approvedAt": "2026-12-31T18:57:29.396Z"
+    }
   }
 }

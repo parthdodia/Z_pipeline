@@ -1,0 +1,17 @@
+{
+  "audio": "eleven-take1.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 70,
+  "instrumental": true,
+  "prompt": "Slow, restrained, solemn Indian cinematic instrumental, no vocals, around 66 bpm in a minor raga mood, for an ancient tale of fire, vengeance and fate. Continuous from the first second to the last wit",
+  "made": {
+    "date": "2026-12-31",
+    "via": "ElevenLabs MCP creative_generate_in_flow (music, Studio music run)",
+    "flowId": "RndDSb4Hbs4OXBAQTeet",
+    "generationId": "rDNZcmVGrpeM8h250I0d",
+    "credits": 524.9,
+    "usd": 0.1,
+    "studioJob": "mybxa4ui-4bb150"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-31 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

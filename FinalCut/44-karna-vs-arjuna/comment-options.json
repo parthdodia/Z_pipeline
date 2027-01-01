@@ -1,0 +1,51 @@
+{
+  "current": "Honour or pride: why did Karna refuse the snake's second shot? Which reading?",
+  "options": [
+    {
+      "id": 1,
+      "style": "Who was right?",
+      "text": "Karna asked Arjuna to wait; Krishna named Karna's wrongs. Who was right?",
+      "from": "fact sheet 9, 10 (the answer the reel leaves out)"
+    },
+    {
+      "id": 2,
+      "style": "A reading",
+      "text": "Honour or pride: why did Karna refuse the snake's second shot? Which reading?",
+      "from": "fact sheet 3, 6; what survives (he says he never aims twice and will not win by another's might; the text gives no further motive)"
+    },
+    {
+      "id": 3,
+      "style": "Worse fate",
+      "text": "Worse fate: his armour breaking under the arrows, or the earth taking his wheel?",
+      "from": "fact sheet 7, 8"
+    },
+    {
+      "id": 4,
+      "style": "Braver",
+      "text": "Braver: Arjuna standing unmoved as his diadem breaks, or Karna heaving at the wheel?",
+      "from": "fact sheet 4, 5, 9"
+    },
+    {
+      "id": 5,
+      "style": "Would you have...?",
+      "text": "Would you have loosed the last arrow while Karna still heaved at the wheel?",
+      "from": "fact sheet 9, 11, 12; what survives (Arjuna shoots while the wheel is still sunk)"
+    },
+    {
+      "id": 6,
+      "style": "Which hits harder?",
+      "text": "Which hits harder: Karna's tears of rage at the wheel, or his light entering the sun?",
+      "from": "fact sheet 9, 12"
+    },
+    {
+      "id": 7,
+      "style": "Team A or team B",
+      "text": "Team Karna, who never aims twice, or team Arjuna, who stood unmoved?",
+      "from": "fact sheet 3, 5"
+    }
+  ],
+  "chosen": {
+    "id": 2,
+    "at": "2026-12-29T06:54:47.000Z"
+  }
+}

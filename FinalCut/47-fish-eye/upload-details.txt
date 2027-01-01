@@ -1,0 +1,137 @@
+THE LORE SCROLL - VIDEO 47: THE MARK IN THE SKY (Mahabharata: cut to music)
+Video file: fish-eye-v1.mp4 (this folder; 1080x1920; the rap cut runs 39.5 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- THIS IS A RAP REEL, NOT A VOICED STORY. It has no script, narration or voiced storyboard, so I did not run the publish skill; I followed its rules for the texts, the comment options and the thumbnails. This kit is for v1, the Indian-style rap (rap-2).
+  The length is the rap cut's timeline (39.5 s, `art/videos/fish-eye/music/rap-2.json`); I did not open the MP4. The rap's words are on screen as captions; the texts do not copy them (checked against the rap's words by check_kit.mjs).
+- MUSIC: the rap is ElevenLabs Music (`rap-2`, made 2026-12-29). Its sidecar says to confirm ElevenLabs' terms for commercial use before upload: CONFIRM COMMERCIAL USE BEFORE THE FIRST UPLOAD (the status line in FinalCut/README.md is still empty). The rap voice is synthetic: keep that in mind for YouTube's "altered or synthetic content" question and Instagram's AI label.
+- DESCRIPTIONS: about 175 words, the same story word for word on YouTube and Instagram. They tell the story behind the title question from the verses (1.187.3 and .9-.10, 1.189.2 and .6-.8, 1.190.6-.8, 1.191.2-.5, 1.192.10), not the rap line by line, and they say nothing about what the reel leaves out or changes (owner, 2026-12-29).
+- FOR YOU ONLY (your 2026-12-29 rule keeps these out of the texts): the shot sheet's `captionMustSay` asked that the caption say the fish-eye picture comes from later tellings (the text names no fish, eye, wheel or oil, so the title says "mark" and no tag says "fish eye"), that Kunti's "Enjoy ye all" and the five-husband decision follow, and that Karna's giving up was spared; decide whether any of it goes in a reply to the first comment.
+- THE HONEST FRAMING: every fact comes from the approved fact sheet (`fish-eye.sources.md`), one text only: Vyasa, Mahabharata, Adi Parva (Swayamvara Parva) 187-192, tr. Kisari Mohan Ganguli (1896), Project Gutenberg #15474. I opened the verses named above. No later tellings.
+  Two things are the text's own and kept as it has them: Drupada has the bow made so that only Arjuna can bend it (1.187.3), yet Karna strings it (1.189.7); the story says both and lets Draupadi's words, not the bow, stop Karna. What the machine and the mark look like, the colours of the dress and Arjuna's deer-skin are our own design choices and are not claimed.
+- TITLE: the hook as a question with "Arjuna" and "Mahabharata", as the niche rule asks (48 characters, the point in the first 35). The story answers it: the bow was built for him, and the one rival who strung it was refused. Alternatives below; the first matches the thumbnail's angle.
+- THUMBNAILS: both from panel C11 (Arjuna drawing the bow, face lifted, the arrow aimed up at the mark), the strongest face and weapon in the set, with "THE MARK|IN THE|*SKY*" (the reel's own title) and "ARJUNA" under it, in the yatra lettering, silver and bronze.
+  Checked by eye: his face, eyes and the bow stay clear in the upper half; the words sit over his chest and cloth. The 16:9 one is the same picture on the dark panel; the mark itself is cropped out there, only the face and bow show. No series name on them. The vertical thumbnail is not the reel's first frame (the reel opens on Karna drawing the bow), it is the strongest still.
+- COMMENT CHOICE: "Would you have stepped up to the bow after every king had failed?" It is a question the story really leaves open: Drupada cherishes his wish in secret yet invites every king, and the kings call it an insult (fact sheet 1, 4, 9). It is only the pinned comment, not part of the descriptions; pin it yourself after uploading, on YouTube and Instagram. Seven options in seven ending styles, each with its fact-sheet lines, are in comment-options.json; pick one in Studio's Upload kit card before approving (none is chosen yet).
+- SERIES LINE (niche config `publish.seriesLine`): word for word on its own line, just before the hashtags in the YouTube description and the Instagram caption. Never in the title or thumbnail.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll inside), the lore description 7, the YouTube description 3; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 on all three title lines. Say if you would rather have another.
+- CHANNEL LINE: "| The Lore Scroll" on the title lines as on the other kits.
+- ALREADY ON THE CHANNEL: videos 41-45 are also Mahabharata; the only other one that features Karna beside Arjuna is video 44, a later fight, so this kit does not repeat its framing.
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+LORE DESCRIPTION
+==================================================================
+
+Why Could Only Arjuna Hit the Mark? | Mahabharata
+
+📜 Arjuna — The Mark in the Sky | The Lore Scroll
+
+Draupadi's swayamvara is remembered for a stranger who won where every king failed. What is overlooked is that her father built the test for one man.
+
+THE TEST
+King Drupada has always wished to give his daughter to Arjuna, though he never speaks of it to anyone. Thinking of him, he has a very stiff bow made that no one but Arjuna can bend, raises machinery in the sky and fixes a mark to it. Whoever strings the bow and shoots the mark through the machine with five well-adorned arrows will have his daughter.
+
+THE GATHERING
+The Pandavas, hiding as Brahmanas, beg for alms and lodge in a potter's house. Kings come from other lands, Duryodhana and Karna among them, and the citizens fill the platforms around a great amphitheatre, walled and moated, shaded by a canopy of many colours and loud with thousands of trumpets. On the sixteenth day Draupadi enters, freshly bathed and richly adorned, a dish of gold in one hand and a garland of flowers in the other. The music stops, and her brother Dhrishtadyumna takes her arm and tells the kings what they must do.
+
+THE KINGS AND THE BOW
+The princes spring up from their seats, each crying that she shall be his, and try one after another. They cannot even imagine stringing the bow. Some are tossed to the ground and lie still, strength spent, crowns and garlands loosened, panting for breath. Then Karna goes to the bow, quickly raises it, strings it and sets the arrows to the string. The sons of Pandu already see the mark as brought down. But Draupadi says aloud that she will not select a Suta for her lord, and Karna, laughing in vexation, looks up to the sun and flings away the bow that is already drawn to a circle.
+
+THE STRANGER
+Arjuna rises from among the Brahmanas, who shake their deer-skins and raise a loud clamour as he walks toward the bow. He goes round it, bows his head to Isana, the giver of boons, and takes it up. The bow that Duryodhana and so many other kings could not string with great exertion, he strings in a blink. Taking up the five arrows, he shoots the mark, and it falls to the ground through the hole in the machine.
+
+THE UPROAR
+The sky roars, the gods shower celestial flowers on him, thousands of Brahmanas wave their upper garments and the beaten kings cry out in grief. Draupadi crosses to Arjuna with a garland and a white robe, and he leaves the lists with her close behind. But the kings turn on Drupada: passing them by, they say, he gives his daughter to a Brahmana, though the swayamvara is for Kshatriyas. They take up their weapons and rush at him. Arjuna takes up the bow he has won and stands beside his brother Bhima, who wrenches a great tree from the earth, strips its leaves and plants himself like Yama with his mace. Karna rushes against Arjuna, and their showers of arrows hide them both from the watchers.
+
+THE END OF THE FRAY
+Krishna speaks gently to the assembled kings: the maiden has been justly acquired. They give up the fight and go home, wondering, saying that the festival has ended in a victory for the Brahmanas. Bhima and Arjuna push with difficulty out of the throng, Draupadi following, like the full moon and the sun coming out of the clouds.
+
+"this is the bow, that is the mark, and these are the arrows." (Dhrishtadyumna, Adi Parva, 1.187.9, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Adi Parva (Book 1) sections 187-192, tr. Kisari Mohan Ganguli (1896, public domain), Project Gutenberg.
+
+#Mahabharata #Arjuna #Draupadi #Karna #HinduMythology #IndianMythology #TheLoreScroll
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (48 characters; the hook as a question, point in the first 35; the niche rule adds "Mahabharata" and the main character's name)
+Why Could Only Arjuna Hit the Mark? | Mahabharata
+
+Alternatives
+- Arjuna and the Mark in the Sky | Mahabharata   (matches the thumbnail's angle; 42 characters)
+- Why Did Drupada Build a Bow for Arjuna? | Mahabharata   (the story's own question; 52 characters)
+
+DESCRIPTION
+📜 Arjuna — The Mark in the Sky | The Lore Scroll
+
+Lore:
+Draupadi's swayamvara is remembered for a stranger who won where every king failed. What is overlooked is that her father built the test for one man.
+
+Drupada has always wished to give her to Arjuna, so he has a stiff bow made that no one else can bend and fixes a mark high in the sky. Whoever strings it and hits it wins her.
+
+The kings try one after another, each claiming her, and the bow defeats them. Karna strings it, but Draupadi declares she will not choose a Suta for her lord, and he throws the bow down.
+
+Arjuna rises from among the Brahmanas and strings it in a blink. He shoots, and the mark drops from the sky.
+
+Draupadi crosses to Arjuna with a garland and a white robe. The furious kings charge at Drupada, Bhima uproots a tree to stand beside Arjuna, and Krishna calls the maiden justly acquired. She follows Arjuna out.
+
+So why only Arjuna? The bow was made for him, and the one rival who strung it was refused.
+
+"this is the bow, that is the mark, and these are the arrows." (Dhrishtadyumna, Adi Parva, 1.187.9, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Adi Parva (Book 1) sections 187-192, tr. Kisari Mohan Ganguli (1896).
+
+The Mahabharata, one deed at a time.
+
+#Mahabharata #Arjuna #Draupadi
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Arjuna, Draupadi swayamvara, Arjuna and Draupadi, Drupada's bow, Arjuna hits the mark, Karna and Draupadi, Bhima uproots a tree, Adi Parva, Mahabharata, Mahabharata stories, Mahabharata rap, Vyasa Mahabharata, Hindu mythology, Indian epics, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Would you have stepped up to the bow after every king had failed?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. The pictures are clearly painted, but the rap voice is synthetic (ElevenLabs); the decision is yours.
+- Category: Music or Film & Animation (or Education like the other Mahabharata kits)
+- Language: English
+- Playlist: your call; the other Mahabharata kits use "Mahabharata: Curses and Choices", and the rap reels (videos 44, 45, 46 and 47) may fit a playlist of their own (paste the series line into the playlist description)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+- Publish time: Studio's Publish dialog pre-fills 9:00 ET
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Why did Drupada build a bow that only one man could bend?
+
+📜 Arjuna — The Mark in the Sky
+
+Draupadi's swayamvara is remembered for a stranger who won where every king failed. What is overlooked is that her father built the test for one man.
+
+Drupada has always wished to give her to Arjuna, so he has a stiff bow made that no one else can bend and fixes a mark high in the sky. Whoever strings it and hits it wins her.
+
+The kings try one after another, each claiming her, and the bow defeats them. Karna strings it, but Draupadi declares she will not choose a Suta for her lord, and he throws the bow down.
+
+Arjuna rises from among the Brahmanas and strings it in a blink. He shoots, and the mark drops from the sky.
+
+Draupadi crosses to Arjuna with a garland and a white robe. The furious kings charge at Drupada, Bhima uproots a tree to stand beside Arjuna, and Krishna calls the maiden justly acquired. She follows Arjuna out.
+
+So why only Arjuna? The bow was made for him, and the one rival who strung it was refused.
+
+"this is the bow, that is the mark, and these are the arrows." (Dhrishtadyumna, Adi Parva, 1.187.9, tr. Ganguli)
+
+📜 Mahabharata, Adi Parva 187-192 (Ganguli tr.).
+
+The Mahabharata, one deed at a time.
+
+#Mahabharata #Arjuna #Draupadi #Karna #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll

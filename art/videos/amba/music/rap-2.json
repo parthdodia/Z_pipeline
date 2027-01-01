@@ -1,0 +1,1283 @@
+{
+  "audio": "rap-2.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 40,
+  "instrumental": false,
+  "style": "chant",
+  "beat": "beat-2.mp3",
+  "song": "sha1:973b481e9e6440fb2196429aaffd668f62e92c89",
+  "prompt": "Rap performed on the supplied instrumental, keeping its drums, groove, key and exact 120 bpm tempo. A female Indian lead rapper, fierce and commanding, rapping in Hinglish (Hindi in Roman script, with",
+  "made": {
+    "date": "2026-12-29",
+    "via": "ElevenLabs MCP creative_generate_in_flow (Studio music run)",
+    "flowId": "KvDMqFkyWYFlFqQfBQZo",
+    "generationId": "YhSakq64qL2jZsjtJK3P",
+    "credits": 314.9,
+    "usd": 0.06,
+    "studioJob": "my99dfwm-e86571"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-29 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md).",
+  "timing": "sha1:b300bac5d31977b92c31b1c94c432920e6e493e4",
+  "captionTiming": "beat-grid",
+  "leadIn": {
+    "beats": 4,
+    "from": "rising hits of the library sound war-drums-4"
+  },
+  "cutOut": [],
+  "ending": "cut at 36.12 s of the take, then a hit of the library sound war-drums-4",
+  "edit": "rap-2.wav",
+  "seconds": 39.5,
+  "bpm": 120.0,
+  "words": [
+    {
+      "text": "Kaun",
+      "start": 1.0,
+      "end": 1.19,
+      "line": 1
+    },
+    {
+      "text": "wapas",
+      "start": 1.19,
+      "end": 1.57,
+      "line": 1
+    },
+    {
+      "text": "aayi?",
+      "start": 1.57,
+      "end": 1.95,
+      "line": 1
+    },
+    {
+      "text": "Amba",
+      "start": 2.0,
+      "end": 2.45,
+      "line": 1
+    },
+    {
+      "text": "aayi!",
+      "start": 2.45,
+      "end": 2.9,
+      "line": 1
+    },
+    {
+      "text": "Bhishma",
+      "start": 3.0,
+      "end": 3.29,
+      "line": 2
+    },
+    {
+      "text": "Kashi",
+      "start": 3.29,
+      "end": 3.58,
+      "line": 2
+    },
+    {
+      "text": "aaya,",
+      "start": 3.58,
+      "end": 3.88,
+      "line": 2
+    },
+    {
+      "text": "Amba",
+      "start": 3.88,
+      "end": 4.17,
+      "line": 2
+    },
+    {
+      "text": "utha",
+      "start": 4.17,
+      "end": 4.46,
+      "line": 2
+    },
+    {
+      "text": "le",
+      "start": 4.46,
+      "end": 4.61,
+      "line": 2
+    },
+    {
+      "text": "gaya",
+      "start": 4.61,
+      "end": 4.9,
+      "line": 2
+    },
+    {
+      "text": "Amba",
+      "start": 5.0,
+      "end": 5.35,
+      "line": 3
+    },
+    {
+      "text": "boli,",
+      "start": 5.35,
+      "end": 5.69,
+      "line": 3
+    },
+    {
+      "text": "Shalva",
+      "start": 5.69,
+      "end": 6.04,
+      "line": 3
+    },
+    {
+      "text": "ko",
+      "start": 6.04,
+      "end": 6.21,
+      "line": 3
+    },
+    {
+      "text": "dil",
+      "start": 6.21,
+      "end": 6.38,
+      "line": 3
+    },
+    {
+      "text": "de",
+      "start": 6.38,
+      "end": 6.55,
+      "line": 3
+    },
+    {
+      "text": "diya",
+      "start": 6.55,
+      "end": 6.9,
+      "line": 3
+    },
+    {
+      "text": "Bhishma",
+      "start": 7.0,
+      "end": 7.35,
+      "line": 4
+    },
+    {
+      "text": "ne",
+      "start": 7.35,
+      "end": 7.52,
+      "line": 4
+    },
+    {
+      "text": "chhoda,",
+      "start": 7.52,
+      "end": 7.86,
+      "line": 4
+    },
+    {
+      "text": "Shalva",
+      "start": 7.86,
+      "end": 8.21,
+      "line": 4
+    },
+    {
+      "text": "ne",
+      "start": 8.21,
+      "end": 8.38,
+      "line": 4
+    },
+    {
+      "text": "thukraya",
+      "start": 8.38,
+      "end": 8.9,
+      "line": 4
+    },
+    {
+      "text": "Do",
+      "start": 9.0,
+      "end": 9.17,
+      "line": 5
+    },
+    {
+      "text": "darwaaze",
+      "start": 9.17,
+      "end": 9.69,
+      "line": 5
+    },
+    {
+      "text": "band,",
+      "start": 9.69,
+      "end": 9.86,
+      "line": 5
+    },
+    {
+      "text": "ek",
+      "start": 9.86,
+      "end": 10.04,
+      "line": 5
+    },
+    {
+      "text": "sawaal",
+      "start": 10.04,
+      "end": 10.38,
+      "line": 5
+    },
+    {
+      "text": "reh",
+      "start": 10.38,
+      "end": 10.55,
+      "line": 5
+    },
+    {
+      "text": "gaya",
+      "start": 10.55,
+      "end": 10.9,
+      "line": 5
+    },
+    {
+      "text": "Kaun",
+      "start": 11.0,
+      "end": 11.19,
+      "line": 6
+    },
+    {
+      "text": "wapas",
+      "start": 11.19,
+      "end": 11.57,
+      "line": 6
+    },
+    {
+      "text": "aayi?",
+      "start": 11.57,
+      "end": 11.95,
+      "line": 6
+    },
+    {
+      "text": "Amba",
+      "start": 12.0,
+      "end": 12.45,
+      "line": 6
+    },
+    {
+      "text": "aayi!",
+      "start": 12.45,
+      "end": 12.9,
+      "line": 6
+    },
+    {
+      "text": "Naam",
+      "start": 13.0,
+      "end": 13.24,
+      "line": 7
+    },
+    {
+      "text": "badal",
+      "start": 13.24,
+      "end": 13.71,
+      "line": 7
+    },
+    {
+      "text": "ke?",
+      "start": 13.71,
+      "end": 13.95,
+      "line": 7
+    },
+    {
+      "text": "Amba",
+      "start": 14.0,
+      "end": 14.45,
+      "line": 7
+    },
+    {
+      "text": "aayi!",
+      "start": 14.45,
+      "end": 14.9,
+      "line": 7
+    },
+    {
+      "text": "Aag",
+      "start": 15.0,
+      "end": 15.24,
+      "line": 8
+    },
+    {
+      "text": "se",
+      "start": 15.24,
+      "end": 15.48,
+      "line": 8
+    },
+    {
+      "text": "nikli?",
+      "start": 15.48,
+      "end": 15.95,
+      "line": 8
+    },
+    {
+      "text": "Amba",
+      "start": 16.0,
+      "end": 16.45,
+      "line": 8
+    },
+    {
+      "text": "aayi!",
+      "start": 16.45,
+      "end": 16.9,
+      "line": 8
+    },
+    {
+      "text": "Bhishma",
+      "start": 17.0,
+      "end": 17.38,
+      "line": 9
+    },
+    {
+      "text": "gira",
+      "start": 17.38,
+      "end": 17.76,
+      "line": 9
+    },
+    {
+      "text": "kyun?",
+      "start": 17.76,
+      "end": 17.95,
+      "line": 9
+    },
+    {
+      "text": "Amba",
+      "start": 18.0,
+      "end": 18.45,
+      "line": 9
+    },
+    {
+      "text": "aayi!",
+      "start": 18.45,
+      "end": 18.9,
+      "line": 9
+    },
+    {
+      "text": "Barah",
+      "start": 19.0,
+      "end": 19.35,
+      "line": 10
+    },
+    {
+      "text": "saal",
+      "start": 19.35,
+      "end": 19.52,
+      "line": 10
+    },
+    {
+      "text": "tap,",
+      "start": 19.52,
+      "end": 19.69,
+      "line": 10
+    },
+    {
+      "text": "nadi",
+      "start": 19.69,
+      "end": 20.04,
+      "line": 10
+    },
+    {
+      "text": "kinare",
+      "start": 20.04,
+      "end": 20.55,
+      "line": 10
+    },
+    {
+      "text": "khadi",
+      "start": 20.55,
+      "end": 20.9,
+      "line": 10
+    },
+    {
+      "text": "Bhookh,",
+      "start": 21.0,
+      "end": 21.27,
+      "line": 11
+    },
+    {
+      "text": "thand,",
+      "start": 21.27,
+      "end": 21.54,
+      "line": 11
+    },
+    {
+      "text": "aag,",
+      "start": 21.54,
+      "end": 21.81,
+      "line": 11
+    },
+    {
+      "text": "ek",
+      "start": 21.81,
+      "end": 22.09,
+      "line": 11
+    },
+    {
+      "text": "zidd",
+      "start": 22.09,
+      "end": 22.36,
+      "line": 11
+    },
+    {
+      "text": "badi",
+      "start": 22.36,
+      "end": 22.9,
+      "line": 11
+    },
+    {
+      "text": "Shiva",
+      "start": 23.0,
+      "end": 23.32,
+      "line": 12
+    },
+    {
+      "text": "bole,",
+      "start": 23.32,
+      "end": 23.63,
+      "line": 12
+    },
+    {
+      "text": "Bhishma",
+      "start": 23.63,
+      "end": 23.95,
+      "line": 12
+    },
+    {
+      "text": "tere",
+      "start": 23.95,
+      "end": 24.27,
+      "line": 12
+    },
+    {
+      "text": "haath",
+      "start": 24.27,
+      "end": 24.42,
+      "line": 12
+    },
+    {
+      "text": "girega",
+      "start": 24.42,
+      "end": 24.9,
+      "line": 12
+    },
+    {
+      "text": "Drupada",
+      "start": 25.0,
+      "end": 25.57,
+      "line": 13
+    },
+    {
+      "text": "ghar",
+      "start": 25.57,
+      "end": 25.76,
+      "line": 13
+    },
+    {
+      "text": "janm,",
+      "start": 25.76,
+      "end": 25.95,
+      "line": 13
+    },
+    {
+      "text": "sab",
+      "start": 25.95,
+      "end": 26.14,
+      "line": 13
+    },
+    {
+      "text": "yaad",
+      "start": 26.14,
+      "end": 26.33,
+      "line": 13
+    },
+    {
+      "text": "rahega",
+      "start": 26.33,
+      "end": 26.9,
+      "line": 13
+    },
+    {
+      "text": "Shikhandi",
+      "start": 27.0,
+      "end": 27.52,
+      "line": 14
+    },
+    {
+      "text": "banke",
+      "start": 27.52,
+      "end": 27.86,
+      "line": 14
+    },
+    {
+      "text": "Kurukshetra",
+      "start": 27.86,
+      "end": 28.55,
+      "line": 14
+    },
+    {
+      "text": "aayi",
+      "start": 28.55,
+      "end": 28.9,
+      "line": 14
+    },
+    {
+      "text": "Bhishma",
+      "start": 29.0,
+      "end": 29.32,
+      "line": 15
+    },
+    {
+      "text": "ne",
+      "start": 29.32,
+      "end": 29.48,
+      "line": 15
+    },
+    {
+      "text": "dekha,",
+      "start": 29.48,
+      "end": 29.79,
+      "line": 15
+    },
+    {
+      "text": "pehchaan",
+      "start": 29.79,
+      "end": 30.11,
+      "line": 15
+    },
+    {
+      "text": "purani",
+      "start": 30.11,
+      "end": 30.58,
+      "line": 15
+    },
+    {
+      "text": "aayi",
+      "start": 30.58,
+      "end": 30.9,
+      "line": 15
+    },
+    {
+      "text": "Usne",
+      "start": 31.0,
+      "end": 31.29,
+      "line": 16
+    },
+    {
+      "text": "dhanush",
+      "start": 31.29,
+      "end": 31.58,
+      "line": 16
+    },
+    {
+      "text": "jhukaya,",
+      "start": 31.58,
+      "end": 32.02,
+      "line": 16
+    },
+    {
+      "text": "teer",
+      "start": 32.02,
+      "end": 32.17,
+      "line": 16
+    },
+    {
+      "text": "nahi",
+      "start": 32.17,
+      "end": 32.46,
+      "line": 16
+    },
+    {
+      "text": "chalaya",
+      "start": 32.46,
+      "end": 32.9,
+      "line": 16
+    },
+    {
+      "text": "Peeche",
+      "start": 33.0,
+      "end": 33.38,
+      "line": 17
+    },
+    {
+      "text": "Arjun",
+      "start": 33.38,
+      "end": 33.76,
+      "line": 17
+    },
+    {
+      "text": "khada,",
+      "start": 33.76,
+      "end": 34.14,
+      "line": 17
+    },
+    {
+      "text": "baan",
+      "start": 34.14,
+      "end": 34.33,
+      "line": 17
+    },
+    {
+      "text": "barsaya",
+      "start": 34.33,
+      "end": 34.9,
+      "line": 17
+    },
+    {
+      "text": "Bhishma",
+      "start": 35.0,
+      "end": 35.38,
+      "line": 18
+    },
+    {
+      "text": "gira",
+      "start": 35.38,
+      "end": 35.76,
+      "line": 18
+    },
+    {
+      "text": "kyun?",
+      "start": 35.76,
+      "end": 35.95,
+      "line": 18
+    },
+    {
+      "text": "Amba",
+      "start": 36.0,
+      "end": 36.45,
+      "line": 18
+    },
+    {
+      "text": "aayi!",
+      "start": 36.45,
+      "end": 36.9,
+      "line": 18
+    }
+  ],
+  "missing": [],
+  "timeline": {
+    "seconds": 39.5,
+    "shots": [
+      {
+        "n": 1,
+        "sheet": 1,
+        "from": 0.0,
+        "to": 0.5,
+        "clip": "C1",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "drum-hit",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "sheet": 2,
+        "from": 0.5,
+        "to": 1.0,
+        "clip": "C3",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "chariot",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "sheet": 3,
+        "from": 1.0,
+        "to": 1.5,
+        "clip": "C15",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "bow-draw",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "sheet": 4,
+        "from": 1.5,
+        "to": 2.0,
+        "clip": "C7",
+        "src": [
+          2.2,
+          3.2
+        ],
+        "cut": "flash",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "fire-ignite",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "sheet": 5,
+        "from": 2.0,
+        "to": 2.5,
+        "clip": "C1",
+        "src": [
+          0.05,
+          0.54
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "conch",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "sheet": 6,
+        "from": 2.5,
+        "to": 3.0,
+        "clip": "C2",
+        "src": [
+          0.05,
+          0.59
+        ],
+        "cut": "hard",
+        "punch": true,
+        "fx": {
+          "freezeFrames": 4,
+          "zoom": "punch-in",
+          "text": "AMBA AAYI",
+          "font": "Yatra One",
+          "for": "the length of the chant"
+        },
+        "sfx": [
+          {
+            "id": "impact-hit",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "sheet": 7,
+        "from": 3.0,
+        "to": 5.0,
+        "clip": "C3",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "chariot-2",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "sheet": 8,
+        "from": 5.0,
+        "to": 7.0,
+        "clip": "C4",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 9,
+        "sheet": 9,
+        "from": 7.0,
+        "to": 9.0,
+        "clip": "C5",
+        "src": [
+          0.05,
+          2.5
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "door-slam",
+            "at": 0.9,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "sheet": 10,
+        "from": 9.0,
+        "to": 11.0,
+        "clip": "C5",
+        "src": [
+          2.5,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "door-slam-2",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 11,
+        "sheet": 11,
+        "from": 11.0,
+        "to": 12.0,
+        "clip": "C1",
+        "src": [
+          0.54,
+          1.52
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "conch-2",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 12,
+        "sheet": 12,
+        "from": 12.0,
+        "to": 13.0,
+        "clip": "C2",
+        "src": [
+          0.59,
+          1.68
+        ],
+        "cut": "hard",
+        "punch": true,
+        "fx": {
+          "freezeFrames": 4,
+          "zoom": "punch-in",
+          "text": "AMBA AAYI",
+          "font": "Yatra One",
+          "for": "the length of the chant"
+        },
+        "sfx": [
+          {
+            "id": "impact-hit-2",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 13,
+        "sheet": 13,
+        "from": 13.0,
+        "to": 14.0,
+        "clip": "C6",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "armor-clank",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 14,
+        "sheet": 14,
+        "from": 14.0,
+        "to": 15.0,
+        "clip": "C2",
+        "src": [
+          1.68,
+          2.77
+        ],
+        "cut": "hard",
+        "punch": true,
+        "fx": {
+          "freezeFrames": 4,
+          "zoom": "punch-in",
+          "text": "AMBA AAYI",
+          "font": "Yatra One",
+          "for": "the length of the chant"
+        },
+        "sfx": [
+          {
+            "id": "impact-hit-3",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 15,
+        "sheet": 15,
+        "from": 15.0,
+        "to": 16.0,
+        "clip": "C7",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "embers",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 16,
+        "sheet": 16,
+        "from": 16.0,
+        "to": 17.0,
+        "clip": "C2",
+        "src": [
+          2.77,
+          3.86
+        ],
+        "cut": "hard",
+        "punch": true,
+        "fx": {
+          "freezeFrames": 4,
+          "zoom": "punch-in",
+          "text": "AMBA AAYI",
+          "font": "Yatra One",
+          "for": "the length of the chant"
+        },
+        "sfx": [
+          {
+            "id": "impact-hit-4",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 17,
+        "sheet": 17,
+        "from": 17.0,
+        "to": 18.0,
+        "clip": "C8",
+        "src": [
+          1.25,
+          3.75
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "sub-drop",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 18,
+        "sheet": 18,
+        "from": 18.0,
+        "to": 19.0,
+        "clip": "C2",
+        "src": [
+          3.86,
+          4.95
+        ],
+        "cut": "hard",
+        "punch": true,
+        "fx": {
+          "freezeFrames": 4,
+          "zoom": "punch-in",
+          "text": "AMBA AAYI",
+          "font": "Yatra One",
+          "for": "the length of the chant"
+        },
+        "sfx": [
+          {
+            "id": "impact-hit",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 19,
+        "sheet": 19,
+        "from": 19.0,
+        "to": 21.0,
+        "clip": "C9",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "river",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 20,
+        "sheet": 20,
+        "from": 21.0,
+        "to": 21.25,
+        "clip": "C10",
+        "src": [
+          2.19,
+          2.81
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "drum-hit-2",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 21,
+        "sheet": 21,
+        "from": 21.25,
+        "to": 21.542,
+        "clip": "C11",
+        "src": [
+          2.13,
+          2.87
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "ice-crack",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 22,
+        "sheet": 22,
+        "from": 21.542,
+        "to": 23.0,
+        "clip": "C12",
+        "src": [
+          0.68,
+          4.32
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "fire-small",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 23,
+        "sheet": 23,
+        "from": 23.0,
+        "to": 25.0,
+        "clip": "C13",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "bloom",
+        "sfx": [
+          {
+            "id": "divine-appear",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 24,
+        "sheet": 24,
+        "from": 25.0,
+        "to": 25.958,
+        "clip": "C14",
+        "src": [
+          1.3,
+          3.7
+        ],
+        "cut": "match",
+        "sfx": [
+          {
+            "id": "heartbeat",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 25,
+        "sheet": 25,
+        "from": 25.958,
+        "to": 27.0,
+        "clip": "C15",
+        "src": [
+          1.2,
+          3.8
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "bow-draw-2",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 26,
+        "sheet": 26,
+        "from": 27.0,
+        "to": 29.0,
+        "clip": "C16",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "punch": true,
+        "sfx": [
+          {
+            "id": "cavalry",
+            "at": 0,
+            "level": "soft"
+          }
+        ]
+      },
+      {
+        "n": 27,
+        "sheet": 27,
+        "from": 29.0,
+        "to": 31.0,
+        "clip": "C17",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "time-slow",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 28,
+        "sheet": 28,
+        "from": 31.0,
+        "to": 33.0,
+        "clip": "C18",
+        "src": [
+          0.05,
+          4.95
+        ],
+        "cut": "hard"
+      },
+      {
+        "n": 29,
+        "sheet": 29,
+        "from": 33.0,
+        "to": 35.0,
+        "clip": "C19",
+        "src": [
+          0.05,
+          3.32
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "arrow-volley",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 30,
+        "sheet": 30,
+        "from": 35.0,
+        "to": 36.0,
+        "clip": "C19",
+        "src": [
+          3.32,
+          4.95
+        ],
+        "cut": "hard",
+        "sfx": [
+          {
+            "id": "boom",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      },
+      {
+        "n": 31,
+        "sheet": 31,
+        "from": 36.0,
+        "to": 39.5,
+        "clip": "C1",
+        "src": [
+          1.52,
+          4.95
+        ],
+        "cut": "hard",
+        "punch": true,
+        "fx": {
+          "freezeFrames": 4,
+          "zoom": "punch-in",
+          "text": "AMBA AAYI",
+          "font": "Yatra One",
+          "for": "the length of the chant"
+        },
+        "sfx": [
+          {
+            "id": "impact-hit-2",
+            "at": 0,
+            "level": "main"
+          }
+        ]
+      }
+    ]
+  },
+  "drop": 11.0,
+  "warnings": [
+    "line 1 is too quick to cut on its words; its shots sit on the beat"
+  ]
+}

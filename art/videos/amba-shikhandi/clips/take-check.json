@@ -1,0 +1,100 @@
+{
+  "checkedAt": "2026-12-31T18:33:10+00:00",
+  "slug": "amba-shikhandi",
+  "limits": {
+    "opening": 0.022,
+    "landing": 0.016,
+    "bridge": 0.02,
+    "brightness": 0.1
+  },
+  "ok": false,
+  "takes": [
+    {
+      "name": "clip-scene-1-hook-fire",
+      "file": "art/videos/amba-shikhandi/clips/clip-scene-1-hook-fire.mp4",
+      "problems": [
+        "opening: the first second does not show painting 1-hook-fire's pose (difference 0.056, limit 0.022)",
+        "landing: never reaches take clip-scene-6-arrows's opening in its last 4 s (best difference 0.091 at 14.0 s, limit 0.016)"
+      ],
+      "warnings": [],
+      "opening": {
+        "score": 0.0556,
+        "ok": false
+      },
+      "landing": {
+        "score": 0.0905,
+        "at": 14.04,
+        "against": "take clip-scene-6-arrows's opening",
+        "ok": false
+      },
+      "bridge": {
+        "score": 0.1296,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.057,
+        "ok": true
+      },
+      "ok": false
+    },
+    {
+      "name": "clip-scene-6-arrows",
+      "file": "art/videos/amba-shikhandi/clips/clip-scene-6-arrows.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0023,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0009,
+        "at": 14.88,
+        "against": "take clip-scene-1-hook-fire's opening",
+        "ok": true
+      },
+      "bridge": {
+        "score": 0.0647,
+        "ok": true
+      },
+      "brightness": {
+        "step": 0.009,
+        "ok": true
+      },
+      "ok": true
+    }
+  ],
+  "transitions": [
+    {
+      "name": "transition-refused",
+      "after": "refused",
+      "file": "art/videos/amba-shikhandi/clips/transition-refused-v2.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0013,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0005,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "name": "transition-vow",
+      "after": "vow",
+      "file": "art/videos/amba-shikhandi/clips/transition-vow-v2.mp4",
+      "problems": [],
+      "warnings": [],
+      "opening": {
+        "score": 0.0013,
+        "ok": true
+      },
+      "landing": {
+        "score": 0.0005,
+        "ok": true
+      },
+      "ok": true
+    }
+  ]
+}

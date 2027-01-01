@@ -1,0 +1,14 @@
+{
+  "character": "siva",
+  "items": {
+    "trident": {
+      "file": "items/trident.png",
+      "kind": "weapons",
+      "set": "shared",
+      "description": "A tall iron trident with three sharp tines, a long dark-wood shaft bound in gold at the grip and under the tines, a small cloth streamer tied below the tines, laid horizontally",
+      "basis": "[S1 5.190.2] ('bearing the trident'); its look is a design choice",
+      "from": "video:amba-shikhandi/cut-v1/item-01.png",
+      "madeFor": "amba-shikhandi"
+    }
+  }
+}

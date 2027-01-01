@@ -641,6 +641,21 @@
         "markandeya/wrap-bark-torn"
       ]
     },
+    "wrap-tiger-skin": {
+      "folder": "clothing",
+      "files": [
+        "clothing/wrap-tiger-skin.png"
+      ],
+      "description": "Knee-length wrap of tawny tiger skin with black stripes, tied at the waist with a plain cord, the lower edge a little ragged",
+      "basis": "design choice (later iconography; the text gives only the trident and 'in his own form' [S1 5.190.2])",
+      "from": [
+        "video:amba-shikhandi/cut-v1/item-02.png"
+      ],
+      "madeFor": "amba-shikhandi",
+      "review": "approved",
+      "added": "2026-12-31",
+      "reviewedAt": "2026-12-31"
+    },
     "belt-war-crescent": {
       "folder": "armour",
       "files": [

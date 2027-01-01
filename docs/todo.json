@@ -17,6 +17,23 @@
         "Before starting: check today's prices and the maximum sound length, and the balance (account usage).",
         "When approved: copy the sounds into sfx-sources/library-plan.json, generate, then scripts/sfx/fetch_generated.py, scripts/sfx/build_library.py and scripts/sfx/measure.py; file the music beds where Studio's Music panel can offer them (needs a small pipeline change); add every spend to docs/credits-ledger.json."
       ]
+    },
+    {
+      "id": "mobile-studio",
+      "title": "Use Studio on the phone (Galaxy S23 Ultra, through Tailscale)",
+      "status": "parked; PRD written, not approved or built",
+      "done": false,
+      "added": "2027-01-01",
+      "steps": [
+        "Full plan: docs/prd-mobile-studio.md. The phone is a remote screen; every job runs from this PC and every file is saved on it.",
+        "First: choose the PC. This one is managed by Covenant House, so Tailscale needs IT's written yes before it is installed (the message to send is in section 2). A personal PC is the better long-term home.",
+        "Check which Tailscale plan fits: the free Personal plan is for non-commercial use only.",
+        "Answer the five questions in section 14, then approve the PRD.",
+        "Phase 1, no install needed: phone layout, small copies of pictures and videos, home-screen icon.",
+        "Phase 2, no install needed: the phone-only entrance with a PIN, double-tap protection, keep the PC awake. Stays switched off until phase 3.",
+        "Phase 0, needs IT's yes (or a personal PC): install Tailscale, run a small test page and measure the phone's screen.",
+        "Phase 3, after phase 0: switch phone access on and take one real video through all five gates on mobile data."
+      ]
     }
   ]
 }

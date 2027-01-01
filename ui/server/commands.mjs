@@ -10,7 +10,7 @@ import { buildClaude, buildIdeasRun } from "./claude.mjs";
 import { MUSIC_KEYS, MUSIC_STYLES, MUSIC_SCRIPT } from "./files.mjs";
 import { listNiches, exists, readJsonSafe, sbRel, voicedRel, scriptRel, finalFor, readScript, lengthInfo, backup } from "./files.mjs";
 import { loadStatus } from "./status.mjs";
-import { isCine, shotsRel, readShots, panelOf, clipOf, musicEdits, cutRel } from "./cinematic.mjs";
+import { isCine, shotsRel, readShots, panelOf, clipOf, pictureOf, musicEdits, cutRel } from "./cinematic.mjs";
 import { buildYoutubeUpload, buildInstagramUpload } from "./publish.mjs";
 const THUMB_STYLES = ["cinzel-gold", "griffy-fire", "rune", "rune-doom", "epic", "carved", "doom", "yatra"];
 const THUMB_PALETTES = ["gold-silver", "silver-bronze"];
@@ -67,7 +67,7 @@ function cineArgs(a) {
   return doc;
 }
 function cineReady(a) {
-  const doc = cineArgs(a), no = doc.clips.filter((c) => !clipOf(a.slug, c.id)).map((c) => c.id);
+  const doc = cineArgs(a), no = doc.clips.filter((c) => !pictureOf(a.slug, c.id)).map((c) => c.id);
   if (no.length) throw new HttpError(409, `Clips not made yet: ${no.join(", ")}`);
   if (!readJsonSafe(cutRel(a.slug))?.music) throw new HttpError(409, "Pick the music first (Music and boards card).");
 }

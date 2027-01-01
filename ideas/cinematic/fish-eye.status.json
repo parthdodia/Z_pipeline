@@ -8,6 +8,62 @@
       "approvedAt": "2026-12-29T18:43:31.138Z",
       "hash": "sha1:9d73cbde914b6f590d68e88c7258733dd6cbfa47",
       "basis": "sha1:b1b73d5c246f8f21bde308230e50e8a959925736"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-30T03:43:38.266Z",
+      "files": [
+        "C1.png",
+        "C2.png",
+        "C3.png",
+        "C4.png",
+        "C5.png",
+        "C6-v2.png",
+        "C7.png",
+        "C8.png",
+        "C9.png",
+        "C10.png",
+        "C11.png",
+        "C12.png",
+        "C13.png",
+        "C14.png",
+        "C15.png",
+        "C16.png",
+        "C17.png",
+        "C18.png",
+        "C19.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-30T03:56:48.418Z",
+      "files": [
+        "C1.png",
+        "c2.mp4",
+        "c3.mp4",
+        "C4.png",
+        "c5.mp4",
+        "C6-v2.png",
+        "C7.png",
+        "c8.mp4",
+        "C9.png",
+        "c10.mp4",
+        "C11.png",
+        "c12.mp4",
+        "c13.mp4",
+        "C14.png",
+        "c15.mp4",
+        "C16.png",
+        "c17.mp4",
+        "c18.mp4",
+        "C19.png"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-30T04:02:29.057Z",
+      "hash": "sha1:fb624d05d4a693473e1e2c6057e5b4fd9f7033ea"
+    },
+    "kit": {
+      "approvedAt": "2026-12-31T21:34:10.103Z"
     }
   },
   "history": [
@@ -55,15 +111,131 @@
       "at": "2026-12-29T19:26:46.488Z",
       "event": "Claude art run ok ($4.97), claude-opus-5-5; 90 credits spent",
       "by": "studio"
+    },
+    {
+      "at": "2026-12-30T03:26:39.350Z",
+      "event": "gate 2: 19 panels and rap-2.wav approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:27:01.542Z",
+      "event": "cut: C2: kept as a painting",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:27:22.031Z",
+      "event": "cut: C19: kept as a painting",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:27:33.492Z",
+      "event": "cut: C16: kept as a painting",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:27:53.193Z",
+      "event": "cut: C14: kept as a painting",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:28:16.311Z",
+      "event": "cut: C11: kept as a painting",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:28:26.922Z",
+      "event": "cut: C9: kept as a painting",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:28:49.357Z",
+      "event": "cut: C2: a clip",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:28:50.551Z",
+      "event": "cut: C1: kept as a painting",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:28:57.798Z",
+      "event": "cut: C4: kept as a painting",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:29:03.992Z",
+      "event": "cut: C6: kept as a painting",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:29:28.559Z",
+      "event": "cut: C7: kept as a painting",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:41:31.675Z",
+      "event": "Claude art run ok ($0.92), claude-opus-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-30T03:43:38.266Z",
+      "event": "gate 2: 19 panels and rap-2.wav approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:55:57.972Z",
+      "event": "Claude art run ok ($3.98), claude-opus-5-5; 355 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-30T03:56:48.418Z",
+      "event": "gate 3: 10 clips and 9 paintings approved; rendering the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T04:02:29.057Z",
+      "event": "gate 4: preview approved (full)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T04:11:55.013Z",
+      "event": "Claude publish run ok ($1.37), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T21:33:02.012Z",
+      "event": "first comment picked: \"Would you have stepped up to the bow after every king had failed?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T21:34:10.103Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2027-01-01T18:54:43.495Z",
+      "event": "marked uploaded 2027-01-01",
+      "by": "owner"
+    },
+    {
+      "at": "2027-01-01T18:54:43.514Z",
+      "event": "cleaned up after upload: 11 files, 137 MB (previews, renderer assets)",
+      "by": "owner"
     }
   ],
   "claude": {
     "research": "e56c03b7-3616-420e-ba99-d9e710ec9fe1",
     "draft": "0820ba9e-dacc-4c69-82e6-5038ad2fcef5",
     "music": "70b4eb52-4198-4f68-a578-d1b07390e04e",
-    "art": "502115d2-03ea-4597-b273-28e523b18ced"
+    "art": "3dfc451b-7ba8-4ae6-a1d1-8025b534f3e7",
+    "publish": "6f960f0a-38ce-408f-971b-77d2ea32e793"
   },
   "credits": {
-    "spent": 90
+    "spent": 445
+  },
+  "uploaded": {
+    "date": "2027-01-01",
+    "youtube": "https://youtube.com/shorts/MPnbWR3ZLlw",
+    "instagram": "https://www.instagram.com/p/Dhp2_HHzncc/"
   }
 }

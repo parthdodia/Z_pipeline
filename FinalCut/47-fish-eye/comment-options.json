@@ -1,0 +1,51 @@
+{
+  "current": "Would you have stepped up to the bow after every king had failed?",
+  "options": [
+    {
+      "id": 1,
+      "style": "A reading",
+      "text": "Drupada's bow was made for Arjuna alone: a rigged test, or a fair one?",
+      "from": "fact sheet 1, 4, 9 (the bow only Arjuna can bend, kept secret, every king invited; the kings call it an insult, 1.187.3, 1.191.2-3)"
+    },
+    {
+      "id": 2,
+      "style": "Team A or team B",
+      "text": "Team Karna, refused with the bow already drawn, or team Arjuna, who strung it in a blink?",
+      "from": "fact sheet 5, 7 (Karna strings it and is refused, 1.189.7-1.189.8; Arjuna strings it, 1.190.6)"
+    },
+    {
+      "id": 3,
+      "style": "Braver",
+      "text": "Braver: Karna stringing the bow first, or Arjuna stepping up after the kings had failed?",
+      "from": "fact sheet 4, 5, 6 (1.189.6-1.189.9, 1.190.2)"
+    },
+    {
+      "id": 4,
+      "style": "Which hits harder?",
+      "text": "Which hits harder: Draupadi's refusal of Karna, or the cries of the kings as the mark fell?",
+      "from": "fact sheet 5, 8 (1.189.8, 1.190.7)"
+    },
+    {
+      "id": 5,
+      "style": "One word",
+      "text": "One word for Karna, laughing as he throws the bow down. What is yours?",
+      "from": "fact sheet 5 (1.189.8)"
+    },
+    {
+      "id": 6,
+      "style": "Would you have...?",
+      "text": "Would you have stepped up to the bow after every king had failed?",
+      "from": "fact sheet 4, 6, 7 (1.189.6-1.190.6)"
+    },
+    {
+      "id": 7,
+      "style": "Worse fate",
+      "text": "Worse fate: thrown down by the bow, or refused before you can shoot?",
+      "from": "fact sheet 4, 5 (1.189.7-1.189.8)"
+    }
+  ],
+  "chosen": {
+    "id": 6,
+    "at": "2026-12-31T21:33:02.005Z"
+  }
+}

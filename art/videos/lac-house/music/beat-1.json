@@ -1,0 +1,18 @@
+{
+  "audio": "beat-1.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 40,
+  "instrumental": true,
+  "style": "epic",
+  "prompt": "Instrumental, no vocals. A dark cinematic epic rap beat made from an ancient Indian war film score, tense like a suspense thriller, exactly 120 bpm, minor key, starting at full rhythm in the first hal",
+  "made": {
+    "date": "2026-12-31",
+    "via": "ElevenLabs MCP creative_generate_in_flow (Studio music run)",
+    "flowId": "63VmlBWdTeC0wxeaLQrl",
+    "generationId": "7jPw9JNeMJUKK388Or4f",
+    "credits": 299.9,
+    "usd": 0.05,
+    "studioJob": "myb02zkp-ef4ad5"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-31 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

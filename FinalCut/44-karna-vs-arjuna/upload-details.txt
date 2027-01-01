@@ -1,0 +1,135 @@
+THE LORE SCROLL - VIDEO 44: KARNA VS ARJUNA (Mahabharata: cut to music)
+Video file: karna-vs-arjuna-v3.mp4 (this folder; 1080x1920; the rap cut runs 43.5 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- THIS IS A RAP REEL, NOT A VOICED STORY. It has no script, narration or voiced storyboard, so I did not run the publish skill; I followed its rules for the texts, the comment options and the thumbnails. This kit is for v3, the Indian-style rap (rap-5).
+  The length is the rap cut's timeline (43.5 s, `art/videos/karna-vs-arjuna/music/rap-5.json`); I did not open the MP4.
+- MUSIC: the rap is ElevenLabs Music (`rap-5`), made on your paid Creator plan. Their terms (checked 2026-12-28) allow commercial use online on that plan, with no credit line. The rap voice is synthetic: keep that in mind for YouTube's
+  "altered or synthetic content" question and Instagram's AI label.
+- DESCRIPTIONS: they tell the incident and never mention what the reel leaves out (owner, 2026-12-29). The earlier texts are in old/.
+- THE HONEST FRAMING: every fact comes from the approved fact sheet (`karna-vs-arjuna.sources.md`), one text only: Vyasa, Mahabharata, Karna Parva 90-91, tr. Kisari Mohan Ganguli (1896), Project Gutenberg #15474. The fact sheet is one page; I did not open the full passages,
+  so the retelling stays inside what the sheet says. No later tellings. The text does not say outright that the arrow Karna fixes is the snake, only that the snake enters his quiver as an arrow and later asks to be shot again, so the texts say the same and no more.
+  The reel changes two things: the wheel sinks once in the reel (the text has Karna deal with it more than once), and the Anjalika is drawn before the standard falls (in the text, after). No face, age or colour of dress is claimed: those are our own design choices.
+- TITLE: the hook as a question with "Karna" and "Mahabharata", as the niche rule asks (49 characters, the point in the first 35). The question is open in the text: Karna gives two reasons for refusing (he never aims an arrow twice; he will not win by another's might) and no more.
+  Alternatives below; the second matches the thumbnail's angle.
+- THUMBNAILS: both from panel C1 (Karna at full draw, the snake-mouthed arrow aimed past us, the low sun behind its tip), the strongest face and weapon in the set, with "KARNA|NEVER AIMS|*TWICE*" (the reel's own opening card; the line is the fact sheet's quote) in the yatra lettering, silver and bronze.
+  Checked by eye: his face, eyes and the snake's head stay clear in the upper half; the words sit over his armour. The 16:9 one is the same picture on the dark panel. No series name on them. Note the vertical thumbnail is not the reel's first frame (the reel opens on the chariots), it is the strongest still.
+- COMMENT CHOICE: "Honour or pride: why did Karna refuse the snake's second shot? Which reading?" It is a question the story really leaves open: Karna is stuck, helpless, and asks for a pause; Krishna answers with Draupadi in the assembly and the other wrongs (fact sheet 9, 10). It is only the pinned comment now, not part of the descriptions (owner, 2026-12-29); pin it yourself after uploading, on YouTube and Instagram. Seven options in seven ending styles, each with its fact-sheet lines, are in comment-options.json; pick one in Studio's Upload kit card before approving. You picked this one on 2026-12-29.
+- SERIES LINE (niche config `publish.seriesLine`): word for word on its own line, just before the hashtags in the YouTube description and the Instagram caption. Never in the title or thumbnail.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll inside), the lore description 7, the YouTube description 3; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 on all three title lines. Say if you would rather have another.
+- CHANNEL LINE: "| The Lore Scroll" on the title lines as on the other kits.
+- ALREADY ON THE CHANNEL: video 41 (Karna's Curses) also touches this last fight, but it is about his two curses. This kit does not repeat its framing.
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+LORE DESCRIPTION
+==================================================================
+
+Why Did Karna Refuse a Second Shot? | Mahabharata
+
+📜 Karna — The Arrow He Fired Once | The Lore Scroll
+
+Karna's last duel with Arjuna is usually remembered for the chariot wheel the earth swallowed, a great archer caught helpless and brought down. Yet what's often overlooked is how much happens before it: a blazing arrow, a snake in disguise, and a second shot Karna will not take.
+
+THE STORM OF ARROWS
+Karna and Arjuna loose so many arrows that the sky becomes one net, the sun disappears and nothing else can be seen. Unknown to Karna, a snake called Aswasena, whose mother Arjuna killed at Khandava, slips into his quiver in the shape of an arrow.
+
+THE ARROW HE KEPT
+Worn out, the two archers look at each other. Karna sets a long-kept, blazing arrow with a snake's mouth to his string, draws it to his ear and aims at Arjuna's head. Shalya, beside him on the chariot, urges him to find another arrow. Karna tells him he never aims an arrow twice, and lets go. A line of fire crosses the sky. Krishna presses the chariot down with his feet; it sinks about a cubit and the white horses kneel. The arrow strikes only Arjuna's diadem, which breaks and falls like the sun. Arjuna binds his hair in a white cloth and stands unmoved.
+
+THE SNAKE ASKS AGAIN
+The snake comes back to Karna. You shot me without seeing me, he says; shoot me again, and I will kill your enemy and mine. Karna asks who he is, and Aswasena tells him: Arjuna killed his mother. Karna still refuses. He does not want to win by relying on another's might, and he would not send the same shaft twice even to kill a hundred Arjunas. He will fight with his own weapons and his own effort. Unable to bear the answer, the snake flies at Arjuna by itself, and Arjuna cuts it out of the sky with six arrows.
+
+THE BREAKING OF KARNA
+Arjuna's arrows cut away Karna's head-gear and earrings and break his armour into many pieces. His grip loosens and he casts his bow aside. Then the earth begins to swallow the left wheel of Karna's chariot, and the brahmastra escapes his memory.
+
+THE WHEEL
+Karna climbs down and heaves at the wheel with both arms, weeping from wrath, but it will not come free. Arjuna cuts down Karna's standard, which bears the elephant's rope.
+
+THE LAST ARROW
+Arjuna draws the Anjalika, an arrow with the brightness of the sun, and lets it fly. Every direction blazes with light and Karna is killed. A light leaves his body, crosses the sky and goes into the sun.
+
+"O Shalya, Karna never aimeth an arrow twice." (Karna to Shalya, Karna Parva, 8.90.8, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Karna Parva (Book 8) sections 90-91, tr. Kisari Mohan Ganguli (1896, public domain), Project Gutenberg.
+
+#Mahabharata #Karna #Arjuna #Krishna #HinduMythology #IndianMythology #TheLoreScroll
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (49 characters; the hook as a question, point in the first 35; the niche rule adds "Mahabharata" and the main character's name)
+Why Did Karna Refuse a Second Shot? | Mahabharata
+
+Alternatives
+- Karna Never Aims Twice | Mahabharata   (the fact sheet's hook candidate; 36 characters; matches the thumbnail's angle)
+- Karna vs Arjuna: The Last Duel | Mahabharata   (44 characters)
+
+DESCRIPTION
+📜 Karna — The Arrow He Fired Once | The Lore Scroll
+
+Lore:
+Karna's last duel is remembered for the chariot wheel the earth swallowed, as though that moment were the whole fight. Yet what's often overlooked is what comes before it: a blazing arrow, a snake in disguise, and a second shot Karna will not take.
+
+Arjuna once killed a snake at Khandava. Her son Aswasena never forgave it. During Karna and Arjuna's last duel, he slips into Karna's quiver in the shape of an arrow.
+
+Karna shoots, not knowing. Krishna presses the chariot into the earth, and the arrow takes only Arjuna's diadem.
+
+The snake comes back and reveals himself: shoot me again, and I will kill your enemy and mine. Karna refuses. He will not win by relying on another's might, nor shoot the same arrow twice, even to kill a hundred Arjunas.
+
+The snake attacks alone and dies. Soon the earth swallows Karna's wheel, and Arjuna's last arrow brings him down. A light leaves his body and goes into the sun. Karna loses the duel, but he never takes the second shot.
+
+"O Shalya, Karna never aimeth an arrow twice." (Karna to Shalya, Karna Parva, 8.90.8, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Karna Parva (Book 8) sections 90-91, tr. Kisari Mohan Ganguli (1896).
+
+The Mahabharata, one deed at a time.
+
+#Mahabharata #Karna #Arjuna
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Karna, Karna vs Arjuna, Karna and Arjuna last duel, Karna never aims twice, Aswasena, Karna Parva, Karna and Krishna, Arjuna Anjalika, Karna chariot wheel, Mahabharata, Mahabharata stories, Mahabharata rap, Vyasa Mahabharata, Hindu mythology, Indian epics, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Honour or pride: why did Karna refuse the snake's second shot? Which reading?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. The pictures are clearly painted, but the rap voice is synthetic (ElevenLabs); the decision is yours.
+- Category: Music or Film & Animation (or Education like the other Mahabharata kits)
+- Language: English
+- Playlist: your call; the other Mahabharata kits use "Mahabharata: Curses and Choices", and this reel is a rap, so it may fit a playlist of its own (paste the series line into the playlist description)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+- Publish time: Studio's Publish dialog pre-fills 9:00 ET
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Why did Karna refuse a second shot when his blazing arrow took only Arjuna's diadem?
+
+📜 Karna — The Arrow He Fired Once
+
+Karna's last duel is remembered for the chariot wheel the earth swallowed, as though that moment were the whole fight. Yet what's often overlooked is what comes before it: a blazing arrow, a snake in disguise, and a second shot Karna will not take.
+
+Arjuna once killed a snake at Khandava. Her son Aswasena never forgave it. During Karna and Arjuna's last duel, he slips into Karna's quiver in the shape of an arrow.
+
+Karna shoots, not knowing. Krishna presses the chariot into the earth, and the arrow takes only Arjuna's diadem.
+
+The snake comes back and reveals himself: shoot me again, and I will kill your enemy and mine. Karna refuses. He will not win by relying on another's might, nor shoot the same arrow twice, even to kill a hundred Arjunas.
+
+The snake attacks alone and dies. Soon the earth swallows Karna's wheel, and Arjuna's last arrow brings him down. A light leaves his body and goes into the sun. Karna loses the duel, but he never takes the second shot.
+
+"O Shalya, Karna never aimeth an arrow twice." (Karna to Shalya, Karna Parva, 8.90.8, tr. Ganguli)
+
+📜 Mahabharata, Karna Parva 90-91 (Ganguli tr.).
+
+The Mahabharata, one deed at a time.
+
+#Mahabharata #Karna #Arjuna #Krishna #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll

@@ -5,7 +5,7 @@ import { HttpError } from "./security.mjs";
 import { readJsonSafe, exists, dossierRel, ideaRel, finalFor, finalFolders, niche, readCommentOptions } from "./files.mjs";
 import { loadStatus } from "./status.mjs";
 import { spentOn, elevenBudgetFor } from "./credits.mjs";
-import { isCine, shotsRel, readShots, panelOf, clipOf, problemsOf, musicEdits, rapStyles } from "./cinematic.mjs";
+import { isCine, shotsRel, readShots, panelOf, pictureOf, stillsOf, problemsOf, musicEdits, rapStyles } from "./cinematic.mjs";
 import { shotsHash, isRap, isChant, chorusAnswer, prologueText } from "../../scripts/cinematic/lib.mjs";
 
 const sheetOk = (n, slug) => { const d = readShots(n, slug); return !!d && loadStatus(n, slug)?.gates?.script?.hash === shotsHash(d); };
@@ -18,7 +18,8 @@ function targetsOf({ n, slug }, args) {
     const all = [...new Set(doc.clips.map((c) => c.board))].sort((a, b) => a - b);
     return want.length ? all.filter((b) => want.includes(String(b))) : all.filter((b) => doc.clips.some((c) => c.board === b && !panelOf(slug, c.id)));
   }
-  return want.length ? doc.clips.filter((c) => want.includes(c.id)).map((c) => c.id) : doc.clips.filter((c) => !clipOf(slug, c.id)).map((c) => c.id);
+  if (args.part === "panel") return doc.clips.filter((c) => want.includes(c.id) && panelOf(slug, c.id)).map((c) => c.id).slice(0, 1); // one picture, painted again (PRD L22)
+  return want.length ? doc.clips.filter((c) => want.includes(c.id)).map((c) => c.id) : doc.clips.filter((c) => !pictureOf(slug, c.id)).map((c) => c.id);
 }
 
 const PICTURE_RULES = [
@@ -176,9 +177,9 @@ export function cineStage(stage, h) {
       label: "Boards and clips",
       tools: ({ slug, args }) => [
         ...BASE, ...OPENART, ...search,
-        ...files(`art/videos/${slug}/prompts/${args.part === "clips" ? "clips" : "boards"}.json`), ...files(`art/videos/${slug}/art-notes.md`),
+        ...files(`art/videos/${slug}/prompts/${args.part === "clips" ? "clips" : args.part === "panel" ? "panels" : "boards"}.json`), ...files(`art/videos/${slug}/art-notes.md`),
         ...both("node ui/tools/studio-tool.mjs file-info *"), ...both("node ui/tools/studio-tool.mjs upload *"), ...both("node ui/tools/studio-tool.mjs wait *"),
-        ...(args.part === "clips" ? both(`node scripts/art/fetch_clip.mjs * ${slug} *`) : both(`node ui/tools/cinematic_tool.mjs save-board ${slug} *`)),
+        ...(args.part === "clips" ? both(`node scripts/art/fetch_clip.mjs * ${slug} *`) : args.part === "panel" ? both(`node ui/tools/cinematic_tool.mjs save-panel ${slug} *`) : both(`node ui/tools/cinematic_tool.mjs save-board ${slug} *`)),
         ...py("ui/tools/contact_sheet.py *"),
       ],
       prompt: (c) => {
@@ -197,11 +198,27 @@ export function cineStage(stage, h) {
           `5. node ui/tools/cinematic_tool.mjs save-board ${slug} <board number> <url>. It keeps the board and cuts it into panels named after the clips; it never overwrites. Read every panel large and check the hands first (fingers, grip, what they hold), then faces, clothes and facts: a fault here is copied into a clip that costs more. If anything is wrong, say so in the Summary; do not repaint without the owner.`,
           `6. Add a short entry to ${dir}/art-notes.md (date, board, model, credits, what to look at). Call openart_account_get again.`,
         ].join("\n");
+        if (args.part === "panel") {
+          const id = t[0], clip = doc.clips.find((x) => x.id === id), now = panelOf(slug, id);
+          return [
+            `Paint ONE picture of the reel "${slug}" again: ${id}, now ${now.path}. It is the opening picture of clip ${id} (board ${clip.board}, panel ${clip.panel}). Change no other picture. Not the art skill, no board, no clip.`,
+            head,
+            ...rules,
+            args.message ? "What the owner wants changed is at the end of your instructions. Keep everything they do not name as it is in the current picture: the person, the clothes, the framing, the light and the style. If it goes against the fact sheet, follow the owner and flag it in the Summary." : `The owner gave no description: paint the same scene better. Read ${dir}/art-notes.md and put right what it says is wrong with ${id}; keep the framing, the people, the clothes, the light and the style.`,
+            `1. Call openart_account_get. Read the current picture, the entry of ${id} in ${shotsRel(n, slug)} and its board's prompt in ${dir}/prompts/boards.json (the style and how these people look). Write or update ${dir}/prompts/panels.json: {"panels": [{"id": "${id}", "prompt": "...", "references": ["<file>", ...]}]} (keep the other entries). The prompt: the style, one vertical 9:16 picture, "image 1 is the current picture; keep it, except:", the change, then who and what they wear and hold. If another clip must match this one's framing (its "camera" says so), keep faces and objects in the same place and size.`,
+            `2. References: the current picture first, then the approved character sheet of each figure in it (art/characters/<name>/) and the wardrobe items it needs; at most 5.`,
+            `3. ${upload}`,
+            "4. openart_model_cost with the references, then openart_generate_image with gpt-image-2-5-flare, image2image, aspect ratio 9:16, 2k, quality medium. ONE generation. Wait with studio-tool wait.",
+            `5. node ui/tools/cinematic_tool.mjs save-panel ${slug} ${id} <url>. It saves the next version and never overwrites. Read it large next to the old one: the change, then hands, face, clothes and facts. If it is not right, say so in the Summary; do not paint again without the owner.`,
+            `6. Add a short entry to ${dir}/art-notes.md (date, ${id}, what changed, credits, what to look at). Call openart_account_get again.`,
+          ].join("\n");
+        }
         return [
           `Make ${t.length} clip${t.length === 1 ? "" : "s"} of the wordless reel "${slug}": ${t.join(", ")}. Each is one 5 second Vivix clip from its panel. Not the art skill, no camera-led takes, no soft joins.`,
           head,
           ...rules,
           `1. Call openart_account_get. Write or update ${dir}/prompts/clips.json: {"clips": [{"id": "C1", "mode": "...", "prompt": "...", "references": ["<file>", ...], "endFrame": "<file or null>"}]} (keep the entries of clips you are not making). Each prompt opens with two sentences of the story from the fact sheet, then: the one action, already moving in the first frame and going on until the last; the camera's move, never stopping; what reacts and moves around it (dust, cloth, manes, embers, the crowd); who holds what, and that hands stay on it; the direction ("direction" in the shot sheet; one fighter always left to right, the other right to left); the horses' colour and the driver, repeated in every prompt; who is still because they are dead or unconscious. No lip movement. Read the shots that use the clip: an opening or an ending that fills the frame ("wipe") must be written into it.`,
+          `Where a panel is newer than its board (a file ending in -vN), the owner had it changed: the panel and its entry in ${dir}/art-notes.md win over the shot sheet's description.`,
           "2. mode element2video: the clip's panel and the character sheets of its figures as references, each cropped or chosen so it shows only the people wanted. mode image2video: the panel as the start frame; when a shot using the clip leaves with \"through\", the next shot's panel as the end frame. If a clip with a start and an end frame times out twice (OpenArt refunds a timeout: check the balance), make it once with element2video and both pictures as references instead.",
           `3. ${upload}`,
           "4. openart_model_cost for both modes, then openart_generate_video with vivix-w1, 720p, 9:16, 5 seconds. One generation per clip, never a retry of one that is still running; submit again only after a failure or a timeout that was refunded. Wait with studio-tool wait.",
@@ -215,12 +232,18 @@ export function cineStage(stage, h) {
       ].join("\n"),
       check: (c, args) => {
         const { n, slug } = c;
-        if (!["boards", "clips"].includes(args.part)) throw new HttpError(400, "part: boards or clips");
+        if (!["boards", "clips", "panel"].includes(args.part)) throw new HttpError(400, "part: boards, clips or panel");
         if (!sheetOk(n, slug)) throw new HttpError(409, "Approve the shot sheet first (gate 1).");
+        if (args.mode === "edit") return; // one picture edited in code: no credits
         if (problemsOf(n, slug, readShots(n, slug)).errors.length && !loadStatus(n, slug)?.gates?.script?.forced) throw new HttpError(409, "The shot sheet has problems; fix them first.");
         if (args.part === "boards" && isRap(readShots(n, slug)) && !musicEdits(slug, readShots(n, slug)).some((e) => e.current)) throw new HttpError(409, "Make the rap first: the song comes before the pictures.");
         if (args.part === "clips" && !loadStatus(n, slug)?.gates?.scenes?.approvedAt) throw new HttpError(409, "Approve the boards and the music first (gate 2).");
+        if (args.part === "panel" && !targetsOf(c, args).length) throw new HttpError(404, "Pick one painted picture to remake.");
         if (!targetsOf(c, args).length) throw new HttpError(409, "Nothing to make: every picture is there. Pick the ones to make again.");
+        if (args.part === "clips") {
+          const kept = targetsOf(c, args).filter((id) => stillsOf(slug).has(id));
+          if (kept.length) throw new HttpError(409, `Kept as a painting: ${kept.join(", ")}. Choose "Make it a clip" first.`);
+        }
         needCredits(args);
         const cap = niche(n).cfg.format.budgetCredits, spent = spentOn(slug);
         if (cap && spent + Number(args.estimate) > cap) throw new HttpError(409, `Over the budget: ${spent} credits spent on this video + this run's ${args.estimate} would pass the ${cap}-credit cap.`);

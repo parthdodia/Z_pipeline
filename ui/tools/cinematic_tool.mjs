@@ -3,6 +3,8 @@
 //   node ui/tools/cinematic_tool.mjs save-board <slug> <board number> <https url>
 //       Download a six-panel board to art/videos/<slug>/boards/board-<n>-vK.<ext> and cut it into the panels of that
 //       board's clips: art/videos/<slug>/panels/C1.png, C2.png ... (C1-v2.png when C1.png exists).
+//   node ui/tools/cinematic_tool.mjs save-panel <slug> <clip id> <https url>
+//       Download one picture painted again as the next version of that clip's panel (panels/C4-v2.png).
 //   node ui/tools/cinematic_tool.mjs save-music <slug> <generation id>
 //       Download a finished ElevenLabs take (from Studio's record of the run) to art/videos/<slug>/music/, then edit it.
 //   node ui/tools/cinematic_tool.mjs save-beat <slug> <generation id> <style>
@@ -111,6 +113,25 @@ if (cmd === "save-board") {
       renameSync(from, to);
       console.log(`PANEL ${rel(to)}`);
     }
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+} else if (cmd === "save-panel") {
+  if (!doc.clips.some((c) => c.id === a)) die(`no clip ${a}`);
+  if (!/^https:\/\/\S+$/.test(b ?? "")) die("give the picture's https url");
+  const res = await fetch(b, { signal: AbortSignal.timeout(120000) });
+  if (!res.ok) die(`download failed: HTTP ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length > 40 * 1024 * 1024) die("larger than 40 MB");
+  const panels = join(base, "panels");
+  mkdirSync(panels, { recursive: true });
+  const tmp = mkdtempSync(join(base, ".cut-"));
+  try {
+    writeFileSync(join(tmp, "in"), buf);
+    const r = python(["-c", "import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1]).convert('RGB')\nw, h = im.size\nif not (w >= 600 and 0.53 < w / h < 0.6): sys.exit(f'the picture is {w}x{h}, not a vertical 9:16 one')\nim.save(sys.argv[2])", join(tmp, "in"), join(tmp, "out.png")]);
+    if (!r.ok) die(`not saved: ${r.err}`);
+    let to = join(panels, `${a}.png`);
+    for (let k = 2; existsSync(to); k++) to = join(panels, `${a}-v${k}.png`);
+    renameSync(join(tmp, "out.png"), to);
+    console.log(`PANEL ${rel(to)}`);
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 } else if (cmd === "save-music") {
   const { g, buf } = await download(a);

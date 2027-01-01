@@ -3,6 +3,167 @@
   "niche": "cinematic",
   "title": "Amba Came Back",
   "archived": false,
-  "gates": {},
-  "history": []
+  "gates": {
+    "script": {
+      "approvedAt": "2026-12-29T22:08:52.374Z",
+      "hash": "sha1:e1c79760ed94a260c9a069e7e75b599557da3d5c",
+      "basis": "sha1:0c7db36f65947a70db688f7793eb13f1e4796c1b"
+    },
+    "scenes": {
+      "approvedAt": "2026-12-30T00:25:22.446Z",
+      "files": [
+        "C1.png",
+        "C2.png",
+        "C3.png",
+        "C4.png",
+        "C5.png",
+        "C6.png",
+        "C7.png",
+        "C8.png",
+        "C9.png",
+        "C10.png",
+        "C11.png",
+        "C12.png",
+        "C13.png",
+        "C14.png",
+        "C15.png",
+        "C16.png",
+        "C17.png",
+        "C18.png",
+        "C19.png"
+      ]
+    },
+    "clips": {
+      "approvedAt": "2026-12-30T03:20:59.038Z",
+      "files": [
+        "c1.mp4",
+        "C2.png",
+        "c3.mp4",
+        "C4.png",
+        "c5.mp4",
+        "C6.png",
+        "C7.png",
+        "C8.png",
+        "c9.mp4",
+        "C10.png",
+        "C11.png",
+        "C12.png",
+        "C13.png",
+        "C14.png",
+        "C15.png",
+        "C16.png",
+        "c17.mp4",
+        "c18.mp4",
+        "c19.mp4"
+      ]
+    },
+    "preview": {
+      "notes": [],
+      "approvedAt": "2026-12-30T03:26:05.820Z",
+      "hash": "sha1:de3d70ce101ab56d7559feb13698fe0195edac5c"
+    },
+    "kit": {
+      "approvedAt": "2026-12-31T17:36:36.436Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-29T20:23:53.439Z",
+      "event": "gate 1: shot sheet approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-29T20:26:33.726Z",
+      "event": "Claude music run ok ($0.39), claude-sonnet-5-5; 615 ElevenLabs credits (2 generations)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-29T20:26:33.802Z",
+      "event": "rap timed to the shot sheet: rap-1.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-29T22:08:52.375Z",
+      "event": "gate 1: shot sheet approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-29T22:11:42.081Z",
+      "event": "Claude music run ok ($0.34), claude-sonnet-5-5; 615 ElevenLabs credits (2 generations)",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-29T22:11:42.152Z",
+      "event": "rap timed to the shot sheet: rap-2.wav",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-29T22:30:31.152Z",
+      "event": "Claude art run ok ($4.15), claude-opus-5-5; 154 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-30T00:24:16.414Z",
+      "event": "cut: music: rap-1.wav",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T00:25:22.446Z",
+      "event": "gate 2: 19 panels and rap-1.wav approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:18:19.524Z",
+      "event": "Claude art run ok ($3.83), claude-opus-5-5; 250 credits spent",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-30T03:20:59.039Z",
+      "event": "gate 3: 7 clips and 12 paintings approved; rendering the preview",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-30T03:26:05.820Z",
+      "event": "gate 4: preview approved (full)",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T02:51:01.196Z",
+      "event": "Claude publish run ok ($1.25), claude-sonnet-5-5",
+      "by": "studio"
+    },
+    {
+      "at": "2026-12-31T03:06:33.499Z",
+      "event": "first comment picked: \"Amba blamed Bhishma for her ruin, though Salwa was the one who cast her off: was she right?\"",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T17:36:36.436Z",
+      "event": "kit approved",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T17:36:45.025Z",
+      "event": "marked uploaded 2026-12-31",
+      "by": "owner"
+    },
+    {
+      "at": "2026-12-31T17:36:45.042Z",
+      "event": "cleaned up after upload: 8 files, 90 MB (previews, renderer assets)",
+      "by": "owner"
+    }
+  ],
+  "claude": {
+    "music": "fe8dd7ea-6b25-4b0f-a2f1-4cdb165347b1",
+    "art": "4a4b93f9-d7ac-4759-8a50-b95733fb2038",
+    "publish": "a6c17c9e-4980-4191-a9fa-3a0f2ed161d4"
+  },
+  "credits": {
+    "spent": 404
+  },
+  "uploaded": {
+    "date": "2026-12-31",
+    "youtube": "https://youtube.com/shorts/00QEg_WSWG0",
+    "instagram": "https://www.instagram.com/reel/DhnSPXgzLn5/"
+  }
 }

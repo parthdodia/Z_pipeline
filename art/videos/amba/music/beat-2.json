@@ -1,0 +1,18 @@
+{
+  "audio": "beat-2.mp3",
+  "model": "eleven_music_v2_5",
+  "durationSec": 40,
+  "instrumental": true,
+  "style": "chant",
+  "prompt": "Instrumental, no vocals. An anthemic Indian epic trap beat, exactly 120 bpm, dark minor key, full rhythm from the first half second with no intro. A heavy half-time kick and snare, huge war drums, thu",
+  "made": {
+    "date": "2026-12-29",
+    "via": "ElevenLabs MCP creative_generate_in_flow (Studio music run)",
+    "flowId": "KvDMqFkyWYFlFqQfBQZo",
+    "generationId": "9tiQL5Kwidn5AKgd85rp",
+    "credits": 299.9,
+    "usd": 0.05,
+    "studioJob": "my99dfwm-e86571"
+  },
+  "license": "ElevenLabs Music, generated 2026-12-29 on the owner's paid plan; confirm ElevenLabs' terms for commercial use before upload (docs/prd-elevenlabs.md)."
+}

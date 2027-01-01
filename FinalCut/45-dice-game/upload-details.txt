@@ -1,0 +1,140 @@
+THE LORE SCROLL - VIDEO 45: THE DICE GAME (Mahabharata: cut to music)
+Video file: dice-game-v1.mp4 (this folder; 1080x1920; the rap cut runs 40 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- THIS IS A RAP REEL, NOT A VOICED STORY. It has no script, narration or voiced storyboard, so I did not run the publish skill; I followed its rules for the texts, the comment options and the thumbnails. This kit is for v1, the Indian-style rap (rap-6) with its spoken prologue.
+  The length is the rap cut's timeline (40 s, `art/videos/dice-game/music/rap-6.json`); I did not open the MP4.
+- MUSIC: the rap is ElevenLabs Music (`rap-6`, made 2026-12-28). Its sidecar says to confirm ElevenLabs' terms for commercial use before upload: CONFIRM THIS BEFORE THE FIRST UPLOAD. The rap voice is synthetic: keep that in mind for YouTube's "altered or synthetic content" question and Instagram's AI label.
+- DESCRIPTIONS: they tell the story behind the title question from the verses and never mention what the reel leaves out or changes (owner, 2026-12-29); they do not copy the lyrics (checked against the rap's words by check_kit.mjs). YouTube and Instagram carry the same story word for word.
+- WHAT THE SHOT SHEET SAYS THE CAPTION MUST SAY (`captionMustSay`: the second game, the oaths, who laughed, who stayed silent) is deliberately not in the texts, following your 2026-12-29 rule; decide whether you want any of it said elsewhere (a reply to the first comment, say), because the ending looks like a rescue.
+- THE HONEST FRAMING: every fact comes from the approved fact sheet (`dice-game.sources.md`), one text only: Vyasa, Mahabharata, Sabha Parva 58-72, tr. Kisari Mohan Ganguli (1896), Project Gutenberg #15474. I opened the verses (2.64, 2.66, 2.70-2.72) for the arguments in the hall.
+  No later tellings. Two things are the text's, not mine, and kept as it has them: Bhishma says he cannot decide (2.66.18), and the hall never rules on her question. Dussasana's drag, the colour of her dress, the look of the dice and the hall's light are our own design choices and are not claimed.
+- TITLE: the hook as a question with "Draupadi" and "Mahabharata", as the niche rule asks (45 characters, the point in the first 31). It builds on the spoken prologue in other words, and the story answers it (the elders' reasons, Bhishma's doubt, the one voice, the overruling). Alternatives below; the second matches the thumbnail's angle.
+- THUMBNAILS: both from panel C7 (Draupadi close, face lifted, eyes on the hall), the strongest face in the set, with "THE HALL|FELL|*SILENT*" and her name under it, in the yatra lettering, silver and bronze. "DRAUPADI'S|*QUESTION*" was refused as too long for the standard size.
+  Checked by eye: her face and eyes stay clear in the upper half; the words sit over her cloth. The 16:9 one is the same picture on the dark panel. No series name on them. Note the vertical thumbnail is not the reel's first frame (the reel opens on the dice), it is the strongest still.
+- COMMENT CHOICE: "Which hits harder: the hall's silence, or the robes pouring down?" It is a question the story really leaves open: the hall never rules, and Bhishma, Vikarna and Karna each give a different answer (fact sheet 6, 7, 8). It is only the pinned comment, not part of the descriptions; pin it yourself after uploading, on YouTube and Instagram. Seven options in six ending styles, each with its fact-sheet lines, are in comment-options.json; pick one in Studio's Upload kit card before approving (none is chosen yet).
+- SERIES LINE (niche config `publish.seriesLine`): word for word on its own line, just before the hashtags in the YouTube description and the Instagram caption. Never in the title or thumbnail.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll inside), the lore description 7, the YouTube description 3; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 on all three title lines. Say if you would rather have another.
+- CHANNEL LINE: "| The Lore Scroll" on the title lines as on the other kits.
+- ALREADY ON THE CHANNEL: videos 41-44 are also Mahabharata; none covers the dice game, so this kit does not repeat their framing.
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+LORE DESCRIPTION
+==================================================================
+
+Why Did No One Answer Draupadi? | Mahabharata
+
+📜 Draupadi — The Question No One Answered | The Lore Scroll
+
+The dice game is remembered as the day Yudhishthira lost his kingdom, his brothers and himself. Yet what's often overlooked is Draupadi's question, and the silence that met it in a hall full of the Kurus' foremost elders and kings.
+
+THE HALL AND THE FIRST THROW
+Dhritarashtra has a hall built for the game: crystal arches, a thousand columns, gold and lapis lazuli, a hundred gates. The Pandavas take their seats. Yudhishthira says that deceitful gambling is sinful, but he will not withdraw once summoned. Duryodhana supplies the wealth and his uncle Sakuni casts the dice for him, while Bhishma, Drona, Kripa and Vidura sit behind with cheerless hearts. The first stake is a string of ocean pearls decked with pure gold. Sakuni casts and cries that he has won, and he cries it after every throw, adopting foul means.
+
+EVERYTHING STAKED
+Yudhishthira stakes his wealth, his herds, his city and land, the princes' ornaments, then Nakula, Sahadeva, Arjuna and Bhima, then himself, and loses each. Sakuni then points out one stake still unwon, Draupadi. Yudhishthira stakes her, and loses.
+
+THE QUESTION
+Told that she has been won, Draupadi answers with a question: ask that gambler whom he lost first, himself or her. Yudhishthira sits like one demented and gives no answer. The assembly sits with faces downwards, saying nothing, knowing how set Duryodhana is. Dussasana then seizes her by her long blue hair and drags her into the hall. She asks the elders why they look silently on.
+
+THE ELDERS AND THE ONE WHO SPOKE
+Bhishma says morality is subtle. A man with no wealth cannot stake what belongs to others, yet wives are always at the disposal of their lords; Yudhishthira said that he was won, and he does not himself call Sakuni's play deceitful. So Bhishma cannot decide. Only Vikarna, a son of Dhritarashtra, answers: the king staked her after he had already lost himself, and Sakuni prevailed on him to do it, so he holds Draupadi not won. The hall applauds him, but Karna waves him off as a boy, says she was among all that the king staked, and tells Dussasana to take off the robes of the Pandavas and of Draupadi.
+
+THE ROBES
+The Pandavas throw down their upper garments and sit. As Dussasana drags at her attire, Dharma, unseen, covers Draupadi with clothes of many hues: when one is taken off another appears, hundreds upon hundreds of robes, until Dussasana, tired and ashamed, sits down.
+
+THE BOONS
+A jackal howls in Dhritarashtra's homa-chamber. The blind king rebukes Duryodhana and offers Draupadi a boon, calling her the first of his daughters-in-law. She asks for Yudhishthira's freedom. He offers a second, and she asks for Bhima, Arjuna and the twins to be freed with their cars and bows. Offered a third, she refuses: covetousness always brings loss of virtue, and her husbands, freed, can win prosperity by their own virtuous acts.
+
+THE ROAD HOME
+Nobody in the hall ever rules on her question. It is Draupadi's own two boons, not any warrior, that free the five, and they set out for Indraprastha with her on cars the hue of the clouds. That is why no one answered: some kept their eyes down, Bhishma could not decide, and the one who spoke was overruled.
+
+"ask that gambler present in the assembly, whom he hath lost first, himself, or me." (Draupadi, Sabha Parva, 2.66.5, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Sabha Parva (Book 2) sections 55-72, tr. Kisari Mohan Ganguli (1896, public domain), Project Gutenberg.
+
+#Mahabharata #Draupadi #Yudhishthira #Pandavas #HinduMythology #IndianMythology #TheLoreScroll
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (45 characters; the hook as a question, point in the first 31; the niche rule adds "Mahabharata" and the main character's name)
+Why Did No One Answer Draupadi? | Mahabharata
+
+Alternatives
+- What Did Draupadi Ask the Hall? | Mahabharata   (the fact sheet's quote as a question; 41 characters)
+- The Hall Fell Silent: Draupadi | Mahabharata   (matches the thumbnail's angle; 41 characters)
+
+DESCRIPTION
+📜 Draupadi — The Question No One Answered | The Lore Scroll
+
+Lore:
+The dice game is remembered as the day Yudhishthira lost everything. What is overlooked is Draupadi's question, and the silence that met it.
+
+Sakuni, casting for Duryodhana, wins every throw. Yudhishthira stakes his wealth, his brothers, himself, and last Draupadi. She asks whom he lost first, himself or her.
+
+Yudhishthira sits silent. The elders keep their faces down, knowing what Duryodhana is set on. Bhishma cannot decide: a man with nothing cannot stake another's wealth, yet a wife is at her lord's command. Only Vikarna says she is not won. Karna overrules him and has the robes taken.
+
+Unseen, Dharma covers Draupadi in robe after robe of many hues until Dussasana sits down ashamed.
+
+A jackal howls, and blind Dhritarashtra offers her a boon. She frees Yudhishthira, then the four others, and refuses a third: greed destroys virtue. Her boons, not any warrior, free the five.
+
+Why did no one answer Draupadi? Some kept their eyes down, Bhishma could not decide, and the one who spoke was overruled.
+
+"ask that gambler present in the assembly, whom he hath lost first, himself, or me." (Draupadi, Sabha Parva, 2.66.5, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Sabha Parva (Book 2) sections 55-72, tr. Kisari Mohan Ganguli (1896).
+
+The Mahabharata, one deed at a time.
+
+#Mahabharata #Draupadi #Pandavas
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Draupadi, Draupadi's question, Mahabharata dice game, Dice game Mahabharata, Yudhishthira and Sakuni, Draupadi boons, Bhishma and Draupadi, Vikarna, Sabha Parva, Mahabharata, Mahabharata stories, Mahabharata rap, Vyasa Mahabharata, Hindu mythology, Indian epics, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Which hits harder: the hall's silence, or the robes pouring down?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. The pictures are clearly painted, but the rap voice is synthetic (ElevenLabs); the decision is yours.
+- Category: Music or Film & Animation (or Education like the other Mahabharata kits)
+- Language: English
+- Playlist: your call; the other Mahabharata kits use "Mahabharata: Curses and Choices", and the rap reels (videos 44 and 45) may fit a playlist of their own (paste the series line into the playlist description)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+- Publish time: Studio's Publish dialog pre-fills 9:00 ET
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+What could Draupadi ask that left a hall of Kuru elders without a word?
+
+📜 Draupadi — The Question No One Answered
+
+The dice game is remembered as the day Yudhishthira lost everything. What is overlooked is Draupadi's question, and the silence that met it.
+
+Sakuni, casting for Duryodhana, wins every throw. Yudhishthira stakes his wealth, his brothers, himself, and last Draupadi. She asks whom he lost first, himself or her.
+
+Yudhishthira sits silent. The elders keep their faces down, knowing what Duryodhana is set on. Bhishma cannot decide: a man with nothing cannot stake another's wealth, yet a wife is at her lord's command. Only Vikarna says she is not won. Karna overrules him and has the robes taken.
+
+Unseen, Dharma covers Draupadi in robe after robe of many hues until Dussasana sits down ashamed.
+
+A jackal howls, and blind Dhritarashtra offers her a boon. She frees Yudhishthira, then the four others, and refuses a third: greed destroys virtue. Her boons, not any warrior, free the five.
+
+Why did no one answer Draupadi? Some kept their eyes down, Bhishma could not decide, and the one who spoke was overruled.
+
+"ask that gambler present in the assembly, whom he hath lost first, himself, or me." (Draupadi, Sabha Parva, 2.66.5, tr. Ganguli)
+
+📜 Mahabharata, Sabha Parva 55-72 (Ganguli tr.).
+
+The Mahabharata, one deed at a time.
+
+#Mahabharata #Draupadi #Yudhishthira #Pandavas #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll

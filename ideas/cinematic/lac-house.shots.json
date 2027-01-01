@@ -1,0 +1,744 @@
+{
+  "version": 2,
+  "slug": "lac-house",
+  "niche": "cinematic",
+  "title": "The House of Lac",
+  "mainCharacter": "The Pandavas",
+  "storyLine": "Duryodhana has a palace of lac and fat built for the Pandavas to burn in; Yudhishthira smells it, they dig a tunnel and pretend for a year, then Bhima sets the house alight and carries his family out, while Purochana and an innocent mother with her five sons burn in it.",
+  "bpm": 120,
+  "track": "rap",
+  "screenHook": "A house built to burn",
+  "scenes": [
+    { "id": 1, "title": "The house built to burn" },
+    { "id": 2, "title": "The warning in another tongue" },
+    { "id": 3, "title": "The smell and the tunnel" },
+    { "id": 4, "title": "The year of pretending" },
+    { "id": 5, "title": "The feast" },
+    { "id": 6, "title": "The fire" },
+    { "id": 7, "title": "Out through the dark" },
+    { "id": 8, "title": "The ash" }
+  ],
+  "lyrics": [
+    {
+      "n": 1,
+      "text": "They build the Pandavas a palace to burn,",
+      "section": "verse1",
+      "facts": ["S1 1.146.3", "S1 1.146.4"]
+    },
+    {
+      "n": 2,
+      "text": "Duryodhana wants it in lac, and no one must learn.",
+      "section": "verse1",
+      "facts": ["S1 1.146.2", "S1 1.146.3", "S1 1.146.4"]
+    },
+    {
+      "n": 3,
+      "text": "Vidura warns the eldest in a tongue none else there knows,",
+      "section": "verse1",
+      "facts": ["S1 1.147.6", "S1 1.147.7"]
+    },
+    {
+      "n": 4,
+      "text": "Yudhishthira understands, and on to the town he goes.",
+      "section": "verse1",
+      "facts": ["S1 1.147.2", "S1 1.147.8"]
+    },
+    {
+      "n": 5,
+      "text": "Fat, butter and lac, Yudhishthira can smell,",
+      "section": "drop",
+      "facts": ["S1 1.148.5"]
+    },
+    {
+      "n": 6,
+      "text": "They stay and they act as if all is well.",
+      "section": "drop",
+      "facts": ["S1 1.148.6", "S1 1.149.5"]
+    },
+    {
+      "n": 7,
+      "text": "Vidura's miner digs a tunnel to set them free,",
+      "section": "drop",
+      "facts": ["S1 1.149.2", "S1 1.149.3", "S1 1.149.4"]
+    },
+    {
+      "n": 8,
+      "text": "Its mouth shut with planks so Purochana can't see.",
+      "section": "drop",
+      "facts": ["S1 1.149.4"]
+    },
+    {
+      "n": 9,
+      "text": "They hunt by day and sleep with weapons near,",
+      "section": "drop",
+      "facts": ["S1 1.149.5"]
+    },
+    {
+      "n": 10,
+      "text": "Purochana is glad to see them cheerful a full year.",
+      "section": "drop",
+      "facts": ["S1 1.150.2"]
+    },
+    {
+      "n": 11,
+      "text": "At Kunti's feast comes a hungry mother of five,",
+      "section": "drop",
+      "facts": ["S1 1.150.3"]
+    },
+    {
+      "n": 12,
+      "text": "They drink the wine and sleep there, more dead than alive.",
+      "section": "drop",
+      "facts": ["S1 1.150.3"]
+    },
+    {
+      "n": 13,
+      "text": "Bhima lights the house where Purochana sleeps, then the door,",
+      "section": "verse2",
+      "facts": ["S1 1.150.4"]
+    },
+    {
+      "n": 14,
+      "text": "Then all around, and the town wakes to the roar.",
+      "section": "verse2",
+      "facts": ["S1 1.150.4"]
+    },
+    {
+      "n": 15,
+      "text": "The six go down the tunnel with no time to waste,",
+      "section": "verse2",
+      "facts": ["S1 1.150.4"]
+    },
+    {
+      "n": 16,
+      "text": "Then Bhima carries them all, breaking trees in haste.",
+      "section": "verse2",
+      "facts": ["S1 1.150.5"]
+    },
+    {
+      "n": 17,
+      "text": "At dawn they find Purochana, and an innocent mother, five sons, dead.",
+      "section": "finale",
+      "facts": ["S1 1.152.2", "S1 1.152.3"]
+    },
+    {
+      "n": 18,
+      "text": "The miner hides the tunnel in ash, and the six have fled.",
+      "section": "finale",
+      "facts": ["S1 1.152.3", "S1 1.152.6"]
+    }
+  ],
+  "clips": [
+    {
+      "id": "C1",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "holds": [],
+      "direction": "left-to-right",
+      "action": "At night the camera glides low along the thick grey-brown plastered wall of a large quadrangular palace toward its door, where one lamp burns; hanging cloths stir in the wind and the high stone ramparts of an arsenal rise close behind the roof.",
+      "board": 1,
+      "panel": 1
+    },
+    {
+      "id": "C2",
+      "mode": "element2video",
+      "figures": ["Duryodhana", "Purochana"],
+      "wear": [
+        "Duryodhana: dark royal court cloth edged with gold, a gold circlet (his look is not stated: a design choice)",
+        "Purochana: plain dark counsellor's cloth, no ornaments (his look is not stated: a design choice)"
+      ],
+      "holds": [
+        "Duryodhana: Purochana's right hand in one of his own, his other hand open as he speaks",
+        "Purochana: his right hand held; the left hand empty"
+      ],
+      "direction": "right-to-left",
+      "action": "In a dim private chamber Duryodhana grips his counsellor Purochana's right hand and leans in close, speaking low; Purochana bows his head and nods once; lamplight flickers on both faces.",
+      "board": 1,
+      "panel": 2
+    },
+    {
+      "id": "C3",
+      "mode": "element2video",
+      "figures": ["Yudhishthira", "Vidura"],
+      "wear": [
+        "Yudhishthira: white silk dhoti, green silk shawl (library items; his dress on the road is not stated), the narrow white band on his hair",
+        "Vidura: plain white court cloth (no sheet: kept in profile and half in shadow; his look is not stated)"
+      ],
+      "holds": [
+        "Yudhishthira: hands empty",
+        "Vidura: hands empty"
+      ],
+      "direction": "none",
+      "action": "Among the people gathered at the departure, Vidura leans close and speaks low into Yudhishthira's ear; Yudhishthira's eyes sharpen, then he gives one slow nod and Vidura steps back; the citizens behind them blur, hearing nothing.",
+      "board": 1,
+      "panel": 3
+    },
+    {
+      "id": "C4",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "holds": [],
+      "direction": "left-to-right",
+      "action": "Cars drawn by fast horses roll through the gate of a festival town hung with ornaments, small figures in the cars; crowds on both sides raise their hands in welcome as the camera glides over their heads.",
+      "board": 1,
+      "panel": 4
+    },
+    {
+      "id": "C5",
+      "mode": "element2video",
+      "figures": ["Yudhishthira", "Bhima"],
+      "wear": [
+        "Yudhishthira: costly white silk dhoti and green silk shawl (library items; the text says only that they wear costly robes), the narrow white band on his hair",
+        "Bhima: costly rust-red dhoti and wide iron-studded belt (library items), loose wavy hair tied low"
+      ],
+      "holds": [
+        "Yudhishthira: one hand on the plastered wall, then lifted to his face",
+        "Bhima: hands empty"
+      ],
+      "direction": "none",
+      "action": "Inside the finely furnished house Yudhishthira draws his fingers along the wall, lifts them to his nose and breathes in; his eyes widen. He turns and speaks low to Bhima, whose jaw tightens; then both turn toward the door and smile, calm, as if all were well.",
+      "board": 1,
+      "panel": 5
+    },
+    {
+      "id": "C6",
+      "mode": "element2video",
+      "figures": ["the miner"],
+      "wear": [
+        "the miner: plain working cloth, bare arms, a cloth bound round his head (no sheet; his look is not stated: a design choice)"
+      ],
+      "holds": [
+        "the miner: a digging tool in both hands (the text says only that he excavated), then wooden planks, then the edge of a carpet"
+      ],
+      "direction": "none",
+      "action": "Seen from above in a lamplit chamber, the miner digs down through the floor, earth flying; then he lays planks flush across the mouth of the hole and draws a thick carpet over them until the floor looks whole.",
+      "board": 1,
+      "panel": 6
+    },
+    {
+      "id": "C7",
+      "mode": "element2video",
+      "figures": ["Purochana"],
+      "wear": [
+        "Purochana: plain dark counsellor's cloth, no ornaments (a design choice)"
+      ],
+      "holds": [
+        "Purochana: hands clasped behind his back (a design choice)"
+      ],
+      "direction": "none",
+      "action": "Purochana stands at the door of the house in lamplight, hands behind his back, his eyes moving over the doorway and the room; slowly a pleased smile spreads across his face.",
+      "board": 2,
+      "panel": 1
+    },
+    {
+      "id": "C8",
+      "mode": "element2video",
+      "figures": ["Arjuna"],
+      "wear": [
+        "Arjuna: indigo silk dhoti, plain gold armlets, quiver on his back (library items; his hunting dress is not stated)"
+      ],
+      "holds": [
+        "Arjuna: the bow in his left hand, an arrow drawn with his right, aimed at something out of frame"
+      ],
+      "direction": "left-to-right",
+      "action": "In a forest in morning mist, Arjuna moves quickly between the trees and draws his bow at something unseen to the right, holds the draw, then looses.",
+      "board": 2,
+      "panel": 2
+    },
+    {
+      "id": "C9",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "holds": [],
+      "direction": "none",
+      "action": "In a dim chamber at night a bow and a quiver of arrows lie on a bed within reach of a sleeper's open hand; lamplight glints on the arrowheads; the hand twitches once in sleep.",
+      "board": 2,
+      "panel": 3
+    },
+    {
+      "id": "C10",
+      "mode": "image2video",
+      "figures": ["Kunti", "a mother and her five sons"],
+      "wear": [
+        "Kunti: a plain light robe, small and far at the end of the hall (no sheet; her dress is not stated)",
+        "the mother and her five sons: plain worn cloth (not stated: a design choice)"
+      ],
+      "holds": [
+        "Kunti: a serving vessel",
+        "the mother and her sons: hands empty"
+      ],
+      "direction": "none",
+      "action": "In a lamplit hall rows of Brahmanas sit eating while Kunti, small at the far end, serves them; at the doorway a mother stands with five sons behind her, hungry, and steps inside toward the food.",
+      "board": 2,
+      "panel": 4
+    },
+    {
+      "id": "C11",
+      "mode": "image2video",
+      "figures": ["a mother and her five sons"],
+      "wear": [
+        "the mother and her five sons: plain worn cloth (not stated: a design choice)"
+      ],
+      "holds": [
+        "the mother and her sons: hands empty; empty wine cups lie beside them"
+      ],
+      "direction": "none",
+      "action": "Seen from above in a dim lamplit room, the mother and her five sons lie asleep side by side on the floor, empty wine cups beside them, breathing slowly; outside, a violent wind bends the trees and leans the lamp-flame.",
+      "board": 2,
+      "panel": 5
+    },
+    {
+      "id": "C12",
+      "mode": "element2video",
+      "figures": ["Bhima"],
+      "wear": [
+        "Bhima: costly rust-red dhoti and wide iron-studded belt (library items), loose wavy hair tied low"
+      ],
+      "holds": [
+        "Bhima: a burning torch in his right hand (the text does not say how the fire is set: a design choice)"
+      ],
+      "direction": "left-to-right",
+      "action": "In the dark, with a violent wind blowing, Bhima touches a torch to the plastered wall where a man sleeps far off in deep shadow, out of focus; flame races along the wall; he strides to the door and lights it, and fire climbs the plaster.",
+      "board": 2,
+      "panel": 6
+    },
+    {
+      "id": "C13",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "holds": [],
+      "direction": "none",
+      "action": "The whole palace burns from many places at once in a violent wind: flames climb the plastered walls and the door, sparks stream across the night sky, the roar rises; in the street below townspeople rush out, faces lit orange, and stare up.",
+      "board": 3,
+      "panel": 1
+    },
+    {
+      "id": "C14",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "holds": [],
+      "direction": "left-to-right",
+      "action": "In a chamber filling with fire, the planks are thrown aside from the mouth of the tunnel in the floor; six backlit silhouettes, no faces, lower themselves one after another into the dark, the last one pulling the planks after.",
+      "board": 3,
+      "panel": 2
+    },
+    {
+      "id": "C15",
+      "mode": "element2video",
+      "figures": ["Bhima", "Yudhishthira", "Arjuna"],
+      "wear": [
+        "Bhima: rust-red dhoti and iron-studded belt (library items)",
+        "Yudhishthira: white silk dhoti, green silk shawl (library items)",
+        "Arjuna: indigo silk dhoti, plain gold armlets (library items)",
+        "Kunti and the twins: backlit, small, faces turned away (no sheets)"
+      ],
+      "holds": [
+        "Bhima: his mother seated on his shoulder, a twin at each side, Yudhishthira and Arjuna on his arms, all carried by his body; no weapon in his hands",
+        "Yudhishthira and Arjuna: hands empty"
+      ],
+      "direction": "left-to-right",
+      "action": "Under stars, Bhima runs through a dark forest toward the right carrying his mother on his shoulder, a twin on each side, and Yudhishthira and Arjuna on his arms; branches snap against his chest and the earth shakes under his feet.",
+      "board": 3,
+      "panel": 3
+    },
+    {
+      "id": "C16",
+      "mode": "image2video",
+      "figures": ["townspeople"],
+      "wear": [
+        "townspeople: plain citizens' cloth, a few at a distance (not stated: a design choice)"
+      ],
+      "holds": [
+        "townspeople: water vessels at first, then hands empty"
+      ],
+      "direction": "none",
+      "action": "In grey dawn smoke citizens put out the last fire around the burnt-down house and lift a charred beam; under it lie still, ash-grey shapes hidden by thin smoke, a man's and a mother's with five more around her; the citizens stop and bow their heads.",
+      "board": 3,
+      "panel": 4
+    },
+    {
+      "id": "C17",
+      "mode": "element2video",
+      "figures": ["the miner"],
+      "wear": [
+        "the miner: plain working cloth, bare arms, a cloth bound round his head (as in C6)"
+      ],
+      "holds": [
+        "the miner: both hands sweeping ash over the hole"
+      ],
+      "direction": "none",
+      "action": "While the crowd looks the other way, the miner kneels and sweeps ash with both hands over the hole he dug until it vanishes under grey ash.",
+      "board": 3,
+      "panel": 5
+    },
+    {
+      "id": "C18",
+      "mode": "image2video",
+      "figures": [],
+      "wear": [],
+      "holds": [],
+      "direction": "left-to-right",
+      "action": "At dawn, the same low view of the palace site as the opening: the ground is a flat spread of grey ash and black beams, a thread of smoke rising where the flames stood and the high ramparts behind, the camera gliding slowly toward where the door was, then holding still.",
+      "board": 3,
+      "panel": 6
+    }
+  ],
+  "shots": [
+    {
+      "n": 1,
+      "line": 0,
+      "clip": "C13",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [{ "id": "fire-burst", "at": 0, "level": "main" }]
+    },
+    {
+      "n": 2,
+      "line": 0,
+      "clip": "C15",
+      "cut": "whip",
+      "dir": "right",
+      "punch": true
+    },
+    {
+      "n": 3,
+      "line": 0,
+      "clip": "C12",
+      "cut": "hard",
+      "punch": true,
+      "sfx": [{ "id": "fire-ignite", "at": 0, "level": "main" }]
+    },
+    {
+      "n": 4,
+      "line": 0,
+      "clip": "C14",
+      "cut": "flash"
+    },
+    {
+      "n": 5,
+      "line": 1,
+      "scene": 1,
+      "size": "wide",
+      "see": "At night the camera glides low along the plastered wall of a large quadrangular palace toward its door, one lamp burning there; the high ramparts of an arsenal rise behind it.",
+      "facts": ["S1 1.146.3", "S1 1.149.4"],
+      "design": "That it is night, the lamp at the door, and the colour of the plaster: the text gives none of them.",
+      "clip": "C1",
+      "cut": "hard",
+      "sfx": [{ "id": "wind-howl", "at": 0.2, "level": "soft" }]
+    },
+    {
+      "n": 6,
+      "line": 2,
+      "scene": 1,
+      "size": "close",
+      "see": "In a dim chamber Duryodhana holds Purochana's right hand and leans close to speak; Purochana bows his head.",
+      "facts": ["S1 1.146.2", "S1 1.146.4"],
+      "design": "Both men's looks, dress and the chamber: the text says only that it was in private. Duryodhana and Purochana need new sheets at gate 2.",
+      "clip": "C2",
+      "cut": "hard"
+    },
+    {
+      "n": 7,
+      "line": 3,
+      "scene": 2,
+      "size": "medium",
+      "see": "Among the people at the departure Vidura leans to Yudhishthira's ear and speaks low; the citizens around them hear nothing.",
+      "facts": ["S1 1.147.6", "S1 1.147.8"],
+      "design": "Vidura's look (no sheet): kept in profile and half in shadow.",
+      "clip": "C3",
+      "cut": "hard"
+    },
+    {
+      "n": 8,
+      "line": 4,
+      "scene": 2,
+      "size": "close",
+      "see": "Yudhishthira's eyes sharpen and he gives one slow nod: he has understood.",
+      "facts": ["S1 1.147.8"],
+      "design": "The nod: the text gives only his words, 'I have understood thee'.",
+      "clip": "C3",
+      "cut": "hard"
+    },
+    {
+      "n": 9,
+      "line": 4,
+      "scene": 2,
+      "size": "wide",
+      "see": "Cars drawn by fast horses roll into a festival town hung with ornament, crowds on both sides raising their hands in welcome.",
+      "facts": ["S1 1.145.2", "S1 1.147.2", "S1 1.148.2"],
+      "design": "The look of the gate and the cars; the Pandavas are small figures in them. The ten nights before they enter the house are skipped.",
+      "clip": "C4",
+      "cut": "hard",
+      "sfx": [{ "id": "crowd-cheer", "at": 0.1, "level": "soft" }]
+    },
+    {
+      "n": 10,
+      "line": 5,
+      "scene": 3,
+      "size": "close",
+      "see": "Inside the finely furnished house Yudhishthira draws his fingers along the wall, lifts them to his nose and breathes in; his eyes widen.",
+      "facts": ["S1 1.148.3", "S1 1.148.5"],
+      "design": "That he touches the wall: the text says only that he smelled fat, butter and lac.",
+      "clip": "C5",
+      "cut": "hard",
+      "sfx": [{ "id": "breathing", "at": 0.3, "level": "main" }]
+    },
+    {
+      "n": 11,
+      "line": 6,
+      "scene": 3,
+      "size": "medium",
+      "see": "He turns and speaks low to Bhima, whose jaw tightens; then both turn toward the door and smile, calm, as if all were well.",
+      "facts": ["S1 1.148.5", "S1 1.148.6"],
+      "design": "The smiles: the text says they stay 'in seeming unsuspiciousness'. Bhima's wish to go back (1.148.6) is not shown.",
+      "clip": "C5",
+      "cut": "hard"
+    },
+    {
+      "n": 12,
+      "line": 7,
+      "scene": 3,
+      "size": "wide",
+      "see": "From above, in a lamplit chamber, Vidura's miner digs down through the floor, earth flying.",
+      "facts": ["S1 1.149.2", "S1 1.149.4"],
+      "design": "The lamplight and the tool; the miner needs a new sheet at gate 2.",
+      "clip": "C6",
+      "cut": "hard",
+      "sfx": [{ "id": "dig", "at": 0, "level": "main" }]
+    },
+    {
+      "n": 13,
+      "line": 8,
+      "scene": 3,
+      "size": "detail",
+      "see": "He lays planks flush across the mouth of the hole and draws a carpet over them until the floor looks whole.",
+      "facts": ["S1 1.148.3", "S1 1.149.4"],
+      "design": "The carpet: the text says the mouth was 'covered', and carpets are in the house (1.148.3), but not what covered it.",
+      "clip": "C6",
+      "cut": "hard",
+      "sfx": [{ "id": "cloth-rustle", "at": 0.2, "level": "main" }]
+    },
+    {
+      "n": 14,
+      "line": 8,
+      "scene": 3,
+      "size": "close",
+      "see": "At the door of the house Purochana keeps watch, his eyes moving over the doorway and the room.",
+      "facts": ["S1 1.149.4"],
+      "design": "His stance and look (no sheet).",
+      "clip": "C7",
+      "cut": "whip",
+      "dir": "left",
+      "sfx": [{ "id": "door-creak", "at": 0.1, "level": "soft" }]
+    },
+    {
+      "n": 15,
+      "line": 9,
+      "scene": 4,
+      "size": "wide",
+      "see": "Arjuna, in morning mist in a forest, draws his bow at something out of frame.",
+      "facts": ["S1 1.149.5"],
+      "design": "What he hunts, and Arjuna as the one shown: the text says only that they hunted from forest to forest by day.",
+      "clip": "C8",
+      "cut": "hard",
+      "sfx": [{ "id": "bow-draw", "at": 0.1, "level": "main" }]
+    },
+    {
+      "n": 16,
+      "line": 9,
+      "scene": 4,
+      "size": "detail",
+      "see": "At night a bow and a quiver of arrows lie on a bed within reach of a sleeper's open hand.",
+      "facts": ["S1 1.149.5"],
+      "design": "Which weapons they keep: the text says only 'arms ready for use'.",
+      "clip": "C9",
+      "cut": "hard"
+    },
+    {
+      "n": 17,
+      "line": 10,
+      "scene": 4,
+      "size": "close",
+      "see": "Purochana, watching them live on without suspicion, slowly smiles.",
+      "facts": ["S1 1.150.2"],
+      "design": "The smile: the text says only that he was exceedingly glad.",
+      "clip": "C7",
+      "cut": "wipe"
+    },
+    {
+      "n": 18,
+      "line": 11,
+      "scene": 5,
+      "size": "wide",
+      "see": "In a lamplit hall Brahmanas sit eating while Kunti serves, small at the far end; a hungry mother stands at the door with her five sons behind her, then steps in toward the food.",
+      "facts": ["S1 1.150.3"],
+      "design": "The hall, the dress and the ages of the sons are not stated; Kunti has no sheet and stays small.",
+      "clip": "C10",
+      "cut": "hard",
+      "sfx": [{ "id": "crowd-murmur", "at": 0.2, "level": "soft" }]
+    },
+    {
+      "n": 19,
+      "line": 12,
+      "scene": 5,
+      "size": "medium",
+      "see": "Seen from above, the mother and her five sons lie asleep side by side, empty wine cups beside them, breathing slowly; the wind outside leans the lamp-flame.",
+      "facts": ["S1 1.150.3"],
+      "design": "How they lie and the cups. They are shown alive and breathing, as the text has them: this is the last time they are seen before the ash.",
+      "clip": "C11",
+      "cut": "hard",
+      "sfx": [{ "id": "wind-howl-2", "at": 0.4, "level": "main" }]
+    },
+    {
+      "n": 20,
+      "line": 13,
+      "scene": 6,
+      "size": "close",
+      "see": "In the dark, in a violent wind, Bhima touches a torch to the wall where a man sleeps far off in shadow; flame runs along the plaster.",
+      "facts": ["S1 1.150.3", "S1 1.150.4"],
+      "design": "That the fire is set with a torch; the sleeper is out of focus, in shadow, and no one else is in the frame.",
+      "clip": "C12",
+      "cut": "hard",
+      "sfx": [{ "id": "fire-ignite-2", "at": 0.3, "level": "main" }]
+    },
+    {
+      "n": 21,
+      "line": 13,
+      "scene": 6,
+      "size": "detail",
+      "see": "He strides to the door and the lac on it catches, fire climbing the plaster.",
+      "facts": ["S1 1.150.4"],
+      "clip": "C12",
+      "cut": "flash",
+      "sfx": [{ "id": "fire-burst-2", "at": 0.1, "level": "main" }]
+    },
+    {
+      "n": 22,
+      "line": 14,
+      "scene": 6,
+      "size": "wide",
+      "see": "The whole house burns from many places at once; sparks stream across the night sky; townspeople rush into the street and stare up.",
+      "facts": ["S1 1.150.4"],
+      "design": "The look of the flames and where the townspeople stand.",
+      "clip": "C13",
+      "cut": "through",
+      "sfx": [{ "id": "fire-3", "at": 0, "level": "main" }]
+    },
+    {
+      "n": 23,
+      "line": 15,
+      "scene": 7,
+      "size": "medium",
+      "see": "Backlit by the flames, six figures lower themselves one after another through the mouth of the tunnel in the floor; no faces are seen.",
+      "facts": ["S1 1.149.4", "S1 1.150.4"],
+      "design": "Silhouettes only, as Kunti and the twins have no sheets. The mother and her sons are not in this shot.",
+      "clip": "C14",
+      "cut": "hard",
+      "sfx": [{ "id": "heartbeat", "at": 0, "level": "main" }]
+    },
+    {
+      "n": 24,
+      "line": 16,
+      "scene": 7,
+      "size": "wide",
+      "see": "Bhima runs through the dark forest carrying his mother on his shoulder, a twin on each side, Yudhishthira and Arjuna on his arms; branches snap against his chest.",
+      "facts": ["S1 1.150.5"],
+      "design": "Stars and forest look; which twin is on which side.",
+      "clip": "C15",
+      "cut": "bloom",
+      "sfx": [
+        { "id": "footsteps-run", "at": 0, "level": "main" },
+        { "id": "wood-crack", "at": 1, "level": "soft" }
+      ]
+    },
+    {
+      "n": 25,
+      "line": 17,
+      "scene": 8,
+      "size": "medium",
+      "see": "In grey dawn smoke the townspeople put out the last fire around the burnt-down house and lift a charred beam.",
+      "facts": ["S1 1.152.2", "S1 1.152.3"],
+      "design": "The water vessels and the number of people.",
+      "clip": "C16",
+      "cut": "hard",
+      "sfx": [{ "id": "fire-douse", "at": 0.1, "level": "main" }]
+    },
+    {
+      "n": 26,
+      "line": 17,
+      "scene": 8,
+      "size": "close",
+      "see": "Under the beam lie still, ash-grey shapes hidden by thin smoke, a man's and a mother's with five more around her; the townspeople stop and bow their heads.",
+      "facts": ["S1 1.152.2", "S1 1.152.3"],
+      "design": "Only grey forms in smoke: no body, wound or face is shown, but they are not hidden from us. The citizens' grief is a design choice; the text says only that they bewail aloud (1.152.2).",
+      "clip": "C16",
+      "cut": "hard",
+      "sfx": [{ "id": "wailing", "at": 0.2, "level": "main" }]
+    },
+    {
+      "n": 27,
+      "line": 18,
+      "scene": 8,
+      "size": "detail",
+      "see": "Kneeling, the miner sweeps ash with both hands over the hole he dug until it vanishes.",
+      "facts": ["S1 1.152.3"],
+      "clip": "C17",
+      "cut": "match",
+      "sfx": [{ "id": "dig-2", "at": 0.1, "level": "main" }]
+    },
+    {
+      "n": 28,
+      "line": 18,
+      "scene": 8,
+      "size": "wide",
+      "see": "The same low view of the palace site as the first shot: flat grey ash and black beams, a thread of smoke where the flames stood, dawn light; the six are gone.",
+      "facts": ["S1 1.152.2", "S1 1.152.6"],
+      "design": "Our echo of shot 5, so the replay feels continuous. The six are not shown anywhere in the picture.",
+      "clip": "C18",
+      "cut": "hard",
+      "sfx": [{ "id": "wind-gentle", "at": 0, "level": "soft" }]
+    }
+  ],
+  "outcome": {
+    "what": "At dawn the townspeople find Purochana and the innocent mother with her five sons burnt to death in the ashes of the house; the miner covers the tunnel with ash, and the six have already fled across the Ganga.",
+    "clip": "C16",
+    "facts": ["S1 1.152.2", "S1 1.152.3", "S1 1.152.6"],
+    "design": "The dead are shown only as still, ash-grey shapes in thin smoke: no body, wound or face. They are shown, not hidden."
+  },
+  "changes": [],
+  "continuity": [
+    "The house is one design in every shot: a large quadrangular palace of grey-brown plaster, one lamp at its door, the high arsenal ramparts behind it (1.146.3, 1.149.4). The last shot matches the first in framing; the colours are design choices.",
+    "The Pandavas wear costly robes in the house (1.148.3-4), from the library items of their sheets; the colours are a design choice. Nobody wears armour (there is no battlefield). Yudhishthira's white hair band and Bhima's low-tied hair stay in every shot.",
+    "Weapons: a bow and quiver by each bed (the text says only 'arms ready'). Bhima holds a torch only in shots 20-21 and no weapon when he carries them (shot 24).",
+    "Purochana wears a plain dark counsellor's cloth with no ornaments in every shot (shots 6, 14, 17, and in shadow in 20).",
+    "The mother and her five sons wear plain worn cloth, five sons of one family, ages not stated. They are seen only in shots 18-19 (alive, breathing) and 26 (ash-grey forms in smoke at dawn).",
+    "Nothing in the picture shows whether the brothers knew the mother and her sons were asleep in the house: no Pandava is in the frame with them, and none is shown choosing to leave them (the text is silent, 1.150.3-4).",
+    "The plotters (Duryodhana, Purochana) act right to left; the Pandavas act left to right.",
+    "The fire is at night with a violent wind blowing (shots 19-24); the ash is at dawn (shots 25-28).",
+    "New character sheets are needed at gate 2: Duryodhana, Purochana, Vidura, the miner, and the mother with her five sons as one group sheet. Sheets already exist for Yudhishthira, Bhima and Arjuna. Kunti, Nakula and Sahadeva have none and stay small or backlit."
+  ],
+  "changed": [
+    "Shot 5 shows the finished house before shot 6 shows Duryodhana giving the order to build it (1.146.2-1.146.5).",
+    "Line 14 has the town wake to the roar before line 15 has the six go down into the tunnel; in the text they enter the tunnel first and the heat and roar wake the town after (1.150.4).",
+    "Lines 9-10 compress the year (1.149.5, 1.150.2); the ten nights before they enter the house and the first weeks are skipped.",
+    "The tunnel is shown being dug and covered in one clip; in the text the miner digs it and covers its mouth with planks at the start, and hides it again with ash at the end (1.149.4, 1.152.3).",
+    "Line 4's 'on to the town' stands for their whole journey to Varanavata (1.147.2).",
+    "The dawn is one scene: in the text the townspeople put out the fire and find Purochana first, then, searching for traces of the Pandavas, find the mother and her five sons (1.152.2-3)."
+  ],
+  "leftOut": [
+    "Duryodhana's order to light the house 'beginning at the outer door' once the Pandavas sleep without fear, and his plan that 'the people will say' it was an accident (1.146.4): only 'no one must learn' is kept.",
+    "What Vidura's words said: weapons not made of steel, the hole in the deep woods, and Yudhishthira telling Kunti their meaning (1.147.7-9).",
+    "Bhima's wish to go back, and Yudhishthira's reasons for staying, that a flight would only bring spies (1.148.6-8).",
+    "The miner's warning that Purochana will fire the door 'on the fourteenth night' (1.149.2).",
+    "Yudhishthira's plan to set fire to the arsenal, burn Purochana to death and let his body lie there (1.150.2): the reel shows only Bhima lighting the house where Purochana sleeps.",
+    "The people of Varanavata's cry against Dhritarashtra and Duryodhana at the fire (1.150.4) and their message to Dhritarashtra (1.152.2).",
+    "Vidura's man, the boat on the Ganga, the word 'Jaya', and the walk by the light of the stars (1.151.2-5, 1.152.6).",
+    "Dhritarashtra's weeping and the offering of water to the 'dead' Pandavas, and Vidura, who did not weep much because he knew the truth (1.152.4-5)."
+  ],
+  "captionMustSay": "The text never says whether the Pandavas knew that a woman and her five sons were asleep in the house when Bhima lit it; it says only that they lay down 'more dead than alive' from wine, and that all the inmates were asleep (1.150.3-4). The source itself calls her innocent, and calls their deaths what the townspeople found at dawn (1.152.3). Yudhishthira had already planned to burn Purochana to death and 'let his body lie here' (1.150.2). The reel leaves out that plan, the boat and Vidura's knowing; leaving them out spares the brothers, so the caption tells it. Source: Vyasa's Mahabharata, Adi Parva, Kisari Mohan Ganguli's translation (1896)."
+}

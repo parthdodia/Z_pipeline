@@ -568,6 +568,7 @@ function artEditPrompt(n, slug, message, targets) {
 function artCodeEditPrompt(n, slug, message, targets) {
   const lines = targets.map((t) => {
     const [kind, name] = t.split(":");
+    if (kind === "panel") return `- ${name} of a reel's boards: art/videos/${slug}/panels/${panelOf(slug, name).file}; save the new version in the same folder as ${name}-vN.png (notes: art/videos/${slug}/art-notes.md; recipes and grids in art/videos/${slug}/edits/)`;
     if (kind === "sheet") return `- character sheet art/characters/${name}/${latestSheet(name)} (notes: art/characters/${name}/${name}-sheet.md; recipes and grids in art/characters/${name}/edits/)`;
     return `- scene painting art/videos/${slug}/${name} (notes: art/videos/${slug}/art-notes.md; recipes and grids in art/videos/${slug}/edits/)`;
   });
@@ -580,7 +581,7 @@ function artCodeEditPrompt(n, slug, message, targets) {
       "1. Read the image. Find the exact pixels with zoomed grids: local_edit.py grid <image> <edits folder>/<name>-grid-<n>.jpg <x0> <y0> <x1> <y1> [zoom], then Read the grid image. Coordinates are full-image pixels. Zoom in (4x) along every edge where the area meets something that stays (a neighbouring head, a face, a weapon), and trace the outline point by point; when unsure, leave a sliver of the removed thing rather than cutting into what stays.",
       "2. Write the recipe <edits folder>/<new file name without .png>.json: src (the current image), out (the same folder, the next -vN not used there or in old/), ops. Pick the op by what is behind the removed thing: sky, haze, smoke, plain wall -> fill, with known areas of clean background only (never a figure: by default a fill matches a 12 px ring, which picks up a neighbour's colour if the area touches one) and a texture box of clean background of the same kind; stone, brick, carving, cloth -> tile from a clean strip of the same surface; a copy of something already in the image -> clone; colour or light -> adjust. Use keep to protect a neighbour's details inside the area (e.g. dark pixels of a moustache curl). Split an area into two ops when it covers two kinds of background (stone on one side of an edge, sky on the other).",
       "3. Try it with local_edit.py apply <recipe> --draft, Read the preview (before | after) and grid the draft (<edits folder>/<recipe>-draft.png) along every edited edge at 3-4x. Fix leftovers, bleeding colour, hard seams or repeating patterns in the recipe and try again. When it is right, run apply without --draft.",
-      "4. If the change needs something painted that is not in the image (a new figure, object, pose, expression, clothing or a different face), it cannot be done in code: say so, suggest the OpenArt edit (Edit with OpenArt, about 16-38 credits), and stop without saving a version. Removing, covering, moving or recolouring what is there is fine.",
+      "4. If the change needs something painted that is not in the image (a new figure, object, pose, expression, clothing or a different face), it cannot be done in code: say so, suggest the paid way (Edit with OpenArt, or Remake the scene for a reel; about 16-38 credits), and stop without saving a version. Removing, covering, moving or recolouring what is there is fine.",
       `5. Add a short entry to the image's notes file: what changed, the recipe path, "edited in code, no credits", and anything the owner should look at.`,
     ].join("\n"),
     "Then stop and say what changed; the owner compares the versions and approves in Studio.",
@@ -592,7 +593,7 @@ import { mkdirSync } from "node:fs";
 import { getSettings, getCredits, setCredits, DEFAULT_MODELS } from "./settings.mjs";
 import { recordJob, spentOn } from "./credits.mjs";
 import { cineStageFor, cineResearchNote, CINE_STAGES } from "./cinematicRuns.mjs";
-import { isCine, shotsRel } from "./cinematic.mjs";
+import { isCine, shotsRel, panelOf } from "./cinematic.mjs";
 
 // ---------- tool rules ----------
 const both = (cmd) => [`Bash(${cmd})`, `PowerShell(${cmd})`];
@@ -1116,13 +1117,14 @@ export function buildClaude(args, ctx) {
   if (cine) {
     if (!CINE_STAGES.has(args.stage)) throw new HttpError(400, `This step does not exist for a cinematic video: ${args.stage}`);
     st = cineStageFor(n, args.stage, { BASE, files, both, py, OPENART, ELEVEN }) ?? { ...st, extra: (c, a) => `${STAGES.research.extra(c, a)}\n${cineResearchNote}` };
-    if (args.stage === "art") st = { ...st, label: args.part === "clips" ? "Make the clips" : "Paint the boards" };
+    if (args.stage === "art") st = { ...st, label: args.part === "clips" ? "Make the clips" : args.part === "panel" ? (args.mode === "edit" ? "Edit a scene in code" : "Remake a scene") : "Paint the boards" };
   }
   if (!listNiches().includes(n)) throw new HttpError(400, "unknown niche");
   const slug = assertSlug(args.slug);
   // a fix run is always a fresh run with its own instructions (no saved session)
   // (boards, clips and music of a reel are fresh runs too: the shot sheet and art-notes hold everything they need)
-  const mode = args.stage === "fix" ? "start" : cine && ["art", "music"].includes(args.stage) ? "fresh" : ["start", "resume", "fresh", "edit", "sheets", "paintings", "paintings-submit", "clips", "clips-submit", "transitions", "transitions-submit"].includes(args.mode) ? args.mode : "start";
+  // (except an edit in code of one picture of the boards: PRD L22)
+  const mode = args.stage === "fix" ? "start" : cine && args.stage === "art" && args.part === "panel" && args.mode === "edit" ? "edit" : cine && ["art", "music"].includes(args.stage) ? "fresh" : ["start", "resume", "fresh", "edit", "sheets", "paintings", "paintings-submit", "clips", "clips-submit", "transitions", "transitions-submit"].includes(args.mode) ? args.mode : "start";
   const focused = ["sheets", "paintings", "paintings-submit", "clips", "clips-submit", "transitions", "transitions-submit"].includes(mode);
   const message = typeof args.message === "string" ? args.message.trim().slice(0, 8000) : "";
   if ((mode === "resume" || mode === "edit") && !message) throw new HttpError(400, "Write what should change.");
@@ -1132,8 +1134,11 @@ export function buildClaude(args, ctx) {
   if (mode === "edit") {
     if (args.stage !== "art") throw new HttpError(400, "Edits are for art only.");
     targets = Array.isArray(args.targets) ? args.targets.map(String).slice(0, 12) : [];
-    if (codeEdit && targets.some((t) => !/^(sheet|painting):/.test(t))) throw new HttpError(400, "Edits in code are for scene paintings and character sheets (clips and wardrobe sheets: use Edit with OpenArt).");
-    for (const t of targets) {
+    if (cine) {
+      if (!codeEdit || targets.length !== 1 || !/^panel:C\d+$/.test(targets[0])) throw new HttpError(400, "An edit in a reel is one picture of the boards, in code (Remake the scene paints it again).");
+      if (!panelOf(slug, targets[0].slice(6))) throw new HttpError(404, `no picture ${targets[0].slice(6)}`);
+    } else if (codeEdit && targets.some((t) => !/^(sheet|painting):/.test(t))) throw new HttpError(400, "Edits in code are for scene paintings and character sheets (clips and wardrobe sheets: use Edit with OpenArt).");
+    if (!cine) for (const t of targets) {
       const m = t.match(/^(sheet|painting|wardrobe|clip):([\w.-]+)$/);
       if (!m) throw new HttpError(400, `bad edit target: ${t}`);
       if (m[1] === "sheet" && !latestSheet(m[2])) throw new HttpError(404, `no character sheet for ${m[2]}`);
@@ -1241,7 +1246,7 @@ export function buildClaude(args, ctx) {
   }
   const allowed = codeEdit ? [
     // edit in code: read and write this video's art folder and the character folders, the local image tool, previews; no OpenArt
-    ...BASE, ...files(`art/videos/${slug}/**`), ...files("art/characters/**"),
+    ...BASE, ...(cine ? [...files(`art/videos/${slug}/edits/**`), ...files(`art/videos/${slug}/art-notes.md`)] : [...files(`art/videos/${slug}/**`), ...files("art/characters/**")]),
     ...py("ui/tools/local_edit.py *"), ...py("ui/tools/contact_sheet.py *"),
   ] : st.tools(c, mode);
   const sys0 = mode !== "start" && mode !== "edit" && !focused && message && !(mode === "resume" && sessionId)

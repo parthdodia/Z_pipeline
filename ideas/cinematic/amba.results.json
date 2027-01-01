@@ -1,0 +1,53 @@
+{
+  "slug": "amba",
+  "niche": "cinematic",
+  "uploaded": "2026-12-31",
+  "platforms": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/00QEg_WSWG0",
+      "48h": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      },
+      "7d": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      }
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/reel/DhnSPXgzLn5/",
+      "48h": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      },
+      "7d": {
+        "date": null,
+        "views": null,
+        "avgWatchSec": null,
+        "skipRatePct": null,
+        "likes": null,
+        "shares": null,
+        "saves": null,
+        "follows": null
+      }
+    }
+  }
+}

@@ -27,6 +27,10 @@ function newest(dir, id, ext) {
 }
 export const panelOf = (slug, id) => newest(`art/videos/${slug}/panels`, id, "png");
 export const clipOf = (slug, id) => newest(`art/videos/${slug}/clips`, id, "mp4");
+/** The clips the owner keeps as their painting (cut.json "stills"; owner, 2026-12-29; PRD L21): no video is made for them. */
+export const stillsOf = (slug, cut = readJsonSafe(cutRel(slug))) => new Set(Array.isArray(cut?.stills) ? cut.stills : []);
+/** What a clip shows in the reel: its video, or its panel when it is kept as a painting. */
+export const pictureOf = (slug, id, stills = stillsOf(slug)) => (stills.has(id) ? panelOf(slug, id) : clipOf(slug, id));
 
 /** The music edits, and which of them fit the shot sheet's parts as it is now. */
 export function musicEdits(slug, doc) {
@@ -78,7 +82,7 @@ const out = (slug, f) => { const p = `out/${slug}-${f}.mp4`; return exists(p) ? 
  */
 function cutState(n, slug, doc) {
   const cut = readJsonSafe(cutRel(slug)) ?? {};
-  const clips = (doc?.clips ?? []).map((c) => clipOf(slug, c.id));
+  const stills = stillsOf(slug, cut), clips = (doc?.clips ?? []).map((c) => pictureOf(slug, c.id, stills));
   const music = cut.music ? `art/videos/${slug}/music/${cut.music}` : null;
   const rap = /^rap-\d+\.wav$/.test(cut.music ?? "") ? music.replace(/\.wav$/, ".json") : null; // its shot times and caption words
   const text = rap ? niche(n).cfg.format.cinematic.rap?.text ?? null : null; // the colours of those words
@@ -166,11 +170,12 @@ export function evaluateCine(n, slug, jobsFor, STAGES) {
   } else stages.art = S("needs-you", "Gate 2: look at the panels in order, watch the slideshow, pick the music, then approve.");
 
   // gate 3: the clips
-  const clips = (doc?.clips ?? []).map((c) => clipOf(slug, c.id));
+  const stills = stillsOf(slug, state.cut), clips = (doc?.clips ?? []).map((c) => pictureOf(slug, c.id, stills));
+  const kept = (doc?.clips ?? []).filter((c) => stills.has(c.id)).length;
   const noClip = (doc?.clips ?? []).filter((_, i) => !clips[i]).map((c) => c.id);
   let clipsOk = false;
   if (!scenesOk) stages.clips = S("waiting", "Waits for the boards and the music.");
-  else if (noClip.length) stages.clips = S("todo", `Make the clips: ${noClip.length} of ${clips.length} to make.`);
+  else if (noClip.length) stages.clips = S("todo", `Make the clips: ${noClip.length} of ${clips.length - kept} to make${kept ? `; ${kept} stay paintings` : ""}.`);
   else if (g.clips?.approvedAt && JSON.stringify(g.clips.files ?? []) === JSON.stringify(clips.map((c) => c.file))) { clipsOk = true; stages.clips = S("done", `Approved ${day(g.clips.approvedAt)}`); }
   else stages.clips = S("needs-you", g.clips?.approvedAt ? "A clip changed after approval. Look again and approve." : "Gate 3: watch every clip; remake a bad one on its own; then approve.", g.clips?.approvedAt ? { stale: true } : {});
   stages.fill = S("skipped", "The shot sheet is the storyboard");
@@ -240,13 +245,13 @@ export function cineDetails(n, slug) {
     beats: isRap(doc) ? beats(slug, doc) : [],
     prologue: doc && isRap(doc) && C.rap.prologue ? { ...(doc.prologue ?? {}), words: C.rap.prologue.words, credits: C.rap.prologue.credits, takes: prologues(slug, doc), inUse: prologueInUse(slug, doc, state.cut)?.file ?? null, voice: niche(n).cfg.tts?.voiceName ?? null } : null,
     boards: boards.map((b) => ({ n: b, clips: doc.clips.filter((c) => c.board === b).map((c) => c.id) })),
-    clips: (doc?.clips ?? []).map((c) => ({ ...c, panelFile: panelOf(slug, c.id), clipFile: clipOf(slug, c.id), shots: doc.shots.filter((s) => s.clip === c.id).map((s) => s.n),
+    clips: (doc?.clips ?? []).map((c) => ({ ...c, panelFile: panelOf(slug, c.id), clipFile: clipOf(slug, c.id), oldClip: (clipOf(slug, c.id)?.mtime ?? Infinity) < (panelOf(slug, c.id)?.mtime ?? 0), still: stillsOf(slug, state.cut).has(c.id), shots: doc.shots.filter((s) => s.clip === c.id).map((s) => s.n),
       credits: C.credits[c.mode] ?? C.credits.element2video, prompt: (prompts?.clips ?? []).find((p) => p.id === c.id)?.prompt ?? null })),
     animatics: [{ edit: null, ...out(slug, "animatic") }, ...(doc ? musicEdits(slug, doc) : []).map((e) => ({ edit: e.file, ...out(slug, `animatic-${e.tag}`) }))].filter((a) => a.path),
     preview: out(slug, "preview"), previewSquare: out(slug, "preview-square"),
     rap: isRap(doc) ? rapInfo(n, C) : null,
     eleven: isRap(doc) ? elevenBudgetFor(slug, C.rap?.elevenBudget) : null,
-    costs: doc && isRap(doc) ? { ...estimate(doc, C), musicTakes: 1, music: C.rap.creditsPerTake, ending: C.rap.endingCredits } : doc ? { ...estimate(doc, C), musicTakes: C.music.takes, music: C.music.takes * C.music.creditsPerTake } : null,
+    costs: doc && isRap(doc) ? { ...estimate(doc, C, stillsOf(slug, state.cut)), musicTakes: 1, music: C.rap.creditsPerTake, ending: C.rap.endingCredits } : doc ? { ...estimate(doc, C, stillsOf(slug, state.cut)), musicTakes: C.music.takes, music: C.music.takes * C.music.creditsPerTake } : null,
   };
 }
 
@@ -272,6 +277,15 @@ export function saveCut(n, slug, body, jobsFor = () => ({})) {
     if (!["full", "square-framed"].includes(body.frame)) throw new HttpError(400, "frame: full or square-framed");
     cut.frame = body.frame; said.push(`frame: ${body.frame}`);
   }
+  if ("still" in body) {
+    const c = doc.clips.find((x) => x.id === body.clip);
+    if (!c) throw new HttpError(404, "no such clip");
+    if (body.still && !panelOf(slug, c.id)) throw new HttpError(409, `${c.id} has no painting yet.`);
+    const keep = stillsOf(slug, cut);
+    if (body.still) keep.add(c.id); else keep.delete(c.id);
+    cut.stills = doc.clips.map((x) => x.id).filter((id) => keep.has(id));
+    said.push(`${c.id}: ${body.still ? "kept as a painting" : "a clip"}`);
+  }
   if ("shot" in body) {
     const s = doc.shots.find((x) => x.n === Number(body.shot));
     if (!s) throw new HttpError(404, "no such shot");
@@ -284,7 +298,7 @@ export function saveCut(n, slug, body, jobsFor = () => ({})) {
     }
   }
   if (!said.length) throw new HttpError(400, "nothing to change");
-  if ("music" in body || "shot" in body || "prologue" in body) cut.changed = now();
+  if ("music" in body || "shot" in body || "still" in body || "prologue" in body) cut.changed = now();
   if ("frame" in body) cut.frameAt = now();
   saveWithBackup(cutRel(slug), JSON.stringify(cut, null, 2) + "\n");
   updateStatus(n, slug, (st) => event(st, `cut: ${said.join("; ")}`));
@@ -352,10 +366,11 @@ export function cineGate(n, slug, which, body, v, { fail, check, force, forcedEv
   if (which === "clips") {
     if (action !== "approve") fail("unknown action");
     if (!v.ok.scenesOk) fail("Approve the boards and the music first (gate 2).");
-    const clips = doc.clips.map((c) => clipOf(slug, c.id));
+    const stills = stillsOf(slug), clips = doc.clips.map((c) => pictureOf(slug, c.id, stills));
+    const kept = doc.clips.filter((c) => stills.has(c.id)).length;
     if (clips.some((c) => !c)) fail("Some clips are not made yet.");
     st.gates.clips = { approvedAt: now(), files: clips.map((c) => c.file), ...mark };
-    event(st, forcedEvent(`gate 3: ${clips.length} clips approved; rendering the preview`));
+    event(st, forcedEvent(`gate 3: ${clips.length - kept} clips${kept ? ` and ${kept} paintings` : ""} approved; rendering the preview`));
     const saved = saveStatus(st);
     try { enqueue("cine-preview", { niche: n, slug }, ctx); } catch (e) { if (!/^Already/.test(e.message)) console.error("preview after clips:", e.message); }
     return saved;
@@ -379,7 +394,7 @@ export function afterCine(job, ctx, enqueue) {
   const n = a.niche ?? job.niche, slug = a.slug ?? job.slug;
   if (job.state !== "ok" || !n || !slug || !isCine(n)) return;
   const music = (job.command === "claude" && a.stage === "music") || job.command === "cine-music";
-  const boards = job.command === "claude" && a.stage === "art" && a.part === "boards";
+  const boards = job.command === "claude" && a.stage === "art" && ["boards", "panel"].includes(a.part);
   if (!music && !boards) return;
   const all = musicEdits(slug, readShots(n, slug)).filter((e) => e.current), edits = all.filter((e) => !e.rap);
   const rapSheet = isRap(readShots(n, slug));

@@ -1,0 +1,136 @@
+THE LORE SCROLL - VIDEO 46: AMBA CAME BACK (Mahabharata: cut to music)
+Video file: amba-v1.mp4 (this folder; 1080x1920; the rap cut runs 40.5 s)
+Thumbnail:  thumbnail-vertical-1080x1920.jpg (Shorts / Instagram cover)
+            thumbnail-16x9-1280x720.jpg      (if YouTube asks for a 16:9 image)
+
+NOTES FOR THE OWNER:
+- THIS IS A RAP REEL, NOT A VOICED STORY. It has no script, narration or voiced storyboard, so I did not run the publish skill; I followed its rules for the texts, the comment options and the thumbnails. This kit is for v1, the chant-style rap (rap-1, the music named in `art/videos/amba/cut.json`).
+  The length is the rap cut's timeline (40.5 s, `art/videos/amba/music/rap-1.json`); I did not open the MP4. The rap's words are on screen as captions; the texts do not copy them (checked against the rap's words by check_kit.mjs).
+- MUSIC: the rap is ElevenLabs Music (`rap-1`, made 2026-12-29, on your paid plan). Its sidecar says to confirm ElevenLabs' terms for commercial use before upload: CONFIRM COMMERCIAL USE BEFORE THE FIRST UPLOAD (the status line in FinalCut/README.md is still empty). The rap voice is synthetic: keep that in mind for YouTube's "altered or synthetic content" question and Instagram's AI label.
+- DESCRIPTIONS: about 170 words, the same story word for word on YouTube and Instagram. They tell the story behind the title question from the verses (5.174.3-4, 5.175.2, 5.176.2-6, 5.177.1-2, 5.181.3, 5.189.5, 5.190.2-4, 5.191.4-5, 5.195.14-15, 6.108.19, 6.120.11-13 and .18), not the rap line by line, and they say nothing about what the reel leaves out or changes (owner, 2026-12-29).
+- FOR YOU ONLY (your 2026-12-29 rule keeps these out of the texts): the shot sheet's `leftOut`, `changed` and `captionMustSay` hold the things the reel does not show (Rama's fight, Ganga's curse, the Yaksha, Sikhandin's own arrows, Bhishma's own advice, the sisters, the lowered bow, the order of the fire and Siva's promise); decide whether any of it goes in a reply to the first comment.
+- THE HONEST FRAMING: every fact comes from the approved fact sheet (`amba.sources.md`), one text only: Vyasa, Mahabharata, Udyoga Parva (Book 5) 173-195 and Bhishma Parva (Book 6) 108 and 120, tr. Kisari Mohan Ganguli (1883-1896), Project Gutenberg #15474; Ganguli spells her "Amva". I opened the verses named above. No later tellings.
+  The texts say the arrows that bring Bhishma down are Arjuna's, with Sikhandin placed before him, never "Amba's". The looks, the dress and the river or pyre pictures are our own design choices and are not claimed.
+- TITLE: the hook as a question with "Amba" and "Mahabharata", as the niche rule asks (56 characters, the point in the first 35). The check (niche rule `{mainCharacter}`) takes the fact sheet's first name, "Amva", which is Ganguli's spelling, so the title carries both: "Amba (Amva)"; people search for Amba. The story answers the question: Salwa cast her off, she held Bhishma to blame, and Siva promised his fall. Alternatives below; the first matches the thumbnail's angle.
+- THUMBNAILS: both from panel C2 (Amba facing us, chin up, ember light, the strongest face in the set; C1 is the closer eyes frame but has Bhishma half in the corner), with "AMBA CAME|*BACK*" (the reel's own AMBA AAYI chant in English) in the yatra lettering, silver and bronze.
+  Checked by eye: her face, eyes and chin stay clear in the upper half; the words sit over her shoulder and the grass garment. The 16:9 one is the same picture on the dark panel. No series name on them. The vertical thumbnail is not the reel's first frame (the reel opens on the chariot and flash shots, then the eyes), it is the strongest still.
+- COMMENT CHOICE: "Amba blamed Bhishma for her ruin, though Salwa was the one who cast her off: was she right?" It is a question the story really leaves open: she herself asks whom to blame (herself, her father, Salwa or Bhishma) before she settles on Bhishma (fact sheet 3, 4). It is only the pinned comment, not part of the descriptions; pin it yourself after uploading, on YouTube and Instagram. Seven options in seven ending styles, each with its fact-sheet lines, are in comment-options.json; pick one in Studio's Upload kit card before approving (none is chosen yet).
+- SERIES LINE (niche config `publish.seriesLine`): word for word on its own line, just before the hashtags in the YouTube description and the Instagram caption. Never in the title or thumbnail.
+- HASHTAGS: Instagram has 8 (#TheLoreScroll inside), the lore description 7, the YouTube description 3; the full list is in the tags.
+- OPENING EMOJI: the default scroll 📜 on all three title lines. Say if you would rather have another.
+- CHANNEL LINE: "| The Lore Scroll" on the title lines as on the other kits.
+- ALREADY ON THE CHANNEL: video 43 (Bhishma's Bed of Arrows) is about the same fall from Bhishma's side, and 44-47 are the other Mahabharata rap reels; this kit starts from Amba's side and does not repeat video 43's framing.
+- Nothing is uploaded or posted by me; this kit is gate 5, yours to approve.
+
+==================================================================
+LORE DESCRIPTION
+==================================================================
+
+Why Did Amba (Amva) Come Back for Bhishma? | Mahabharata
+
+📜 Amba — Amba Came Back | The Lore Scroll
+
+Bhishma's fall at Kurukshetra is remembered as Arjuna's work. What is overlooked is that a woman who blamed him for her ruin swore to cause it, and returned in a new life.
+
+THE ABDUCTION
+The ruler of Kasi holds a self-choice for his daughters and invites every king on earth. Bhishma arrives in a single chariot, challenges the assembled kings and carries Amba, the eldest (Amva in Ganguli's spelling), away by force, calling on them to rescue her if they can. Before any wedding, she tells him she had already chosen the ruler of the Salwas in her heart, and that he had courted her privately, without her father's knowledge. Bhishma lets her go to him.
+
+THE DOOR THAT STAYED SHUT
+She reaches Salwa and says she has come expecting him. Salwa answers with a laugh: he no longer wants a woman who was to be wed to another, one forcibly ravished by Bhishma. Amba swears by her own head that she wept all the while and never thought of another husband, but he casts her off like a snake casting off its slough, saying "Go, go." She leaves his city wailing like a she-osprey.
+
+THE VOW OF VENGEANCE
+Outside the city she asks whom to blame: herself, her father who made prowess her dower, Salwa, or Bhishma. She curses them all, and herself, then settles on one cause. Bhishma is the cause of her woe, and her vengeance must fall on him, through ascetic austerities or by battle. She cannot go back to Hastinapura, for it was Bhishma who let her leave it for Salwa.
+
+THE TWELVE YEARS
+Emaciated, matted-haired and begrimed, she practises austerities beyond human endurance. For six months she lives on air only, standing unmoved like a street-post. A whole year she stands in the waters of the Yamuna, fasting. The next she stands on her toes, eating only one fallen leaf. For twelve years, the text says, she makes the heavens hot.
+
+THE BOON AND THE PYRE
+Among the great Rishis she says she has no more desire as a woman; she is resolved to obtain manhood and will be revenged upon Bhishma. Siva, bearing the trident, shows himself in his own form. Asked for a boon, she begs for Bhishma's defeat, and the god promises it. She will obtain manhood in time, remember this life in her new body, and be born in Drupada's line as a Maharatha, quick with weapons and fierce in battle. Then she builds a funeral pyre on the bank of the Yamuna, sets fire to it herself and enters it, saying it is for Bhishma's destruction.
+
+THE DAUGHTER RAISED AS A SON
+Drupada's queen bears a daughter of great beauty and gives out that the child is a son. The childless king has every rite for a boy performed and names the child Sikhandin, and the real sex stays a secret in the city. Bhishma learns the truth through his spies and Narada's words, together with the story of Amba's austerities. Born a daughter, Sikhandin becomes a man in time, as Siva said.
+
+THE TENTH DAY
+Bhishma names Sikhandin as Amva reborn in Drupada's line. He has vowed never to shoot at a woman, at one who was a woman before, or at one with a woman's name or form; if Sikhandin comes at him bow in hand, he will not look at him even for a moment. On the tenth day Arjuna places Sikhandin to the fore and presses close, cutting down Bhishma's bows one after another until none is left, and pierces him with arrow after arrow. Bhishma says the arrows coming at him in one continuous line, through even his mail, are Arjuna's. He falls from his car a little before sunset, with his head to the east.
+
+"I am, however, resolved to obtain manhood, for I will be revenged upon Bhishma." (Amba, Udyoga Parva, 5.190.2, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Udyoga Parva (Book 5) sections 173-195 and Bhishma Parva (Book 6) sections 108 and 120, tr. Kisari Mohan Ganguli (1883-1896, public domain), Project Gutenberg.
+
+#Mahabharata #Amba #Bhishma #Sikhandin #HinduMythology #IndianMythology #TheLoreScroll
+
+==================================================================
+YOUTUBE
+==================================================================
+
+TITLE (56 characters; the hook as a question, point in the first 35; the niche rule adds "Mahabharata" and the main character's name, "Amva" in the fact sheet)
+Why Did Amba (Amva) Come Back for Bhishma? | Mahabharata
+
+Alternatives
+- Amba (Amva) Came Back | Mahabharata   (matches the thumbnail's angle; 35 characters)
+- Amba (Amva) Reborn: Bhishma's Vow | Mahabharata   (the vow that shapes the fall; 47 characters)
+
+DESCRIPTION
+📜 Amba — Amba Came Back | The Lore Scroll
+
+Lore:
+Bhishma's fall at Kurukshetra is remembered as Arjuna's work. What is overlooked is that a woman who blamed him for her ruin swore to cause it, and returned in a new life.
+
+Amba, daughter of the king of Kasi, is carried off by Bhishma. She tells him her heart is Salwa's and he lets her go. Salwa laughs, refuses her as Bhishma's captive and casts her off.
+
+She decides her vengeance must fall on Bhishma. She spends twelve years in austerities: six months on air alone, a year standing in the Yamuna. Siva promises Bhishma's defeat and a rebirth in Drupada's line. She enters a pyre she lit herself.
+
+Reborn as Drupada's daughter and raised as a son, Sikhandin takes the field. Bhishma knows who it is, and has vowed never to shoot at one who was a woman before. Arjuna shoots from behind Sikhandin, and his arrows bring Bhishma down.
+
+So why did Amba come back? Salwa cast her off, she blamed Bhishma, and Siva promised his fall.
+
+"I am, however, resolved to obtain manhood, for I will be revenged upon Bhishma." (Amba, Udyoga Parva, 5.190.2, tr. Ganguli)
+
+📜 Sources: Vyasa, Mahabharata, Udyoga Parva (Book 5) sections 173-195 and Bhishma Parva (Book 6) sections 108 and 120, tr. Kisari Mohan Ganguli (1883-1896).
+
+The Mahabharata, one deed at a time.
+
+#Mahabharata #Amba #Bhishma
+
+TAGS (the separate "Tags" box under "Show more"; comma-separated)
+Amba, Amba and Bhishma, Sikhandin, Shikhandi, Bhishma and Sikhandin, Bhishma's fall, Amba's vengeance, Amba and Salwa, Amba Siva boon, Udyoga Parva, Bhishma Parva, Mahabharata, Mahabharata stories, Mahabharata rap, Vyasa Mahabharata, Hindu mythology, Indian epics, mythology shorts, The Lore Scroll
+
+PINNED COMMENT (pin it yourself after uploading)
+Amba blamed Bhishma for her ruin, though Salwa was the one who cast her off: was she right?
+
+OTHER SETTINGS (suggestions; your call)
+- Audience: No, it's not made for kids
+- Altered or synthetic content: read the question on the upload screen. The pictures are clearly painted, but the rap voice is synthetic (ElevenLabs); the decision is yours.
+- Category: Music or Film & Animation (or Education like the other Mahabharata kits)
+- Language: English
+- Playlist: your call; the other Mahabharata kits use "Mahabharata: Curses and Choices", and the rap reels (videos 44, 45, 46 and 47) may fit a playlist of their own (paste the series line into the playlist description)
+- Related video: link the channel's long-form video on this lore, if there is one (the Shorts "Related video" field)
+- Publish time: Studio's Publish dialog pre-fills 9:00 ET
+
+==================================================================
+INSTAGRAM (Reel)
+==================================================================
+Cover: thumbnail-vertical-1080x1920.jpg
+
+CAPTION
+Who walked into a pyre she lit herself so that Bhishma would fall?
+
+📜 Amba — Amba Came Back
+
+Bhishma's fall at Kurukshetra is remembered as Arjuna's work. What is overlooked is that a woman who blamed him for her ruin swore to cause it, and returned in a new life.
+
+Amba, daughter of the king of Kasi, is carried off by Bhishma. She tells him her heart is Salwa's and he lets her go. Salwa laughs, refuses her as Bhishma's captive and casts her off.
+
+She decides her vengeance must fall on Bhishma. She spends twelve years in austerities: six months on air alone, a year standing in the Yamuna. Siva promises Bhishma's defeat and a rebirth in Drupada's line. She enters a pyre she lit herself.
+
+Reborn as Drupada's daughter and raised as a son, Sikhandin takes the field. Bhishma knows who it is, and has vowed never to shoot at one who was a woman before. Arjuna shoots from behind Sikhandin, and his arrows bring Bhishma down.
+
+So why did Amba come back? Salwa cast her off, she blamed Bhishma, and Siva promised his fall.
+
+"I am, however, resolved to obtain manhood, for I will be revenged upon Bhishma." (Amba, Udyoga Parva, 5.190.2, tr. Ganguli)
+
+📜 Mahabharata, Udyoga Parva 173-195 and Bhishma Parva 108, 120 (Ganguli tr.).
+
+The Mahabharata, one deed at a time.
+
+#Mahabharata #Amba #Bhishma #Arjuna #HinduMythology #IndianMythology #EpicMythology #TheLoreScroll

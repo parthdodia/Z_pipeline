@@ -45,10 +45,10 @@ export function plannedTimes(doc, bpm = 120) {
 export const lengthOf = (doc) => isRap(doc) ? plannedTimes(doc, doc.bpm).total : Math.max(0, ...(doc?.shots ?? []).map((s) => Number(s.to) || 0));
 
 /** What the pictures should cost: { sheet, boards, clips, remakes, total }, in OpenArt credits. */
-export function estimate(doc, C) {
+export function estimate(doc, C, stills = new Set()) { // stills: clips kept as paintings (PRD L21)
   const p = C.credits;
   const boards = new Set((doc.clips ?? []).map((c) => c.board)).size;
-  const clips = (doc.clips ?? []).reduce((a, c) => a + (p[c.mode] ?? p.element2video), 0);
+  const clips = (doc.clips ?? []).filter((c) => !stills.has(c.id)).reduce((a, c) => a + (p[c.mode] ?? p.element2video), 0);
   const out = { sheet: p.sheet * 2, boards: boards * p.board, clips, remakes: p.remakes * p.element2video };
   return { ...out, total: out.sheet + out.boards + out.clips + out.remakes };
 }

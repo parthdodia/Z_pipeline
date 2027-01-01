@@ -18,8 +18,8 @@ const usePart = (slug: string, part: string) => useJobsFor(slug).find((j) => j.c
 const useCmd = (slug: string, cmd: string) => useJobsFor(slug).find((j) => j.command === cmd) ?? null;
 
 /** Confirm the credits, then start the run. */
-function Spend({ v, title, unit, estimate, detail, onClose, onConfirm, children }: { children?: ReactNode; v: any; title: string; unit: "OpenArt" | "ElevenLabs"; estimate: number; detail: ReactNode; onClose: () => void; onConfirm: (note: string) => void }) {
-  const [note, setNote] = useState("");
+function Spend({ v, title, unit, estimate, detail, onClose, onConfirm, children, firstNote = "" }: { children?: ReactNode; firstNote?: string; v: any; title: string; unit: "OpenArt" | "ElevenLabs"; estimate: number; detail: ReactNode; onClose: () => void; onConfirm: (note: string) => void }) {
+  const [note, setNote] = useState(firstNote);
   const b = unit === "OpenArt" ? v.budget : v.reel?.eleven, cap = b?.cap ?? null, spent = b?.spent ?? 0;
   const over = cap != null && spent + estimate > cap;
   return (
@@ -171,18 +171,45 @@ export function ShotsTab({ v, reload, niche, slug }: TabProps) {
   );
 }
 
+/** Change one picture of the boards (owner, 2026-12-29; PRD L22): in code for free, or painted again on OpenArt. */
+const REMAKE = 30;
+function EditScene({ c, off, onClose, onCode, onRemake }: { c: any; off: string | null; onClose: () => void; onCode: (text: string) => void; onRemake: (text: string) => void }) {
+  const [text, setText] = useState("");
+  return (
+    <Modal title={`Edit ${c.id}`} onClose={onClose}>
+      <div className="row" style={{ alignItems: "flex-start", flexWrap: "wrap", gap: 16 }}>
+        <img src={media(c.panelFile.path, c.panelFile.mtime)} alt={c.id} style={{ width: 180, aspectRatio: "9/16", objectFit: "cover", borderRadius: 6 }} />
+        <div className="col" style={{ flex: 1, minWidth: 260 }}>
+          <p className="small muted" style={{ margin: 0 }}><b>The scene now:</b> {c.action}</p>
+          <label className="field">Describe what should change<textarea rows={4} autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. Make the small white flecks look like grey ash, not flowers." /></label>
+          <p className="small muted" style={{ margin: 0 }}><b>Edit in code (free)</b>: remove, cover, move or recolour what is there. It can't paint anything new; then it stops and says so.</p>
+          <p className="small muted" style={{ margin: 0 }}><b>Remake the scene</b>: painted again from this picture on OpenArt, about {REMAKE} credits. Without a description it paints the same scene better.</p>
+          <p className="small muted" style={{ margin: 0 }}>Either way the old picture is kept, and gate 2 needs your approval again.{c.clipFile && !c.still ? " This scene is a clip: its video does not change until you remake the clip." : ""}</p>
+          {off && <div className="callout stale small">{off}</div>}
+          <div className="row">
+            <button className="primary" disabled={!!off || !text.trim()} onClick={() => onCode(text.trim())}>Edit in code (free)</button>
+            <button disabled={!!off} onClick={() => onRemake(text.trim())}>Remake the scene (credits)</button>
+            <button onClick={onClose}>Cancel</button>
+          </div>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
 // ---------- gate 2: the music, the boards, the slideshow ----------
 export function BoardsTab({ v, reload, niche, slug }: TabProps) {
   const { run, toast } = useLive();
   const { call, busy } = useGate(niche, slug, reload);
-  const [spend, setSpend] = useState<null | { kind: "music" } | { kind: "prologue" } | { kind: "ending"; tag: string; missing: number[] } | { kind: "boards"; boards: number[] }>(null);
+  const [spend, setSpend] = useState<null | { kind: "music" } | { kind: "prologue" } | { kind: "ending"; tag: string; missing: number[] } | { kind: "boards"; boards: number[] } | { kind: "panel"; id: string; note: string }>(null);
+  const [edit, setEdit] = useState<string | null>(null);
   const [zoom, setZoom] = useState<Zoom>(null);
   const [styleId, setStyleId] = useState<string | null>(null);
   const r = v.reel, d = r?.doc, rap = r?.rap;
   const chant = d?.style === "chant", firstStyle = chant ? "chant" : rap?.style;
   const music = useJobsFor(slug).find((j) => j.command === "claude" && j.args?.stage === "music" && !j.args?.prologue) ?? null;
   const speech = useJobsFor(slug).find((j) => j.command === "claude" && j.args?.stage === "music" && j.args?.prologue) ?? null;
-  const boardsJob = usePart(slug, "boards");
+  const boardsJob = usePart(slug, "boards"), panelJob = usePart(slug, "panel"), clipsJob = usePart(slug, "clips");
   const editJob = useCmd(slug, "cine-music"), show = useCmd(slug, "cine-animatic");
   if (!d) return <div className="panel"><div className="empty">The shot sheet comes first.</div></div>;
   const off = v.claude?.enabled === false ? "Claude runs are off (Settings)" : !v.ok.scriptOk ? "Approve the shot sheet first" : null;
@@ -287,12 +314,16 @@ export function BoardsTab({ v, reload, niche, slug }: TabProps) {
           </div>
           {songFirst && missingBoards.length > 0 && <p className="small muted">{songFirst}.</p>}
           {boardsJob && <ClaudeJobView j={boardsJob} />}
+          {panelJob && <ClaudeJobView j={panelJob} />}
           {r.clips.some((c: any) => c.panelFile) && <p className="small muted">Before you approve, open each picture and look at the hands: five fingers, holding what is written under it. A clip copies every mistake and costs more to remake.</p>}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: 10, marginTop: 10 }}>
             {r.clips.map((c: any) => (
               <div key={c.id} className="col" style={{ gap: 4 }}>
                 {c.panelFile
-                  ? <img src={media(c.panelFile.path, c.panelFile.mtime)} alt={`${c.id}: ${c.action}`} title={c.action} loading="lazy" style={{ width: "100%", aspectRatio: "9/16", objectFit: "cover", borderRadius: 6, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(c.panelFile.path, c.panelFile.mtime), list })} />
+                  ? <div style={{ position: "relative" }}><img src={media(c.panelFile.path, c.panelFile.mtime)} alt={`${c.id}: ${c.action}`} title={c.action} loading="lazy" style={{ display: "block", width: "100%", aspectRatio: "9/16", objectFit: "cover", borderRadius: 6, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(c.panelFile.path, c.panelFile.mtime), list })} />
+                      <button className="small" aria-label={`Edit ${c.id}`} title={`Edit ${c.id}`} onClick={() => setEdit(c.id)} style={{ position: "absolute", top: 6, right: 6, padding: 6, lineHeight: 0, background: "rgba(0,0,0,.65)", color: "#fff", borderColor: "rgba(255,255,255,.35)" }}>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                      </button></div>
                   : <div className="empty" style={{ aspectRatio: "9/16", display: "grid", placeItems: "center" }}>not painted</div>}
                 <span className="small"><strong>{c.id}</strong> <span className="faint">shot {c.shots.join(", ")}</span></span>
                 {c.holds?.length > 0 && <span className="small faint">{c.holds.join("; ")}</span>}
@@ -302,6 +333,15 @@ export function BoardsTab({ v, reload, niche, slug }: TabProps) {
         </div>
       </div>
       {zoom && <Lightbox src={zoom.src} list={zoom.list} onClose={() => setZoom(null)} />}
+      {edit && (() => {
+        const c = r.clips.find((x: any) => x.id === edit);
+        return c?.panelFile && <EditScene c={c} off={off ?? ([boardsJob, panelJob, clipsJob].some(busyJob) ? "A picture or clip run is going for this video; edit when it is done." : null)} onClose={() => setEdit(null)}
+          onCode={(message) => { run("claude", { stage: "art", part: "panel", niche, slug, mode: "edit", method: "code", message, targets: [`panel:${c.id}`] }); setEdit(null); }}
+          onRemake={(note) => { setEdit(null); setSpend({ kind: "panel", id: c.id, note }); }} />;
+      })()}
+      {spend?.kind === "panel" && <Spend v={v} unit="OpenArt" title={`Remake ${spend.id}`} estimate={REMAKE} firstNote={spend.note} onClose={() => setSpend(null)}
+        detail="One new picture, painted from the current one with your note. The old one is kept; the newest is used."
+        onConfirm={(note) => run("claude", { stage: "art", part: "panel", niche, slug, mode: "fresh", targets: [spend.id], confirmCredits: true, estimate: REMAKE, ...(note ? { message: note } : {}) })} />}
       {spend?.kind === "music" && rap && <Spend v={v} unit="ElevenLabs" title={r.edits.length ? "Make another rap take" : "Make the rap"} estimate={r.costs.music} onClose={() => setSpend(null)}
         detail="The beat first, then one rap of the approved lyrics on that beat. Studio checks the beat before the rap is paid for, then that every line is rapped, puts four beats of build-up in front, and times every shot to its line."
         onConfirm={(note) => run("claude", { stage: "music", niche, slug, mode: "fresh", style: styleId ?? firstStyle, confirmCredits: true, estimate: r.costs.music, ...(note ? { message: note } : {}) })}>
@@ -327,12 +367,14 @@ export function BoardsTab({ v, reload, niche, slug }: TabProps) {
 
 // ---------- gate 3: the clips ----------
 export function ReelClipsTab({ v, reload, niche, slug }: TabProps) {
-  const { run } = useLive();
+  const { run, toast } = useLive();
   const { call, busy } = useGate(niche, slug, reload);
   const [ids, setIds] = useState<string[] | null>(null);
   const r = v.reel, job = usePart(slug, "clips"), rev = useCmd(slug, "cine-reverse");
   if (!r?.doc) return <div className="panel"><div className="empty">The shot sheet comes first.</div></div>;
-  const missing: string[] = r.clips.filter((c: any) => !c.clipFile).map((c: any) => c.id);
+  const missing: string[] = r.clips.filter((c: any) => !c.clipFile && !c.still).map((c: any) => c.id);
+  const kept = r.clips.filter((c: any) => c.still).length;
+  const keep = async (c: any) => { try { await post(`/cut/${niche}/${slug}`, { clip: c.id, still: !c.still }); toast(c.still ? `${c.id} is a clip` : `${c.id} stays a painting`, "ok"); reload(); } catch (e: any) { toast(e.message, "err"); } };
   const off = v.claude?.enabled === false ? "Claude runs are off (Settings)" : !v.ok.scenesOk ? "Approve the boards and the music first" : null;
   const cost = (l: string[]) => r.clips.filter((c: any) => l.includes(c.id)).reduce((a: number, c: any) => a + c.credits, 0);
   const stage = v.stages.find((s: any) => s.key === "clips");
@@ -343,7 +385,8 @@ export function ReelClipsTab({ v, reload, niche, slug }: TabProps) {
         <div className="panel-head"><h3>Clips</h3><span className="small muted">{r.rap ? `5 seconds each; most of each clip is played, at up to ${r.rap.maxSpeed}x` : "5 seconds each; the cut uses the moving middle"}</span></div>
         <p className="small muted">{stage.detail}</p>
         <div className="row">
-          {missing.length > 0 && <button className={`primary${nextCls(v, "make-clips")}`} disabled={!!off || busyJob(job)} title={off ?? undefined} onClick={() => setIds(missing)}>Make {missing.length === r.clips.length ? `the ${missing.length}` : `the missing ${missing.length}`} clips</button>}
+          {missing.length > 0 && <button className={`primary${nextCls(v, "make-clips")}`} disabled={!!off || busyJob(job)} title={off ?? undefined} onClick={() => setIds(missing)}>Make {missing.length === r.clips.length - kept ? `the ${missing.length}` : `the missing ${missing.length}`} clip{missing.length === 1 ? "" : "s"}</button>}
+          {kept > 0 && <span className="small muted">{kept} stay paintings, with a slow camera push</span>}
           {off && <span className="small muted">{off}</span>}
           {v.ok.clipsOk
             ? <button disabled={!!busy} onClick={() => call("clips", { action: "clear" }, "Approval cleared")}>Clear approval</button>
@@ -356,12 +399,15 @@ export function ReelClipsTab({ v, reload, niche, slug }: TabProps) {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 14 }}>
         {r.clips.map((c: any) => (
           <div key={c.id} className="panel col" style={{ gap: 6, marginTop: 0 }}>
-            {c.clipFile
+            {c.clipFile && !c.still
               ? <video controls loop muted preload="metadata" poster={c.panelFile ? media(c.panelFile.path, c.panelFile.mtime) : undefined} src={media(c.clipFile.path, c.clipFile.mtime)} style={{ width: "100%", aspectRatio: "9/16", borderRadius: 6, background: "#000" }} />
-              : c.panelFile ? <img src={media(c.panelFile.path, c.panelFile.mtime)} alt={c.id} loading="lazy" style={{ width: "100%", aspectRatio: "9/16", objectFit: "cover", borderRadius: 6, opacity: 0.45 }} /> : <div className="empty" style={{ aspectRatio: "9/16" }}>no panel</div>}
+              : c.panelFile ? <img src={media(c.panelFile.path, c.panelFile.mtime)} alt={c.id} loading="lazy" style={{ width: "100%", aspectRatio: "9/16", objectFit: "cover", borderRadius: 6, opacity: c.still ? 1 : 0.45 }} /> : <div className="empty" style={{ aspectRatio: "9/16" }}>no panel</div>}
             <div className="row small"><strong>{c.id}</strong><span className="faint">shot {c.shots.join(", ")}</span>
-              {c.clipFile && <button className="small ghost right" title="Play it backwards, for free: when an arrow or a wheel seems to go the wrong way. The old version is kept; press again to undo." disabled={busyJob(job) || busyJob(rev)} onClick={() => run("cine-reverse", { niche, slug, clip: c.id })}>Reverse</button>}
-              {c.clipFile && <button className="small ghost" disabled={!!off || busyJob(job)} onClick={() => setIds([c.id])}>Remake</button>}</div>
+              {c.still && <span className="badge">painting</span>}
+              {c.oldClip && !c.still && <span className="badge" title="Its picture was changed after this clip was made: remake the clip to use the new picture.">older picture</span>}
+              {c.clipFile && !c.still && <button className="small ghost right" title="Play it backwards, for free: when an arrow or a wheel seems to go the wrong way. The old version is kept; press again to undo." disabled={busyJob(job) || busyJob(rev)} onClick={() => run("cine-reverse", { niche, slug, clip: c.id })}>Reverse</button>}
+              {c.clipFile && !c.still && <button className="small ghost" disabled={!!off || busyJob(job)} onClick={() => setIds([c.id])}>Remake</button>}</div>
+            {c.panelFile && <button className="small ghost" style={{ alignSelf: "flex-start" }} title={c.still ? "Use a video for this one: it has to be made, for credits, unless it is there already" : "Show the painting with a slow camera push instead of a video. No credits."} disabled={busyJob(job)} onClick={() => keep(c)}>{c.still ? "Make it a clip" : "Keep as painting"}</button>}
             <span className="small muted">{c.action}</span>
             {(c.holds?.length > 0 || (c.direction && c.direction !== "none")) && <span className="small faint">Check: {[...(c.holds ?? []), ...(c.direction && c.direction !== "none" ? [`moves ${c.direction.replace(/-/g, " ")}`] : [])].join("; ")}</span>}
             {c.prompt && <details className="small"><summary>Prompt</summary><div className="faint">{c.prompt}</div></details>}
