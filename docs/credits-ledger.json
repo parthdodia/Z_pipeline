@@ -7504,11 +7504,11 @@
       "niche": null,
       "ref": "balance-checks:2027-01-01",
       "kind": "claude",
-      "amount": 0.0106,
+      "amount": 0.0417,
       "category": "Balance checks",
-      "what": "1 OpenArt balance check (on start, after jobs, on request)",
+      "what": "4 OpenArt balance checks (on start, after jobs, on request)",
       "source": "Studio OpenArt balance check (Haiku)",
-      "checks": 1
+      "checks": 4
     }
   ]
 }

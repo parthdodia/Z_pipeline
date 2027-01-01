@@ -1,9 +1,16 @@
 {
   "slug": "kaikeyi-exile",
   "niche": "hindu-epics",
-  "title": "Kaikeyi rewards the news that Rama will be king, then demands his e...",
+  "title": "Why did Kaikeyi exile the prince she loved?",
   "archived": false,
-  "gates": {},
+  "gates": {
+    "script": {
+      "approvedAt": "2027-01-01T21:38:20.472Z",
+      "hash": "sha1:d5badd384ef4d49a97d8c2210bc720109d80f73a",
+      "basis": "sha1:f312a060d696917039b4ba4e471effc59977d72c",
+      "by": "script file (approved outside Studio)"
+    }
+  },
   "history": [
     {
       "at": "2027-01-01T21:19:27.727Z",
@@ -13,6 +20,11 @@
     {
       "at": "2027-01-01T21:21:44.882Z",
       "event": "video 1 of the run: send line spoken",
+      "by": "studio"
+    },
+    {
+      "at": "2027-01-01T21:38:20.472Z",
+      "event": "script approval recorded from the script file",
       "by": "studio"
     }
   ],

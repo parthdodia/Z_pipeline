@@ -330,6 +330,11 @@
       "at": "2026-12-31T21:26:12.801Z",
       "event": "storyboard visuals edited (tenth); approval cleared (the plan changed)",
       "by": "owner"
+    },
+    {
+      "at": "2027-01-01T21:55:17.118Z",
+      "event": "preview check: smooth, no abrupt changes",
+      "by": "studio"
     }
   ],
   "claude": {
