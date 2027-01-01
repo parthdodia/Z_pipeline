@@ -1,0 +1,23 @@
+{
+  "slug": "kaikeyi-exile",
+  "niche": "hindu-epics",
+  "title": "Kaikeyi rewards the news that Rama will be king, then demands his e...",
+  "archived": false,
+  "gates": {},
+  "history": [
+    {
+      "at": "2027-01-01T21:19:27.727Z",
+      "event": "started from backlog: Kaikeyi exile",
+      "by": "owner"
+    },
+    {
+      "at": "2027-01-01T21:21:44.882Z",
+      "event": "video 1 of the run: send line spoken",
+      "by": "studio"
+    }
+  ],
+  "paradox": {
+    "run": 1,
+    "sendMode": "spoken"
+  }
+}
