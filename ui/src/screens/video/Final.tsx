@@ -2,7 +2,7 @@ import { FixBox } from "../../components/fix";
 import { ForceApprove } from "../../components/force";
 import { ThumbEditor, type Place } from "../../components/thumbEditor";
 import { useEffect, useState } from "react";
-import { api, media, post, put, today } from "../../api";
+import { api, media, small, post, put, today } from "../../api";
 import { useLive, useJobsFor } from "../../live";
 import { CopyButton, JobInline, nextCls } from "../../components/ui";
 import { ClaudeRun, RequestChanges } from "../../components/claude";
@@ -207,7 +207,7 @@ export function FinalTab({ v, reload, niche, slug }: TabProps) {
           <div className="panel-head"><h3>Thumbnails</h3></div>
           {!f?.thumbs?.length && <div className="empty">No thumbnails yet.</div>}
           <div className="row thumbs" style={{ alignItems: "flex-start" }}>
-            {f?.thumbs.map((t: any) => <a key={t.path} href={media(t.path, t.mtime)} target="_blank" rel="noopener noreferrer"><img src={media(t.path, t.mtime)} alt={t.path} /></a>)}
+            {f?.thumbs.map((t: any) => <a key={t.path} href={media(t.path, t.mtime)} target="_blank" rel="noopener noreferrer"><img src={small(720, t.path, t.mtime)} alt={t.path} /></a>)}
           </div>
           {(() => {
             const vert = f?.thumbs?.find((t: any) => /vertical/.test(t.path));

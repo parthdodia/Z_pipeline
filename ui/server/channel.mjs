@@ -1,6 +1,6 @@
 // The one channel (docs/prd-hindu-epics-single-niche.md): which niche takes new videos, which video names are free,
 // what each video is (epic, hook type, send mode), and how the 30-video run is doing against the pass bar.
-import { exists, readText, readJsonSafe, listDir, listNiches, openNiches, niche, backlog, ideaRel, scriptRel, dossierRel, finalFor, saveWithBackup } from "./files.mjs";
+import { exists, readText, readJsonSafe, listDir, listNiches, openNiches, niche, backlog, ideaRel, scriptRel, dossierRel, finalFor, saveWithBackup, scan } from "./files.mjs";
 import { EPICS, HOOK_TYPES, SEND_MODES, sendModeFor } from "../../scripts/paradox.mjs";
 import { loadStatus, updateStatus, event } from "./status.mjs";
 import { slugsIn } from "./board.mjs";
@@ -125,7 +125,8 @@ export function analyse(rows, bar, mine = { hookTypes: {}, reviews: {} }) {
 }
 
 /** The results table of the Uploaded page: the channel's uploaded videos, and the older epics' videos as the baseline. */
-export function runResults() {
+export const runResults = () => scan(readRunResults);
+function readRunResults() {
   const n = channel(), bar = niche(n).cfg?.publish?.passBar ?? null;
   const uploaded = (x) => slugsIn(x).map((slug) => ({ slug, st: loadStatus(x, slug) })).filter((v) => v.st?.uploaded);
   const rowsOf = backlog(n).cards;

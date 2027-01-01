@@ -11,7 +11,7 @@ import {
   exists, readText, readJsonSafe, listDir, listNiches, niche, readScript, ideaRel, scriptRel, pronunciations, pronunciationsAll, dossierRel, readDossier,
   pronunciationClips, paintings, clips, artExtras, charactersFor, characters, sbRel, voicedRel, reportRel, previewRel, previewMix, finalFor, sfxPanel,
   storyboardDrift, finalFolders, parseUploadDetails, readCommentOptions, backlog, worksheet, planStatus, artReadiness, nicheMusicTracks, videoMusicTracks, musicTracks, MUSIC_KEYS, MUSIC_STYLES, storyboardHash, detectMythology, testRenders, mtime, parseTables, atomicWrite, autoClimax,
-  nameResearch, researchFor, namesRel, handAdded, addedRel, lengthInfo, trimMessage, transitionsInfo, clipPlayOrder, transitionsBoard,
+  nameResearch, researchFor, namesRel, handAdded, addedRel, lengthInfo, trimMessage, transitionsInfo, clipPlayOrder, transitionsBoard, scan,
 } from "./files.mjs";
 import { legacyView, videoFormat, takesOf, storyboardLabelProblems, LABEL_MAX } from "../../scripts/lib.mjs";
 import { evaluate, board, needsYouTotal, COLUMNS, STAGES, GATES, uploadedVideos, frozenAfterUpload } from "./board.mjs";
@@ -29,6 +29,7 @@ import { usage, spentOn, budgetFor } from "./credits.mjs";
 import { fixRecords, undoFix, proposals } from "./fixes.mjs";
 import { youtubePlan, instagramPlan } from "./publish.mjs";
 import { thumbPreview } from "./thumbs.mjs";
+import { smallPicture, SMALL_WIDTHS } from "./smallPictures.mjs";
 import { isEleven, takeFor, TAKES_FILE, clipsNeedBoard } from "./claude.mjs";
 import { joinsInfo } from "./joins.mjs";
 
@@ -127,7 +128,8 @@ function thumbDefaults(n, slug, details, cfg, sb, voiced) {
   return { lines, painting, style, palette, mythology: myth };
 }
 
-function videoDetails(n, slug, live = false) {
+const videoDetails = (n, slug, live = false) => scan(() => readVideoDetails(n, slug, live));
+function readVideoDetails(n, slug, live) {
   if (!listNiches().includes(n)) throw new HttpError(404, "no such niche");
   assertSlug(slug);
   if (!slugsIn(n).includes(slug)) throw new HttpError(404, "no such video");
@@ -527,7 +529,7 @@ const MEDIA_TYPES = {
   ".mp4": "video/mp4", ".wav": "audio/wav", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".png": "image/png",
   ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
 };
-export function serveMedia(req, res, url) {
+export async function serveMedia(req, res, url) {
   const raw = url.pathname.slice("/media/".length);
   let rel;
   try { rel = decodeURIComponent(raw); } catch { throw new HttpError(400, "bad path"); }
@@ -538,7 +540,20 @@ export function serveMedia(req, res, url) {
   if (!existsSync(p)) throw new HttpError(404, "not found");
   const st = statSync(p);
   if (!st.isFile()) throw new HttpError(404, "not found");
-  const headers = { "Content-Type": type, "Accept-Ranges": "bytes", "Cache-Control": "no-cache", "Last-Modified": st.mtime.toUTCString() };
+  // ?w=480: a small copy of a picture, for the grids (owner, 2027-01-01). Zoom and everything else get the file itself;
+  // so does this when no small copy can be made.
+  const w = Number(url.searchParams.get("w"));
+  if (SMALL_WIDTHS.includes(w) && /^image\/(png|jpeg|webp)$/.test(type)) {
+    const etag = `"${w}-${st.size}-${st.mtimeMs}"`;
+    const cache = { "Cache-Control": "no-cache", ETag: etag };
+    if (req.headers["if-none-match"] === etag) { res.writeHead(304, cache); return res.end(); }
+    const small = await smallPicture(p, w, st);
+    if (small) {
+      res.writeHead(200, { ...cache, "Content-Type": "image/webp", "Content-Length": small.length });
+      return res.end(req.method === "HEAD" ? undefined : small);
+    }
+  }
+  const headers = { "Content-Type": type, "Accept-Ranges": "bytes", "Cache-Control": SMALL_WIDTHS.includes(w) ? "no-store" : "no-cache", "Last-Modified": st.mtime.toUTCString() };
   const range = req.headers.range;
   if (range) {
     const m = range.match(/^bytes=(\d*)-(\d*)$/);

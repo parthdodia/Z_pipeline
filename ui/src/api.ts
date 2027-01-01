@@ -63,6 +63,11 @@ export const put = <T = any>(path: string, body: unknown = {}) => api<T>(path, {
 /** URL for a project file served by /media (allowed folders only). */
 export const media = (p: string | null | undefined, v?: number | null) =>
   p ? `/media/${p.split("/").map(encodeURIComponent).join("/")}${v ? `?v=${Math.round(v)}` : ""}` : "";
+/** A small copy of a picture for a grid or a table (ui/server/smallPictures.mjs); zoom always opens media(), the full file. */
+export const small = (w: 240 | 720, p: string | null | undefined, v?: number | null) => {
+  const u = media(p, v);
+  return u && /\.(png|jpe?g|webp)$/i.test(p!) ? `${u}${u.includes("?") ? "&" : "?"}w=${w}` : u;
+};
 
 export const fmtSec = (s: number | null | undefined) => (s == null ? "–" : `${s.toFixed(1)} s`);
 export const fmtTime = (iso: string | null | undefined) => {

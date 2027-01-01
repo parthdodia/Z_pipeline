@@ -1,6 +1,6 @@
 import { Fragment, useState } from "react";
 import { Link } from "react-router-dom";
-import { media, fmtSec, post, today } from "../api";
+import { media, small, fmtSec, post, today } from "../api";
 import { useData, useLive } from "../live";
 import { RunResults } from "../components/runResults";
 
@@ -98,7 +98,7 @@ export default function Uploaded() {
               {vids.map((v) => (
                 <Fragment key={`${v.niche}/${v.slug}`}>
                 <tr id={`up-${v.slug}`}>
-                  <td>{v.thumb && <img src={media(v.thumb)} alt="" loading="lazy" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4, display: "block" }} />}</td>
+                  <td>{v.thumb && <img src={small(240, v.thumb)} alt="" loading="lazy" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4, display: "block" }} />}</td>
                   <td className="nowrap">{v.number ?? "–"}</td>
                   <td style={{ maxWidth: 300 }}>
                     <Link to={`/video/${v.niche}/${v.slug}/final`}><strong>{v.title}</strong></Link>

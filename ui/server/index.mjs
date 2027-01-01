@@ -13,7 +13,7 @@ import { setOnFinish, setBeforeEnqueue, enqueue, jobsFor, failedCount, readLog, 
 import { healRender, afterHealRun, afterHealedRender } from "./renderDoctor.mjs";
 import { joinsBeforeRender, markJoined, checkAfterTakes, afterTakeCheck, checkAfterPreview, afterCutCheck } from "./joins.mjs";
 import { musicFitAfterVoice, musicFitBeforeRender, afterMusicFit } from "./musicfit.mjs";
-import { needsYouTotal } from "./board.mjs";
+import { needsYouTotal, keepUploadedCards, forgetCards } from "./board.mjs";
 import { getSettings } from "./settings.mjs";
 import { afterClaude } from "./claude.mjs";
 import { recordJob } from "./credits.mjs";
@@ -88,7 +88,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname.startsWith("/api/")) return await handleApi(req, res, url, PORT);
     if (req.method !== "GET" && req.method !== "HEAD") throw new HttpError(405, "method not allowed");
-    if (url.pathname.startsWith("/media/")) return serveMedia(req, res, url);
+    if (url.pathname.startsWith("/media/")) return await serveMedia(req, res, url);
     return serveStatic(req, res, url.pathname);
   } catch (e) {
     const status = e instanceof HttpError ? e.status : 500;
@@ -113,7 +113,15 @@ function alert(kind, text) {
     notifier.notify({ title: "LoreScroll Studios", message: text, appID: "LoreScroll Studios" }, () => {});
   }
 }
-function refreshNeeds(reason) {
+// Grouped (owner, 2027-01-01): a run that saves many files, or several jobs ending together, asks for one look, not
+// one each: soon after the first, and at most every NEEDS_EVERY ms while changes keep coming.
+const NEEDS_EVERY = 3000;
+let needsTimer = null, needsAt = 0;
+function refreshNeeds() {
+  if (needsTimer) return;
+  needsTimer = setTimeout(() => { needsTimer = null; lookAtNeeds(); needsAt = Date.now(); }, Math.max(150, needsAt + NEEDS_EVERY - Date.now()));
+}
+function lookAtNeeds() {
   const n = computeNeeds();
   if (!n) return;
   if (lastNeeds !== null && n.total > lastNeeds.total) {
@@ -268,7 +276,9 @@ server.listen(PORT, "127.0.0.1", () => {
     try { evaluate(n, s, jobsFor); } catch (e) { console.error(`status for ${n}/${s}:`, e.message); }
   }
   lastNeeds = computeNeeds();
+  keepUploadedCards();
   startWatcher((paths) => {
+    forgetCards(paths);
     broadcast("files", { paths });
     refreshNeeds("files");
   });

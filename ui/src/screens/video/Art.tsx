@@ -1,7 +1,7 @@
 import { FixBox, useStartFix, useFixJob } from "../../components/fix";
 import { ForceApprove } from "../../components/force";
 import { Fragment, useState } from "react";
-import { media, post, put, upload } from "../../api";
+import { media, small, post, put, upload } from "../../api";
 import { useLive, useJobsFor } from "../../live";
 import { Confirm, CopyButton, Lightbox, Markdown, Modal, type Zoom, nextCls } from "../../components/ui";
 import { COST, ClaudeJobView, ClaudeRun, EditImage, GenerateArt, MakeClips, useClaudeJob } from "../../components/claude";
@@ -252,7 +252,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                 <tr key={f.folder}>
                   <td>
                     <div className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
-                      {f.preview && <img src={media(f.preview)} alt="" style={{ width: 64, height: 36, objectFit: "cover", borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(f.sheet ?? f.preview), list: r.figures.filter((x: any) => x.preview).map((x: any) => media(x.sheet ?? x.preview)) })} />}
+                      {f.preview && <img src={small(240, f.preview)} alt="" style={{ width: 64, height: 36, objectFit: "cover", borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(f.sheet ?? f.preview), list: r.figures.filter((x: any) => x.preview).map((x: any) => media(x.sheet ?? x.preview)) })} />}
                       <span><strong>{f.figure}</strong>{f.main && <span className="small muted"> · main</span>}</span>
                     </div>
                   </td>
@@ -313,7 +313,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
               <tbody>{vl.items.map((x: any) => (
                 <tr key={x.ref}>
                   <td><strong className="small">{x.name}</strong><div><code className="small">{x.ref}</code></div>
-                    {x.preview && <img src={media(x.preview)} alt={x.ref} style={{ width: 160, marginTop: 4, borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(x.preview), list: vl.items.filter((y: any) => y.preview).map((y: any) => media(y.preview)) })} />}</td>
+                    {x.preview && <img src={small(720, x.preview)} alt={x.ref} style={{ width: 160, marginTop: 4, borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(x.preview), list: vl.items.filter((y: any) => y.preview).map((y: any) => media(y.preview)) })} />}</td>
                   <td className="small">{x.usedBy.join(", ") || <span className="faint">none</span>}</td>
                   <td className="small" style={{ maxWidth: 420 }}>{x.description}</td>
                   <td className="small"><span className={`badge ${x.filed ? (x.review === "new" ? "needs" : "ok") : x.toMake ? "stale" : "fail"}`}>{x.filed ? (x.review === "new" ? "in the library (new)" : "in the library") : x.toMake ? "to make" : "not listed"}</span></td>
@@ -349,7 +349,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
               <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
                 {vw.sheets.map((s: any) => (
                   <div key={s.file} className="col" style={{ width: 220, gap: 2 }}>
-                    <img src={media(s.preview)} alt={s.file} style={{ aspectRatio: "16 / 9", objectFit: "cover", borderRadius: 4, cursor: "zoom-in" }}
+                    <img src={small(720, s.preview)} alt={s.file} style={{ aspectRatio: "16 / 9", objectFit: "cover", borderRadius: 4, cursor: "zoom-in" }}
                       onClick={() => setZoom({ src: media(s.path), list: vw.sheets.map((x: any) => media(x.path)) })} />
                     <span className="mono small faint">{s.file}</span>
                   </div>
@@ -376,7 +376,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         <div className="row" style={{ alignItems: "flex-start", flexWrap: "wrap" }}>
           {a.characters.map((c: any) => (
             <div key={c.name} className="painting" style={{ width: 260 }}>
-              {c.preview && <img src={media(c.preview)} alt={c.name} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom({ src: media(c.sheet ?? c.preview), list: sheetList })} />}
+              {c.preview && <img src={small(720, c.preview)} alt={c.name} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom({ src: media(c.sheet ?? c.preview), list: sheetList })} />}
               <div className="meta">
                 <strong>{c.name}</strong>
                 <span className="mono small faint">{c.file}{c.older?.length ? ` · ${c.older.length} earlier in old/` : ""}</span>
@@ -392,11 +392,11 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                 {c.wardrobe?.file && (
                   <div className="col" style={{ gap: 4, marginTop: 6, borderTop: "1px solid var(--line, #333)", paddingTop: 6 }}>
                     <strong className="small">Wardrobe</strong>
-                    {c.wardrobe.preview && <img src={media(c.wardrobe.preview)} alt={`${c.name} wardrobe`} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom({ src: media(c.wardrobe.sheet), list: sheetList })} />}
+                    {c.wardrobe.preview && <img src={small(720, c.wardrobe.preview)} alt={`${c.name} wardrobe`} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom({ src: media(c.wardrobe.sheet), list: sheetList })} />}
                     <span className="mono small faint">{c.wardrobe.file} · {c.wardrobe.items.length} items</span>
                     <div className="row" style={{ flexWrap: "wrap", gap: 4 }}>
                       {c.wardrobe.items.map((it: any) => (
-                        <img key={it.id} src={media(it.path, it.mtime)} alt={it.id} title={`${it.id}${it.description ? `: ${it.description}` : ""}${it.basis ? ` (${it.basis})` : ""}`}
+                        <img key={it.id} src={small(240, it.path, it.mtime)} alt={it.id} title={`${it.id}${it.description ? `: ${it.description}` : ""}${it.basis ? ` (${it.basis})` : ""}`}
                           style={{ width: 40, height: 40, objectFit: "contain", background: "#d8d0c4", borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(it.path, it.mtime), list: c.wardrobe.items.map((x: any) => media(x.path, x.mtime)) })} />
                       ))}
                     </div>
@@ -456,7 +456,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
           {a.paintings.map((p: any) => (
             <div key={p.file} className={`painting card ${p.approved ? "approved" : ""}`}>
               <div className="media">
-                <img src={media(p.path, p.mtime)} alt={p.file} loading="lazy" onClick={() => setZoom({ src: media(p.path, p.mtime), list: a.paintings.map((x: any) => media(x.path, x.mtime)) })} />
+                <img src={small(720, p.path, p.mtime)} alt={p.file} loading="lazy" onClick={() => setZoom({ src: media(p.path, p.mtime), list: a.paintings.map((x: any) => media(x.path, x.mtime)) })} />
                 {p.approved && <span className="badge ok">approved</span>}
               </div>
               <div className="meta">
@@ -535,18 +535,18 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
               <tbody>{clipRows.map((row: any) => (
                 <tr key={row.id}>
                   <td><input type="checkbox" checked={pick.includes(row.painting)} onChange={() => toggle(row.painting)} aria-label={`Animate ${row.id}`} /></td>
-                  <td><img className="sb-thumb" src={media(`art/videos/${slug}/${row.painting}`)} alt="" loading="lazy" onClick={() => setZoom({ src: media(`art/videos/${slug}/${row.painting}`), list: clipRows.map((x: any) => media(`art/videos/${slug}/${x.painting}`)) })} />
+                  <td><img className="sb-thumb" src={small(240, `art/videos/${slug}/${row.painting}`)} alt="" loading="lazy" onClick={() => setZoom({ src: media(`art/videos/${slug}/${row.painting}`), list: clipRows.map((x: any) => media(`art/videos/${slug}/${x.painting}`)) })} />
                     {row.take && row.take.ids.slice(1).map((id: string) => itemOf(id)?.approved
-                      ? <img key={id} className="sb-thumb" src={media(`art/videos/${slug}/${itemOf(id).approved}`)} alt={id} title={`Also in this take: painting ${id}`} loading="lazy" />
+                      ? <img key={id} className="sb-thumb" src={small(240, `art/videos/${slug}/${itemOf(id).approved}`)} alt={id} title={`Also in this take: painting ${id}`} loading="lazy" />
                       : <div key={id} className="faint small">{id} (not approved)</div>)}</td>
                   {oneTake && <td className="small">{row.take?.quick
                     ? <div className="col" style={{ gap: 4 }} title="This take ends on its own last painting; a quick transition clip plays before the next take">
                         <span className="badge needs">⇢ quick transition</span>
                         <span className="faint">{row.take.quickAfter?.motion ?? `before ${row.next}`}</span>
-                        {row.nextApproved && <span className="faint">then <img className="sb-thumb" src={media(`art/videos/${slug}/${row.nextApproved}`)} alt={row.next} style={{ verticalAlign: "middle", width: 32 }} loading="lazy" /> takes over</span>}
+                        {row.nextApproved && <span className="faint">then <img className="sb-thumb" src={small(240, `art/videos/${slug}/${row.nextApproved}`)} alt={row.next} style={{ verticalAlign: "middle", width: 32 }} loading="lazy" /> takes over</span>}
                       </div>
                     : row.nextApproved
-                    ? <img className="sb-thumb" src={media(`art/videos/${slug}/${row.nextApproved}`)} alt={`ends on ${row.next}`} title={`The clip ends on painting ${row.next}`} loading="lazy" />
+                    ? <img className="sb-thumb" src={small(240, `art/videos/${slug}/${row.nextApproved}`)} alt={`ends on ${row.next}`} title={`The clip ends on painting ${row.next}`} loading="lazy" />
                     : <span className="faint">{row.next ? `${row.next} (not approved)` : "no transition"}</span>}
                     {row.transition && <div><span className="badge plain">{row.transition}</span></div>}</td>}
                   <td><code>{row.take ? row.take.ids.join(" + ") : row.id}</code></td>
@@ -606,17 +606,17 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
                   const it = (plan?.items ?? []).find((i: any) => !i.inTake && new RegExp(`^clip-scene-${i.id}(?:-v\\d+)*\\.mp4$`, "i") /* plan ids are [0-9a-z-] only (schema) */.test(c.file));
                   return it?.approved ? (
                     <div className="row small" style={{ gap: 6 }} title="One take: this clip starts on the first painting and must land on the second">
-                      <img className="sb-thumb" src={media(`art/videos/${slug}/${it.approved}`)} alt={`from ${it.id}`} loading="lazy" />
-                      {it.take && it.take.ids.slice(1).map((id: string) => itemOf(id)?.approved ? <Fragment key={id}><span>→</span><img className="sb-thumb" src={media(`art/videos/${slug}/${itemOf(id).approved}`)} alt={id} loading="lazy" /></Fragment> : null)}
+                      <img className="sb-thumb" src={small(240, `art/videos/${slug}/${it.approved}`)} alt={`from ${it.id}`} loading="lazy" />
+                      {it.take && it.take.ids.slice(1).map((id: string) => itemOf(id)?.approved ? <Fragment key={id}><span>→</span><img className="sb-thumb" src={small(240, `art/videos/${slug}/${itemOf(id).approved}`)} alt={id} loading="lazy" /></Fragment> : null)}
                       <span>{it.take?.quick ? "⇢" : "→"}</span>
-                      {it.take?.quick ? <span className="badge needs" title={it.take.quickAfter?.motion ?? ""}>quick transition</span> : it.nextApproved ? <img className="sb-thumb" src={media(`art/videos/${slug}/${it.nextApproved}`)} alt={`to ${it.next}`} loading="lazy" /> : <span className="faint">{it.next ?? "?"}</span>}
+                      {it.take?.quick ? <span className="badge needs" title={it.take.quickAfter?.motion ?? ""}>quick transition</span> : it.nextApproved ? <img className="sb-thumb" src={small(240, `art/videos/${slug}/${it.nextApproved}`)} alt={`to ${it.next}`} loading="lazy" /> : <span className="faint">{it.next ?? "?"}</span>}
                       {it.transition && <span className="badge plain">{it.transition}</span>}
                     </div>
                   ) : null;
                 })()}
                 <TakeCheckBadge v={v} file={c.file} />
                 <TakePrompt p={v.takePrompts?.[c.file.replace(/(-v\d+)*\.mp4$/i, "")]} />
-                {c.frames && <img src={media(c.frames, c.mtime)} alt={`${c.file} frames`} loading="lazy" style={{ aspectRatio: "auto", cursor: "zoom-in" }} onClick={() => setZoom({ src: media(c.frames, c.mtime), list: clips.filter((x) => x.frames).map((x) => media(x.frames, x.mtime)) })} />}
+                {c.frames && <img src={small(720, c.frames, c.mtime)} alt={`${c.file} frames`} loading="lazy" style={{ aspectRatio: "auto", cursor: "zoom-in" }} onClick={() => setZoom({ src: media(c.frames, c.mtime), list: clips.filter((x) => x.frames).map((x) => media(x.frames, x.mtime)) })} />}
                 {!c.inAssets && <div className="callout stale small">Not in renderer/public/assets/{slug}/; fetch it with scripts/art/fetch_clip.mjs.</div>}
                 <div className="row actions">
                   {/* a clip regenerated after gate 3 is approved on its own; the others keep their approval */}
@@ -658,7 +658,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
             <summary><strong>Backgrounds and contact sheets</strong> <span className="small muted">({a.backgrounds.length + a.contacts.length})</span></summary>
             <div className="paintings" style={{ marginTop: 10 }}>
               {[...a.contacts, ...a.backgrounds].map((p: string) => (
-                <div key={p} className="painting"><img src={media(p)} alt={p} loading="lazy" style={{ aspectRatio: "auto" }} onClick={() => setZoom({ src: media(p), list: [...a.contacts, ...a.backgrounds].map((x: string) => media(x)) })} /><div className="meta mono">{p.split("/").pop()}</div></div>
+                <div key={p} className="painting"><img src={small(720, p)} alt={p} loading="lazy" style={{ aspectRatio: "auto" }} onClick={() => setZoom({ src: media(p), list: [...a.contacts, ...a.backgrounds].map((x: string) => media(x)) })} /><div className="meta mono">{p.split("/").pop()}</div></div>
               ))}
             </div>
           </details>
@@ -668,7 +668,7 @@ export function ArtTab({ v, reload, niche, slug }: TabProps) {
         <details>
           <summary><strong>Set aside (old/)</strong> <span className="small muted">({a.old.length}) never deleted</span></summary>
           <div className="paintings" style={{ marginTop: 10 }}>
-            {a.old.map((p: string) => <div key={p} className="painting"><img src={media(p)} alt={p} loading="lazy" onClick={() => setZoom({ src: media(p), list: a.old.map((x: string) => media(x)) })} /><div className="meta mono">{p.split("/").pop()}</div></div>)}
+            {a.old.map((p: string) => <div key={p} className="painting"><img src={small(720, p)} alt={p} loading="lazy" onClick={() => setZoom({ src: media(p), list: a.old.map((x: string) => media(x)) })} /><div className="meta mono">{p.split("/").pop()}</div></div>)}
           </div>
         </details>
       </div>
@@ -775,7 +775,7 @@ function QuickTransitions({ v, niche, slug }: { v: any; niche: string; slug: str
       </div>
       {T.sheet && <div className="row" style={{ gap: 6, marginTop: 6, flexWrap: "wrap" }}>
         {T.panels.map((p: any) => <figure key={p.path} style={{ margin: 0, textAlign: "center" }}>
-          <img src={media(p.path, p.mtime)} alt={`panel ${p.n}`} style={{ width: 90, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} />
+          <img src={small(240, p.path, p.mtime)} alt={`panel ${p.n}`} style={{ width: 90, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} />
           <figcaption className="faint">{p.n}</figcaption>
         </figure>)}
       </div>}
@@ -836,7 +836,7 @@ function TransitionsBoard({ v, niche, slug, plan }: { v: any; niche: string; slu
   const thumbs = (ids: string[]) => ids.map((id) => {
     const it = itemOf(id);
     return it?.approved
-      ? <img key={id} src={media(`art/videos/${slug}/${it.approved}`)} alt={id} title={`painting ${id}`} style={{ width: 64, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} loading="lazy" />
+      ? <img key={id} src={small(240, `art/videos/${slug}/${it.approved}`)} alt={id} title={`painting ${id}`} style={{ width: 64, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} loading="lazy" />
       : <div key={id} className="faint small" style={{ width: 64 }}>{id}</div>;
   });
   // one column per painting (takes first, 2026-12-24: a join may sit inside a take too), labelled with its clip or take
@@ -878,11 +878,11 @@ function TransitionsBoard({ v, niche, slug, plan }: { v: any; niche: string; slu
                       <button className={`small ${j.mode === "pause" ? "primary" : ""}`} disabled={busy || j.locked || j.mode === "pause" || !!pauseWhy} title={pauseWhy ?? `The narration stops for ${B.sec} s: a breath`} onClick={() => run("transitions-handover", { slug, after: j.after, kind: "pause" })}>pause</button>
                     </div>}
                     <div className="row" style={{ gap: 4, alignItems: "center" }}>
-                      {j.panel ? <img src={media(j.panel)} alt="opening frame" title="its opening frame (sheet panel)" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} />
+                      {j.panel ? <img src={small(240, j.panel)} alt="opening frame" title="its opening frame (sheet panel)" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} />
                         : <div className="faint" style={{ width: 54 }}>panel after the storyboard</div>}
                       <span>→</span>
-                      {j.endFrame ? <img src={media(j.endFrame)} alt="lands on" title="where it lands: the next take's first frame" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} />
-                        : itemOf(j.nextIds[0])?.approved ? <img src={media(`art/videos/${slug}/${itemOf(j.nextIds[0]).approved}`)} alt="lands on" title="where it lands: the next take's first painting" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4, opacity: 0.8 }} /> : null}
+                      {j.endFrame ? <img src={small(240, j.endFrame)} alt="lands on" title="where it lands: the next take's first frame" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4 }} />
+                        : itemOf(j.nextIds[0])?.approved ? <img src={small(240, `art/videos/${slug}/${itemOf(j.nextIds[0]).approved}`)} alt="lands on" title="where it lands: the next take's first painting" style={{ width: 54, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4, opacity: 0.8 }} /> : null}
                     </div>
                     {j.motion && <span>{j.motion}</span>}
                     {j.reason && <span className="faint">{j.reason}</span>}
@@ -928,7 +928,7 @@ function TransitionFrames({ B, slug, itemOf }: { B: any; slug: string; itemOf: (
   const [big, setBig] = useState<string | null>(null);
   const frame = (src: string | null, label: string, title: string, faded = false) => (
     <div className="col" style={{ gap: 2, alignItems: "center" }}>
-      {src ? <img src={media(src)} alt={label} title={title} onClick={() => setBig(src)} loading="lazy"
+      {src ? <img src={small(720, src)} alt={label} title={title} onClick={() => setBig(src)} loading="lazy"
         style={{ width: 104, aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4, cursor: "zoom-in", opacity: faded ? 0.85 : 1 }} />
         : <div className="faint" style={{ width: 104, aspectRatio: "9 / 16", border: "1px dashed var(--border)", borderRadius: 4, display: "grid", placeItems: "center", textAlign: "center" }}>{title}</div>}
       <span className="faint">{label}</span>
@@ -943,7 +943,7 @@ function TransitionFrames({ B, slug, itemOf }: { B: any; slug: string; itemOf: (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10, marginTop: 8, maxWidth: 760 }}>
           {sh.panels.map((p: any) => (
             <div key={p.n} className="row" style={{ gap: 8, alignItems: "flex-start", opacity: p.usedBy.length ? 1 : 0.6 }}>
-              <img src={media(p.path, p.mtime)} alt={`frame ${p.n}`} onClick={() => setBig(p.path)} loading="lazy"
+              <img src={small(720, p.path, p.mtime)} alt={`frame ${p.n}`} onClick={() => setBig(p.path)} loading="lazy"
                 style={{ width: 92, flex: "none", aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 4, cursor: "zoom-in" }} />
               <div className="col" style={{ gap: 3, minWidth: 0 }}>
                 <span><b>Frame {p.n}</b> {p.usedBy.length ? <span className="badge ok">{p.usedBy.map((a: string) => `after ${a}`).join(", ")}</span> : <span className="badge plain">spare</span>}</span>

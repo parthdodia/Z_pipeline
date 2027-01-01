@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { media, fmtTime, post } from "../api";
+import { media, small, fmtTime, post } from "../api";
 import { useData, useLive } from "../live";
 import { FileEditor, JobInline, Lightbox, Markdown, type Zoom } from "../components/ui";
 
@@ -170,7 +170,7 @@ function WardrobeLibrary({ data, setZoom }: { data: any; setZoom: (z: Zoom) => v
               {items.map((it: any) => (
                 <div key={it.id} className="col" style={{ width: 120, gap: 2 }} title={`${it.description}${it.basis ? `\n${it.basis}` : ""}\nfrom ${(it.from ?? []).join(", ")}`}>
                   <div className="row" style={{ gap: 2 }}>
-                    {it.paths.map((p: string) => <img key={p} src={media(p)} alt={it.id} onClick={() => setZoom({ src: media(p), list })}
+                    {it.paths.map((p: string) => <img key={p} src={small(240, p)} alt={it.id} onClick={() => setZoom({ src: media(p), list })}
                       style={{ width: it.paths.length > 1 ? 58 : 120, height: 100, objectFit: "contain", background: "#d8d0c4", borderRadius: 4, cursor: "zoom-in" }} />)}
                   </div>
                   <code className="small" style={{ wordBreak: "break-all" }}>{it.id}</code>
@@ -200,7 +200,7 @@ function LocationLibrary({ data, setZoom }: { data: any; setZoom: (z: Zoom) => v
           <div className="grid3">
             {l.places.map((p: any) => (
               <div key={p.id} className="mini-card col" style={{ gap: 4 }}>
-                <img src={media(p.preview)} alt={p.name} onClick={() => setZoom({ src: media(p.path), list })} style={{ width: "100%", borderRadius: 4, cursor: "zoom-in" }} />
+                <img src={small(720, p.preview)} alt={p.name} onClick={() => setZoom({ src: media(p.path), list })} style={{ width: "100%", borderRadius: 4, cursor: "zoom-in" }} />
                 <div className="row"><strong>{p.name}</strong>{p.review === "new" && <span className="badge needs small right" title={`Made for ${p.madeFor}; reviewed when that video's scenes are approved (gate 2)`}>new</span>}</div>
                 <code className="small">{p.ref}</code>
                 <div className="small">{p.description}</div>
@@ -238,14 +238,14 @@ export default function Library() {
         <div className="paintings" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>
           {data.characters.map((c: any) => (
             <div key={c.name} className="painting">
-              {c.preview && <img src={media(c.preview)} alt={c.name} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom({ src: media(c.sheet ?? c.preview), list: data.characters.filter((x: any) => x.preview).map((x: any) => media(x.sheet ?? x.preview)) })} />}
+              {c.preview && <img src={small(720, c.preview)} alt={c.name} style={{ aspectRatio: "16 / 9" }} onClick={() => setZoom({ src: media(c.sheet ?? c.preview), list: data.characters.filter((x: any) => x.preview).map((x: any) => media(x.sheet ?? x.preview)) })} />}
               <div className="meta"><strong>{c.name}</strong><span className="muted">{c.status}</span><span className="mono faint">{c.sheet}</span>
                 {c.wardrobe?.items?.length > 0 && (
                   <div className="col" style={{ gap: 4 }}>
                     <span className="small">Wardrobe: {c.wardrobe.items.length} items{c.wardrobe.file ? ` (${c.wardrobe.file})` : ""}</span>
                     <div className="row" style={{ flexWrap: "wrap", gap: 4 }}>
                       {c.wardrobe.items.map((it: any) => (
-                        <img key={it.id} src={media(it.path, it.mtime)} alt={it.id} title={`${it.id}${it.description ? `: ${it.description}` : ""}`}
+                        <img key={it.id} src={small(240, it.path, it.mtime)} alt={it.id} title={`${it.id}${it.description ? `: ${it.description}` : ""}`}
                           style={{ width: 44, height: 44, objectFit: "contain", background: "#d8d0c4", borderRadius: 4, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(it.path, it.mtime), list: c.wardrobe.items.map((x: any) => media(x.path, x.mtime)) })} />
                       ))}
                     </div>

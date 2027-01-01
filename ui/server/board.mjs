@@ -1,14 +1,15 @@
 // Stage inference: files first, approvals from status.json, out-of-date from hashes and mtimes.
 import { isCine, evaluateCine } from "./cinematic.mjs";
 import { join } from "node:path";
+import { openSync, readSync, closeSync, statSync } from "node:fs";
 import { uncheckedNames, mp4Seconds, ROOT } from "../../scripts/lib.mjs";
 import {
-  storyboardGateMatches, storyboardHash, exists, listDir, readJsonSafe, readScript, niche, listNiches, paintings, clips, fileHash, mtime, finalFor, readCommentOptions,
-  sbRel, voicedRel, reportRel, previewRel, storyboardSlugs, ideaRel, scriptRel, readText, planStatus, dossierRel, readDossier, isLegacyVideo,
+  storyboardGateMatches, storyboardHash, exists, listDir, readJsonSafe, readScript, niche, listNiches, paintings, clips, fileHash, mtime, finalFor, readCommentOptions, scan, storyboardNiches,
+  sbRel, voicedRel, reportRel, previewRel, ideaRel, scriptRel, readText, planStatus, dossierRel, readDossier, isLegacyVideo,
   previewCurrent, voicedMixHash, storyboardDrift, voiceCurrent, syncVoiced, lengthInfo,
 } from "./files.mjs";
 import { isEleven, takeFor, clipsNeedBoard } from "./claude.mjs";
-import { loadStatus, saveStatus, backfill, event, now } from "./status.mjs";
+import { loadStatus, saveStatus, backfill, event, now, statusRel } from "./status.mjs";
 
 export const STAGES = [
   { key: "idea", label: "Idea", column: "idea" },
@@ -50,7 +51,7 @@ export function slugsIn(n) {
     const m = f.match(/^([a-z0-9-]+)(\.script\.md|\.shots\.json|\.sources\.md|\.status\.json|\.md)$/);
     if (m) set.add(m[1]);
   }
-  for (const s of storyboardSlugs()) if (readJsonSafe(sbRel(s))?.meta?.niche === n) set.add(s);
+  for (const [s, of] of storyboardNiches()) if (of === n) set.add(s);
   return [...set].sort();
 }
 
@@ -85,7 +86,8 @@ function syncGates(st, sc, claudeRunning, ds = null) {
 const S = (state, detail, extra = {}) => ({ state, detail, ...extra });
 
 /** Evaluate one video. jobsFor(slug) -> { running: bool, failed: job|null } */
-export function evaluate(n, slug, jobsFor = () => ({})) {
+export const evaluate = (n, slug, jobsFor = () => ({})) => scan(() => evaluateVideo(n, slug, jobsFor));
+function evaluateVideo(n, slug, jobsFor) {
   if (isCine(n)) return evaluateCine(n, slug, jobsFor, STAGES); // wordless reels (docs/prd-cinematic-niche.md)
   const info = niche(n);
   const sc = exists(scriptRel(n, slug)) ? safeRead(() => readScript(n, slug)) : null;
@@ -440,7 +442,37 @@ function safeRead(f) { try { return f(); } catch { return null; } }
  * Every uploaded video across the niches (the Uploaded page): its channel number, title, upload date and
  * links, the real length of the final MP4, its thumbnail, and the latest results per platform. Newest first.
  */
-export function uploadedVideos() {
+export const uploadedVideos = () => scan(readUploadedVideos);
+/** A final's length, like mp4Seconds() but reading only the MP4's header, not the whole file (owner, 2027-01-01). */
+const lengths = new Map(); // path -> { key, sec }
+function finalSeconds(path) {
+  const { mtimeMs, size } = statSync(path), key = `${mtimeMs}:${size}`, hit = lengths.get(path);
+  if (hit?.key === key) return hit.sec;
+  const sec = headerSeconds(path, size) ?? mp4Seconds(path);
+  lengths.set(path, { key, sec });
+  return sec;
+}
+function headerSeconds(path, size) {
+  const fd = openSync(path, "r");
+  const read = (at, n) => { const b = Buffer.alloc(n); return readSync(fd, b, 0, n, at) === n ? b : null; };
+  try {
+    for (let at = 0; at + 16 <= size;) { // the file's top-level boxes: step over the picture data to "moov"
+      const h = read(at, 16);
+      if (!h) return null;
+      const len = h.readUInt32BE(0) === 1 ? Number(h.readBigUInt64BE(8)) : h.readUInt32BE(0);
+      if (h.toString("latin1", 4, 8) === "moov") {
+        const b = read(at, Math.min(len || size - at, 4096, size - at)), p = b ? b.indexOf("mvhd") : -1; // mvhd comes first in moov
+        if (p < 4) return null;
+        const v1 = b[p + 4] === 1;
+        return (v1 ? Number(b.readBigUInt64BE(p + 28)) : b.readUInt32BE(p + 20)) / b.readUInt32BE(p + (v1 ? 24 : 16));
+      }
+      if (len < 8) return null;
+      at += len;
+    }
+    return null;
+  } finally { closeSync(fd); }
+}
+function readUploadedVideos() {
   const out = [];
   for (const n of listNiches()) for (const slug of slugsIn(n)) {
     const st = loadStatus(n, slug);
@@ -448,7 +480,7 @@ export function uploadedVideos() {
     const fin = finalFor(slug);
     const last = fin?.versions?.at(-1) ?? null;
     let durationSec = null;
-    try { if (last) durationSec = Math.round(mp4Seconds(join(ROOT, last.path)) * 10) / 10; } catch { /* not readable */ }
+    try { if (last) durationSec = Math.round(finalSeconds(join(ROOT, last.path)) * 10) / 10; } catch { /* not readable */ }
     const latest = {};
     for (const r of st.results ?? []) if (!latest[r.platform] || r.date >= latest[r.platform].date) latest[r.platform] = r;
     const days = Math.max(0, Math.floor((Date.now() - Date.parse(st.uploaded.date)) / 86400000));
@@ -477,22 +509,55 @@ export function frozenAfterUpload(v) {
   return { ...v, stages, column: "uploaded", next: `Uploaded ${up.date}`, nextStage: null, nextAction: null, needsYou: 0, outOfDate: 0, frozen: true, uploadedDate: up.date };
 }
 
-export function board(n, jobsFor) {
-  return slugsIn(n).map((slug) => {
-    const v = frozenAfterUpload(evaluate(n, slug, jobsFor));
-    const { status, ...card } = v;
-    return card;
-  });
+/**
+ * An uploaded video's card is kept until something about it changes (owner, 2027-01-01): one of its own text files, its
+ * jobs, its final's folder, or any file the watcher reports for it (forgetCards). Used only while the watcher runs.
+ */
+const cards = new Map(); // "niche/slug" -> { key, at, card }
+let keepCards = false;
+const CARD_MAX_MS = 10 * 60 * 1000; // looked at again after this anyway, in case a change was missed
+export function keepUploadedCards() { keepCards = true; }
+/** Files changed: forget the cards they belong to. A file that isn't plainly one video's own forgets them all. */
+export function forgetCards(paths) {
+  for (const p of paths) {
+    const slug = p.match(/^ideas\/[^/]+\/([a-z0-9-]+)\./)?.[1] ?? p.match(/^storyboards\/([a-z0-9-]+)\./)?.[1] ?? p.match(/^art\/videos\/([^/]+)\//)?.[1];
+    if (!slug || p.endsWith("/backlog.md")) return cards.clear();
+    for (const k of cards.keys()) if (k.endsWith(`/${slug}`)) cards.delete(k);
+  }
 }
+const cardKey = (n, slug, jobsFor) => JSON.stringify([
+  statusRel(n, slug), scriptRel(n, slug), dossierRel(n, slug), ideaRel(n, slug), sbRel(slug), voicedRel(slug), previewRel(slug),
+  `niches/${n}/config.json`, `niches/${n}/pronunciations.json`, `renderer/public/assets/${slug}`, finalFor(slug)?.folder,
+].map((p) => (p ? mtime(p) : 0)).concat([jobsFor(slug)]));
+
+const cardOf = (n, slug, jobsFor) => {
+  const { status, ...card } = frozenAfterUpload(evaluate(n, slug, jobsFor));
+  return card;
+};
+export const board = (n, jobsFor) => scan(() => slugsIn(n).map((slug) => {
+  if (!keepCards) return cardOf(n, slug, jobsFor);
+  const id = `${n}/${slug}`, key = cardKey(n, slug, jobsFor), hit = cards.get(id);
+  if (hit && hit.key === key && Date.now() - hit.at < CARD_MAX_MS) return structuredClone(hit.card);
+  const card = cardOf(n, slug, jobsFor);
+  // keyed again: evaluating can write the status file
+  if (card.frozen) cards.set(id, { key: cardKey(n, slug, jobsFor), at: Date.now(), card: structuredClone(card) });
+  else cards.delete(id);
+  return card;
+}));
 
 /** The gate a stage belongs to (Needs you groups by gate, v3.0); null for stages that are not a gate. */
 export const gateOf = (stage) => GATES.find((x) => x.stages.includes(stage))?.key ?? null;
 
 /** Needs-you total across every niche (non-archived): gates waiting + out-of-date items + failed jobs, grouped by gate. */
-export function needsYouTotal(jobsFor, failedJobs = 0) {
+export const needsYouTotal = (jobsFor, failedJobs = 0) => scan(() => countNeeds(jobsFor, failedJobs));
+function countNeeds(jobsFor, failedJobs) {
   let n = 0;
   const items = [];
-  for (const ni of listNiches()) for (const c of board(ni, jobsFor)) {
+  for (const ni of listNiches()) for (const slug of slugsIn(ni)) {
+    // an archived video is left out and an uploaded one needs nothing (frozenAfterUpload): neither is checked here
+    const st = loadStatus(ni, slug);
+    if (st?.archived || st?.uploaded) continue;
+    const c = cardOf(ni, slug, jobsFor);
     if (c.archived) continue;
     for (const s of c.stages) if (s.state === "needs-you" || s.state === "stale") {
       // a video made before v3.0 keeps its own approvals (dossier, script, names, plan, art); preview and kit are the same

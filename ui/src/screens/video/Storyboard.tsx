@@ -1,6 +1,6 @@
 import { FixBox, JoinsButtons } from "../../components/fix";
 import { useState, type ReactNode } from "react";
-import { media, put, post, fmtSec } from "../../api";
+import { media, small, put, post, fmtSec } from "../../api";
 import { useLive, useJobsFor } from "../../live";
 import { CheckLines, JobInline, Modal, nextCls } from "../../components/ui";
 import { ClaudeJobView, ClaudeRun, ElevenRun, RequestChanges, useClaudeJob } from "../../components/claude";
@@ -190,7 +190,7 @@ function VisualEditor({ v, scene, onClose, reload, nav }: { v: any; scene: any; 
           {vis.type === "text" && <label className="field">On-screen text<input value={vis.text ?? ""} onChange={(e) => set("text", e.target.value)} /></label>}
         </div>
         <label className="field">Source for this scene's claim<textarea rows={3} value={source} onChange={(e) => setSource(e.target.value)} /></label>
-        {isPainting && vis.src && <img src={media(`renderer/public/assets/${v.slug}/${String(vis.src).split("/").pop()}`)} alt="" style={{ width: 160, borderRadius: 6 }} />}
+        {isPainting && vis.src && <img src={small(720, `renderer/public/assets/${v.slug}/${String(vis.src).split("/").pop()}`)} alt="" style={{ width: 160, borderRadius: 6 }} />}
         <div className="row">
           <button className="primary" disabled={busy} onClick={() => save()}>Save scene</button>
           <button onClick={onClose}>Cancel</button>
@@ -488,8 +488,8 @@ export function StoryboardTab({ v, reload, niche, slug, mode = "plan" }: TabProp
               const artImg = planned && pi?.approved ? `art/videos/${slug}/${pi.approved}` : null;
               return (
                 <tr key={s.id}>
-                  <td>{artImg ? <img className="sb-thumb" src={media(artImg)} alt="" loading="lazy" style={{ opacity: 0.7 }} title="Approved painting, not in the storyboard yet" />
-                    : img ? <img className="sb-thumb" src={media(img)} alt="" loading="lazy" />
+                  <td>{artImg ? <img className="sb-thumb" src={small(240, artImg)} alt="" loading="lazy" style={{ opacity: 0.7 }} title="Approved painting, not in the storyboard yet" />
+                    : img ? <img className="sb-thumb" src={small(240, img)} alt="" loading="lazy" />
                     : clip ? <video className="sb-thumb" src={`${media(clip)}#t=1`} muted preload="metadata" style={{ objectFit: "cover", background: "#000" }}
                         onMouseEnter={(e) => e.currentTarget.play().catch(() => {})} onMouseLeave={(e) => { e.currentTarget.pause(); e.currentTarget.currentTime = 1; }} />
                     : <div className="sb-thumb" />}</td>

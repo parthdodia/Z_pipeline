@@ -589,3 +589,17 @@ place. While dragging, the browser moves the text alone (`<v|w>-text.png`) over 
 after the last change `POST /thumb-preview` (ui/server/thumbs.mjs) runs `make_thumbnail.py --preview` into
 `ui/state/thumbs/<slug>/<key>/` and the exact picture replaces it. Make thumbnails passes the places as
 `--v-place` / `--w-place`. The kit folder is touched only by Make thumbnails.
+
+## Speed (2027-01-01)
+Studio answers one request at a time, so anything slow holds up every click. Keep these in place:
+- **One look, one read:** code that goes over many videos runs inside `scan()` (`ui/server/files.mjs`). The FinalCut folders and each
+  storyboard's niche are read once and shared until the look ends.
+- **Niche settings** always come from `loadNicheCached`; `loadNiche` checks the whole schema again on every call.
+- **Needs you** skips uploaded and archived videos, and is counted at most every 3 s (`refreshNeeds`, `ui/server/index.mjs`). The pages
+  reload at most every 2 s while a run keeps saving files (`watcher.mjs`).
+- **Uploaded videos' cards are kept** until their files, jobs or settings change, and for 10 minutes at most (`board`, `forgetCards`).
+  A new folder that changes a card must be in the watcher's list or in `cardKey`.
+- **Small pictures:** grids use `small(240 | 720, path)` from `ui/src/api.ts`; zoom uses `media(path)`, the full file. Copies are made on
+  first use into `ui/state/small/` (safe to delete); until one is ready the page gets the full picture.
+- **A final's length** is read from the MP4's header, never the whole file.
+- Test: `node --test experiments/hindu-epics-baseline/studio-speed.test.mjs`.

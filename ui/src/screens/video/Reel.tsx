@@ -1,7 +1,7 @@
 // The cards of a reel cut to music (niche cinematic; owner, 2026-12-26; docs/prd-cinematic-niche.md, section L for raps): shot sheet (gate 1),
 // music and boards (gate 2), clips (gate 3), preview (gate 4). Data: v.reel from ui/server/cinematic.mjs.
 import { useRef, useState, type ReactNode } from "react";
-import { media, fmtSec, type Job } from "../../api";
+import { media, small, fmtSec, type Job } from "../../api";
 import { useJobsFor, useLive } from "../../live";
 import { JobInline, Lightbox, Modal, nextCls, type Zoom } from "../../components/ui";
 import { ClaudeJobView, ClaudeRun, RequestChanges } from "../../components/claude";
@@ -178,7 +178,7 @@ function EditScene({ c, off, onClose, onCode, onRemake }: { c: any; off: string 
   return (
     <Modal title={`Edit ${c.id}`} onClose={onClose}>
       <div className="row" style={{ alignItems: "flex-start", flexWrap: "wrap", gap: 16 }}>
-        <img src={media(c.panelFile.path, c.panelFile.mtime)} alt={c.id} style={{ width: 180, aspectRatio: "9/16", objectFit: "cover", borderRadius: 6 }} />
+        <img src={small(720, c.panelFile.path, c.panelFile.mtime)} alt={c.id} style={{ width: 180, aspectRatio: "9/16", objectFit: "cover", borderRadius: 6 }} />
         <div className="col" style={{ flex: 1, minWidth: 260 }}>
           <p className="small muted" style={{ margin: 0 }}><b>The scene now:</b> {c.action}</p>
           <label className="field">Describe what should change<textarea rows={4} autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. Make the small white flecks look like grey ash, not flowers." /></label>
@@ -320,7 +320,7 @@ export function BoardsTab({ v, reload, niche, slug }: TabProps) {
             {r.clips.map((c: any) => (
               <div key={c.id} className="col" style={{ gap: 4 }}>
                 {c.panelFile
-                  ? <div style={{ position: "relative" }}><img src={media(c.panelFile.path, c.panelFile.mtime)} alt={`${c.id}: ${c.action}`} title={c.action} loading="lazy" style={{ display: "block", width: "100%", aspectRatio: "9/16", objectFit: "cover", borderRadius: 6, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(c.panelFile.path, c.panelFile.mtime), list })} />
+                  ? <div style={{ position: "relative" }}><img src={small(720, c.panelFile.path, c.panelFile.mtime)} alt={`${c.id}: ${c.action}`} title={c.action} loading="lazy" style={{ display: "block", width: "100%", aspectRatio: "9/16", objectFit: "cover", borderRadius: 6, cursor: "zoom-in" }} onClick={() => setZoom({ src: media(c.panelFile.path, c.panelFile.mtime), list })} />
                       <button className="small" aria-label={`Edit ${c.id}`} title={`Edit ${c.id}`} onClick={() => setEdit(c.id)} style={{ position: "absolute", top: 6, right: 6, padding: 6, lineHeight: 0, background: "rgba(0,0,0,.65)", color: "#fff", borderColor: "rgba(255,255,255,.35)" }}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
                       </button></div>
@@ -401,7 +401,7 @@ export function ReelClipsTab({ v, reload, niche, slug }: TabProps) {
           <div key={c.id} className="panel col" style={{ gap: 6, marginTop: 0 }}>
             {c.clipFile && !c.still
               ? <video controls loop muted preload="metadata" poster={c.panelFile ? media(c.panelFile.path, c.panelFile.mtime) : undefined} src={media(c.clipFile.path, c.clipFile.mtime)} style={{ width: "100%", aspectRatio: "9/16", borderRadius: 6, background: "#000" }} />
-              : c.panelFile ? <img src={media(c.panelFile.path, c.panelFile.mtime)} alt={c.id} loading="lazy" style={{ width: "100%", aspectRatio: "9/16", objectFit: "cover", borderRadius: 6, opacity: c.still ? 1 : 0.45 }} /> : <div className="empty" style={{ aspectRatio: "9/16" }}>no panel</div>}
+              : c.panelFile ? <img src={small(720, c.panelFile.path, c.panelFile.mtime)} alt={c.id} loading="lazy" style={{ width: "100%", aspectRatio: "9/16", objectFit: "cover", borderRadius: 6, opacity: c.still ? 1 : 0.45 }} /> : <div className="empty" style={{ aspectRatio: "9/16" }}>no panel</div>}
             <div className="row small"><strong>{c.id}</strong><span className="faint">shot {c.shots.join(", ")}</span>
               {c.still && <span className="badge">painting</span>}
               {c.oldClip && !c.still && <span className="badge" title="Its picture was changed after this clip was made: remake the clip to use the new picture.">older picture</span>}

@@ -27,6 +27,22 @@ export const listDir = (rel, filter = () => true) => {
   if (!exists(rel)) return [];
   return readdirSync(abs(rel), { withFileTypes: true }).filter(filter).map((d) => d.name).sort();
 };
+/**
+ * One look over the videos (owner, 2027-01-01: Studio was slow). Inside scan(fn), lists that every video asks for (the
+ * FinalCut folders, which niche each storyboard belongs to) are read once and shared; they are forgotten when fn ends, so
+ * the next look reads the files again. Only for synchronous code that doesn't change those folders itself.
+ */
+let scanned = null;
+export function scan(fn) {
+  if (scanned) return fn();
+  scanned = new Map();
+  try { return fn(); } finally { scanned = null; }
+}
+const once = (key, read) => {
+  if (!scanned) return read();
+  if (!scanned.has(key)) scanned.set(key, read());
+  return scanned.get(key);
+};
 const isFile = (d) => d.isFile();
 const isDir = (d) => d.isDirectory();
 
@@ -923,7 +939,7 @@ export function planStatus(slug, artGate = {}) {
   // painting. Its clip belongs to its first painting (clip-scene-<first id>.mp4); the others are "in" that take and
   // need no clip of their own.
   const nicheName = sbJson?.meta?.niche;
-  const nr = nicheName ? loadNiche(nicheName) : null;
+  const nr = nicheName ? loadNicheCached(nicheName) : null;
   const takes = nr?.cfg ? takesOf(videoFormat(nr.cfg.format, slug)) : null;
   if (takes) {
     const byId = new Map(items.map((it) => [it.id, it]));
@@ -994,7 +1010,7 @@ export function planStatus(slug, artGate = {}) {
   const lmake = locationsMake(sbJson);
   let videoLocations = null;
   if (lmake) {
-    const nr = sbJson?.meta?.niche ? loadNiche(sbJson.meta.niche) : null;
+    const nr = sbJson?.meta?.niche ? loadNicheCached(sbJson.meta.niche) : null;
     const LO = nr && !nr.error ? locationsOf(videoFormat(nr.cfg.format, slug)) : null;
     const dir = `art/videos/${slug}/locations`;
     const refs = [...new Set([...lmake.map((m) => m.ref), ...plan.filter((p) => p.location).map((p) => p.location)])];
@@ -1167,6 +1183,9 @@ export function storyboardSlugs() {
   return listDir("storyboards", isFile).filter((f) => f.endsWith(".storyboard.json") && !f.endsWith(".voiced.storyboard.json"))
     .map((f) => f.replace(/\.storyboard\.json$/, ""));
 }
+/** Storyboard slug -> its niche (read once per scan). */
+export const storyboardNiches = () => once("storyboardNiches", () =>
+  new Map(storyboardSlugs().map((s) => [s, readJsonSafe(`storyboards/${s}.storyboard.json`)?.meta?.niche ?? null])));
 
 // ---------- FinalCut ----------
 /**
@@ -1174,7 +1193,8 @@ export function storyboardSlugs() {
  * 2026-12-17: baba-yaga in 27-baba-yaga-2, aos-si in 29-aos-si-2, chernobog in 28-chernobog-2): that is the
  * replaced video's own final, listed under the remake's number (`name` is the top folder).
  */
-export function finalFolders() {
+export const finalFolders = () => once("finalFolders", readFinalFolders);
+function readFinalFolders() {
   const one = (d, name) => {
     const meta = readJsonSafe(`FinalCut/${d}/video.json`) ?? {};
     const files = listDir(`FinalCut/${d}`, isFile);
